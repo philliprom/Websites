@@ -1,0 +1,476 @@
+{
+ "lines": [
+  {
+   "id": "r7",
+   "who": "papa",
+   "kind": "regel",
+   "start": 0.0,
+   "end": 1.706,
+   "dur": 1.706,
+   "sub": "An der Ampel. Fenster hinten rechts geht auf. Raus, wenn es grün wird.",
+   "rot": [],
+   "n": 7,
+   "words": [
+    [
+     0.0,
+     0.78,
+     "Raus,"
+    ],
+    [
+     1.02,
+     1.06,
+     "wenn"
+    ],
+    [
+     1.06,
+     1.24,
+     "es"
+    ],
+    [
+     1.24,
+     1.52,
+     "grün"
+    ],
+    [
+     1.52,
+     1.68,
+     "wird."
+    ]
+   ]
+  },
+  {
+   "id": "t01",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 1.826,
+   "end": 4.097,
+   "dur": 2.27,
+   "sub": "Grün! Noah, JETZT!",
+   "rot": [
+    "JETZT"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.52,
+     0.94,
+     "Grün!"
+    ],
+    [
+     1.12,
+     1.36,
+     "Noah!"
+    ],
+    [
+     1.92,
+     2.1,
+     "Jetzt!"
+    ]
+   ]
+  },
+  {
+   "id": "t02",
+   "who": "fahrer",
+   "kind": "zeile",
+   "start": 4.847,
+   "end": 6.544,
+   "dur": 1.698,
+   "sub": "Hey! Stehen bleiben!",
+   "rot": [
+    "Stehen bleiben"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.6,
+     "Hey!"
+    ],
+    [
+     1.02,
+     1.28,
+     "Stehen"
+    ],
+    [
+     1.28,
+     1.52,
+     "bleiben!"
+    ]
+   ]
+  },
+  {
+   "id": "t03",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 6.844,
+   "end": 8.273,
+   "dur": 1.428,
+   "sub": "Da lang! Schnell!",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Da"
+    ],
+    [
+     0.34,
+     0.58,
+     "lang!"
+    ],
+    [
+     0.94,
+     1.32,
+     "Schnell!"
+    ]
+   ]
+  },
+  {
+   "id": "t04",
+   "who": "noah",
+   "kind": "zeile",
+   "start": 9.173,
+   "end": 10.191,
+   "dur": 1.018,
+   "sub": "Er kommt hinterher!",
+   "rot": [
+    "hinterher"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Er"
+    ],
+    [
+     0.22,
+     0.46,
+     "kommt"
+    ],
+    [
+     0.46,
+     0.98,
+     "hinterher."
+    ]
+   ]
+  },
+  {
+   "id": "t05",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 10.791,
+   "end": 12.231,
+   "dur": 1.44,
+   "sub": "Da rein! Runter!",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Da"
+    ],
+    [
+     0.24,
+     0.64,
+     "rein!"
+    ],
+    [
+     1.04,
+     1.34,
+     "Runter!"
+    ]
+   ]
+  },
+  {
+   "id": "t06",
+   "who": "fahrer",
+   "kind": "zeile",
+   "start": 14.231,
+   "end": 18.0,
+   "dur": 3.769,
+   "sub": "Sie sind weg. Keine Sorge. Ich weiß, wo sie hinwollen.",
+   "rot": [
+    "Ich weiß"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Sie"
+    ],
+    [
+     0.22,
+     0.48,
+     "sind"
+    ],
+    [
+     0.48,
+     0.92,
+     "weg."
+    ],
+    [
+     1.32,
+     1.6,
+     "Keine"
+    ],
+    [
+     1.6,
+     2.02,
+     "Sorge."
+    ],
+    [
+     2.42,
+     2.6,
+     "Ich"
+    ],
+    [
+     2.6,
+     2.9,
+     "weiß,"
+    ],
+    [
+     3.0,
+     3.06,
+     "wo"
+    ],
+    [
+     3.06,
+     3.2,
+     "sie"
+    ],
+    [
+     3.2,
+     3.66,
+     "hinwollen."
+    ]
+   ]
+  },
+  {
+   "id": "t07",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 19.1,
+   "end": 20.3,
+   "dur": 1.2,
+   "sub": "Woher weiß er das?",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.46,
+     "Woher"
+    ],
+    [
+     0.46,
+     0.68,
+     "weiß"
+    ],
+    [
+     0.68,
+     0.9,
+     "er"
+    ],
+    [
+     0.9,
+     1.1,
+     "das?"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "who": "papa",
+   "kind": "regel",
+   "start": 21.1,
+   "end": 25.391,
+   "dur": 4.291,
+   "sub": "Turnhalle. Hintereingang. Komm ALLEIN. Sag Ben NICHTS.",
+   "rot": [
+    "ALLEIN"
+   ],
+   "n": 8,
+   "words": [
+    [
+     0.0,
+     0.88,
+     "Turnhalle,"
+    ],
+    [
+     1.26,
+     2.06,
+     "Hintereingang,"
+    ],
+    [
+     2.36,
+     2.48,
+     "komm"
+    ],
+    [
+     2.48,
+     3.08,
+     "allein,"
+    ],
+    [
+     3.54,
+     3.64,
+     "sag"
+    ],
+    [
+     3.64,
+     3.88,
+     "Ben"
+    ],
+    [
+     3.88,
+     4.18,
+     "nichts."
+    ]
+   ]
+  },
+  {
+   "id": "t08",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 25.741,
+   "end": 27.448,
+   "dur": 1.707,
+   "sub": "Was schreibt er? Noah?",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Was"
+    ],
+    [
+     0.22,
+     0.54,
+     "schreibt"
+    ],
+    [
+     0.54,
+     0.92,
+     "er?"
+    ],
+    [
+     1.44,
+     1.56,
+     "Noah?"
+    ]
+   ]
+  },
+  {
+   "id": "t09",
+   "who": "noah",
+   "kind": "zeile",
+   "start": 27.698,
+   "end": 29.607,
+   "dur": 1.909,
+   "sub": "Nichts. Komm, weiter.",
+   "rot": [
+    "Nichts"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.88,
+     "Nichts."
+    ],
+    [
+     1.12,
+     1.34,
+     "Komm,"
+    ],
+    [
+     1.6,
+     1.82,
+     "weiter."
+    ]
+   ]
+  },
+  {
+   "id": "t10",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 31.107,
+   "end": 32.464,
+   "dur": 1.357,
+   "sub": "Noah… da steht jemand.",
+   "rot": [
+    "jemand"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Noah,"
+    ],
+    [
+     0.7,
+     0.76,
+     "da"
+    ],
+    [
+     0.76,
+     1.0,
+     "steht"
+    ],
+    [
+     1.0,
+     1.26,
+     "jemand!"
+    ]
+   ]
+  },
+  {
+   "id": "t11",
+   "who": "noah",
+   "kind": "zeile",
+   "start": 33.064,
+   "end": 33.503,
+   "dur": 0.44,
+   "sub": "Papa…?",
+   "rot": [
+    "Papa"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Papa?"
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "alarm_start",
+   "t": 0.0
+  },
+  {
+   "kind": "buzz",
+   "t": 0.1,
+   "regel": 7
+  },
+  {
+   "kind": "buzz",
+   "t": 20.4,
+   "regel": 8
+  },
+  {
+   "kind": "endkarte",
+   "t": 35.203
+  }
+ ],
+ "total": 39.203,
+ "sr": 24000
+}

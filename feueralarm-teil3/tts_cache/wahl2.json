@@ -1,0 +1,354 @@
+{
+ "t01": [
+  {
+   "datei": "t01_c0.wav",
+   "score": 1.434,
+   "wer": 0.0,
+   "mean": 0.83,
+   "min": 0.71,
+   "sim": 0.982,
+   "dur": 2.31,
+   "hyp": "Grün! Noah! Jetzt!"
+  },
+  {
+   "datei": "t01_c1.wav",
+   "score": 1.395,
+   "wer": 0.0,
+   "mean": 0.83,
+   "min": 0.68,
+   "sim": 0.975,
+   "dur": 1.76,
+   "hyp": "Grün! Noah, jetzt!"
+  },
+  {
+   "datei": "t01_c2.wav",
+   "score": 0.962,
+   "wer": 0.33,
+   "mean": 0.9,
+   "min": 0.88,
+   "sim": 0.977,
+   "dur": 1.68,
+   "hyp": "Grün! Nur! Jetzt!"
+  }
+ ],
+ "t02": [
+  {
+   "datei": "t02_c1.wav",
+   "score": 1.629,
+   "wer": 0.0,
+   "mean": 0.91,
+   "min": 0.87,
+   "sim": 0.976,
+   "dur": 1.7,
+   "hyp": "Hey! Stehen bleiben!"
+  },
+  {
+   "datei": "t02_c0.wav",
+   "score": 1.608,
+   "wer": 0.0,
+   "mean": 0.9,
+   "min": 0.86,
+   "sim": 0.968,
+   "dur": 1.6,
+   "hyp": "Hey! Stehen bleiben!"
+  },
+  {
+   "datei": "t02_c2.wav",
+   "score": 1.589,
+   "wer": 0.0,
+   "mean": 0.89,
+   "min": 0.85,
+   "sim": 0.965,
+   "dur": 1.75,
+   "hyp": "Hey! Stehen bleiben!"
+  }
+ ],
+ "t03": [
+  {
+   "datei": "t03_c0.wav",
+   "score": 1.615,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.82,
+   "sim": 0.97,
+   "dur": 1.43,
+   "hyp": "Da lang! Schnell!"
+  },
+  {
+   "datei": "t03_c1.wav",
+   "score": 1.498,
+   "wer": 0.0,
+   "mean": 0.9,
+   "min": 0.72,
+   "sim": 0.975,
+   "dur": 1.42,
+   "hyp": "Da lang! Schnell!"
+  },
+  {
+   "datei": "t03_c2.wav",
+   "score": 0.773,
+   "wer": 0.0,
+   "mean": 0.69,
+   "min": 0.08,
+   "sim": 0.976,
+   "dur": 1.18,
+   "hyp": "Da lang! Schnell!"
+  }
+ ],
+ "t04": [
+  {
+   "datei": "t04_c1.wav",
+   "score": 1.674,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.87,
+   "sim": 0.97,
+   "dur": 1.02,
+   "hyp": "Er kommt hinterher."
+  },
+  {
+   "datei": "t04_c0.wav",
+   "score": 1.665,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.87,
+   "sim": 0.966,
+   "dur": 0.88,
+   "hyp": "Er kommt hinterher."
+  },
+  {
+   "datei": "t04_c2.wav",
+   "score": 1.661,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.86,
+   "sim": 0.967,
+   "dur": 1.01,
+   "hyp": "Er kommt hinterher."
+  }
+ ],
+ "t05": [
+  {
+   "datei": "t05_c0.wav",
+   "score": 1.434,
+   "wer": 0.0,
+   "mean": 0.87,
+   "min": 0.67,
+   "sim": 0.978,
+   "dur": 1.44,
+   "hyp": "Da rein! Runter!"
+  },
+  {
+   "datei": "t05_c2.wav",
+   "score": 1.422,
+   "wer": 0.0,
+   "mean": 0.87,
+   "min": 0.65,
+   "sim": 0.978,
+   "dur": 1.36,
+   "hyp": "Da rein! Runter!"
+  },
+  {
+   "datei": "t05_c1.wav",
+   "score": 1.362,
+   "wer": 0.0,
+   "mean": 0.85,
+   "min": 0.61,
+   "sim": 0.975,
+   "dur": 1.36,
+   "hyp": "Da rein! Runter!"
+  }
+ ],
+ "t06": [
+  {
+   "datei": "t06_c2.wav",
+   "score": 1.431,
+   "wer": 0.0,
+   "mean": 0.92,
+   "min": 0.6,
+   "sim": 0.982,
+   "dur": 4.12,
+   "hyp": "Sie sind weg. Keine Sorge. Ich weiß, wo Sie hinwollen."
+  },
+  {
+   "datei": "t06_c0.wav",
+   "score": 1.419,
+   "wer": 0.0,
+   "mean": 0.9,
+   "min": 0.6,
+   "sim": 0.982,
+   "dur": 4.14,
+   "hyp": "Sie sind weg. Keine Sorge. Ich weiß, wo Sie hinwollen."
+  },
+  {
+   "datei": "t06_c1.wav",
+   "score": 1.232,
+   "wer": 0.0,
+   "mean": 0.88,
+   "min": 0.4,
+   "sim": 0.982,
+   "dur": 4.21,
+   "hyp": "Sie sind weg. Keine Sorge. Ich weiß, wo Sie hinwollen."
+  }
+ ],
+ "t07": [
+  {
+   "datei": "t07_c0.wav",
+   "score": 1.781,
+   "wer": 0.0,
+   "mean": 0.99,
+   "min": 0.96,
+   "sim": 0.971,
+   "dur": 1.2,
+   "hyp": "Woher weiß er das?"
+  },
+  {
+   "datei": "t07_c2.wav",
+   "score": 1.762,
+   "wer": 0.0,
+   "mean": 0.98,
+   "min": 0.95,
+   "sim": 0.973,
+   "dur": 1.08,
+   "hyp": "Woher weiß er das?"
+  },
+  {
+   "datei": "t07_c1.wav",
+   "score": 1.751,
+   "wer": 0.0,
+   "mean": 0.98,
+   "min": 0.96,
+   "sim": 0.951,
+   "dur": 0.88,
+   "hyp": "Woher weiß er das?"
+  }
+ ],
+ "r8": [
+  {
+   "datei": "r8_c0.wav",
+   "score": 1.564,
+   "wer": 0.0,
+   "mean": 0.89,
+   "min": 0.8,
+   "sim": 0.987,
+   "dur": 5.64,
+   "hyp": "Turnhalle, hintereingang, komm allein, sag Ben nichts."
+  },
+  {
+   "datei": "r8_c2.wav",
+   "score": 1.334,
+   "wer": 0.14,
+   "mean": 0.91,
+   "min": 0.84,
+   "sim": 0.988,
+   "dur": 5.45,
+   "hyp": "Tonhalle. Hintereingang. Komm allein. Sag Ben nichts."
+  },
+  {
+   "datei": "r8_c1.wav",
+   "score": 1.262,
+   "wer": 0.0,
+   "mean": 0.85,
+   "min": 0.47,
+   "sim": 0.99,
+   "dur": 5.83,
+   "hyp": "Turnhalle, Hintereingang, komm allein, sag Ben nichts."
+  }
+ ],
+ "t08": [
+  {
+   "datei": "t08_c2.wav",
+   "score": 1.655,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.86,
+   "sim": 0.976,
+   "dur": 1.76,
+   "hyp": "Was schreibt er? Noah?"
+  },
+  {
+   "datei": "t08_c1.wav",
+   "score": 1.37,
+   "wer": 0.0,
+   "mean": 0.83,
+   "min": 0.64,
+   "sim": 0.973,
+   "dur": 1.67,
+   "hyp": "Was schreibt er? Noah?"
+  },
+  {
+   "datei": "t08_c0.wav",
+   "score": 1.28,
+   "wer": 0.0,
+   "mean": 0.84,
+   "min": 0.51,
+   "sim": 0.981,
+   "dur": 1.92,
+   "hyp": "Was schreibt er? Noah?"
+  }
+ ],
+ "t09": [
+  {
+   "datei": "t09_c1.wav",
+   "score": 1.727,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.92,
+   "sim": 0.98,
+   "dur": 2.08,
+   "hyp": "Nichts. Komm, weiter."
+  },
+  {
+   "datei": "t09_c0.wav",
+   "score": 1.705,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.89,
+   "sim": 0.985,
+   "dur": 2.01,
+   "hyp": "Nichts. Komm, weiter."
+  },
+  {
+   "datei": "t09_c2.wav",
+   "score": 1.68,
+   "wer": 0.0,
+   "mean": 0.93,
+   "min": 0.9,
+   "sim": 0.982,
+   "dur": 1.82,
+   "hyp": "Nichts. Komm weiter."
+  }
+ ],
+ "t10": [
+  {
+   "datei": "t10_c2.wav",
+   "score": 1.693,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.87,
+   "sim": 0.981,
+   "dur": 1.76,
+   "hyp": "Noah, da steht jemand!"
+  },
+  {
+   "datei": "t10_c0.wav",
+   "score": 1.655,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.83,
+   "sim": 0.985,
+   "dur": 1.58,
+   "hyp": "Noah, da steht jemand!"
+  },
+  {
+   "datei": "t10_c1.wav",
+   "score": 1.643,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.83,
+   "sim": 0.976,
+   "dur": 1.36,
+   "hyp": "Noah, da steht jemand!"
+  }
+ ]
+}

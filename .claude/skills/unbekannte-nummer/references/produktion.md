@@ -161,5 +161,10 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
   eine Figur zeitlich trennen.
 - **Übersteuerung am Anfang:** `loudnorm` (dynamisch) übersteuerte bei lautem Start (+1,5 dBTP). Lösung im Schnitt:
   `loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.75:level=0`.
+- Rückblick-Sätze aus früheren Folgen wiederverwenden (Stimme bleibt gleich, keine neue Aussprache-Prüfung nötig),
+  aber **in der Stille vor dem Wort** schneiden, nicht am Whisper-Zeitstempel (der lag 0,2 s zu spät: aus „Raus“
+  wurde „Aus“). Kein Handy-Summen über das erste Wort legen.
+- Teil 3 (`feueralarm-teil3/`): Sets `strasse` (draußen, Figuren stehend) und `turnhalle` (Abend), Gestalt mit Kapuze,
+  Ende mit halber Kopfdrehung (Gesicht bleibt verborgen) als Cliffhanger.
 - Spannung ohne Mehrlänge: jede Szene braucht eine neue Information oder Eskalation (Tür verriegelt, Telefonat
   „Ich hab beide“, Fenster fährt von selbst herunter). Zeilen ohne neue Info streichen.
