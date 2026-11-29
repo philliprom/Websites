@@ -17,8 +17,9 @@ TRIM = os.path.join(CACHE, "trim")
 
 # Pause VOR der Zeile (Sekunden); Standard 0.2
 GAP = {
-    "n01": 1.75,         # Catcher-Text, die Gestalt dreht sich um: Papa
-    "n02": 0.3, "p01": 0.32, "b01": 0.3,
+    "c01": 0.1,          # Noah flüstert den Catcher sofort: „Mein Vater ist tot.“
+    "c02": 0.15,         # „Aber er steht vor mir.“ – die Gestalt dreht sich um: Papa
+    "n02": 0.35, "p01": 0.32, "b01": 0.3,
     "p02": 1.4,          # Scheinwerfer: das blaue Auto biegt in die Einfahrt
     "p03": 1.5,          # rein in die Halle, Tür knallt zu
     "r9": 0.8, "b02": 0.35, "b03": 0.2,

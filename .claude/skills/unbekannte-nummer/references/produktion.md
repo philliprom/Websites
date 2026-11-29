@@ -173,6 +173,9 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
   5 Regeln, 3+ Orte in der Schule, 15+ Einstellungen. Noah liest die Regeln vor (wie in Teil 1), nicht eine andere Stimme.
 - **Beste Momente zum Teilen** sind kleine Tests/Fallen, die der Zuschauer sofort versteht (Teil 4: „Wie hieß unser
   Hund?“ – „Bruno.“ – „Ihr hattet NIE einen Hund.“). Solche Momente gehören ins Titelbild und in die Beschreibung.
+- **Stimme ab der ersten Sekunde.** Ein Catcher nur als Text mit Effekt-Tönen („Schlag, Whoosh, Rascheln“) wirkte stumm
+  und komisch. Noah flüstert den Catcher-Text selbst (`kind="catcher"`: kein zusätzlicher Untertitel, Text-Zeiten kommen
+  aus der Zeitleiste), am Anfang nur leiser Regen, ein einziger Schlag bei der Enthüllung.
 - **Catcher für Fortsetzungen** (ab Teil 4): Teil 2/3 blieben bei ~1.000 Aufrufen stehen, Teil 1 hatte 11.900. In
   `story.py` `CATCHER = [(text, farbe), …]` setzen: großer Text in den ersten 3 s, der ohne Vorwissen funktioniert
   („Mein Vater ist tot.“ / „Aber er steht vor mir.“), dazu den Cliffhanger der letzten Folge sofort auflösen. Jede Aussage

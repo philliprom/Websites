@@ -16,7 +16,8 @@ und ist nie online gegangen. Diese Fassung folgt wieder dem Rezept von Teil 1.
 
 ## Geschichte (80 s inkl. 4 s Endkarte)
 
-1. **Catcher:** „Mein Vater ist tot.“ / „Aber er steht vor mir.“ – die Gestalt dreht sich um: Papa. „Ich hab gesagt: ALLEIN.“
+1. **Catcher (mit Stimme ab Sekunde 0):** Noah flüstert „Mein Vater ist tot.“ … „Aber er steht vor mir.“ – synchron zum
+   großen Text; beim zweiten Satz dreht sich die Gestalt um: Papa. „Du… du lebst noch?!“ – „Ich hab gesagt: ALLEIN.“
 2. Das blaue Auto biegt in die Einfahrt: „Sie haben uns gefunden. Rein da!“ – Flucht in die **dunkle Turnhalle**
    (Notlicht, Alarm hallt, Regen aufs Dach), Papa verbarrikadiert die Tür, der Fahrer hämmert von außen.
 3. **Regel 9** (Noah liest vor, wie in Teil 1): „Das ist NICHT dein Vater. Bleib weg von ihm.“ – Ben: „Ich hab's dir doch gesagt!“
@@ -44,9 +45,16 @@ ersten Fassung übernommen, 19 Zeilen neu. Umformuliert: Regel 13 („nicht dein
 
 ## Prüfung (fertiges Video)
 
-- 1080×1920, 80,0 s, −14,7 LUFS, Spitze −2,3 dBTP
-- Aussprache im Endmix: 24 von 24 Zeilen richtig (3 Abweichungen nur Ziffern statt Zahlwort: „Regel 11“ statt „Regel elf“)
-- Stimme überall ≥ 12 dB über Hintergrund (knappste Zeile p07 mit 12,3 dB)
+- 1080×1920, 80,4 s, −14,3 LUFS, Spitze −2,2 dBTP
+- Aussprache im Endmix: 25 von 25 Zeilen richtig (3 Abweichungen nur Ziffern statt Zahlwort: „Regel 11“ statt „Regel elf“)
+- Stimme überall ≥ 12 dB über Hintergrund (knappste Zeile b06 mit 12,6 dB); in den ersten 2,5 s liegt der Hintergrund
+  ~15 dB unter Noahs Stimme
+- Stimmen-Check aller Zeilen: kein abgeschnittener Anfang/Ende, Tempo 2–4,5 Silben/s, Tonlage je Figur stabil
+  (Papa 81–92 Hz, Ben 211–318 Hz, Noah 114–177 Hz, Lina 262–310 Hz)
+
+Rückmeldung zur ersten Abgabe: „am Anfang keine Stimme und komische Sounds“ – die ersten 1,75 s waren nur Schlag,
+Rausch-Whoosh, zweiter Schlag, Rascheln, Lampenbrummen und Herzschlag. Jetzt: Stimme ab 0,1 s, nur Regen leise und
+ein tiefer Schlag bei der Enthüllung.
 
 ## Ausgabe
 

@@ -112,7 +112,11 @@ for l in TL["lines"]:
         target = -19.0
     if l["kind"] == "regel":
         target = -21.5
-    if l["id"] in ("n01", "n02", "n03", "n04"):   # Noah flüstert, muss trotzdem klar sein
+    if l["id"] in ("c01", "c02"):                 # Catcher: Noahs Flüstern, nah und klar
+        target = -19.0
+    if l["id"] == "b06":                          # Bens Flüstern im Geräteraum, sonst zu leise
+        target = -20.5
+    if l["id"] in ("n02", "n03", "n04"):          # Noah flüstert, muss trotzdem klar sein
         target = -18.5 if l["id"] == "n02" else -20.0
     if l["id"] in ("p02", "b05"):          # Rufe
         target = -18.0
@@ -185,7 +189,7 @@ drinnen = mask(t_halle, D + 1, 0.05)
 put(bed, regen * 0.7 * draussen, 0)
 put(bed, reverb(bp(regen, None, 1800), "halle", 0.4) * 0.6 * drinnen, 0)          # Regen trommelt aufs Hallendach
 put(bed, (bp(rs.randn(n), 60, 900) * 0.045 + bp(rs.randn(n), 900, 4000) * 0.008) * 0.25 * draussen, 0)
-brumm = (np.sin(2 * np.pi * 100 * t) * 0.6 + np.sin(2 * np.pi * 200 * t) * 0.25 + bp(rs.randn(n), 2000, 6000) * 0.1) * 0.012
+brumm = (np.sin(2 * np.pi * 100 * t) * 0.6 + np.sin(2 * np.pi * 200 * t) * 0.25) * 0.004   # Lampe, kaum hörbar
 put(bed, brumm * draussen, 0, 1, 0.1)
 # Feueralarm der Schule: draußen fern, in der Halle hallend
 alarm = bell(D + 0.6)[:n]
@@ -396,8 +400,6 @@ for ev in TL["events"]:
     if ev["kind"] == "buzz":
         put(fx, buzz(), ev["t"], 0.8)
         put(fx, ping(), ev["t"] + 0.3, 0.55)
-# Catcher: die Gestalt dreht sich um (Stoff raschelt)
-put(fx, bp(rs.randn(int(0.5 * SR)), 300, 3000) * env(int(0.5 * SR), 0.15, 0.2) * 0.12, 0.35, 1, 0.2)
 # Auto: Bremsen, Scheinwerfer-Klack; Rennen zur Tür
 put(fx, bp(rs.randn(int(0.8 * SR)), 2500, 6000) * env(int(0.8 * SR), 0.2, 0.3) * 0.035, tb - 0.6, 1, -0.5)
 put(fx, click(0.04, 800, 5000, 90) * 0.5, ta + 0.1, 1, -0.5)
@@ -455,9 +457,7 @@ put(mus, drone * lvl, 0)
 high = pad([440.0, 466.2], D + 0.6, 1.0)[:n]
 put(mus, bp(high, 300, 3000) * 0.02 * (mask(0, t_halle, 0.4) + mask(S("r10"), D + 1, 0.8)), 0)
 # Akzente
-put(mus, hit(0.85, 2.0), 0.0)                        # Catcher
-put(mus, riser(0.9, 0.3), 0.35)
-put(mus, hit(0.8, 1.1), 1.25)                        # Gesicht ist zu sehen
+put(mus, hit(0.75, 2.2), E("c02") + 0.05)            # ein tiefer Schlag: man sieht Papas Gesicht
 put(mus, hit(0.55), S("p01") + 0.05)
 put(mus, hit(0.7), ta + 0.15)                        # Scheinwerfer
 put(mus, hit(0.6), S("r9") + 0.05)
@@ -469,7 +469,7 @@ put(mus, hit(0.6), S("s01") + 0.05)
 put(mus, hit(0.55), S("r12") + 0.05)
 put(mus, hit(0.6), S("l01") + 0.02)                  # Lina!
 put(mus, hit(0.7, 2.0), E("r13") + 0.03)
-heart(0.2, endk, 84, 130, pause=[(S("n01") - 0.2, E("n01") + 0.2), (S("n04") - 0.2, E("p05") + 0.2)])
+heart(E("c02") + 0.3, endk, 84, 130, pause=[(S("n04") - 0.2, E("p05") + 0.2)])
 put(mus, riser(1.4, 0.35), endk - 1.4)
 put(mus, hit(1.1, 3.5), endk)
 

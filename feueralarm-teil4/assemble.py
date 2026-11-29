@@ -105,7 +105,7 @@ def render_sub(text, red_words, size=54, maxw=860):
 
 SUBS = []
 for l in TL["lines"]:
-    if l["kind"] == "regel":
+    if l["kind"] in ("regel", "catcher"):   # Catcher-Sätze stehen schon groß im Bild
         continue
     for a, b, txt in chunks(l):
         SUBS.append(dict(t0=a - 0.05, t1=b + 0.12, img=render_sub(txt, l.get("rot", []))))
@@ -358,9 +358,14 @@ def catcher_text(text, col, size=88, maxw=1000):
 
 
 CATCH = [catcher_text(t, c) for t, c in CATCHER]
-CATCH_T = [(0.05, 2.95), (1.3, 2.95)]     # Zeile 1 sofort, Zeile 2 kommt dazu
+_LN = {l["id"]: l for l in TL["lines"]}
+if "c01" in _LN:   # Text erscheint genau, wenn Noah ihn flüstert, und bleibt bis kurz nach dem zweiten Satz
+    _ende = _LN["c02"]["end"] + 0.45
+    CATCH_T = [(max(0.0, _LN["c01"]["start"] - 0.08), _ende), (_LN["c02"]["start"] - 0.08, _ende)]
+else:
+    CATCH_T = [(0.05, 2.95), (1.3, 2.95)]
 CATCH_Y = [320, 432]       # über Papas Kopf, jede Aussage in einer Zeile (88 px)
-INTRO_T = (3.0, 5.0)   # Teil 4: erst nach dem Catcher
+INTRO_T = (CATCH_T[0][1] + 0.1, CATCH_T[0][1] + 2.1)   # erst nach dem Catcher
 INTRO_Y = 700   # unter dem Banner von Regel 7
 
 

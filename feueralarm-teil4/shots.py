@@ -51,12 +51,13 @@ def basis(c):
 @shot("01_catcher", "turnhalle", lambda c: 0.0)
 def s01(c):
     g, ben = basis(c)
-    g.place(GESTALT, heading(GESTALT, (0.2, 0.5, 0)))   # Rücken zu uns (Ende Teil 3) … dreht sich ganz um: Papa
+    g.place(GESTALT, heading(GESTALT, (0.2, 0.5, 0)))   # Rücken zu uns (Ende Teil 3) … dreht sich bei „Aber er steht …“ um
     g.look(c.t0, (0.0, 0.5, 1.6), 0.01)
-    g.move(0.35, 1.35, GESTALT, walk=False, rot=heading(GESTALT, (NOAH.x, NOAH.y, 0)))
-    g.look(0.45, "cam", 0.8)
+    t_dreh = c.S("c02") - 0.35
+    g.move(t_dreh, t_dreh + 1.0, GESTALT, walk=False, rot=heading(GESTALT, (NOAH.x, NOAH.y, 0)))
+    g.look(t_dreh + 0.1, "cam", 0.8)
     c.pov.at(c.t0, pos=Vector((-1.0, -4.7, 1.52)), target=PAPA_KOPF + Vector((0, 0, -0.3)), dur=0.01, lens=40)
-    c.pov.at(c.t0 + 0.1, pos=NOAH, target=PAPA_KOPF + Vector((0, 0, -0.12)), dur=2.6, lens=52)
+    c.pov.at(c.t0 + 0.1, pos=NOAH, target=PAPA_KOPF + Vector((0, 0, -0.12)), dur=c.t1 - c.t0 - 0.1, lens=52)
     c.pov.shake = 0.9
 
 

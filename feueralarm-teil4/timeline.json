@@ -1,22 +1,73 @@
 {
  "lines": [
   {
-   "id": "n01",
+   "id": "c01",
    "who": "noah",
-   "kind": "zeile",
-   "start": 1.75,
-   "end": 2.19,
-   "dur": 0.44,
-   "sub": "Papa…?",
-   "rot": [
-    "Papa"
-   ],
+   "kind": "catcher",
+   "start": 0.1,
+   "end": 1.205,
+   "dur": 1.105,
+   "sub": "Mein Vater ist tot.",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Mein"
+    ],
+    [
+     0.28,
+     0.58,
+     "Vater"
+    ],
+    [
+     0.58,
+     0.9,
+     "ist"
+    ],
+    [
+     0.9,
+     1.08,
+     "tot."
+    ]
+   ]
+  },
+  {
+   "id": "c02",
+   "who": "noah",
+   "kind": "catcher",
+   "start": 1.355,
+   "end": 2.555,
+   "dur": 1.2,
+   "sub": "Aber er steht vor mir.",
+   "rot": [],
    "n": null,
    "words": [
     [
      0.0,
      0.3,
-     "Papa?"
+     "Aber"
+    ],
+    [
+     0.3,
+     0.5,
+     "er"
+    ],
+    [
+     0.5,
+     0.72,
+     "steht"
+    ],
+    [
+     0.72,
+     0.96,
+     "vor"
+    ],
+    [
+     0.96,
+     1.14,
+     "mir."
     ]
    ]
   },
@@ -24,8 +75,8 @@
    "id": "n02",
    "who": "noah",
    "kind": "zeile",
-   "start": 2.49,
-   "end": 3.25,
+   "start": 2.905,
+   "end": 3.665,
    "dur": 0.76,
    "sub": "Du… du lebst noch?!",
    "rot": [
@@ -54,8 +105,8 @@
    "id": "p01",
    "who": "papa",
    "kind": "zeile",
-   "start": 3.57,
-   "end": 5.596,
+   "start": 3.985,
+   "end": 6.011,
    "dur": 2.026,
    "sub": "Noah. Ich hab gesagt: ALLEIN.",
    "rot": [
@@ -94,8 +145,8 @@
    "id": "b01",
    "who": "ben",
    "kind": "zeile",
-   "start": 5.896,
-   "end": 8.837,
+   "start": 6.311,
+   "end": 9.252,
    "dur": 2.941,
    "sub": "Noah… dein Vater ist tot. Das ist er nicht!",
    "rot": [
@@ -154,8 +205,8 @@
    "id": "p02",
    "who": "papa",
    "kind": "zeile",
-   "start": 10.237,
-   "end": 13.419,
+   "start": 10.652,
+   "end": 13.834,
    "dur": 3.182,
    "sub": "Sie haben uns gefunden. Rein da! Schnell!",
    "rot": [
@@ -204,8 +255,8 @@
    "id": "p03",
    "who": "papa",
    "kind": "zeile",
-   "start": 14.919,
-   "end": 17.578,
+   "start": 15.334,
+   "end": 17.993,
    "dur": 2.659,
    "sub": "Hier drin sind wir sicher. Für ein paar Minuten.",
    "rot": [],
@@ -262,8 +313,8 @@
    "id": "r9",
    "who": "noah",
    "kind": "regel",
-   "start": 18.378,
-   "end": 22.38,
+   "start": 18.793,
+   "end": 22.794,
    "dur": 4.001,
    "sub": "Das ist NICHT dein Vater. Bleib weg von ihm.",
    "rot": [
@@ -332,8 +383,8 @@
    "id": "b02",
    "who": "ben",
    "kind": "zeile",
-   "start": 22.73,
-   "end": 24.25,
+   "start": 23.144,
+   "end": 24.664,
    "dur": 1.52,
    "sub": "Was steht da? Zeig her.",
    "rot": [],
@@ -370,8 +421,8 @@
    "id": "b03",
    "who": "ben",
    "kind": "zeile",
-   "start": 24.45,
-   "end": 26.926,
+   "start": 24.864,
+   "end": 27.34,
    "dur": 2.476,
    "sub": "Nicht dein Vater?! Ich hab's dir doch gesagt!",
    "rot": [
@@ -425,8 +476,8 @@
    "id": "p04",
    "who": "papa",
    "kind": "zeile",
-   "start": 27.326,
-   "end": 30.046,
+   "start": 27.74,
+   "end": 30.461,
    "dur": 2.72,
    "sub": "Wer schreibt dir da, Noah? Gib mir dein Handy.",
    "rot": [
@@ -485,8 +536,8 @@
    "id": "n03",
    "who": "noah",
    "kind": "zeile",
-   "start": 30.296,
-   "end": 32.573,
+   "start": 30.711,
+   "end": 32.988,
    "dur": 2.277,
    "sub": "Gleich. Ich muss erst was wissen.",
    "rot": [],
@@ -528,8 +579,8 @@
    "id": "r10",
    "who": "noah",
    "kind": "regel",
-   "start": 33.373,
-   "end": 36.152,
+   "start": 33.788,
+   "end": 36.567,
    "dur": 2.779,
    "sub": "Frag ihn nach eurem Hund.",
    "rot": [
@@ -578,8 +629,8 @@
    "id": "n04",
    "who": "noah",
    "kind": "zeile",
-   "start": 36.552,
-   "end": 38.437,
+   "start": 36.967,
+   "end": 38.852,
    "dur": 1.886,
    "sub": "Papa… wie hieß unser Hund?",
    "rot": [
@@ -618,8 +669,8 @@
    "id": "p05",
    "who": "papa",
    "kind": "zeile",
-   "start": 38.787,
-   "end": 40.694,
+   "start": 39.202,
+   "end": 41.109,
    "dur": 1.907,
    "sub": "Bruno. Warum fragst du?",
    "rot": [
@@ -653,8 +704,8 @@
    "id": "r11",
    "who": "noah",
    "kind": "regel",
-   "start": 41.494,
-   "end": 44.79,
+   "start": 41.909,
+   "end": 45.204,
    "dur": 3.295,
    "sub": "Ihr hattet NIE einen Hund. LAUF.",
    "rot": [
@@ -708,8 +759,8 @@
    "id": "p06",
    "who": "papa",
    "kind": "zeile",
-   "start": 45.24,
-   "end": 47.278,
+   "start": 45.654,
+   "end": 47.693,
    "dur": 2.039,
    "sub": "Schade. Du warst fast so weit.",
    "rot": [
@@ -753,8 +804,8 @@
    "id": "b05",
    "who": "ben",
    "kind": "zeile",
-   "start": 47.428,
-   "end": 48.628,
+   "start": 47.843,
+   "end": 49.043,
    "dur": 1.2,
    "sub": "Lauf! Lauf!",
    "rot": [
@@ -778,8 +829,8 @@
    "id": "s01",
    "who": "sander",
    "kind": "zeile",
-   "start": 49.628,
-   "end": 54.026,
+   "start": 50.043,
+   "end": 54.441,
    "dur": 4.398,
    "sub": "Noah. Alle Türen sind abgeschlossen. Du kommst hier nicht raus.",
    "rot": [
@@ -843,8 +894,8 @@
    "id": "r12",
    "who": "noah",
    "kind": "regel",
-   "start": 54.626,
-   "end": 58.673,
+   "start": 55.041,
+   "end": 59.088,
    "dur": 4.047,
    "sub": "Geräteraum. Unter die Matten. Kein Laut.",
    "rot": [
@@ -898,8 +949,8 @@
    "id": "p07",
    "who": "papa",
    "kind": "zeile",
-   "start": 60.073,
-   "end": 62.883,
+   "start": 60.488,
+   "end": 63.298,
    "dur": 2.81,
    "sub": "Noah… komm raus. Papa ist doch da.",
    "rot": [
@@ -948,8 +999,8 @@
    "id": "l01",
    "who": "lina",
    "kind": "zeile",
-   "start": 63.383,
-   "end": 65.107,
+   "start": 63.798,
+   "end": 65.521,
    "dur": 1.724,
    "sub": "Psst! Nicht bewegen.",
    "rot": [],
@@ -976,8 +1027,8 @@
    "id": "b06",
    "who": "ben",
    "kind": "zeile",
-   "start": 65.357,
-   "end": 67.209,
+   "start": 65.771,
+   "end": 67.624,
    "dur": 1.853,
    "sub": "Lina?! Was machst du hier?",
    "rot": [
@@ -1016,8 +1067,8 @@
    "id": "l02",
    "who": "lina",
    "kind": "zeile",
-   "start": 67.509,
-   "end": 70.868,
+   "start": 67.924,
+   "end": 71.283,
    "dur": 3.359,
    "sub": "Gib mir dein Handy, Noah. Sonst findet er uns.",
    "rot": [
@@ -1076,8 +1127,8 @@
    "id": "r13",
    "who": "noah",
    "kind": "regel",
-   "start": 71.298,
-   "end": 74.433,
+   "start": 71.713,
+   "end": 74.848,
    "dur": 3.135,
    "sub": "Gib Lina auf KEINEN Fall dein Handy.",
    "rot": [
@@ -1140,34 +1191,34 @@
   },
   {
    "kind": "buzz",
-   "t": 17.678,
+   "t": 18.093,
    "regel": 9
   },
   {
    "kind": "buzz",
-   "t": 32.673,
+   "t": 33.088,
    "regel": 10
   },
   {
    "kind": "buzz",
-   "t": 40.794,
+   "t": 41.209,
    "regel": 11
   },
   {
    "kind": "buzz",
-   "t": 54.126,
+   "t": 54.541,
    "regel": 12
   },
   {
    "kind": "buzz",
-   "t": 70.968,
+   "t": 71.383,
    "regel": 13
   },
   {
    "kind": "endkarte",
-   "t": 76.033
+   "t": 76.448
   }
  ],
- "total": 80.033,
+ "total": 80.448,
  "sr": 24000
 }

@@ -732,5 +732,89 @@
    "dur": 3.54,
    "hyp": "Regel 13. Gib Lina auf keinen Fall dein Handy."
   }
+ ],
+ "c01": [
+  {
+   "datei": "c01_c0.wav",
+   "score": 1.703,
+   "wer": 0.0,
+   "mean": 0.97,
+   "min": 0.89,
+   "sim": 0.973,
+   "dur": 1.1,
+   "hyp": "Mein Vater ist tot."
+  },
+  {
+   "datei": "c01_c1.wav",
+   "score": 1.687,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.87,
+   "sim": 0.977,
+   "dur": 1.1,
+   "hyp": "Mein Vater ist tot."
+  },
+  {
+   "datei": "c01_c3.wav",
+   "score": 1.682,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.87,
+   "sim": 0.972,
+   "dur": 1.04,
+   "hyp": "Mein Vater ist tot."
+  },
+  {
+   "datei": "c01_c2.wav",
+   "score": 1.681,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.87,
+   "sim": 0.972,
+   "dur": 1.02,
+   "hyp": "Mein Vater ist tot."
+  }
+ ],
+ "c02": [
+  {
+   "datei": "c02_c0.wav",
+   "score": 1.567,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.75,
+   "sim": 0.975,
+   "dur": 1.2,
+   "hyp": "Aber er steht vor mir."
+  },
+  {
+   "datei": "c02_c3.wav",
+   "score": 1.565,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.75,
+   "sim": 0.973,
+   "dur": 1.18,
+   "hyp": "Aber er steht vor mir."
+  },
+  {
+   "datei": "c02_c1.wav",
+   "score": 1.557,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.73,
+   "sim": 0.978,
+   "dur": 1.24,
+   "hyp": "Aber er steht vor mir."
+  },
+  {
+   "datei": "c02_c2.wav",
+   "score": 1.534,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.72,
+   "sim": 0.97,
+   "dur": 1.12,
+   "hyp": "Aber er steht vor mir."
+  }
  ]
 }

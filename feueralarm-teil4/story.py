@@ -29,9 +29,11 @@ VOICES = {
 REGEL_EMO = "He reads a text message quietly to himself, tense and hushed."
 
 LINES = [
-    # Hinter der Turnhalle (Catcher)
-    dict(id="n01", who="noah", sub="Papa…?", say="Papa?", rot=["Papa"],
-         emo="He whispers, stunned, his voice breaking."),
+    # Hinter der Turnhalle (Catcher): Noah flüstert den Catcher-Text selbst – Stimme ab der ersten Sekunde
+    dict(id="c01", who="noah", kind="catcher", sub="Mein Vater ist tot.", rot=[],
+         emo="He whispers to himself in shock, slowly, his voice trembling."),
+    dict(id="c02", who="noah", kind="catcher", sub="Aber er steht vor mir.", rot=[],
+         emo="He whispers in disbelief, almost breaking."),
     dict(id="n02", who="noah", sub="Du… du lebst noch?!", say="Du lebst noch?", rot=["lebst"],
          emo="He whispers in disbelief, close to tears."),
     dict(id="p01", who="papa", sub="Noah. Ich hab gesagt: ALLEIN.", say="Noah. Ich hab gesagt, allein.", rot=["ALLEIN"],
