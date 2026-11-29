@@ -166,5 +166,12 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
   wurde „Aus“). Kein Handy-Summen über das erste Wort legen.
 - Teil 3 (`feueralarm-teil3/`): Sets `strasse` (draußen, Figuren stehend) und `turnhalle` (Abend), Gestalt mit Kapuze,
   Ende mit halber Kopfdrehung (Gesicht bleibt verborgen) als Cliffhanger.
+- **Catcher für Fortsetzungen** (ab Teil 4): Teil 2/3 blieben bei ~1.000 Aufrufen stehen, Teil 1 hatte 11.900. In
+  `story.py` `CATCHER = [(text, farbe), …]` setzen: großer Text in den ersten 3 s, der ohne Vorwissen funktioniert
+  („Mein Vater ist tot.“ / „Aber er steht vor mir.“), dazu den Cliffhanger der letzten Folge sofort auflösen. Jede Aussage
+  in **eine** Zeile (88 px, Breite vorher messen), „Ihr habt gewählt“ erst danach. Umsetzung: `feueralarm-teil4/assemble.py`.
+- Kurze Wörter in Rufen sind riskant: „Noah! JETZT!“ wurde zu „Nur… jetzt“, „Du lebst?!“ im Mix zu „liebst“. Lieber
+  etwas längere, eindeutige Sätze („Komm jetzt, Noah! SCHNELL!“, „Du lebst noch?!“). Wird eine Zeile länger, die Pause
+  danach (`GAP`) um genau die Differenz kürzen: dann bleiben die gerenderten Bilder synchron.
 - Spannung ohne Mehrlänge: jede Szene braucht eine neue Information oder Eskalation (Tür verriegelt, Telefonat
   „Ich hab beide“, Fenster fährt von selbst herunter). Zeilen ohne neue Info streichen.

@@ -1,0 +1,278 @@
+{
+ "n02": [
+  {
+   "datei": "n02_c1.wav",
+   "score": 1.74,
+   "wer": 0.0,
+   "mean": 0.97,
+   "min": 0.94,
+   "sim": 0.969,
+   "dur": 0.76,
+   "hyp": "Du lebst noch?"
+  },
+  {
+   "datei": "n02_c2.wav",
+   "score": 1.711,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.91,
+   "sim": 0.973,
+   "dur": 0.75,
+   "hyp": "Du lebst noch?"
+  },
+  {
+   "datei": "n02_c0.wav",
+   "score": 1.708,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.92,
+   "sim": 0.963,
+   "dur": 0.72,
+   "hyp": "Du lebst noch?"
+  },
+  {
+   "datei": "n02_c3.wav",
+   "score": 1.644,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.87,
+   "sim": 0.964,
+   "dur": 0.82,
+   "hyp": "Du lebst noch?"
+  }
+ ],
+ "p01": [
+  {
+   "datei": "p01_c1.wav",
+   "score": 1.583,
+   "wer": 0.0,
+   "mean": 0.87,
+   "min": 0.84,
+   "sim": 0.987,
+   "dur": 2.7,
+   "hyp": "Noah, ich hab gesagt allein."
+  },
+  {
+   "datei": "p01_c0.wav",
+   "score": 1.507,
+   "wer": 0.0,
+   "mean": 0.85,
+   "min": 0.79,
+   "sim": 0.983,
+   "dur": 2.53,
+   "hyp": "Noah, ich hab gesagt allein."
+  },
+  {
+   "datei": "p01_c2.wav",
+   "score": 1.438,
+   "wer": 0.0,
+   "mean": 0.82,
+   "min": 0.72,
+   "sim": 0.986,
+   "dur": 2.38,
+   "hyp": "Noah, ich hab gesagt allein."
+  }
+ ],
+ "b01": [
+  {
+   "datei": "b01_c0.wav",
+   "score": 1.697,
+   "wer": 0.0,
+   "mean": 0.97,
+   "min": 0.86,
+   "sim": 0.989,
+   "dur": 2.94,
+   "hyp": "Noah, dein Vater ist tot. Das ist er nicht."
+  },
+  {
+   "datei": "b01_c1.wav",
+   "score": 1.682,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.85,
+   "sim": 0.989,
+   "dur": 2.8,
+   "hyp": "Noah, dein Vater ist tot. Das ist er nicht."
+  },
+  {
+   "datei": "b01_c2.wav",
+   "score": 1.681,
+   "wer": 0.0,
+   "mean": 0.97,
+   "min": 0.84,
+   "sim": 0.99,
+   "dur": 3.68,
+   "hyp": "Noah, dein Vater ist tot. Das ist er nicht."
+  }
+ ],
+ "p02": [
+  {
+   "datei": "p02_c1.wav",
+   "score": 1.617,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.8,
+   "sim": 0.988,
+   "dur": 3.99,
+   "hyp": "Er gehört zu Sander. Komm mit mir, schnell."
+  },
+  {
+   "datei": "p02_c0.wav",
+   "score": 1.592,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.76,
+   "sim": 0.988,
+   "dur": 4.47,
+   "hyp": "Er gehört zu Sander. Komm mit mir. Schnell."
+  },
+  {
+   "datei": "p02_c2.wav",
+   "score": 1.445,
+   "wer": 0.0,
+   "mean": 0.91,
+   "min": 0.62,
+   "sim": 0.989,
+   "dur": 4.13,
+   "hyp": "Er gehört zu Sander. Komm mit mir. Schnell."
+  }
+ ],
+ "r9": [
+  {
+   "datei": "r9_c2.wav",
+   "score": 1.704,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.89,
+   "sim": 0.987,
+   "dur": 2.7,
+   "hyp": "Das ist nicht dein Vater. Lauf."
+  },
+  {
+   "datei": "r9_c1.wav",
+   "score": 1.615,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.8,
+   "sim": 0.987,
+   "dur": 2.66,
+   "hyp": "Das ist nicht dein Vater. Lauf."
+  },
+  {
+   "datei": "r9_c0.wav",
+   "score": 1.552,
+   "wer": 0.0,
+   "mean": 0.92,
+   "min": 0.74,
+   "sim": 0.985,
+   "dur": 2.22,
+   "hyp": "Das ist nicht dein Vater, lauf."
+  }
+ ],
+ "n03": [
+  {
+   "datei": "n03_c1.wav",
+   "score": 1.717,
+   "wer": 0.0,
+   "mean": 0.97,
+   "min": 0.91,
+   "sim": 0.973,
+   "dur": 1.04,
+   "hyp": "Wer schreibt mir dann?"
+  },
+  {
+   "datei": "n03_c2.wav",
+   "score": 1.613,
+   "wer": 0.0,
+   "mean": 0.98,
+   "min": 0.95,
+   "sim": 0.972,
+   "dur": 0.89,
+   "hyp": "Wer schreibt mir dann?"
+  },
+  {
+   "datei": "n03_c0.wav",
+   "score": 1.525,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.86,
+   "sim": 0.979,
+   "dur": 0.99,
+   "hyp": "Wer schreibt mir dann?"
+  }
+ ],
+ "p03": [
+  {
+   "datei": "p03_c1.wav",
+   "score": 1.671,
+   "wer": 0.0,
+   "mean": 0.93,
+   "min": 0.88,
+   "sim": 0.985,
+   "dur": 1.9,
+   "hyp": "Komm jetzt, Noah. Schnell."
+  },
+  {
+   "datei": "p03_c2.wav",
+   "score": 1.668,
+   "wer": 0.0,
+   "mean": 0.93,
+   "min": 0.88,
+   "sim": 0.987,
+   "dur": 2.14,
+   "hyp": "Komm jetzt, Noah. Schnell."
+  },
+  {
+   "datei": "p03_c0.wav",
+   "score": 1.308,
+   "wer": 0.0,
+   "mean": 0.83,
+   "min": 0.56,
+   "sim": 0.987,
+   "dur": 1.92,
+   "hyp": "Komm jetzt Noah, schnell!"
+  },
+  {
+   "datei": "p03_c3.wav",
+   "score": 1.214,
+   "wer": 0.0,
+   "mean": 0.79,
+   "min": 0.48,
+   "sim": 0.987,
+   "dur": 2.22,
+   "hyp": "Komm jetzt Noah, schnell!"
+  }
+ ],
+ "b02": [
+  {
+   "datei": "b02_c1.wav",
+   "score": 1.698,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.94,
+   "sim": 0.948,
+   "dur": 1.2,
+   "hyp": "Lauf! Lauf!"
+  },
+  {
+   "datei": "b02_c0.wav",
+   "score": 1.676,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.91,
+   "sim": 0.961,
+   "dur": 1.11,
+   "hyp": "Lauf! Lauf!"
+  },
+  {
+   "datei": "b02_c2.wav",
+   "score": 1.63,
+   "wer": 0.0,
+   "mean": 0.92,
+   "min": 0.89,
+   "sim": 0.948,
+   "dur": 1.28,
+   "hyp": "Lauf! Lauf!"
+  }
+ ]
+}

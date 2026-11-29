@@ -1,0 +1,366 @@
+{
+ "lines": [
+  {
+   "id": "n01",
+   "who": "noah",
+   "kind": "zeile",
+   "start": 1.75,
+   "end": 2.19,
+   "dur": 0.44,
+   "sub": "Papa…?",
+   "rot": [
+    "Papa"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Papa?"
+    ]
+   ]
+  },
+  {
+   "id": "n02",
+   "who": "noah",
+   "kind": "zeile",
+   "start": 2.49,
+   "end": 3.25,
+   "dur": 0.76,
+   "sub": "Du… du lebst noch?!",
+   "rot": [
+    "lebst"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Du"
+    ],
+    [
+     0.2,
+     0.42,
+     "lebst"
+    ],
+    [
+     0.42,
+     0.62,
+     "noch?"
+    ]
+   ]
+  },
+  {
+   "id": "p01",
+   "who": "papa",
+   "kind": "zeile",
+   "start": 3.57,
+   "end": 5.596,
+   "dur": 2.026,
+   "sub": "Noah. Ich hab gesagt: ALLEIN.",
+   "rot": [
+    "ALLEIN"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Noah,"
+    ],
+    [
+     1.0,
+     1.06,
+     "ich"
+    ],
+    [
+     1.06,
+     1.28,
+     "hab"
+    ],
+    [
+     1.28,
+     1.6,
+     "gesagt"
+    ],
+    [
+     1.6,
+     1.94,
+     "allein."
+    ]
+   ]
+  },
+  {
+   "id": "b01",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 5.896,
+   "end": 8.837,
+   "dur": 2.941,
+   "sub": "Noah… dein Vater ist tot. Das ist er nicht!",
+   "rot": [
+    "tot"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Noah,"
+    ],
+    [
+     0.88,
+     1.0,
+     "dein"
+    ],
+    [
+     1.0,
+     1.34,
+     "Vater"
+    ],
+    [
+     1.34,
+     1.66,
+     "ist"
+    ],
+    [
+     1.66,
+     1.86,
+     "tot."
+    ],
+    [
+     2.22,
+     2.4,
+     "Das"
+    ],
+    [
+     2.4,
+     2.62,
+     "ist"
+    ],
+    [
+     2.62,
+     2.74,
+     "er"
+    ],
+    [
+     2.74,
+     2.92,
+     "nicht."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "papa",
+   "kind": "zeile",
+   "start": 9.187,
+   "end": 12.814,
+   "dur": 3.626,
+   "sub": "Er gehört zu Sander. Komm mit mir. Schnell.",
+   "rot": [
+    "Sander"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Er"
+    ],
+    [
+     0.24,
+     0.46,
+     "gehört"
+    ],
+    [
+     0.46,
+     0.74,
+     "zu"
+    ],
+    [
+     0.74,
+     1.36,
+     "Sander."
+    ],
+    [
+     2.04,
+     2.2,
+     "Komm"
+    ],
+    [
+     2.2,
+     2.42,
+     "mit"
+    ],
+    [
+     2.42,
+     2.98,
+     "mir,"
+    ],
+    [
+     3.42,
+     3.52,
+     "schnell."
+    ]
+   ]
+  },
+  {
+   "id": "r9",
+   "who": "papa",
+   "kind": "regel",
+   "start": 13.614,
+   "end": 15.8,
+   "dur": 2.187,
+   "sub": "Das ist NICHT dein Vater. LAUF.",
+   "rot": [
+    "NICHT"
+   ],
+   "n": 9,
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Das"
+    ],
+    [
+     0.22,
+     0.46,
+     "ist"
+    ],
+    [
+     0.46,
+     0.64,
+     "nicht"
+    ],
+    [
+     0.64,
+     0.78,
+     "dein"
+    ],
+    [
+     0.78,
+     1.26,
+     "Vater,"
+    ],
+    [
+     1.84,
+     2.1,
+     "lauf!"
+    ]
+   ]
+  },
+  {
+   "id": "n03",
+   "who": "noah",
+   "kind": "zeile",
+   "start": 16.25,
+   "end": 17.295,
+   "dur": 1.044,
+   "sub": "Wer… schreibt mir dann?",
+   "rot": [
+    "Wer"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Wer"
+    ],
+    [
+     0.3,
+     0.66,
+     "schreibt"
+    ],
+    [
+     0.66,
+     0.84,
+     "mir"
+    ],
+    [
+     0.84,
+     0.98,
+     "dann?"
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "papa",
+   "kind": "zeile",
+   "start": 18.895,
+   "end": 20.74,
+   "dur": 1.846,
+   "sub": "Komm jetzt, Noah! SCHNELL!",
+   "rot": [
+    "SCHNELL"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Komm"
+    ],
+    [
+     0.26,
+     0.56,
+     "jetzt"
+    ],
+    [
+     0.56,
+     1.16,
+     "Noah,"
+    ],
+    [
+     1.6,
+     1.72,
+     "schnell!"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 20.89,
+   "end": 22.09,
+   "dur": 1.2,
+   "sub": "Lauf! Lauf!",
+   "rot": [
+    "Lauf"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.5,
+     "Lauf!"
+    ],
+    [
+     0.76,
+     1.18,
+     "Lauf!"
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "alarm_start",
+   "t": 0.0
+  },
+  {
+   "kind": "buzz",
+   "t": 12.914,
+   "regel": 9
+  },
+  {
+   "kind": "endkarte",
+   "t": 23.09
+  }
+ ],
+ "total": 27.09,
+ "sr": 24000
+}
