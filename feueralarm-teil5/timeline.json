@@ -1,0 +1,1265 @@
+{
+ "lines": [
+  {
+   "id": "c01",
+   "who": "noah",
+   "kind": "catcher",
+   "start": 0.1,
+   "end": 1.197,
+   "dur": 1.097,
+   "sub": "Er sieht aus wie Papa.",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Er"
+    ],
+    [
+     0.18,
+     0.38,
+     "sieht"
+    ],
+    [
+     0.38,
+     0.56,
+     "aus"
+    ],
+    [
+     0.56,
+     0.74,
+     "wie"
+    ],
+    [
+     0.74,
+     1.0,
+     "Papa."
+    ]
+   ]
+  },
+  {
+   "id": "c02",
+   "who": "noah",
+   "kind": "catcher",
+   "start": 1.347,
+   "end": 2.329,
+   "dur": 0.981,
+   "sub": "Und er sucht mich.",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Und"
+    ],
+    [
+     0.2,
+     0.4,
+     "er"
+    ],
+    [
+     0.4,
+     0.68,
+     "sucht"
+    ],
+    [
+     0.68,
+     0.88,
+     "mich."
+    ]
+   ]
+  },
+  {
+   "id": "p01",
+   "who": "papa",
+   "kind": "zeile",
+   "start": 2.779,
+   "end": 4.98,
+   "dur": 2.201,
+   "sub": "Noah… ich weiß, dass du hier bist.",
+   "rot": [
+    "ich weiß"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.38,
+     "Noah,"
+    ],
+    [
+     1.1,
+     1.2,
+     "ich"
+    ],
+    [
+     1.2,
+     1.44,
+     "weiß,"
+    ],
+    [
+     1.5,
+     1.66,
+     "dass"
+    ],
+    [
+     1.66,
+     1.76,
+     "du"
+    ],
+    [
+     1.76,
+     1.96,
+     "hier"
+    ],
+    [
+     1.96,
+     2.18,
+     "bist."
+    ]
+   ]
+  },
+  {
+   "id": "l01",
+   "who": "lina",
+   "kind": "zeile",
+   "start": 5.33,
+   "end": 7.105,
+   "dur": 1.775,
+   "sub": "Gib mir das Handy! Schnell!",
+   "rot": [
+    "Gib mir das Handy"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Gib"
+    ],
+    [
+     0.2,
+     0.36,
+     "mir"
+    ],
+    [
+     0.36,
+     0.52,
+     "das"
+    ],
+    [
+     0.52,
+     0.94,
+     "Handy!"
+    ],
+    [
+     1.26,
+     1.66,
+     "Schnell!"
+    ]
+   ]
+  },
+  {
+   "id": "n01",
+   "who": "noah",
+   "kind": "zeile",
+   "start": 7.355,
+   "end": 8.908,
+   "dur": 1.553,
+   "sub": "Nein. Niemals.",
+   "rot": [
+    "Niemals"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.54,
+     "Nein,"
+    ],
+    [
+     1.04,
+     1.42,
+     "niemals."
+    ]
+   ]
+  },
+  {
+   "id": "r14",
+   "who": "noah",
+   "kind": "regel",
+   "start": 9.858,
+   "end": 13.894,
+   "dur": 4.036,
+   "sub": "Notausgang links. Ich hab ihn geöffnet.",
+   "rot": [
+    "Notausgang"
+   ],
+   "n": 14,
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Regel"
+    ],
+    [
+     0.4,
+     1.28,
+     "14."
+    ],
+    [
+     1.7,
+     2.16,
+     "Notausgang"
+    ],
+    [
+     2.16,
+     2.46,
+     "links."
+    ],
+    [
+     3.0,
+     3.14,
+     "Ich"
+    ],
+    [
+     3.14,
+     3.3,
+     "hab"
+    ],
+    [
+     3.3,
+     3.48,
+     "ihn"
+    ],
+    [
+     3.48,
+     3.94,
+     "geöffnet."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "papa",
+   "kind": "zeile",
+   "start": 15.244,
+   "end": 16.093,
+   "dur": 0.849,
+   "sub": "Da bist du ja.",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Da"
+    ],
+    [
+     0.24,
+     0.46,
+     "bist"
+    ],
+    [
+     0.46,
+     0.62,
+     "du"
+    ],
+    [
+     0.62,
+     0.7,
+     "ja."
+    ]
+   ]
+  },
+  {
+   "id": "b01",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 16.293,
+   "end": 17.973,
+   "dur": 1.68,
+   "sub": "Weg hier, Noah! Los!",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Weg"
+    ],
+    [
+     0.34,
+     0.64,
+     "hier"
+    ],
+    [
+     0.64,
+     1.02,
+     "Noah,"
+    ],
+    [
+     1.44,
+     1.66,
+     "los!"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 20.573,
+   "end": 21.986,
+   "dur": 1.413,
+   "sub": "Wir sind wieder in der Schule!",
+   "rot": [
+    "Schule"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Wir"
+    ],
+    [
+     0.22,
+     0.48,
+     "sind"
+    ],
+    [
+     0.48,
+     0.72,
+     "wieder"
+    ],
+    [
+     0.72,
+     0.86,
+     "in"
+    ],
+    [
+     0.86,
+     1.04,
+     "der"
+    ],
+    [
+     1.04,
+     1.26,
+     "Schule!"
+    ]
+   ]
+  },
+  {
+   "id": "r15",
+   "who": "noah",
+   "kind": "regel",
+   "start": 22.836,
+   "end": 26.771,
+   "dur": 3.934,
+   "sub": "Sie liest ALLES mit, was ich dir schreibe.",
+   "rot": [
+    "ALLES"
+   ],
+   "n": 15,
+   "words": [
+    [
+     0.0,
+     0.38,
+     "Regel"
+    ],
+    [
+     0.38,
+     1.04,
+     "15."
+    ],
+    [
+     1.48,
+     1.82,
+     "Sie"
+    ],
+    [
+     1.82,
+     2.1,
+     "liest"
+    ],
+    [
+     2.1,
+     2.36,
+     "alles"
+    ],
+    [
+     2.36,
+     2.56,
+     "mit,"
+    ],
+    [
+     2.6,
+     2.72,
+     "was"
+    ],
+    [
+     2.72,
+     2.9,
+     "ich"
+    ],
+    [
+     2.9,
+     3.02,
+     "dir"
+    ],
+    [
+     3.02,
+     3.48,
+     "schreibe."
+    ]
+   ]
+  },
+  {
+   "id": "b03",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 27.071,
+   "end": 29.197,
+   "dur": 2.126,
+   "sub": "Deshalb wussten die immer, wo wir sind!",
+   "rot": [
+    "immer"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Deshalb"
+    ],
+    [
+     0.4,
+     0.82,
+     "wussten"
+    ],
+    [
+     0.82,
+     1.04,
+     "die"
+    ],
+    [
+     1.04,
+     1.38,
+     "immer,"
+    ],
+    [
+     1.4,
+     1.56,
+     "wo"
+    ],
+    [
+     1.56,
+     1.76,
+     "wir"
+    ],
+    [
+     1.76,
+     2.04,
+     "sind."
+    ]
+   ]
+  },
+  {
+   "id": "s01",
+   "who": "sander",
+   "kind": "zeile",
+   "start": 30.441,
+   "end": 33.235,
+   "dur": 2.795,
+   "sub": "Noah. Du bist zu spät zum Unterricht.",
+   "rot": [
+    "zu spät"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.46,
+     "Noah,"
+    ],
+    [
+     0.94,
+     1.08,
+     "du"
+    ],
+    [
+     1.08,
+     1.38,
+     "bist"
+    ],
+    [
+     1.38,
+     1.58,
+     "zu"
+    ],
+    [
+     1.58,
+     1.92,
+     "spät"
+    ],
+    [
+     1.92,
+     2.14,
+     "zum"
+    ],
+    [
+     2.14,
+     2.76,
+     "Unterricht."
+    ]
+   ]
+  },
+  {
+   "id": "l02",
+   "who": "lina",
+   "kind": "zeile",
+   "start": 33.685,
+   "end": 37.941,
+   "dur": 4.256,
+   "sub": "Es tut mir leid, Noah! Sie hat gesagt, sonst passiert meiner Mama was!",
+   "rot": [
+    "meiner Mama"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Es"
+    ],
+    [
+     0.26,
+     0.44,
+     "tut"
+    ],
+    [
+     0.44,
+     0.6,
+     "mir"
+    ],
+    [
+     0.6,
+     0.92,
+     "leid,"
+    ],
+    [
+     1.08,
+     1.24,
+     "Noah,"
+    ],
+    [
+     1.88,
+     2.02,
+     "sie"
+    ],
+    [
+     2.02,
+     2.24,
+     "hat"
+    ],
+    [
+     2.24,
+     2.6,
+     "gesagt,"
+    ],
+    [
+     2.84,
+     2.88,
+     "sonst"
+    ],
+    [
+     2.88,
+     3.24,
+     "passiert"
+    ],
+    [
+     3.24,
+     3.5,
+     "meiner"
+    ],
+    [
+     3.5,
+     3.84,
+     "Mama"
+    ],
+    [
+     3.84,
+     4.14,
+     "was."
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "who": "sander",
+   "kind": "zeile",
+   "start": 38.291,
+   "end": 40.981,
+   "dur": 2.689,
+   "sub": "Lina. Du hattest nur eine Aufgabe.",
+   "rot": [
+    "eine Aufgabe"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.62,
+     "Lina,"
+    ],
+    [
+     1.12,
+     1.16,
+     "du"
+    ],
+    [
+     1.16,
+     1.58,
+     "hattest"
+    ],
+    [
+     1.58,
+     1.78,
+     "nur"
+    ],
+    [
+     1.78,
+     2.08,
+     "eine"
+    ],
+    [
+     2.08,
+     2.56,
+     "Aufgabe."
+    ]
+   ]
+  },
+  {
+   "id": "r16",
+   "who": "noah",
+   "kind": "regel",
+   "start": 41.831,
+   "end": 46.457,
+   "dur": 4.626,
+   "sub": "Raum 204. Unter dem Pult liegt ein Schlüssel.",
+   "rot": [
+    "Schlüssel"
+   ],
+   "n": 16,
+   "words": [
+    [
+     0.0,
+     0.38,
+     "Regel"
+    ],
+    [
+     0.38,
+     1.06,
+     "16."
+    ],
+    [
+     1.72,
+     1.72,
+     "Raum"
+    ],
+    [
+     1.72,
+     2.8,
+     "204."
+    ],
+    [
+     3.1,
+     3.28,
+     "Unter"
+    ],
+    [
+     3.28,
+     3.46,
+     "dem"
+    ],
+    [
+     3.46,
+     3.84,
+     "Pult"
+    ],
+    [
+     3.84,
+     4.08,
+     "liegt"
+    ],
+    [
+     4.08,
+     4.3,
+     "ein"
+    ],
+    [
+     4.3,
+     4.56,
+     "Schlüssel."
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 46.707,
+   "end": 47.834,
+   "dur": 1.127,
+   "sub": "Unser Klassenzimmer?!",
+   "rot": [
+    "Klassenzimmer"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Unser"
+    ],
+    [
+     0.42,
+     1.06,
+     "Klassenzimmer?"
+    ]
+   ]
+  },
+  {
+   "id": "b05",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 50.634,
+   "end": 52.537,
+   "dur": 1.903,
+   "sub": "Stuhl unter die Klinke! Schnell!",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.54,
+     "Stuhl"
+    ],
+    [
+     0.54,
+     0.7,
+     "unter"
+    ],
+    [
+     0.7,
+     0.94,
+     "die"
+    ],
+    [
+     0.94,
+     1.36,
+     "Klinke!"
+    ],
+    [
+     1.64,
+     1.82,
+     "Schnell!"
+    ]
+   ]
+  },
+  {
+   "id": "n02",
+   "who": "noah",
+   "kind": "zeile",
+   "start": 54.437,
+   "end": 56.725,
+   "dur": 2.288,
+   "sub": "Hier! Ein Schlüssel. K3.",
+   "rot": [
+    "K3"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.52,
+     "Hier,"
+    ],
+    [
+     0.86,
+     1.02,
+     "ein"
+    ],
+    [
+     1.02,
+     1.46,
+     "Schlüssel,"
+    ],
+    [
+     1.86,
+     2.2,
+     "K3."
+    ]
+   ]
+  },
+  {
+   "id": "b06",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 57.025,
+   "end": 59.792,
+   "dur": 2.767,
+   "sub": "K3? Das ist Pohls Raum im Keller!",
+   "rot": [
+    "Pohls Raum"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.72,
+     "K3?"
+    ],
+    [
+     1.24,
+     1.24,
+     "Das"
+    ],
+    [
+     1.24,
+     1.52,
+     "ist"
+    ],
+    [
+     1.52,
+     2.0,
+     "Pols"
+    ],
+    [
+     2.0,
+     2.14,
+     "Raum"
+    ],
+    [
+     2.14,
+     2.4,
+     "im"
+    ],
+    [
+     2.4,
+     2.62,
+     "Keller!"
+    ]
+   ]
+  },
+  {
+   "id": "d01",
+   "who": "pohl",
+   "kind": "zeile",
+   "start": 61.042,
+   "end": 67.049,
+   "dur": 6.008,
+   "sub": "Noah. Hier spricht Herr Pohl, der Hausmeister. Komm in den Keller. Ich hab deinen Vater gefunden.",
+   "rot": [
+    "deinen Vater"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.54,
+     "Noah,"
+    ],
+    [
+     1.06,
+     1.24,
+     "hier"
+    ],
+    [
+     1.24,
+     1.54,
+     "spricht"
+    ],
+    [
+     1.54,
+     1.76,
+     "Herr"
+    ],
+    [
+     1.76,
+     2.1,
+     "Pohl,"
+    ],
+    [
+     2.2,
+     2.34,
+     "der"
+    ],
+    [
+     2.34,
+     3.06,
+     "Hausmeister."
+    ],
+    [
+     3.4,
+     3.54,
+     "Komm"
+    ],
+    [
+     3.54,
+     3.68,
+     "in"
+    ],
+    [
+     3.68,
+     3.84,
+     "den"
+    ],
+    [
+     3.84,
+     4.06,
+     "Keller."
+    ],
+    [
+     4.56,
+     4.72,
+     "Ich"
+    ],
+    [
+     4.72,
+     4.88,
+     "hab"
+    ],
+    [
+     4.88,
+     5.1,
+     "deinen"
+    ],
+    [
+     5.1,
+     5.42,
+     "Vater"
+    ],
+    [
+     5.42,
+     5.88,
+     "gefunden."
+    ]
+   ]
+  },
+  {
+   "id": "r17a",
+   "who": "noah",
+   "kind": "regel",
+   "start": 67.897,
+   "end": 71.552,
+   "dur": 3.654,
+   "sub": "Geh zu Pohl. Er ist auf deiner Seite.",
+   "rot": [],
+   "n": 17,
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Regel"
+    ],
+    [
+     0.4,
+     0.96,
+     "17."
+    ],
+    [
+     1.44,
+     1.7,
+     "Geh"
+    ],
+    [
+     1.7,
+     1.8,
+     "zu"
+    ],
+    [
+     1.8,
+     2.04,
+     "Pol."
+    ],
+    [
+     2.52,
+     2.66,
+     "Er"
+    ],
+    [
+     2.66,
+     2.86,
+     "ist"
+    ],
+    [
+     2.86,
+     3.04,
+     "auf"
+    ],
+    [
+     3.04,
+     3.3,
+     "deiner"
+    ],
+    [
+     3.3,
+     3.54,
+     "Seite."
+    ]
+   ]
+  },
+  {
+   "id": "r17b",
+   "who": "noah",
+   "kind": "regel",
+   "start": 71.802,
+   "end": 76.216,
+   "dur": 4.414,
+   "sub": "Geh NICHT zu Pohl. Ich bin's. Papa.",
+   "rot": [
+    "NICHT"
+   ],
+   "n": 17,
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Noch"
+    ],
+    [
+     0.3,
+     0.46,
+     "eine"
+    ],
+    [
+     0.46,
+     0.66,
+     "Regel"
+    ],
+    [
+     0.66,
+     1.16,
+     "17."
+    ],
+    [
+     1.72,
+     1.92,
+     "Geh"
+    ],
+    [
+     1.92,
+     2.06,
+     "nicht"
+    ],
+    [
+     2.06,
+     2.24,
+     "zu"
+    ],
+    [
+     2.24,
+     2.5,
+     "Pol."
+    ],
+    [
+     3.02,
+     3.2,
+     "Ich"
+    ],
+    [
+     3.2,
+     3.9,
+     "bin's."
+    ],
+    [
+     4.14,
+     4.28,
+     "Papa."
+    ]
+   ]
+  },
+  {
+   "id": "b07",
+   "who": "ben",
+   "kind": "zeile",
+   "start": 76.566,
+   "end": 79.501,
+   "dur": 2.935,
+   "sub": "Zweimal Regel 17?! Da schreiben zwei Leute!",
+   "rot": [
+    "zwei Leute"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.64,
+     "Zweimal"
+    ],
+    [
+     0.64,
+     0.9,
+     "Regel"
+    ],
+    [
+     0.9,
+     1.36,
+     "17?"
+    ],
+    [
+     1.74,
+     1.92,
+     "Da"
+    ],
+    [
+     1.92,
+     2.2,
+     "schreiben"
+    ],
+    [
+     2.2,
+     2.52,
+     "zwei"
+    ],
+    [
+     2.52,
+     2.8,
+     "Leute."
+    ]
+   ]
+  },
+  {
+   "id": "n03",
+   "who": "noah",
+   "kind": "zeile",
+   "start": 79.801,
+   "end": 80.979,
+   "dur": 1.178,
+   "sub": "Und einer davon lügt.",
+   "rot": [
+    "lügt"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.26,
+     "und"
+    ],
+    [
+     0.26,
+     0.52,
+     "einer"
+    ],
+    [
+     0.52,
+     0.8,
+     "davon"
+    ],
+    [
+     0.8,
+     1.1,
+     "lügt."
+    ]
+   ]
+  },
+  {
+   "id": "s03",
+   "who": "sander",
+   "kind": "zeile",
+   "start": 82.279,
+   "end": 85.482,
+   "dur": 3.203,
+   "sub": "Noah? Mach auf. Ich will doch nur reden.",
+   "rot": [
+    "nur reden"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.54,
+     "Noah,"
+    ],
+    [
+     1.14,
+     1.26,
+     "mach"
+    ],
+    [
+     1.26,
+     1.68,
+     "auf,"
+    ],
+    [
+     2.12,
+     2.26,
+     "ich"
+    ],
+    [
+     2.26,
+     2.46,
+     "will"
+    ],
+    [
+     2.46,
+     2.68,
+     "doch"
+    ],
+    [
+     2.68,
+     2.88,
+     "nur"
+    ],
+    [
+     2.88,
+     3.18,
+     "reden."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "alarm_start",
+   "t": 0.0
+  },
+  {
+   "kind": "buzz",
+   "t": 9.008,
+   "regel": 14
+  },
+  {
+   "kind": "buzz",
+   "t": 22.086,
+   "regel": 15
+  },
+  {
+   "kind": "buzz",
+   "t": 41.081,
+   "regel": 16
+  },
+  {
+   "kind": "buzz",
+   "t": 67.149,
+   "regel": 17
+  },
+  {
+   "kind": "buzz",
+   "t": 67.599,
+   "regel": 17,
+   "zweite": true
+  },
+  {
+   "kind": "endkarte",
+   "t": 86.982
+  }
+ ],
+ "total": 90.982,
+ "sr": 24000
+}

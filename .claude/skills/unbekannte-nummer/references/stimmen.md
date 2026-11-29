@@ -35,6 +35,8 @@ und das Verfahren, das sie behoben hat:
 | „Noah?!“ aus der Ferne → „Norbert“ | Flur-Hall 0,55 | Hall 0,28, Tiefpass 5,5 kHz |
 | „Papa…?“ → „Baba“ | kurz, unter Herzschlag, mit Hall | trocken, +3 dB, Herzschlag setzt dort aus |
 | Sprache zu leise neben der Alarmklingel | Klingel mit hohen Anteilen | Seitenketten-Absenkung: Hintergrund ≥ 12 dB unter der Stimme; Klingel tiefpassgefiltert |
+| „Hier ist Pohl“ / „Hausmeister Pohl“ → „Paul“ (alle Takes, schon bei leichtem Hall) | Name an Vornamen-Stelle, Whisper-Sprachmodell erwartet „Paul“ | „Hier spricht **Herr Pohl, der Hausmeister**“: 4/4 Takes auch mit Lautsprecher-Effekt richtig; Takes vorab durch die Effektkette prüfen (`feueralarm-teil5/durchsage_check.py`) |
+| Ben in einer Zeile 191 Hz statt ~280 Hz | Klon-Variante in tieferer Lage, Whisper-Auswahl merkt das nicht | Tonhöhe je Figur nach der Auswahl prüfen (parselmouth, ±30 %), Variante in Normallage nehmen, Pause danach um die Längendifferenz kürzen |
 
 Zahlen nach dem Verfahren (Feueralarm): alle 37 Zeilen trocken exakt erkannt; im Endmix 36 von 37 (verbliebener Rest:
 „dem/den“ beim Rennen).

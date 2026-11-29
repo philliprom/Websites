@@ -185,3 +185,16 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
   danach (`GAP`) um genau die Differenz kürzen: dann bleiben die gerenderten Bilder synchron.
 - Spannung ohne Mehrlänge: jede Szene braucht eine neue Information oder Eskalation (Tür verriegelt, Telefonat
   „Ich hab beide“, Fenster fährt von selbst herunter). Zeilen ohne neue Info streichen.
+- **Bewegliche Requisiten** (ab Teil 5, `feueralarm-teil5/`): Was sich bewegen soll (Matte, Türen, Stuhl), **nach**
+  `T.flatten_static()` bauen, an einem Drehpunkt (`T.empty`) mit `T.merge_children(piv, recursive=True)`; im Set-Code den
+  statischen Zwilling weglassen (`turnhalle_innen(teil5=True)`). In `shots.py`: `c.dreh(name, achse, [(t, grad), …],
+  ease)`, `c.schieb(name, [(t, (x, y, z)), …])`, `c.wackel(name, achse, t0, t1, amp)`. Ein einzelner Schlüssel setzt den
+  Zustand für die ganze Einstellung (z. B. umgerissene Matte in der nächsten Einstellung). Tür nach innen/außen: Vorzeichen
+  am Scharnier vorher ausrechnen (Blatt-Richtung × Drehung).
+- **Zwei Nachrichten mit derselben Regel-Nummer** (Teil 5, Regel 17 a/b): Zeilen-IDs `r17a`/`r17b`, `timeline.py` legt
+  eine zweite Vibration 0,45 s nach der ersten, `assemble.py` stapelt das zweite Banner darunter, `phone.py` erzeugt je
+  Regel-Zeile einen Bildschirm (`handy_r17b.png` zeigt beide als „jetzt“). Der Bildschirmwechsel braucht einen Schnitt
+  (zwei Einstellungen mit gleicher Kamera).
+- **Figuren im Gang**: Beim Laufen in −Y ist „vorn“ kleineres y und rechts im Bild −x. Begleiter etwas vor und neben die
+  Kamera setzen (`y − 1.0`), sonst stehen sie hinter ihr und die Kamera dreht sich um.
+- **Fernen Bösewicht zeigen**: auf 12–16 m mit Brennweite 70–85 heranzoomen (sonst ist die Figur winzig).
