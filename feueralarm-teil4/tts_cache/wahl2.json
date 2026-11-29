@@ -108,171 +108,629 @@
  "p02": [
   {
    "datei": "p02_c1.wav",
-   "score": 1.617,
+   "score": 1.498,
    "wer": 0.0,
    "mean": 0.94,
-   "min": 0.8,
-   "sim": 0.988,
-   "dur": 3.99,
-   "hyp": "Er gehört zu Sander. Komm mit mir, schnell."
-  },
-  {
-   "datei": "p02_c0.wav",
-   "score": 1.592,
-   "wer": 0.0,
-   "mean": 0.95,
-   "min": 0.76,
-   "sim": 0.988,
-   "dur": 4.47,
-   "hyp": "Er gehört zu Sander. Komm mit mir. Schnell."
+   "min": 0.65,
+   "sim": 0.984,
+   "dur": 3.4,
+   "hyp": "Sie haben uns gefunden, rein da, schnell."
   },
   {
    "datei": "p02_c2.wav",
-   "score": 1.445,
+   "score": 1.326,
    "wer": 0.0,
-   "mean": 0.91,
-   "min": 0.62,
-   "sim": 0.989,
-   "dur": 4.13,
-   "hyp": "Er gehört zu Sander. Komm mit mir. Schnell."
+   "mean": 0.92,
+   "min": 0.46,
+   "sim": 0.987,
+   "dur": 3.65,
+   "hyp": "Sie haben uns gefunden. Rein da. Schnell."
+  },
+  {
+   "datei": "p02_c0.wav",
+   "score": 0.673,
+   "wer": 0.29,
+   "mean": 0.87,
+   "min": 0.42,
+   "sim": 0.988,
+   "dur": 3.52,
+   "hyp": "Sie haben uns gefunden. Rhein -Dar. Schnell."
   }
  ],
  "r9": [
   {
-   "datei": "r9_c2.wav",
-   "score": 1.704,
+   "datei": "r9_c1.wav",
+   "score": 1.716,
    "wer": 0.0,
    "mean": 0.96,
-   "min": 0.89,
+   "min": 0.9,
    "sim": 0.987,
-   "dur": 2.7,
-   "hyp": "Das ist nicht dein Vater. Lauf."
+   "dur": 4.28,
+   "hyp": "Regel 9. Das ist nicht dein Vater, bleib weg von ihm."
   },
   {
-   "datei": "r9_c1.wav",
-   "score": 1.615,
+   "datei": "r9_c2.wav",
+   "score": 1.707,
    "wer": 0.0,
-   "mean": 0.94,
-   "min": 0.8,
+   "mean": 0.97,
+   "min": 0.88,
    "sim": 0.987,
-   "dur": 2.66,
-   "hyp": "Das ist nicht dein Vater. Lauf."
+   "dur": 4.25,
+   "hyp": "Regel 9. Das ist nicht dein Vater. Bleib weg von ihm."
   },
   {
    "datei": "r9_c0.wav",
-   "score": 1.552,
+   "score": 1.699,
    "wer": 0.0,
-   "mean": 0.92,
-   "min": 0.74,
+   "mean": 0.96,
+   "min": 0.88,
    "sim": 0.985,
-   "dur": 2.22,
-   "hyp": "Das ist nicht dein Vater, lauf."
+   "dur": 3.94,
+   "hyp": "Regel 9. Das ist nicht dein Vater. Bleib weg von ihm."
   }
  ],
  "n03": [
   {
-   "datei": "n03_c1.wav",
-   "score": 1.717,
-   "wer": 0.0,
-   "mean": 0.97,
-   "min": 0.91,
-   "sim": 0.973,
-   "dur": 1.04,
-   "hyp": "Wer schreibt mir dann?"
-  },
-  {
    "datei": "n03_c2.wav",
-   "score": 1.613,
+   "score": 1.745,
    "wer": 0.0,
    "mean": 0.98,
-   "min": 0.95,
-   "sim": 0.972,
-   "dur": 0.89,
-   "hyp": "Wer schreibt mir dann?"
+   "min": 0.92,
+   "sim": 0.983,
+   "dur": 2.62,
+   "hyp": "Gleich. Ich muss erst was wissen."
+  },
+  {
+   "datei": "n03_c1.wav",
+   "score": 1.743,
+   "wer": 0.0,
+   "mean": 0.98,
+   "min": 0.92,
+   "sim": 0.983,
+   "dur": 1.97,
+   "hyp": "Gleich. Ich muss erst was wissen."
   },
   {
    "datei": "n03_c0.wav",
-   "score": 1.525,
+   "score": 1.731,
    "wer": 0.0,
-   "mean": 0.96,
-   "min": 0.86,
-   "sim": 0.979,
-   "dur": 0.99,
-   "hyp": "Wer schreibt mir dann?"
+   "mean": 0.97,
+   "min": 0.91,
+   "sim": 0.981,
+   "dur": 2.0,
+   "hyp": "Gleich. Ich muss erst was wissen."
   }
  ],
  "p03": [
   {
-   "datei": "p03_c1.wav",
-   "score": 1.671,
-   "wer": 0.0,
-   "mean": 0.93,
-   "min": 0.88,
-   "sim": 0.985,
-   "dur": 1.9,
-   "hyp": "Komm jetzt, Noah. Schnell."
-  },
-  {
    "datei": "p03_c2.wav",
-   "score": 1.668,
+   "score": 1.741,
    "wer": 0.0,
-   "mean": 0.93,
-   "min": 0.88,
-   "sim": 0.987,
-   "dur": 2.14,
-   "hyp": "Komm jetzt, Noah. Schnell."
+   "mean": 0.98,
+   "min": 0.91,
+   "sim": 0.984,
+   "dur": 3.1,
+   "hyp": "Hier drin sind wir sicher. Für ein paar Minuten."
   },
   {
    "datei": "p03_c0.wav",
-   "score": 1.308,
+   "score": 1.718,
    "wer": 0.0,
-   "mean": 0.83,
-   "min": 0.56,
-   "sim": 0.987,
-   "dur": 1.92,
-   "hyp": "Komm jetzt Noah, schnell!"
+   "mean": 0.98,
+   "min": 0.88,
+   "sim": 0.986,
+   "dur": 2.75,
+   "hyp": "Hier drin sind wir sicher, für ein paar Minuten."
   },
   {
-   "datei": "p03_c3.wav",
-   "score": 1.214,
+   "datei": "p03_c1.wav",
+   "score": 1.661,
    "wer": 0.0,
-   "mean": 0.79,
-   "min": 0.48,
-   "sim": 0.987,
-   "dur": 2.22,
-   "hyp": "Komm jetzt Noah, schnell!"
+   "mean": 0.97,
+   "min": 0.83,
+   "sim": 0.982,
+   "dur": 2.71,
+   "hyp": "Hier drin sind wir sicher, für ein paar Minuten."
   }
  ],
  "b02": [
   {
    "datei": "b02_c1.wav",
-   "score": 1.698,
+   "score": 1.758,
    "wer": 0.0,
-   "mean": 0.95,
+   "mean": 0.98,
    "min": 0.94,
-   "sim": 0.948,
-   "dur": 1.2,
-   "hyp": "Lauf! Lauf!"
-  },
-  {
-   "datei": "b02_c0.wav",
-   "score": 1.676,
-   "wer": 0.0,
-   "mean": 0.94,
-   "min": 0.91,
-   "sim": 0.961,
-   "dur": 1.11,
-   "hyp": "Lauf! Lauf!"
+   "sim": 0.979,
+   "dur": 1.52,
+   "hyp": "Was steht da? Zeig her!"
   },
   {
    "datei": "b02_c2.wav",
-   "score": 1.63,
+   "score": 1.746,
+   "wer": 0.0,
+   "mean": 0.98,
+   "min": 0.93,
+   "sim": 0.971,
+   "dur": 1.59,
+   "hyp": "Was steht da? Zeig her!"
+  },
+  {
+   "datei": "b02_c0.wav",
+   "score": 1.737,
+   "wer": 0.0,
+   "mean": 0.98,
+   "min": 0.92,
+   "sim": 0.973,
+   "dur": 1.75,
+   "hyp": "Was steht da? Zeig her!"
+  }
+ ],
+ "b03": [
+  {
+   "datei": "b03_c1.wav",
+   "score": 1.691,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.86,
+   "sim": 0.987,
+   "dur": 2.72,
+   "hyp": "Nicht dein Vater? Ich hab's dir doch gesagt!"
+  },
+  {
+   "datei": "b03_c2.wav",
+   "score": 1.66,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.84,
+   "sim": 0.988,
+   "dur": 2.47,
+   "hyp": "Nicht dein Vater? Ich hab's dir doch gesagt!"
+  },
+  {
+   "datei": "b03_c0.wav",
+   "score": 1.61,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.78,
+   "sim": 0.984,
+   "dur": 2.32,
+   "hyp": "Nicht dein Vater? Ich hab's dir doch gesagt!"
+  }
+ ],
+ "p04": [
+  {
+   "datei": "p04_c0.wav",
+   "score": 1.672,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.86,
+   "sim": 0.985,
+   "dur": 3.2,
+   "hyp": "Wer schreibt dir da, Noah? Gib mir dein Handy."
+  },
+  {
+   "datei": "p04_c2.wav",
+   "score": 1.666,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.85,
+   "sim": 0.985,
+   "dur": 3.08,
+   "hyp": "Wer schreibt dir da, Noah? Gib mir dein Handy."
+  },
+  {
+   "datei": "p04_c1.wav",
+   "score": 1.618,
+   "wer": 0.0,
+   "mean": 0.93,
+   "min": 0.81,
+   "sim": 0.982,
+   "dur": 3.29,
+   "hyp": "Wer schreibt dir da, Noah? Gib mir dein Handy."
+  }
+ ],
+ "r10": [
+  {
+   "datei": "r10_c1.wav",
+   "score": 1.546,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.71,
+   "sim": 0.986,
+   "dur": 2.88,
+   "hyp": "Regel 10, frag ihn nach eurem Hund."
+  },
+  {
+   "datei": "r10_c2.wav",
+   "score": 1.392,
+   "wer": 0.0,
+   "mean": 0.9,
+   "min": 0.57,
+   "sim": 0.984,
+   "dur": 2.66,
+   "hyp": "Regel 10. Frag ihn nach eurem Hund."
+  },
+  {
+   "datei": "r10_c0.wav",
+   "score": 0.936,
+   "wer": 0.0,
+   "mean": 0.84,
+   "min": 0.08,
+   "sim": 0.983,
+   "dur": 3.05,
+   "hyp": "Regel 10 – Frag ihn nach eurem Hund."
+  }
+ ],
+ "n04": [
+  {
+   "datei": "n04_c0.wav",
+   "score": 1.687,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.88,
+   "sim": 0.974,
+   "dur": 1.89,
+   "hyp": "Papa, wie hieß unser Hund?"
+  },
+  {
+   "datei": "n04_c1.wav",
+   "score": 1.641,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.83,
+   "sim": 0.977,
+   "dur": 1.4,
+   "hyp": "Papa, wie hieß unser Hund?"
+  },
+  {
+   "datei": "n04_c2.wav",
+   "score": 1.627,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.81,
+   "sim": 0.979,
+   "dur": 2.04,
+   "hyp": "Papa, wie hieß unser Hund?"
+  }
+ ],
+ "p05": [
+  {
+   "datei": "p05_c2.wav",
+   "score": 1.644,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.83,
+   "sim": 0.985,
+   "dur": 2.91,
+   "hyp": "Bruno, warum fragst du?"
+  },
+  {
+   "datei": "p05_c1.wav",
+   "score": 1.617,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.8,
+   "sim": 0.984,
+   "dur": 2.46,
+   "hyp": "Bruno, warum fragst du?"
+  },
+  {
+   "datei": "p05_c0.wav",
+   "score": 1.585,
+   "wer": 0.0,
+   "mean": 0.93,
+   "min": 0.77,
+   "sim": 0.986,
+   "dur": 2.62,
+   "hyp": "Bruno, warum fragst du?"
+  }
+ ],
+ "r11": [
+  {
+   "datei": "r11_c1.wav",
+   "score": 1.487,
+   "wer": 0.12,
+   "mean": 0.97,
+   "min": 0.92,
+   "sim": 0.986,
+   "dur": 4.02,
+   "hyp": "Regel 11. Ihr hattet nie einen Hund. Lauf."
+  },
+  {
+   "datei": "r11_c2.wav",
+   "score": 1.457,
+   "wer": 0.12,
+   "mean": 0.96,
+   "min": 0.89,
+   "sim": 0.983,
+   "dur": 3.76,
+   "hyp": "Regel 11. Ihr hattet nie einen Hund. Lauf!"
+  },
+  {
+   "datei": "r11_c0.wav",
+   "score": 1.395,
+   "wer": 0.12,
+   "mean": 0.95,
+   "min": 0.83,
+   "sim": 0.984,
+   "dur": 3.23,
+   "hyp": "Regel 11. Ihr hattet nie einen Hund. Lauf!"
+  }
+ ],
+ "p06": [
+  {
+   "datei": "p06_c2.wav",
+   "score": 1.545,
+   "wer": 0.0,
+   "mean": 0.91,
+   "min": 0.75,
+   "sim": 0.983,
+   "dur": 2.5,
+   "hyp": "Schade, du warst fast so weit."
+  },
+  {
+   "datei": "p06_c0.wav",
+   "score": 1.537,
+   "wer": 0.0,
+   "mean": 0.91,
+   "min": 0.74,
+   "sim": 0.982,
+   "dur": 2.57,
+   "hyp": "Schade, du warst fast so weit."
+  },
+  {
+   "datei": "p06_c1.wav",
+   "score": 1.437,
+   "wer": 0.0,
+   "mean": 0.88,
+   "min": 0.65,
+   "sim": 0.982,
+   "dur": 2.45,
+   "hyp": "Schade, du warst fast so weit."
+  }
+ ],
+ "s01": [
+  {
+   "datei": "s01_c0.wav",
+   "score": 1.726,
+   "wer": 0.0,
+   "mean": 0.99,
+   "min": 0.88,
+   "sim": 0.985,
+   "dur": 4.8,
+   "hyp": "Noah, alle Türen sind abgeschlossen. Du kommst hier nicht raus."
+  },
+  {
+   "datei": "s01_c1.wav",
+   "score": 1.61,
+   "wer": 0.0,
+   "mean": 0.97,
+   "min": 0.75,
+   "sim": 0.991,
+   "dur": 5.12,
+   "hyp": "Noah, alle Türen sind abgeschlossen. Du kommst hier nicht raus."
+  },
+  {
+   "datei": "s01_c2.wav",
+   "score": 1.536,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.67,
+   "sim": 0.988,
+   "dur": 4.87,
+   "hyp": "Noah, alle Türen sind abgeschlossen. Du kommst hier nicht raus."
+  }
+ ],
+ "r12": [
+  {
+   "datei": "r12_c1.wav",
+   "score": 1.408,
+   "wer": 0.12,
+   "mean": 0.94,
+   "min": 0.85,
+   "sim": 0.987,
+   "dur": 4.14,
+   "hyp": "Regel 12. Geräteraum unter die Matten. Kein Laut."
+  },
+  {
+   "datei": "r12_c0.wav",
+   "score": 1.254,
+   "wer": 0.12,
+   "mean": 0.9,
+   "min": 0.71,
+   "sim": 0.985,
+   "dur": 4.15,
+   "hyp": "Regel 12. Geräteraum unter die Matten. Kein Laut."
+  },
+  {
+   "datei": "r12_c2.wav",
+   "score": 1.249,
+   "wer": 0.12,
+   "mean": 0.91,
+   "min": 0.69,
+   "sim": 0.988,
+   "dur": 4.3,
+   "hyp": "Regel 12. Geräteraum unter die Matten. Kein Laut."
+  }
+ ],
+ "p07": [
+  {
+   "datei": "p07_c2.wav",
+   "score": 1.77,
+   "wer": 0.0,
+   "mean": 0.98,
+   "min": 0.95,
+   "sim": 0.987,
+   "dur": 3.58,
+   "hyp": "Noah, komm raus, Papa ist doch da."
+  },
+  {
+   "datei": "p07_c0.wav",
+   "score": 1.757,
+   "wer": 0.0,
+   "mean": 0.98,
+   "min": 0.93,
+   "sim": 0.987,
+   "dur": 3.24,
+   "hyp": "Noah, komm raus. Papa ist doch da."
+  },
+  {
+   "datei": "p07_c1.wav",
+   "score": 1.752,
+   "wer": 0.0,
+   "mean": 0.97,
+   "min": 0.93,
+   "sim": 0.986,
+   "dur": 3.39,
+   "hyp": "Noah, komm raus. Papa ist doch da."
+  }
+ ],
+ "l01": [
+  {
+   "datei": "l01_c0.wav",
+   "score": 1.583,
    "wer": 0.0,
    "mean": 0.92,
-   "min": 0.89,
-   "sim": 0.948,
-   "dur": 1.28,
-   "hyp": "Lauf! Lauf!"
+   "min": 0.79,
+   "sim": 0.98,
+   "dur": 1.83,
+   "hyp": "Psst, nicht bewegen!"
+  },
+  {
+   "datei": "l01_c1.wav",
+   "score": 0.364,
+   "wer": 0.33,
+   "mean": 0.69,
+   "min": 0.39,
+   "sim": 0.979,
+   "dur": 1.66,
+   "hyp": "Nicht bewegen!"
+  },
+  {
+   "datei": "l01_c2.wav",
+   "score": 0.116,
+   "wer": 0.33,
+   "mean": 0.59,
+   "min": 0.2,
+   "sim": 0.98,
+   "dur": 2.08,
+   "hyp": "Nicht bewegen!"
+  }
+ ],
+ "b06": [
+  {
+   "datei": "b06_c0.wav",
+   "score": 1.637,
+   "wer": 0.0,
+   "mean": 0.95,
+   "min": 0.82,
+   "sim": 0.98,
+   "dur": 1.91,
+   "hyp": "Lina? Was machst du hier?"
+  },
+  {
+   "datei": "b06_c2.wav",
+   "score": 1.568,
+   "wer": 0.0,
+   "mean": 0.94,
+   "min": 0.75,
+   "sim": 0.977,
+   "dur": 2.24,
+   "hyp": "Lina? Was machst du hier?"
+  },
+  {
+   "datei": "b06_c1.wav",
+   "score": 1.056,
+   "wer": 0.2,
+   "mean": 0.91,
+   "min": 0.64,
+   "sim": 0.981,
+   "dur": 1.92,
+   "hyp": "Lena, was machst du hier?"
+  }
+ ],
+ "l02": [
+  {
+   "datei": "l02_c2.wav",
+   "score": 1.699,
+   "wer": 0.0,
+   "mean": 0.96,
+   "min": 0.87,
+   "sim": 0.986,
+   "dur": 3.44,
+   "hyp": "Gib mir dein Handy, Noah. Sonst findet er uns."
+  },
+  {
+   "datei": "l02_c3.wav",
+   "score": 1.357,
+   "wer": 0.0,
+   "mean": 0.92,
+   "min": 0.5,
+   "sim": 0.982,
+   "dur": 3.32,
+   "hyp": "Gib mir dein Handy Noah, sonst findet er uns."
+  },
+  {
+   "datei": "l02_c1.wav",
+   "score": 1.336,
+   "wer": 0.0,
+   "mean": 0.91,
+   "min": 0.49,
+   "sim": 0.983,
+   "dur": 3.24,
+   "hyp": "Gib mir dein Handy Noah, sonst findet er uns."
+  },
+  {
+   "datei": "l02_c0.wav",
+   "score": 1.309,
+   "wer": 0.0,
+   "mean": 0.91,
+   "min": 0.45,
+   "sim": 0.987,
+   "dur": 3.17,
+   "hyp": "Gib mir dein Handy Noah, sonst findet er uns."
+  }
+ ],
+ "r13": [
+  {
+   "datei": "r13_c0.wav",
+   "score": 1.248,
+   "wer": 0.11,
+   "mean": 0.92,
+   "min": 0.65,
+   "sim": 0.983,
+   "dur": 3.47,
+   "hyp": "Regel 13. Gib Lina auf keinen Fall dein Handy."
+  },
+  {
+   "datei": "r13_c1.wav",
+   "score": 1.122,
+   "wer": 0.11,
+   "mean": 0.89,
+   "min": 0.52,
+   "sim": 0.983,
+   "dur": 3.6,
+   "hyp": "Regel 13. Gib Lina auf keinen Fall dein Handy."
+  },
+  {
+   "datei": "r13_c3.wav",
+   "score": 1.031,
+   "wer": 0.22,
+   "mean": 0.91,
+   "min": 0.67,
+   "sim": 0.982,
+   "dur": 2.92,
+   "hyp": "Regel 13. Gebe Lina auf keinen Fall dein Handy."
+  },
+  {
+   "datei": "r13_c2.wav",
+   "score": 0.841,
+   "wer": 0.11,
+   "mean": 0.88,
+   "min": 0.19,
+   "sim": 0.981,
+   "dur": 3.54,
+   "hyp": "Regel 13. Gib Lina auf keinen Fall dein Handy."
   }
  ]
 }

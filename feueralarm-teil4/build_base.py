@@ -141,6 +141,13 @@ def main():
             R = C.baue(nm, key, pose=pose)
             T.merge_rig(R)
             rigs[nm] = rig_names(R)
+    elif which == "halle":   # Teil 4 (neu): dunkle Turnhalle von innen + Geräteraum
+        HOF.turnhalle_innen()
+        T.flatten_static()
+        for nm, key, pose in (("Ben", "ben", "stehen"), ("Gestalt", "gestalt", "stehen"), ("Lina", "lina", "stehen")):
+            R = C.baue(nm, key, pose=pose)
+            T.merge_rig(R)
+            rigs[nm] = rig_names(R)
     elif which == "auto":
         HOF.strasse()
         T.flatten_static()

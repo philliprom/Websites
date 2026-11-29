@@ -1,5 +1,6 @@
-"""Ton für DER FEUERALARM · Teil 4: Catcher-Schlag, Regen, Lampe brummt, Herzschlag, Regel 9 (Vibration), das blaue
-Auto rollt herein (Motor, Reifen, Bremsen), Spannungsmusik. Alles synthetisch.
+"""Ton für DER FEUERALARM · Teil 4 (neu, „Die Turnhalle“): draußen Regen und das blaue Auto, drinnen große Halle
+(Hall, Alarm-Echo, Regen aufs Dach, quietschende Turnschuhe, Schläge gegen die Tür, Sander über Hallenlautsprecher),
+Geräteraum (eng, dumpf, Schritte des falschen Papas), Regel-Vibrationen, Herzschlag, Spannungsmusik. Alles synthetisch.
 
   <vx>/bin/python sound.py   (liest timeline.json, build/shots.json; schreibt build/mix.wav)
 """
@@ -57,8 +58,10 @@ def ir(rt60, size=1.0, bright=6000):
 
 
 IR = {"keller": ir(0.7, 0.8, 4500), "hof": ir(0.45, 1.6, 7000), "auto": ir(0.16, 0.5, 5000), "hall": ir(2.2, 2, 5000),
-      "strasse": ir(0.35, 1.4, 7000), "turnhalle": ir(0.6, 1.5, 6000)}
-WET = {"keller": 0.16, "hof": 0.1, "auto": 0.06, "strasse": 0.08, "turnhalle": 0.12}
+      "strasse": ir(0.35, 1.4, 7000), "turnhalle": ir(0.6, 1.5, 6000), "halle": ir(1.7, 1.9, 6000),
+      "geraete": ir(0.35, 0.6, 4500)}
+WET = {"keller": 0.16, "hof": 0.1, "auto": 0.06, "strasse": 0.08, "turnhalle": 0.12, "halle": 0.16, "geraete": 0.07}
+GERAETERAUM = ("p07", "l01", "b06", "l02", "r13")
 
 
 def reverb(x, kind, wet):
@@ -109,14 +112,24 @@ for l in TL["lines"]:
         target = -19.0
     if l["kind"] == "regel":
         target = -21.5
-    if l["id"] in ("n01", "n02", "n03"):   # Noah flüstert, muss trotzdem klar sein
+    if l["id"] in ("n01", "n02", "n03", "n04"):   # Noah flüstert, muss trotzdem klar sein
         target = -18.5 if l["id"] == "n02" else -20.0
-    if l["id"] in ("p03", "b02"):          # Rufe, während das Auto kommt
+    if l["id"] in ("p02", "b05"):          # Rufe
         target = -18.0
     w = w * 10 ** ((target - rms_db(w)) / 20)
     loc = where(l["start"] + 0.05)
-    if l["who"] == "papa" and l["kind"] != "regel":   # Papa spricht hier persönlich: direkt, wenig Hall
-        w = reverb(bp(w, 80, 9000), "turnhalle", 0.08)
+    if l["id"] in GERAETERAUM:
+        loc = "geraete"
+    if l["id"] == "s01":    # Sander über die Hallenlautsprecher: Band, leichte Verzerrung, viel Hall
+        w = bp(w, 280, 4500, 2)
+        w = np.tanh(w * 1.6) / 1.3
+        w = reverb(w, "halle", 0.35)
+        w *= 10 ** ((-19.5 - rms_db(w)) / 20)
+    elif l["kind"] == "regel":  # Noah liest die Nachricht leise vor: nah, fast trocken, klar über dem Rest
+        w = reverb(w, loc, 0.04)
+        w *= 10 ** ((-19.3 - rms_db(w)) / 20)
+    elif l["who"] == "papa":   # Papa spricht persönlich: Raumklang je Ort
+        w = reverb(bp(w, 80, 9000), loc, WET[loc])
         w *= 10 ** ((target - rms_db(w)) / 20)
     elif l["who"] == "papa":  # Nachricht in der Stimme des Vaters: warm, etwas Hall, wie eine Erinnerung
         w = reverb(bp(w, 90, 8000), "hall", 0.1)
@@ -161,24 +174,33 @@ def W(i, k):
     return S(i) + (ws[k][0] if k < len(ws) else LN[i]["dur"] * k / max(1, len(ws) or 5))
 
 
+t_halle = SH["drinnen"]["t0"]
+t_geraete = SH["versteck"]["t0"]
 tropfen = np.zeros(n)
 idx = rs.randint(0, n, int(D * 120))
 tropfen[idx] = rs.randn(len(idx)) * 3
 regen = bp(rs.randn(n), 400, 9000) * 0.035 + bp(rs.randn(n), 80, 400) * 0.012 + bp(tropfen, 1500, 8000) * 0.03
-put(bed, regen * 0.7, 0)
-put(bed, (bp(rs.randn(n), 60, 900) * 0.045 + bp(rs.randn(n), 900, 4000) * 0.008) * 0.25, 0)   # Verkehr fern
+draussen = mask(0, t_halle, 0.05)
+drinnen = mask(t_halle, D + 1, 0.05)
+put(bed, regen * 0.7 * draussen, 0)
+put(bed, reverb(bp(regen, None, 1800), "halle", 0.4) * 0.6 * drinnen, 0)          # Regen trommelt aufs Hallendach
+put(bed, (bp(rs.randn(n), 60, 900) * 0.045 + bp(rs.randn(n), 900, 4000) * 0.008) * 0.25 * draussen, 0)
 brumm = (np.sin(2 * np.pi * 100 * t) * 0.6 + np.sin(2 * np.pi * 200 * t) * 0.25 + bp(rs.randn(n), 2000, 6000) * 0.1) * 0.012
-put(bed, brumm, 0, 1, 0.1)
-# das blaue Auto rollt herein (Einstellung „auto“): Motor wird lauter, dann Leerlauf
-s_auto = SH["auto"]
+put(bed, brumm * draussen, 0, 1, 0.1)
+# Feueralarm der Schule: draußen fern, in der Halle hallend
+alarm = bell(D + 0.6)[:n]
+put(bed, bp(alarm, 400, 1800) * 0.018 * draussen, 0)
+put(bed, reverb(bp(alarm, 300, 3000), "halle", 0.6) * 0.05 * drinnen * (1 - 0.6 * mask(t_geraete, D + 1, 0.4)), 0)
+# das blaue Auto rollt herein (Einstellung „rein“): Motor wird lauter, dann Leerlauf draußen
+s_auto = SH["rein"]
 ta, tb = s_auto["t0"], s_auto["t0"] + 1.5
 nah = np.clip((t - ta) / (tb - ta), 0, 1)
 rpm = np.where(t < tb, 1500 - 600 * nah, 850.0) + 25 * np.sin(2 * np.pi * 0.7 * t)
 ph = 2 * np.pi * np.cumsum(rpm / 60 * 2) / SR
 motor = sum(a_ * np.sin(k * ph + p_) for k, a_, p_ in ((1, 1.0, 0), (2, 0.5, 1), (3, 0.28, 2), (4, 0.14, 0.5)))
 motor = bp(motor + bp(rs.randn(n), 40, 300) * 0.6, 25, 1400)
-put(bed, motor * 0.09 * (0.25 + 0.75 * nah) * (t >= ta - 0.3), 0, 1, -0.5)
-put(bed, bp(rs.randn(n), 200, 2500) * 0.03 * (np.clip((t - ta) / 0.4, 0, 1) * (t < tb + 0.2)), 0, 1, -0.5)   # Reifen
+put(bed, motor * 0.09 * (0.25 + 0.75 * nah) * (t >= ta - 0.3) * draussen, 0, 1, -0.5)
+put(bed, bp(motor, None, 400) * 0.03 * drinnen * (1 - mask(t_geraete, D + 1, 0.3)), 0, 1, -0.3)   # gedämpft durch die Tür
 
 
 # ---------------------------------------------------------------- Ereignisse
@@ -352,19 +374,65 @@ def klingelton(dur):
     return bp(y, 300, 6000) * 0.3
 
 
-# Regel 9: Vibration + Ton
+def quietsch(dur=0.12):
+    """Turnschuh auf Hallenboden."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    f = 1900 + 900 * np.sin(np.pi * k / dur)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(m, 0.01, dur * 0.5) * 0.25
+
+
+def hallen_schritte(t0, t1, rate, gain, pan=0.0, quietschen=0.3):
+    tt = t0
+    while tt < t1:
+        put(fx, reverb(step(False) * (0.8 + 0.3 * rs.rand()), "halle", 0.3), tt, gain, pan)
+        if rs.rand() < quietschen:
+            put(fx, reverb(quietsch(0.08 + 0.08 * rs.rand()), "halle", 0.3), tt + 0.02, gain * 0.6, pan)
+        tt += 1 / rate * (0.92 + 0.16 * rs.rand())
+
+
+# Regeln: Vibration + Ton
 for ev in TL["events"]:
     if ev["kind"] == "buzz":
-        put(fx, buzz(), ev["t"], 0.9)
-        put(fx, ping(), ev["t"] + 0.35, 0.8)
+        put(fx, buzz(), ev["t"], 0.8)
+        put(fx, ping(), ev["t"] + 0.3, 0.55)
 # Catcher: die Gestalt dreht sich um (Stoff raschelt)
 put(fx, bp(rs.randn(int(0.5 * SR)), 300, 3000) * env(int(0.5 * SR), 0.15, 0.2) * 0.12, 0.35, 1, 0.2)
-# Auto: Bremsen, Scheinwerfer-Klack
+# Auto: Bremsen, Scheinwerfer-Klack; Rennen zur Tür
 put(fx, bp(rs.randn(int(0.8 * SR)), 2500, 6000) * env(int(0.8 * SR), 0.2, 0.3) * 0.035, tb - 0.6, 1, -0.5)
 put(fx, click(0.04, 800, 5000, 90) * 0.5, ta + 0.1, 1, -0.5)
-# Papa kommt einen Schritt näher (Einstellung „hand“)
-s_hand = SH["hand"]
-steps(S("p02") + 0.8, s_hand["t1"] + 0.3, 1.6, True, 0.35, "turnhalle", 0.1)
+rennen(E("p02") - 0.1, t_halle + 0.1, 3.4, 0.8)
+# Halle: Tür knallt zu, Bank wird davor geschoben
+s05 = SH["drinnen"]
+put(fx, reverb(thump(46, 0.6, 1.3) + bp(rs.randn(int(0.6 * SR)), 50, 1200) * env(int(0.6 * SR), 0.003, 0.15) * 0.8,
+               "halle", 0.5), s05["t0"] + 0.05, 0.9, 0.1)
+m_ = int(0.7 * SR)
+put(fx, reverb(bp(rs.randn(m_), 300, 2500) * env(m_, 0.05, 0.3) * 0.35, "halle", 0.4), s05["t0"] + 0.5, 1, 0.1)   # Bank
+hallen_schritte(s05["t0"] + 0.2, s05["t0"] + 1.1, 3.2, 0.5, -0.2)
+# Der Fahrer hämmert von draußen gegen die Tür (immer wieder, bis sie im Geräteraum sind)
+tt = SH["regel9"]["t0"] + 1.5
+while tt < SH["flucht"]["t0"] - 0.5:
+    if any(S(i) - 0.3 < tt < E(i) for i in ("r9", "r10", "r11")):   # nicht über Regeln hämmern
+        tt += 1.2
+        continue
+    for k in range(3):
+        put(fx, reverb(thump(55, 0.35, 0.8), "halle", 0.5), tt + k * 0.32, 0.55, 0.15)
+    tt += 6.5 + 2 * rs.rand()
+# Papa kommt näher (Einstellung „handy“)
+s07 = SH["handy"]
+hallen_schritte(s07["t0"], s07["t0"] + 1.6, 1.8, 0.4, 0.1, quietschen=0.1)
+# Flucht durch die Halle: quietschende Schuhe, Papa hinterher
+s11, s12 = SH["schade"], SH["flucht"]
+hallen_schritte(E("b05"), s12["t1"] + 1.0, 3.6, 0.8, 0.0, quietschen=0.5)
+hallen_schritte(E("p06") + 0.1, s12["t1"] + 2.0, 2.4, 0.45, -0.3, quietschen=0.15)
+# Geräteraum: Rolltor klappert, die Matte; Papas Schritte kommen näher und bleiben stehen
+s14, s16 = SH["versteck"], SH["regel13"]
+put(fx, reverb(bp(rs.randn(int(0.5 * SR)), 600, 4000) * env(int(0.5 * SR), 0.02, 0.15) * 0.3, "geraete", 0.3), s14["t0"] - 0.6,
+    1, 0.2)
+steps(s14["t0"] + 0.3, S("p07") + 0.3, 1.7, True, 0.5, "geraete", -0.2)
+steps(E("r13") + 0.1, s16["t1"] + 0.6, 1.6, True, 0.6, "geraete", -0.1)
+atem = bp(rs.randn(n), 300, 2500) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.8 * t)) ** 3 * 0.03
+put(fx, atem * mask(s14["t0"], D + 1, 0.4), 0)
 
 
 # ---------------------------------------------------------------- Musik: Spannungsfläche + Schläge
@@ -382,19 +450,27 @@ def pad(freqs, dur, g=1.0):
 
 drone = pad([55.0, 82.4, 110.0], D + 0.6, 1.0)[:n]
 endk = [e["t"] for e in TL["events"] if e["kind"] == "endkarte"][0]
-lvl = 0.09 + 0.04 * mask(S("r9") - 0.5, D + 1, 0.8)
+lvl = 0.08 + 0.03 * mask(S("r9") - 0.5, D + 1, 0.8) + 0.04 * mask(E("r11"), D + 1, 0.6)
 put(mus, drone * lvl, 0)
 high = pad([440.0, 466.2], D + 0.6, 1.0)[:n]
-put(mus, bp(high, 300, 3000) * 0.022, 0)
-# Akzente: Catcher-Schlag sofort, Schlag bei der Enthüllung, Regel 9, Auto, Ende
-put(mus, hit(0.85, 2.0), 0.0)
+put(mus, bp(high, 300, 3000) * 0.02 * (mask(0, t_halle, 0.4) + mask(S("r10"), D + 1, 0.8)), 0)
+# Akzente
+put(mus, hit(0.85, 2.0), 0.0)                        # Catcher
 put(mus, riser(0.9, 0.3), 0.35)
-put(mus, hit(0.8, 1.1), 1.25)                        # „Aber er steht vor mir.“ – kurzer Schlag, damit „Du lebst?!“ frei bleibt
+put(mus, hit(0.8, 1.1), 1.25)                        # Gesicht ist zu sehen
 put(mus, hit(0.55), S("p01") + 0.05)
-put(mus, hit(0.6), S("r9") + 0.05)
 put(mus, hit(0.7), ta + 0.15)                        # Scheinwerfer
-heart(0.2, endk, 88, 128, pause=[(S("n01") - 0.2, E("n01") + 0.2)])
-put(mus, riser(1.0, 0.35), endk - 1.0)
+put(mus, hit(0.6), S("r9") + 0.05)
+put(mus, riser(1.0, 0.22), S("r10") - 1.1)
+put(mus, hit(0.5), S("p05") + 0.05)                  # „Bruno.“
+put(mus, riser(0.8, 0.25), S("r11") - 0.95)
+put(mus, hit(0.9, 2.0), E("r11") + 0.03)             # direkt nach „… LAUF.“
+put(mus, hit(0.6), S("s01") + 0.05)
+put(mus, hit(0.55), S("r12") + 0.05)
+put(mus, hit(0.6), S("l01") + 0.02)                  # Lina!
+put(mus, hit(0.7, 2.0), E("r13") + 0.03)
+heart(0.2, endk, 84, 130, pause=[(S("n01") - 0.2, E("n01") + 0.2), (S("n04") - 0.2, E("p05") + 0.2)])
+put(mus, riser(1.4, 0.35), endk - 1.4)
 put(mus, hit(1.1, 3.5), endk)
 
 

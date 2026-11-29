@@ -15,7 +15,7 @@ W, H = 1080, 1920
 sys.path.insert(0, HERE)
 from story import PART  # noqa: E402
 
-SCHLAGZEILE = [("DAS IST", False), ("NICHT DEIN", False), ("VATER.", True)]
+SCHLAGZEILE = [("IHR HATTET", False), ("NIE EINEN", False), ("HUND.", True)]
 
 
 def font(sz):

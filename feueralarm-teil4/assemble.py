@@ -23,7 +23,7 @@ TL = json.load(open(os.path.join(HERE, "timeline.json"), encoding="utf-8"))
 SHOTS = json.load(open(os.path.join(BUILD, "shots.json"), encoding="utf-8"))
 TOTAL = TL["total"]
 ENDK = [e["t"] for e in TL["events"] if e["kind"] == "endkarte"][0]
-TIMES = {9: "12:09"}
+TIMES = {9: "12:09", 10: "12:10", 11: "12:11", 12: "12:12", 13: "12:13"}
 YELLOW = (255, 204, 0)
 RED = (255, 59, 48)
 
@@ -227,6 +227,20 @@ def icon_handy(sz, col):
     return im
 
 
+def icon_schloss(sz, col):
+    """Vorhängeschloss (Handy behalten)."""
+    im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    s = sz / 100
+    d.arc((30 * s, 10 * s, 70 * s, 58 * s), 180, 360, fill=col, width=int(9 * s))
+    d.line([(30 * s, 34 * s), (30 * s, 46 * s)], fill=col, width=int(9 * s))
+    d.line([(70 * s, 34 * s), (70 * s, 46 * s)], fill=col, width=int(9 * s))
+    d.rounded_rectangle((20 * s, 44 * s, 80 * s, 92 * s), int(8 * s), fill=col)
+    d.ellipse((44 * s, 58 * s, 56 * s, 70 * s), fill=(20, 20, 24, 255))
+    d.rectangle((47 * s, 66 * s, 53 * s, 80 * s), fill=(20, 20, 24, 255))
+    return im
+
+
 def icon_fenster(sz, col):
     """Autofenster mit Pfeil nach draußen."""
     im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
@@ -265,7 +279,7 @@ def endcard():
     f = font(76)
     d.text(((W - d.textlength(q, font=f)) / 2, 340), q, font=f, fill=(255, 255, 255))
     # zwei Kacheln
-    tiles = [(ENDKARTE["a"], (36, 122, 220), icon_allein), (ENDKARTE["b"], (214, 64, 52), icon_handy)]
+    tiles = [(ENDKARTE["a"], (36, 122, 220), icon_handy), (ENDKARTE["b"], (214, 64, 52), icon_schloss)]
     tw = (x1 - x0 - 30) // 2
     for k, ((title, sub), col, ic) in enumerate(tiles):
         tx = x0 + k * (tw + 30)
@@ -396,7 +410,9 @@ def vignette(strength):
 def grade(arr, t):
     s = set_at(t)
     a = arr.astype(np.float32)
-    if s["set"] == "turnhalle":   # Abend hinter der Turnhalle: dunkel, bläulich, starke Vignette
+    if s["set"] == "halle":       # dunkle Turnhalle, nur Notlicht: sehr dunkel, kalt-grünlich, starke Vignette
+        a = a * np.array([0.7, 0.8, 0.86]) * 0.84 * vignette(0.75)   # etwas heller, damit es auf dem Handy lesbar bleibt
+    elif s["set"] == "turnhalle":   # Abend hinter der Turnhalle: dunkel, bläulich, starke Vignette
         a = a * np.array([0.78, 0.84, 1.0]) * 0.78 * vignette(0.7)
     elif s["set"] in ("hof", "strasse"):    # Regen: kühl, etwas dunkler
         grau = a.mean(axis=2, keepdims=True)

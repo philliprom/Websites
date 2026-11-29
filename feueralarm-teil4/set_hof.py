@@ -357,6 +357,101 @@ def turnhalle_hinten():
     T.box("th_zufahrt", (14, 3.6, 0.03), T.mat("StrasseAsphalt", "#55595f"), loc=(-15.5, sum(TOR_Y) / 2, 0.005), line=0)
 
 
+def turnhalle_innen():
+    """Teil 4 (neu): dunkle Turnhalle von innen. Wand mit dem Hintereingang bei y=0 (Innenseite y=0.6, Tür bei x=0),
+    Halle bis y≈20.6, Breite x −14..14. Geräteraum rechts hinter einer Öffnung (x 14..20, y 9.5..13.5) mit halb offenem
+    Rolltor, Weichbodenmatte schräg an der Rückwand (Versteck). Notlicht grün über den Türen."""
+    holz = T.mat("Hallenboden", "#b8915c")
+    T.box("h_boden", (34, 22, 0.1), holz, loc=(3, 10.6, -0.05), line=0)
+    for k, (x0, y0, w, h, c) in enumerate(((0, 10.6, 0.07, 19.6, "#e9e4d8"), (-13.6, 10.6, 0.07, 19.6, "#e9e4d8"),
+                                            (13.6, 10.6, 0.07, 19.6, "#e9e4d8"), (0, 1.0, 27.2, 0.07, "#e9e4d8"),
+                                            (0, 20.2, 27.2, 0.07, "#e9e4d8"), (-8, 10.6, 0.06, 19.6, "#c8403a"),
+                                            (8, 10.6, 0.06, 19.6, "#c8403a"), (0, 6.0, 27.2, 0.06, "#3d63a8"),
+                                            (0, 15.2, 27.2, 0.06, "#3d63a8"))):
+        T.box(f"h_linie_{k}", (w, h, 0.012), T.mat(f"Linie_{c}", c), loc=(x0, y0, 0.006), line=0)
+    T.torus("h_mittelkreis", 1.8, 0.035, T.mat("Linie_#e9e4d8", "#e9e4d8"), loc=(0, 10.6, 0.008), line=0, axis="Z")
+    wand = T.mat("HallenWand", "#b9b2a3")
+    prall = T.mat("Prallschutz", "#2f4a6e")
+    # Wände (rechts mit Öffnung zum Geräteraum)
+    T.box("h_wand_tuer", (28.4, 0.6, 9), wand, loc=(0, 0.3, 4.5), line=0.02)
+    T.box("h_wand_hinten", (28.4, 0.6, 9), wand, loc=(0, 20.9, 4.5), line=0.02)
+    T.box("h_wand_links", (0.6, 21.2, 9), wand, loc=(-14.3, 10.6, 4.5), line=0.02)
+    for k, (y0, y1) in enumerate(((0.6, 9.5), (13.5, 20.6))):
+        T.box(f"h_wand_rechts_{k}", (0.6, y1 - y0, 9), wand, loc=(14.3, (y0 + y1) / 2, 4.5), line=0.02)
+    T.box("h_sturz", (0.6, 4.0, 6.0), wand, loc=(14.3, 11.5, 6.0), line=0.02)
+    for k, (sx, sy, sz, lx, ly) in enumerate(((28.0, 0.08, 2.0, 0, 0.64), (28.0, 0.08, 2.0, 0, 20.56),
+                                              (0.08, 20.0, 2.0, -13.96, 10.6))):
+        T.box(f"h_prall_{k}", (sx, sy, sz), prall, loc=(lx, ly, 1.0), line=0.01)
+    for k, (y0, y1) in enumerate(((0.6, 9.5), (13.5, 20.6))):
+        T.box(f"h_prall_r_{k}", (0.08, y1 - y0, 2.0), prall, loc=(13.96, (y0 + y1) / 2, 1.0), line=0.01)
+    fen = T.mat("HallenFenster", "#1f2b3f")
+    for sx in (-1, 1):
+        for k in range(5):
+            T.box(f"h_fenster_{sx}_{k}", (0.1, 2.6, 1.4), fen, loc=(sx * 13.95, 2.6 + k * 4.0, 6.8), line=0.012)
+    for k in range(6):   # Dachbinder
+        T.box(f"h_binder_{k}", (28.4, 0.25, 0.5), T.mat("Binder", "#4a4f57"), loc=(0, 1.5 + k * 3.6, 8.6), line=0.01)
+    # Hintereingang von innen (zu), Notausgang-Schilder, Notleuchten
+    T.box("h_tuerrahmen", (1.45, 0.12, 2.38), T.mat("TuerRahmen", "#4f5864"), loc=(0, 0.66, 1.19), line=0.01)
+    T.box("h_tuer", (1.12, 0.08, 2.12), T.mat("StahlTuer", "#6f7a86"), loc=(0, 0.7, 1.07), line=0.01)
+    T.box("h_tuergriff", (0.18, 0.06, 0.04), T.mat("AutoChrom", "#c9ced6"), loc=(0.38, 0.77, 1.05), line=0.003)
+    for k, (x, y, rz) in enumerate(((0, 0.66, 0), (13.9, 4.0, 90), (-13.9, 16.0, -90))):
+        T.plane(f"h_notausgang_{k}", (0.6, 0.22), T.mat("HofNotausgang", "#16964f", tex=tex("notausgang.png")),
+                loc=(x, y + (0.02 if k == 0 else 0), 2.62), rot=(90, 0, 180 + rz))
+    notlicht = T.mat("Notlicht", "#e8fff0")
+    for k, (x, y) in enumerate(((-7, 0.66), (7, 0.66), (-7, 20.54), (7, 20.54))):
+        T.box(f"h_notlicht_{k}", (0.5, 0.06, 0.12), notlicht, loc=(x, y, 4.2), line=0.004)
+    # Basketballkörbe an den Stirnseiten (links/rechts)
+    for sx in (-1, 1):
+        T.box(f"h_brett_{sx}", (0.06, 1.8, 1.05), T.mat("Brett", "#f2f2ee"), loc=(sx * 13.2, 10.6, 3.4), line=0.01)
+        T.box(f"h_brett_q_{sx}", (0.07, 0.6, 0.45), T.mat("BrettQ", "#c8403a"), loc=(sx * 13.17, 10.6, 3.25), line=0.004)
+        T.torus(f"h_korb_{sx}", 0.23, 0.02, T.mat("Korb", "#e2702a"), loc=(sx * 12.85, 10.6, 3.05), line=0.003, axis="Z")
+        T.box(f"h_arm_{sx}", (0.9, 0.08, 0.08), T.mat("Binder", "#4a4f57"), loc=(sx * 13.65, 10.6, 3.6), line=0.004)
+    # Sprossenwand an der hinteren Wand
+    hz = T.mat("Sprossen", "#c89b5f")
+    for k in range(9):
+        x = -12 + k * 1.0
+        T.box(f"h_spross_pfosten_{k}", (0.08, 0.08, 2.7), hz, loc=(x, 20.45, 1.35), line=0.004)
+    for j in range(16):
+        T.cylinder(f"h_sprosse_{j}", 0.025, 8.0, hz, loc=(-8.0, 20.42, 0.2 + j * 0.16), axis="X", line=0.002, segs=8)
+    # Kletterseile
+    seil = T.mat("Seil", "#cdb88d")
+    for k in range(4):
+        T.cylinder(f"h_seil_{k}", 0.025, 7.4, seil, loc=(-3 + k * 1.2, 14.0, 4.9), line=0.002, segs=8)
+    # Langbänke (eine an der Tür als Barrikade)
+    bank = T.mat("Bank", "#a77c48")
+    for k, (x, y, rz) in enumerate(((-9, 3.0, 0), (9, 18.5, 0), (0.0, 1.25, 0))):
+        o = T.box(f"h_bank_{k}", (3.5, 0.24, 0.06), bank, loc=(x, y, 0.32), line=0.006)
+        o.rotation_euler[2] = math.radians(rz)
+        for sx in (-1, 1):
+            T.box(f"h_bankfuss_{k}_{sx}", (0.05, 0.3, 0.29), bank, loc=(x + sx * 1.5, y, 0.145), line=0.004)
+    # Geräteraum (x 14.6..20, y 8..15), niedrige Decke, halb offenes Rolltor
+    gr = T.mat("GeraeteWand", "#8f897d")
+    T.box("g_wand_hinten", (0.4, 7.4, 3.4), gr, loc=(20.2, 11.5, 1.7), line=0.015)
+    for k, y in enumerate((7.8, 15.2)):
+        T.box(f"g_wand_{k}", (5.6, 0.4, 3.4), gr, loc=(17.4, y, 1.7), line=0.015)
+    T.box("g_decke", (6.0, 7.8, 0.2), T.mat("GeraeteDecke", "#5c5a55"), loc=(17.4, 11.5, 3.45), line=0.01)
+    T.box("g_rolltor_rolle", (0.5, 4.2, 0.5), T.mat("Rolltor", "#6c737d"), loc=(14.1, 11.5, 2.95), line=0.008)
+    for k in range(5):
+        T.box(f"g_lamelle_{k}", (0.06, 4.0, 0.16), T.mat("Rolltor", "#6c737d"), loc=(14.05, 11.5, 2.62 - k * 0.17),
+              line=0.004)
+    matte = T.mat("Weichboden", "#2d4f9e")
+    T.box("g_matte_liegend", (3.0, 2.1, 0.45), matte, loc=(17.0, 9.4, 0.225), line=0.012, bevel=0.05)
+    T.box("g_matte_liegend2", (3.0, 2.1, 0.45), matte, loc=(17.0, 9.4, 0.675), line=0.012, bevel=0.05)
+    o = T.box("g_matte_schraeg", (0.45, 2.3, 2.9), matte, loc=(19.15, 12.4, 1.32), line=0.012, bevel=0.05)
+    o.rotation_euler[1] = math.radians(24)           # oben an der Rückwand, unten 1,4 m davor: Versteck dahinter
+    for k in range(4):
+        T.box(f"g_kleinmatte_{k}", (2.0, 1.0, 0.08), T.mat("Kleinmatte", "#3c6fb6"), loc=(15.6, 14.2, 0.04 + k * 0.08),
+              line=0.004)
+    T.box("g_ballwagen", (1.0, 0.7, 0.6), T.mat("Ballwagen", "#3d4148"), loc=(15.6, 8.7, 0.45), line=0.006)
+    for k in range(6):
+        T.ellipsoid(f"g_ball_{k}", (0.24, 0.24, 0.24), T.mat("Ball" + str(k % 2), ("#e2702a", "#e9e4d8")[k % 2]),
+                    loc=(15.3 + (k % 3) * 0.3, 8.55 + (k // 3) * 0.3, 0.86), line=0.004, segs=12, rings=8)
+    for k in range(4):   # Kasten
+        T.box(f"g_kasten_{k}", (1.4 - k * 0.04, 0.9, 0.24), T.mat("Kasten", "#b8895a"), loc=(15.8, 12.3, 0.12 + k * 0.24),
+              line=0.006)
+    T.box("g_kasten_deckel", (1.3, 0.86, 0.1), T.mat("KastenLeder", "#7b4a2c"), loc=(15.8, 12.3, 1.01), line=0.005)
+
+
 def strasse(laenge=280.0):
     """Gerade Straße entlang +Y bis zur Ampel. Gibt die Ampel-Lichter zurück (rot/gelb/grün)."""
     T.box("str_asphalt", (9, laenge, 0.1), T.mat("StrasseAsphalt", "#55595f"), loc=(0, laenge / 2 - 10, -0.05), line=0)

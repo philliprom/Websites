@@ -28,6 +28,7 @@ LINE = {l["id"]: l for l in TL["lines"]}
 SETLOOK = {
     "strasse": dict(bg="#9aa4b0", light=(0.3, -0.4, 0.85), shadow=0.3),
     "turnhalle": dict(bg="#3e4754", light=(0.05, -0.75, 0.65), shadow=0.42),
+    "halle": dict(bg="#10141b", light=(0.25, 0.55, 0.8), shadow=0.38),
     "hof": dict(bg="#7f8996", light=(0.2, -0.3, 0.9), shadow=0.25),
     "auto": dict(bg="#b9c4cf", light=(0.3, -0.4, 0.85), shadow=0.3),
     "klasse": dict(bg="#bcd9ee", light=(-0.75, -0.25, 0.62), shadow=0.32),

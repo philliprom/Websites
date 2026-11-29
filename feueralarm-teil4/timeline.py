@@ -18,16 +18,20 @@ TRIM = os.path.join(CACHE, "trim")
 # Pause VOR der Zeile (Sekunden); Standard 0.2
 GAP = {
     "n01": 1.75,         # Catcher-Text, die Gestalt dreht sich um: Papa
-    "n02": 0.3,
-    "p01": 0.32,         # gleicht die längere Zeile „Du lebst noch?!“ aus (Bilder bleiben synchron)
-    "b01": 0.3,
-    "p02": 0.35,
-    "r9": 0.8,           # Vibration
-    "n03": 0.45,
-    "p03": 1.6,          # Scheinwerfer, Motor: das blaue Auto biegt in die Einfahrt
-    "b02": 0.15,
+    "n02": 0.3, "p01": 0.32, "b01": 0.3,
+    "p02": 1.4,          # Scheinwerfer: das blaue Auto biegt in die Einfahrt
+    "p03": 1.5,          # rein in die Halle, Tür knallt zu
+    "r9": 0.8, "b02": 0.35, "b03": 0.2,
+    "p04": 0.4, "n03": 0.25,
+    "r10": 0.8, "n04": 0.4, "p05": 0.35,
+    "r11": 0.8, "p06": 0.45, "b05": 0.15,
+    "s01": 1.0,          # Flucht durch die Halle, Sander über die Lautsprecher
+    "r12": 0.6,
+    "p07": 1.4,          # hinter die Matte, Stille, Schritte
+    "l01": 0.5, "b06": 0.25, "l02": 0.3,
+    "r13": 0.43,         # gleicht Linas längere Zeile aus (Regel 13 bleibt an derselben Stelle)
 }
-END_PAUSE = 1.0         # Endkarte direkt nach „Lauf! Lauf!“
+END_PAUSE = 1.6         # seine Füße stehen direkt vor der Matte …
 END_CARD = 4.0
 REGEL_TEMPO = 1.0       # keine künstliche Beschleunigung mehr (klang unnatürlich)
 MAX_PAUSE = 0.45        # nur sehr lange Pausen innerhalb einer Zeile kürzen

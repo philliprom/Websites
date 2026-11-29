@@ -166,6 +166,13 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
   wurde „Aus“). Kein Handy-Summen über das erste Wort legen.
 - Teil 3 (`feueralarm-teil3/`): Sets `strasse` (draußen, Figuren stehend) und `turnhalle` (Abend), Gestalt mit Kapuze,
   Ende mit halber Kopfdrehung (Gesicht bleibt verborgen) als Cliffhanger.
+- **Fortsetzungen nicht kürzen.** Der wichtigste Fehler der Serie: Aus „Ø 51 s bei 130 s“ wurde „zu lang“ gelesen,
+  jede Fortsetzung wurde halb so lang (66 → 39 → 27 s) und verlor, was Teil 1 trägt: Regel-Rhythmus (alle 15–25 s eine
+  neue Regel, 4–5 pro Folge), Schule als Ort, Bösewicht aktiv im Bild, viele Figuren, viele kleine Enthüllungen.
+  51 s Wiedergabe ist stark (TikTok belohnt Gesamt-Wiedergabezeit). Richtwert je Folge: 80–130 s, 24–37 Zeilen,
+  5 Regeln, 3+ Orte in der Schule, 15+ Einstellungen. Noah liest die Regeln vor (wie in Teil 1), nicht eine andere Stimme.
+- **Beste Momente zum Teilen** sind kleine Tests/Fallen, die der Zuschauer sofort versteht (Teil 4: „Wie hieß unser
+  Hund?“ – „Bruno.“ – „Ihr hattet NIE einen Hund.“). Solche Momente gehören ins Titelbild und in die Beschreibung.
 - **Catcher für Fortsetzungen** (ab Teil 4): Teil 2/3 blieben bei ~1.000 Aufrufen stehen, Teil 1 hatte 11.900. In
   `story.py` `CATCHER = [(text, farbe), …]` setzen: großer Text in den ersten 3 s, der ohne Vorwissen funktioniert
   („Mein Vater ist tot.“ / „Aber er steht vor mir.“), dazu den Cliffhanger der letzten Folge sofort auflösen. Jede Aussage
