@@ -37,6 +37,7 @@ und das Verfahren, das sie behoben hat:
 | Sprache zu leise neben der Alarmklingel | Klingel mit hohen Anteilen | Seitenketten-Absenkung: Hintergrund ≥ 12 dB unter der Stimme; Klingel tiefpassgefiltert |
 | „Hier ist Pohl“ / „Hausmeister Pohl“ → „Paul“ (alle Takes, schon bei leichtem Hall) | Name an Vornamen-Stelle, Whisper-Sprachmodell erwartet „Paul“ | „Hier spricht **Herr Pohl, der Hausmeister**“: 4/4 Takes auch mit Lautsprecher-Effekt richtig; Takes vorab durch die Effektkette prüfen (`feueralarm-teil5/durchsage_check.py`) |
 | Ben in einer Zeile 191 Hz statt ~280 Hz | Klon-Variante in tieferer Lage, Whisper-Auswahl merkt das nicht | Tonhöhe je Figur nach der Auswahl prüfen (parselmouth, ±30 %), Variante in Normallage nehmen, Pause danach um die Längendifferenz kürzen |
+| Take mit hart abgeschnittenem Anfang/Ende (Sprache schon im ersten bzw. noch im letzten 20-ms-Stück, z. B. „Der bewegt sich nicht mal.“ −20 dB am Anfang) | Klon bricht mitten im Laut ab; Whisper hört trotzdem alles | `voices2.py wahl` stuft solche Takes ab (Spalte `rand` > −40 dB → −0,3); `sound.py` blendet jede Zeile 6 ms ein und 30 ms aus (kein Knacken). Beim Tausch wegen Tonhöhe die Ränder mitprüfen |
 
 Zahlen nach dem Verfahren (Feueralarm): alle 37 Zeilen trocken exakt erkannt; im Endmix 36 von 37 (verbliebener Rest:
 „dem/den“ beim Rennen).

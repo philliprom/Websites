@@ -96,6 +96,11 @@ def wahl(model, whisper_dir, only=None):
         rows = []
         for f in files:
             w, sr = sf.read(f, dtype="float32")
+            # hart abgeschnittener Anfang/Ende (Sprache schon im ersten bzw. noch im letzten 20-ms-Stück) knackt im Mix
+            k_ = int(0.02 * sr)
+            pk = float(np.abs(w).max()) + 1e-9
+            rand = max(20 * np.log10(float(np.sqrt((w[:k_] ** 2).mean())) / pk + 1e-9),
+                       20 * np.log10(float(np.sqrt((w[-k_:] ** 2).mean())) / pk + 1e-9))
             w = trim(w, sr)
             w16 = resample_poly(w, 16000, sr).astype(np.float32)
             segs, _ = asr.transcribe(w16, language="de", word_timestamps=True, beam_size=5)
@@ -109,7 +114,9 @@ def wahl(model, whisper_dir, only=None):
             score = float(np.mean(probs)) + 0.8 * min(probs) - 2.0 * e + 1.0 * (sim - 0.95)
             if cps < 7 or cps > 22:  # sehr gedehnt oder gehetzt
                 score -= 0.15
-            rows.append(dict(datei=os.path.basename(f), score=round(score, 3), wer=round(e, 2),
+            if rand > -40:           # abgeschnitten
+                score -= 0.3
+            rows.append(dict(datei=os.path.basename(f), score=round(score, 3), wer=round(e, 2), rand=round(rand, 1),
                              mean=round(float(np.mean(probs)), 2), min=round(min(probs), 2), sim=round(sim, 3),
                              dur=round(dur, 2), hyp=hyp))
         rows.sort(key=lambda r: -r["score"])

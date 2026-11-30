@@ -112,6 +112,9 @@ DRAUSSEN = {"a22", "a24", "a26"}               # hinter der geschlossenen Klasse
 for l in TL["lines"]:
     w, sr = sf.read(os.path.join(HERE, "tts_cache", "trim", f'{l["id"]}.wav'), dtype="float32")
     w = resample_poly(w, SR, sr).astype(np.float64)
+    fi, fo = int(0.006 * SR), int(0.03 * SR)          # kurze Blenden: kein Knacken, falls eine Aufnahme hart endet
+    w[:fi] *= np.linspace(0, 1, fi)
+    w[-fo:] *= np.linspace(1, 0, fo)
     e = EMO[l["id"]].lower()
     target = -20.5
     if "whisper" in e:
