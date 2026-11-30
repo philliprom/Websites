@@ -182,7 +182,7 @@ def main():
         T.flatten_static()
         T.merge_children(K.flurtuer_beweglich(), recursive=True)
         T.merge_children(K.stuhl_keil(), recursive=True)
-        T.merge_children(K.vorbtuer_beweglich(), recursive=True)
+        T.merge_children(K.vorbtuer_beweglich(), recursive=True, keep=[bpy.data.objects["vorbtuer_schild"]])
         for nm, key, pose in (("Ben", "ben", "stehen"), ("Sander", "sander", "stehen")):
             R = C.baue(nm, key, pose=pose)
             T.merge_rig(R)

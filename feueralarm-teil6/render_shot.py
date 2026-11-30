@@ -306,6 +306,7 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
             w = min(1.0, max(0.0, (t - a) / max(b - a, 1e-3)))
             fenster.location.z = fenster_z0 - 0.62 * w
             fenster.keyframe_insert("location", frame=f)
+        gedreht = {(n_, a_) for k_, n_, a_, _, _ in c.props if k_ == "rot"}
         for kind, name, achse, keys, ease in c.props:
             ob = O.get(name)
             if ob is None:
@@ -315,9 +316,12 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
                 w = 0.0
                 if a <= t <= b:
                     w = amp * math.sin(2 * math.pi * fq * (t - a)) * math.sin(math.pi * (t - a) / max(b - a, 1e-3))
-                base = ob.get("_ruhe")
-                if base is None:
-                    ob["_ruhe"] = base = math.degrees(ob.rotation_euler[achse])
+                if (name, achse) in gedreht:      # wird in diesem Bild schon von c.dreh gesetzt: darauf aufbauen
+                    base = math.degrees(ob.rotation_euler[achse])
+                else:
+                    base = ob.get("_ruhe")
+                    if base is None:
+                        ob["_ruhe"] = base = math.degrees(ob.rotation_euler[achse])
                 ob.rotation_euler[achse] = math.radians(base + w)
                 ob.keyframe_insert("rotation_euler", frame=f)
                 continue

@@ -116,54 +116,57 @@ else:                 # NICHT ZU POHL: die „Papa“-Nachricht entlarvt sich
         b, s = klasse(c)
         b.brow(c.t0, "schreck", 0.01)
         b.say(c.S("x3b"), c.env("x3b"))
-        b.look(c.S("x3b") + 0.5, TUER_IN, 0.25)                   # „Da steht SIE!“
-        b.look(c.E("x3b") - 0.3, "cam", 0.25)
-        b.look(c.S("x4b") + 0.6, VORB_IN, 0.25)
-        b.move(c.E("x4b") - 0.3, c.t1 + 1.2, (-2.4, 5.25, 0), walk=True, rot=heading(BEN_H, (-2.4, 5.25)))
-        c.pov.at(c.t0, pos=P, target=BEN_H_KOPF + Vector((0, 0, -0.08)), dur=0.01, lens=22)
-        c.pov.at(c.S("x3b") + 0.5, target=FENSTER_T, dur=0.3, lens=30)                 # Blick zur Tür: da steht sie
-        c.pov.at(c.E("x3b") - 0.2, target=BEN_H_KOPF + Vector((0, 0, -0.08)), dur=0.3, lens=22)
-        c.pov.at(c.E("x4b") - 0.3, target=VORB_IN, dur=0.45, lens=20)
-        c.pov.shake = 0.6
+        b.look(c.S("x3b") + 0.5, TUER_IN, 0.4)                    # „Da steht SIE!“ – er schaut zur Tür, wir nicht
+        b.look(c.E("x3b") - 0.4, "cam", 0.4)
+        b.brow(c.S("x4b"), "sorge", 0.4)
+        b.look(c.S("x4b") + 1.4, VORB_IN, 0.5)                     # „Hinter dem Pult!“
+        b.move(c.S("x4b") + 1.8, c.t1 + 0.4, (-2.55, 5.4, 0), walk=True, rot=heading(BEN_H, (-2.55, 5.4)))
+        c.pov.at(c.t0, pos=P, target=BEN_H_KOPF + Vector((0, 0, -0.1)), dur=0.01, lens=22)
+        c.pov.at(c.S("x4b") + 1.9, target=Vector((-1.6, 5.1, 1.35)), dur=c.t1 - c.S("x4b") - 1.9, lens=21)   # ruhig mitschwenken
+        c.pov.shake = 0.35
 
 
 @shot("05_zwei", "klasse6", lambda c: c.S("s02") - 1.1)
 def s05(c):
     b, s = klasse(c)
-    b.place((-2.4, 5.25, 0), heading((-2.4, 5.25), (-3.0, 6.2)))
-    b.arm(c.t0 + 0.1, "r", "greifen", 0.2)
-    c.dreh("vorbtuer_angel", 2, [(c.t0 + 0.25, 0.0), (c.t0 + 0.7, -95.0)], ease="out")
-    b.arm(c.t0 + 0.75, "r", "stehen", 0.3)
-    b.move(c.t0 + 0.6, c.t0 + 1.2, (-3.0, 6.45, 0), walk=True, rot=heading((-2.4, 5.25), (-3.0, 6.45)))   # durch die Tür
-    b.move(c.t0 + 1.2, c.t0 + 1.9, (-2.2, 7.7, 0), walk=True, rot=heading((-3.0, 6.45), (-2.2, 7.7)))
+    b.place((-2.55, 5.4, 0), heading((-2.55, 5.4), (-3.0, 6.2)))
+    b.arm(c.t0 + 0.15, "r", "greifen", 0.4)                         # drückt die Klinke ganz langsam runter
+    c.dreh("vorbtuer_angel", 2, [(c.t0 + 0.5, 0.0), (c.t0 + 1.7, -95.0)], ease="inout")
+    b.arm(c.t0 + 1.6, "r", "stehen", 0.4)
+    b.look(c.t0 + 0.2, VORB_IN + Vector((0, 0.6, 0)), 0.3)
+    b.look(c.t0 + 1.4, "cam", 0.4)                                  # holt uns mit dem Blick nach
+    b.move(c.t0 + 1.9, c.t0 + 2.6, (-3.0, 6.45, 0), walk=True, rot=heading((-2.55, 5.4), (-3.0, 6.45)))
+    b.move(c.t0 + 2.6, c.t0 + 3.4, (-2.3, 7.5, 0), walk=True, rot=heading((-3.0, 6.45), (-2.3, 7.5)))
+    b.move(c.t0 + 3.4, c.t1, (-2.3, 7.5, 0), walk=False, rot=heading((-2.3, 7.5), (-3.0, 6.2)))
+    b.look(c.t0 + 3.3, "cam", 0.3)
     s.say(c.S("s02"), c.env("s02"))
-    c.pov.linear = False
-    c.pov.at(c.t0, pos=P, target=VORB_IN, dur=0.01, lens=20)
-    c.pov.at(c.t0 + 0.5, pos=Vector((-2.3, 5.65, 1.5)), target=VORB_IN + Vector((0, 0.5, 0)), dur=0.9)
-    c.pov.at(c.S("s02") + 0.2, target=FENSTER_T, dur=0.4, lens=24)                       # Blick zurück: „Zwei.“
-    c.pov.at(c.E("s02") + 0.1, pos=DOORWAY, target=VORB_IN + Vector((0, 1.5, 0)), dur=0.5, lens=20)
-    c.pov.run.append((c.t0 + 0.4, c.t0 + 1.5))
-    c.pov.shake = 0.9
+    c.pov.at(c.t0, pos=P, target=Vector((-1.6, 5.1, 1.35)), dur=0.01, lens=21)
+    c.pov.at(c.t0 + 0.05, pos=Vector((-2.0, 5.45, 1.5)), target=VORB_IN + Vector((0, 0.3, 0.05)), dur=2.2, lens=21)
+    c.pov.at(c.t0 + 2.6, pos=Vector((-2.8, 5.85, 1.5)), target=VORB_IN + Vector((0.4, 1.6, 0.05)), dur=0.8)   # erst, wenn Ben drin ist
+    c.pov.at(c.t0 + 3.3, pos=Vector((-3.0, 6.15, 1.5)), target=Vector((-2.35, 7.5, 1.4)), dur=c.t1 - c.t0 - 3.3)
+    c.pov.shake = 0.3
 
 
 @shot("06_drei", "klasse6", lambda c: c.S("s03") - 0.3)
 def s06(c):
-    b, s = klasse(c, stuhl=False)
-    b.place((-2.2, 7.7, 0), heading((-2.2, 7.7), (DOORWAY.x, DOORWAY.y)))
-    tk = c.E("s03") - 0.05                                     # Tür fliegt auf, der Stuhl kippt
-    c.dreh("vorbtuer_angel", 2, [(c.t0, -95.0)])
-    c.dreh("flurtuer_angel", 2, [(tk, 0.0), (tk + 0.22, -80.0)], ease="in")
-    c.schieb("stuhl_keil", [(tk, KEIL_ZIEL), (tk + 0.35, (3.2, 3.9, 0.0))])
-    c.dreh("stuhl_keil", 2, [(c.t0, 90.0)])
-    c.dreh("stuhl_keil", 0, [(tk, 12.0), (tk + 0.45, 88.0)], ease="in")
-    s.say(c.S("s03"), c.env("s03"))
-    s.move(tk + 0.25, tk + 1.2, (3.1, 4.6, 0), walk=True, rot=heading(SANDER_T, (DOORWAY.x, DOORWAY.y)))
-    s.look(tk + 0.3, "cam", 0.2)
-    s.brow(tk + 0.3, "boese", 0.2)
-    c.pov.at(c.t0, pos=DOORWAY, target=TUER_IN, dur=0.01, lens=26)
-    c.pov.at(tk + 1.0, target=Vector((-3.0, 8.0, 1.3)), dur=0.3, lens=18)           # weg hier, ins Dunkle
-    c.pov.at(tk + 1.15, pos=Vector((-3.25, 7.1, 1.5)), dur=0.5)
-    c.pov.shake = 1.0
+    b, s = klasse(c)
+    s.place((5.6, 2.0, 0), 0)                                       # nur zu hören
+    b.place((-2.3, 7.5, 0), heading((-2.3, 7.5), (-3.0, 6.2)))
+    b.move(c.t0 + 0.1, c.t0 + 0.8, (-3.0, 6.35, 0), walk=True, rot=heading((-2.3, 7.5), (-3.0, 5.0)))
+    b.arm(c.t0 + 0.7, "r", "greifen", 0.3)
+    tz = c.t0 + 0.9                                                 # Ben zieht die Tür leise zu
+    c.dreh("vorbtuer_angel", 2, [(c.t0, -95.0), (tz, -95.0), (tz + 1.1, -2.0)], ease="inout")
+    b.arm(tz + 1.2, "r", "stehen", 0.4)
+    tk = c.E("s03") - 0.05                                          # draußen fliegt die Klassentür auf
+    c.wackel("vorbtuer_angel", 2, max(tk, tz + 1.15), max(tk, tz + 1.15) + 0.5, 0.6, 12.0)
+    b.move(tk + 0.15, tk + 0.6, (-3.0, 6.35, 0), walk=False, rot=heading((-3.0, 6.35), (-3.6, 7.55)))   # dreht sich um
+    b.look(tk + 0.2, "cam", 0.25)
+    b.brow(tk + 0.1, "schreck", 0.1)
+    b.look(tk + 1.1, Vector((-3.8, 8.1, 0.6)), 0.4)                 # weiter, nach hinten, die Treppe runter
+    c.pov.at(c.t0, pos=Vector((-3.65, 7.55, 1.5)), target=VORB_IN + Vector((0.15, 0, 0.1)), dur=0.01, lens=22)
+    c.pov.at(tk + 0.2, target=Vector((-3.0, 6.35, 1.5)), dur=0.5, lens=24)
+    c.pov.at(tk + 1.2, target=Vector((-3.9, 8.1, 1.0)), dur=0.7, lens=21)
+    c.pov.shake = 0.3
 
 
 # ============================================================ KELLER K3

@@ -58,6 +58,18 @@ in `out/kommentar.txt` ist darauf zugeschnitten.
 - Stimme überall ≥ 14,8 dB über Hintergrund (knappste Zeile v01 „Hallo, Noah.“), Tonhöhe je Figur ohne Ausreißer
 - Gemeinsamer Teil identisch: Abstimmungs-Block in beiden Fassungen 5,81–21,05 s, danach gleiche Zeiten und Bilder
 
+Überarbeitung nach Rückmeldung (nur Fassung B, die gepostet wird):
+- Fluchtszene war zu hektisch (Blick zurück zu Sander, schnelle Schwenks): jetzt ruhig – die Kamera folgt Ben ohne
+  Blick zurück, Ben öffnet die Tür hinter dem Pult langsam, wartet im dunklen Nebenraum und zieht die Tür leise zu.
+  „Drei. Ich komme rein.“, das Auffliegen der Klassentür und ihre Schritte hört man nur noch dumpf hinter der Tür.
+- Schild „VORBEREITUNG“ schwebte beim Öffnen in der Luft: Es hing an der alten festen Tür, jetzt hängt es am
+  beweglichen Türblatt. Nebenraum mit Seitenwänden und dunkler Innenwand.
+- `c.wackel` überschrieb eine gleichzeitige `c.dreh`-Bewegung (die Tür ging nie zu): Rütteln baut jetzt auf der
+  Drehung im selben Bild auf.
+- Stimmen-Check aller 28 Zeilen im fertigen Mix: alle verständlich (26 wörtlich, „18“ und „glaub/glaube“), kein
+  abgeschnittener Anfang oder Schluss, Pegel je Figur ±2 dB, Stimmähnlichkeit 0,96–0,99, Abstand zum Hintergrund
+  ≥ 15 dB. Fassung B: −14,5 LUFS, Spitze −2,3 dBTP.
+
 Stolperfallen dieser Folge:
 - Kamera lief am Ende von „Drei“ im dunklen Nebenraum in Ben hinein (schwarzes Bild): Ben weiter nach hinten, und
   zwar *durch* die Türöffnung laufen lassen (zwei `move`-Abschnitte), nicht quer durch die Wand.

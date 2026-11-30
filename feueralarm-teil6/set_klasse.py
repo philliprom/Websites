@@ -100,6 +100,13 @@ def build(people=True, outside=True, line=0.009, leer=False, vorb_offen=False):
         T.box("vorb_raum_decke", (3.0, 2.2, 0.1), dunkel, loc=(VORB_TUER[0], Y1 + 1.2, H + 0.05), line=0)
         T.box("vorb_regal", (1.0, 0.35, 1.9), T.mat("VorbRegal", "#4a4f57"), loc=(VORB_TUER[0] + 0.6, Y1 + 1.9, 0.95),
               line=0.006)
+        for j, x in enumerate((VORB_TUER[0] - 1.55, VORB_TUER[0] + 1.55)):   # Seitenwände (sonst sieht man den Himmel)
+            T.box(f"vorb_raum_seite_{j}", (0.1, 2.3, H), dunkel, loc=(x, Y1 + 1.15, H / 2), line=0)
+        T.box("vorb_karton", (0.5, 0.4, 0.4), T.mat("Karton", "#c49a62"), loc=(VORB_TUER[0] - 1.1, Y1 + 1.8, 0.2), line=0.004)
+        # Innenseite der Wand im Nebenraum dunkel verkleiden (sonst wirkt er wie ein heller Raum)
+        for j, (sx, sz, cx, cz) in enumerate(((1.0, H, VORB_TUER[0] - 1.0, H / 2), (1.0, H, VORB_TUER[0] + 1.0, H / 2),
+                                              (1.0, H - 2.1, VORB_TUER[0], 2.1 + (H - 2.1) / 2))):
+            T.box(f"vorb_raum_innen_{j}", (sx, 0.02, sz), dunkel, loc=(cx, Y1 + 0.215, cz), line=0)
     else:
         T.box("wand_vorn", (W1 - W0, 0.2, H), M["wand"], loc=(0, Y1 + 0.1, H / 2), line=0)
     T.box("wand_hinten", (W1 - W0, 0.2, H), M["wand"], loc=(0, Y0 - 0.1, H / 2), line=0)
@@ -163,8 +170,9 @@ def build(people=True, outside=True, line=0.009, leer=False, vorb_offen=False):
         T.box("vorb_zarge", (1.12, 0.08, 2.16), M["metall"], loc=(vx, Y1 - 0.02, 1.08), line=0.007)
         T.box("vorb_tuer", (1.0, 0.06, 2.08), M["holz"], loc=(vx, Y1 - 0.05, 1.04), line=0.008)
         T.cylinder("vorb_klinke", 0.012, 0.13, M["metall"], loc=(vx + 0.38, Y1 - 0.11, 1.05), axis="X", line=0.003)
-    T.plane("vorb_schild", (0.42, 0.11), T.mat("Vorbschild", "#ffffff", tex=tex("schild_vorb.png")),
-            loc=(vx, Y1 - 0.085, 1.72))
+    if not vorb_offen:   # Teil 6: Schild hängt am beweglichen Türblatt (sonst schwebt es beim Öffnen in der Luft)
+        T.plane("vorb_schild", (0.42, 0.11), T.mat("Vorbschild", "#ffffff", tex=tex("schild_vorb.png")),
+                loc=(vx, Y1 - 0.085, 1.72))
     # Flurtür (rechte Wand) mit Glasstreifen, drehbar am Scharnier
     fx, fy = FLURTUER
     T.box("flur_zarge_a", (0.12, 0.06, 2.12), M["metall"], loc=(fx - 0.03, fy - 0.53, 1.06), line=0.007)
@@ -282,6 +290,8 @@ def vorbtuer_beweglich():
     T.box("vorbtuer_blatt", (1.0, 0.06, 2.08), T.mat("Tuerholz", "#b98a55"), loc=(0.5, 0.0, 1.04), parent=piv, line=0.008)
     T.cylinder("vorbtuer_klinke", 0.012, 0.13, T.mat("Metall", "#5d6672"), loc=(0.88, -0.06, 1.05), axis="X",
                parent=piv, line=0.003)
+    T.plane("vorbtuer_schild", (0.42, 0.11), T.mat("Vorbschild", "#ffffff", tex=tex("schild_vorb.png")),
+            loc=(0.5, -0.035, 1.72), parent=piv)
     return piv
 
 def stuhl_keil():

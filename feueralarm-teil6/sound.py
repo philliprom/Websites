@@ -113,7 +113,10 @@ for l in TL["lines"]:
     target = LEVEL.get(l["id"], target)
     w = w * 10 ** ((target - rms_db(w)) / 20)
     loc = where(l["start"] + 0.05)
-    if l["id"] in DURCH_TUER:   # Sander hinter einer geschlossenen Tür: dumpfer, aber verständlich
+    if l["id"] == "s03":       # „Drei.“ – Noah ist schon im Nebenraum: hinter zwei Türen, noch dumpfer
+        w = reverb(bp(w, 120, 2000), loc, 0.18)
+        w *= 10 ** ((-21.0 - rms_db(w)) / 20)
+    elif l["id"] in DURCH_TUER:   # Sander hinter einer geschlossenen Tür: dumpfer, aber verständlich
         w = reverb(bp(w, 120, 2900), loc, 0.14)
         w *= 10 ** ((-20.0 - rms_db(w)) / 20)
     elif l["id"] == "l01":     # Lina ruft von oben aus dem Kellerflur, weit weg
@@ -404,18 +407,25 @@ for ev in TL["events"]:
 for k in range(3):
     put(fx, reverb(click(0.03, 1500, 7000, 140) * 0.5, "klasse6", 0.2), E("s01") - 0.2 + k * 0.11, 1, 0.4)
 put(fx, reverb(thump(70, 0.3, 0.7), "klasse6", 0.3), E("s01") - 0.1, 1, 0.4)
-# Flucht durch die Tür hinter dem Pult
+# Flucht durch die Tür hinter dem Pult: leise, vorsichtig (Klinke langsam, Tür knarrt), Schleichen
 t05 = SH["zwei"]["t0"]
-put(fx, click(0.04, 900, 6000, 120) * 0.5, t05 + 0.25, 1, -0.4)
-put(fx, reverb(creak(0.5) * 0.7, "klasse6", 0.2), t05 + 0.3, 1, -0.4)
-steps(t05 + 0.4, t05 + 1.6, 3.6, False, 0.55, "klasse6", -0.2)
-# „Drei.“ – die Klassentür fliegt auf, der Stuhl kippt scheppernd um
+put(fx, click(0.05, 700, 4000, 60) * 0.3, t05 + 0.3, 1, -0.4)
+put(fx, reverb(creak(1.2) * 0.45, "klasse6", 0.2), t05 + 0.5, 1, -0.4)
+steps(t05 + 1.9, t05 + 3.5, 1.6, False, 0.28, "klasse6", -0.3)
+t06 = SH["drei"]["t0"]
+steps(t06 + 0.1, t06 + 0.8, 1.6, False, 0.25, "klasse6", -0.2)
+put(fx, reverb(creak(1.0) * 0.4, "klasse6", 0.2), t06 + 0.9, 1, -0.2)
+put(fx, click(0.04, 900, 5000, 120) * 0.35, t06 + 2.0, 1, -0.2)          # Tür leise ins Schloss
+# „Drei.“ – draußen fliegt die Klassentür auf, der Stuhl kippt: nur dumpf durch die geschlossene Tür
 tk = E("s03") - 0.05
-put(fx, tuerknall("klasse6", 1.1), tk + 0.05, 1, 0.4)
+put(fx, bp(tuerknall("klasse6", 1.2), None, 900), tk + 0.05, 1, 0.3)
 m_ = int(0.6 * SR)
-put(fx, reverb(bp(rs.randn(m_), 800, 6000) * env(m_, 0.002, 0.08) * 0.6 + lay(m_, thump(120, 0.2, 0.5), 0.0), "klasse6",
-               0.3), tk + 0.45, 1, 0.35)
-steps(tk + 0.3, tk + 1.3, 1.8, True, 0.5, "klasse6", 0.35)
+put(fx, bp(reverb(bp(rs.randn(m_), 800, 6000) * env(m_, 0.002, 0.08) * 0.6 + lay(m_, thump(120, 0.2, 0.5), 0.0),
+                  "klasse6", 0.3), None, 1200), tk + 0.45, 1, 0.3)
+tt = tk + 0.5
+while tt < SH["schluessel"]["t0"] - 0.1:                              # ihre Absätze im Klassenzimmer, gedämpft
+    put(fx, bp(reverb(step(True), "klasse6", 0.3), None, 1500), tt, 0.4, 0.3)
+    tt += 0.55
 # Keller: Schlüssel, Tür auf, Pohl schließt wieder ab
 t07 = SH["schluessel"]["t0"]
 put(fx, click(0.03, 2000, 8000, 160) * 0.45, t07 + 0.35, 1, -0.2)
@@ -492,7 +502,7 @@ for k, f in enumerate((261.6, 329.6, 392.0, 523.3)):  # Schlussakkord zur Endkar
     put(mus, reverb(glocke(f, 4.0), "hall", 0.4), endk + 0.05, 0.7)
 # Akzente (nie über Regel-Zeilen)
 put(mus, hit(0.7, 2.2), E("c02") + 0.05)
-put(mus, hit(0.9, 2.0), tk + 0.05)                   # Tür fliegt auf
+put(mus, hit(0.6, 2.0), tk + 0.05)                   # Tür fliegt auf (draußen, dumpf)
 put(mus, hit(0.5), SH["hallo"]["t0"] + 0.05)         # da steht jemand
 put(mus, hit(0.6), t_kalt + 0.1)                     # die Klinke
 heart(E("c02") + 0.3, t_warm, 84, 120)
