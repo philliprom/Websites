@@ -194,7 +194,10 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
     if only is not None:
         sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
         sc.display.render_aa = "8"
-    c = Ctx(shot, t0, t1, allt)
+    # Startwerte einer Einstellung (look/bend/arm mit Dauer 0,01 bei c.t0) müssen schon im ersten Bild voll gelten.
+    # Das erste Bild liegt auf dem Bildraster und kann bis zu einem halben Bild VOR t0 liegen; dort galt bisher die
+    # Grundhaltung (1-Bild-Sprung). Deshalb beginnt c.t0 knapp vor dem ersten Bild.
+    c = Ctx(shot, int(round(t0 * FPS)) / FPS - 0.02, t1, allt)
     seeds = {"Ben": 3, "Lina": 7, "Sander": 11, "Pohl": 5}
     for nm, rn in names.items():
         if nm.startswith("_"):

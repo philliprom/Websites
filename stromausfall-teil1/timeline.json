@@ -5,434 +5,1426 @@
    "who": "mo",
    "kind": "zeile",
    "start": 0.12,
-   "end": 2.778,
-   "dur": 2.658,
+   "end": 2.12,
+   "dur": 2.0,
    "sub": "Alter! Was ist mit dem Licht?!",
    "rot": [
     "Licht"
    ],
    "n": null,
-   "words": null
-  },
-  {
-   "id": "a02",
-   "who": "sophie",
-   "kind": "zeile",
-   "start": 2.878,
-   "end": 5.151,
-   "dur": 2.273,
-   "sub": "Der Strom ist weg! Überall!",
-   "rot": [
-    "Strom"
-   ],
-   "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.5,
+     "Alter,"
+    ],
+    [
+     1.02,
+     1.14,
+     "was"
+    ],
+    [
+     1.14,
+     1.3,
+     "ist"
+    ],
+    [
+     1.3,
+     1.42,
+     "mit"
+    ],
+    [
+     1.42,
+     1.62,
+     "dem"
+    ],
+    [
+     1.62,
+     1.88,
+     "Licht?"
+    ]
+   ]
   },
   {
    "id": "a03",
    "who": "kramer",
    "kind": "zeile",
-   "start": 5.401,
-   "end": 8.828,
-   "dur": 3.427,
+   "start": 2.37,
+   "end": 5.861,
+   "dur": 3.491,
    "sub": "Ruhe! Alle sitzen bleiben. Ich bin gleich zurück.",
    "rot": [
     "sitzen bleiben"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.88,
+     "Ruhe!"
+    ],
+    [
+     1.08,
+     1.34,
+     "Alle"
+    ],
+    [
+     1.34,
+     1.66,
+     "sitzen"
+    ],
+    [
+     1.66,
+     2.06,
+     "bleiben."
+    ],
+    [
+     2.36,
+     2.54,
+     "Ich"
+    ],
+    [
+     2.54,
+     2.74,
+     "bin"
+    ],
+    [
+     2.74,
+     3.06,
+     "gleich"
+    ],
+    [
+     3.06,
+     3.36,
+     "zurück."
+    ]
+   ]
   },
   {
    "id": "a04",
    "who": "mo",
    "kind": "zeile",
-   "start": 9.378,
-   "end": 11.266,
-   "dur": 1.888,
+   "start": 7.011,
+   "end": 8.451,
+   "dur": 1.44,
    "sub": "Hat der gerade abgeschlossen?!",
    "rot": [
     "abgeschlossen"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Hat"
+    ],
+    [
+     0.22,
+     0.42,
+     "der"
+    ],
+    [
+     0.42,
+     0.74,
+     "gerade"
+    ],
+    [
+     0.74,
+     1.36,
+     "abgeschlossen?"
+    ]
+   ]
   },
   {
    "id": "r1",
    "who": "leon",
    "kind": "regel",
-   "start": 11.866,
-   "end": 16.062,
-   "dur": 4.196,
+   "start": 9.051,
+   "end": 14.075,
+   "dur": 5.023,
    "sub": "Ihr seid 24. Gerade sitzen 25 im Raum.",
    "rot": [
     "25"
    ],
    "n": 1,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Regel"
+    ],
+    [
+     0.36,
+     0.88,
+     "1."
+    ],
+    [
+     1.22,
+     1.4,
+     "Ihr"
+    ],
+    [
+     1.4,
+     1.62,
+     "seid"
+    ],
+    [
+     1.62,
+     2.46,
+     "24."
+    ],
+    [
+     3.14,
+     3.4,
+     "Gerade"
+    ],
+    [
+     3.4,
+     3.74,
+     "sitzen"
+    ],
+    [
+     3.74,
+     4.36,
+     "25"
+    ],
+    [
+     4.36,
+     4.72,
+     "im"
+    ],
+    [
+     4.72,
+     5.0,
+     "Raum."
+    ]
+   ]
   },
   {
    "id": "a05",
    "who": "mo",
    "kind": "zeile",
-   "start": 16.262,
-   "end": 18.92,
-   "dur": 2.658,
+   "start": 14.275,
+   "end": 16.177,
+   "dur": 1.902,
    "sub": "Hä? Wer schreibt dir sowas?",
    "rot": [],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Hä?"
+    ],
+    [
+     0.8,
+     1.0,
+     "Wer"
+    ],
+    [
+     1.0,
+     1.28,
+     "schreibt"
+    ],
+    [
+     1.28,
+     1.5,
+     "dir"
+    ],
+    [
+     1.5,
+     1.78,
+     "sowas?"
+    ]
+   ]
   },
   {
    "id": "a06",
    "who": "leon",
    "kind": "zeile",
-   "start": 19.04,
-   "end": 20.928,
-   "dur": 1.888,
+   "start": 16.297,
+   "end": 18.463,
+   "dur": 2.166,
    "sub": "Keine Ahnung. Unbekannte Nummer.",
    "rot": [
     "Unbekannte Nummer"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Keine"
+    ],
+    [
+     0.4,
+     0.98,
+     "Ahnung."
+    ],
+    [
+     1.36,
+     1.84,
+     "Unbekannte"
+    ],
+    [
+     1.84,
+     2.04,
+     "Nummer."
+    ]
+   ]
   },
   {
    "id": "a07",
    "who": "sophie",
    "kind": "zeile",
-   "start": 21.078,
-   "end": 24.505,
-   "dur": 3.427,
+   "start": 18.613,
+   "end": 21.448,
+   "dur": 2.835,
    "sub": "Hör auf mit dem Quatsch. Zähl doch nach!",
    "rot": [
     "Zähl"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.44,
+     "Hör"
+    ],
+    [
+     0.44,
+     0.6,
+     "auf"
+    ],
+    [
+     0.6,
+     0.82,
+     "mit"
+    ],
+    [
+     0.82,
+     0.98,
+     "dem"
+    ],
+    [
+     0.98,
+     1.82,
+     "Quatsch,"
+    ],
+    [
+     2.08,
+     2.26,
+     "zähl"
+    ],
+    [
+     2.26,
+     2.44,
+     "doch"
+    ],
+    [
+     2.44,
+     2.74,
+     "nach!"
+    ]
+   ]
   },
   {
    "id": "a08",
    "who": "mo",
    "kind": "zeile",
-   "start": 24.955,
-   "end": 26.844,
-   "dur": 1.888,
+   "start": 21.898,
+   "end": 26.644,
+   "dur": 4.746,
    "sub": "21… 22… 23… 24…",
    "rot": [],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.94,
+     "21,"
+    ],
+    [
+     1.38,
+     2.02,
+     "22,"
+    ],
+    [
+     2.58,
+     3.24,
+     "23,"
+    ],
+    [
+     3.84,
+     4.46,
+     "24."
+    ]
+   ]
   },
   {
    "id": "a09",
    "who": "mo",
    "kind": "zeile",
-   "start": 27.394,
-   "end": 28.898,
-   "dur": 1.504,
+   "start": 27.194,
+   "end": 29.957,
+   "dur": 2.763,
    "sub": "…25. Ganz hinten.",
    "rot": [
     "25"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     1.0,
+     1.52,
+     "Fünfundzwanzig."
+    ],
+    [
+     2.18,
+     2.38,
+     "Ganz"
+    ],
+    [
+     2.38,
+     2.64,
+     "hinten."
+    ]
+   ]
   },
   {
    "id": "a10",
    "who": "sophie",
    "kind": "zeile",
-   "start": 29.198,
-   "end": 33.009,
-   "dur": 3.812,
+   "start": 30.257,
+   "end": 33.403,
+   "dur": 3.146,
    "sub": "Das ist Jonas' Platz. Jonas ist krank!",
    "rot": [
     "krank"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Das"
+    ],
+    [
+     0.3,
+     0.56,
+     "ist"
+    ],
+    [
+     0.56,
+     0.68,
+     "der"
+    ],
+    [
+     0.68,
+     0.9,
+     "Platz"
+    ],
+    [
+     0.9,
+     1.12,
+     "von"
+    ],
+    [
+     1.12,
+     1.56,
+     "Jonas."
+    ],
+    [
+     2.08,
+     2.48,
+     "Jonas"
+    ],
+    [
+     2.48,
+     2.8,
+     "ist"
+    ],
+    [
+     2.8,
+     3.12,
+     "krank."
+    ]
+   ]
   },
   {
    "id": "a11",
    "who": "leon",
    "kind": "zeile",
-   "start": 33.189,
-   "end": 35.462,
-   "dur": 2.273,
+   "start": 33.583,
+   "end": 34.809,
+   "dur": 1.227,
    "sub": "Der war gerade noch leer.",
    "rot": [
     "leer"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Der"
+    ],
+    [
+     0.16,
+     0.34,
+     "war"
+    ],
+    [
+     0.34,
+     0.64,
+     "gerade"
+    ],
+    [
+     0.64,
+     0.86,
+     "noch"
+    ],
+    [
+     0.86,
+     1.1,
+     "leer."
+    ]
+   ]
   },
   {
    "id": "a12",
    "who": "mo",
    "kind": "zeile",
-   "start": 35.642,
-   "end": 37.915,
-   "dur": 2.273,
+   "start": 34.989,
+   "end": 36.109,
+   "dur": 1.12,
    "sub": "Der bewegt sich nicht mal.",
    "rot": [],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Der"
+    ],
+    [
+     0.18,
+     0.5,
+     "bewegt"
+    ],
+    [
+     0.5,
+     0.66,
+     "sich"
+    ],
+    [
+     0.66,
+     0.9,
+     "nicht"
+    ],
+    [
+     0.9,
+     1.1,
+     "mal."
+    ]
+   ]
   },
   {
    "id": "r2",
    "who": "leon",
    "kind": "regel",
-   "start": 38.515,
-   "end": 44.25,
-   "dur": 5.735,
+   "start": 36.709,
+   "end": 41.149,
+   "dur": 4.439,
    "sub": "Sprich ihn NICHT an. Er weiß noch nicht, dass ihr ihn seht.",
    "rot": [
     "NICHT"
    ],
    "n": 2,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Regel"
+    ],
+    [
+     0.34,
+     1.02,
+     "2."
+    ],
+    [
+     1.5,
+     1.78,
+     "Sprich"
+    ],
+    [
+     1.78,
+     1.9,
+     "ihn"
+    ],
+    [
+     1.9,
+     2.14,
+     "nicht"
+    ],
+    [
+     2.14,
+     2.54,
+     "an."
+    ],
+    [
+     2.84,
+     2.96,
+     "Er"
+    ],
+    [
+     2.96,
+     3.2,
+     "weiß"
+    ],
+    [
+     3.2,
+     3.44,
+     "noch"
+    ],
+    [
+     3.44,
+     3.6,
+     "nicht,"
+    ],
+    [
+     3.62,
+     3.76,
+     "dass"
+    ],
+    [
+     3.76,
+     3.9,
+     "ihr"
+    ],
+    [
+     3.9,
+     4.1,
+     "ihn"
+    ],
+    [
+     4.1,
+     4.4,
+     "seht."
+    ]
+   ]
   },
   {
    "id": "a13",
    "who": "mo",
    "kind": "zeile",
-   "start": 44.5,
-   "end": 47.158,
-   "dur": 2.658,
+   "start": 41.399,
+   "end": 43.617,
+   "dur": 2.219,
    "sub": "Ach was. Ich frag ihn einfach.",
    "rot": [],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Ach"
+    ],
+    [
+     0.4,
+     0.68,
+     "was?"
+    ],
+    [
+     1.14,
+     1.3,
+     "Ich"
+    ],
+    [
+     1.3,
+     1.52,
+     "frag"
+    ],
+    [
+     1.52,
+     1.7,
+     "ihn"
+    ],
+    [
+     1.7,
+     2.08,
+     "einfach!"
+    ]
+   ]
   },
   {
    "id": "a14",
    "who": "leon",
    "kind": "zeile",
-   "start": 47.278,
-   "end": 48.782,
-   "dur": 1.504,
+   "start": 43.737,
+   "end": 45.868,
+   "dur": 2.131,
    "sub": "Mo, nicht!",
    "rot": [
     "nicht"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Mo."
+    ],
+    [
+     0.96,
+     1.26,
+     "Nein."
+    ],
+    [
+     1.9,
+     2.1,
+     "Nicht."
+    ]
+   ]
   },
   {
    "id": "a15",
    "who": "mo",
    "kind": "zeile",
-   "start": 48.982,
-   "end": 52.024,
-   "dur": 3.042,
+   "start": 46.068,
+   "end": 48.468,
+   "dur": 2.4,
    "sub": "Ey, du da hinten! Wer bist du?!",
    "rot": [
     "Wer bist du"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.46,
+     "Ey,"
+    ],
+    [
+     0.66,
+     0.84,
+     "du"
+    ],
+    [
+     0.84,
+     1.0,
+     "da"
+    ],
+    [
+     1.0,
+     1.3,
+     "hinten,"
+    ],
+    [
+     1.62,
+     1.76,
+     "wer"
+    ],
+    [
+     1.76,
+     2.06,
+     "bist"
+    ],
+    [
+     2.06,
+     2.32,
+     "du?"
+    ]
+   ]
   },
   {
    "id": "a16",
    "who": "sophie",
    "kind": "zeile",
-   "start": 55.124,
-   "end": 57.012,
-   "dur": 1.888,
+   "start": 51.918,
+   "end": 53.588,
+   "dur": 1.67,
    "sub": "Mo?! Wo ist Mo?!",
    "rot": [
     "Mo"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Mo?"
+    ],
+    [
+     0.94,
+     1.18,
+     "Wo"
+    ],
+    [
+     1.18,
+     1.34,
+     "ist"
+    ],
+    [
+     1.34,
+     1.56,
+     "Mo?"
+    ]
+   ]
   },
   {
    "id": "a17",
    "who": "leon",
    "kind": "zeile",
-   "start": 57.162,
-   "end": 60.205,
-   "dur": 3.042,
+   "start": 53.738,
+   "end": 56.112,
+   "dur": 2.373,
    "sub": "Sein Platz ist leer! Und hinten auch!",
    "rot": [
     "leer"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Sein"
+    ],
+    [
+     0.34,
+     0.52,
+     "Platz"
+    ],
+    [
+     0.52,
+     0.8,
+     "ist"
+    ],
+    [
+     0.8,
+     1.1,
+     "leer."
+    ],
+    [
+     1.56,
+     1.76,
+     "Und"
+    ],
+    [
+     1.76,
+     2.0,
+     "hinten"
+    ],
+    [
+     2.0,
+     2.28,
+     "auch."
+    ]
+   ]
   },
   {
    "id": "r3",
    "who": "leon",
    "kind": "regel",
-   "start": 60.805,
-   "end": 63.078,
-   "dur": 2.273,
+   "start": 56.712,
+   "end": 58.81,
+   "dur": 2.099,
    "sub": "Zähl noch mal.",
    "rot": [],
    "n": 3,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Regel"
+    ],
+    [
+     0.36,
+     1.1,
+     "3."
+    ],
+    [
+     1.42,
+     1.66,
+     "Zähl"
+    ],
+    [
+     1.66,
+     1.98,
+     "nochmal."
+    ]
+   ]
   },
   {
    "id": "a18",
    "who": "sophie",
    "kind": "zeile",
-   "start": 63.378,
-   "end": 64.882,
-   "dur": 1.504,
+   "start": 59.11,
+   "end": 63.148,
+   "dur": 4.038,
    "sub": "…22, 23, 24.",
    "rot": [],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     1.3,
+     "Zweiundzwanzig,"
+    ],
+    [
+     1.56,
+     2.82,
+     "dreiundzwanzig,"
+    ],
+    [
+     3.06,
+     4.0,
+     "vierundzwanzig."
+    ]
+   ]
   },
   {
    "id": "a19",
    "who": "sophie",
    "kind": "zeile",
-   "start": 65.082,
-   "end": 66.585,
-   "dur": 1.504,
+   "start": 63.348,
+   "end": 65.782,
+   "dur": 2.434,
    "sub": "24. Ohne Mo.",
    "rot": [
     "Ohne Mo"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     1.16,
+     "24"
+    ],
+    [
+     1.16,
+     2.08,
+     "Ohne"
+    ],
+    [
+     2.08,
+     2.32,
+     "Mo"
+    ]
+   ]
   },
   {
    "id": "a20",
    "who": "leon",
    "kind": "zeile",
-   "start": 66.785,
-   "end": 69.443,
-   "dur": 2.658,
+   "start": 65.982,
+   "end": 67.12,
+   "dur": 1.138,
    "sub": "Dann ist er immer noch hier.",
    "rot": [
     "immer noch hier"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Dann"
+    ],
+    [
+     0.2,
+     0.32,
+     "ist"
+    ],
+    [
+     0.32,
+     0.42,
+     "er"
+    ],
+    [
+     0.42,
+     0.64,
+     "immer"
+    ],
+    [
+     0.64,
+     0.8,
+     "noch"
+    ],
+    [
+     0.8,
+     1.02,
+     "hier."
+    ]
+   ]
   },
   {
    "id": "r4",
    "who": "leon",
    "kind": "regel",
-   "start": 70.043,
-   "end": 74.239,
-   "dur": 4.196,
+   "start": 67.72,
+   "end": 70.47,
+   "dur": 2.75,
    "sub": "Er sieht jetzt aus wie einer von euch.",
    "rot": [
     "einer von euch"
    ],
    "n": 4,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Regel"
+    ],
+    [
+     0.34,
+     0.78,
+     "4."
+    ],
+    [
+     1.1,
+     1.26,
+     "Er"
+    ],
+    [
+     1.26,
+     1.44,
+     "sieht"
+    ],
+    [
+     1.44,
+     1.76,
+     "jetzt"
+    ],
+    [
+     1.76,
+     1.96,
+     "aus"
+    ],
+    [
+     1.96,
+     2.14,
+     "wie"
+    ],
+    [
+     2.14,
+     2.3,
+     "einer"
+    ],
+    [
+     2.3,
+     2.5,
+     "von"
+    ],
+    [
+     2.5,
+     2.72,
+     "euch."
+    ]
+   ]
   },
   {
    "id": "a21",
    "who": "sophie",
    "kind": "zeile",
-   "start": 74.689,
-   "end": 77.732,
-   "dur": 3.042,
+   "start": 70.92,
+   "end": 73.38,
+   "dur": 2.459,
    "sub": "Leon… warum guckst du mich so an?",
    "rot": [],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.5,
+     "Leon,"
+    ],
+    [
+     1.1,
+     1.3,
+     "warum"
+    ],
+    [
+     1.3,
+     1.64,
+     "guckst"
+    ],
+    [
+     1.64,
+     1.74,
+     "du"
+    ],
+    [
+     1.74,
+     1.88,
+     "mich"
+    ],
+    [
+     1.88,
+     2.16,
+     "so"
+    ],
+    [
+     2.16,
+     2.36,
+     "an?"
+    ]
+   ]
   },
   {
    "id": "a22",
    "who": "kramer",
    "kind": "zeile",
-   "start": 78.582,
-   "end": 81.624,
-   "dur": 3.042,
+   "start": 74.23,
+   "end": 77.51,
+   "dur": 3.28,
    "sub": "Leute! Macht auf! Ich hab die Taschenlampen!",
    "rot": [
     "Macht auf"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.72,
+     "Leute,"
+    ],
+    [
+     1.1,
+     1.32,
+     "macht"
+    ],
+    [
+     1.32,
+     1.8,
+     "auf!"
+    ],
+    [
+     2.0,
+     2.14,
+     "Ich"
+    ],
+    [
+     2.14,
+     2.3,
+     "hab"
+    ],
+    [
+     2.3,
+     2.58,
+     "die"
+    ],
+    [
+     2.58,
+     3.26,
+     "Taschenlampen!"
+    ]
+   ]
   },
   {
    "id": "a23",
    "who": "leon",
    "kind": "zeile",
-   "start": 81.824,
-   "end": 84.097,
-   "dur": 2.273,
+   "start": 77.71,
+   "end": 79.229,
+   "dur": 1.519,
    "sub": "Er hat doch selbst abgeschlossen…",
    "rot": [
     "selbst"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.14,
+     "Er"
+    ],
+    [
+     0.14,
+     0.3,
+     "hat"
+    ],
+    [
+     0.3,
+     0.48,
+     "doch"
+    ],
+    [
+     0.48,
+     0.8,
+     "selbst"
+    ],
+    [
+     0.8,
+     1.4,
+     "abgeschlossen!"
+    ]
+   ]
   },
   {
    "id": "a24",
    "who": "mo",
    "kind": "zeile",
-   "start": 84.547,
-   "end": 88.743,
-   "dur": 4.196,
+   "start": 79.679,
+   "end": 83.56,
+   "dur": 3.881,
    "sub": "Leon! Mach auf! Ich bin's, Mo! Ich bin hier draußen!",
    "rot": [
     "hier draußen"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.56,
+     "Leon!"
+    ],
+    [
+     0.96,
+     1.04,
+     "Mach"
+    ],
+    [
+     1.04,
+     1.42,
+     "auf!"
+    ],
+    [
+     1.62,
+     1.74,
+     "Ich"
+    ],
+    [
+     1.74,
+     2.24,
+     "bin's!"
+    ],
+    [
+     2.32,
+     2.44,
+     "Mo!"
+    ],
+    [
+     2.68,
+     2.84,
+     "Ich"
+    ],
+    [
+     2.84,
+     3.04,
+     "bin"
+    ],
+    [
+     3.04,
+     3.34,
+     "hier"
+    ],
+    [
+     3.34,
+     3.7,
+     "draußen!"
+    ]
+   ]
   },
   {
    "id": "a25",
    "who": "sophie",
    "kind": "zeile",
-   "start": 88.943,
-   "end": 92.37,
-   "dur": 3.427,
+   "start": 83.76,
+   "end": 86.431,
+   "dur": 2.671,
    "sub": "Das ist Mo! Wie kommt der da raus?!",
    "rot": [
     "Wie kommt der da raus"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Das"
+    ],
+    [
+     0.24,
+     0.52,
+     "ist"
+    ],
+    [
+     0.52,
+     0.8,
+     "Mo!"
+    ],
+    [
+     1.42,
+     1.64,
+     "Wie"
+    ],
+    [
+     1.64,
+     1.88,
+     "kommt"
+    ],
+    [
+     1.88,
+     2.06,
+     "der"
+    ],
+    [
+     2.06,
+     2.34,
+     "da"
+    ],
+    [
+     2.34,
+     2.56,
+     "raus?"
+    ]
+   ]
   },
   {
    "id": "r5",
    "who": "leon",
    "kind": "regel",
-   "start": 92.97,
-   "end": 96.782,
-   "dur": 3.812,
+   "start": 87.031,
+   "end": 90.421,
+   "dur": 3.39,
    "sub": "Mach NICHT auf. Das ist nicht Mo.",
    "rot": [
     "NICHT"
    ],
    "n": 5,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Regel"
+    ],
+    [
+     0.36,
+     0.98,
+     "5."
+    ],
+    [
+     1.32,
+     1.48,
+     "Mach"
+    ],
+    [
+     1.48,
+     1.68,
+     "nicht"
+    ],
+    [
+     1.68,
+     2.0,
+     "auf."
+    ],
+    [
+     2.58,
+     2.76,
+     "Das"
+    ],
+    [
+     2.76,
+     2.96,
+     "ist"
+    ],
+    [
+     2.96,
+     3.12,
+     "nicht"
+    ],
+    [
+     3.12,
+     3.28,
+     "Mo."
+    ]
+   ]
   },
   {
    "id": "a26",
    "who": "mo",
    "kind": "zeile",
-   "start": 97.082,
-   "end": 100.124,
-   "dur": 3.042,
+   "start": 90.721,
+   "end": 93.279,
+   "dur": 2.558,
    "sub": "Leon, bitte! Er ist direkt hinter mir!",
    "rot": [
     "hinter mir"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.44,
+     "Leon,"
+    ],
+    [
+     0.76,
+     0.94,
+     "bitte!"
+    ],
+    [
+     1.2,
+     1.34,
+     "Er"
+    ],
+    [
+     1.34,
+     1.54,
+     "ist"
+    ],
+    [
+     1.54,
+     1.9,
+     "direkt"
+    ],
+    [
+     1.9,
+     2.22,
+     "hinter"
+    ],
+    [
+     2.22,
+     2.44,
+     "mir!"
+    ]
+   ]
   },
   {
    "id": "a27",
    "who": "sophie",
    "kind": "zeile",
-   "start": 100.474,
-   "end": 102.362,
-   "dur": 1.888,
+   "start": 93.629,
+   "end": 95.463,
+   "dur": 1.834,
    "sub": "Leon… wem glaubst du?",
    "rot": [
     "wem glaubst du"
    ],
    "n": null,
-   "words": null
+   "words": [
+    [
+     0.0,
+     0.46,
+     "Leon,"
+    ],
+    [
+     1.04,
+     1.26,
+     "wem"
+    ],
+    [
+     1.26,
+     1.64,
+     "glaubst"
+    ],
+    [
+     1.64,
+     1.74,
+     "du?"
+    ]
+   ]
   }
  ],
  "events": [
@@ -442,35 +1434,59 @@
   },
   {
    "kind": "buzz",
-   "t": 11.366,
+   "t": 8.551,
    "regel": 1
   },
   {
    "kind": "buzz",
-   "t": 38.015,
+   "t": 36.209,
    "regel": 2
   },
   {
    "kind": "buzz",
-   "t": 60.305,
+   "t": 56.212,
    "regel": 3
   },
   {
    "kind": "buzz",
-   "t": 69.543,
+   "t": 67.22,
    "regel": 4
   },
   {
    "kind": "buzz",
-   "t": 92.47,
+   "t": 86.531,
    "regel": 5
   },
   {
    "kind": "endkarte",
-   "t": 103.762
+   "t": 96.863
+  },
+  {
+   "kind": "schwarz",
+   "t": 50.268,
+   "t1": 51.468
+  },
+  {
+   "kind": "blitz",
+   "t": 0.0,
+   "nah": true
+  },
+  {
+   "kind": "blitz",
+   "t": 30.757,
+   "nah": false
+  },
+  {
+   "kind": "blitz",
+   "t": 50.068,
+   "nah": true
+  },
+  {
+   "kind": "blitz",
+   "t": 81.279,
+   "nah": false
   }
  ],
- "total": 107.762,
- "sr": 24000,
- "vorlaeufig": true
+ "total": 100.863,
+ "sr": 24000
 }

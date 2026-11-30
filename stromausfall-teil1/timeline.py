@@ -18,7 +18,7 @@ TRIM = os.path.join(CACHE, "trim")
 # Pause VOR der Zeile (Sekunden); Standard 0.2
 GAP = {   # Pause VOR der Zeile. Rezept: Ausruf bei Sekunde 0, Regel 1 nach ~6 s, kurze Pausen, Spannung durch Handlung
     "a01": 0.12,         # Blitz, Licht aus – Mo schreit sofort
-    "a02": 0.1, "a03": 0.25,
+    "a03": 0.25,
     "a04": 1.15,         # Kramer geht schon beim letzten Satz raus, Tür zu, Schlüssel dreht sich zweimal
     "r1": 0.6,           # Vibration
     "a05": 0.2, "a06": 0.12, "a07": 0.15,

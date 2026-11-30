@@ -30,8 +30,6 @@ LINES = [
     # Dunkles Klassenzimmer, Blitz – Sekunde 0
     dict(id="a01", who="mo", sub="Alter! Was ist mit dem Licht?!", say="Alter! Was ist mit dem Licht?", rot=["Licht"],
          emo="He shouts in shock as the lights go out."),
-    dict(id="a02", who="sophie", sub="Der Strom ist weg! Überall!", rot=["Strom"],
-         emo="She says it loudly and scared."),
     dict(id="a03", who="kramer", sub="Ruhe! Alle sitzen bleiben. Ich bin gleich zurück.", rot=["sitzen bleiben"],
          emo="He says it firmly from the door, leaving."),
     dict(id="a04", who="mo", sub="Hat der gerade abgeschlossen?!", say="Hat der gerade abgeschlossen?", rot=["abgeschlossen"],

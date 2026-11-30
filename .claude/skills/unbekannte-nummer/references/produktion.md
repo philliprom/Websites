@@ -133,6 +133,8 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
 - Handy-Bildschirm eines anderen (z. B. Anruf „SANDER“) nur mit Teleobjektiv lesbar: Brennweite ~100 statt 30.
 - Ampel von innen nicht sichtbar, wenn das Auto direkt an der Haltelinie steht → wartendes Auto davor, eigenes Auto
   hält ~12 m vor der Ampel, Noah duckt sich (Kamera tiefer).
+- 1-Bild-Sprung am Anfang einer Einstellung: Das erste Bild liegt auf dem Bildraster und kann vor `t0` liegen; dort galt
+  die Grundhaltung (z. B. Kopf oben statt gesenkt). `render_shot.py` setzt `c.t0` deshalb knapp vor das erste Bild.
 - Sitzender POV sieht über volle Bankreihen nicht zur Tür (Lehrer an der Tür, Türfenster verdeckt): Leon springt halb
   auf / steht auf (`STEH`: Kamera +0,32 m). Für Leute, die wieder sitzen, mit `pos=LEON` zurück (setzt sich).
 - Gesicht im Türfenster (Stromausfall): Das Fenster ist 0,28 × 0,6 m. Aus 7 m Entfernung braucht es Brennweite 110–125

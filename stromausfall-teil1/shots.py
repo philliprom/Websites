@@ -59,8 +59,8 @@ def klasse(c, mo=True, schatten=True, tuer=0.0):
     k.place(WEG, 0)
     if schatten:
         sch.place(JONAS_SITZ, 180)
-        sch.look(c.t0, None, 0.01)
-        sch.bend(c.t0, (22, 0), 0.01)                  # Kopf gesenkt
+        sch.look(c.t0, (JONAS_SITZ[0], JONAS_SITZ[1] + 0.4, 0.7), 0.01)   # starrt auf den Tisch: Augen unter der Kapuze
+        sch.bend(c.t0, (28, 0), 0.01)                  # Kopf tief gesenkt
     else:
         sch.place(WEG, 0)
     c.dreh("flurtuer_angel", 2, [(c.t0, tuer)])
@@ -85,11 +85,9 @@ def s01(c):
     m, s, k, sch = klasse(c)
     m.bend(c.t0, (6, -18), 0.01)
     m.say(c.S("a01"), c.env("a01"))
-    m.look(c.S("a02") - 0.1, FENSTER, 0.3)
-    s.say(c.S("a02"), c.env("a02"))
-    s.look(c.S("a02") + 0.6, FENSTER, 0.3)
+    m.look(c.E("a01") - 0.15, FENSTER, 0.3)                        # schaut zum Fenster (Gewitter)
+    s.look(c.t0 + 0.4, FENSTER, 0.3)
     c.pov.at(c.t0, pos=LEON, target=MO_KOPF + Vector((0.12, 0.05, -0.08)), dur=0.01, lens=17)
-    c.pov.at(c.S("a02") - 0.15, target=SOPHIE_KOPF + Vector((0.2, 0, -0.05)), dur=0.35, lens=18)
     c.pov.shake = 0.9
     c.phone(None)
 
