@@ -41,7 +41,8 @@ STEH = Vector((0.06, 0.04, 0.32))                      # Leon steht auf: Sicht �
 # Unterhalb des Fensters verdeckt die Tür alles, deshalb dürfen die Figuren in der Höhe verschoben sein.
 MO_DRAUSSEN = (4.24, 5.03, 0.25)                       # Mo (Sitz-Figur angehoben: Gesicht mittig im Fenster)
 KRAMER_DRAUSSEN = (4.3, 5.05, -0.2)                    # Kramer direkt am Türfenster (abgesenkt: Gesicht im Fenster)
-KRAMER_HINTEN = (4.85, 5.5, -0.18)                     # Kramer hinter Mo, Augen über Mos Kopf
+KRAMER_HINTEN = (4.85, 5.5, -0.06)                     # Kramer hinter Mo: Augen über Mos Kopf (Fenster oben)
+MO_DRAUSSEN_TIEF = (4.24, 5.03, 0.10)                  # Mo tiefer im Fenster, damit Kramer darüber zu sehen ist
 
 
 def klasse(c, mo=True, schatten=True, tuer=0.0):
@@ -310,7 +311,7 @@ def s18(c):
 @shot("19_ende", "nacht", lambda c: c.S("a26") - 0.3)
 def s19(c):
     m, s, k, sch = klasse(c, mo=False, schatten=False)
-    m.place(MO_DRAUSSEN, -90)
+    m.place(MO_DRAUSSEN_TIEF, -90)
     m.look(c.t0, "cam", 0.01)
     m.brow(c.t0, "schreck", 0.01)
     m.say(c.S("a26"), c.env("a26"))

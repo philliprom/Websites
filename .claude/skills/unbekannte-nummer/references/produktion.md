@@ -135,6 +135,8 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
   hält ~12 m vor der Ampel, Noah duckt sich (Kamera tiefer).
 - 1-Bild-Sprung am Anfang einer Einstellung: Das erste Bild liegt auf dem Bildraster und kann vor `t0` liegen; dort galt
   die Grundhaltung (z. B. Kopf oben statt gesenkt). `render_shot.py` setzt `c.t0` deshalb knapp vor das erste Bild.
+- Untertitel blinkten zwischen zwei Sätzen kurz aus (Lücke < 0,35 s) oder wechselten bei Überlappung zu spät:
+  `assemble.py` lässt jetzt jeden Untertitel bis zum Beginn des nächsten stehen.
 - Sitzender POV sieht über volle Bankreihen nicht zur Tür (Lehrer an der Tür, Türfenster verdeckt): Leon springt halb
   auf / steht auf (`STEH`: Kamera +0,32 m). Für Leute, die wieder sitzen, mit `pos=LEON` zurück (setzt sich).
 - Gesicht im Türfenster (Stromausfall): Das Fenster ist 0,28 × 0,6 m. Aus 7 m Entfernung braucht es Brennweite 110–125

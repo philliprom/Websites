@@ -110,6 +110,10 @@ for l in TL["lines"]:
         continue
     for a, b, txt in chunks(l):
         SUBS.append(dict(t0=a - 0.05, t1=b + 0.12, img=render_sub(txt, l.get("rot", []))))
+SUBS.sort(key=lambda s_: s_["t0"])
+for _cur, _nxt in zip(SUBS, SUBS[1:]):   # nahtlos: kein Blinken zwischen Sätzen, kein verspäteter Wechsel bei Überlappung
+    if _nxt["t0"] - _cur["t1"] < 0.35:
+        _cur["t1"] = _nxt["t0"] - 1e-3
 
 
 # ---------------------------------------------------------------- Regel-Banner
