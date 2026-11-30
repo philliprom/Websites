@@ -198,3 +198,11 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
 - **Figuren im Gang**: Beim Laufen in −Y ist „vorn“ kleineres y und rechts im Bild −x. Begleiter etwas vor und neben die
   Kamera setzen (`y − 1.0`), sonst stehen sie hinter ihr und die Kamera dreht sich um.
 - **Fernen Bösewicht zeigen**: auf 12–16 m mit Brennweite 70–85 heranzoomen (sonst ist die Figur winzig).
+- **Abstimmung läuft noch, Folge soll schon fertig sein** (Finale, `feueralarm-teil6/`): zwei Fassungen bauen, die sich
+  nur in einem kurzen Block (~15 s) unterscheiden. `story.py`: `VARIANTE` (Umgebungsvariable), `ANFANG + ZWEIG[A|B] +
+  GEMEINSAM`; `timeline.py` macht den Zweig-Block in beiden Fassungen gleich lang (Start des gemeinsamen Teils =
+  Zweig-Beginn + längerer Block), dadurch sind alle Bilder außerhalb des Blocks identisch: Fassung A komplett rendern,
+  für B die Bilder kopieren (echte Kopie, keine Links – Blender überschreibt sonst A) und nur die Zweig-Einstellungen
+  neu rendern. Ton und Schnitt je Fassung (`VARIANTE=B python3 sound.py` usw.).
+- **Finale**: Endkarte `ENDKARTE = dict(typ="ende", …)` mit „ENDE“ und Hinweis auf die neue Serie; letzte Nachricht mit
+  `absender="PAPA"`, `titel="LETZTE NACHRICHT"` (die unbekannte Nummer bekommt einen Namen).
