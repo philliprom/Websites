@@ -45,7 +45,24 @@ eigene):
 
 ## Prüfung
 
-PRUEFUNG
+- 1080×1920, 30 Bilder/s, 100,9 s (96,9 s Handlung + 4 s Endkarte), 19 Einstellungen, 31 Zeilen
+- erste Zeile bei 0,12 s (mit Blitz und Donner), Regel 1 vibriert bei 8,6 s (Feueralarm Teil 1: 11,3 s);
+  Regeln bei 8,6 / 36,2 / 56,2 / 67,2 / 86,5 s
+- Lautheit −14,6 LUFS, Spitze −1,5 dBTP
+- Aussprache im fertigen Video (`aussprache_endmix.py`): 31/31 inhaltlich richtig, 25 wörtlich. Rest nur Schreibweise
+  (Ziffern bei Regel 1, „21… 24…“, „24. Ohne Mo.“; „sowas“; „Moe“) und Regel 3 „Zähle noch mal“ statt „Zähl noch mal“
+- Stimme überall ≥ 14,5 dB über dem Hintergrund (knappste: Regel 3, Regel 1), Stimmähnlichkeit 0,97–0,99,
+  Tonhöhe je Figur ohne Ausreißer (drei Takes gegen gleich gute in Normallage getauscht)
+
+Stolperfallen dieser Folge (alle behoben, Lösungen auch in der Skill-Vorlage):
+- Sitzender POV: Lehrer an der Tür und Türfenster von den Mitschülern verdeckt → Leon springt halb auf / steht auf.
+- Gesichter im Türfenster (0,28 × 0,6 m) aus 7 m: Tele 110–125, Figuren um den Blickwinkel versetzt und in der Höhe
+  verschoben (die Tür verdeckt alles unter dem Fenster). Für „Er ist direkt hinter mir!“ Mo tiefer, Kramer darüber.
+- Die Gestalt hielt den Kopf zu wenig gesenkt (weiße Augen schon beim Zählen sichtbar) → Blick auf den Tisch, 28° vor.
+- 1-Bild-Sprung am Anfang einer Einstellung (erstes Bild vor `t0`, dort galt die Grundhaltung) → `render_shot.py`.
+- Untertitel blinkten zwischen zwei Sätzen kurz aus → jeder bleibt bis zum nächsten stehen.
+- Zwei Takes hart abgeschnitten (knacken) → jede Zeile 6 ms ein-/30 ms ausgeblendet; `voices2.py wahl` stuft solche
+  Takes künftig ab.
 
 ## Ausgabe
 
