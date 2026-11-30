@@ -1,0 +1,476 @@
+{
+ "lines": [
+  {
+   "id": "a01",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 2.778,
+   "dur": 2.658,
+   "sub": "Alter! Was ist mit dem Licht?!",
+   "rot": [
+    "Licht"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a02",
+   "who": "sophie",
+   "kind": "zeile",
+   "start": 2.878,
+   "end": 5.151,
+   "dur": 2.273,
+   "sub": "Der Strom ist weg! Überall!",
+   "rot": [
+    "Strom"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a03",
+   "who": "kramer",
+   "kind": "zeile",
+   "start": 5.401,
+   "end": 8.828,
+   "dur": 3.427,
+   "sub": "Ruhe! Alle sitzen bleiben. Ich bin gleich zurück.",
+   "rot": [
+    "sitzen bleiben"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a04",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 9.378,
+   "end": 11.266,
+   "dur": 1.888,
+   "sub": "Hat der gerade abgeschlossen?!",
+   "rot": [
+    "abgeschlossen"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "r1",
+   "who": "leon",
+   "kind": "regel",
+   "start": 11.866,
+   "end": 16.062,
+   "dur": 4.196,
+   "sub": "Ihr seid 24. Gerade sitzen 25 im Raum.",
+   "rot": [
+    "25"
+   ],
+   "n": 1,
+   "words": null
+  },
+  {
+   "id": "a05",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 16.262,
+   "end": 18.92,
+   "dur": 2.658,
+   "sub": "Hä? Wer schreibt dir sowas?",
+   "rot": [],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a06",
+   "who": "leon",
+   "kind": "zeile",
+   "start": 19.04,
+   "end": 20.928,
+   "dur": 1.888,
+   "sub": "Keine Ahnung. Unbekannte Nummer.",
+   "rot": [
+    "Unbekannte Nummer"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a07",
+   "who": "sophie",
+   "kind": "zeile",
+   "start": 21.078,
+   "end": 24.505,
+   "dur": 3.427,
+   "sub": "Hör auf mit dem Quatsch. Zähl doch nach!",
+   "rot": [
+    "Zähl"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a08",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 24.955,
+   "end": 26.844,
+   "dur": 1.888,
+   "sub": "21… 22… 23… 24…",
+   "rot": [],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a09",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 27.394,
+   "end": 28.898,
+   "dur": 1.504,
+   "sub": "…25. Ganz hinten.",
+   "rot": [
+    "25"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a10",
+   "who": "sophie",
+   "kind": "zeile",
+   "start": 29.198,
+   "end": 33.009,
+   "dur": 3.812,
+   "sub": "Das ist Jonas' Platz. Jonas ist krank!",
+   "rot": [
+    "krank"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a11",
+   "who": "leon",
+   "kind": "zeile",
+   "start": 33.189,
+   "end": 35.462,
+   "dur": 2.273,
+   "sub": "Der war gerade noch leer.",
+   "rot": [
+    "leer"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a12",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 35.642,
+   "end": 37.915,
+   "dur": 2.273,
+   "sub": "Der bewegt sich nicht mal.",
+   "rot": [],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "r2",
+   "who": "leon",
+   "kind": "regel",
+   "start": 38.515,
+   "end": 44.25,
+   "dur": 5.735,
+   "sub": "Sprich ihn NICHT an. Er weiß noch nicht, dass ihr ihn seht.",
+   "rot": [
+    "NICHT"
+   ],
+   "n": 2,
+   "words": null
+  },
+  {
+   "id": "a13",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 44.5,
+   "end": 47.158,
+   "dur": 2.658,
+   "sub": "Ach was. Ich frag ihn einfach.",
+   "rot": [],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a14",
+   "who": "leon",
+   "kind": "zeile",
+   "start": 47.278,
+   "end": 48.782,
+   "dur": 1.504,
+   "sub": "Mo, nicht!",
+   "rot": [
+    "nicht"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a15",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 48.982,
+   "end": 52.024,
+   "dur": 3.042,
+   "sub": "Ey, du da hinten! Wer bist du?!",
+   "rot": [
+    "Wer bist du"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a16",
+   "who": "sophie",
+   "kind": "zeile",
+   "start": 55.124,
+   "end": 57.012,
+   "dur": 1.888,
+   "sub": "Mo?! Wo ist Mo?!",
+   "rot": [
+    "Mo"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a17",
+   "who": "leon",
+   "kind": "zeile",
+   "start": 57.162,
+   "end": 60.205,
+   "dur": 3.042,
+   "sub": "Sein Platz ist leer! Und hinten auch!",
+   "rot": [
+    "leer"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "r3",
+   "who": "leon",
+   "kind": "regel",
+   "start": 60.805,
+   "end": 63.078,
+   "dur": 2.273,
+   "sub": "Zähl noch mal.",
+   "rot": [],
+   "n": 3,
+   "words": null
+  },
+  {
+   "id": "a18",
+   "who": "sophie",
+   "kind": "zeile",
+   "start": 63.378,
+   "end": 64.882,
+   "dur": 1.504,
+   "sub": "…22, 23, 24.",
+   "rot": [],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a19",
+   "who": "sophie",
+   "kind": "zeile",
+   "start": 65.082,
+   "end": 66.585,
+   "dur": 1.504,
+   "sub": "24. Ohne Mo.",
+   "rot": [
+    "Ohne Mo"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a20",
+   "who": "leon",
+   "kind": "zeile",
+   "start": 66.785,
+   "end": 69.443,
+   "dur": 2.658,
+   "sub": "Dann ist er immer noch hier.",
+   "rot": [
+    "immer noch hier"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "r4",
+   "who": "leon",
+   "kind": "regel",
+   "start": 70.043,
+   "end": 74.239,
+   "dur": 4.196,
+   "sub": "Er sieht jetzt aus wie einer von euch.",
+   "rot": [
+    "einer von euch"
+   ],
+   "n": 4,
+   "words": null
+  },
+  {
+   "id": "a21",
+   "who": "sophie",
+   "kind": "zeile",
+   "start": 74.689,
+   "end": 77.732,
+   "dur": 3.042,
+   "sub": "Leon… warum guckst du mich so an?",
+   "rot": [],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a22",
+   "who": "kramer",
+   "kind": "zeile",
+   "start": 78.582,
+   "end": 81.624,
+   "dur": 3.042,
+   "sub": "Leute! Macht auf! Ich hab die Taschenlampen!",
+   "rot": [
+    "Macht auf"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a23",
+   "who": "leon",
+   "kind": "zeile",
+   "start": 81.824,
+   "end": 84.097,
+   "dur": 2.273,
+   "sub": "Er hat doch selbst abgeschlossen…",
+   "rot": [
+    "selbst"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a24",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 84.547,
+   "end": 88.743,
+   "dur": 4.196,
+   "sub": "Leon! Mach auf! Ich bin's, Mo! Ich bin hier draußen!",
+   "rot": [
+    "hier draußen"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a25",
+   "who": "sophie",
+   "kind": "zeile",
+   "start": 88.943,
+   "end": 92.37,
+   "dur": 3.427,
+   "sub": "Das ist Mo! Wie kommt der da raus?!",
+   "rot": [
+    "Wie kommt der da raus"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "r5",
+   "who": "leon",
+   "kind": "regel",
+   "start": 92.97,
+   "end": 96.782,
+   "dur": 3.812,
+   "sub": "Mach NICHT auf. Das ist nicht Mo.",
+   "rot": [
+    "NICHT"
+   ],
+   "n": 5,
+   "words": null
+  },
+  {
+   "id": "a26",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 97.082,
+   "end": 100.124,
+   "dur": 3.042,
+   "sub": "Leon, bitte! Er ist direkt hinter mir!",
+   "rot": [
+    "hinter mir"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "a27",
+   "who": "sophie",
+   "kind": "zeile",
+   "start": 100.474,
+   "end": 102.362,
+   "dur": 1.888,
+   "sub": "Leon… wem glaubst du?",
+   "rot": [
+    "wem glaubst du"
+   ],
+   "n": null,
+   "words": null
+  }
+ ],
+ "events": [
+  {
+   "kind": "alarm_start",
+   "t": 0.0
+  },
+  {
+   "kind": "buzz",
+   "t": 11.366,
+   "regel": 1
+  },
+  {
+   "kind": "buzz",
+   "t": 38.015,
+   "regel": 2
+  },
+  {
+   "kind": "buzz",
+   "t": 60.305,
+   "regel": 3
+  },
+  {
+   "kind": "buzz",
+   "t": 69.543,
+   "regel": 4
+  },
+  {
+   "kind": "buzz",
+   "t": 92.47,
+   "regel": 5
+  },
+  {
+   "kind": "endkarte",
+   "t": 103.762
+  }
+ ],
+ "total": 107.762,
+ "sr": 24000,
+ "vorlaeufig": true
+}

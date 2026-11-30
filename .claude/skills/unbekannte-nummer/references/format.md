@@ -88,3 +88,22 @@ Nachhinein erklären lassen (wer weiß was woher), Teil 2 löst auf.
 - Kommentare zählen (AUTO vs. POHL o. ä.), Mehrheit bestimmt die Fortsetzung; im Video kurz sagen, wie abgestimmt wurde.
 - Gleiche Figuren, Stimmen (Referenzen in `tts_cache/refs/`) und Sets weiterverwenden: Wiedererkennung.
 - Teil 2 beginnt mit 1–2 s Rückblende (letzte Regel als Banner) und dann sofort neuer Bedrohung.
+
+## 8. Neue Serie: Anfang nach dem Rezept eines erfolgreichen Kanals (Analyse 30.11.2026)
+
+Ein Kanal im selben Format (ca. 79.000 Follower, ~2 Videos am Tag, 118–174 s lang) macht es so. Übernommen wird nur das
+**Tempo und der Aufbau**, nie Geschichten, Figuren oder Bilder:
+
+- **Sekunde 0:** Ausruf mitten in der Lage („Alter! Was ist mit dem Licht?!“). Das Schockbild ist im ersten Bild zu sehen.
+  Kein Titel, keine Hinweis-Pille, keine Catcher-Schrift (`INTRO = None`, `CATCHER = []`).
+- **Regel 1 nach 6–7 s** (Feueralarm Teil 1: 11,3 s).
+- **Viele kurze Zeilen** (2–8 Wörter), Pausen 0,1–0,3 s; ca. 30–45 Zeilen. Alle 5–10 s eine neue Wendung, 5 Regeln.
+- **Am Ende stellt eine Figur die Entscheidungsfrage laut** („Leon… wem glaubst du?“), dann sofort die Endkarte.
+- Beschreibung: `POV: <Lage> 🔒 und eine unbekannte Nummer schreibt: „<Regel 1>“ 😨 (Teil 1)` + 5–6 Hashtags
+  (`#pov #storytime #schule #animation #horror #fyp`).
+- Stärkste Themen dort: falsche Autoritätsperson (falsche Polizei, Lehrer, der böse wird) und „einer zu viel im Raum“.
+
+Umgesetzt in `stromausfall-teil1/`: Gewitter, Stromausfall, der Lehrer schließt ab, „Ihr seid 24. Gerade sitzen 25 im
+Raum.“, Zählen mit der Handylampe, alle Handys gehen aus, ein Mitschüler ist weg, es klopft, sein Gesicht im Türfenster,
+„Mach NICHT auf. Das ist nicht Mo.“ Dunkelheit entsteht im Schnitt (`assemble.py`: Nacht-Look mit Lichtkegel, Blitze aus
+`timeline.json`, Schwarzblende), nicht in Blender.

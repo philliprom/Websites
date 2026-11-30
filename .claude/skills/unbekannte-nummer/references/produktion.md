@@ -133,6 +133,11 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
 - Handy-Bildschirm eines anderen (z. B. Anruf „SANDER“) nur mit Teleobjektiv lesbar: Brennweite ~100 statt 30.
 - Ampel von innen nicht sichtbar, wenn das Auto direkt an der Haltelinie steht → wartendes Auto davor, eigenes Auto
   hält ~12 m vor der Ampel, Noah duckt sich (Kamera tiefer).
+- Sitzender POV sieht über volle Bankreihen nicht zur Tür (Lehrer an der Tür, Türfenster verdeckt): Leon springt halb
+  auf / steht auf (`STEH`: Kamera +0,32 m). Für Leute, die wieder sitzen, mit `pos=LEON` zurück (setzt sich).
+- Gesicht im Türfenster (Stromausfall): Das Fenster ist 0,28 × 0,6 m. Aus 7 m Entfernung braucht es Brennweite 110–125
+  und wenig Wackeln (`shake` 0,25). Figuren hinter der Tür um den Blickwinkel versetzen (bei 0,3 m Tiefe ~0,22 m zur Seite)
+  und in der Höhe verschieben (Tür verdeckt alles unter dem Fenster: Lehrer absenken, Sitz-Figur anheben).
 
 ## 8. Fortsetzungen (Teil 2, 3 …)
 
