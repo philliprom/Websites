@@ -7,7 +7,8 @@ der Serie. Die Abstimmung unter Teil 5 (ZU POHL / NICHT ZU POHL) lief noch, als 
 - `VARIANTE=A` → `out/feueralarm_finale_zu_pohl.mp4`
 - `VARIANTE=B` → `out/feueralarm_finale_nicht_zu_pohl.mp4`
 
-Gepostet wird die Fassung, die die Abstimmung gewonnen hat.
+Gepostet wird die Fassung, die die Abstimmung gewonnen hat: **NICHT ZU POHL** (Fassung B), der angepinnte Kommentar
+in `out/kommentar.txt` ist darauf zugeschnitten.
 
 ## Geschichte
 
