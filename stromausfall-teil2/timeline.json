@@ -139,214 +139,241 @@
    ]
   },
   {
-   "id": "xa1",
+   "id": "xb1",
    "who": "leon",
    "kind": "zeile",
    "start": 7.614,
-   "end": 10.057,
-   "dur": 2.443,
-   "sub": "Er ist mein bester Freund. Ich mach auf.",
+   "end": 10.452,
+   "dur": 2.838,
+   "sub": "Nein. Die Tür bleibt zu. Regel fünf.",
    "rot": [
-    "Ich mach auf"
+    "bleibt zu"
    ],
    "n": null,
    "fake": false,
    "words": [
     [
      0.0,
-     0.2,
+     0.48,
+     "Nein."
+    ],
+    [
+     0.9,
+     1.06,
+     "Die"
+    ],
+    [
+     1.06,
+     1.16,
+     "Tür"
+    ],
+    [
+     1.16,
+     1.42,
+     "bleibt"
+    ],
+    [
+     1.42,
+     1.76,
+     "zu."
+    ],
+    [
+     2.22,
+     2.36,
+     "Regel"
+    ],
+    [
+     2.36,
+     2.76,
+     "5."
+    ]
+   ]
+  },
+  {
+   "id": "xb2",
+   "who": "mo",
+   "kind": "zeile",
+   "start": 10.602,
+   "end": 12.192,
+   "dur": 1.59,
+   "sub": "Leon, bitte! Er kommt!",
+   "rot": [
+    "Er kommt"
+   ],
+   "n": null,
+   "fake": false,
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Leon,"
+    ],
+    [
+     0.7,
+     0.84,
+     "bitte!"
+    ],
+    [
+     1.08,
+     1.24,
      "Er"
     ],
     [
-     0.2,
-     0.44,
-     "ist"
-    ],
-    [
-     0.44,
-     0.62,
-     "mein"
-    ],
-    [
-     0.62,
-     1.1,
-     "bester"
-    ],
-    [
-     1.1,
-     1.32,
-     "Freund."
-    ],
-    [
-     1.82,
-     1.98,
-     "Ich"
-    ],
-    [
-     1.98,
-     2.16,
-     "mach"
-    ],
-    [
-     2.16,
-     2.42,
-     "auf."
+     1.24,
+     1.48,
+     "kommt!"
     ]
    ]
   },
   {
-   "id": "xa2",
-   "who": "mo",
+   "id": "xb3",
+   "who": "sophie",
    "kind": "zeile",
-   "start": 12.057,
-   "end": 13.392,
-   "dur": 1.335,
-   "sub": "Danke… Danke, Leon!",
-   "rot": [],
-   "n": null,
-   "fake": false,
-   "words": [
-    [
-     0.0,
-     0.46,
-     "Danke,"
-    ],
-    [
-     0.64,
-     0.94,
-     "danke"
-    ],
-    [
-     0.94,
-     1.2,
-     "Leon!"
-    ]
-   ]
-  },
-  {
-   "id": "xa3",
-   "who": "leon",
-   "kind": "zeile",
-   "start": 13.992,
-   "end": 15.15,
-   "dur": 1.158,
-   "sub": "Und wo ist Herr Kramer?",
+   "start": 13.492,
+   "end": 15.163,
+   "dur": 1.671,
+   "sub": "Warum ist er auf einmal so still?",
    "rot": [
-    "Kramer"
+    "still"
    ],
    "n": null,
    "fake": false,
    "words": [
     [
      0.0,
-     0.18,
-     "Und"
+     0.34,
+     "Warum"
     ],
     [
-     0.18,
-     0.36,
-     "wo"
-    ],
-    [
-     0.36,
-     0.5,
+     0.34,
+     0.52,
      "ist"
     ],
     [
-     0.5,
-     0.68,
-     "Herr"
+     0.52,
+     0.64,
+     "er"
     ],
     [
-     0.68,
-     1.02,
-     "Kramer?"
+     0.64,
+     0.82,
+     "auf"
+    ],
+    [
+     0.82,
+     1.04,
+     "einmal"
+    ],
+    [
+     1.04,
+     1.26,
+     "so"
+    ],
+    [
+     1.26,
+     1.56,
+     "still?"
     ]
    ]
   },
   {
-   "id": "r6a",
+   "id": "r6b",
    "who": "leon",
    "kind": "regel",
-   "start": 15.75,
-   "end": 18.51,
-   "dur": 2.759,
-   "sub": "Zu spät. Er ist drin.",
+   "start": 15.763,
+   "end": 19.686,
+   "dur": 3.923,
+   "sub": "Gut gemacht. Aber er kennt noch einen Weg rein.",
    "rot": [
-    "Er ist drin"
+    "einen Weg rein"
    ],
    "n": 6,
    "fake": false,
    "words": [
     [
      0.0,
-     0.36,
+     0.32,
      "Regel"
     ],
     [
-     0.36,
-     0.86,
-     "6,"
+     0.32,
+     0.78,
+     "6."
     ],
     [
-     1.24,
-     1.38,
-     "zu"
+     1.28,
+     1.42,
+     "Gut"
     ],
     [
-     1.38,
-     1.96,
-     "spät,"
+     1.42,
+     1.76,
+     "gemacht,"
     ],
     [
-     2.22,
-     2.3,
+     2.48,
+     2.64,
+     "aber"
+    ],
+    [
+     2.64,
+     2.86,
      "er"
     ],
     [
-     2.3,
-     2.56,
-     "ist"
+     2.86,
+     3.04,
+     "kennt"
     ],
     [
-     2.56,
-     2.72,
-     "drin."
+     3.04,
+     3.24,
+     "noch"
+    ],
+    [
+     3.24,
+     3.5,
+     "einen"
+    ],
+    [
+     3.5,
+     3.68,
+     "Weg"
+    ],
+    [
+     3.68,
+     3.84,
+     "rein."
     ]
    ]
   },
   {
-   "id": "xa4",
+   "id": "xb4",
    "who": "mo",
    "kind": "zeile",
-   "start": 20.11,
-   "end": 21.55,
-   "dur": 1.44,
-   "sub": "Danke fürs Reinlassen, Leon.",
+   "start": 20.686,
+   "end": 22.206,
+   "dur": 1.52,
+   "sub": "Schade, Leon.",
    "rot": [
-    "Reinlassen"
+    "Schade"
    ],
    "n": null,
    "fake": true,
    "words": [
     [
      0.0,
-     0.32,
-     "Danke"
+     0.62,
+     "Schade!"
     ],
     [
-     0.32,
-     0.54,
-     "fürs"
+     0.8,
+     1.16,
+     "Schade,"
     ],
     [
-     0.54,
-     1.04,
-     "reinlassen,"
-    ],
-    [
-     1.28,
      1.34,
+     1.42,
      "Leon!"
     ]
    ]
@@ -1047,17 +1074,17 @@
  "events": [
   {
    "kind": "buzz",
-   "t": 15.25,
+   "t": 15.263,
    "regel": 6
   },
   {
    "kind": "blitz",
-   "t": 21.9,
+   "t": 22.556,
    "nah": true
   },
   {
    "kind": "schwarz",
-   "t": 22.1,
+   "t": 22.756,
    "t1": 23.756
   },
   {
