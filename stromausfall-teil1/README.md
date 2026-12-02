@@ -48,10 +48,11 @@ eigene):
 - 1080×1920, 30 Bilder/s, 100,9 s (96,9 s Handlung + 4 s Endkarte), 19 Einstellungen, 31 Zeilen
 - erste Zeile bei 0,12 s (mit Blitz und Donner), Regel 1 vibriert bei 8,6 s (Feueralarm Teil 1: 11,3 s);
   Regeln bei 8,6 / 36,2 / 56,2 / 67,2 / 86,5 s
-- Lautheit −14,6 LUFS, Spitze −1,5 dBTP
-- Aussprache im fertigen Video (`aussprache_endmix.py`): 31/31 inhaltlich richtig, 25 wörtlich. Rest nur Schreibweise
-  (Ziffern bei Regel 1, „21… 24…“, „24. Ohne Mo.“; „sowas“; „Moe“) und Regel 3 „Zähle noch mal“ statt „Zähl noch mal“
-- Stimme überall ≥ 14,5 dB über dem Hintergrund (knappste: Regel 3, Regel 1), Stimmähnlichkeit 0,97–0,99,
+- Lautheit −14,6 LUFS, Spitze −2,1 dBTP (Fassung mit echten CC0-Geräuschen, `assets/sfx/QUELLEN.md`)
+- Aussprache im fertigen Video (`aussprache_endmix.py`): 31/31 richtig, Abweichungen nur Schreibweise (Ziffern bei
+  Regel 1, „21… 24…“, „25 ganz hinten“, „24 Ohne Mo“; „sowas“, „nochmal“, „Moe“)
+- Endkarte mit „Schreib's in die Kommentare!“ unter „Teil 2 entscheidet ihr.“
+- Stimme überall ≥ 16,1 dB über dem Hintergrund, Stimmähnlichkeit 0,97–0,99,
   Tonhöhe je Figur ohne Ausreißer (drei Takes gegen gleich gute in Normallage getauscht)
 
 Stolperfallen dieser Folge (alle behoben, Lösungen auch in der Skill-Vorlage):
