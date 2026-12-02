@@ -20,8 +20,8 @@ GAP = {   # Pause VOR der Zeile
     "c01": 0.1,          # Blitz, Mo hämmert ans Türfenster
     "c02": 0.45,         # Klopfen aus dem Nebenraum
     "c03": 0.25,
-    "xa1": 0.5, "xa2": 1.6,   # A: aufschließen, Tür auf, „Mo“ stolpert rein
-    "xa3": 0.3, "r6a": 0.6, "xa4": 0.6,
+    "xa1": 0.5, "xa2": 2.0,   # A: aufschließen, Tür auf, „Mo“ stolpert rein
+    "xa3": 0.6, "r6a": 0.6, "xa4": 1.6,   # A: es starrt erst schweigend
     "xb1": 0.5, "xb2": 0.15, "xb3": 1.3,   # B: Rütteln hört auf, Stille
     "r6b": 0.6, "xb4": 1.0,  # weiße Augen tauchen im Fenster auf
     "g01": 0.35, "g02": 0.25, "r7": 0.6, "g03": 0.3, "g04": 0.3, "g05": 0.3,

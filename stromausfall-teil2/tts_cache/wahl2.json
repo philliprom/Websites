@@ -1,0 +1,877 @@
+{
+ "c01": [
+  {
+   "datei": "c01_c1.wav",
+   "score": 1.804,
+   "wer": 0.0,
+   "rand": -54.5,
+   "mean": 0.99,
+   "min": 0.98,
+   "sim": 0.982,
+   "dur": 1.68,
+   "hyp": "Leon, mach endlich auf!"
+  },
+  {
+   "datei": "c01_c0.wav",
+   "score": 1.802,
+   "wer": 0.0,
+   "rand": -71.9,
+   "mean": 0.99,
+   "min": 0.98,
+   "sim": 0.983,
+   "dur": 2.08,
+   "hyp": "Leon, mach endlich auf!"
+  },
+  {
+   "datei": "c01_c2.wav",
+   "score": 1.799,
+   "wer": 0.0,
+   "rand": -66.8,
+   "mean": 0.99,
+   "min": 0.98,
+   "sim": 0.982,
+   "dur": 1.94,
+   "hyp": "Leon, mach endlich auf!"
+  }
+ ],
+ "c02": [
+  {
+   "datei": "c02_c0.wav",
+   "score": 1.756,
+   "wer": 0.0,
+   "rand": -65.4,
+   "mean": 0.98,
+   "min": 0.94,
+   "sim": 0.979,
+   "dur": 1.6,
+   "hyp": "Leon, ich bin hier drin!"
+  },
+  {
+   "datei": "c02_c1.wav",
+   "score": 1.726,
+   "wer": 0.0,
+   "rand": -66.7,
+   "mean": 0.97,
+   "min": 0.91,
+   "sim": 0.974,
+   "dur": 1.2,
+   "hyp": "Leon, ich bin hier drin!"
+  },
+  {
+   "datei": "c02_c2.wav",
+   "score": 1.71,
+   "wer": 0.0,
+   "rand": -49.5,
+   "mean": 0.97,
+   "min": 0.9,
+   "sim": 0.974,
+   "dur": 1.44,
+   "hyp": "Leon, ich bin hier drin!"
+  }
+ ],
+ "c03": [
+  {
+   "datei": "c03_c2.wav",
+   "score": 1.277,
+   "wer": 0.2,
+   "rand": -80.5,
+   "mean": 0.94,
+   "min": 0.88,
+   "sim": 0.981,
+   "dur": 3.03,
+   "hyp": "Wenn Moda draußen ist, wer ist dann da drin?"
+  },
+  {
+   "datei": "c03_c1.wav",
+   "score": 1.02,
+   "wer": 0.0,
+   "rand": -82.9,
+   "mean": 0.87,
+   "min": 0.14,
+   "sim": 0.983,
+   "dur": 3.1,
+   "hyp": "Wenn Mo da draußen ist, wer ist dann da drin?"
+  },
+  {
+   "datei": "c03_c0.wav",
+   "score": 1.01,
+   "wer": 0.2,
+   "rand": -69.9,
+   "mean": 0.9,
+   "min": 0.6,
+   "sim": 0.982,
+   "dur": 2.75,
+   "hyp": "Wenn Mode draußen ist, wer ist dann da drin?"
+  }
+ ],
+ "xa1": [
+  {
+   "datei": "xa1_c2.wav",
+   "score": 1.665,
+   "wer": 0.0,
+   "rand": -77.1,
+   "mean": 0.95,
+   "min": 0.85,
+   "sim": 0.984,
+   "dur": 2.64,
+   "hyp": "Er ist mein bester Freund. Ich mach auf."
+  },
+  {
+   "datei": "xa1_c0.wav",
+   "score": 1.606,
+   "wer": 0.0,
+   "rand": -85.4,
+   "mean": 0.95,
+   "min": 0.78,
+   "sim": 0.984,
+   "dur": 2.45,
+   "hyp": "Er ist mein bester Freund. Ich mach auf."
+  },
+  {
+   "datei": "xa1_c1.wav",
+   "score": 1.573,
+   "wer": 0.0,
+   "rand": -56.0,
+   "mean": 0.94,
+   "min": 0.75,
+   "sim": 0.984,
+   "dur": 2.53,
+   "hyp": "Er ist mein bester Freund. Ich mach auf."
+  }
+ ],
+ "xa2": [
+  {
+   "datei": "xa2_c1.wav",
+   "score": 1.512,
+   "wer": 0.0,
+   "rand": -74.6,
+   "mean": 0.87,
+   "min": 0.76,
+   "sim": 0.979,
+   "dur": 1.34,
+   "hyp": "Danke, danke Leon!"
+  },
+  {
+   "datei": "xa2_c0.wav",
+   "score": 1.495,
+   "wer": 0.0,
+   "rand": -76.9,
+   "mean": 0.88,
+   "min": 0.74,
+   "sim": 0.972,
+   "dur": 1.59,
+   "hyp": "Danke! Danke Leon!"
+  },
+  {
+   "datei": "xa2_c2.wav",
+   "score": 1.444,
+   "wer": 0.0,
+   "rand": -25.2,
+   "mean": 0.97,
+   "min": 0.93,
+   "sim": 0.978,
+   "dur": 1.68,
+   "hyp": "Danke! Danke, Leon!"
+  }
+ ],
+ "xa3": [
+  {
+   "datei": "xa3_c2.wav",
+   "score": 1.683,
+   "wer": 0.0,
+   "rand": -83.9,
+   "mean": 0.96,
+   "min": 0.88,
+   "sim": 0.969,
+   "dur": 1.16,
+   "hyp": "Und wo ist Herr Kramer?"
+  },
+  {
+   "datei": "xa3_c0.wav",
+   "score": 1.677,
+   "wer": 0.0,
+   "rand": -85.2,
+   "mean": 0.96,
+   "min": 0.87,
+   "sim": 0.977,
+   "dur": 1.24,
+   "hyp": "Und wo ist Herr Kramer?"
+  },
+  {
+   "datei": "xa3_c1.wav",
+   "score": 1.664,
+   "wer": 0.0,
+   "rand": -62.2,
+   "mean": 0.95,
+   "min": 0.86,
+   "sim": 0.977,
+   "dur": 1.29,
+   "hyp": "Und wo ist Herr Kramer?"
+  }
+ ],
+ "r6a": [
+  {
+   "datei": "r6a_c0.wav",
+   "score": 1.632,
+   "wer": 0.0,
+   "rand": -81.7,
+   "mean": 0.95,
+   "min": 0.82,
+   "sim": 0.98,
+   "dur": 2.81,
+   "hyp": "Regel 6. Zu spät. Er ist drin."
+  },
+  {
+   "datei": "r6a_c1.wav",
+   "score": 1.57,
+   "wer": 0.0,
+   "rand": -75.6,
+   "mean": 0.93,
+   "min": 0.76,
+   "sim": 0.982,
+   "dur": 3.34,
+   "hyp": "Regel 6, zu spät, er ist drin."
+  },
+  {
+   "datei": "r6a_c2.wav",
+   "score": 0.577,
+   "wer": 0.0,
+   "rand": -24.3,
+   "mean": 0.79,
+   "min": 0.08,
+   "sim": 0.977,
+   "dur": 3.34,
+   "hyp": "Regel 6 – zu spät, er ist drin."
+  }
+ ],
+ "xa4": [
+  {
+   "datei": "xa4_c0.wav",
+   "score": 1.663,
+   "wer": 0.0,
+   "rand": -73.5,
+   "mean": 0.95,
+   "min": 0.87,
+   "sim": 0.968,
+   "dur": 1.44,
+   "hyp": "Danke fürs reinlassen, Leon!"
+  },
+  {
+   "datei": "xa4_c2.wav",
+   "score": 1.621,
+   "wer": 0.0,
+   "rand": -80.9,
+   "mean": 0.93,
+   "min": 0.84,
+   "sim": 0.967,
+   "dur": 1.33,
+   "hyp": "Danke fürs reinlassen, Leon."
+  },
+  {
+   "datei": "xa4_c1.wav",
+   "score": 1.3,
+   "wer": 0.0,
+   "rand": -14.1,
+   "mean": 0.93,
+   "min": 0.81,
+   "sim": 0.973,
+   "dur": 1.51,
+   "hyp": "Danke fürs reinlassen, Leon."
+  }
+ ],
+ "xb1": [
+  {
+   "datei": "xb1_c1.wav",
+   "score": 1.66,
+   "wer": 0.0,
+   "rand": -74.6,
+   "mean": 0.95,
+   "min": 0.84,
+   "sim": 0.981,
+   "dur": 2.92,
+   "hyp": "Nein. Die Tür bleibt zu. Regel 5."
+  },
+  {
+   "datei": "xb1_c2.wav",
+   "score": 1.653,
+   "wer": 0.0,
+   "rand": -41.5,
+   "mean": 0.95,
+   "min": 0.83,
+   "sim": 0.987,
+   "dur": 3.17,
+   "hyp": "Nein. Die Tür bleibt zu. Regel 5."
+  },
+  {
+   "datei": "xb1_c0.wav",
+   "score": 1.652,
+   "wer": 0.0,
+   "rand": -83.4,
+   "mean": 0.95,
+   "min": 0.84,
+   "sim": 0.982,
+   "dur": 3.53,
+   "hyp": "Nein. Die Tür bleibt zu. Regel 5."
+  }
+ ],
+ "xb2": [
+  {
+   "datei": "xb2_c1.wav",
+   "score": 1.802,
+   "wer": 0.0,
+   "rand": -55.9,
+   "mean": 0.99,
+   "min": 0.98,
+   "sim": 0.982,
+   "dur": 1.59,
+   "hyp": "Leon, bitte! Er kommt!"
+  },
+  {
+   "datei": "xb2_c2.wav",
+   "score": 1.798,
+   "wer": 0.0,
+   "rand": -53.7,
+   "mean": 0.99,
+   "min": 0.98,
+   "sim": 0.98,
+   "dur": 1.92,
+   "hyp": "Leon, bitte! Er kommt!"
+  },
+  {
+   "datei": "xb2_c0.wav",
+   "score": 1.784,
+   "wer": 0.0,
+   "rand": -72.9,
+   "mean": 0.98,
+   "min": 0.97,
+   "sim": 0.982,
+   "dur": 1.44,
+   "hyp": "Leon, bitte! Er kommt!"
+  }
+ ],
+ "xb3": [
+  {
+   "datei": "xb3_c2.wav",
+   "score": 1.591,
+   "wer": 0.0,
+   "rand": -61.1,
+   "mean": 0.94,
+   "min": 0.78,
+   "sim": 0.972,
+   "dur": 1.67,
+   "hyp": "Warum ist er auf einmal so still?"
+  },
+  {
+   "datei": "xb3_c0.wav",
+   "score": 1.461,
+   "wer": 0.0,
+   "rand": -83.6,
+   "mean": 0.92,
+   "min": 0.63,
+   "sim": 0.98,
+   "dur": 1.87,
+   "hyp": "Warum ist er auf einmal so still?"
+  },
+  {
+   "datei": "xb3_c1.wav",
+   "score": 1.436,
+   "wer": 0.0,
+   "rand": -83.9,
+   "mean": 0.92,
+   "min": 0.62,
+   "sim": 0.975,
+   "dur": 1.72,
+   "hyp": "Warum ist er auf einmal so still?"
+  }
+ ],
+ "r6b": [
+  {
+   "datei": "r6b_c1.wav",
+   "score": 1.679,
+   "wer": 0.0,
+   "rand": -84.7,
+   "mean": 0.96,
+   "min": 0.86,
+   "sim": 0.986,
+   "dur": 3.92,
+   "hyp": "Regel 6. Gut gemacht, aber er kennt noch einen Weg rein."
+  },
+  {
+   "datei": "r6b_c0.wav",
+   "score": 1.216,
+   "wer": 0.18,
+   "rand": -85.4,
+   "mean": 0.95,
+   "min": 0.75,
+   "sim": 0.984,
+   "dur": 4.08,
+   "hyp": "Regel 6. Gut gemacht, aber erkennt noch einen Weg rein."
+  },
+  {
+   "datei": "r6b_c2.wav",
+   "score": 0.994,
+   "wer": 0.0,
+   "rand": -81.5,
+   "mean": 0.87,
+   "min": 0.11,
+   "sim": 0.987,
+   "dur": 4.27,
+   "hyp": "Regel 6 – Gut gemacht, aber er kennt noch einen Weg rein."
+  }
+ ],
+ "xb4": [
+  {
+   "datei": "xb4_c2.wav",
+   "score": 1.765,
+   "wer": 0.0,
+   "rand": -65.6,
+   "mean": 0.98,
+   "min": 0.95,
+   "sim": 0.974,
+   "dur": 1.52,
+   "hyp": "Schade! Schade, Leon!"
+  },
+  {
+   "datei": "xb4_c1.wav",
+   "score": 1.748,
+   "wer": 0.0,
+   "rand": -73.5,
+   "mean": 0.97,
+   "min": 0.93,
+   "sim": 0.978,
+   "dur": 1.76,
+   "hyp": "Schade. Schade, Leon."
+  },
+  {
+   "datei": "xb4_c0.wav",
+   "score": 1.463,
+   "wer": 0.0,
+   "rand": -30.8,
+   "mean": 0.98,
+   "min": 0.95,
+   "sim": 0.978,
+   "dur": 2.0,
+   "hyp": "Schade! Schade, Leon!"
+  }
+ ],
+ "g01": [
+  {
+   "datei": "g01_c0.wav",
+   "score": 1.637,
+   "wer": 0.0,
+   "rand": -84.8,
+   "mean": 0.94,
+   "min": 0.82,
+   "sim": 0.986,
+   "dur": 2.51,
+   "hyp": "Hörst du das? Es kommt von da drin!"
+  },
+  {
+   "datei": "g01_c2.wav",
+   "score": 1.612,
+   "wer": 0.0,
+   "rand": -84.7,
+   "mean": 0.94,
+   "min": 0.8,
+   "sim": 0.984,
+   "dur": 2.56,
+   "hyp": "Hörst du das? Es kommt von da drin!"
+  },
+  {
+   "datei": "g01_c1.wav",
+   "score": 1.582,
+   "wer": 0.0,
+   "rand": -60.6,
+   "mean": 0.94,
+   "min": 0.77,
+   "sim": 0.983,
+   "dur": 2.32,
+   "hyp": "Hörst du das? Es kommt von da drin."
+  }
+ ],
+ "g02": [
+  {
+   "datei": "g02_c2.wav",
+   "score": 1.717,
+   "wer": 0.0,
+   "rand": -68.5,
+   "mean": 0.97,
+   "min": 0.89,
+   "sim": 0.988,
+   "dur": 3.08,
+   "hyp": "Leon, bitte! Mach auf! Ich bin's wirklich!"
+  },
+  {
+   "datei": "g02_c0.wav",
+   "score": 1.713,
+   "wer": 0.0,
+   "rand": -60.0,
+   "mean": 0.96,
+   "min": 0.9,
+   "sim": 0.986,
+   "dur": 2.48,
+   "hyp": "Leon, bitte! Mach auf, ich bin's wirklich!"
+  },
+  {
+   "datei": "g02_c1.wav",
+   "score": 1.694,
+   "wer": 0.0,
+   "rand": -76.0,
+   "mean": 0.97,
+   "min": 0.87,
+   "sim": 0.985,
+   "dur": 3.0,
+   "hyp": "Leon, bitte! Mach auf! Ich bin's wirklich!"
+  }
+ ],
+ "r7": [
+  {
+   "datei": "r7_c0.wav",
+   "score": 1.194,
+   "wer": 0.0,
+   "rand": -37.1,
+   "mean": 0.91,
+   "min": 0.69,
+   "sim": 0.982,
+   "dur": 3.13,
+   "hyp": "Regel 7. Stell ihm eine Frage, die nur Mo kennt."
+  },
+  {
+   "datei": "r7_c1.wav",
+   "score": 1.18,
+   "wer": 0.0,
+   "rand": -32.5,
+   "mean": 0.9,
+   "min": 0.68,
+   "sim": 0.982,
+   "dur": 2.84,
+   "hyp": "Regel 7. Stell ihm eine Frage, die nur Mo kennt."
+  },
+  {
+   "datei": "r7_c2.wav",
+   "score": 1.058,
+   "wer": 0.0,
+   "rand": -81.9,
+   "mean": 0.87,
+   "min": 0.19,
+   "sim": 0.986,
+   "dur": 3.81,
+   "hyp": "Regel 7 – Stell ihm eine Frage, die nur Mo kennt."
+  }
+ ],
+ "g03": [
+  {
+   "datei": "g03_c0.wav",
+   "score": 1.274,
+   "wer": 0.0,
+   "rand": -78.7,
+   "mean": 0.88,
+   "min": 0.64,
+   "sim": 0.978,
+   "dur": 1.77,
+   "hyp": "Was hab ich dir gestern in Mathe geliehen?"
+  },
+  {
+   "datei": "g03_c2.wav",
+   "score": 1.218,
+   "wer": 0.0,
+   "rand": -76.5,
+   "mean": 0.87,
+   "min": 0.59,
+   "sim": 0.981,
+   "dur": 1.83,
+   "hyp": "Was hab ich dir gestern in Mathe geliehen?"
+  },
+  {
+   "datei": "g03_c1.wav",
+   "score": 1.041,
+   "wer": 0.0,
+   "rand": -25.5,
+   "mean": 0.89,
+   "min": 0.71,
+   "sim": 0.976,
+   "dur": 1.7,
+   "hyp": "Was hab ich dir gestern in Mathe geliehen?"
+  }
+ ],
+ "g04": [
+  {
+   "datei": "g04_c1.wav",
+   "score": 1.376,
+   "wer": 0.0,
+   "rand": -29.1,
+   "mean": 0.97,
+   "min": 0.85,
+   "sim": 0.977,
+   "dur": 2.96,
+   "hyp": "Deinen Taschenrechner! Und du willst ihn immer noch zurück?"
+  },
+  {
+   "datei": "g04_c2.wav",
+   "score": 1.375,
+   "wer": 0.0,
+   "rand": -26.0,
+   "mean": 0.96,
+   "min": 0.86,
+   "sim": 0.98,
+   "dur": 3.2,
+   "hyp": "Deinen Taschenrechner! Und du willst ihn immer noch zurück!"
+  },
+  {
+   "datei": "g04_c0.wav",
+   "score": 1.306,
+   "wer": 0.0,
+   "rand": -29.1,
+   "mean": 0.96,
+   "min": 0.77,
+   "sim": 0.985,
+   "dur": 4.0,
+   "hyp": "Deinen Taschenrechner. Und du willst ihn immer noch zurück."
+  }
+ ],
+ "g05": [
+  {
+   "datei": "g05_c2.wav",
+   "score": 1.749,
+   "wer": 0.0,
+   "rand": -64.9,
+   "mean": 0.98,
+   "min": 0.92,
+   "sim": 0.983,
+   "dur": 2.0,
+   "hyp": "Das ist er. Das ist Mo."
+  },
+  {
+   "datei": "g05_c1.wav",
+   "score": 1.724,
+   "wer": 0.0,
+   "rand": -67.2,
+   "mean": 0.97,
+   "min": 0.9,
+   "sim": 0.982,
+   "dur": 2.04,
+   "hyp": "Das ist er. Das ist Mo."
+  },
+  {
+   "datei": "g05_c0.wav",
+   "score": 1.427,
+   "wer": 0.0,
+   "rand": -30.3,
+   "mean": 0.97,
+   "min": 0.91,
+   "sim": 0.979,
+   "dur": 1.96,
+   "hyp": "Das ist er. Das ist Mo."
+  }
+ ],
+ "g06": [
+  {
+   "datei": "g06_c2.wav",
+   "score": 1.737,
+   "wer": 0.0,
+   "rand": -52.3,
+   "mean": 0.98,
+   "min": 0.91,
+   "sim": 0.978,
+   "dur": 2.88,
+   "hyp": "Er hat mich hier reingezogen. Er hat mein Gesicht genommen."
+  },
+  {
+   "datei": "g06_c0.wav",
+   "score": 1.67,
+   "wer": 0.0,
+   "rand": -56.1,
+   "mean": 0.97,
+   "min": 0.84,
+   "sim": 0.981,
+   "dur": 2.7,
+   "hyp": "Er hat mich hier reingezogen. Er hat mein Gesicht genommen."
+  },
+  {
+   "datei": "g06_c1.wav",
+   "score": 1.385,
+   "wer": 0.0,
+   "rand": -19.7,
+   "mean": 0.97,
+   "min": 0.85,
+   "sim": 0.984,
+   "dur": 3.04,
+   "hyp": "Er hat mich hier reingezogen. Er hat mein Gesicht genommen."
+  }
+ ],
+ "g07": [
+  {
+   "datei": "g07_c1.wav",
+   "score": 1.646,
+   "wer": 0.0,
+   "rand": -77.3,
+   "mean": 0.94,
+   "min": 0.85,
+   "sim": 0.971,
+   "dur": 1.14,
+   "hyp": "Und wo ist er jetzt?"
+  },
+  {
+   "datei": "g07_c2.wav",
+   "score": 1.63,
+   "wer": 0.0,
+   "rand": -84.1,
+   "mean": 0.94,
+   "min": 0.84,
+   "sim": 0.973,
+   "dur": 1.25,
+   "hyp": "Und wo ist er jetzt?"
+  },
+  {
+   "datei": "g07_c0.wav",
+   "score": 1.55,
+   "wer": 0.0,
+   "rand": -77.5,
+   "mean": 0.92,
+   "min": 0.76,
+   "sim": 0.977,
+   "dur": 1.26,
+   "hyp": "Und wo ist er jetzt?"
+  }
+ ],
+ "r8": [
+  {
+   "datei": "r8_c2.wav",
+   "score": 1.507,
+   "wer": 0.0,
+   "rand": -53.1,
+   "mean": 0.95,
+   "min": 0.66,
+   "sim": 0.985,
+   "dur": 5.35,
+   "hyp": "Regel 8. Er weiß alles, was ihr wisst. Er ist einer von euch zweien."
+  },
+  {
+   "datei": "r8_c0.wav",
+   "score": 1.151,
+   "wer": 0.07,
+   "rand": -40.6,
+   "mean": 0.93,
+   "min": 0.42,
+   "sim": 0.979,
+   "dur": 4.73,
+   "hyp": "Regel 8. Er weiß alles, was ihr wisst. Er ist einer von euch zwei."
+  },
+  {
+   "datei": "r8_c1.wav",
+   "score": 0.753,
+   "wer": 0.07,
+   "rand": -35.6,
+   "mean": 0.91,
+   "min": 0.32,
+   "sim": 0.983,
+   "dur": 4.65,
+   "hyp": "Regel 8. Er weiß alles, was ihr wisst. Er ist einer von euch zwei."
+  }
+ ],
+ "g08": [
+  {
+   "datei": "g08_c1.wav",
+   "score": 1.777,
+   "wer": 0.0,
+   "rand": -69.2,
+   "mean": 0.98,
+   "min": 0.95,
+   "sim": 0.986,
+   "dur": 3.44,
+   "hyp": "Leon, sie hat dich die ganze Zeit so komisch angeguckt."
+  },
+  {
+   "datei": "g08_c2.wav",
+   "score": 1.759,
+   "wer": 0.0,
+   "rand": -67.5,
+   "mean": 0.98,
+   "min": 0.93,
+   "sim": 0.987,
+   "dur": 3.35,
+   "hyp": "Leon, sie hat dich die ganze Zeit so komisch angeguckt."
+  },
+  {
+   "datei": "g08_c0.wav",
+   "score": 1.482,
+   "wer": 0.0,
+   "rand": -33.3,
+   "mean": 0.99,
+   "min": 0.95,
+   "sim": 0.985,
+   "dur": 3.12,
+   "hyp": "Leon, sie hat dich die ganze Zeit so komisch angeguckt."
+  }
+ ],
+ "g09": [
+  {
+   "datei": "g09_c2.wav",
+   "score": 1.604,
+   "wer": 0.0,
+   "rand": -75.2,
+   "mean": 0.96,
+   "min": 0.75,
+   "sim": 0.988,
+   "dur": 3.97,
+   "hyp": "Ich? Er kam gerade aus dem dunklen Nebenraum. Leon!"
+  },
+  {
+   "datei": "g09_c1.wav",
+   "score": 1.6,
+   "wer": 0.0,
+   "rand": -81.8,
+   "mean": 0.96,
+   "min": 0.75,
+   "sim": 0.988,
+   "dur": 4.83,
+   "hyp": "Ich? Er kam gerade aus dem dunklen Nebenraum. Leon."
+  },
+  {
+   "datei": "g09_c0.wav",
+   "score": 1.583,
+   "wer": 0.0,
+   "rand": -68.8,
+   "mean": 0.96,
+   "min": 0.73,
+   "sim": 0.989,
+   "dur": 4.16,
+   "hyp": "Ich? Er kam gerade aus dem dunklen Nebenraum. Leon!"
+  }
+ ],
+ "g10": [
+  {
+   "datei": "g10_c2.wav",
+   "score": 1.759,
+   "wer": 0.0,
+   "rand": -75.7,
+   "mean": 0.97,
+   "min": 0.95,
+   "sim": 0.981,
+   "dur": 1.89,
+   "hyp": "Leon, wem glaubst du?"
+  },
+  {
+   "datei": "g10_c1.wav",
+   "score": 1.532,
+   "wer": 0.0,
+   "rand": -75.2,
+   "mean": 0.91,
+   "min": 0.74,
+   "sim": 0.981,
+   "dur": 2.1,
+   "hyp": "Leon, wem glaubst du?"
+  },
+  {
+   "datei": "g10_c0.wav",
+   "score": 1.428,
+   "wer": 0.0,
+   "rand": -27.7,
+   "mean": 0.96,
+   "min": 0.92,
+   "sim": 0.982,
+   "dur": 1.92,
+   "hyp": "Leon, wem glaubst du?"
+  }
+ ]
+}

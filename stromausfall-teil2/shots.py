@@ -140,7 +140,7 @@ if VARIANTE == "A":
         setup(c, tuer=-80.0)
         handy(c, "r6a", LEON_TUER)
 
-    @shot("08_augen", "nacht2", lambda c: c.S("xa4") - 0.6)
+    @shot("08_augen", "nacht2", lambda c: c.S("xa4") - 1.4)
     def a08(c):
         m, f, s = setup(c, tuer=-80.0)
         f.place(MO_REIN, heading(MO_REIN, LEON_TUER))
