@@ -106,7 +106,8 @@ for _l in LINES:
 ENDKARTE = dict(frage="WAS TUST DU?",
                 a=("TÜR AUFMACHEN", "Mo retten"),
                 b=("ZU LASSEN", "Regel 5 folgen"),
-                teil2="Teil 2 entscheidet ihr.")
+                teil2="Teil 2 entscheidet ihr.",
+                cta="Schreib's in die Kommentare!")
 
 if __name__ == "__main__":
     for l in LINES:

@@ -336,9 +336,14 @@ def endcard():
     w2 = d.textlength(t2, font=f2)
     d.rounded_rectangle(((W - w2) / 2 - 40, 940, (W + w2) / 2 + 40, 1030), 45, fill=YELLOW + (255,))
     d.text(((W - w2) / 2, 950), t2, font=f2, fill=(20, 20, 20))
+    cta = ENDKARTE.get("cta")      # Aufforderung zum Kommentieren (Kommentare bringen Reichweite)
+    if cta:
+        fc = font(44)
+        d.text(((W - d.textlength(cta, font=fc)) / 2, 1050), cta, font=fc, fill=(255, 255, 255), stroke_width=5,
+               stroke_fill=(10, 10, 12))
     ttl = f"{TITLE} · {PART}"
     ft = font(30)
-    d.text(((W - d.textlength(ttl, font=ft)) / 2, 1065), ttl, font=ft, fill=(210, 210, 220))
+    d.text(((W - d.textlength(ttl, font=ft)) / 2, 1125 if cta else 1065), ttl, font=ft, fill=(210, 210, 220))
     return img
 
 

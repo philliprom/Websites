@@ -324,6 +324,45 @@ def pad(freqs, dur, g=1.0):
     return y / np.abs(y).max() * g
 
 
+# ---------------------------------------------------------------- echte Aufnahmen (CC0, assets/sfx/QUELLEN.md)
+SFX = os.path.join(HERE, "assets", "sfx")
+
+
+def probe(name, start=None, dauer=None, peak_db=-3.0, fade=0.02):
+    """Aufnahme laden; start="laut": lautestes Stück der Länge dauer. None, wenn die Datei fehlt (dann Synth-Ton)."""
+    p = os.path.join(SFX, f"{name}.wav")
+    if not os.path.exists(p):
+        return None
+    w, sr = sf.read(p, dtype="float64")
+    w = w.mean(1) if w.ndim > 1 else w
+    if sr != SR:
+        w = resample_poly(w, SR, sr)
+    if start == "laut" and dauer:
+        k = int(dauer * SR)
+        i = int(np.argmax(np.convolve(w ** 2, np.ones(k), mode="valid"))) if len(w) > k else 0
+        w = w[i:i + k]
+    elif start is not None or dauer:
+        i = int((start or 0) * SR)
+        w = w[i:i + int(dauer * SR)] if dauer else w[i:]
+    w = w.copy()
+    f = min(int(fade * SR), len(w) // 4)
+    if f > 0:
+        w[:f] *= np.linspace(0, 1, f)
+        w[-f:] *= np.linspace(1, 0, f)
+    return w / (np.abs(w).max() + 1e-9) * 10 ** (peak_db / 20)
+
+
+def setze(name, at, gain, pan=0.0, hall=0.15, ausrichten=False, buf=None, **kw):
+    """Aufnahme einsetzen (ausrichten: lautester Moment genau auf at). False, wenn sie fehlt."""
+    w = probe(name, **kw)
+    if w is None:
+        return False
+    if ausrichten:
+        at -= np.argmax(np.abs(w[:int(3 * SR)])) / SR
+    put(fx if buf is None else buf, reverb(w, "klasse", hall) if hall else w, at, gain, pan)
+    return True
+
+
 # ---------------------------------------------------------------- Gewitter, Raum
 schwarz = mask(T_SCHWARZ[0], T_SCHWARZ[1] + 0.3, 0.04)          # im Schwarz: alles fast weg, nur Regen ganz leise
 hell = 1 - 0.75 * schwarz
@@ -332,8 +371,24 @@ idx = rs.randint(0, n, int(D * 160))
 tropfen[idx] = rs.randn(len(idx)) * 3
 regen = bp(rs.randn(n), 500, 9000) * 0.03 + bp(rs.randn(n), 90, 500) * 0.012 + bp(tropfen, 1500, 8000) * 0.035
 wind = bp(rs.randn(n), 120, 900) * np.clip(bp(rs.randn(n), None, 0.4) * 40 + 0.5, 0.1, 1.6) * 0.012
-put(bed, reverb(bp(regen, None, 5000), "klasse", 0.3) * hell, 0, 0.9, -0.45)    # Fensterseite links
-put(bed, bp(regen, None, 2500) * hell, 0, 0.35, 0.4)
+r_echt = probe("regen", peak_db=-1, fade=0.0)
+if r_echt is not None:   # echter Regen von drinnen, mit Überblendung auf Videolänge geschleift
+    L_, xf = len(r_echt), int(1.0 * SR)
+    ramp = np.linspace(0, 1, xf)
+    seg = r_echt.copy()
+    seg[:xf] *= ramp
+    seg[-xf:] *= ramp[::-1]
+    schleife, pos = np.zeros(n + L_), 0
+    while pos < n:
+        schleife[pos:pos + L_] += seg
+        pos += L_ - xf
+    schleife = schleife[:n]
+    schleife *= np.sqrt((bp(regen, None, 5000) ** 2).mean()) * 1.1 / (np.sqrt((schleife ** 2).mean()) + 1e-12)
+    put(bed, schleife * hell, 0, 1.0, -0.3)
+    put(bed, np.roll(schleife, int(7.3 * SR)) * hell, 0, 0.5, 0.35)
+else:
+    put(bed, reverb(bp(regen, None, 5000), "klasse", 0.3) * hell, 0, 0.9, -0.45)    # Fensterseite links
+    put(bed, bp(regen, None, 2500) * hell, 0, 0.35, 0.4)
 put(bed, wind * hell, 0, 1.0, -0.3)
 put(bed, bp(rs.randn(n), 60, 300) * 0.003 * hell, 0)                             # Raumton
 # Gemurmel der Klasse nach dem Stromausfall – verstummt, als die Nachricht kommt
@@ -345,33 +400,41 @@ put(bed, reverb(murmel, "klasse", 0.4) * 0.006 * mask(0.0, BUZZ[1] + 0.3, 0.8), 
 # Blitze: Donner (nah sofort, fern verzögert)
 for tb, nah in BLITZE:
     kurz = abs(tb - T_BLITZ) < 0.05              # vor dem Schwarz: nur Knall, damit man im Dunkeln den Stuhl hört
-    put(fx, donner(nah, 1.4 if kurz else (5.5 if nah else 4.5)), tb + (0.0 if nah else 0.7), 0.55 if nah else 0.4, -0.2)
-put(fx, strom_aus(), 0.0, 1.0, 0.0)
+    w_ = probe("donner_nah" if nah else "donner_fern", peak_db=-2, fade=0.05)
+    if w_ is None:
+        put(fx, donner(nah, 1.4 if kurz else (5.5 if nah else 4.5)), tb + (0.0 if nah else 0.7), 0.55 if nah else 0.4, -0.2)
+        continue
+    pk = np.argmax(np.abs(w_[:int(4 * SR)])) / SR if nah else 0.0        # Knall genau mit dem Blitz
+    if kurz:
+        w_ = w_[max(0, int((pk - 0.3) * SR)):int((pk + 1.4) * SR)].copy()
+        w_[-int(0.4 * SR):] *= np.linspace(1, 0, int(0.4 * SR))
+        pk = min(pk, 0.3)
+    put(fx, reverb(w_, "draussen", 0.12), tb + 0.03 - pk + (0.0 if nah else 0.7), 0.5 if nah else 0.36, -0.2)
+setze("strom_aus", 0.0, 0.45, 0.0, hall=0.2) or put(fx, strom_aus(), 0.0, 1.0, 0.0)
 
 # ---------------------------------------------------------------- Ereignisse
 for nr, tb in BUZZ.items():                      # Regeln: Vibration + Ton
-    put(fx, buzz(), tb, 0.8)
+    setze("vibration", tb, 0.75, 0.0, hall=0.0) or put(fx, buzz(), tb, 0.8)
     put(fx, ping(), tb + 0.3, 0.55)
 # Kramer geht schon beim letzten Satz raus, Tür zu, Schlüssel zweimal (shots.py: te = E(a03) - 0.6)
 te = E("a03") - 0.6
-steps(S("a03") - 0.2, S("a03") + 0.2, 2.0, True, 0.4, 0.35)
-steps(te, te + 0.9, 2.3, True, 0.5, 0.4)
-put(fx, tuerknall(0.75), te + 1.08, 1, 0.4)
-put(fx, schloss(), te + 1.2, 1.25, 0.4)
+setze("schritte", te, 0.4, 0.4, hall=0.2, start="laut", dauer=1.1) or steps(te, te + 0.9, 2.3, True, 0.5, 0.4)
+setze("tuer_zu", te + 1.08, 1.4, 0.4, hall=0.25, ausrichten=True) or put(fx, tuerknall(0.75), te + 1.08, 1, 0.4)
+setze("schloss", te + 1.2, 1.5, 0.4, hall=0.12, start="laut", dauer=0.9) or put(fx, schloss(), te + 1.2, 1.25, 0.4)
 # „Fünfundzwanzig“ – der auf Jonas' Platz; er hebt den Kopf (Nacken knackt), Blitz, alle Handys aus
 put(fx, knacks(0.5), T_KOPF + 0.35, 1, 0.15)
 put(fx, knacks(0.4), T_KOPF + 0.7, 1, 0.15)
 put(fx, ausgehen(), T_SCHWARZ[0] - 0.02, 1.0)
-put(fx, stuhl_kippt(), T_SCHWARZ[0] + 0.3, 0.9, -0.3)          # im Dunkeln: Mos Stuhl kippt
+setze("stuhl", T_SCHWARZ[0] + 0.25, 0.8, -0.3, hall=0.25) or put(fx, stuhl_kippt(), T_SCHWARZ[0] + 0.3, 0.9, -0.3)
 put(fx, wusch(0.45, 0.7), T_SCHWARZ[0] + 0.75, 1, -0.1)
 flackern(T_SCHWARZ[1])
 # Es klopft: Kramer an der Tür; Mo rüttelt an der Klinke; zum Schluss verzweifelt
 t16 = SH["klopfen"]["t0"]
-klopfen(t16 + 0.1, 3, 0.22, 1.0)
-ruetteln(S("a24") + 0.3, S("a24") + 1.4, 0.9)
-klopfen(S("a24") + 1.5, 2, 0.2, 0.7, faust=True)
-ruetteln(S("a26"), S("a26") + 1.2, 1.0)
-klopfen(S("a26") + 1.25, 4, 0.16, 0.8, faust=True)
+setze("klopfen", t16 + 0.05, 1.6, 0.38, hall=0.15, start="laut", dauer=1.3) or klopfen(t16 + 0.1, 3, 0.22, 1.0)
+setze("klinke", S("a24") + 0.3, 1.0, 0.38, start="laut", dauer=1.1) or ruetteln(S("a24") + 0.3, S("a24") + 1.4, 0.9)
+setze("klopfen_wuetend", S("a24") + 1.5, 1.1, 0.38, dauer=1.0) or klopfen(S("a24") + 1.5, 2, 0.2, 0.7, faust=True)
+setze("klinke", S("a26"), 1.1, 0.38, start="laut", dauer=1.1) or ruetteln(S("a26"), S("a26") + 1.2, 1.0)
+setze("klopfen_wuetend", S("a26") + 1.25, 1.3, 0.38) or klopfen(S("a26") + 1.25, 4, 0.16, 0.8, faust=True)
 
 # ---------------------------------------------------------------- Musik: Spannungsfläche + Schläge
 drone = pad([55.0, 82.4, 110.0], D + 0.6, 1.0)[:n]
