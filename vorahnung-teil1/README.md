@@ -55,9 +55,10 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
 
 ## Prüfung
 
-- 1080×1920, 85,9 s, −14,4 LUFS, Spitze −1,9 dBFS (3. Fassung: Crash-Vorschau ab Sekunde 0 + Text-Haken);
-  Aussprache 20/21 exakt (r3 nur Schreibweise „3“/„Wolf“). `assemble.py` allein ergibt hier −15,9 LUFS, danach
-  +2 dB mit 4× überabgetastetem Begrenzer (`aresample=192000,volume=2dB,alimiter=limit=0.75,aresample=48000`).
+- 1080×1920, 87,7 s (4. Fassung: emotionale Takes, mehr Details, Riss über den ganzen Bildschirm); Lautheit nach
+  `assemble.py` −15,9 LUFS, danach Verstärkung mit 4× überabgetastetem Begrenzer auf ca. −14,5 LUFS, Spitze ≤ −1,5 dBFS.
+  Aussprache 19/21 exakt: r3 nur Schreibweise („3“/„Wolf“); v05 („Finn! Nein! Nein!“) wird im Endmix als „Ben?“
+  gehört – der Schrei liegt im Crash-Lärm, einzeln erkennt Whisper ihn richtig, der Untertitel trägt den Namen.
 - Aussprache im fertigen Video: 22/22 richtig (20 wörtlich; „50“ statt „fünfzig“, „Wolf“ statt „Wolff“ sind nur
   Schreibweisen)
 - Stimme überall ≥ 15,6 dB über dem Hintergrund; Tonhöhe je Figur geprüft (Emils „Gurt locker“ gegen eine Aufnahme in
