@@ -271,14 +271,58 @@ def fall_innen(c, lara=True):
     c.phone(None)
 
 
+def vorschau_crash(c):
+    """Haken (0 s bis zum weißen Blitz), ganz von außen: Der Bus schlingert schon aufs Geländer zu, kracht durch (ta),
+    kippt über die Kante (tf) und stürzt in die Tiefe; die Kamera schwenkt mit nach unten. Dichte Schlüssel, damit die
+    Bewegung flüssig bleibt (kein Abbremsen an jedem Schlüssel)."""
+    ta, tf, te = 0.45, 0.9, c.t1 + 0.1
+    fahrt(c)
+    crash_rohre(c, None, weg_ab=c.t0)
+    pos, yaw, roll, pitch = [], [], [], []
+    n = int(round((te - c.t0) * 30)) + 1
+    for i in range(n):
+        t = c.t0 + i / 30
+        if t <= ta:
+            u = max(0.0, (t - c.t0) / (ta - c.t0))
+            p, r = (0.3 + 0.35 * u, 0.2 * u, 0.0), (-8.0 - 4.0 * u, 2.0 * u, 0.0)
+        elif t <= tf:
+            u = (t - ta) / (tf - ta)
+            p, r = (0.65 + 2.15 * u * u, 0.2 + 1.0 * u, -0.9 * u * u), (-12.0 - 8.0 * u, 2.0 + 24.0 * u * u, -12.0 * u * u)
+        else:
+            d = t - tf
+            p = (2.8 + 2.6 * d - 0.6 * d * d, 1.2 + 0.5 * d, -0.9 - 2.0 * d - 4.9 * d * d)
+            r = (-20.0 - 5.0 * d, 26.0 + 30.0 * d, -12.0 - 16.0 * d)
+        pos.append((t, p)); yaw.append((t, r[0])); roll.append((t, r[1])); pitch.append((t, r[2]))
+    c.schieb("bus", pos, ease="linear")
+    c.dreh("bus", 2, yaw, ease="linear")
+    c.dreh("bus", 1, roll, ease="linear")
+    c.dreh("bus", 0, pitch, ease="linear")
+    for k in range(10):                                 # Geländer-Splitter fliegen weg und fallen
+        ang = k * 0.63
+        p0 = (3.3, 5.0 + 0.25 * (k % 4), 0.6 + 0.15 * (k % 3))
+        v = (3.3 + 0.8 * (k % 5), -11.5 + 4.0 * math.sin(ang), 3.0 + 3.5 * abs(math.cos(ang)))
+        keys = [(c.t0, WEG_WELT), (ta - 0.01, WEG_WELT)]
+        for i in range(int((te - ta) * 30) + 1):
+            d = i / 30
+            keys.append((ta + d, (p0[0] + v[0] * d, p0[1] + v[1] * d, p0[2] + v[2] * d - 4.9 * d * d)))
+        c.schieb(f"splitter_{k + 1}", keys, ease="linear")
+        c.dreh(f"splitter_{k + 1}", k % 3, [(ta, 0.0), (te, 720.0 + 90.0 * k)], ease="linear")
+    e, l, f, *_ = leute(c)
+    for a in (e, l, f):
+        a.place(WEG, 0)
+    c.pov.at(c.t0, pos=Vector((7.5, -3.5, 1.2)), target=Vector((1.8, 4.5, 1.3)), dur=0.01, lens=20)
+    c.pov.at(ta - 0.1, target=Vector((3.0, 4.5, 1.0)), dur=0.4, lens=22)
+    c.pov.at(tf, pos=Vector((9.0, -5.0, 1.0)), target=Vector((4.5, 2.5, -5.0)), dur=0.8, lens=20)
+    c.pov.at(tf + 0.8, target=Vector((5.0, 2.5, -14.0)), dur=c.t1 - tf - 0.8, lens=20)
+    c.pov.tilt(ta, -4, 0.08)
+    c.pov.tilt(ta + 0.1, 3, 0.3)
+    c.pov.shake = 0.8
+    c.phone(None)
+
+
 @shot("00a_vorschau", "bus", lambda c: 0.0)
 def s00a(c):
-    aussen_crash(c, 0.45, 0.9)                          # Sekunde 0: der Bus kracht durchs Geländer
-
-
-@shot("00b_vorschau_fall", "bus", lambda c: 1.1)
-def s00b(c):
-    fall_innen(c, lara=False)
+    vorschau_crash(c)                                   # Sekunde 0 bis zum Blitz: Crash und Sturz von außen
 
 
 @shot("04d_aussen", "bus", lambda c: c.E("v04") + 0.15)

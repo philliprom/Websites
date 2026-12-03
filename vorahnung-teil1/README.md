@@ -7,7 +7,8 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
 ## Geschichte (85,9 s inkl. Endkarte)
 
 0. **Haken (0–2,6 s, 3. Fassung nach Rückmeldung „catcht nicht“):** Sekunde 0 zeigt schon den Höhepunkt – Außenkamera,
-   der Bus kracht durchs Geländer, Splitter, Lara schreit, dann der Fall durch die Frontscheibe. Groß im Bild:
+   der Bus schlingert schon aufs Geländer zu, kracht durch (Splitter, Lara schreit), kippt über die Kante und stürzt
+   in die Tiefe; die Kamera schwenkt mit nach unten (ganz von außen, damit es im kleinen Bild sofort lesbar ist). Groß im Bild:
    „Du siehst den Unfall…“ / „…bevor er passiert.“ (rot). Weißer Blitz, Schnitt in die Vision.
 1. **Vision:** Finn (POV) sitzt vorn im Reisebus der Klassenfahrt. Emil zeigt sofort auf den Laster vorn: „Guck mal,
    beim Laster da vorne ist ein Gurt locker.“ – Lara: „Hör auf! Mir ist eh schon schlecht.“ **Unfall in fünf schnellen Schnitten** (Überarbeitung nach
