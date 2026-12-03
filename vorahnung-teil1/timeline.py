@@ -17,8 +17,8 @@ TRIM = os.path.join(CACHE, "trim")
 
 # Pause VOR der Zeile (Sekunden); Standard 0.2
 GAP = {   # Pause VOR der Zeile
-    "v01": 0.1,          # Sekunde 0: Blick aus dem Busfenster in die Tiefe
-    "v02": 0.15, "v03": 0.2,
+    "v03": 2.89,         # davor 2,65 s Vorschau: der Bus kracht durchs Geländer (Text-Haken), weißer Blitz
+    "v02": 0.2,
     "v04": 1.6,          # Gurt reißt, Rohre überschlagen sich, eins knallt in die Frontscheibe
     "v05": 1.0,          # Außen: Bus bricht aus, durchs Geländer, kippt über die Kante
     "w01": 1.3,          # schwarz, Herzschlag – Finn wacht auf (Summe der Pausen wie vorher: ab w01 alles gleich)
@@ -137,6 +137,7 @@ def main():
     t_zu = L["w10"]["start"] - GAP["w10"] + 0.9                       # Bustür geht zu (shots.py 12_abfahrt)
     events.append(dict(kind="schwarz", t=round(L["v05"]["end"] + 0.15, 3), t1=round(L["w01"]["start"] - 0.35, 3)))
     riss, aussen = L["v04"]["start"] - 0.15, L["v04"]["end"] + 0.15        # wie shots.py crash_zeiten()
+    events.append(dict(kind="weiss", t=round(L["v03"]["start"] - 0.25, 3)))   # Schnitt von der Vorschau in die Vision
     events.append(dict(kind="riss", t=round(riss, 3), t1=round(aussen, 3)))
     events.append(dict(kind="weiss", t=round(riss, 3)))
     events.append(dict(kind="weiss", t=round(aussen + 0.6, 3)))

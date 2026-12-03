@@ -4,11 +4,13 @@ Neue Serie im Format „Unbekannte Nummer“ (Skill `unbekannte-nummer`), angele
 (Vision eines Unglücks, Rettung in letzter Sekunde, „der Tod holt sich die Überlebenden in Reihenfolge“). Eigene
 Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz geschnitten.
 
-## Geschichte (86,9 s inkl. Endkarte)
+## Geschichte (85,9 s inkl. Endkarte)
 
-1. **Vision (Sekunde 0):** Finn (POV) sitzt vorn im Reisebus der Klassenfahrt, Blick übers Brückengeländer tief auf den
-   Fluss. Emil: „Alter, guck mal runter! Das sind locker 50 Meter!“ – Lara: „Hör auf! Mir ist eh schon schlecht.“ –
-   Emil zeigt auf den Laster vorn: „…ein Gurt locker.“ **Unfall in fünf schnellen Schnitten** (Überarbeitung nach
+0. **Haken (0–2,6 s, 3. Fassung nach Rückmeldung „catcht nicht“):** Sekunde 0 zeigt schon den Höhepunkt – Außenkamera,
+   der Bus kracht durchs Geländer, Splitter, Lara schreit, dann der Fall durch die Frontscheibe. Groß im Bild:
+   „Du siehst den Unfall…“ / „…bevor er passiert.“ (rot). Weißer Blitz, Schnitt in die Vision.
+1. **Vision:** Finn (POV) sitzt vorn im Reisebus der Klassenfahrt. Emil zeigt sofort auf den Laster vorn: „Guck mal,
+   beim Laster da vorne ist ein Gurt locker.“ – Lara: „Hör auf! Mir ist eh schon schlecht.“ **Unfall in fünf schnellen Schnitten** (Überarbeitung nach
    Rückmeldung „zu billig“): Gurt-Nahaufnahme, Gurt reißt, Laster schlingert – Rohre überschlagen sich, springen auf
    der Fahrbahn, eins knallt in die Frontscheibe (Sprung im Glas, weißer Blitz) – der Fahrer reißt das Lenkrad herum
    („Festhalten!“) – Außenkamera neben der Brücke über dem Abgrund: der Bus kracht durchs Geländer (Splitter, Funken)
@@ -30,7 +32,7 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
 | `set_bus.py` | Reisebus (innen/außen, beweglich, Mitschüler fahren mit), Brücke (Deck, Geländer, Laternen, Pfeiler, Fluss 50 m tiefer, Boote, Ufer), Laster mit Rohren und Gurt, Schule mit Haltestelle |
 | `shots.py` | Bus steht, **die Welt fährt** (`welt_bruecke` −y, 15 m/s); Kurve und Absturz drehen/verschieben `welt_dreh` (Drehpunkt am Bus) |
 | `timeline.py` | Ereignisse `schwarz` (Absturz), `countdown` (bis die Bustür zugeht), `zeitsprung` („12 MINUTEN SPÄTER“) |
-| `assemble.py` | Serien-Abzeichen oben (0–2,8 s), Countdown, Zeitsprung-Tafel, Tageslicht-Look, Aufblenden nach dem Schwarz |
+| `assemble.py` | Text-Haken über der Crash-Vorschau (0–2,6 s), Countdown, Zeitsprung-Tafel, Tageslicht-Look, Aufblenden nach dem Schwarz |
 | `sound.py` | echte CC0-Geräusche (Reisebus, Reifen + Aufprall, Crash, Rohr, Martinshörner, Wusch; `assets/sfx/QUELLEN.md`) |
 | `story.py` | Stimmen: Finn = Leon, Emil = Ben, Lara = Lina, Herr Wolff = Kramer, Fahrer (Referenzen in `tts_cache/refs/`) |
 

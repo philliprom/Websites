@@ -12,7 +12,7 @@ Entscheidung: LISTE ZEIGEN oder GEHEIM HALTEN. Kein Blut: der Absturz wird schwa
 TITLE = "DIE VORAHNUNG"
 PART = "TEIL 1"
 INTRO = None
-CATCHER = []
+CATCHER = [("Du siehst den Unfall…", (255, 255, 255)), ("…bevor er passiert.", (255, 59, 48))]
 
 VOICES = {"finn": "leon", "emil": "ben", "lara": "lina", "wolff": "kramer", "fahrer": "fahrer"}   # Referenzen (refs/)
 
@@ -20,12 +20,10 @@ REGEL_EMO = "He reads a text message quietly to himself, tense and hushed."
 
 LINES = [
     # Vision: Bus auf der Brücke
-    dict(id="v01", who="emil", sub="Alter, guck mal runter! Das sind locker 50 Meter!",
-         say="Alter, guck mal runter! Das sind locker fünfzig Meter!", rot=["50 Meter"], emo="He says it excited, loud."),
-    dict(id="v02", who="lara", sub="Hör auf! Mir ist eh schon schlecht.", rot=["schlecht"],
-         emo="She says it annoyed and a bit sick."),
     dict(id="v03", who="emil", sub="Guck mal, beim Laster da vorne ist ein Gurt locker.", rot=["Gurt locker"],
          emo="He says it curiously, pointing ahead."),
+    dict(id="v02", who="lara", sub="Hör auf! Mir ist eh schon schlecht.", rot=["schlecht"],
+         emo="She says it annoyed and a bit sick."),
     dict(id="v04", who="fahrer", sub="Festhalten! Alle festhalten!", rot=["Festhalten"],
          emo="He shouts in panic, braking hard."),
     dict(id="v05", who="lara", sub="Finn! Nein! Nein!", rot=["Nein"], emo="She screams in panic."),

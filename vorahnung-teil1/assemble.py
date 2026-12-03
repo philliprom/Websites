@@ -475,7 +475,7 @@ if "c01" in _LN:   # Text erscheint genau, wenn Noah ihn flüstert, und bleibt b
     _ende = _LN["c02"]["end"] + 0.45
     CATCH_T = [(max(0.0, _LN["c01"]["start"] - 0.08), _ende), (_LN["c02"]["start"] - 0.08, _ende)]
 else:
-    CATCH_T = [(0.05, 2.95), (1.3, 2.95)]
+    CATCH_T = [(0.03, 2.6), (1.1, 2.6)]          # Vorahnung: Text-Haken über der Vorschau
 CATCH_Y = [320, 432]       # über Papas Kopf, jede Aussage in einer Zeile (88 px)
 INTRO_T = (CATCH_T[0][1] + 0.1, CATCH_T[0][1] + 2.1)   # erst nach dem Catcher
 INTRO_Y = 700   # unter dem Banner von Regel 7
@@ -618,8 +618,6 @@ def compose(frame, t):
     img = Image.fromarray(arr).convert("RGBA")
     if t < ENDK and set_at(t)["set"] in ("hof", "strasse", "turnhalle"):
         regen(img, t)
-    if t < 2.8:   # Serien-Abzeichen oben (wie ein Titel-Badge)
-        img.alpha_composite(BADGE, ((W - BADGE.width) // 2, 300))
     for e_ in TL["events"]:
         if e_["kind"] == "countdown" and e_["t"] <= t <= e_["t1"] + 0.7:
             rest = max(0, math.ceil(e_["t1"] - t - 1e-6))

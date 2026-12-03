@@ -98,20 +98,6 @@ def handy(c, n, pos, richtung=(0, 1)):
 
 
 # ---------------------------------------------------------------- Vision: Bus auf der Brücke
-@shot("01_runter", "bus", lambda c: 0.0)
-def s01(c):
-    fahrt(c)
-    e, l, f, *_ = leute(c)
-    e.bend(c.t0, (10, -25), 0.01)                        # lehnt sich zum Fenster rüber
-    e.look(c.t0, FINN + Vector((2.0, 1.0, -2.0)), 0.01)
-    e.say(c.S("v01"), c.env("v01"))
-    e.look(c.S("v01") + 1.0, "cam", 0.3)
-    c.pov.at(c.t0, pos=FINN, target=FINN + Vector((3.0, 1.6, -2.4)), dur=0.01, lens=18)   # übers Geländer in die Tiefe
-    c.pov.at(c.S("v01") + 1.1, target=EMIL_KOPF + Vector((0.05, 0.05, -0.05)), dur=0.45, lens=18)
-    c.pov.shake = 0.7
-    c.phone(None)
-
-
 @shot("02_lara", "bus", lambda c: c.S("v02") - 0.25)
 def s02(c):
     fahrt(c)
@@ -139,7 +125,7 @@ def s03(c):
 
 def crash_zeiten(c):
     """Gleiche Formeln wie timeline.py (riss, aussen) und sound.py."""
-    A = c.E("v03")
+    A = c.E("v02")                                     # Gurt reißt nach Laras Satz
     z = dict(gurt=A + 0.55, riss=c.S("v04") - 0.15, aussen=c.E("v04") + 0.15)
     z["aufprall"], z["fall"] = z["aussen"] + 0.6, z["aussen"] + 1.05
     return z
@@ -156,6 +142,11 @@ def rohr_keys(ts, p0, p1, halbe, dauer, z_end=0.3):
 
 
 def crash_rohre(c, z, weg_ab=None):
+    if weg_ab is not None:
+        for k in range(5):
+            c.schieb(f"rohr_{k + 1}", [(c.t0, WEG_WELT)])
+        c.schieb("gurt", [(c.t0, WEG_WELT)])
+        return
     tg, tr = z["gurt"], z["riss"]
     y0 = LASTER_Y - 2.2
     bahnen = {
@@ -184,7 +175,7 @@ def crash_rohre(c, z, weg_ab=None):
            ease="inout")                                           # Laster schlingert
 
 
-@shot("04a_gurt", "bus", lambda c: c.E("v03") + 0.3)
+@shot("04a_gurt", "bus", lambda c: c.E("v02") + 0.3)
 def s04a(c):
     z = crash_zeiten(c)
     fahrt(c)
@@ -196,7 +187,7 @@ def s04a(c):
     c.phone(None)
 
 
-@shot("04b_rohre", "bus", lambda c: c.E("v03") + 0.85)
+@shot("04b_rohre", "bus", lambda c: c.E("v02") + 0.85)
 def s04b(c):
     z = crash_zeiten(c)
     fahrt(c)
@@ -231,17 +222,15 @@ def s04c(c):
     c.phone(None)
 
 
-@shot("04d_aussen", "bus", lambda c: c.E("v04") + 0.15)
-def s04d(c):
-    z = crash_zeiten(c)
-    ta, tf = z["aufprall"], z["fall"]
+def aussen_crash(c, ta, tf):
+    """Außenkamera neben der Brücke: Bus kracht durchs Geländer (ta) und kippt über die Kante (tf)."""
     fahrt(c)
-    crash_rohre(c, z, weg_ab=c.t0)
+    crash_rohre(c, None, weg_ab=c.t0)
     c.schieb("bus", [(c.t0, (0.2, 0, 0)), (ta, (0.6, 0.4, 0.0)), (tf, (2.6, 1.4, -1.0)), (c.t1 + 0.3, (4.5, 2.2, -4.0))], ease="in")
-    c.dreh("bus", 2, [(c.t0, -4.0), (ta, -12.0), (tf, -20.0)], ease="linear")   # nach rechts
-    c.dreh("bus", 1, [(c.t0, 0.0), (ta, 2.0), (tf, 26.0)], ease="in")           # kippt nach rechts
-    c.dreh("bus", 0, [(c.t0, 0.0), (ta, 0.0), (tf, -12.0)], ease="in")          # Nase nach unten
-    for k in range(10):                                                         # Geländer-Splitter und Funken
+    c.dreh("bus", 2, [(c.t0, -4.0), (ta, -12.0), (tf, -20.0)], ease="linear")
+    c.dreh("bus", 1, [(c.t0, 0.0), (ta, 2.0), (tf, 26.0)], ease="in")
+    c.dreh("bus", 0, [(c.t0, 0.0), (ta, 0.0), (tf, -12.0)], ease="in")
+    for k in range(10):
         ang = k * 0.63
         p0 = (3.3, 5.0 + 0.25 * (k % 4), 0.6 + 0.15 * (k % 3))
         p1 = (3.3 + 2.0 + 0.5 * (k % 5), p0[1] - 7.0 + 2.5 * math.sin(ang), 0.4 + 2.5 * abs(math.cos(ang)))
@@ -250,7 +239,7 @@ def s04d(c):
     e, l, f, *_ = leute(c)
     for a in (e, l, f):
         a.place(WEG, 0)
-    c.pov.at(c.t0, pos=Vector((7.5, -3.5, 1.2)), target=Vector((1.8, 4.5, 1.3)), dur=0.01, lens=20)   # neben der Brücke über dem Abgrund
+    c.pov.at(c.t0, pos=Vector((7.5, -3.5, 1.2)), target=Vector((1.8, 4.5, 1.3)), dur=0.01, lens=20)
     c.pov.at(ta - 0.1, target=Vector((3.0, 4.5, 1.0)), dur=0.4, lens=22)
     c.pov.tilt(ta, -4, 0.08)
     c.pov.tilt(ta + 0.1, 3, 0.3)
@@ -258,27 +247,49 @@ def s04d(c):
     c.phone(None)
 
 
-@shot("04e_fall", "bus", lambda c: c.E("v04") + 1.2)
-def s04e(c):
+def fall_innen(c, lara=True):
+    """Innen: durch die Frontscheibe rasen die Pfeiler vorbei, das Wasser kommt immer schneller."""
     fahrt(c, mit_welt=False)
     c.schieb("welt_bruecke", [(c.t0, (0, -SPEED * c.t0, 0)), (c.t1, (0, -SPEED * c.t1, 0))], ease="linear")
     c.dreh("welt_dreh", 2, [(c.t0, 20.0), (c.t1, 26.0)], ease="linear")
-    c.dreh("welt_dreh", 0, [(c.t0, 18.0), (c.t1, 62.0)], ease="in")             # Nase nach unten: die Welt kippt hoch
-    c.schieb("welt_dreh", [(c.t0, (-3.5, 0, 2.0)), (c.t1, (-6.0, 6.0, 49.0))], ease="in")   # immer schneller: der Fluss kommt
-    crash_rohre(c, None if False else crash_zeiten(c), weg_ab=c.t0)
+    c.dreh("welt_dreh", 0, [(c.t0, 18.0), (c.t1, 62.0)], ease="in")
+    c.schieb("welt_dreh", [(c.t0, (-3.5, 0, 2.0)), (c.t1, (-6.0, 6.0, 49.0))], ease="in")
+    crash_rohre(c, None, weg_ab=c.t0)
     for k in range(10):
         c.schieb(f"splitter_{k + 1}", [(c.t0, WEG_WELT)])
     e, l, f, *_ = leute(c)
     e.brow(c.t0, "schreck", 0.01)
     e.bend(c.t0, (-15, 30), 0.2)
     l.brow(c.t0, "schreck", 0.01)
-    l.say(c.S("v05"), c.env("v05"))
-    c.pov.at(c.t0, pos=FINN, target=FINN + Vector((-0.4, 3.0, -1.2)), dur=0.01, lens=18)   # durch die Frontscheibe nach unten
+    if lara:
+        l.say(c.S("v05"), c.env("v05"))
+    c.pov.at(c.t0, pos=FINN, target=FINN + Vector((-0.4, 3.0, -1.2)), dur=0.01, lens=18)
     c.pov.at(c.t0 + 0.1, target=FINN + Vector((-0.5, 3.0, -2.0)), dur=c.t1 - c.t0, lens=16)
     c.pov.tilt(c.t0, 22, 0.01)
     c.pov.tilt(c.t0 + 0.05, 38, c.t1 - c.t0)
     c.pov.shake = 2.0
     c.phone(None)
+
+
+@shot("00a_vorschau", "bus", lambda c: 0.0)
+def s00a(c):
+    aussen_crash(c, 0.45, 0.9)                          # Sekunde 0: der Bus kracht durchs Geländer
+
+
+@shot("00b_vorschau_fall", "bus", lambda c: 1.1)
+def s00b(c):
+    fall_innen(c, lara=False)
+
+
+@shot("04d_aussen", "bus", lambda c: c.E("v04") + 0.15)
+def s04d(c):
+    z = crash_zeiten(c)
+    aussen_crash(c, z["aufprall"], z["fall"])
+
+
+@shot("04e_fall", "bus", lambda c: c.E("v04") + 1.2)
+def s04e(c):
+    fall_innen(c)
 
 
 # ---------------------------------------------------------------- Wirklichkeit: der Bus steht noch vor der Schule

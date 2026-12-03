@@ -387,7 +387,7 @@ put(bed, fahrt, 0.0, 0.55, -0.05)
 wind = bp(rs.randn(int(SCHWARZ[0] * SR)), 300, 3000) * 0.012
 put(bed, wind * (0.6 + 0.4 * np.sin(np.arange(len(wind)) / SR * 2.1) ** 2), 0.0, 1.0, 0.5)   # Fahrtwind (Fenster rechts)
 # Unfall (Zeiten wie shots.py crash_zeiten / timeline.py)
-A_ = E("v03")
+A_ = E("v02")                                     # Gurt reißt nach Laras Satz
 T_GURT, T_RISS, T_AUSSEN = A_ + 0.55, S("v04") - 0.15, E("v04") + 0.15
 T_AUFPRALL, T_FALL = T_AUSSEN + 0.6, T_AUSSEN + 1.05
 ts, tk, ta, tf = T_GURT, T_AUSSEN, T_AUFPRALL, T_FALL
@@ -402,6 +402,15 @@ put(fx, thump(60, 0.5, 1.4), T_RISS, 1, 0.0)
 setze("unfall", T_AUFPRALL, 1.0, 0.25, hall=0.05, ausrichten=True)                         # Reifen + Geländer
 setze("crash", T_AUFPRALL + 0.05, 0.75, 0.35, hall=0.05, ausrichten=True)
 setze("woosh", T_FALL, 1.0, 0.0, hall=0.0)
+# Vorschau (Sekunde 0): Reifen quietschen schon, Aufprall bei 0,45 s, Lara schreit, Fall; weißer Blitz, Schnitt in die Vision
+setze("unfall", 0.45, 1.0, 0.25, hall=0.05, ausrichten=True)
+setze("crash", 0.5, 0.8, 0.35, hall=0.05, ausrichten=True)
+setze("woosh", 0.95, 1.0, 0.0, hall=0.0)
+put(fx, wusch(1.4, 1.0), 1.05, 1, 0.0)
+_v5, _sr5 = sf.read(os.path.join(HERE, "tts_cache", "trim", "v05.wav"), dtype="float32")
+_v5 = resample_poly(_v5, SR, _sr5).astype(np.float64)
+put(fx, reverb(_v5 * 10 ** ((-21.0 - rms_db(_v5)) / 20), "klasse", 0.05), 0.35, 1.0, -0.35)
+put(fx, riser(0.6, 0.4), S("v03") - 0.85)
 put(fx, wusch(1.4, 1.1), T_FALL + 0.1, 1, 0.0)                                            # Fall
 # schwarz: nur Herzschlag, am Ende scharf einatmen (Finn wacht auf)
 m_ = int(0.45 * SR)
@@ -439,6 +448,8 @@ lvl = 0.05 + 0.04 * mask(S("v03"), SCHWARZ[0], 0.5) + 0.05 * mask(S("w03"), D + 
 put(mus, drone * lvl * (1 - mask(SCHWARZ[0], SCHWARZ[1], 0.05)), 0)
 high = pad([440.0, 466.2], D + 0.6, 1.0)[:n]
 put(mus, bp(high, 300, 3000) * 0.018 * mask(S("w03"), D + 1, 0.8), 0)
+put(mus, hit(1.1, 1.6), 0.45)                                    # Vorschau: Aufprall
+put(mus, hit(0.8, 1.4), S("v03") - 0.25)                          # Schnitt in die Vision
 put(mus, riser(1.2, 0.3), T_GURT - 0.5)
 put(mus, hit(0.7, 1.2), T_GURT)
 put(mus, hit(1.0, 1.0), T_RISS)
