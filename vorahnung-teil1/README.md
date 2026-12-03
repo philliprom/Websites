@@ -8,8 +8,12 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
 
 1. **Vision (Sekunde 0):** Finn (POV) sitzt vorn im Reisebus der Klassenfahrt, Blick übers Brückengeländer tief auf den
    Fluss. Emil: „Alter, guck mal runter! Das sind locker 50 Meter!“ – Lara: „Hör auf! Mir ist eh schon schlecht.“ –
-   Emil zeigt auf den Laster vorn: „…ein Gurt locker.“ Der Gurt reißt, Rohre rollen auf die Fahrbahn, der Fahrer schreit
-   „Festhalten!“, der Bus bricht durchs Geländer und kippt – schwarz.
+   Emil zeigt auf den Laster vorn: „…ein Gurt locker.“ **Unfall in fünf schnellen Schnitten** (Überarbeitung nach
+   Rückmeldung „zu billig“): Gurt-Nahaufnahme, Gurt reißt, Laster schlingert – Rohre überschlagen sich, springen auf
+   der Fahrbahn, eins knallt in die Frontscheibe (Sprung im Glas, weißer Blitz) – der Fahrer reißt das Lenkrad herum
+   („Festhalten!“) – Außenkamera neben der Brücke über dem Abgrund: der Bus kracht durchs Geländer (Splitter, Funken)
+   und kippt über die Kante – innen: durch die Frontscheibe rasen die Pfeiler vorbei, das Wasser füllt die Scheibe,
+   schwarz.
 2. **Aufwachen:** Der Bus steht noch vor der Schule, oben „ABFAHRT IN 0:SS“ (Countdown bis die Tür zugeht). Lara sagt
    exakt denselben Satz wie in der Vision (dieselbe Aufnahme). Regel 1: „Steig aus. Bevor die Türen zugehen.“
 3. Finn schreit „Alle raus hier!“, Herr Wolff schickt ihn raus, Emil und Lara kommen mit. Die Tür zischt zu, der Bus fährt
@@ -32,7 +36,7 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
 
 ## Prüfung
 
-- 1080×1920, 86,9 s, −14,9 LUFS, Spitze −1,6 dBFS
+- 1080×1920, 86,9 s, −15,0 LUFS, Spitze −1,4 dBFS (Fassung mit neuem Unfall)
 - Aussprache im fertigen Video: 22/22 richtig (20 wörtlich; „50“ statt „fünfzig“, „Wolf“ statt „Wolff“ sind nur
   Schreibweisen)
 - Stimme überall ≥ 15,6 dB über dem Hintergrund; Tonhöhe je Figur geprüft (Emils „Gurt locker“ gegen eine Aufnahme in
