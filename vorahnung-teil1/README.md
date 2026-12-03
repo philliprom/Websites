@@ -32,6 +32,9 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
 
 ## Prüfung
 
+- 1080×1920, 86,9 s, −14,9 LUFS, Spitze −1,6 dBFS
+- Aussprache im fertigen Video: 22/22 richtig (20 wörtlich; „50“ statt „fünfzig“, „Wolf“ statt „Wolff“ sind nur
+  Schreibweisen)
 - Stimme überall ≥ 15,6 dB über dem Hintergrund; Tonhöhe je Figur geprüft (Emils „Gurt locker“ gegen eine Aufnahme in
   Normallage getauscht)
 
