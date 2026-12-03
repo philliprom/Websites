@@ -120,8 +120,8 @@
    "who": "fahrer",
    "kind": "zeile",
    "start": 9.794,
-   "end": 12.634,
-   "dur": 2.84,
+   "end": 12.399,
+   "dur": 2.605,
    "sub": "Festhalten! Alle festhalten!",
    "rot": [
     "Festhalten"
@@ -130,18 +130,18 @@
    "words": [
     [
      0.0,
-     1.3,
-     "FESTHALTEN!"
+     0.96,
+     "Festhalten!"
     ],
     [
-     1.68,
-     1.92,
-     "ALLE"
+     1.44,
+     1.64,
+     "Alle"
     ],
     [
-     1.92,
-     2.82,
-     "FESTHALTEN!"
+     1.64,
+     2.42,
+     "festhalten!"
     ]
    ]
   },
@@ -149,9 +149,9 @@
    "id": "v05",
    "who": "lara",
    "kind": "zeile",
-   "start": 13.634,
-   "end": 16.35,
-   "dur": 2.716,
+   "start": 13.399,
+   "end": 15.755,
+   "dur": 2.356,
    "sub": "Finn! Nein! Nein!",
    "rot": [
     "Nein"
@@ -160,17 +160,17 @@
    "words": [
     [
      0.0,
-     0.44,
+     0.42,
      "Finn?"
     ],
     [
-     1.16,
-     1.38,
+     1.04,
+     1.26,
      "Nein!"
     ],
     [
-     2.02,
-     2.28,
+     1.64,
+     1.9,
      "Nein!"
     ]
    ]
@@ -179,8 +179,8 @@
    "id": "w01",
    "who": "emil",
    "kind": "zeile",
-   "start": 17.65,
-   "end": 20.938,
+   "start": 17.055,
+   "end": 20.343,
    "dur": 3.289,
    "sub": "Finn? Alter, alles okay? Du hast geschrien.",
    "rot": [
@@ -229,8 +229,8 @@
    "id": "w02",
    "who": "finn",
    "kind": "zeile",
-   "start": 21.188,
-   "end": 23.206,
+   "start": 20.593,
+   "end": 22.611,
    "dur": 2.018,
    "sub": "Ich hab gesehen, wie wir von der Brücke stürzen.",
    "rot": [
@@ -289,8 +289,8 @@
    "id": "w03",
    "who": "lara",
    "kind": "zeile",
-   "start": 23.706,
-   "end": 26.065,
+   "start": 23.111,
+   "end": 25.47,
    "dur": 2.359,
    "sub": "Hör auf! Mir ist eh schon schlecht.",
    "rot": [
@@ -339,8 +339,8 @@
    "id": "r1",
    "who": "finn",
    "kind": "regel",
-   "start": 26.665,
-   "end": 30.611,
+   "start": 26.07,
+   "end": 30.016,
    "dur": 3.946,
    "sub": "Steig aus. Bevor die Türen zugehen.",
    "rot": [
@@ -394,9 +394,9 @@
    "id": "w04",
    "who": "finn",
    "kind": "zeile",
-   "start": 31.011,
-   "end": 34.994,
-   "dur": 3.982,
+   "start": 30.416,
+   "end": 34.199,
+   "dur": 3.782,
    "sub": "Alle raus hier! Der Bus stürzt von der Brücke!",
    "rot": [
     "Alle raus"
@@ -415,37 +415,37 @@
     ],
     [
      0.94,
-     1.38,
+     1.36,
      "hier!"
     ],
     [
-     1.84,
-     2.02,
+     1.66,
+     1.82,
      "Der"
     ],
     [
+     1.82,
      2.02,
-     2.22,
      "Bus"
     ],
     [
-     2.22,
-     2.64,
+     2.02,
+     2.44,
      "stürzt"
     ],
     [
-     2.64,
-     2.86,
+     2.44,
+     2.66,
      "von"
     ],
     [
-     2.86,
-     3.14,
+     2.66,
+     2.94,
      "der"
     ],
     [
-     3.14,
-     3.62,
+     2.94,
+     3.4,
      "Brücke!"
     ]
    ]
@@ -454,9 +454,9 @@
    "id": "w05",
    "who": "wolff",
    "kind": "zeile",
-   "start": 35.194,
-   "end": 37.425,
-   "dur": 2.231,
+   "start": 34.399,
+   "end": 36.304,
+   "dur": 1.905,
    "sub": "Finn! Setz dich sofort hin!",
    "rot": [
     "sofort"
@@ -466,26 +466,26 @@
     [
      0.0,
      0.52,
-     "Finn!"
+     "Finn,"
     ],
     [
-     1.0,
-     1.36,
-     "Setz"
+     0.84,
+     1.02,
+     "setz"
     ],
     [
-     1.36,
-     1.44,
+     1.02,
+     1.12,
      "dich"
     ],
     [
-     1.44,
-     1.96,
+     1.12,
+     1.64,
      "sofort"
     ],
     [
-     1.96,
-     2.16,
+     1.64,
+     1.84,
      "hin!"
     ]
    ]
@@ -494,9 +494,9 @@
    "id": "w06",
    "who": "finn",
    "kind": "zeile",
-   "start": 37.625,
-   "end": 43.557,
-   "dur": 5.932,
+   "start": 36.504,
+   "end": 41.742,
+   "dur": 5.238,
    "sub": "Bitte! Der Laster, der Gurt, die Brücke! Ich hab's gesehen!",
    "rot": [
     "Ich hab's gesehen"
@@ -509,48 +509,48 @@
      "Bitte!"
     ],
     [
-     1.62,
-     1.82,
+     1.36,
+     1.58,
      "Der"
     ],
     [
-     1.82,
-     2.4,
-     "Laster,"
+     1.58,
+     2.14,
+     "Laster!"
     ],
     [
-     2.72,
-     3.0,
-     "der"
+     2.44,
+     2.64,
+     "Der"
     ],
     [
-     3.0,
+     2.64,
+     3.08,
+     "Gurt!"
+    ],
+    [
+     3.24,
      3.32,
-     "Gurt,"
+     "Die"
     ],
     [
-     3.56,
-     3.56,
-     "die"
-    ],
-    [
-     3.56,
-     4.08,
+     3.32,
+     3.8,
      "Brücke!"
     ],
     [
-     4.76,
-     5.06,
+     4.14,
+     4.36,
      "Ich"
     ],
     [
-     5.06,
-     5.3,
+     4.36,
+     4.62,
      "hab's"
     ],
     [
-     5.3,
-     5.66,
+     4.62,
+     4.96,
      "gesehen!"
     ]
    ]
@@ -559,8 +559,8 @@
    "id": "w07",
    "who": "wolff",
    "kind": "zeile",
-   "start": 43.757,
-   "end": 47.788,
+   "start": 41.942,
+   "end": 45.973,
    "dur": 4.031,
    "sub": "Raus. Wir zwei klären das draußen. Der Rest fährt.",
    "rot": [
@@ -619,8 +619,8 @@
    "id": "w08",
    "who": "emil",
    "kind": "zeile",
-   "start": 48.088,
-   "end": 49.638,
+   "start": 46.273,
+   "end": 47.823,
    "dur": 1.549,
    "sub": "Ich lass dich nicht allein, Alter.",
    "rot": [
@@ -664,8 +664,8 @@
    "id": "w09",
    "who": "lara",
    "kind": "zeile",
-   "start": 49.838,
-   "end": 52.443,
+   "start": 48.023,
+   "end": 50.628,
    "dur": 2.605,
    "sub": "Ich komm auch mit. Mir ist eh schlecht.",
    "rot": [],
@@ -717,8 +717,8 @@
    "id": "w10",
    "who": "emil",
    "kind": "zeile",
-   "start": 55.043,
-   "end": 57.708,
+   "start": 53.228,
+   "end": 55.893,
    "dur": 2.666,
    "sub": "Super. Jetzt sind wir die Idioten.",
    "rot": [
@@ -762,9 +762,9 @@
    "id": "w11",
    "who": "wolff",
    "kind": "zeile",
-   "start": 59.608,
-   "end": 65.489,
-   "dur": 5.881,
+   "start": 57.793,
+   "end": 61.65,
+   "dur": 3.856,
    "sub": "Was? Der Bus ist… von der Brücke gestürzt?",
    "rot": [
     "von der Brücke gestürzt"
@@ -772,43 +772,43 @@
    "n": null,
    "words": [
     [
-     1.74,
-     2.3,
+     0.84,
+     1.38,
      "Was?"
     ],
     [
-     3.66,
-     3.98,
+     1.68,
+     1.98,
      "Der"
     ],
     [
-     3.98,
-     4.32,
+     1.98,
+     2.3,
      "Bus"
     ],
     [
-     4.32,
-     4.54,
+     2.3,
+     2.52,
      "ist"
     ],
     [
-     4.54,
-     4.72,
+     2.52,
+     2.7,
      "von"
     ],
     [
-     4.72,
-     4.94,
+     2.7,
+     2.92,
      "der"
     ],
     [
-     4.94,
-     5.18,
+     2.92,
+     3.16,
      "Brücke"
     ],
     [
-     5.18,
-     5.8,
+     3.16,
+     3.76,
      "gestürzt?"
     ]
    ]
@@ -817,8 +817,8 @@
    "id": "w12",
    "who": "lara",
    "kind": "zeile",
-   "start": 65.789,
-   "end": 68.172,
+   "start": 61.95,
+   "end": 64.332,
    "dur": 2.382,
    "sub": "Finn… woher wusstest du das?",
    "rot": [
@@ -857,8 +857,8 @@
    "id": "r2",
    "who": "finn",
    "kind": "regel",
-   "start": 68.772,
-   "end": 74.915,
+   "start": 64.932,
+   "end": 71.075,
    "dur": 6.143,
    "sub": "Ihr hättet heute sterben sollen. Jetzt holt er euch. In der richtigen Reihenfolge.",
    "rot": [
@@ -948,8 +948,8 @@
    "id": "w13",
    "who": "emil",
    "kind": "zeile",
-   "start": 75.215,
-   "end": 77.515,
+   "start": 71.375,
+   "end": 73.676,
    "dur": 2.3,
    "sub": "Wer ist „er“? Und welche Reihenfolge?",
    "rot": [
@@ -993,8 +993,8 @@
    "id": "r3",
    "who": "finn",
    "kind": "regel",
-   "start": 78.115,
-   "end": 83.003,
+   "start": 74.276,
+   "end": 79.163,
    "dur": 4.888,
    "sub": "Erst Herr Wolff. Dann Lara. Dann Emil. Dann du.",
    "rot": [
@@ -1063,8 +1063,8 @@
    "id": "w14",
    "who": "lara",
    "kind": "zeile",
-   "start": 83.403,
-   "end": 86.15,
+   "start": 79.563,
+   "end": 82.31,
    "dur": 2.747,
    "sub": "Finn… was steht da? Zeig her!",
    "rot": [
@@ -1108,27 +1108,27 @@
  "events": [
   {
    "kind": "buzz",
-   "t": 26.165,
+   "t": 25.57,
    "regel": 1
   },
   {
    "kind": "buzz",
-   "t": 68.272,
+   "t": 64.432,
    "regel": 2
   },
   {
    "kind": "buzz",
-   "t": 77.615,
+   "t": 73.776,
    "regel": 3
   },
   {
    "kind": "endkarte",
-   "t": 87.55
+   "t": 83.71
   },
   {
    "kind": "schwarz",
-   "t": 16.5,
-   "t1": 17.3
+   "t": 15.905,
+   "t1": 16.705
   },
   {
    "kind": "weiss",
@@ -1137,7 +1137,7 @@
   {
    "kind": "riss",
    "t": 9.644,
-   "t1": 12.784
+   "t1": 12.549
   },
   {
    "kind": "weiss",
@@ -1145,21 +1145,21 @@
   },
   {
    "kind": "weiss",
-   "t": 13.384
+   "t": 13.149
   },
   {
    "kind": "countdown",
-   "t": 17.35,
-   "t1": 53.343
+   "t": 16.755,
+   "t1": 51.528
   },
   {
    "kind": "zeitsprung",
-   "t": 57.958,
-   "t1": 59.358,
+   "t": 56.143,
+   "t1": 57.543,
    "text": "12 MINUTEN SPÄTER"
   }
  ],
- "total": 91.55,
+ "total": 87.71,
  "sr": 24000,
  "vorlaeufig": false
 }
