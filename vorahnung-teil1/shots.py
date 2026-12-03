@@ -2,9 +2,11 @@
 (welt_bruecke fährt −y); Kurve und Absturz drehen/verschieben welt_dreh (Drehpunkt am Bus). Danach steht der Bus vor
 der Schule (welt_schule), am Ende fährt er ohne Finn, Emil, Lara und Herrn Wolff los."""
 import math
+import random
 
 from mathutils import Vector
 
+from details_bus import SEG as BR_SEG, Y0 as BR_Y0, Y1 as BR_Y1
 from set_bus import BODEN, EMIL, FAHRER, FINN_AUGE, LARA, LASTER_Y, SPEED, WEG as WEG_WELT
 
 SHOTS = []
@@ -222,6 +224,46 @@ def s04c(c):
     c.phone(None)
 
 
+def crash_effekte(c, ta, tf, te, funken_ab=None):
+    """Funken (Bus schrammt am Geländer), Glassplitter aus dem Fenster, fliegende Geländerteile (Wurfparabeln,
+    dichte Schlüssel); das Geländer bricht an der Kontaktstelle auf (Abschnitte verschwinden nacheinander)."""
+    r = random.Random(int(ta * 1000))
+    dt = 1 / 30
+    ky = 5.6                                           # Kontaktstelle vorn rechts (Bus-y)
+
+    def flug(name, t_an, t_aus, p0, v):
+        keys = [(c.t0, WEG_WELT), (t_an - 0.01, WEG_WELT)]
+        for i in range(int((t_aus - t_an) / dt) + 1):
+            d = i * dt
+            keys.append((t_an + d, (p0[0] + v[0] * d, p0[1] + v[1] * d, p0[2] + v[2] * d - 4.9 * d * d)))
+        if t_aus < te:
+            keys.append((t_aus + 0.01, WEG_WELT))
+        c.schieb(name, keys, ease="linear")
+
+    f0 = ta - 0.12 if funken_ab is None else funken_ab
+    for k in range(28):
+        t_an = f0 + (tf - f0) * k / 28
+        v = (r.uniform(-1.0, 2.5), r.uniform(-16.0, -9.0), r.uniform(1.0, 4.5))
+        p0 = (3.15 + r.uniform(-0.2, 0.2), ky + 1.4 * max(t_an - ta, 0) / (tf - ta) + r.uniform(-0.3, 0.3), 0.8 + r.uniform(-0.3, 0.2))
+        flug(f"funke_{k + 1}", t_an, min(te, t_an + r.uniform(0.25, 0.45)), p0, v)
+        c.dreh(f"funke_{k + 1}", 0, [(c.t0, math.degrees(math.atan2(-v[1], v[2])))])
+    for k in range(18):
+        flug(f"scherbe_{k + 1}", ta + 0.03, te, (1.3, r.uniform(4.3, 5.9), r.uniform(1.7, 2.7)),
+             (r.uniform(2.0, 5.5), r.uniform(-6.0, 1.0), r.uniform(0.5, 3.5)))
+        c.dreh(f"scherbe_{k + 1}", k % 3, [(ta, 0.0), (te, r.uniform(400, 900))], ease="linear")
+    for k in range(12):
+        flug(f"splitter_{k + 1}", ta + 0.02 * (k % 4), te, (3.3, ky + r.uniform(-0.5, 1.5), r.uniform(0.5, 1.1)),
+             (r.uniform(0.8, 2.5), r.uniform(-13.0, -6.0), r.uniform(1.5, 4.5)))
+        c.dreh(f"splitter_{k + 1}", k % 3, [(ta, 0.0), (te, r.uniform(300, 800))], ease="linear")
+    lo, hi = ky + SPEED * ta - 2.0, ky + SPEED * tf + 3.0
+    for k in range(int((BR_Y1 - BR_Y0) / BR_SEG) + 1):
+        ya = BR_Y0 + k * BR_SEG
+        if ya + BR_SEG < lo or ya > hi:
+            continue
+        tk = min(max((ya - ky) / SPEED, ta), tf)
+        c.schieb(f"gel_seg_{k}", [(c.t0, (0, 0, 0)), (tk - 0.01, (0, 0, 0)), (tk, (0, 0, -400.0))], ease="linear")
+
+
 def aussen_crash(c, ta, tf):
     """Außenkamera neben der Brücke: Bus kracht durchs Geländer (ta) und kippt über die Kante (tf)."""
     fahrt(c)
@@ -230,12 +272,7 @@ def aussen_crash(c, ta, tf):
     c.dreh("bus", 2, [(c.t0, -4.0), (ta, -12.0), (tf, -20.0)], ease="linear")
     c.dreh("bus", 1, [(c.t0, 0.0), (ta, 2.0), (tf, 26.0)], ease="in")
     c.dreh("bus", 0, [(c.t0, 0.0), (ta, 0.0), (tf, -12.0)], ease="in")
-    for k in range(10):
-        ang = k * 0.63
-        p0 = (3.3, 5.0 + 0.25 * (k % 4), 0.6 + 0.15 * (k % 3))
-        p1 = (3.3 + 2.0 + 0.5 * (k % 5), p0[1] - 7.0 + 2.5 * math.sin(ang), 0.4 + 2.5 * abs(math.cos(ang)))
-        c.schieb(f"splitter_{k + 1}", [(c.t0, WEG_WELT), (ta - 0.01, WEG_WELT), (ta, p0), (ta + 0.6, p1)], ease="out")
-        c.dreh(f"splitter_{k + 1}", k % 3, [(ta, 0.0), (ta + 0.6, 360.0 + 90.0 * k)], ease="linear")
+    crash_effekte(c, ta, tf, c.t1 + 0.1)
     e, l, f, *_ = leute(c)
     for a in (e, l, f):
         a.place(WEG, 0)
@@ -284,10 +321,10 @@ def vorschau_crash(c):
         t = c.t0 + i / 30
         if t <= ta:
             u = max(0.0, (t - c.t0) / (ta - c.t0))
-            p, r = (0.3 + 0.35 * u, 0.2 * u, 0.0), (-8.0 - 4.0 * u, 2.0 * u, 0.0)
+            p, r = (0.75 + 0.15 * u, 0.2 * u, 0.0), (-8.0 - 4.0 * u, 2.0 * u, 0.0)   # schrammt schon an der Leitplanke
         elif t <= tf:
             u = (t - ta) / (tf - ta)
-            p, r = (0.65 + 2.15 * u * u, 0.2 + 1.0 * u, -0.9 * u * u), (-12.0 - 8.0 * u, 2.0 + 24.0 * u * u, -12.0 * u * u)
+            p, r = (0.9 + 1.9 * u * u, 0.2 + 1.0 * u, -0.9 * u * u), (-12.0 - 8.0 * u, 2.0 + 24.0 * u * u, -12.0 * u * u)
         else:
             d = t - tf
             p = (2.8 + 2.6 * d - 0.6 * d * d, 1.2 + 0.5 * d, -0.9 - 2.0 * d - 4.9 * d * d)
@@ -297,16 +334,7 @@ def vorschau_crash(c):
     c.dreh("bus", 2, yaw, ease="linear")
     c.dreh("bus", 1, roll, ease="linear")
     c.dreh("bus", 0, pitch, ease="linear")
-    for k in range(10):                                 # Geländer-Splitter fliegen weg und fallen
-        ang = k * 0.63
-        p0 = (3.3, 5.0 + 0.25 * (k % 4), 0.6 + 0.15 * (k % 3))
-        v = (3.3 + 0.8 * (k % 5), -11.5 + 4.0 * math.sin(ang), 3.0 + 3.5 * abs(math.cos(ang)))
-        keys = [(c.t0, WEG_WELT), (ta - 0.01, WEG_WELT)]
-        for i in range(int((te - ta) * 30) + 1):
-            d = i / 30
-            keys.append((ta + d, (p0[0] + v[0] * d, p0[1] + v[1] * d, p0[2] + v[2] * d - 4.9 * d * d)))
-        c.schieb(f"splitter_{k + 1}", keys, ease="linear")
-        c.dreh(f"splitter_{k + 1}", k % 3, [(ta, 0.0), (te, 720.0 + 90.0 * k)], ease="linear")
+    crash_effekte(c, ta, tf, te, funken_ab=c.t0)
     e, l, f, *_ = leute(c)
     for a in (e, l, f):
         a.place(WEG, 0)

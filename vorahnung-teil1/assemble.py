@@ -409,31 +409,66 @@ _RISS = []
 
 
 def riss_img():
-    """Sprung in der Frontscheibe: Linien vom Einschlag aus, gezackt, mit dunkler Kante."""
+    """Zersplitterte Frontscheibe über den ganzen Bildschirm: Einschlag mit Splitterkern, Spinnennetz-Ringe,
+    Hauptrisse mit Verästelungen bis über die Ränder (hell mit dunkler Kante), leichter Glasschleier."""
     if not _RISS:
         import random
-        r = random.Random(4)
+        r = random.Random(9)
         img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
-        cx, cy = 560, 820
-        linien = []
-        for k in range(16):
-            ang = k / 16 * 2 * math.pi + r.uniform(-0.15, 0.15)
-            pts, x, y = [(cx, cy)], cx, cy
-            for _ in range(r.randint(4, 8)):
-                step = r.uniform(50, 120)
-                ang += r.uniform(-0.35, 0.35)
-                x, y = x + step * math.cos(ang), y + step * math.sin(ang)
+        cx, cy = 450, 760
+        n = 30
+        winkel = sorted(k / n * 2 * math.pi + r.uniform(-0.08, 0.08) for k in range(n))
+        haupt, aeste = [], []
+        for a0 in winkel:
+            pts, x, y, a = [(cx, cy)], cx, cy, a0
+            while -200 < x < W + 200 and -200 < y < H + 200:
+                step = r.uniform(40, 110)
+                a += r.uniform(-0.22, 0.22)
+                x, y = x + step * math.cos(a), y + step * math.sin(a)
                 pts.append((x, y))
-            linien.append(pts)
-        for rad in (60, 130):
-            linien.append([(cx + rad * math.cos(a_ / 12 * 2 * math.pi), cy + rad * math.sin(a_ / 12 * 2 * math.pi))
-                           for a_ in range(13)])
-        for pts in linien:
-            d.line(pts, fill=(20, 24, 30, 170), width=8)
-        for pts in linien:
-            d.line(pts, fill=(240, 248, 255, 235), width=3)
-        d.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), fill=(240, 248, 255, 200))
+                if len(pts) > 3 and r.random() < 0.18:          # Verästelung
+                    bp, bx, by, ba = [(x, y)], x, y, a + r.choice((-1, 1)) * r.uniform(0.35, 0.8)
+                    for _ in range(r.randint(3, 9)):
+                        st = r.uniform(30, 90)
+                        ba += r.uniform(-0.3, 0.3)
+                        bx, by = bx + st * math.cos(ba), by + st * math.sin(ba)
+                        bp.append((bx, by))
+                    aeste.append(bp)
+            haupt.append(pts)
+        ringe = []
+        for rad in (55, 115, 190, 290, 430, 620):
+            for k in range(n):
+                if r.random() < (0.12 if rad < 300 else 0.35):    # Lücken im Netz
+                    continue
+                a1, a2 = winkel[k], winkel[(k + 1) % n] + (2 * math.pi if k == n - 1 else 0)
+                rr = rad * r.uniform(0.9, 1.1)
+                seg = []
+                for q in range(5):                                 # leicht nach innen durchhängend
+                    u = q / 4
+                    aa = a1 + (a2 - a1) * u
+                    rq = rr * (1 - 0.08 * math.sin(math.pi * u))
+                    seg.append((cx + rq * math.cos(aa), cy + rq * math.sin(aa)))
+                ringe.append(seg)
+        dunkel, hell = (14, 18, 24, 120), (236, 244, 250, 235)
+        for linien, b in ((haupt, 7), (aeste, 5), (ringe, 5)):
+            for pts in linien:
+                d.line(pts, fill=dunkel, width=b, joint="curve")
+        for linien, b in ((haupt, 3), (aeste, 2), (ringe, 2)):
+            for pts in linien:
+                d.line(pts, fill=hell, width=b, joint="curve")
+        for k in range(18):                                        # Splitterkern
+            a1 = r.uniform(0, 2 * math.pi)
+            rr = r.uniform(18, 70)
+            pts = [(cx + rr * math.cos(a1 + u) * r.uniform(0.6, 1.0), cy + rr * math.sin(a1 + u) * r.uniform(0.6, 1.0))
+                   for u in (0.0, 0.35, 0.7)]
+            d.polygon(pts + [(cx, cy)], fill=(245, 250, 255, r.randint(60, 140)))
+        d.ellipse((cx - 16, cy - 16, cx + 16, cy + 16), fill=(250, 252, 255, 230))
+        schleier = Image.new("L", (W, H), 0)
+        ds = ImageDraw.Draw(schleier)
+        for rr in range(700, 0, -35):                              # Glasschleier zum Einschlag hin
+            ds.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=int(70 * (1 - rr / 700) ** 1.5))
+        img = Image.alpha_composite(Image.merge("RGBA", (Image.new("L", (W, H), 235),) * 3 + (schleier,)), img)
         _RISS.append(img)
     return _RISS[0]
 
@@ -607,8 +642,20 @@ def ease(x):
     return 1 - (1 - x) ** 3
 
 
+_VOR = [None, None]
+HAKEN = 2.64          # Vorschau-Crash: Bewegungsunschärfe, mehr Kontrast und Sättigung
+
+
 def compose(frame, t):
     arr = np.asarray(frame.resize((W, H), Image.LANCZOS))
+    if t < HAKEN:
+        roh = arr.astype(np.float32)
+        if _VOR[0] is not None and abs(_VOR[1] - (t - 1 / FPS)) < 1e-6:
+            roh = 0.64 * roh + 0.36 * _VOR[0]
+        _VOR[0], _VOR[1] = arr.astype(np.float32), t
+        grau = roh.mean(axis=2, keepdims=True)
+        roh = grau + (roh - grau) * 1.15
+        arr = np.clip((roh - 128) * 1.08 + 128, 0, 255).astype(np.uint8)
     if t >= ENDK:  # Endkarte: Bild abdunkeln und weichzeichnen
         k = ease((t - ENDK) / 0.5)
         blur = frame.resize((W, H), Image.BILINEAR).filter(ImageFilter.GaussianBlur(4 * k))

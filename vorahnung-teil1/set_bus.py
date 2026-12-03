@@ -8,6 +8,7 @@ import bpy
 
 import cast as C
 import toon as T
+import details_bus as D
 
 BODEN = 0.9
 SITZ_Z = BODEN + 0.45
@@ -86,6 +87,7 @@ def bus():
             R = C.baue(f"kid{k}", f"kid{k}", pose="sitzen", loc=(x, y, BODEN), rot=180, detail=False, line=0.006)
             R["root"].parent = piv
     print("Mitschüler im Bus:", k)
+    D.bus_details(piv, m, W, L0, L1, H, BODEN)
     return piv
 
 
@@ -111,7 +113,7 @@ def bruecke():
         T.box(f"br_strich_{y:.0f}", (0.15, 3.0, 0.03), linie, loc=(-1.75, y, 0.02), parent=piv, line=0)
         y += 7.0
     T.box("br_rand_r", (0.15, ly, 0.03), linie, loc=(2.55, ym, 0.02), parent=piv, line=0)
-    for side, x in (("r", 3.3), ("l", -8.1)):
+    for side, x in (("l", -8.1),):                      # rechts: Abschnitte (details_bus.gelaender_rechts)
         y = y0
         while y < y1:
             T.cylinder(f"br_pfosten_{side}_{y:.1f}", 0.045, 1.1, gel, loc=(x, y, 0.55), parent=piv, line=0.003, segs=8)
@@ -138,6 +140,8 @@ def bruecke():
             bx, by = x - (130 if x > 0 else -130) + (k % 3) * 18, -40 + k * 34
             T.cylinder(f"baum_s_{side}{k}", 0.8, 6.0, stamm, loc=(bx, by, -29.0), parent=piv, line=0.01, segs=8)
             T.ellipsoid(f"baum_k_{side}{k}", (6.0, 6.0, 8.0), baum, loc=(bx, by, -22.0), parent=piv, line=0.02, segs=12, rings=8)
+    D.bruecke_details(piv)
+    D.gelaender_rechts(piv)
     return piv
 
 
@@ -195,13 +199,8 @@ def schule():
 
 
 def splitter():
-    """Geländer-Splitter und Funken für den Aufprall (frei beweglich, stehen anfangs weit weg)."""
-    gel, funke = T.mat("Gelaender", "#b8bec7"), T.mat("Funke", "#ffd84a")
-    for k in range(10):
-        if k < 6:
-            T.box(f"splitter_{k + 1}", (0.07, 0.07, 0.5 + 0.12 * (k % 3)), gel, loc=WEG, line=0.003)
-        else:
-            T.box(f"splitter_{k + 1}", (0.06, 0.06, 0.06), funke, loc=WEG, line=0.0)
+    """Geländerteile, Funken, Glassplitter für den Aufprall (frei beweglich, anfangs weit weg)."""
+    D.partikel()
 
 
 def bauen():
@@ -209,7 +208,9 @@ def bauen():
     T.merge_children(bus(), recursive=True)
     tuer().parent = bpy.data.objects["bus"]                 # Tür fährt mit dem Bus mit (dreh lokal)
     dreh = T.empty("welt_dreh", (0, 0, 0))                  # Drehpunkt am Bus: Kurve/Absturz drehen die Welt um den Bus
-    T.merge_children(bruecke(), recursive=True)
+    br = bruecke()
+    T.merge_children(br, recursive=True, keep=[o for o in br.children if o.name.startswith("gel_seg_")])
+    D.wolken(dreh)
     bpy.data.objects["welt_bruecke"].parent = dreh          # fährt in −y (schieb), dreht mit welt_dreh
     piv, rohre, gurt = laster()
     T.merge_children(piv, recursive=True)

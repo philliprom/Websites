@@ -38,7 +38,7 @@ SETLOOK = {
     "flur5": dict(bg="#d8d4cc", light=(0.35, -0.2, 0.9), shadow=0.3),
     "klasse5": dict(bg="#bcd9ee", light=(-0.75, -0.25, 0.62), shadow=0.32),
     "nacht": dict(bg="#1c2433", light=(-0.75, -0.25, 0.62), shadow=0.45),
-    "bus": dict(bg="#a9cbe8", light=(-0.5, -0.4, 0.75), shadow=0.35),
+    "bus": dict(bg="#a9cbe8", light=(-0.5, -0.4, 0.75), shadow=0.35, cavity=True),
 }
 
 
@@ -191,7 +191,9 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
     names = json.load(open(os.path.join(base_dir, f'{shot["set"]}.json')))
     sc = bpy.context.scene
     look = SETLOOK[shot["set"]]
-    T.setup(res=(720, 1280), aa="FXAA", bg=look["bg"], shadow=look["shadow"], light=look["light"])
+    hq = shot["id"].startswith("00")                   # Haken: volle Auflösung, 8×AA
+    T.setup(res=(1080, 1920) if hq else (720, 1280), aa="8" if hq else "FXAA", bg=look["bg"], shadow=look["shadow"],
+            light=look["light"], cavity=look.get("cavity", False))
     if test and only is None:
         sc.render.resolution_percentage = 50
     if only is not None:
