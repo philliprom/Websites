@@ -179,8 +179,8 @@
    "id": "v04",
    "who": "fahrer",
    "kind": "zeile",
-   "start": 10.009,
-   "end": 12.169,
+   "start": 10.609,
+   "end": 12.769,
    "dur": 2.16,
    "sub": "Festhalten! Alle festhalten!",
    "rot": [
@@ -209,8 +209,8 @@
    "id": "v05",
    "who": "lara",
    "kind": "zeile",
-   "start": 12.769,
-   "end": 15.697,
+   "start": 13.769,
+   "end": 16.697,
    "dur": 2.929,
    "sub": "Finn! Nein! Nein!",
    "rot": [
@@ -400,7 +400,7 @@
    "who": "finn",
    "kind": "regel",
    "start": 27.012,
-   "end": 30.958,
+   "end": 30.959,
    "dur": 3.946,
    "sub": "Steig aus. Bevor die Türen zugehen.",
    "rot": [
@@ -454,7 +454,7 @@
    "id": "w04",
    "who": "finn",
    "kind": "zeile",
-   "start": 31.358,
+   "start": 31.359,
    "end": 34.083,
    "dur": 2.724,
    "sub": "Alle raus hier! Der Bus stürzt von der Brücke!",
@@ -515,7 +515,7 @@
    "who": "wolff",
    "kind": "zeile",
    "start": 34.283,
-   "end": 36.658,
+   "end": 36.659,
    "dur": 2.376,
    "sub": "Finn! Setz dich sofort hin!",
    "rot": [
@@ -554,7 +554,7 @@
    "id": "w06",
    "who": "finn",
    "kind": "zeile",
-   "start": 36.858,
+   "start": 36.859,
    "end": 41.518,
    "dur": 4.659,
    "sub": "Bitte! Der Laster, der Gurt, die Brücke! Ich hab's gesehen!",
@@ -1187,8 +1187,21 @@
   },
   {
    "kind": "schwarz",
-   "t": 16.047,
-   "t1": 17.547
+   "t": 16.847,
+   "t1": 17.647
+  },
+  {
+   "kind": "riss",
+   "t": 10.459,
+   "t1": 12.919
+  },
+  {
+   "kind": "weiss",
+   "t": 10.459
+  },
+  {
+   "kind": "weiss",
+   "t": 13.519
   },
   {
    "kind": "countdown",

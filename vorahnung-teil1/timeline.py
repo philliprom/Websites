@@ -19,9 +19,9 @@ TRIM = os.path.join(CACHE, "trim")
 GAP = {   # Pause VOR der Zeile
     "v01": 0.1,          # Sekunde 0: Blick aus dem Busfenster in die Tiefe
     "v02": 0.15, "v03": 0.2,
-    "v04": 1.0,          # Gurt reißt, Rohre rollen
-    "v05": 0.6,          # Bus bricht aus, Geländer
-    "w01": 2.3,          # Absturz, schwarz, Herzschlag – Finn wacht auf
+    "v04": 1.6,          # Gurt reißt, Rohre überschlagen sich, eins knallt in die Frontscheibe
+    "v05": 1.0,          # Außen: Bus bricht aus, durchs Geländer, kippt über die Kante
+    "w01": 1.3,          # schwarz, Herzschlag – Finn wacht auf (Summe der Pausen wie vorher: ab w01 alles gleich)
     "w02": 0.25, "w03": 0.5, "r1": 0.6, "w04": 0.4, "w05": 0.2, "w06": 0.2, "w07": 0.2, "w08": 0.3, "w09": 0.2,
     "w10": 2.6,          # Tür zu, der Bus fährt ohne sie los
     "w11": 1.9,          # „12 MINUTEN SPÄTER“, Sirenen
@@ -135,7 +135,11 @@ def main():
     events.append(dict(kind="endkarte", t=round(t, 3)))
     L = {o["id"]: o for o in out}
     t_zu = L["w10"]["start"] - GAP["w10"] + 0.9                       # Bustür geht zu (shots.py 12_abfahrt)
-    events.append(dict(kind="schwarz", t=round(L["v05"]["end"] + 0.35, 3), t1=round(L["w01"]["start"] - 0.45, 3)))
+    events.append(dict(kind="schwarz", t=round(L["v05"]["end"] + 0.15, 3), t1=round(L["w01"]["start"] - 0.35, 3)))
+    riss, aussen = L["v04"]["start"] - 0.15, L["v04"]["end"] + 0.15        # wie shots.py crash_zeiten()
+    events.append(dict(kind="riss", t=round(riss, 3), t1=round(aussen, 3)))
+    events.append(dict(kind="weiss", t=round(riss, 3)))
+    events.append(dict(kind="weiss", t=round(aussen + 0.6, 3)))
     events.append(dict(kind="countdown", t=round(L["w01"]["start"] - 0.3, 3), t1=round(t_zu, 3)))
     events.append(dict(kind="zeitsprung", t=round(L["w10"]["end"] + 0.25, 3), t1=round(L["w11"]["start"] - 0.25, 3),
                        text="12 MINUTEN SPÄTER"))

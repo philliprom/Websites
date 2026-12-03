@@ -159,7 +159,7 @@ def laster():
             T.cylinder(f"la_rad{sx}{y}", 0.55, 0.4, reifen, loc=(sx * 1.15, y, 0.55), axis="X", parent=piv, line=0.008, segs=18)
     rohre = []
     for k, (x, z) in enumerate(((-0.62, 1.68), (0.0, 1.68), (0.62, 1.68), (-0.31, 2.2), (0.31, 2.2))):
-        rohre.append(T.cylinder(f"rohr_{k + 1}", 0.27, 8.0, rohr_m, loc=(x, LASTER_Y - 0.6, z), axis="Y", line=0.008, segs=16))
+        rohre.append(T.cylinder(f"rohr_{k + 1}", 0.27, 4.5, rohr_m, loc=(x, LASTER_Y - 2.2, z), axis="Y", line=0.008, segs=16))
     gurt = T.box("gurt", (2.7, 0.12, 0.03), gurt_m, loc=(0, LASTER_Y - 2.2, 2.5), line=0.003)
     return piv, rohre, gurt
 
@@ -194,6 +194,16 @@ def schule():
     return piv
 
 
+def splitter():
+    """Geländer-Splitter und Funken für den Aufprall (frei beweglich, stehen anfangs weit weg)."""
+    gel, funke = T.mat("Gelaender", "#b8bec7"), T.mat("Funke", "#ffd84a")
+    for k in range(10):
+        if k < 6:
+            T.box(f"splitter_{k + 1}", (0.07, 0.07, 0.5 + 0.12 * (k % 3)), gel, loc=WEG, line=0.003)
+        else:
+            T.box(f"splitter_{k + 1}", (0.06, 0.06, 0.06), funke, loc=WEG, line=0.0)
+
+
 def bauen():
     """Nach T.flatten_static() aufrufen: alle Gruppen bauen und je zu einem Objekt verschmelzen."""
     T.merge_children(bus(), recursive=True)
@@ -205,3 +215,4 @@ def bauen():
     T.merge_children(piv, recursive=True)
     bpy.data.objects["laster"].parent = dreh
     T.merge_children(schule(), recursive=True)
+    splitter()

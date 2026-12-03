@@ -405,6 +405,39 @@ def countdown_img(rest):
     return _CD[rest]
 
 
+_RISS = []
+
+
+def riss_img():
+    """Sprung in der Frontscheibe: Linien vom Einschlag aus, gezackt, mit dunkler Kante."""
+    if not _RISS:
+        import random
+        r = random.Random(4)
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        cx, cy = 560, 820
+        linien = []
+        for k in range(16):
+            ang = k / 16 * 2 * math.pi + r.uniform(-0.15, 0.15)
+            pts, x, y = [(cx, cy)], cx, cy
+            for _ in range(r.randint(4, 8)):
+                step = r.uniform(50, 120)
+                ang += r.uniform(-0.35, 0.35)
+                x, y = x + step * math.cos(ang), y + step * math.sin(ang)
+                pts.append((x, y))
+            linien.append(pts)
+        for rad in (60, 130):
+            linien.append([(cx + rad * math.cos(a_ / 12 * 2 * math.pi), cy + rad * math.sin(a_ / 12 * 2 * math.pi))
+                           for a_ in range(13)])
+        for pts in linien:
+            d.line(pts, fill=(20, 24, 30, 170), width=8)
+        for pts in linien:
+            d.line(pts, fill=(240, 248, 255, 235), width=3)
+        d.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), fill=(240, 248, 255, 200))
+        _RISS.append(img)
+    return _RISS[0]
+
+
 def zeitsprung_img(text, k):
     img = Image.new("RGBA", (W, H), (0, 0, 0, int(255 * k)))
     d = ImageDraw.Draw(img)
@@ -591,6 +624,10 @@ def compose(frame, t):
         if e_["kind"] == "countdown" and e_["t"] <= t <= e_["t1"] + 0.7:
             rest = max(0, math.ceil(e_["t1"] - t - 1e-6))
             img.alpha_composite(countdown_img(rest), ((W - 560) // 2, 300))
+        if e_["kind"] == "riss" and e_["t"] <= t <= e_["t1"]:
+            img.alpha_composite(riss_img())
+        if e_["kind"] == "weiss" and 0 <= t - e_["t"] < 0.16:
+            img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int(230 * (1 - (t - e_["t"]) / 0.16)))))
         if e_["kind"] == "zeitsprung" and e_["t"] <= t <= e_["t1"]:
             k_ = min(1.0, (t - e_["t"]) / 0.15, (e_["t1"] - t) / 0.15)
             img.alpha_composite(zeitsprung_img(e_["text"], k_))

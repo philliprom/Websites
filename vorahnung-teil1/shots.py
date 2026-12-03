@@ -123,7 +123,7 @@ def s02(c):
     c.phone(None)
 
 
-@shot("03_laster", "bus", lambda c: c.S("v03") - 0.25)
+@shot("03_laster", "bus", lambda c: c.S("v03") - 0.25)   # endet bei 04a (E(v03) + 0.3)
 def s03(c):
     fahrt(c)
     e, l, f, *_ = leute(c)
@@ -137,44 +137,146 @@ def s03(c):
     c.phone(None)
 
 
-@shot("04_crash", "bus", lambda c: c.E("v03") + 0.5)
-def s04(c):
-    t0, ts = c.t0, c.t0 + 0.15                          # Gurt reißt
-    tk = c.S("v05") - 0.25                              # Bus bricht nach rechts aus
-    ta = tk + 0.9                                       # Geländer
-    tf = ta + 0.25                                      # Absturz
-    fahrt(c, mit_welt=False)
-    c.schieb("welt_bruecke", [(t0, (0, -SPEED * t0, 0)), (c.t1, (0, -SPEED * c.t1, 0))], ease="linear")
-    c.dreh("welt_dreh", 2, [(t0, 0.0), (tk, 0.0), (ta, 14.0)], ease="in")
-    c.dreh("welt_dreh", 0, [(t0, 0.0), (tf, 0.0), (tf + 1.3, 30.0)], ease="in")
-    c.schieb("welt_dreh", [(t0, (0, 0, 0)), (tk, (0, 0, 0)), (ta, (-2.8, 0, 0)), (tf, (-3.6, 0, 0)),
-                           (tf + 1.3, (-5.0, 0, 20.0))], ease="in")
+def crash_zeiten(c):
+    """Gleiche Formeln wie timeline.py (riss, aussen) und sound.py."""
+    A = c.E("v03")
+    z = dict(gurt=A + 0.55, riss=c.S("v04") - 0.15, aussen=c.E("v04") + 0.15)
+    z["aufprall"], z["fall"] = z["aussen"] + 0.6, z["aussen"] + 1.05
+    return z
+
+
+def rohr_keys(ts, p0, p1, halbe, dauer, z_end=0.3):
+    """Rohr überschlägt sich (je halbe Drehung 180°), springt auf der Fahrbahn: senkrecht hoch (Mitte 2,4 m), waagrecht unten."""
+    keys, n = [], 2 * halbe
+    for i_ in range(n + 1):
+        u = i_ / n
+        zz = p0[2] if i_ == 0 else (2.4 if i_ % 2 else (z_end if i_ == n else 0.3))
+        keys.append((ts + dauer * u, (p0[0] + (p1[0] - p0[0]) * u, p0[1] + (p1[1] - p0[1]) * u, zz), 90.0 * i_))
+    return keys
+
+
+def crash_rohre(c, z, weg_ab=None):
+    tg, tr = z["gurt"], z["riss"]
+    y0 = LASTER_Y - 2.2
+    bahnen = {
+        3: rohr_keys(tg + 0.08, (-0.31, y0, 2.2), (-2.6, -2.0), 3, tr + 0.5 - tg),
+        4: rohr_keys(tg + 0.12, (0.31, y0, 2.2), (0.25, 8.3), 2, tr - tg - 0.12, z_end=2.2),   # in die Frontscheibe
+        0: rohr_keys(tg + 0.3, (-0.62, y0, 1.68), (-3.0, -6.0), 3, tr + 0.7 - tg),
+        1: rohr_keys(tg + 0.38, (0.0, y0, 1.68), (2.4, -5.0), 3, tr + 0.75 - tg),
+        2: rohr_keys(tg + 0.46, (0.62, y0, 1.68), (3.0, -8.0), 4, tr + 0.9 - tg),
+    }
+    for k, bahn in bahnen.items():
+        n = f"rohr_{k + 1}"
+        if weg_ab is not None:
+            c.schieb(n, [(c.t0, WEG_WELT)])
+            continue
+        c.schieb(n, [(c.t0, bahn[0][1])] + [(t, p) for t, p, _ in bahn], ease="linear")
+        c.dreh(n, 0, [(c.t0, 0.0)] + [(t, r) for t, _, r in bahn], ease="linear")
     yg = LASTER_Y - 2.2
-    c.schieb("gurt", [(t0, (0, yg, 2.5)), (ts, (0, yg, 2.5)), (ts + 0.2, (2.0, yg - 1.0, 4.0)), (ts + 0.7, (4.5, yg - 9.0, 0.6))],
-             ease="linear")
-    c.dreh("gurt", 1, [(ts, 0.0), (ts + 0.7, 260.0)], ease="linear")
-    for k, (x, z) in enumerate(ROHRE):
-        y0 = LASTER_Y - 0.6
-        tr = ts + 0.1 + 0.12 * k + (0.0 if z > 2 else 0.2)
-        c.schieb(f"rohr_{k + 1}", [(t0, (x, y0, z)), (tr, (x, y0, z)), (tr + 0.35, (x * 1.6, y0 - 6.0, 0.3)),
-                                   (tr + 1.3, (x * 2.4 + 0.3 * k, y0 - 26.0, 0.3))], ease="linear")
+    if weg_ab is not None:
+        c.schieb("gurt", [(c.t0, WEG_WELT)])
+        return
+    c.schieb("gurt", [(c.t0, (0, yg, 2.5)), (tg, (0, yg, 2.5)), (tg + 0.12, (1.2, yg - 0.6, 3.6)), (tg + 0.45, (3.5, yg - 5.0, 4.5)),
+                      (tg + 1.2, (6.0, yg - 16.0, 0.5))], ease="linear")
+    c.dreh("gurt", 1, [(c.t0, 0.0), (tg, 0.0), (tg + 0.45, 300.0), (tg + 1.2, 720.0)], ease="linear")
+    c.dreh("gurt", 0, [(c.t0, 0.0), (tg, 0.0), (tg + 1.2, 200.0)], ease="linear")
+    c.dreh("laster", 2, [(c.t0, 0.0), (tg + 0.1, 0.0), (tg + 0.4, 6.0), (tg + 0.7, -5.0), (tg + 1.0, 4.0), (tg + 1.3, -2.0)],
+           ease="inout")                                           # Laster schlingert
+
+
+@shot("04a_gurt", "bus", lambda c: c.E("v03") + 0.3)
+def s04a(c):
+    z = crash_zeiten(c)
+    fahrt(c)
+    leute(c)
+    crash_rohre(c, z)
+    c.pov.at(c.t0, pos=FINN, target=Vector((0.0, LASTER_Y - 2.2, 2.4)), dur=0.01, lens=70)
+    c.pov.at(z["gurt"] + 0.05, target=Vector((0.3, LASTER_Y - 2.8, 2.6)), dur=0.35, lens=85)
+    c.pov.shake = 0.35
+    c.phone(None)
+
+
+@shot("04b_rohre", "bus", lambda c: c.E("v03") + 0.85)
+def s04b(c):
+    z = crash_zeiten(c)
+    fahrt(c)
+    e, l, f, *_ = leute(c)
+    e.brow(c.t0, "schreck", 0.01)
+    crash_rohre(c, z)
+    c.pov.at(c.t0, pos=FINN, target=Vector((0.1, 16.0, 1.6)), dur=0.01, lens=24)
+    c.pov.at(c.t0 + 0.1, target=Vector((0.25, 9.0, 2.0)), dur=z["riss"] - c.t0, lens=20)   # es kommt auf uns zu
+    c.pov.shake = 0.9
+    c.phone(None)
+
+
+@shot("04c_fahrer", "bus", lambda c: c.S("v04") - 0.1)
+def s04c(c):
+    z = crash_zeiten(c)
+    fahrt(c, mit_welt=False)
+    c.schieb("welt_bruecke", [(c.t0, (0, -SPEED * c.t0, 0)), (c.t1, (0, -SPEED * c.t1, 0))], ease="linear")
+    c.dreh("welt_dreh", 2, [(c.t0, 0.0), (c.t1, 16.0)], ease="in")            # er reißt das Lenkrad herum
+    c.schieb("welt_dreh", [(c.t0, (0, 0, 0)), (c.t1, (-1.8, 0, 0))], ease="in")
+    crash_rohre(c, z)
     e, l, f, *_ = leute(c)
     f.brow(c.t0, "schreck", 0.01)
     f.say(c.S("v04"), c.env("v04"))
-    f.look(c.S("v04") - 0.1, "cam", 0.2)
-    e.brow(ts + 0.3, "schreck", 0.2)
-    e.look(ts + 0.3, Vector((0.3, 12.0, 0.8)), 0.2)
-    e.bend(tk, (-12, 20), 0.35)
-    l.brow(c.S("v05") - 0.3, "schreck", 0.2)
+    f.look(c.t0, "cam", 0.01)
+    f.look(c.S("v04") + 0.5, VORN, 0.2)
+    f.bend(c.t0 + 0.1, (-6, 28), 0.25)
+    e.brow(c.t0, "schreck", 0.01)
+    c.pov.at(c.t0, pos=FINN, target=FAHRER_KOPF + Vector((0.15, 0.35, 0.0)), dur=0.01, lens=20)
+    c.pov.tilt(c.t0, -7, 0.08)
+    c.pov.tilt(c.t1 - 0.35, 12, 0.35)
+    c.pov.shake = 1.6
+    c.phone(None)
+
+
+@shot("04d_aussen", "bus", lambda c: c.E("v04") + 0.15)
+def s04d(c):
+    z = crash_zeiten(c)
+    ta, tf = z["aufprall"], z["fall"]
+    fahrt(c)
+    crash_rohre(c, z, weg_ab=c.t0)
+    c.schieb("bus", [(c.t0, (0.2, 0, 0)), (ta, (0.6, 0.4, 0.0)), (tf, (2.6, 1.4, -1.0)), (c.t1 + 0.3, (4.5, 2.2, -4.0))], ease="in")
+    c.dreh("bus", 2, [(c.t0, -4.0), (ta, -12.0), (tf, -20.0)], ease="linear")   # nach rechts
+    c.dreh("bus", 1, [(c.t0, 0.0), (ta, 2.0), (tf, 26.0)], ease="in")           # kippt nach rechts
+    c.dreh("bus", 0, [(c.t0, 0.0), (ta, 0.0), (tf, -12.0)], ease="in")          # Nase nach unten
+    for k in range(10):                                                         # Geländer-Splitter und Funken
+        ang = k * 0.63
+        p0 = (3.3, 5.0 + 0.25 * (k % 4), 0.6 + 0.15 * (k % 3))
+        p1 = (3.3 + 2.0 + 0.5 * (k % 5), p0[1] - 7.0 + 2.5 * math.sin(ang), 0.4 + 2.5 * abs(math.cos(ang)))
+        c.schieb(f"splitter_{k + 1}", [(c.t0, WEG_WELT), (ta - 0.01, WEG_WELT), (ta, p0), (ta + 0.6, p1)], ease="out")
+        c.dreh(f"splitter_{k + 1}", k % 3, [(ta, 0.0), (ta + 0.6, 360.0 + 90.0 * k)], ease="linear")
+    e, l, f, *_ = leute(c)
+    for a in (e, l, f):
+        a.place(WEG, 0)
+    c.pov.at(c.t0, pos=Vector((7.5, -3.5, 1.2)), target=Vector((1.8, 4.5, 1.3)), dur=0.01, lens=20)   # neben der Brücke über dem Abgrund
+    c.pov.at(ta - 0.1, target=Vector((3.0, 4.5, 1.0)), dur=0.4, lens=22)
+    c.pov.tilt(ta, -4, 0.08)
+    c.pov.tilt(ta + 0.1, 3, 0.3)
+    c.pov.shake = 0.8
+    c.phone(None)
+
+
+@shot("04e_fall", "bus", lambda c: c.E("v04") + 1.2)
+def s04e(c):
+    fahrt(c, mit_welt=False)
+    c.schieb("welt_bruecke", [(c.t0, (0, -SPEED * c.t0, 0)), (c.t1, (0, -SPEED * c.t1, 0))], ease="linear")
+    c.dreh("welt_dreh", 2, [(c.t0, 20.0), (c.t1, 28.0)], ease="linear")
+    c.dreh("welt_dreh", 0, [(c.t0, 14.0), (c.t1, 42.0)], ease="in")             # Nase nach unten: die Welt kippt hoch
+    c.schieb("welt_dreh", [(c.t0, (-3.5, 0, 1.5)), (c.t1, (-6.0, 0, 26.0))], ease="in")
+    crash_rohre(c, None if False else crash_zeiten(c), weg_ab=c.t0)
+    for k in range(10):
+        c.schieb(f"splitter_{k + 1}", [(c.t0, WEG_WELT)])
+    e, l, f, *_ = leute(c)
+    e.brow(c.t0, "schreck", 0.01)
+    e.bend(c.t0, (-15, 30), 0.2)
+    l.brow(c.t0, "schreck", 0.01)
     l.say(c.S("v05"), c.env("v05"))
-    c.pov.at(t0, pos=FINN, target=Vector((0.0, LASTER_Y - 2.6, 2.2)), dur=0.01, lens=45)
-    c.pov.at(ts + 0.3, target=Vector((0.3, 12.0, 0.9)), dur=0.45, lens=24)          # Rohre rollen auf uns zu
-    c.pov.at(c.S("v04") - 0.15, target=FAHRER_KOPF + Vector((0.1, 0.3, 0.0)), dur=0.3, lens=20)
-    c.pov.at(tk, target=Vector((1.8, 14.0, 1.4)), dur=0.5, lens=18)                 # das Geländer kommt
-    c.pov.at(tf, target=FINN + Vector((2.0, 1.6, -2.3)), dur=0.6, lens=18)          # aus dem Fenster: der Fluss
-    c.pov.tilt(tk + 0.2, 10, 0.5)
-    c.pov.tilt(tf, 34, 0.9)
-    c.pov.shake = 1.5
+    c.pov.at(c.t0, pos=FINN, target=FINN + Vector((0.6, 3.0, -2.4)), dur=0.01, lens=18)   # durch die Scheibe: der Fluss
+    c.pov.tilt(c.t0, 40, 0.01)
+    c.pov.tilt(c.t0 + 0.05, 68, c.t1 - c.t0)
+    c.pov.shake = 1.8
     c.phone(None)
 
 

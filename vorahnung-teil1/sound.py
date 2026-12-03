@@ -386,21 +386,23 @@ fahrt *= np.clip((SCHWARZ[0] - np.arange(len(fahrt)) / SR) / 0.15, 0, 1)
 put(bed, fahrt, 0.0, 0.55, -0.05)
 wind = bp(rs.randn(int(SCHWARZ[0] * SR)), 300, 3000) * 0.012
 put(bed, wind * (0.6 + 0.4 * np.sin(np.arange(len(wind)) / SR * 2.1) ** 2), 0.0, 1.0, 0.5)   # Fahrtwind (Fenster rechts)
-# Unfall (Zeiten wie shots.py 04_crash)
-t0 = E("v03") + 0.5
-ts, tk = t0 + 0.15, S("v05") - 0.25
-ta, tf = tk + 0.9, tk + 1.15
-put(fx, click(0.05, 1500, 8000, 60) * 0.9 + 0.0, ts, 1.0, 0.0)                           # Gurt reißt
-put(fx, wusch(0.35, 0.8), ts + 0.02, 1, 0.2)
-for k, z in enumerate((1.68, 1.68, 1.68, 2.2, 2.2)):
-    tr = ts + 0.1 + 0.12 * k + (0.0 if z > 2 else 0.2)
-    setze("rohr", tr + 0.35, 0.9 - 0.08 * k, 0.15 * (k - 2), hall=0.08) or put(fx, thump(140, 0.3, 0.8), tr + 0.35)
-w_ = probe("unfall", peak_db=-2, fade=0.02)                                               # Reifen + Aufprall
-if w_ is not None:
-    put(fx, w_, tk - 0.15, 0.9, 0.1)
-setze("crash", ta, 1.0, 0.3, hall=0.05, ausrichten=True)                                 # Geländer
-setze("woosh", tf + 0.1, 1.0, 0.0, hall=0.0)
-put(fx, wusch(1.2, 1.0), tf + 0.2, 1, 0.0)                                               # Fall
+# Unfall (Zeiten wie shots.py crash_zeiten / timeline.py)
+A_ = E("v03")
+T_GURT, T_RISS, T_AUSSEN = A_ + 0.55, S("v04") - 0.15, E("v04") + 0.15
+T_AUFPRALL, T_FALL = T_AUSSEN + 0.6, T_AUSSEN + 1.05
+ts, tk, ta, tf = T_GURT, T_AUSSEN, T_AUFPRALL, T_FALL
+put(fx, click(0.05, 1500, 8000, 60) * 1.2, T_GURT, 1.0, 0.0)                              # Gurt reißt
+put(fx, wusch(0.35, 0.9), T_GURT + 0.02, 1, 0.3)
+setze("rohr", T_GURT + 0.12, 0.7, 0.0, hall=0.05)                                         # Ladung verrutscht
+for k, dt in enumerate((0.42, 0.55, 0.68, 0.8, 0.93, 1.05, 1.2, 1.35)):                    # Rohre springen auf der Fahrbahn
+    setze("rohr", T_GURT + dt, 0.95 - 0.06 * k, (-0.5, 0.4, -0.2, 0.5, -0.6, 0.3, -0.4, 0.6)[k], hall=0.06) or \
+        put(fx, thump(140, 0.3, 0.8), T_GURT + dt)
+setze("crash", T_RISS, 1.0, 0.0, hall=0.03, ausrichten=True)                               # Rohr in die Frontscheibe
+put(fx, thump(60, 0.5, 1.4), T_RISS, 1, 0.0)
+setze("unfall", T_AUFPRALL, 1.0, 0.25, hall=0.05, ausrichten=True)                         # Reifen + Geländer
+setze("crash", T_AUFPRALL + 0.05, 0.75, 0.35, hall=0.05, ausrichten=True)
+setze("woosh", T_FALL, 1.0, 0.0, hall=0.0)
+put(fx, wusch(1.4, 1.1), T_FALL + 0.1, 1, 0.0)                                            # Fall
 # schwarz: nur Herzschlag, am Ende scharf einatmen (Finn wacht auf)
 m_ = int(0.45 * SR)
 einatmen = bp(rs.randn(m_), 400, 3500) * np.linspace(0, 1, m_) ** 1.5 * np.exp(-np.maximum(0, np.arange(m_) / SR - 0.35) * 30)
@@ -437,7 +439,10 @@ lvl = 0.05 + 0.04 * mask(S("v03"), SCHWARZ[0], 0.5) + 0.05 * mask(S("w03"), D + 
 put(mus, drone * lvl * (1 - mask(SCHWARZ[0], SCHWARZ[1], 0.05)), 0)
 high = pad([440.0, 466.2], D + 0.6, 1.0)[:n]
 put(mus, bp(high, 300, 3000) * 0.018 * mask(S("w03"), D + 1, 0.8), 0)
-put(mus, riser(1.2, 0.3), ts - 0.4)
+put(mus, riser(1.2, 0.3), T_GURT - 0.5)
+put(mus, hit(0.7, 1.2), T_GURT)
+put(mus, hit(1.0, 1.0), T_RISS)
+put(mus, hit(1.2, 1.2), T_AUFPRALL)
 put(mus, hit(1.1, 2.5), SCHWARZ[0])                                # Schnitt ins Schwarz
 put(mus, hit(0.8, 2.2), S("w03") + 0.05)                          # Déjà-vu: derselbe Satz
 put(mus, hit(0.7, 2.2), T_AB + 0.2)                               # der Bus fährt ohne sie
