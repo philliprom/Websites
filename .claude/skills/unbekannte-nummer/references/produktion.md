@@ -135,6 +135,11 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
   hält ~12 m vor der Ampel, Noah duckt sich (Kamera tiefer).
 - 1-Bild-Sprung am Anfang einer Einstellung: Das erste Bild liegt auf dem Bildraster und kann vor `t0` liegen; dort galt
   die Grundhaltung (z. B. Kopf oben statt gesenkt). `render_shot.py` setzt `c.t0` deshalb knapp vor das erste Bild.
+- **Einstellungen außerhalb der Zeitreihenfolge** (z. B. eine Vorschau, die in `shots.py` weiter unten steht): Früher endete
+  jede Einstellung beim Start der nächsten *in der Datei* und überschrieb dann fremde Bilder. `shot_times()` sortiert jetzt
+  nach Startzeit. Nach `liste` trotzdem kurz `build/shots.json` prüfen (t0 < t1, lückenlos).
+- **Nur den Anfang ändern:** Verschiebt sich alles danach um eine feste Zeit, die GAP davor so wählen, dass der Versatz
+  ein ganzes Vielfaches von 1/30 s ist. Dann die alten Bilder umbenennen (f → f + k) und nur den Anfang neu rendern.
 - Untertitel blinkten zwischen zwei Sätzen kurz aus (Lücke < 0,35 s) oder wechselten bei Überlappung zu spät:
   `assemble.py` lässt jetzt jeden Untertitel bis zum Beginn des nächsten stehen.
 - Sitzender POV sieht über volle Bankreihen nicht zur Tür (Lehrer an der Tür, Türfenster verdeckt): Leon springt halb

@@ -67,11 +67,13 @@ class Times:
 
 def shot_times():
     tm = Times()
-    starts = [max(0.0, s["start"](tm)) for s in SH.SHOTS]
+    # nach Startzeit sortieren, nicht nach der Reihenfolge in shots.py (sonst läuft eine weiter unten
+    # definierte Einstellung bis zum Start der nächsten in der Datei und überschreibt andere Bilder)
+    st = sorted(((max(0.0, s["start"](tm)), k, s) for k, s in enumerate(SH.SHOTS)), key=lambda x: (x[0], x[1]))
     out = []
-    for k, s in enumerate(SH.SHOTS):
-        t1 = starts[k + 1] if k + 1 < len(starts) else TL["total"]
-        out.append((s, starts[k], t1))
+    for k, (a, _, s) in enumerate(st):
+        t1 = st[k + 1][0] if k + 1 < len(st) else TL["total"]
+        out.append((s, a, t1))
     return out
 
 
