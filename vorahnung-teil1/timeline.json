@@ -1,0 +1,351 @@
+{
+ "lines": [
+  {
+   "id": "v01",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 0.1,
+   "end": 4.254,
+   "dur": 4.154,
+   "sub": "Alter, guck mal runter! Das sind locker 50 Meter!",
+   "rot": [
+    "50 Meter"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "v02",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 4.404,
+   "end": 7.096,
+   "dur": 2.692,
+   "sub": "Hör auf! Mir ist eh schon schlecht.",
+   "rot": [
+    "schlecht"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "v03",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 7.296,
+   "end": 11.219,
+   "dur": 3.923,
+   "sub": "Guck mal, beim Laster da vorne ist ein Gurt locker.",
+   "rot": [
+    "Gurt locker"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "v04",
+   "who": "fahrer",
+   "kind": "zeile",
+   "start": 12.219,
+   "end": 14.373,
+   "dur": 2.154,
+   "sub": "Festhalten! Alle festhalten!",
+   "rot": [
+    "Festhalten"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "v05",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 14.973,
+   "end": 16.281,
+   "dur": 1.308,
+   "sub": "Finn! Nein! Nein!",
+   "rot": [
+    "Nein"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w01",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 18.581,
+   "end": 21.888,
+   "dur": 3.308,
+   "sub": "Finn? Alter, alles okay? Du hast geschrien.",
+   "rot": [
+    "geschrien"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w02",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 22.138,
+   "end": 25.831,
+   "dur": 3.692,
+   "sub": "Ich hab gesehen, wie wir von der Brücke stürzen.",
+   "rot": [
+    "Brücke"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w03",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 26.331,
+   "end": 29.023,
+   "dur": 2.692,
+   "sub": "Hör auf! Mir ist eh schon schlecht.",
+   "rot": [
+    "schlecht"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "r1",
+   "who": "finn",
+   "kind": "regel",
+   "start": 29.623,
+   "end": 33.238,
+   "dur": 3.615,
+   "sub": "Steig aus. Bevor die Türen zugehen.",
+   "rot": [
+    "Steig aus"
+   ],
+   "n": 1,
+   "words": null
+  },
+  {
+   "id": "w04",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 33.638,
+   "end": 37.177,
+   "dur": 3.538,
+   "sub": "Alle raus hier! Der Bus stürzt von der Brücke!",
+   "rot": [
+    "Alle raus"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w05",
+   "who": "wolff",
+   "kind": "zeile",
+   "start": 37.377,
+   "end": 39.454,
+   "dur": 2.077,
+   "sub": "Finn! Setz dich sofort hin!",
+   "rot": [
+    "sofort"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w06",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 39.654,
+   "end": 44.192,
+   "dur": 4.538,
+   "sub": "Bitte! Der Laster, der Gurt, die Brücke! Ich hab's gesehen!",
+   "rot": [
+    "Ich hab's gesehen"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w07",
+   "who": "wolff",
+   "kind": "zeile",
+   "start": 44.392,
+   "end": 48.238,
+   "dur": 3.846,
+   "sub": "Raus. Wir zwei klären das draußen. Der Rest fährt.",
+   "rot": [
+    "Raus"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w08",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 48.538,
+   "end": 51.154,
+   "dur": 2.615,
+   "sub": "Ich lass dich nicht allein, Alter.",
+   "rot": [
+    "nicht allein"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w09",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 51.354,
+   "end": 54.354,
+   "dur": 3.0,
+   "sub": "Ich komm auch mit. Mir ist eh schlecht.",
+   "rot": [],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w10",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 56.954,
+   "end": 59.569,
+   "dur": 2.615,
+   "sub": "Super. Jetzt sind wir die Idioten.",
+   "rot": [
+    "Idioten"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w11",
+   "who": "wolff",
+   "kind": "zeile",
+   "start": 61.469,
+   "end": 64.623,
+   "dur": 3.154,
+   "sub": "Was? Der Bus ist… von der Brücke gestürzt?",
+   "rot": [
+    "von der Brücke gestürzt"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "w12",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 64.923,
+   "end": 67.077,
+   "dur": 2.154,
+   "sub": "Finn… woher wusstest du das?",
+   "rot": [
+    "woher"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "r2",
+   "who": "finn",
+   "kind": "regel",
+   "start": 67.677,
+   "end": 74.908,
+   "dur": 7.231,
+   "sub": "Ihr hättet heute sterben sollen. Jetzt holt er euch. In der richtigen Reihenfolge.",
+   "rot": [
+    "sterben",
+    "Reihenfolge"
+   ],
+   "n": 2,
+   "words": null
+  },
+  {
+   "id": "w13",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 75.208,
+   "end": 77.9,
+   "dur": 2.692,
+   "sub": "Wer ist „er“? Und welche Reihenfolge?",
+   "rot": [
+    "welche Reihenfolge"
+   ],
+   "n": null,
+   "words": null
+  },
+  {
+   "id": "r3",
+   "who": "finn",
+   "kind": "regel",
+   "start": 78.5,
+   "end": 83.038,
+   "dur": 4.538,
+   "sub": "Erst Herr Wolff. Dann Lara. Dann Emil. Dann du.",
+   "rot": [
+    "Herr Wolff"
+   ],
+   "n": 3,
+   "words": null
+  },
+  {
+   "id": "w14",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 83.438,
+   "end": 85.669,
+   "dur": 2.231,
+   "sub": "Finn… was steht da? Zeig her!",
+   "rot": [
+    "Zeig her"
+   ],
+   "n": null,
+   "words": null
+  }
+ ],
+ "events": [
+  {
+   "kind": "buzz",
+   "t": 29.123,
+   "regel": 1
+  },
+  {
+   "kind": "buzz",
+   "t": 67.177,
+   "regel": 2
+  },
+  {
+   "kind": "buzz",
+   "t": 78.0,
+   "regel": 3
+  },
+  {
+   "kind": "endkarte",
+   "t": 87.069
+  },
+  {
+   "kind": "schwarz",
+   "t": 16.631,
+   "t1": 18.131
+  },
+  {
+   "kind": "countdown",
+   "t": 18.281,
+   "t1": 55.254
+  },
+  {
+   "kind": "zeitsprung",
+   "t": 59.819,
+   "t1": 61.219,
+   "text": "12 MINUTEN SPÄTER"
+  }
+ ],
+ "total": 91.069,
+ "sr": 24000,
+ "vorlaeufig": true
+}

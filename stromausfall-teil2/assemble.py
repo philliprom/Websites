@@ -403,11 +403,19 @@ CATCH = [catcher_text(t, c) for t, c in CATCHER]   # Stromausfall Teil 1: leer (
 _LN = {l["id"]: l for l in TL["lines"]}
 if "c01" in _LN:   # Text erscheint genau, wenn Noah ihn flüstert, und bleibt bis kurz nach dem zweiten Satz
     _ende = _LN["c02"]["end"] + 0.45
-    CATCH_T = [(max(0.0, _LN["c01"]["start"] - 0.08), _ende), (_LN["c02"]["start"] - 0.08, _ende)]
+    CATCH_T = [(1.45, _ende), (max(1.5, _LN["c02"]["start"] - 0.08), _ende)]   # nach der Warnung (WARN_T)
 else:
     CATCH_T = [(0.05, 2.95), (1.3, 2.95)]
 CATCH_Y = [320, 432]       # über Papas Kopf, jede Aussage in einer Zeile (88 px)
 INTRO_T = (CATCH_T[0][1] + 0.1, CATCH_T[0][1] + 2.1)   # erst nach dem Catcher
+# Teil 2, neuer Anfang: ab Bild 1 knallt „MACH NICHT AUF!“ rein (Regel 5 aus Teil 1), Alarm-Rand pulsiert rot
+WARN = catcher_text("MACH NICHT AUF!", (255, 59, 48), size=128)
+WARN_T, WARN_Y = (0.0, 1.35), 470
+_yy, _xx = np.mgrid[0:H, 0:W]
+_rr = np.sqrt(((_xx - W / 2) / (W / 2)) ** 2 + ((_yy - H / 2) / (H / 2)) ** 2)
+ALARM_RAND = Image.fromarray(np.dstack([np.full((H, W), 255, np.uint8), np.full((H, W), 28, np.uint8),
+                                        np.full((H, W), 28, np.uint8),
+                                        (np.clip((_rr - 0.55) / 0.5, 0, 1) ** 1.4 * 255).astype(np.uint8)]), "RGBA")
 INTRO_Y = 700   # unter dem Banner von Regel 7
 
 
@@ -541,6 +549,23 @@ def compose(frame, t):
     img = Image.fromarray(arr).convert("RGBA")
     if t < ENDK and set_at(t)["set"] in ("hof", "strasse", "turnhalle"):
         regen(img, t)
+    if t <= WARN_T[1] + 0.15:   # Warnung ab Bild 1: Alarm-Rand pulsiert, Text knallt rein und wackelt kurz
+        aus = 1.0 if t <= WARN_T[1] else max(0.0, 1 - (t - WARN_T[1]) / 0.15)
+        rr = ALARM_RAND.copy()
+        k_r = (0.35 + 0.45 * (0.5 + 0.5 * math.sin(2 * math.pi * 3.2 * t))) * aus
+        rr.putalpha(rr.getchannel("A").point(lambda v: int(v * k_r)))
+        img.alpha_composite(rr)
+        ov = WARN
+        sc = 1.0 + 0.35 * max(0.0, 1 - t / 0.12)
+        if sc > 1.001:
+            ov = ov.resize((int(ov.width * sc), int(ov.height * sc)), Image.BILINEAR)
+            cx = (ov.width - W) // 2
+            ov = ov.crop((cx, 0, cx + W, ov.height))
+        if aus < 1:
+            ov = ov.copy()
+            ov.putalpha(ov.getchannel("A").point(lambda v: int(v * aus)))
+        dy = int(7 * math.sin(t * 70)) if t < 0.45 else 0
+        img.alpha_composite(ov, (0, max(0, WARN_Y + dy - (ov.height - WARN.height) // 2)))
     for k, (a, b) in enumerate(CATCH_T[:len(CATCH)]):   # Catcher: Text „poppt“ rein (kurz größer), am Ende weg
         if a <= t <= b + 0.15:
             ov = CATCH[k]

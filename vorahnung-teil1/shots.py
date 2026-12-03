@@ -1,0 +1,350 @@
+"""Einstellungen für DIE VORAHNUNG · Teil 1 (Set „bus“). In der Vision steht der Bus, die Welt zieht vorbei
+(welt_bruecke fährt −y); Kurve und Absturz drehen/verschieben welt_dreh (Drehpunkt am Bus). Danach steht der Bus vor
+der Schule (welt_schule), am Ende fährt er ohne Finn, Emil, Lara und Herrn Wolff los."""
+import math
+
+from mathutils import Vector
+
+from set_bus import BODEN, EMIL, FAHRER, FINN_AUGE, LARA, LASTER_Y, SPEED, WEG as WEG_WELT
+
+SHOTS = []
+
+
+def shot(sid, set_, start):
+    def deco(fn):
+        SHOTS.append(dict(id=sid, set=set_, start=start, fn=fn))
+        return fn
+    return deco
+
+
+def heading(frm, to):
+    dx, dy = to[0] - frm[0], to[1] - frm[1]
+    return math.degrees(math.atan2(dx, -dy))
+
+
+FINN = Vector(FINN_AUGE)
+FINN_STEH = Vector((0.2, 3.1, BODEN + 1.67))           # Finn steht im Gang
+FAHRER_KOPF = Vector((FAHRER[0], FAHRER[1], BODEN + 1.4))
+WOLFF_POS = (0.05, 4.85, BODEN)
+VORN = Vector((0.0, 30.0, 2.0))
+AUSSEN = Vector((3.4, 1.2, 0.2 + 1.67))                # Finn auf dem Gehweg
+E2, L2, W2 = (2.6, 3.4, 0.2), (4.35, 3.5, 0.2), (3.55, 4.7, 0.2)
+WEG = (0.0, -60.0, -20.0)
+ROHRE = [(-0.62, 1.68), (0.0, 1.68), (0.62, 1.68), (-0.31, 2.2), (0.31, 2.2)]
+
+
+def kopf_sitz(p, dz=0.0):
+    return Vector((p[0], p[1], BODEN + 1.31 + dz))
+
+
+def kopf_steh(p, dz=0.0, h=1.67):
+    return Vector((p[0], p[1], p[2] + h + dz))
+
+
+EMIL_KOPF, LARA_KOPF = kopf_sitz(EMIL), kopf_sitz(LARA)
+LARA_BLICK = FINN + Vector((-0.35, -0.05, 0.18))       # Finn dreht sich in den Gang (sonst verdeckt die eigene Lehne)
+WOLFF_KOPF = kopf_steh(WOLFF_POS, h=1.74)
+
+
+def fahrt(c, mit_welt=True):
+    """Brücke zieht vorbei (Bus steht), Schule weg."""
+    if mit_welt:
+        c.schieb("welt_bruecke", [(c.t0, (0, -SPEED * c.t0, 0)), (c.t1, (0, -SPEED * c.t1, 0))], ease="linear")
+    c.schieb("welt_schule", [(c.t0, WEG_WELT)])
+    c.schieb("bus", [(c.t0, (0, 0, 0))])
+    c.dreh("bustuer", 2, [(c.t0, 0.0)])
+
+
+def schule(c, tuer=80.0, bus=(0, 0, 0)):
+    c.schieb("welt_dreh", [(c.t0, WEG_WELT)])            # Brücke und Laster weg
+    for k in range(5):
+        c.schieb(f"rohr_{k + 1}", [(c.t0, WEG_WELT)])
+    c.schieb("gurt", [(c.t0, WEG_WELT)])
+    c.schieb("welt_schule", [(c.t0, (0, 0, 0))])
+    if tuer is not None:
+        c.dreh("bustuer", 2, [(c.t0, tuer)])
+    if bus is not None:
+        c.schieb("bus", [(c.t0, bus)])
+
+
+def leute(c, innen=True, wolff=None):
+    e, l, f, e2, l2, w = (c.a[n] for n in ("Emil", "Lara", "Fahrer", "Emil2", "Lara2", "Wolff"))
+    for a in (e, l, e2, l2, w):
+        a.place(WEG, 0)
+    f.place((FAHRER[0], FAHRER[1], BODEN), 180)
+    f.look(c.t0, VORN, 0.01)
+    if innen:
+        e.place((EMIL[0], EMIL[1], BODEN), 180)
+        l.place((LARA[0], LARA[1], BODEN), 180)
+        e.look(c.t0, "cam", 0.01)
+        l.look(c.t0, "cam", 0.01)
+    else:
+        e2.place(E2, heading(E2, AUSSEN))
+        l2.place(L2, heading(L2, AUSSEN))
+        e2.look(c.t0, "cam", 0.01)
+        l2.look(c.t0, "cam", 0.01)
+    if wolff:
+        w.place(wolff, heading(wolff, FINN if innen else AUSSEN))
+        w.look(c.t0, "cam", 0.01)
+    return e, l, f, e2, l2, w
+
+
+def handy(c, n, pos, richtung=(0, 1)):
+    p, (dx, dy) = Vector(pos), richtung
+    c.pov.at(c.t0, pos=p + Vector((0, 0, -0.04)), target=p + Vector((0.55 * dx, 0.55 * dy, -0.95)), dur=0.01, lens=22)
+    c.pov.at(c.t0 + 0.2, target=p + Vector((0.6 * dx, 0.6 * dy, -0.9)), dur=1.5)
+    c.phone(f"r{n}", raise_at=c.t0, lower_at=c.t1 - 0.25)
+    c.pov.shake = 0.6
+
+
+# ---------------------------------------------------------------- Vision: Bus auf der Brücke
+@shot("01_runter", "bus", lambda c: 0.0)
+def s01(c):
+    fahrt(c)
+    e, l, f, *_ = leute(c)
+    e.bend(c.t0, (10, -25), 0.01)                        # lehnt sich zum Fenster rüber
+    e.look(c.t0, FINN + Vector((2.0, 1.0, -2.0)), 0.01)
+    e.say(c.S("v01"), c.env("v01"))
+    e.look(c.S("v01") + 1.0, "cam", 0.3)
+    c.pov.at(c.t0, pos=FINN, target=FINN + Vector((3.0, 1.6, -2.4)), dur=0.01, lens=18)   # übers Geländer in die Tiefe
+    c.pov.at(c.S("v01") + 1.1, target=EMIL_KOPF + Vector((0.05, 0.05, -0.05)), dur=0.45, lens=18)
+    c.pov.shake = 0.7
+    c.phone(None)
+
+
+@shot("02_lara", "bus", lambda c: c.S("v02") - 0.25)
+def s02(c):
+    fahrt(c)
+    e, l, f, *_ = leute(c)
+    l.brow(c.t0, "sorge", 0.01)
+    l.say(c.S("v02"), c.env("v02"))
+    c.pov.at(c.t0, pos=LARA_BLICK, target=LARA_KOPF + Vector((0.05, 0.0, -0.05)), dur=0.01, lens=20)
+    c.pov.shake = 0.6
+    c.phone(None)
+
+
+@shot("03_laster", "bus", lambda c: c.S("v03") - 0.25)
+def s03(c):
+    fahrt(c)
+    e, l, f, *_ = leute(c)
+    e.say(c.S("v03"), c.env("v03"))
+    e.arm(c.S("v03") + 0.2, "r", "zeigen", 0.3)
+    e.look(c.S("v03"), Vector((0.0, LASTER_Y - 3.0, 2.0)), 0.3)
+    c.pov.at(c.t0, pos=FINN, target=EMIL_KOPF + Vector((0.05, 0.05, -0.05)), dur=0.01, lens=20)
+    c.pov.at(c.t0 + 0.35, target=Vector((0.0, LASTER_Y - 3.0, 2.0)), dur=0.5, lens=30)
+    c.pov.at(c.S("v03") + 1.0, target=Vector((0.0, LASTER_Y - 2.2, 2.35)), dur=0.9, lens=60)   # der lose Gurt
+    c.pov.shake = 0.45
+    c.phone(None)
+
+
+@shot("04_crash", "bus", lambda c: c.E("v03") + 0.5)
+def s04(c):
+    t0, ts = c.t0, c.t0 + 0.15                          # Gurt reißt
+    tk = c.S("v05") - 0.25                              # Bus bricht nach rechts aus
+    ta = tk + 0.9                                       # Geländer
+    tf = ta + 0.25                                      # Absturz
+    fahrt(c, mit_welt=False)
+    c.schieb("welt_bruecke", [(t0, (0, -SPEED * t0, 0)), (c.t1, (0, -SPEED * c.t1, 0))], ease="linear")
+    c.dreh("welt_dreh", 2, [(t0, 0.0), (tk, 0.0), (ta, 14.0)], ease="in")
+    c.dreh("welt_dreh", 0, [(t0, 0.0), (tf, 0.0), (tf + 1.3, 30.0)], ease="in")
+    c.schieb("welt_dreh", [(t0, (0, 0, 0)), (tk, (0, 0, 0)), (ta, (-2.8, 0, 0)), (tf, (-3.6, 0, 0)),
+                           (tf + 1.3, (-5.0, 0, 20.0))], ease="in")
+    yg = LASTER_Y - 2.2
+    c.schieb("gurt", [(t0, (0, yg, 2.5)), (ts, (0, yg, 2.5)), (ts + 0.2, (2.0, yg - 1.0, 4.0)), (ts + 0.7, (4.5, yg - 9.0, 0.6))],
+             ease="linear")
+    c.dreh("gurt", 1, [(ts, 0.0), (ts + 0.7, 260.0)], ease="linear")
+    for k, (x, z) in enumerate(ROHRE):
+        y0 = LASTER_Y - 0.6
+        tr = ts + 0.1 + 0.12 * k + (0.0 if z > 2 else 0.2)
+        c.schieb(f"rohr_{k + 1}", [(t0, (x, y0, z)), (tr, (x, y0, z)), (tr + 0.35, (x * 1.6, y0 - 6.0, 0.3)),
+                                   (tr + 1.3, (x * 2.4 + 0.3 * k, y0 - 26.0, 0.3))], ease="linear")
+    e, l, f, *_ = leute(c)
+    f.brow(c.t0, "schreck", 0.01)
+    f.say(c.S("v04"), c.env("v04"))
+    f.look(c.S("v04") - 0.1, "cam", 0.2)
+    e.brow(ts + 0.3, "schreck", 0.2)
+    e.look(ts + 0.3, Vector((0.3, 12.0, 0.8)), 0.2)
+    e.bend(tk, (-12, 20), 0.35)
+    l.brow(c.S("v05") - 0.3, "schreck", 0.2)
+    l.say(c.S("v05"), c.env("v05"))
+    c.pov.at(t0, pos=FINN, target=Vector((0.0, LASTER_Y - 2.6, 2.2)), dur=0.01, lens=45)
+    c.pov.at(ts + 0.3, target=Vector((0.3, 12.0, 0.9)), dur=0.45, lens=24)          # Rohre rollen auf uns zu
+    c.pov.at(c.S("v04") - 0.15, target=FAHRER_KOPF + Vector((0.1, 0.3, 0.0)), dur=0.3, lens=20)
+    c.pov.at(tk, target=Vector((1.8, 14.0, 1.4)), dur=0.5, lens=18)                 # das Geländer kommt
+    c.pov.at(tf, target=FINN + Vector((2.0, 1.6, -2.3)), dur=0.6, lens=18)          # aus dem Fenster: der Fluss
+    c.pov.tilt(tk + 0.2, 10, 0.5)
+    c.pov.tilt(tf, 34, 0.9)
+    c.pov.shake = 1.5
+    c.phone(None)
+
+
+# ---------------------------------------------------------------- Wirklichkeit: der Bus steht noch vor der Schule
+@shot("05_aufwachen", "bus", lambda c: c.S("w01") - 0.45)
+def s05(c):
+    schule(c)
+    e, l, f, *_ = leute(c)
+    e.brow(c.t0, "sorge", 0.01)
+    e.say(c.S("w01"), c.env("w01"))
+    c.pov.at(c.t0, pos=FINN + Vector((0, 0, -0.1)), target=EMIL_KOPF + Vector((0.1, 0.5, 0.4)), dur=0.01, lens=18)
+    c.pov.at(c.t0 + 0.1, pos=FINN, target=EMIL_KOPF + Vector((0.05, 0.05, -0.05)), dur=0.5, lens=18)
+    c.pov.tilt(c.t0, 9, 0.01)
+    c.pov.tilt(c.t0 + 0.1, 0, 0.5)
+    c.pov.shake = 0.9
+    c.phone(None)
+
+
+@shot("06_gesehen", "bus", lambda c: c.S("w02") - 0.2)
+def s06(c):
+    schule(c)
+    e, l, f, *_ = leute(c)
+    e.brow(c.t0, "skeptisch", 0.01)
+    c.pov.at(c.t0, pos=FINN, target=EMIL_KOPF + Vector((0.05, 0.05, -0.05)), dur=0.01, lens=18)
+    c.pov.at(c.S("w02") + 0.5, target=Vector((7.0, 7.0, 2.6)), dur=0.6, lens=20)    # raus: die Schule, alles ruhig
+    c.pov.shake = 0.6
+    c.phone(None)
+
+
+@shot("07_dejavu", "bus", lambda c: c.S("w03") - 0.2)
+def s07(c):
+    schule(c)
+    e, l, f, *_ = leute(c)
+    l.brow(c.t0, "sorge", 0.01)
+    l.say(c.S("w03"), c.env("w03"))
+    c.pov.at(c.t0, pos=LARA_BLICK, target=LARA_KOPF + Vector((0.05, 0.0, -0.05)), dur=0.01, lens=20)
+    c.pov.at(c.t0 + 0.1, target=LARA_KOPF + Vector((0.04, 0.0, -0.04)), dur=c.t1 - c.t0, lens=32)   # langsam ran
+    c.pov.shake = 0.4
+    c.phone(None)
+
+
+@shot("08_regel1", "bus", lambda c: c.buzz(1) - 0.1)
+def s08(c):
+    schule(c)
+    leute(c)
+    handy(c, 1, FINN)
+
+
+@shot("09_aufstehen", "bus", lambda c: c.S("w04") - 0.3)
+def s09(c):
+    schule(c)
+    e, l, f, e2, l2, w = leute(c, wolff=WOLFF_POS)
+    e.brow(c.t0, "schreck", 0.01)
+    w.brow(c.S("w05") - 0.2, "boese", 0.2)
+    w.say(c.S("w05"), c.env("w05"))
+    c.pov.at(c.t0, pos=FINN, target=Vector((0.0, -2.0, 2.3)), dur=0.01, lens=20)
+    c.pov.at(c.t0 + 0.1, pos=FINN_STEH, target=Vector((0.0, -4.0, 2.3)), dur=0.45, lens=20)   # steht auf, nach hinten
+    c.pov.at(c.S("w05") - 0.25, target=WOLFF_KOPF + Vector((0, 0, -0.05)), dur=0.35, lens=22)
+    c.pov.shake = 0.9
+    c.phone(None)
+
+
+@shot("10_wolff", "bus", lambda c: c.S("w06") - 0.2)
+def s10(c):
+    schule(c)
+    e, l, f, e2, l2, w = leute(c, wolff=WOLFF_POS)
+    w.brow(c.t0, "boese", 0.01)
+    w.say(c.S("w07"), c.env("w07"))
+    w.arm(c.S("w07") + 0.1, "r", "zeigen", 0.3)
+    c.pov.at(c.t0, pos=FINN_STEH, target=WOLFF_KOPF + Vector((0, 0, -0.05)), dur=0.01, lens=24)
+    c.pov.shake = 0.6
+    c.phone(None)
+
+
+@shot("11_mitkommen", "bus", lambda c: c.S("w08") - 0.2)
+def s11(c):
+    schule(c)
+    e, l, f, e2, l2, w = leute(c, wolff=WOLFF_POS)
+    e.say(c.S("w08"), c.env("w08"))
+    l.say(c.S("w09"), c.env("w09"))
+    c.pov.at(c.t0, pos=FINN_STEH, target=EMIL_KOPF + Vector((0, 0, -0.05)), dur=0.01, lens=22)
+    c.pov.at(c.S("w09") - 0.25, target=LARA_KOPF + Vector((0, 0, -0.05)), dur=0.35, lens=22)
+    c.pov.shake = 0.5
+    c.phone(None)
+
+
+# ---------------------------------------------------------------- draußen: der Bus fährt ohne sie
+@shot("12_abfahrt", "bus", lambda c: c.S("w10") - 2.6)
+def s12(c):
+    schule(c, tuer=None, bus=None)
+    tz, tab = c.t0 + 0.9, c.t0 + 1.3                    # Tür zu (timeline.py: countdown endet), Bus fährt los
+    c.dreh("bustuer", 2, [(c.t0, 80.0), (c.t0 + 0.3, 80.0), (tz, 0.0)])
+    c.schieb("bus", [(c.t0, (0, 0, 0)), (tab, (0, 0, 0)), (c.t1, (0, 34.0, 0))], ease="in")
+    e, l, f, e2, l2, w = leute(c, innen=False, wolff=W2)
+    f.move(tab, c.t1, (FAHRER[0], FAHRER[1] + 34.0, BODEN), walk=False)
+    for a in (e2, l2, w):
+        a.look(c.t0, Vector((0.5, 8.0, 2.0)), 0.01)
+    e2.look(c.S("w10") - 0.1, "cam", 0.3)
+    e2.say(c.S("w10"), c.env("w10"))
+    c.pov.at(c.t0, pos=AUSSEN, target=Vector((1.1, 5.0, 1.7)), dur=0.01, lens=20)
+    c.pov.at(tab + 0.3, target=Vector((0.6, 22.0, 2.0)), dur=1.2, lens=22)
+    c.pov.at(c.S("w10") - 0.1, target=kopf_steh(E2, -0.05), dur=0.4, lens=24)
+    c.pov.shake = 0.5
+    c.phone(None)
+
+
+@shot("13_spaeter", "bus", lambda c: c.E("w10") + 0.2)
+def s13(c):
+    schule(c, tuer=0.0, bus=WEG_WELT)
+    e, l, f, e2, l2, w = leute(c, innen=False, wolff=W2)
+    f.place(WEG, 0)
+    w.arm(c.t0, "r", "liste", 0.01)
+    c.phone_prop = "Wolff"
+    w.look(c.t0, Vector((0.0, 20.0, 1.8)), 0.01)
+    w.say(c.S("w11"), c.env("w11"))
+    w.brow(c.S("w11") + 0.3, "schreck", 0.3)
+    w.look(c.S("w11") + 0.8, "cam", 0.3)
+    c.pov.at(c.t0, pos=AUSSEN, target=kopf_steh(W2, -0.05, h=1.74), dur=0.01, lens=34)
+    c.pov.shake = 0.5
+    c.phone(None)
+
+
+@shot("14_woher", "bus", lambda c: c.S("w12") - 0.2)
+def s14(c):
+    schule(c, tuer=0.0, bus=WEG_WELT)
+    e, l, f, e2, l2, w = leute(c, innen=False, wolff=W2)
+    f.place(WEG, 0)
+    l2.brow(c.t0, "schreck", 0.01)
+    l2.say(c.S("w12"), c.env("w12"))
+    c.pov.at(c.t0, pos=AUSSEN, target=kopf_steh(L2, -0.05), dur=0.01, lens=26)
+    c.pov.shake = 0.45
+    c.phone(None)
+
+
+@shot("15_regel2", "bus", lambda c: c.buzz(2) - 0.1)
+def s15(c):
+    schule(c, tuer=0.0, bus=WEG_WELT)
+    leute(c, innen=False, wolff=W2)[2].place(WEG, 0)
+    handy(c, 2, AUSSEN)
+
+
+@shot("16_emil", "bus", lambda c: c.S("w13") - 0.2)
+def s16(c):
+    schule(c, tuer=0.0, bus=WEG_WELT)
+    e, l, f, e2, l2, w = leute(c, innen=False, wolff=W2)
+    f.place(WEG, 0)
+    e2.brow(c.t0, "schreck", 0.01)
+    e2.say(c.S("w13"), c.env("w13"))
+    c.pov.at(c.t0, pos=AUSSEN, target=kopf_steh(E2, -0.05), dur=0.01, lens=26)
+    c.pov.shake = 0.45
+    c.phone(None)
+
+
+@shot("17_regel3", "bus", lambda c: c.buzz(3) - 0.1)
+def s17(c):
+    schule(c, tuer=0.0, bus=WEG_WELT)
+    leute(c, innen=False, wolff=W2)[2].place(WEG, 0)
+    handy(c, 3, AUSSEN)
+
+
+@shot("18_ende", "bus", lambda c: c.S("w14") - 0.3)
+def s18(c):
+    schule(c, tuer=0.0, bus=WEG_WELT)
+    e, l, f, e2, l2, w = leute(c, innen=False, wolff=W2)
+    f.place(WEG, 0)
+    l2.brow(c.t0, "sorge", 0.01)
+    l2.move(c.t0 + 0.1, c.t0 + 0.8, (3.9, 2.4, 0.2), walk=True, rot=heading((3.9, 2.4), AUSSEN))
+    l2.arm(c.S("w14") + 0.3, "r", "zeigen", 0.3)
+    l2.say(c.S("w14"), c.env("w14"))
+    c.pov.at(c.t0, pos=AUSSEN, target=kopf_steh(L2, -0.05), dur=0.01, lens=24)
+    c.pov.at(c.t0 + 0.8, target=kopf_steh((3.9, 2.4, 0.2), -0.1), dur=0.6, lens=20)
+    c.pov.shake = 0.4
+    c.phone(None)
