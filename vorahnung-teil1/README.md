@@ -37,6 +37,22 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
 | `sound.py` | echte CC0-Geräusche (Reisebus, Reifen + Aufprall, Crash, Rohr, Martinshörner, Wusch; `assets/sfx/QUELLEN.md`) |
 | `story.py` | Stimmen: Finn = Leon, Emil = Ben, Lara = Lina, Herr Wolff = Kramer, Fahrer (Referenzen in `tts_cache/refs/`) |
 
+## 4. Fassung (Rückmeldung: „Stimmen emotionslos“, „sieht billo aus“, „Riss wie ein Einschussloch“)
+
+- **Stimmen:** Die alten Takes waren Klone neutraler Referenzen. `voices_emo.py` erzeugt für die 7 dramatischsten Zeilen
+  (Emil v03, Fahrer v04, Lara v05, Finn w04/w06, Wolff w05/w11) je 6 VoiceDesign-Entwürfe aus der ursprünglichen
+  Figurenbeschreibung + starker Emotion. Auswahl: Text exakt (Whisper), Sprecher nah an der Referenz, dann die
+  angestrengteste Variante (Spektral-Neigung). Fahrer v04 von Hand (e2, 252 Hz, alle Entwürfe lagen über der 230-Hz-Grenze).
+  Alte Takes: `tts_cache/alt/`.
+- **Details** (`details_bus.py`, vor allem für die ersten Sekunden): Schrägseil-Pylone mit Seilfächern, Leitplanke,
+  dichteres Geländer in 6-m-Abschnitten (bricht an der Absturzstelle auf), Schaum/Wellen/Kielwasser, Wolken, Hügel,
+  Stadt mit Kirche; Bus außen (Spiegel, Klima, Wischer, Zielanzeige, Schriftzug „KLASSENFAHRT“, „Reisen Brandt“),
+  innen (Gepäckablagen mit Taschen, Lichtleisten, Monitor, Innenspiegel, Sonnenblenden, Armaturen, Nothammer, Teppich).
+  Crash: 28 Funken (Bus schrammt ab dem ersten Bild an der Leitplanke), 18 Glassplitter, 12 Geländerteile (Wurfparabeln).
+- **Look:** Höhlen-Schattierung (Workbench-Cavity) im Bus-Set; der Haken (0–2,64 s) in voller Auflösung mit 8×AA,
+  im Schnitt Bewegungsunschärfe, mehr Kontrast und Sättigung.
+- **Riss:** über den ganzen Bildschirm (Spinnennetz, Äste bis über die Ränder, Splitterkern, Glasschleier).
+
 ## Prüfung
 
 - 1080×1920, 85,9 s, −14,4 LUFS, Spitze −1,9 dBFS (3. Fassung: Crash-Vorschau ab Sekunde 0 + Text-Haken);
