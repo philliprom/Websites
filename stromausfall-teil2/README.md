@@ -9,11 +9,12 @@ unterscheiden (Technik wie beim Feueralarm-Finale):
 
 Geplant als **vorletzte Folge**: Teil 3 wird das Finale der Staffel (kürzere Staffel, danach neue Serie).
 
-## Geschichte (70 s inkl. Vorspann und Endkarte)
+## Geschichte (68,4 s inkl. Endkarte)
 
-0. **Vorspann (1,9 s, `teaser.py`)**: der gruseligste Moment vorweg – das Ding mit Mos Gesicht und weißen Augen
-   („Danke fürs Reinlassen, Leon.“ bzw. „Schade, Leon.“). Grund: Bei Teil 1 sprangen laut TikTok-Analyse die meisten bei
-   0:01 ab (Ø 30,6 s gesehen, 7 % ganz).
+0. **Alarm-Anfang (ab Bild 1)**: groß und rot „MACH NICHT AUF!“ (Regel 5 aus Teil 1) mit pulsierendem roten Alarm-Rand,
+   0–1,35 s, danach „Mo steht vor der Tür. / Wer ist dann da drin?“. Ersetzt den ersten Versuch (Vorspann mit den weißen
+   Augen, `teaser.py`, nicht mehr benutzt) – der wirkte laut Rückmeldung komisch. Grund für beides: Bei Teil 1 sprangen
+   laut TikTok-Analyse die meisten bei 0:01 ab (Ø 30,6 s gesehen, 7 % ganz).
 1. **Einstieg**: Blitz, Mos Gesicht hämmert ans Türfenster („Leon! Mach endlich auf!“) – gleichzeitig ruft es aus dem
    Nebenraum hinter dem Pult („Leon… ich bin hier drin…“). Groß oben: „Mo steht vor der Tür. / Wer ist dann da drin?“.
    Sophie: „Wenn Mo da draußen ist… wer ist dann da drin?!“ Pille „TEIL 2 · Ihr habt gewählt: …“.
@@ -41,8 +42,8 @@ Geplant als **vorletzte Folge**: Teil 3 wird das Finale der Staffel (kürzere St
 
 ## Prüfung
 
-- beide Fassungen 1080×1920, 70,2 / 70,3 s, −14,7 LUFS, Spitze −1,9 / −2,1 dBFS
-- Aussprache im fertigen Video (vor dem Vorspann): je 19/20 wörtlich; Regel 8 klingt eher „einer von euch zwei“
+- beide Fassungen 1080×1920, 68,4 s, −14,7 / −14,6 LUFS, Spitze −2,0 / −1,9 dBFS
+- Aussprache im fertigen Video: je 19/20 wörtlich; Regel 8 klingt eher „einer von euch zwei“
 - Stimme überall ≥ 15,4 dB über dem Hintergrund
 - Stimmen: drei Figuren aus Teil 1 (Referenzen gleich), Tonhöhe je Figur ohne Ausreißer (Sophies „Hörst du das?“ getauscht)
 
