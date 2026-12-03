@@ -39,7 +39,9 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
 
 ## Prüfung
 
-- 1080×1920, 86,9 s, −15,0 LUFS, Spitze −1,4 dBFS (Fassung mit neuem Unfall)
+- 1080×1920, 85,9 s, −14,4 LUFS, Spitze −1,9 dBFS (3. Fassung: Crash-Vorschau ab Sekunde 0 + Text-Haken);
+  Aussprache 20/21 exakt (r3 nur Schreibweise „3“/„Wolf“). `assemble.py` allein ergibt hier −15,9 LUFS, danach
+  +2 dB mit 4× überabgetastetem Begrenzer (`aresample=192000,volume=2dB,alimiter=limit=0.75,aresample=48000`).
 - Aussprache im fertigen Video: 22/22 richtig (20 wörtlich; „50“ statt „fünfzig“, „Wolf“ statt „Wolff“ sind nur
   Schreibweisen)
 - Stimme überall ≥ 15,6 dB über dem Hintergrund; Tonhöhe je Figur geprüft (Emils „Gurt locker“ gegen eine Aufnahme in
