@@ -15,7 +15,7 @@ W, H = 1080, 1920
 sys.path.insert(0, HERE)
 from story import PART  # noqa: E402
 
-SCHLAGZEILE = [("IHR SEID 24.", False), ("HIER SITZEN 25.", True)]
+SCHLAGZEILE = [("DU SIEHST DEN UNFALL", False), ("BEVOR ER PASSIERT.", True)]
 
 
 def font(sz):
@@ -45,7 +45,7 @@ def main():
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade)
     d = ImageDraw.Draw(img)
     # Pille oben
-    t = "POV: STROMAUSFALL"
+    t = "POV: VORAHNUNG"
     f = font(60)
     w = d.textlength(t, font=f)
     d.rounded_rectangle(((W - w) / 2 - 40, 250, (W + w) / 2 + 40, 342), 46, fill=(255, 204, 0))
