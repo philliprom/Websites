@@ -11,3 +11,32 @@
 {"id": "w04", "j": 1, "dur": 3.68, "f0": 431, "wer": 0.11, "hyp": "Alle raus hier! Der Bus stürzt an der Brücke!", "sec": 26.0}
 {"id": "w05", "j": 1, "dur": 2.56, "f0": 288, "wer": 0.0, "hyp": "Finn, setz dich sofort hin!", "sec": 18.6}
 {"id": "w06", "j": 1, "dur": 5.68, "f0": 394, "wer": 0.0, "hyp": "Bitte! Der Laster! Der Gurt! Die Brücke! Ich hab's gesehen!", "sec": 39.5}
+{"id": "w11", "j": 1, "dur": 4.48, "f0": 213, "wer": 0.0, "hyp": "Was? Der Bus ist von der Brücke gestürzt?", "sec": 30.3}
+{"id": "v03", "j": 2, "dur": 2.56, "f0": 319, "wer": 0.0, "hyp": "Guck mal, beim Laster da vorne ist ein Gurt locker!", "sec": 19.1}
+{"id": "v04", "j": 2, "dur": 3.36, "f0": 252, "wer": 0.0, "hyp": "FESTHALTEN! ALLE FESTHALTEN!", "sec": 23.9}
+{"id": "v05", "j": 2, "dur": 3.2, "f0": 400, "wer": 0.0, "hyp": "Finn! Nein! Nein!", "sec": 21.9}
+{"id": "w04", "j": 2, "dur": 3.2, "f0": 362, "wer": 0.0, "hyp": "Alle raus hier! Der Bus stürzt von der Brücke!", "sec": 21.3}
+{"id": "w05", "j": 2, "dur": 2.48, "f0": 362, "wer": 0.0, "hyp": "Finn! Setz dich sofort hin!", "sec": 18.3}
+{"id": "w06", "j": 2, "dur": 5.92, "f0": 247, "wer": 0.0, "hyp": "Bitte! Der Laster, der Gurt, die Brücke! Ich hab's gesehen!", "sec": 36.1}
+{"id": "w11", "j": 2, "dur": 4.48, "f0": 275, "wer": 0.0, "hyp": "Was? Der Bus ist von der Brücke gestürzt?", "sec": 26.9}
+{"id": "v03", "j": 3, "dur": 2.8, "f0": 249, "wer": 0.0, "hyp": "Guck mal, beim Laster da vorne ist ein Gurt locker!", "sec": 19.7}
+{"id": "v04", "j": 3, "dur": 3.04, "f0": 335, "wer": 0.0, "hyp": "Festhalten! Alle festhalten!", "sec": 20.6}
+{"id": "v05", "j": 3, "dur": 2.48, "f0": 322, "wer": 0.33, "hyp": "Fynn! Nein! Nein!", "sec": 17.0}
+{"id": "w04", "j": 3, "dur": 3.76, "f0": 387, "wer": 0.0, "hyp": "Alle raus hier, der Bus stürzt von der Brücke!", "sec": 24.8}
+{"id": "w05", "j": 3, "dur": 2.72, "f0": 378, "wer": 0.0, "hyp": "Finn, setz dich sofort hin!", "sec": 18.5}
+{"id": "w06", "j": 3, "dur": 6.8, "f0": 309, "wer": 0.0, "hyp": "Bitte! Der Laster, der Gurt, die Brücke! Ich hab's gesehen!", "sec": 40.0}
+{"id": "w11", "j": 3, "dur": 5.52, "f0": 172, "wer": 0.0, "hyp": "Was? Der Bus ist von der Brücke gestürzt?", "sec": 33.1}
+{"id": "v03", "j": 4, "dur": 3.2, "f0": 369, "wer": 0.0, "hyp": "Guck mal, beim Laster da vorne ist ein Gurt locker!", "sec": 20.9}
+{"id": "v04", "j": 4, "dur": 3.92, "f0": 283, "wer": 0.0, "hyp": "Festhalten! Alle festhalten!", "sec": 26.9}
+{"id": "v05", "j": 4, "dur": 3.6, "f0": 428, "wer": 0.67, "hyp": "Halt! Nein! Nein! Nein!", "sec": 24.5}
+{"id": "w04", "j": 4, "dur": 3.52, "f0": 399, "wer": 0.0, "hyp": "Alle raus hier! Der Bus stürzt von der Brücke!", "sec": 23.7}
+{"id": "w05", "j": 4, "dur": 2.16, "f0": 309, "wer": 0.0, "hyp": "Finn! Setz dich sofort hin!", "sec": 16.1}
+{"id": "w06", "j": 4, "dur": 9.76, "f0": 419, "wer": 0.0, "hyp": "Bitte, der Laster, der Gurt, die Brücke, ich hab's gesehen!", "sec": 62.4}
+{"id": "w11", "j": 4, "dur": 6.88, "f0": 209, "wer": 0.0, "hyp": "Was? Der Bus ist von der Brücke gestürzt?", "sec": 47.7}
+{"id": "v03", "j": 5, "dur": 2.64, "f0": 378, "wer": 0.2, "hyp": "Guck mal, beim Laster da vorne ist ein Good Looker!", "sec": 21.0}
+{"id": "v04", "j": 5, "dur": 3.36, "f0": 330, "wer": 0.33, "hyp": "FESTHALTEN! ALE FESTHALTEN!", "sec": 23.3}
+{"id": "v05", "j": 5, "dur": 2.88, "f0": 306, "wer": 0.0, "hyp": "Finn? Nein! Nein!", "sec": 20.5}
+{"id": "w04", "j": 5, "dur": 4.4, "f0": 300, "wer": 0.0, "hyp": "Alle raus hier! Der Bus stürzt von der Brücke!", "sec": 29.5}
+{"id": "w05", "j": 5, "dur": 2.32, "f0": 208, "wer": 0.0, "hyp": "Finn! Setz dich sofort hin!", "sec": 16.3}
+{"id": "w06", "j": 5, "dur": 6.24, "f0": 390, "wer": 0.0, "hyp": "Bitte! Der Laster! Der Gurt! Die Brücke! Ich hab's gesehen!", "sec": 43.0}
+{"id": "w11", "j": 5, "dur": 3.12, "f0": 173, "wer": 0.0, "hyp": "Was? Der Bus ist von der Brücke gestürzt?", "sec": 23.4}
