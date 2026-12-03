@@ -262,9 +262,9 @@ def s04d(c):
 def s04e(c):
     fahrt(c, mit_welt=False)
     c.schieb("welt_bruecke", [(c.t0, (0, -SPEED * c.t0, 0)), (c.t1, (0, -SPEED * c.t1, 0))], ease="linear")
-    c.dreh("welt_dreh", 2, [(c.t0, 20.0), (c.t1, 28.0)], ease="linear")
-    c.dreh("welt_dreh", 0, [(c.t0, 14.0), (c.t1, 42.0)], ease="in")             # Nase nach unten: die Welt kippt hoch
-    c.schieb("welt_dreh", [(c.t0, (-3.5, 0, 1.5)), (c.t1, (-6.0, 0, 26.0))], ease="in")
+    c.dreh("welt_dreh", 2, [(c.t0, 20.0), (c.t1, 26.0)], ease="linear")
+    c.dreh("welt_dreh", 0, [(c.t0, 18.0), (c.t1, 62.0)], ease="in")             # Nase nach unten: die Welt kippt hoch
+    c.schieb("welt_dreh", [(c.t0, (-3.5, 0, 2.0)), (c.t1, (-6.0, 6.0, 49.0))], ease="in")   # immer schneller: der Fluss kommt
     crash_rohre(c, None if False else crash_zeiten(c), weg_ab=c.t0)
     for k in range(10):
         c.schieb(f"splitter_{k + 1}", [(c.t0, WEG_WELT)])
@@ -273,10 +273,11 @@ def s04e(c):
     e.bend(c.t0, (-15, 30), 0.2)
     l.brow(c.t0, "schreck", 0.01)
     l.say(c.S("v05"), c.env("v05"))
-    c.pov.at(c.t0, pos=FINN, target=FINN + Vector((0.6, 3.0, -2.4)), dur=0.01, lens=18)   # durch die Scheibe: der Fluss
-    c.pov.tilt(c.t0, 40, 0.01)
-    c.pov.tilt(c.t0 + 0.05, 68, c.t1 - c.t0)
-    c.pov.shake = 1.8
+    c.pov.at(c.t0, pos=FINN, target=FINN + Vector((-0.4, 3.0, -1.2)), dur=0.01, lens=18)   # durch die Frontscheibe nach unten
+    c.pov.at(c.t0 + 0.1, target=FINN + Vector((-0.5, 3.0, -2.0)), dur=c.t1 - c.t0, lens=16)
+    c.pov.tilt(c.t0, 22, 0.01)
+    c.pov.tilt(c.t0 + 0.05, 38, c.t1 - c.t0)
+    c.pov.shake = 2.0
     c.phone(None)
 
 
