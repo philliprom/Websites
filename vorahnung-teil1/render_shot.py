@@ -278,8 +278,9 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
         frames = sorted(set([f0, (f0 + f1) // 2, f1]))
     if only is not None:
         frames = [int(round(only * FPS)) + 1]
+    zeit = getattr(c, "zeit", None) or (lambda x: x)      # Zeitlupe (zeitlupe.py): Bildzeit -> Animationszeit
     for f in frames:
-        t = (f - 1) / FPS
+        t = zeit((f - 1) / FPS)
         c.pov.pose_at(t)
         c.pov.keys(f)
         cp = cam.location.copy()

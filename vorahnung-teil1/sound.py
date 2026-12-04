@@ -14,6 +14,7 @@ import soundfile as sf
 from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
 
 from story import LINES
+import zeitlupe as ZL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "build")
@@ -402,11 +403,39 @@ put(fx, thump(60, 0.5, 1.4), T_RISS, 1, 0.0)
 setze("unfall", T_AUFPRALL, 1.0, 0.25, hall=0.05, ausrichten=True)                         # Reifen + Geländer
 setze("crash", T_AUFPRALL + 0.05, 0.75, 0.35, hall=0.05, ausrichten=True)
 setze("woosh", T_FALL, 1.0, 0.0, hall=0.0)
-# Vorschau (Sekunde 0): Reifen quietschen schon, Aufprall bei 0,45 s, Lara schreit, Fall; weißer Blitz, Schnitt in die Vision
-setze("unfall", 0.45, 1.0, 0.25, hall=0.05, ausrichten=True)
-setze("crash", 0.5, 0.8, 0.35, hall=0.05, ausrichten=True)
-setze("woosh", 0.95, 1.0, 0.0, hall=0.0)
-put(fx, wusch(1.4, 1.0), 1.05, 1, 0.0)
+# Vorschau (Sekunde 0) mit Zeitlupe (zeitlupe.py): Schrammen in Echtzeit (Reifen, Metall schleift), ab 0,3 s bremst die
+# Zeit ab (Abwärts-Wusch), Durchbruch durchs Geländer in Zeitlupe (Aufprall 2,5-fach gedehnt und tiefer, mit Hall), dann
+# reißt die Zeit wieder an (Aufwärts-Wusch) und der Bus stürzt; weißer Blitz, Schnitt in die Vision. Lara schreit.
+H_AUF, H_FALL = ZL.ausgabe(0.45), ZL.ausgabe(0.9)               # Ausgabezeiten von Aufprall und Kippen über die Kante
+_u = probe("unfall", peak_db=-3.0)
+if _u is not None:                                               # nur das Quietschen vor dem Aufprall, blendet mit der Zeitlupe aus
+    _i = int(np.argmax(np.abs(_u[:int(3 * SR)])))
+    _u = _u[:_i]
+    _u *= np.clip((0.40 - (H_AUF - (len(_u) - np.arange(len(_u))) / SR)) / 0.12, 0, 1)
+    put(fx, reverb(_u, "klasse", 0.05), H_AUF - len(_u) / SR, 0.6, 0.25)
+_m = int(0.45 * SR)                                              # Metall schleift an der Leitplanke (Funken)
+_r = np.random.RandomState(7)
+_s = bp(_r.randn(_m), 1800, 6500) * (0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 11 * np.arange(_m) / SR)))
+put(fx, _s * np.clip((0.42 - np.arange(_m) / SR) / 0.12, 0, 1) * 0.10, 0.0, 1, 0.35)
+
+
+def zeitlupe_ton(name, at, gain, pan, hall=0.25):
+    """Aufnahme 2,5-fach gedehnt (wie 0,4-fache Zeitlupe, entsprechend tiefer), lautester Moment auf at."""
+    w = probe(name, peak_db=-3.0)
+    if w is None:
+        return
+    w = resample_poly(w, 5, 2)
+    i = int(np.argmax(np.abs(w[:int(8 * SR)])))
+    put(fx, reverb(w, "hall", hall), at - i / SR, gain, pan)
+
+
+zeitlupe_ton("crash", H_AUF, 1.0, 0.3)
+zeitlupe_ton("unfall", H_AUF + 0.04, 0.6, 0.2)
+put(fx, thump(45, 1.4, 1.6), H_AUF, 1, 0.0)
+put(fx, riser(0.3, 0.5)[::-1], 0.28, 1, 0.0)                    # Zeit bremst ab
+put(fx, riser(0.3, 0.6), H_FALL - 0.3, 1, 0.0)                  # Zeit reißt wieder an
+setze("woosh", H_FALL + 0.05, 1.0, 0.0, hall=0.0)
+put(fx, wusch(1.0, 1.0), H_FALL + 0.1, 1, 0.0)
 _v5, _sr5 = sf.read(os.path.join(HERE, "tts_cache", "trim", "v05.wav"), dtype="float32")
 _v5 = resample_poly(_v5, SR, _sr5).astype(np.float64)
 put(fx, reverb(_v5 * 10 ** ((-21.0 - rms_db(_v5)) / 20), "klasse", 0.05), 0.35, 1.0, -0.35)
@@ -449,7 +478,7 @@ lvl = 0.05 + 0.04 * mask(S("v03"), SCHWARZ[0], 0.5) + 0.05 * mask(S("w03"), D + 
 put(mus, drone * lvl * (1 - mask(SCHWARZ[0], SCHWARZ[1], 0.05)), 0)
 high = pad([440.0, 466.2], D + 0.6, 1.0)[:n]
 put(mus, bp(high, 300, 3000) * 0.018 * mask(S("w03"), D + 1, 0.8), 0)
-put(mus, hit(1.1, 1.6), 0.45)                                    # Vorschau: Aufprall
+put(mus, hit(1.1, 1.6), H_AUF)                                   # Vorschau: Aufprall (in der Zeitlupe)
 put(mus, hit(0.8, 1.4), S("v03") - 0.25)                          # Schnitt in die Vision
 put(mus, riser(1.2, 0.3), T_GURT - 0.5)
 put(mus, hit(0.7, 1.2), T_GURT)
@@ -516,7 +545,13 @@ def menge(a, b, db, seed, dichte=3.5, punkte=None, dumpf=None, vorlauf=0.0, auf=
 
 
 HAKEN_E = S("v03") - 0.25                                                  # weißer Blitz = Schnitt in die Vision
-menge(0.0, HAKEN_E + 0.02, -23, 1, vorlauf=1.0, punkte=[(0, -8), (0.42, -7), (0.52, 0), (2.4, 0)])
+menge(0.0, HAKEN_E + 0.02, -19, 1, vorlauf=1.0, punkte=[(0, -3), (0.25, 0), (2.4, 0)])
+for _nm, _at, _pn in (("850492_00", 0.06, -0.25), ("395735_00", H_AUF + 0.03, 0.2), ("406088_00", H_FALL + 0.02, -0.1)):
+    _w = probe(os.path.join("schreie", _nm), peak_db=-1, fade=0.0)  # einzelne Schreie ganz vorn (nah, kaum Hall)
+    if _w is not None:
+        _w = _w[:int((HAKEN_E + 0.02 - _at) * SR)].copy()
+        _w[-int(0.015 * SR):] *= np.linspace(1, 0, int(0.015 * SR))
+        put(schrei, reverb(_w / (np.sqrt((_w ** 2).mean()) + 1e-9) * 10 ** (-16 / 20), "klasse", 0.05), _at, 1.0, _pn)
 TV = T_RISS + 0.06                                                         # Rohr in der Scheibe: alle schreien los
 P_ = [(TV, -6), (TV + 0.12, 0), (TV + 0.9, -3), (T_AUFPRALL - 0.05, -3), (T_AUFPRALL + 0.12, 1), (T_FALL, 0), (SCHWARZ[0], 1)]
 menge(TV, SCHWARZ[0], -23, 2, punkte=P_, dumpf=(T_AUSSEN, T_FALL), auf=0.06)

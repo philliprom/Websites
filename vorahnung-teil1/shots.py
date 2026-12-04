@@ -4,9 +4,10 @@ der Schule (welt_schule), am Ende fährt er ohne Finn, Emil, Lara und Herrn Wolf
 import math
 import random
 
-from mathutils import Vector
+from mathutils import Euler, Vector
 
 from details_bus import SEG as BR_SEG, Y0 as BR_Y0, Y1 as BR_Y1
+import zeitlupe as ZL
 from set_bus import BODEN, EMIL, FAHRER, FINN_AUGE, LARA, LASTER_Y, SPEED, WEG as WEG_WELT
 
 SHOTS = []
@@ -226,7 +227,8 @@ def s04c(c):
 
 def crash_effekte(c, ta, tf, te, funken_ab=None):
     """Funken (Bus schrammt am Geländer), Glassplitter aus dem Fenster, fliegende Geländerteile (Wurfparabeln,
-    dichte Schlüssel); das Geländer bricht an der Kontaktstelle auf (Abschnitte verschwinden nacheinander)."""
+    dichte Schlüssel); das Geländer bricht an der Kontaktstelle auf: Abschnitte werden nach außen gedrückt, reißen ab
+    und stürzen mit (Rückmeldung: „der Bus glitscht durch die Leitplanke“)."""
     r = random.Random(int(ta * 1000))
     dt = 1 / 30
     ky = 5.6                                           # Kontaktstelle vorn rechts (Bus-y)
@@ -255,20 +257,51 @@ def crash_effekte(c, ta, tf, te, funken_ab=None):
         flug(f"splitter_{k + 1}", ta + 0.02 * (k % 4), te, (3.3, ky + r.uniform(-0.5, 1.5), r.uniform(0.5, 1.1)),
              (r.uniform(0.8, 2.5), r.uniform(-13.0, -6.0), r.uniform(1.5, 4.5)))
         c.dreh(f"splitter_{k + 1}", k % 3, [(ta, 0.0), (te, r.uniform(300, 800))], ease="linear")
-    lo, hi = ky + SPEED * ta - 2.0, ky + SPEED * tf + 3.0
+    lo, hi = ky + SPEED * ta - 4.0, ky + SPEED * tf + 3.0
     for k in range(int((BR_Y1 - BR_Y0) / BR_SEG) + 1):
         ya = BR_Y0 + k * BR_SEG
         if ya + BR_SEG < lo or ya > hi:
             continue
-        tk = min(max((ya - ky) / SPEED, ta), tf)
-        c.schieb(f"gel_seg_{k}", [(c.t0, (0, 0, 0)), (tk - 0.01, (0, 0, 0)), (tk, (0, 0, -400.0))], ease="linear")
+        hinten = ya + BR_SEG < ky + SPEED * ta - 0.3       # schon vorbei (nur geschrammt): reißt erst mit, wenn der Bus kippt
+        tk = tf + 0.08 if hinten else min(max((ya - ky) / SPEED, ta - 0.05), tf)
+        abreissen(c, f"gel_seg_{k}", tk, te, ya + BR_SEG / 2, schwach=hinten)
+
+
+def abreissen(c, name, tk, te, ym, schwach=False):
+    """Geländer-Abschnitt (Ursprung = Brückenursprung) wird an der Kante (Gelenk x 3,3 / z 0) vom Bus nach außen gedrückt
+    (0,12 s), reißt ab und fliegt/fällt mit Drehung. Dichte Schlüssel je Bild, Lage so, dass das Gelenk mitgeht."""
+    P = Vector((3.3, ym, 0.0))
+    tp, vy = 0.12, (2.0 if schwach else 4.0)            # vy: vom Bus mitgerissen (Brückenkoordinaten)
+    th_end, spin = (25.0, 160.0) if schwach else (40.0, 260.0)
+    dreh_z = 25.0 if int(ym // BR_SEG) % 2 else -25.0
+    kl, k1, k2 = [], [], []
+    for i in range(int(round((te - c.t0) * 30)) + 2):
+        t = c.t0 + i / 30
+        if t < tk:
+            off, th, ph = Vector((0, 0, 0)), 0.0, 0.0
+        elif t < tk + tp:
+            u = (t - tk) / tp
+            u = u * (2 - u)
+            off, th, ph = Vector((0.7 * u, 0.15 * vy * u, 0.1 * u)), th_end * u, 0.0
+        else:
+            d = t - tk - tp
+            off = Vector((0.7 + 2.0 * d, 0.15 * vy + vy * d, 0.1 + 1.0 * d - 4.9 * d * d))
+            th, ph = th_end + spin * d, dreh_z * d
+        R = Euler((0.0, math.radians(th), math.radians(ph)), "XYZ").to_matrix()
+        L = P - R @ P + off
+        kl.append((t, (L.x, L.y, L.z)))
+        k1.append((t, th))
+        k2.append((t, ph))
+    c.schieb(name, kl, ease="linear")
+    c.dreh(name, 1, k1, ease="linear")
+    c.dreh(name, 2, k2, ease="linear")
 
 
 def aussen_crash(c, ta, tf):
     """Außenkamera neben der Brücke: Bus kracht durchs Geländer (ta) und kippt über die Kante (tf)."""
     fahrt(c)
     crash_rohre(c, None, weg_ab=c.t0)
-    c.schieb("bus", [(c.t0, (0.2, 0, 0)), (ta, (0.6, 0.4, 0.0)), (tf, (2.6, 1.4, -1.0)), (c.t1 + 0.3, (4.5, 2.2, -4.0))], ease="in")
+    c.schieb("bus", [(c.t0, (0.2, 0, 0)), (ta, (0.38, 0.4, 0.0)), (tf, (2.6, 1.4, -1.0)), (c.t1 + 0.3, (4.5, 2.2, -4.0))], ease="in")
     c.dreh("bus", 2, [(c.t0, -4.0), (ta, -12.0), (tf, -20.0)], ease="linear")
     c.dreh("bus", 1, [(c.t0, 0.0), (ta, 2.0), (tf, 26.0)], ease="in")
     c.dreh("bus", 0, [(c.t0, 0.0), (ta, 0.0), (tf, -12.0)], ease="in")
@@ -313,18 +346,25 @@ def vorschau_crash(c):
     kippt über die Kante (tf) und stürzt in die Tiefe; die Kamera schwenkt mit nach unten. Dichte Schlüssel, damit die
     Bewegung flüssig bleibt (kein Abbremsen an jedem Schlüssel)."""
     ta, tf, te = 0.45, 0.9, c.t1 + 0.1
+    c.zeit = ZL.anim                                    # Zeitlupe beim Durchbruch (render_shot.py: Bildzeit -> Animationszeit)
     fahrt(c)
     crash_rohre(c, None, weg_ab=c.t0)
+
+    def ecke_x(ps):                                     # Bus-x, bei dem die vordere rechte Ecke (1,25 | 6,0) bei x 2,80 liegt
+        return 2.80 - (1.25 * math.cos(math.radians(ps)) + 6.0 * math.sin(math.radians(-ps)))
     pos, yaw, roll, pitch = [], [], [], []
     n = int(round((te - c.t0) * 30)) + 1
     for i in range(n):
         t = c.t0 + i / 30
-        if t <= ta:
+        if t <= ta:                                     # schrammt: vordere rechte Ecke genau an der Leitplanke, rattert
             u = max(0.0, (t - c.t0) / (ta - c.t0))
-            p, r = (0.75 + 0.15 * u, 0.2 * u, 0.0), (-8.0 - 4.0 * u, 2.0 * u, 0.0)   # schrammt schon an der Leitplanke
+            ps = -5.0 - 2.0 * u
+            rat = 0.5 * math.sin(2 * math.pi * 11 * t)
+            p, r = (ecke_x(ps), 0.2 * u, 0.0), (ps, 2.0 * u + rat, 0.3 * rat)
         elif t <= tf:
             u = (t - ta) / (tf - ta)
-            p, r = (0.9 + 1.9 * u * u, 0.2 + 1.0 * u, -0.9 * u * u), (-12.0 - 8.0 * u, 2.0 + 24.0 * u * u, -12.0 * u * u)
+            x1 = ecke_x(-7.0)
+            p, r = (x1 + (2.8 - x1) * u * u, 0.2 + 1.0 * u, -0.9 * u * u), (-7.0 - 13.0 * u, 2.0 + 24.0 * u * u, -12.0 * u * u)
         else:
             d = t - tf
             p = (2.8 + 2.6 * d - 0.6 * d * d, 1.2 + 0.5 * d, -0.9 - 2.0 * d - 4.9 * d * d)
