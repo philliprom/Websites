@@ -415,7 +415,8 @@ put(fx, wusch(1.4, 1.1), T_FALL + 0.1, 1, 0.0)                                  
 # schwarz: nur Herzschlag, am Ende scharf einatmen (Finn wacht auf)
 m_ = int(0.45 * SR)
 einatmen = bp(rs.randn(m_), 400, 3500) * np.linspace(0, 1, m_) ** 1.5 * np.exp(-np.maximum(0, np.arange(m_) / SR - 0.35) * 30)
-put(fx, einatmen * 0.5, SCHWARZ[1] - 0.25, 1, 0.0)
+if not os.path.exists(os.path.join(SFX, "schrei_finn.wav")):    # sonst wacht Finn schreiend auf (unten)
+    put(fx, einatmen * 0.5, SCHWARZ[1] - 0.25, 1, 0.0)
 # im Bus vor der Schule: Motor im Stand, Gemurmel; Tür zischt zu, Bus fährt weg
 leer = schleife("bus_leerlauf", T_AB + 3.0 - SCHWARZ[1], 2.0)
 leer *= np.clip((np.arange(len(leer)) / SR) / 0.4, 0, 1)
@@ -470,6 +471,71 @@ def short_db(x, win=0.1):
     k = int(win * SR)
     p = np.convolve((x ** 2).mean(1) if x.ndim > 1 else x ** 2, np.ones(k) / k, mode="same")
     return 10 * np.log10(p + 1e-10)
+
+
+# ---------------------------------------------------------------- Schreie (Rückmeldung: „bis jetzt nur die eine Dame, die Nein ruft“)
+# Haken: der ganze Bus schreit, schon beim Schrammen, voll ab dem Aufprall, bis zum weißen Blitz. Vision: ab dem Rohr in der
+# Scheibe über den Sturz bis zum Schwarz (harter Schnitt in die Stille); außen (04d) dumpf durch den Bus, innen (04e) nah.
+# Finn wacht schreiend auf („Du hast geschrien“). Unter Stimmen (auch Laras Schrei im Haken) 6 dB zusätzlich leiser.
+schrei = np.zeros((n, 2))
+PEGEL = {}
+
+
+def schicht(name, t0, t1, db, pan=0.0, ab=0.0, punkte=None, dumpf=None, auf=0.03, aus=0.015):
+    """Schrei-Aufnahme ab Sekunde ab von t0 bis t1, auf db (RMS) normiert; punkte [(t, dB)]; dumpf (ta, tb): Tiefpass."""
+    w = probe(name, peak_db=-1, fade=0.0)
+    if w is None:
+        return
+    w = w[int(ab * SR):int((ab + t1 - t0) * SR)].copy()
+    w = w / (np.sqrt((w ** 2).mean()) + 1e-9) * 10 ** (db / 20)
+    tt = t0 + np.arange(len(w)) / SR
+    if punkte:
+        w *= 10 ** (np.interp(tt, *zip(*punkte)) / 20)
+    if dumpf:
+        m_ = np.clip((tt - dumpf[0]) / 0.04, 0, 1) * np.clip((dumpf[1] - tt) / 0.04, 0, 1)
+        w = w * (1 - m_) + bp(w, None, 1200) * m_ * 1.4
+    f1, f2 = int(auf * SR), int(aus * SR)
+    w[:f1] *= np.linspace(0, 1, f1)
+    w[-f2:] *= np.linspace(1, 0, f2)
+    put(schrei, w, t0, 1.0, pan)
+
+
+HAKEN_E = S("v03") - 0.25                                                  # weißer Blitz = Schnitt in die Vision
+schicht("schreie_hook_panik", 0.0, HAKEN_E + 0.02, -20, -0.3, punkte=[(0, -9), (0.42, -8), (0.52, 0), (1.3, -2), (2.4, 0)])
+schicht("schreie_hook_kinder", 0.05, HAKEN_E + 0.02, -20, 0.35, punkte=[(0, -10), (0.45, -8), (0.57, 0), (2.4, 0)])
+TV = T_RISS + 0.06                                                         # Rohr in der Scheibe: alle schreien los
+P_ = [(TV, -6), (TV + 0.12, 0), (TV + 0.9, -3), (T_AUFPRALL - 0.05, -3), (T_AUFPRALL + 0.12, 1), (T_FALL, 0), (SCHWARZ[0], 1)]
+schicht("schreie_panik", TV, SCHWARZ[0], -21, -0.25, punkte=P_, dumpf=(T_AUSSEN, T_FALL), auf=0.06)
+schicht("schreie_kinder", TV + 0.05, SCHWARZ[0], -21, 0.3, punkte=P_, dumpf=(T_AUSSEN, T_FALL), auf=0.06)
+schicht("schreie_nah", T_FALL - 0.05, SCHWARZ[0], -22, 0.1, punkte=[(T_FALL - 0.05, -4), (T_FALL + 0.3, 0)])
+_f = probe("schrei_finn", peak_db=-1, fade=0.0)
+if _f is not None:                                                        # Finn wacht auf: +3 Halbtöne (jünger), 0,65 s
+    _f = resample_poly(_f, 37, 44)
+    _e = np.abs(_f)
+    _i = max(0, int(np.argmax(_e > _e.max() * 0.1)) - int(0.02 * SR))
+    _f = _f[_i:_i + int(0.65 * SR)].copy()
+    _f *= np.clip((len(_f) - np.arange(len(_f))) / (0.14 * SR), 0, 1)
+    _f = _f / (np.sqrt((_f ** 2).mean()) + 1e-9) * 10 ** (-19 / 20)
+    put(schrei, reverb(_f, "klasse", 0.08), SCHWARZ[1] - 0.58, 1.0, 0.0)
+seite = voice.mean(1).copy()                                              # Seitenkette: Stimmen + Laras Schrei im Haken
+_l = _v5 * 10 ** ((-21.0 - rms_db(_v5)) / 20)
+_i = int(0.35 * SR)
+seite[_i:_i + len(_l)] += _l[:n - _i]
+_k = int(0.03 * SR)
+_sd = 10 * np.log10(np.convolve(seite ** 2, np.ones(_k) / _k, mode="same") + 1e-10)
+_z = np.where(_sd > -42, -6.0, 0.0)[::64]
+_g = np.zeros(len(_z))
+cur = 0.0
+for i, z in enumerate(_z):
+    cur = z + (cur - z) * (math.exp(-64 / (0.025 * SR)) if z < cur else math.exp(-64 / (0.15 * SR)))
+    _g[i] = cur
+schrei *= (10 ** (np.repeat(_g, 64)[:n] / 20))[:, None]
+for nm, (a, b) in dict(haken=(0.5, 2.6), scheibe=(9.7, 12.4), aussen=(T_AUSSEN, T_FALL), innen=(T_FALL, SCHWARZ[0]),
+                       finn=(SCHWARZ[1] - 0.6, SCHWARZ[1])).items():
+    i0, i1 = int(a * SR), int(b * SR)
+    PEGEL[nm] = (round(rms_db(schrei[i0:i1]), 1), round(rms_db(fx[i0:i1]), 1), round(rms_db(voice[i0:i1]), 1))
+print("Schreie / restliche Effekte / Stimme (dB RMS):", PEGEL)
+fx += schrei
 
 
 back = bed + mus + fx
