@@ -153,6 +153,12 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
   schichten (`menge()` in `vorahnung-teil1/sound.py`: Tonhöhe −3…+2 Halbtöne, Seite, Pegel zufällig). Schreie nicht
   durch die normale Absenkung schicken (unter Zeilen unhörbar), sondern mit eigener schneller Absenkung: während der
   Wörter ≥ 15 dB unter der Stimme, in den Wortpausen voll. Herunterladen von Hugging Face hier mit `HF_HUB_DISABLE_XET=1`.
+- Zeitlupe in einer Einstellung (Vorahnung, Fassung 6): `c.zeit = funktion` (Ausgabezeit → Animationszeit). Das
+  `render_shot.py` dieser Folge wertet dann alle Schlüssel zur Animationszeit aus. Geräusche auf `ausgabe(t_anim)`
+  legen (`vorahnung-teil1/zeitlupe.py`); die Länge bleibt gleich, wenn das Tempo danach schneller wird.
+- Geländer oder Leitplanke beim Durchbruch nicht verschwinden lassen, das wirkt wie Durchglitschen. Stattdessen um die
+  Kante kippen und abreißen (`abreissen()` in `vorahnung-teil1/shots.py`). Die Kontaktecke des Fahrzeugs vorher genau an
+  die Leitplanke legen, sonst steckt sie schon vor dem Aufprall darin.
 
 ## 8. Fortsetzungen (Teil 2, 3 …)
 

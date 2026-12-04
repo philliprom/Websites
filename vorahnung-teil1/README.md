@@ -78,6 +78,26 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
   | Laras Zeile | 30 % |
   | Aufwachen | 34 % |
 
+## 6. Fassung (Rückmeldung: „Schreie am Anfang hört man kaum“, „nochmal so einen Catcher“, „der Bus glitscht durch die Leitplanke“)
+
+- **Zeitlupe im Haken** (`zeitlupe.py`):
+  - Schrammen in Echtzeit, ab 0,3 s weich auf 0,4-fach: Der Bus kracht in Zeitlupe durchs Geländer und kippt über die
+    Kante.
+  - Ab 1,55 s weich auf 1,4-fach in den Sturz.
+  - Der Haken bleibt 2,64 s lang, der Rest des Videos ist unverändert. `render_shot.py` rechnet die Bildzeit über
+    `c.zeit` in die Animationszeit um.
+- **Geländer:**
+  - Vorher steckte die vordere rechte Ecke des Busses schon vor dem Aufprall bis zu 0,5 m in der Leitplanke, und die
+    Abschnitte verschwanden einfach.
+  - Jetzt schrammt die Ecke genau an der Leitplanke entlang (Rattern, Funken).
+  - Beim Durchbruch werden die Abschnitte (Geländer + Leitplanke) nach außen gedrückt, reißen ab und stürzen mit
+    (`abreissen()` in `shots.py`). Das gilt auch für die Außenansicht in der Vision (04d).
+- **Ton im Haken:**
+  - Die Schreie sind deutlich lauter: 60 % der Zeit-Frequenz-Punkte (0,8–5 kHz), vorher 33 %.
+  - Drei einzelne, nahe Schreie: beim Schrammen, beim Aufprall und beim Sturz.
+  - Die Reifen sind leiser, weil sie die Schreie verdeckt haben. Dazu schleifendes Metall.
+  - Die Zeitlupe ist hörbar: Abwärts-Wusch, Aufprall 2,5-fach gedehnt und tiefer mit Hall, Aufwärts-Wusch in den Sturz.
+
 ## Prüfung
 
 - 5. Fassung: 87,7 s, −14,5 LUFS, Spitze −2,1 dBFS. Aussprache 19/21 exakt, dieselben zwei Abweichungen wie in der
