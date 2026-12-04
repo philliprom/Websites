@@ -100,6 +100,8 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
 
 ## Prüfung
 
+- 6. Fassung: neu gerendert sind nur der Haken (79 Bilder, 16 min) und 04d (32 Bilder). 87,7 s, −14,5 LUFS, Spitze
+  −2,1 dBFS. Aussprache 19/21 exakt, dieselben zwei Abweichungen. Stimme überall ≥ 16,0 dB über dem Hintergrund.
 - 5. Fassung: 87,7 s, −14,5 LUFS, Spitze −2,1 dBFS. Aussprache 19/21 exakt, dieselben zwei Abweichungen wie in der
   4. Fassung (r3 nur Schreibweise; v05 als „Ben? Nein! Nein!“). Stimme überall ≥ 16,0 dB über dem Hintergrund.
 - 1080×1920, 87,7 s (4. Fassung: emotionale Takes, mehr Details, Riss über den ganzen Bildschirm); Lautheit nach
