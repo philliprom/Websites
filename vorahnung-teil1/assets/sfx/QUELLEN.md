@@ -23,7 +23,9 @@ Keine Namensnennung nötig; hier trotzdem die Quellen.
 | `rohr.wav` | https://freesound.org/s/104354/ | Metal Pipe Falling on Concrete in Basement 2 by Rutgermuller |
 | `sirene.wav` | https://freesound.org/s/535776/ | Distant ambulance & fire truck sirens (Germany) |
 | `woosh.wav` | https://freesound.org/s/683101/ | quick woosh by florianreichelt |
-| `schreie_hook_panik.wav`, `schreie_panik.wav` | https://freesound.org/s/435716/ | CrowdPanic.mp3 by belthazarus (Ausschnitte) |
-| `schreie_hook_kinder.wav`, `schreie_kinder.wav` | https://freesound.org/s/410518/ | Children screaming in a Pirate Ship Playground, church bell in background by felix.blume (Ausschnitte) |
-| `schreie_nah.wav` | https://freesound.org/s/491405/ | Crowd in panic by IENBA (Ausschnitt) |
 | `schrei_finn.wav` | https://freesound.org/s/278177/ | man scream by alexaxy (Ausschnitt, im Ton +3 Halbtöne) |
+| `schreie/208893_*.wav` | https://freesound.org/s/208893/ | Scream, female x2 by peridactyloptrix |
+| `schreie/261419_*.wav` | https://freesound.org/s/261419/ | WomanScream.wav by Archeos |
+| `schreie/395735_*.wav` | https://freesound.org/s/395735/ | Terror scream: grito terror .wav by Splushionsindasky |
+| `schreie/406088_*.wav` | https://freesound.org/s/406088/ | Loud Female Scream.wav by Yin_Yang_Jake007 |
+| `schreie/850492_*.wav` | https://freesound.org/s/850492/ | ScreamTeenageQueens AUDIO2601 by johntrap |

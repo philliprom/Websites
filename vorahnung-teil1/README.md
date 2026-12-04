@@ -53,8 +53,35 @@ Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz gesch
   im Schnitt Bewegungsunschärfe, mehr Kontrast und Sättigung.
 - **Riss:** über den ganzen Bildschirm (Spinnennetz, Äste bis über die Ränder, Splitterkern, Glasschleier).
 
+## 5. Fassung (Rückmeldung: „ein paar Schreie, bis jetzt nur die eine Dame, die Nein ruft“)
+
+- Nur der Ton ist neu (kein neuer Render): `sound.py` baut mit `menge()` einen schreienden Bus aus 21 einzelnen
+  Angstschreien (`assets/sfx/schreie/`, CC0). Jeder Einsatz hat eine andere Tonhöhe (−3 bis +2 Halbtöne), Seite und
+  Lautstärke, dazu Raumhall.
+- Auswahl: Ein AudioSet-Erkenner (AST) hat jede Aufnahme geprüft. Genommen wurden nur Stellen mit „Screaming“ ≥ 0,4 und
+  ohne Lachen, Jubel, Sprache oder Musik. Menschenmengen- und Spielplatz-Aufnahmen klangen für ihn nach Reden oder Jubel
+  und sind deshalb nicht drin.
+- Einsätze:
+  - Haken: Der ganze Bus schreit, ab dem ersten Bild leiser, ab dem Aufprall voll, bis zum weißen Blitz.
+  - Vision: ab dem Rohr in der Scheibe. Außen (04d) dumpf durch die Buswand, innen (04e) nah, dazu ein Mädchen direkt
+    neben Finn. Beim Schwarz harter Schnitt in die Stille.
+  - Aufwachen: Finn schreit kurz (+3 Halbtöne), passend zu Emils „Du hast geschrien“. Das ersetzt das Einatmen.
+- Die Schreie haben eine eigene schnelle Absenkung (25 ms Vorlauf): Während der Wörter liegen sie ≥ 15 dB unter der
+  Stimme, in den Pausen zwischen den Wörtern sind sie voll da.
+- Messung: Anteil der Zeit-Frequenz-Punkte (0,8–5 kHz), in denen die Schreie lauter sind als alles andere:
+
+  | Stelle | Anteil |
+  |---|---|
+  | Haken | 33 % |
+  | Fahrer-Zeile | 31 % |
+  | außen | 42 % |
+  | Laras Zeile | 30 % |
+  | Aufwachen | 34 % |
+
 ## Prüfung
 
+- 5. Fassung: 87,7 s, −14,5 LUFS, Spitze −2,1 dBFS. Aussprache 19/21 exakt, dieselben zwei Abweichungen wie in der
+  4. Fassung (r3 nur Schreibweise; v05 als „Ben? Nein! Nein!“). Stimme überall ≥ 16,0 dB über dem Hintergrund.
 - 1080×1920, 87,7 s (4. Fassung: emotionale Takes, mehr Details, Riss über den ganzen Bildschirm); Lautheit nach
   `assemble.py` −15,9 LUFS, danach Verstärkung mit 4× überabgetastetem Begrenzer auf ca. −14,5 LUFS, Spitze ≤ −1,5 dBFS.
   Aussprache 19/21 exakt: r3 nur Schreibweise („3“/„Wolf“); v05 („Finn! Nein! Nein!“) wird im Endmix als „Ben?“

@@ -147,6 +147,12 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
 - Gesicht im Türfenster (Stromausfall): Das Fenster ist 0,28 × 0,6 m. Aus 7 m Entfernung braucht es Brennweite 110–125
   und wenig Wackeln (`shake` 0,25). Figuren hinter der Tür um den Blickwinkel versetzen (bei 0,3 m Tiefe ~0,22 m zur Seite)
   und in der Höhe verschieben (Tür verdeckt alles unter dem Fenster: Lehrer absenken, Sitz-Figur anheben).
+- Schreie (Vorahnung, Fassung 5): Menschenmengen- und Spielplatz-Aufnahmen („CrowdPanic“, „Children screaming …“) hört
+  ein AudioSet-Erkenner (AST, `MIT/ast-finetuned-audioset-10-10-0.4593`) als Reden oder Jubel. Besser: einzelne
+  Angstschreie (CC0) mit dem Erkenner prüfen (Screaming ≥ 0,4, Lachen/Jubel/Sprache < 0,15) und zu einer Menge
+  schichten (`menge()` in `vorahnung-teil1/sound.py`: Tonhöhe −3…+2 Halbtöne, Seite, Pegel zufällig). Schreie nicht
+  durch die normale Absenkung schicken (unter Zeilen unhörbar), sondern mit eigener schneller Absenkung: während der
+  Wörter ≥ 15 dB unter der Stimme, in den Wortpausen voll. Herunterladen von Hugging Face hier mit `HF_HUB_DISABLE_XET=1`.
 
 ## 8. Fortsetzungen (Teil 2, 3 …)
 

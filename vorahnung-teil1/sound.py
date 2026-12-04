@@ -481,33 +481,50 @@ schrei = np.zeros((n, 2))
 PEGEL = {}
 
 
-def schicht(name, t0, t1, db, pan=0.0, ab=0.0, punkte=None, dumpf=None, auf=0.03, aus=0.015):
-    """Schrei-Aufnahme ab Sekunde ab von t0 bis t1, auf db (RMS) normiert; punkte [(t, dB)]; dumpf (ta, tb): Tiefpass."""
-    w = probe(name, peak_db=-1, fade=0.0)
-    if w is None:
+POOL = sorted(f[:-4] for f in os.listdir(os.path.join(SFX, "schreie"))) if os.path.isdir(os.path.join(SFX, "schreie")) else []
+
+
+def menge(a, b, db, seed, dichte=3.5, punkte=None, dumpf=None, vorlauf=0.0, auf=0.03, aus=0.015):
+    """Schreiender Bus aus Einzelschreien (assets/sfx/schreie, nur vom Erkenner bestätigte Angstschreie): im Mittel
+    `dichte` Stimmen gleichzeitig, Tonhöhe -3..+2 Halbtöne (andere Stimmen), Panorama und Pegel zufällig, Raumhall.
+    punkte [(t, dB)]: Verlauf; dumpf (ta, tb): Tiefpass (außen); vorlauf: läuft bei a schon."""
+    if not POOL:
         return
-    w = w[int(ab * SR):int((ab + t1 - t0) * SR)].copy()
-    w = w / (np.sqrt((w ** 2).mean()) + 1e-9) * 10 ** (db / 20)
-    tt = t0 + np.arange(len(w)) / SR
-    if punkte:
-        w *= 10 ** (np.interp(tt, *zip(*punkte)) / 20)
-    if dumpf:
-        m_ = np.clip((tt - dumpf[0]) / 0.04, 0, 1) * np.clip((dumpf[1] - tt) / 0.04, 0, 1)
-        w = w * (1 - m_) + bp(w, None, 1200) * m_ * 1.4
+    r = np.random.RandomState(seed)
+    buf = np.zeros((n, 2))
+    tt = a - vorlauf
+    while tt < b:
+        w = probe(os.path.join("schreie", POOL[r.randint(len(POOL))]), peak_db=-1, fade=0.0)
+        st = r.choice([-3, -2, -1, 0, 0, 1, 2])
+        w = resample_poly(w, 100, int(round(100 * 2 ** (st / 12))))
+        w = w / (np.sqrt((w ** 2).mean()) + 1e-9) * 10 ** ((db - r.uniform(0, 6)) / 20)
+        put(buf, w, tt, 1.0, r.uniform(-0.8, 0.8))
+        tt += len(w) / SR / dichte * r.uniform(0.5, 1.3)
+    buf = np.stack([reverb(buf[:, 0], "klasse", 0.12), reverb(buf[:, 1], "klasse", 0.12)], 1)
+    i0, i1 = int(a * SR), int(b * SR)
+    hk = np.ones(i1 - i0)
     f1, f2 = int(auf * SR), int(aus * SR)
-    w[:f1] *= np.linspace(0, 1, f1)
-    w[-f2:] *= np.linspace(1, 0, f2)
-    put(schrei, w, t0, 1.0, pan)
+    hk[:f1] = np.linspace(0, 1, f1)
+    hk[-f2:] = np.linspace(1, 0, f2)
+    if punkte:
+        hk *= 10 ** (np.interp(t[i0:i1], *zip(*punkte)) / 20)
+    x = buf[i0:i1] * hk[:, None]
+    if dumpf:
+        m_ = (np.clip((t[i0:i1] - dumpf[0]) / 0.04, 0, 1) * np.clip((dumpf[1] - t[i0:i1]) / 0.04, 0, 1))[:, None]
+        x = x * (1 - m_) + np.stack([bp(x[:, 0], None, 1200), bp(x[:, 1], None, 1200)], 1) * m_ * 2.0
+    schrei[i0:i1] += x
 
 
 HAKEN_E = S("v03") - 0.25                                                  # weißer Blitz = Schnitt in die Vision
-schicht("schreie_hook_panik", 0.0, HAKEN_E + 0.02, -20, -0.3, punkte=[(0, -9), (0.42, -8), (0.52, 0), (1.3, -2), (2.4, 0)])
-schicht("schreie_hook_kinder", 0.05, HAKEN_E + 0.02, -20, 0.35, punkte=[(0, -10), (0.45, -8), (0.57, 0), (2.4, 0)])
+menge(0.0, HAKEN_E + 0.02, -23, 1, vorlauf=1.0, punkte=[(0, -8), (0.42, -7), (0.52, 0), (2.4, 0)])
 TV = T_RISS + 0.06                                                         # Rohr in der Scheibe: alle schreien los
 P_ = [(TV, -6), (TV + 0.12, 0), (TV + 0.9, -3), (T_AUFPRALL - 0.05, -3), (T_AUFPRALL + 0.12, 1), (T_FALL, 0), (SCHWARZ[0], 1)]
-schicht("schreie_panik", TV, SCHWARZ[0], -21, -0.25, punkte=P_, dumpf=(T_AUSSEN, T_FALL), auf=0.06)
-schicht("schreie_kinder", TV + 0.05, SCHWARZ[0], -21, 0.3, punkte=P_, dumpf=(T_AUSSEN, T_FALL), auf=0.06)
-schicht("schreie_nah", T_FALL - 0.05, SCHWARZ[0], -22, 0.1, punkte=[(T_FALL - 0.05, -4), (T_FALL + 0.3, 0)])
+menge(TV, SCHWARZ[0], -23, 2, punkte=P_, dumpf=(T_AUSSEN, T_FALL), auf=0.06)
+_nah = probe(os.path.join("schreie", "395735_00"), peak_db=-1, fade=0.0)  # innen: ein Mädchen direkt neben Finn
+if _nah is not None:
+    _nah = _nah[:int((SCHWARZ[0] - T_FALL - 0.05) * SR)].copy()
+    _nah[-int(0.015 * SR):] *= np.linspace(1, 0, int(0.015 * SR))
+    put(schrei, reverb(_nah / (np.sqrt((_nah ** 2).mean()) + 1e-9) * 10 ** (-23 / 20), "klasse", 0.06), T_FALL + 0.05, 1.0, 0.25)
 _f = probe("schrei_finn", peak_db=-1, fade=0.0)
 if _f is not None:                                                        # Finn wacht auf: +3 Halbtöne (jünger), 0,65 s
     _f = resample_poly(_f, 37, 44)
@@ -517,17 +534,26 @@ if _f is not None:                                                        # Finn
     _f *= np.clip((len(_f) - np.arange(len(_f))) / (0.14 * SR), 0, 1)
     _f = _f / (np.sqrt((_f ** 2).mean()) + 1e-9) * 10 ** (-19 / 20)
     put(schrei, reverb(_f, "klasse", 0.08), SCHWARZ[1] - 0.58, 1.0, 0.0)
-seite = voice.mean(1).copy()                                              # Seitenkette: Stimmen + Laras Schrei im Haken
-_l = _v5 * 10 ** ((-21.0 - rms_db(_v5)) / 20)
-_i = int(0.35 * SR)
-seite[_i:_i + len(_l)] += _l[:n - _i]
-_k = int(0.03 * SR)
-_sd = 10 * np.log10(np.convolve(seite ** 2, np.ones(_k) / _k, mode="same") + 1e-10)
-_z = np.where(_sd > -42, -6.0, 0.0)[::64]
+# Schreie laufen NICHT durch die Absenkung unten (die drückt den ganzen Crash), sondern haben eine eigene, schnelle:
+# 25 ms Vorlauf, während der Wörter mind. 15 dB unter der Stimme, in den Pausen zwischen den Wörtern wieder voll da.
+# Im Haken schreit der ganze Bus mit Lara zusammen (keine Absenkung: „nicht nur die eine, die Nein ruft“).
+from scipy.ndimage import maximum_filter1d  # noqa: E402
+
+
+def huelle_db(x, win=0.03):
+    k = int(win * SR)
+    return 10 * np.log10(np.convolve(x ** 2, np.ones(k) / k, mode="same") + 1e-10)
+
+
+seite = voice.mean(1).copy()                                              # Seitenkette: nur die Sprechzeilen
+_la = int(0.025 * SR)
+_vd = maximum_filter1d(huelle_db(seite), size=_la, origin=-(_la // 2))
+_need = np.where(_vd > -45, np.minimum(0.0, (_vd - 15.0) - huelle_db(schrei.mean(1))), 0.0)
+_z = _need[::64]
 _g = np.zeros(len(_z))
 cur = 0.0
 for i, z in enumerate(_z):
-    cur = z + (cur - z) * (math.exp(-64 / (0.025 * SR)) if z < cur else math.exp(-64 / (0.15 * SR)))
+    cur = z + (cur - z) * (math.exp(-64 / (0.008 * SR)) if z < cur else math.exp(-64 / (0.09 * SR)))
     _g[i] = cur
 schrei *= (10 ** (np.repeat(_g, 64)[:n] / 20))[:, None]
 for nm, (a, b) in dict(haken=(0.5, 2.6), scheibe=(9.7, 12.4), aussen=(T_AUSSEN, T_FALL), innen=(T_FALL, SCHWARZ[0]),
@@ -535,7 +561,6 @@ for nm, (a, b) in dict(haken=(0.5, 2.6), scheibe=(9.7, 12.4), aussen=(T_AUSSEN, 
     i0, i1 = int(a * SR), int(b * SR)
     PEGEL[nm] = (round(rms_db(schrei[i0:i1]), 1), round(rms_db(fx[i0:i1]), 1), round(rms_db(voice[i0:i1]), 1))
 print("Schreie / restliche Effekte / Stimme (dB RMS):", PEGEL)
-fx += schrei
 
 
 back = bed + mus + fx
@@ -554,6 +579,11 @@ for i in range(0, n, 64):
     g[i:i + 64] = cur
 gain = 10 ** (g / 20)
 mix = back * gain[:, None]
+if os.environ.get("STEMS"):                                               # nur zur Prüfung: Schreie gegen den Rest
+    os.makedirs(BUILD, exist_ok=True)
+    sf.write(os.path.join(BUILD, "stem_schrei.wav"), schrei.astype(np.float32), SR)
+    sf.write(os.path.join(BUILD, "stem_rest.wav"), (back * gain[:, None] + voice * 0.95).astype(np.float32), SR)
+mix = mix + schrei                                                         # eigene Absenkung (oben)
 mix = np.tanh(mix * 1.1) / 1.1
 mix = mix + voice * 0.95
 peak = np.abs(mix).max()
