@@ -229,7 +229,7 @@
   "manuell": "e2 war mit Pausen 3,8 s lang (Haken zu träge); e4: gleicher Sprecher-Ähnlichkeitswert, langer Schrei, über F0-Grenze, weil geschrien"
  },
  "a01": {
-  "gewinner": 4,
+  "gewinner": 7,
   "alt": {
    "sim": 0.976,
    "neig": -8.0,
@@ -302,7 +302,8 @@
     "sim": 0.927,
     "neig": 1.0
    }
-  ]
+  ],
+  "manuell": "e7: besteht Whisper sauber/Mix/Begrenzer; e4 wurde im Mix zu 'Hatsch dir'"
  },
  "b01": {
   "gewinner": 1,
@@ -457,7 +458,7 @@
   ]
  },
  "w00": {
-  "gewinner": 1,
+  "gewinner": 4,
   "alt": {
    "sim": 0.98,
    "neig": -7.8,
@@ -530,7 +531,8 @@
     "sim": 0.943,
     "neig": 3.8
    }
-  ]
+  ],
+  "manuell": "e4: besteht Whisper sauber/Mix/Begrenzer/AAC in zwei Testrunden; e1 im Endmix 'steckt fast', e2 im Endmix 'deckt fest'"
  },
  "a02": {
   "gewinner": 1,
