@@ -45,15 +45,35 @@ fürs Finale.
 
 Die Hakenbilder (00a–00c) werden in voller Auflösung mit 8×AA gerendert.
 
+## Ton (`sound.py`)
+
+- Zeiten aus `timeline.json` und `build/ton.json` (schreibt `render_shot.py liste`: Riss, Aufschläge, Knistern, Lampen,
+  Überschlag am Stromabnehmer, alles aus `fahrt.Plan.ton_ereignisse()`).
+- Synthetisch: Lichtbogen/Hochspannung (`brummen`: rauer 100-Hz-Ton, flackernd, Knackser), Überschlag (`zapp`),
+  Peitschenknall mit singender Leitung (`peitsche`), Funkensprühen (`knistern`), platzende Lampe mit Glas (`plopp`),
+  Klingelton, Kleiderrascheln, Sturz auf Asphalt. Echt (CC0): Läutewerk, Zug vorbei/nah, Signalhorn, Metallschlag
+  (`rohr`), Türgriff, Vibration, Schreie.
+- Vision: eigener Puffer, harter Schnitt beim Weiß (Entladung, Pfeifton, Herzschlag). Wirklichkeit: Horn, Notbremsung,
+  Druckwelle, Schritte (A: Finn selbst, B: Emil läuft vorbei), Sprung, Schreie; Draht brummt und knistert lauter bis
+  zum Riss; nach dem Aufschlag einzelne Überschläge bis zur Endkarte.
+- Das Handy klingelt ab dem Anruf **bis in die Endkarte hinein** (leiser), während RANGEHEN / WEGDRÜCKEN steht.
+
+## Schnitt (`assemble.py`)
+
+- Catcher 0–2,6 s (einzeilig, 78 px), Pille „TEIL 3 · Ihr habt gewählt: …“ direkt nach dem Weiß (start_r),
+  Regel-Banner 9–11 mit Uhrzeit, Vision bis zum Weiß kühler und mit Bewegungsunschärfe, Weißblende beim Event `weiss`.
+- Endkarte: WAS TUST DU? · grüner Hörer RANGEHEN / roter Hörer WEGDRÜCKEN · „Das Finale entscheidet ihr.“
+- Ausgabe `out/vorahnung_teil3_<ZWEIG>_tiktok.mp4`; Texte: `out/beschreibung_A.txt` bzw. `_B.txt`, `out/kommentar.txt`.
+
 ## Stand (vor dem Limit-Reset)
 
-- Geschichte, Zeitleiste (vorläufig, 13 Zeichen/s), Set, Effekte, alle Einstellungen beider Zweige: fertig, Testbilder
-  geprüft.
-- Stimmen: Klon und Auswahl fertig (`tts_cache/auswahl2.json`), emotionale Takes (`tts_cache/emo/`) liefen beim Commit
-  noch; danach `emo wahl` laufen lassen (siehe unten).
-- Noch offen (nach der Abstimmung): Zeitleiste mit echten Stimmen, Handybilder des Gewinner-Zweigs, Vollrendern,
-  `sound.py` (Lichtbogen-Brummen, Knistern, Riss-Knall, Bremsquietschen, Klingelton) und `assemble.py` (Pille, Catcher,
-  Weißschnitt, Endkarte) für Teil 3 anpassen, Prüfung, Titelbild, Beschreibung, angepinnter Kommentar.
+- Fertig und getestet: Geschichte beider Zweige, Set mit Effekten, alle Einstellungen (Testbilder Zweig A komplett
+  geprüft, Zweig B Testlauf), Ton (läuft komplett durch, Stimmen fehlten im Test noch), Schnitt mit Einblendungen und
+  Endkarte (Vorschaubilder geprüft).
+- Stimmen: Klon und Auswahl fertig (`tts_cache/auswahl2.json`), emotionale Takes (`tts_cache/emo/`) liefen beim
+  letzten Commit noch; danach `emo wahl` laufen lassen (siehe unten).
+- Nach der Abstimmung: Zeitleiste mit echten Stimmen, Handybilder, Vollrendern, Ton, Schnitt, Lautheit, Prüfung,
+  Titelbild.
 
 ## Weitermachen
 
@@ -65,8 +85,13 @@ ZWEIG=alle QA_WHISPER=$S/models/whisper-medium $S/qw/bin/python voices_emo.py wa
 QA_WHISPER=$S/models/whisper-medium python3 timeline.py
 # 2. Handybilder nur für den Gewinner-Zweig (r10/r11 werden je Zweig überschrieben)
 python3 phone.py
-# 3. Set neu bauen (build/ ist nicht im Repo) und Testbilder
+# 3. Set neu bauen (build/ ist nicht im Repo), Einstellungsliste + build/ton.json, Testbilder
 LP_NUM_THREADS=2 EGL_PLATFORM=surfaceless $S/bl/bin/python build_base.py bahn build/bahn.blend
+EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py liste build build
 LP_NUM_THREADS=2 EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py alle build build/test test
-# 4. Vollrendern in zwei Prozessen, dann Ton, Schnitt, Lautheit, Prüfung
+# 4. Vollrendern (zwei Prozesse), Ton, Schnitt, Lautheit, Prüfung
+$S/bl/bin/python render_shot.py <ids> build build/frames
+STEMS=1 $S/vx/bin/python sound.py
+python3 assemble.py build/frames
+$S/vx/bin/python lautheit.py out/vorahnung_teil3_${ZWEIG}_tiktok.mp4 build/mix.wav -14.5
 ```

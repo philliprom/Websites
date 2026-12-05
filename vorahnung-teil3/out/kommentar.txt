@@ -1,0 +1,4 @@
+Die unbekannte Nummer ruft an. Was tust du? 📞
+🟩 RANGEHEN = Anruf annehmen
+🟥 WEGDRÜCKEN = Anruf ablehnen
+Die meisten Stimmen entscheiden das Finale 👇

@@ -34,3 +34,6 @@
 {"id": "v02", "j": 2, "dur": 3.36, "f0": 382, "wer": 0.0, "hyp": "Finn, hilf mir!", "sec": 26.8}
 {"id": "v03", "j": 2, "dur": 5.68, "f0": 294, "wer": 0.0, "hyp": "Emil! Nein!", "sec": 45.1}
 {"id": "a01", "j": 2, "dur": 5.28, "f0": 445, "wer": 0.6, "hyp": "LANGER! HALT STILL! HIKAMA!", "sec": 38.0}
+{"id": "b01", "j": 2, "dur": 8.32, "f0": 247, "wer": 0.0, "hyp": "Ich darf nicht, ich darf nicht zu ihr!", "sec": 57.9}
+{"id": "b02", "j": 2, "dur": 1.44, "f0": 417, "wer": 0.33, "hyp": "Oh, dann geh ich!", "sec": 13.0}
+{"id": "w00", "j": 2, "dur": 2.96, "f0": 433, "wer": 0.0, "hyp": "Mein Fuß steckt fest!", "sec": 28.2}
