@@ -1,0 +1,72 @@
+{"id": "v01", "j": 0, "dur": 2.88, "f0": 290, "wer": 0.0, "hyp": "Der Laster muss weiter! Wir stehen auf den Gleisen!", "sec": 17.0}
+{"id": "v02", "j": 0, "dur": 3.36, "f0": 279, "wer": 0.4, "hyp": "Zurück! Fahre die zurück! Schnell!", "sec": 17.3}
+{"id": "v03", "j": 0, "dur": 2.8, "f0": 396, "wer": 0.33, "hyp": "Hervor! Da kommt ein Zug!", "sec": 13.9}
+{"id": "w02", "j": 0, "dur": 4.16, "f0": 413, "wer": 0.0, "hyp": "Was soll der Mist? Hast du das geschrieben?", "sec": 19.8}
+{"id": "w06", "j": 0, "dur": 3.12, "f0": 246, "wer": 0.0, "hyp": "Nein! Ich hab gesehen, wie sie sterben!", "sec": 15.7}
+{"id": "w12", "j": 0, "dur": 2.32, "f0": 226, "wer": 0.17, "hyp": "Er drängelt! Ich fahr jetzt rüber!", "sec": 12.2}
+{"id": "w13", "j": 0, "dur": 2.88, "f0": 442, "wer": 0.0, "hyp": "Nein! Die Schranke geht runter!", "sec": 21.1}
+{"id": "w14", "j": 0, "dur": 3.2, "f0": 96, "wer": 0.0, "hyp": "Finn... Du hattest Recht.", "sec": 23.4}
+{"id": "w15", "j": 0, "dur": 3.2, "f0": 302, "wer": 0.0, "hyp": "Nein! Ich bleib nicht in diesem Auto!", "sec": 21.7}
+{"id": "w16", "j": 0, "dur": 2.96, "f0": 419, "wer": 0.14, "hyp": "Mara! Warte! Die Schranke ist noch unten!", "sec": 22.7}
+{"id": "w18", "j": 0, "dur": 3.12, "f0": 313, "wer": 0.0, "hyp": "Da kommt noch ein Zug, von rechts!", "sec": 23.0}
+{"id": "w19", "j": 0, "dur": 2.96, "f0": 286, "wer": 0.0, "hyp": "Finn, mach was! Der Zug kommt!", "sec": 20.5}
+{"id": "v01", "j": 1, "dur": 3.12, "f0": 239, "wer": 0.0, "hyp": "Der Laster muss weiter! Wir stehen auf den Gleisen!", "sec": 14.5}
+{"id": "v02", "j": 1, "dur": 4.88, "f0": 302, "wer": 0.2, "hyp": "Zurück! Fahren Sie zurück! Schnee!", "sec": 49.6}
+{"id": "v03", "j": 1, "dur": 2.56, "f0": 343, "wer": 0.17, "hyp": "Herr Wolf, da kommt ein Zug!", "sec": 12.0}
+{"id": "w02", "j": 1, "dur": 4.32, "f0": 361, "wer": 0.0, "hyp": "Was soll der Mist? Hast du das geschrieben?", "sec": 18.1}
+{"id": "w06", "j": 1, "dur": 2.64, "f0": 282, "wer": 0.0, "hyp": "Nein! Ich hab gesehen, wie sie sterben!", "sec": 12.7}
+{"id": "w12", "j": 1, "dur": 2.96, "f0": 260, "wer": 0.17, "hyp": "Der drängelt! Ich fahre jetzt rüber!", "sec": 13.1}
+{"id": "w13", "j": 1, "dur": 3.12, "f0": 288, "wer": 0.0, "hyp": "Nein! Die Schranke geht runter!", "sec": 13.4}
+{"id": "w14", "j": 1, "dur": 5.44, "f0": 93, "wer": 0.0, "hyp": "Finn, du hattest recht.", "sec": 21.3}
+{"id": "w15", "j": 1, "dur": 9.6, "f0": 301, "wer": 0.86, "hyp": "Nein! Ich bleib' nicht in diesem Auto! Ich bleib' nicht in diesem Auto!", "sec": 38.9}
+{"id": "w16", "j": 1, "dur": 4.16, "f0": 317, "wer": 0.14, "hyp": "Mara! Warte! Die Schranke ist noch unten!", "sec": 17.7}
+{"id": "w18", "j": 1, "dur": 2.4, "f0": 292, "wer": 0.14, "hyp": "Da guckt noch ein Zug! Von rechts!", "sec": 12.0}
+{"id": "w19", "j": 1, "dur": 4.96, "f0": 398, "wer": 0.5, "hyp": "Ah, nein! Ich mach was! Der Zug kommt!", "sec": 21.1}
+{"id": "v01", "j": 2, "dur": 2.8, "f0": 279, "wer": 0.0, "hyp": "Der Laster muss weiter, wir stehen auf den Gleisen!", "sec": 13.0}
+{"id": "v02", "j": 2, "dur": 2.88, "f0": 427, "wer": 0.0, "hyp": "Zurück! Fahren Sie zurück! Schnell!", "sec": 13.2}
+{"id": "v03", "j": 2, "dur": 2.56, "f0": 290, "wer": 0.33, "hyp": "Herr Wolf, da kommt dein Zug!", "sec": 12.0}
+{"id": "w02", "j": 2, "dur": 4.4, "f0": 316, "wer": 0.0, "hyp": "Was soll der Mist? Hast du das geschrieben?", "sec": 19.2}
+{"id": "w06", "j": 2, "dur": 3.2, "f0": 266, "wer": 0.0, "hyp": "Nein, ich hab gesehen, wie sie sterben.", "sec": 14.8}
+{"id": "w12", "j": 2, "dur": 2.96, "f0": 168, "wer": 0.0, "hyp": "Der drängelt! Ich fahr jetzt rüber!", "sec": 14.1}
+{"id": "w13", "j": 2, "dur": 2.96, "f0": 426, "wer": 0.0, "hyp": "Nein! Die Schranke geht runter!", "sec": 13.3}
+{"id": "w14", "j": 2, "dur": 4.16, "f0": 121, "wer": 0.25, "hyp": "Finne, du hattest recht.", "sec": 17.4}
+{"id": "w15", "j": 2, "dur": 3.04, "f0": 319, "wer": 0.0, "hyp": "Nein! Ich bleib nicht in diesem Auto!", "sec": 14.8}
+{"id": "w16", "j": 2, "dur": 3.84, "f0": 438, "wer": 0.14, "hyp": "Noah! Warte! Die Schranke ist noch unten!", "sec": 17.8}
+{"id": "w18", "j": 2, "dur": 2.48, "f0": 311, "wer": 0.0, "hyp": "Da kommt noch ein Zug! Von rechts!", "sec": 12.8}
+{"id": "w19", "j": 2, "dur": 3.04, "f0": 291, "wer": 0.0, "hyp": "Finn! Mach was! Der Zug kommt!", "sec": 14.3}
+{"id": "v01", "j": 3, "dur": 3.28, "f0": 203, "wer": 0.0, "hyp": "Der Laster muss weiter! Wir stehen auf den Gleisen!", "sec": 15.8}
+{"id": "v02", "j": 3, "dur": 2.72, "f0": 444, "wer": 0.0, "hyp": "Zurück! Fahren Sie zurück! Schnell!", "sec": 14.1}
+{"id": "v03", "j": 3, "dur": 3.44, "f0": 305, "wer": 0.17, "hyp": "Herr Wolf, da kommt ein Zug!", "sec": 17.0}
+{"id": "w02", "j": 3, "dur": 4.64, "f0": 159, "wer": 0.0, "hyp": "Was soll der Mist? Hast du das geschrieben?", "sec": 22.1}
+{"id": "w06", "j": 3, "dur": 3.68, "f0": 372, "wer": 0.0, "hyp": "Nein! Ich hab gesehen, wie sie sterben!", "sec": 17.2}
+{"id": "w12", "j": 3, "dur": 4.24, "f0": 217, "wer": 0.0, "hyp": "Der drängelt! Ich fahr jetzt rüber!", "sec": 21.6}
+{"id": "w13", "j": 3, "dur": 3.12, "f0": 272, "wer": 0.0, "hyp": "Nein! Die Schranke geht runter!", "sec": 17.0}
+{"id": "w14", "j": 3, "dur": 2.72, "f0": 132, "wer": 0.0, "hyp": "Finn, du hattest recht.", "sec": 14.9}
+{"id": "w15", "j": 3, "dur": 3.92, "f0": 297, "wer": 0.0, "hyp": "Nein! Ich bleib nicht in diesem Auto!", "sec": 20.8}
+{"id": "w16", "j": 3, "dur": 4.08, "f0": 338, "wer": 0.29, "hyp": "Clara! Warte! Die Schonke ist noch unten!", "sec": 24.0}
+{"id": "w18", "j": 3, "dur": 2.08, "f0": 317, "wer": 0.0, "hyp": "Da kommt noch ein Zug, von rechts!", "sec": 12.4}
+{"id": "w19", "j": 3, "dur": 2.96, "f0": 445, "wer": 0.0, "hyp": "Finn, mach was, der Zug kommt!", "sec": 17.0}
+{"id": "v01", "j": 4, "dur": 3.2, "f0": 332, "wer": 0.0, "hyp": "Der Laster muss weiter! Wir stehen auf den Gleisen!", "sec": 19.2}
+{"id": "v02", "j": 4, "dur": 2.8, "f0": 419, "wer": 0.0, "hyp": "Zurück! Fahren Sie zurück! Schnell!", "sec": 16.2}
+{"id": "v03", "j": 4, "dur": 2.24, "f0": 276, "wer": 0.33, "hyp": "Herr Wolf, da kommt dein Zug!", "sec": 13.1}
+{"id": "w02", "j": 4, "dur": 4.24, "f0": 357, "wer": 0.0, "hyp": "Was soll der Mist? Hast du das geschrieben?", "sec": 21.3}
+{"id": "w06", "j": 4, "dur": 4.32, "f0": 372, "wer": 0.0, "hyp": "Nein! Ich hab gesehen, wie sie sterben!", "sec": 23.4}
+{"id": "w12", "j": 4, "dur": 3.12, "f0": 248, "wer": 0.0, "hyp": "Der drängelt! Ich fahr jetzt rüber!", "sec": 17.2}
+{"id": "w13", "j": 4, "dur": 5.12, "f0": 421, "wer": 0.2, "hyp": "Nein, nein! Die Schranke geht runter!", "sec": 26.2}
+{"id": "w14", "j": 4, "dur": 4.8, "f0": 122, "wer": 0.0, "hyp": "Finn, du hattest recht.", "sec": 24.3}
+{"id": "w15", "j": 4, "dur": 3.28, "f0": 359, "wer": 0.0, "hyp": "Nein! Ich bleib nicht in diesem Auto!", "sec": 17.5}
+{"id": "w16", "j": 4, "dur": 4.72, "f0": 399, "wer": 0.29, "hyp": "Laura! Warte! Die Schranke ist doch unten!", "sec": 21.4}
+{"id": "w18", "j": 4, "dur": 3.2, "f0": 400, "wer": 0.29, "hyp": "Da gibt's noch einen Zug! Von rechts!", "sec": 17.3}
+{"id": "w19", "j": 4, "dur": 3.2, "f0": 314, "wer": 0.0, "hyp": "Finn! Mach was! Der Zug kommt!", "sec": 16.4}
+{"id": "v01", "j": 5, "dur": 2.72, "f0": 338, "wer": 0.0, "hyp": "Der Laster muss weiter! Wir stehen auf den Gleisen!", "sec": 16.4}
+{"id": "v02", "j": 5, "dur": 3.2, "f0": 277, "wer": 0.0, "hyp": "Zurück! Fahren Sie zurück! Schnell!", "sec": 17.5}
+{"id": "v03", "j": 5, "dur": 2.48, "f0": 304, "wer": 0.33, "hyp": "Herr Wolf, da kommt ein Zog!", "sec": 13.7}
+{"id": "w02", "j": 5, "dur": 2.96, "f0": 296, "wer": 0.0, "hyp": "Was soll der Mist? Hast du das geschrieben?", "sec": 15.9}
+{"id": "w06", "j": 5, "dur": 3.52, "f0": 412, "wer": 0.0, "hyp": "Nein! Ich hab gesehen, wie sie sterben!", "sec": 20.7}
+{"id": "w12", "j": 5, "dur": 2.72, "f0": 216, "wer": 0.0, "hyp": "Der drängelt! Ich fahr jetzt rüber!", "sec": 17.4}
+{"id": "w13", "j": 5, "dur": 2.64, "f0": 415, "wer": 0.0, "hyp": "Nein! Die Schranke geht runter!", "sec": 17.2}
+{"id": "w14", "j": 5, "dur": 3.28, "f0": 121, "wer": 0.0, "hyp": "Finn, du hattest recht.", "sec": 20.6}
+{"id": "w15", "j": 5, "dur": 2.96, "f0": 285, "wer": 0.0, "hyp": "Nein! Ich bleib nicht in diesem Auto!", "sec": 24.6}
+{"id": "w16", "j": 5, "dur": 4.8, "f0": 301, "wer": 0.29, "hyp": "Laya! Warte! Die Schanke ist noch unten!", "sec": 36.9}
+{"id": "w18", "j": 5, "dur": 2.96, "f0": 360, "wer": 0.14, "hyp": "Da kommt doch ein Zug! Von rechts!", "sec": 24.4}
+{"id": "w19", "j": 5, "dur": 3.28, "f0": 342, "wer": 0.0, "hyp": "Finn! Mach was! Der Zug kommt!", "sec": 27.3}

@@ -1,0 +1,1572 @@
+{
+ "lines": [
+  {
+   "id": "v01",
+   "who": "wolff",
+   "kind": "zeile",
+   "start": 0.45,
+   "end": 3.476,
+   "dur": 3.026,
+   "sub": "Der Laster muss weiter! Wir stehen auf den Gleisen!",
+   "rot": [
+    "Gleisen"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Der"
+    ],
+    [
+     0.16,
+     0.6,
+     "Laster"
+    ],
+    [
+     0.6,
+     0.82,
+     "muss"
+    ],
+    [
+     0.82,
+     1.26,
+     "weiter!"
+    ],
+    [
+     1.7,
+     1.84,
+     "Wir"
+    ],
+    [
+     1.84,
+     2.1,
+     "stehen"
+    ],
+    [
+     2.1,
+     2.28,
+     "auf"
+    ],
+    [
+     2.28,
+     2.42,
+     "den"
+    ],
+    [
+     2.42,
+     2.8,
+     "Gleisen!"
+    ]
+   ]
+  },
+  {
+   "id": "v02",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 3.576,
+   "end": 6.622,
+   "dur": 3.046,
+   "sub": "Zurück! Fahren Sie zurück! Schnell!",
+   "rot": [
+    "Zurück"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.56,
+     "Zurück"
+    ],
+    [
+     0.56,
+     1.16,
+     "fahren"
+    ],
+    [
+     1.16,
+     1.4,
+     "sie"
+    ],
+    [
+     1.4,
+     1.78,
+     "zurück!"
+    ],
+    [
+     2.06,
+     2.72,
+     "Schnell!"
+    ]
+   ]
+  },
+  {
+   "id": "v03",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 7.372,
+   "end": 9.707,
+   "dur": 2.335,
+   "sub": "Herr Wolff! Da kommt ein Zug!",
+   "rot": [
+    "Zug"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Herr"
+    ],
+    [
+     0.22,
+     0.62,
+     "Wolf,"
+    ],
+    [
+     1.24,
+     1.38,
+     "da"
+    ],
+    [
+     1.38,
+     1.64,
+     "kommt"
+    ],
+    [
+     1.64,
+     1.8,
+     "ein"
+    ],
+    [
+     1.8,
+     2.08,
+     "Zug!"
+    ]
+   ]
+  },
+  {
+   "id": "w00",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 11.257,
+   "end": 14.004,
+   "dur": 2.747,
+   "sub": "Finn… was steht da? Zeig her!",
+   "rot": [
+    "Zeig her"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.38,
+     "Finn,"
+    ],
+    [
+     0.66,
+     0.98,
+     "was"
+    ],
+    [
+     0.98,
+     1.2,
+     "steht"
+    ],
+    [
+     1.2,
+     1.52,
+     "da?"
+    ],
+    [
+     2.02,
+     2.36,
+     "Zeig"
+    ],
+    [
+     2.36,
+     2.54,
+     "her!"
+    ]
+   ]
+  },
+  {
+   "id": "w01",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 14.354,
+   "end": 17.8,
+   "dur": 3.446,
+   "sub": "Hier. Wir stehen alle auf der Liste. Herr Wolff zuerst.",
+   "rot": [
+    "Herr Wolff zuerst"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Hier,"
+    ],
+    [
+     0.76,
+     0.98,
+     "wir"
+    ],
+    [
+     0.98,
+     1.24,
+     "stehen"
+    ],
+    [
+     1.24,
+     1.52,
+     "alle"
+    ],
+    [
+     1.52,
+     1.7,
+     "auf"
+    ],
+    [
+     1.7,
+     1.82,
+     "der"
+    ],
+    [
+     1.82,
+     2.14,
+     "Liste,"
+    ],
+    [
+     2.42,
+     2.54,
+     "Herr"
+    ],
+    [
+     2.54,
+     2.78,
+     "Wolf"
+    ],
+    [
+     2.78,
+     3.22,
+     "zuerst."
+    ]
+   ]
+  },
+  {
+   "id": "w02",
+   "who": "wolff",
+   "kind": "zeile",
+   "start": 18.1,
+   "end": 21.58,
+   "dur": 3.48,
+   "sub": "Was soll der Mist? Hast du das geschrieben?",
+   "rot": [
+    "geschrieben"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Was"
+    ],
+    [
+     0.22,
+     0.6,
+     "soll"
+    ],
+    [
+     0.6,
+     0.92,
+     "der"
+    ],
+    [
+     0.92,
+     1.34,
+     "Mist?"
+    ],
+    [
+     1.98,
+     2.18,
+     "Hast"
+    ],
+    [
+     2.18,
+     2.38,
+     "du"
+    ],
+    [
+     2.38,
+     2.6,
+     "das"
+    ],
+    [
+     2.6,
+     2.98,
+     "geschrieben?"
+    ]
+   ]
+  },
+  {
+   "id": "w03",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 21.83,
+   "end": 24.147,
+   "dur": 2.317,
+   "sub": "Die Nummer wusste das mit dem Bus. Vorher!",
+   "rot": [
+    "Vorher"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.1,
+     "Die"
+    ],
+    [
+     0.1,
+     0.32,
+     "Nummer"
+    ],
+    [
+     0.32,
+     0.76,
+     "wusste"
+    ],
+    [
+     0.76,
+     0.9,
+     "das"
+    ],
+    [
+     0.9,
+     1.06,
+     "mit"
+    ],
+    [
+     1.06,
+     1.2,
+     "dem"
+    ],
+    [
+     1.2,
+     1.42,
+     "Bus."
+    ],
+    [
+     1.82,
+     2.2,
+     "Vorher."
+    ]
+   ]
+  },
+  {
+   "id": "r4",
+   "who": "finn",
+   "kind": "regel",
+   "start": 24.897,
+   "end": 28.373,
+   "dur": 3.476,
+   "sub": "Herr Wolff stirbt um 8:21.",
+   "rot": [
+    "8:21"
+   ],
+   "n": 4,
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Regel"
+    ],
+    [
+     0.34,
+     0.64,
+     "4."
+    ],
+    [
+     1.18,
+     1.38,
+     "Herr"
+    ],
+    [
+     1.38,
+     1.62,
+     "Wolf"
+    ],
+    [
+     1.62,
+     2.08,
+     "stirbt"
+    ],
+    [
+     2.08,
+     2.18,
+     "um"
+    ],
+    [
+     2.18,
+     2.42,
+     "8"
+    ],
+    [
+     2.42,
+     2.58,
+     "Uhr"
+    ],
+    [
+     2.58,
+     3.04,
+     "21."
+    ]
+   ]
+  },
+  {
+   "id": "w04",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 28.723,
+   "end": 30.458,
+   "dur": 1.735,
+   "sub": "Das ist in fünfzehn Minuten!",
+   "rot": [
+    "fünfzehn Minuten"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Das"
+    ],
+    [
+     0.16,
+     0.32,
+     "ist"
+    ],
+    [
+     0.32,
+     0.48,
+     "in"
+    ],
+    [
+     0.48,
+     0.84,
+     "15"
+    ],
+    [
+     0.84,
+     1.34,
+     "Minuten."
+    ]
+   ]
+  },
+  {
+   "id": "w05",
+   "who": "wolff",
+   "kind": "zeile",
+   "start": 30.858,
+   "end": 34.657,
+   "dur": 3.799,
+   "sub": "Schluss jetzt. Ins Auto. Ich bring euch nach Hause.",
+   "rot": [
+    "Ins Auto"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Schluss"
+    ],
+    [
+     0.4,
+     0.82,
+     "jetzt,"
+    ],
+    [
+     1.36,
+     1.5,
+     "ins"
+    ],
+    [
+     1.5,
+     1.9,
+     "Auto,"
+    ],
+    [
+     2.52,
+     2.64,
+     "ich"
+    ],
+    [
+     2.64,
+     2.9,
+     "bring"
+    ],
+    [
+     2.9,
+     3.12,
+     "euch"
+    ],
+    [
+     3.12,
+     3.36,
+     "nach"
+    ],
+    [
+     3.36,
+     3.6,
+     "Hause."
+    ]
+   ]
+  },
+  {
+   "id": "w06",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 34.907,
+   "end": 37.348,
+   "dur": 2.441,
+   "sub": "Nein! Ich hab gesehen, wie Sie sterben!",
+   "rot": [
+    "sterben"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Nein!"
+    ],
+    [
+     0.76,
+     1.0,
+     "Ich"
+    ],
+    [
+     1.0,
+     1.12,
+     "hab"
+    ],
+    [
+     1.12,
+     1.48,
+     "gesehen,"
+    ],
+    [
+     1.5,
+     1.66,
+     "wie"
+    ],
+    [
+     1.66,
+     1.82,
+     "sie"
+    ],
+    [
+     1.82,
+     2.28,
+     "sterben!"
+    ]
+   ]
+  },
+  {
+   "id": "r5",
+   "who": "finn",
+   "kind": "regel",
+   "start": 38.098,
+   "end": 41.066,
+   "dur": 2.968,
+   "sub": "Setz dich nach vorn. Neben ihn.",
+   "rot": [
+    "nach vorn"
+   ],
+   "n": 5,
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Regel"
+    ],
+    [
+     0.26,
+     0.56,
+     "5."
+    ],
+    [
+     1.0,
+     1.36,
+     "Setz"
+    ],
+    [
+     1.36,
+     1.44,
+     "dich"
+    ],
+    [
+     1.44,
+     1.62,
+     "nach"
+    ],
+    [
+     1.62,
+     1.96,
+     "vorn."
+    ],
+    [
+     2.4,
+     2.66,
+     "Neben"
+    ],
+    [
+     2.66,
+     2.84,
+     "ihn."
+    ]
+   ]
+  },
+  {
+   "id": "w07",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 41.416,
+   "end": 44.128,
+   "dur": 2.712,
+   "sub": "Ich sitz vorne! Hinten wird mir schlecht!",
+   "rot": [
+    "schlecht"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Ich"
+    ],
+    [
+     0.18,
+     0.5,
+     "sitz"
+    ],
+    [
+     0.5,
+     0.74,
+     "vorne."
+    ],
+    [
+     1.34,
+     1.78,
+     "Hinten"
+    ],
+    [
+     1.78,
+     1.96,
+     "wird"
+    ],
+    [
+     1.96,
+     2.12,
+     "mir"
+    ],
+    [
+     2.12,
+     2.38,
+     "schlecht."
+    ]
+   ]
+  },
+  {
+   "id": "w08",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 44.428,
+   "end": 46.221,
+   "dur": 1.793,
+   "sub": "Heute nicht, Lara. Bitte.",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Heute"
+    ],
+    [
+     0.24,
+     0.44,
+     "nicht,"
+    ],
+    [
+     0.58,
+     0.8,
+     "Lara."
+    ],
+    [
+     1.38,
+     1.52,
+     "Bitte."
+    ]
+   ]
+  },
+  {
+   "id": "f01",
+   "who": "radio",
+   "kind": "radio",
+   "start": 48.321,
+   "end": 53.082,
+   "dur": 4.761,
+   "sub": "Nach dem Busunglück bleibt die Talbrücke gesperrt. Umleitung über Kreuzbach.",
+   "rot": [
+    "Kreuzbach"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Nach"
+    ],
+    [
+     0.18,
+     0.38,
+     "dem"
+    ],
+    [
+     0.38,
+     1.12,
+     "Busunglück"
+    ],
+    [
+     1.12,
+     1.32,
+     "bleibt"
+    ],
+    [
+     1.32,
+     1.54,
+     "die"
+    ],
+    [
+     1.54,
+     2.12,
+     "Talbrücke"
+    ],
+    [
+     2.12,
+     2.76,
+     "gesperrt."
+    ],
+    [
+     3.06,
+     3.68,
+     "Umleitung"
+    ],
+    [
+     3.68,
+     4.02,
+     "über"
+    ],
+    [
+     4.02,
+     4.66,
+     "Kreuzbach."
+    ]
+   ]
+  },
+  {
+   "id": "w09",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 53.532,
+   "end": 55.788,
+   "dur": 2.256,
+   "sub": "Kreuzbach… da ist der Bahnübergang!",
+   "rot": [
+    "Bahnübergang"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.52,
+     "Kreuzbach."
+    ],
+    [
+     0.84,
+     1.16,
+     "Da"
+    ],
+    [
+     1.16,
+     1.32,
+     "ist"
+    ],
+    [
+     1.32,
+     1.46,
+     "der"
+    ],
+    [
+     1.46,
+     2.12,
+     "Bahnübergang."
+    ]
+   ]
+  },
+  {
+   "id": "w10",
+   "who": "wolff",
+   "kind": "zeile",
+   "start": 56.038,
+   "end": 57.839,
+   "dur": 1.801,
+   "sub": "Es gibt keinen anderen Weg, Finn!",
+   "rot": [
+    "keinen anderen Weg"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Es"
+    ],
+    [
+     0.16,
+     0.36,
+     "gibt"
+    ],
+    [
+     0.36,
+     0.64,
+     "keinen"
+    ],
+    [
+     0.64,
+     1.02,
+     "anderen"
+    ],
+    [
+     1.02,
+     1.34,
+     "Weg,"
+    ],
+    [
+     1.48,
+     1.6,
+     "Finn."
+    ]
+   ]
+  },
+  {
+   "id": "w11",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 59.439,
+   "end": 61.69,
+   "dur": 2.251,
+   "sub": "Der gelbe Laster! Den hab ich gesehen!",
+   "rot": [
+    "gelbe Laster"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.12,
+     "Der"
+    ],
+    [
+     0.12,
+     0.42,
+     "gelbe"
+    ],
+    [
+     0.42,
+     0.82,
+     "Laster."
+    ],
+    [
+     1.16,
+     1.44,
+     "Den"
+    ],
+    [
+     1.44,
+     1.6,
+     "habe"
+    ],
+    [
+     1.6,
+     1.74,
+     "ich"
+    ],
+    [
+     1.74,
+     2.0,
+     "gesehen."
+    ]
+   ]
+  },
+  {
+   "id": "r6",
+   "who": "finn",
+   "kind": "regel",
+   "start": 62.44,
+   "end": 65.511,
+   "dur": 3.071,
+   "sub": "Wenn einer hupt: Handbremse.",
+   "rot": [
+    "Handbremse"
+   ],
+   "n": 6,
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Regel"
+    ],
+    [
+     0.28,
+     0.54,
+     "6."
+    ],
+    [
+     1.12,
+     1.4,
+     "Wenn"
+    ],
+    [
+     1.4,
+     1.64,
+     "einer"
+    ],
+    [
+     1.64,
+     2.04,
+     "hubt,"
+    ],
+    [
+     2.24,
+     2.92,
+     "Handbremse."
+    ]
+   ]
+  },
+  {
+   "id": "w12",
+   "who": "wolff",
+   "kind": "zeile",
+   "start": 66.511,
+   "end": 68.994,
+   "dur": 2.484,
+   "sub": "Der drängelt! Ich fahr jetzt rüber!",
+   "rot": [
+    "rüber"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Der"
+    ],
+    [
+     0.16,
+     0.72,
+     "drängelt!"
+    ],
+    [
+     1.26,
+     1.44,
+     "Ich"
+    ],
+    [
+     1.44,
+     1.76,
+     "fahre"
+    ],
+    [
+     1.76,
+     1.94,
+     "jetzt"
+    ],
+    [
+     1.94,
+     2.24,
+     "rüber!"
+    ]
+   ]
+  },
+  {
+   "id": "w13",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 69.494,
+   "end": 72.391,
+   "dur": 2.897,
+   "sub": "Nein! Die Schranke geht runter!",
+   "rot": [
+    "Schranke"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.38,
+     "Nein!"
+    ],
+    [
+     0.96,
+     1.28,
+     "Die"
+    ],
+    [
+     1.28,
+     1.76,
+     "Schlange"
+    ],
+    [
+     1.76,
+     2.02,
+     "geht"
+    ],
+    [
+     2.02,
+     2.46,
+     "unter!"
+    ]
+   ]
+  },
+  {
+   "id": "w14",
+   "who": "wolff",
+   "kind": "zeile",
+   "start": 75.891,
+   "end": 78.403,
+   "dur": 2.512,
+   "sub": "Finn… du hattest recht.",
+   "rot": [
+    "recht"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.62,
+     "Finn,"
+    ],
+    [
+     1.2,
+     1.74,
+     "du"
+    ],
+    [
+     1.74,
+     2.08,
+     "hattest"
+    ],
+    [
+     2.08,
+     2.28,
+     "recht."
+    ]
+   ]
+  },
+  {
+   "id": "r7",
+   "who": "finn",
+   "kind": "regel",
+   "start": 79.203,
+   "end": 83.729,
+   "dur": 4.526,
+   "sub": "Herr Wolff ist übersprungen. Jetzt ist Lara die Erste.",
+   "rot": [
+    "Lara"
+   ],
+   "n": 7,
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Regel"
+    ],
+    [
+     0.28,
+     0.6,
+     "7."
+    ],
+    [
+     1.22,
+     1.46,
+     "Herr"
+    ],
+    [
+     1.46,
+     1.68,
+     "Wolf"
+    ],
+    [
+     1.68,
+     1.96,
+     "ist"
+    ],
+    [
+     1.96,
+     2.52,
+     "übersprungen."
+    ],
+    [
+     3.06,
+     3.32,
+     "Jetzt"
+    ],
+    [
+     3.32,
+     3.56,
+     "ist"
+    ],
+    [
+     3.56,
+     3.82,
+     "Lara"
+    ],
+    [
+     3.82,
+     4.04,
+     "die"
+    ],
+    [
+     4.04,
+     4.38,
+     "Erste."
+    ]
+   ]
+  },
+  {
+   "id": "w15",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 84.129,
+   "end": 86.973,
+   "dur": 2.844,
+   "sub": "Nein! Ich bleib nicht in diesem Auto!",
+   "rot": [
+    "nicht in diesem Auto"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Nein!"
+    ],
+    [
+     0.94,
+     1.12,
+     "Ich"
+    ],
+    [
+     1.12,
+     1.4,
+     "bleib"
+    ],
+    [
+     1.4,
+     1.56,
+     "nicht"
+    ],
+    [
+     1.56,
+     1.74,
+     "in"
+    ],
+    [
+     1.74,
+     2.0,
+     "diesem"
+    ],
+    [
+     2.0,
+     2.32,
+     "Auto!"
+    ]
+   ]
+  },
+  {
+   "id": "w16",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 87.873,
+   "end": 91.305,
+   "dur": 3.432,
+   "sub": "Lara! Warte! Die Schranke ist noch unten!",
+   "rot": [
+    "noch unten"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.44,
+     "Lara,"
+    ],
+    [
+     1.04,
+     1.52,
+     "warte,"
+    ],
+    [
+     1.98,
+     2.14,
+     "die"
+    ],
+    [
+     2.14,
+     2.54,
+     "Schranke"
+    ],
+    [
+     2.54,
+     2.68,
+     "ist"
+    ],
+    [
+     2.68,
+     2.84,
+     "noch"
+    ],
+    [
+     2.84,
+     3.16,
+     "unten."
+    ]
+   ]
+  },
+  {
+   "id": "w17",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 92.405,
+   "end": 94.04,
+   "dur": 1.634,
+   "sub": "Warum geht die Schranke nicht hoch?",
+   "rot": [
+    "nicht hoch"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Warum"
+    ],
+    [
+     0.3,
+     0.5,
+     "geht"
+    ],
+    [
+     0.5,
+     0.64,
+     "die"
+    ],
+    [
+     0.64,
+     1.02,
+     "Schranke"
+    ],
+    [
+     1.02,
+     1.16,
+     "nicht"
+    ],
+    [
+     1.16,
+     1.4,
+     "hoch?"
+    ]
+   ]
+  },
+  {
+   "id": "w18",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 94.79,
+   "end": 97.127,
+   "dur": 2.337,
+   "sub": "Da kommt noch ein Zug! Von rechts!",
+   "rot": [
+    "noch ein Zug"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.12,
+     "Da"
+    ],
+    [
+     0.12,
+     0.3,
+     "kommt"
+    ],
+    [
+     0.3,
+     0.48,
+     "noch"
+    ],
+    [
+     0.48,
+     0.66,
+     "ein"
+    ],
+    [
+     0.66,
+     0.98,
+     "Zug,"
+    ],
+    [
+     1.38,
+     1.64,
+     "von"
+    ],
+    [
+     1.64,
+     2.0,
+     "rechts!"
+    ]
+   ]
+  },
+  {
+   "id": "r8",
+   "who": "finn",
+   "kind": "regel",
+   "start": 97.827,
+   "end": 101.632,
+   "dur": 3.805,
+   "sub": "Lauf NICHT zu ihr. Ruf NICHT ihren Namen.",
+   "rot": [
+    "NICHT"
+   ],
+   "n": 8,
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Regel"
+    ],
+    [
+     0.34,
+     0.68,
+     "8."
+    ],
+    [
+     1.16,
+     1.52,
+     "Lauf"
+    ],
+    [
+     1.52,
+     1.68,
+     "nicht"
+    ],
+    [
+     1.68,
+     1.92,
+     "zu"
+    ],
+    [
+     1.92,
+     2.08,
+     "ihr."
+    ],
+    [
+     2.56,
+     2.92,
+     "Ruf"
+    ],
+    [
+     2.92,
+     3.1,
+     "nicht"
+    ],
+    [
+     3.1,
+     3.34,
+     "ihren"
+    ],
+    [
+     3.34,
+     3.6,
+     "Namen."
+    ]
+   ]
+  },
+  {
+   "id": "w19",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 102.082,
+   "end": 105.123,
+   "dur": 3.041,
+   "sub": "Finn! Mach was! Der Zug kommt!",
+   "rot": [
+    "Mach was"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.38,
+     "Hin,"
+    ],
+    [
+     0.72,
+     1.1,
+     "mach"
+    ],
+    [
+     1.1,
+     1.5,
+     "was,"
+    ],
+    [
+     1.78,
+     1.94,
+     "der"
+    ],
+    [
+     1.94,
+     2.86,
+     "zukommt!"
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "buzz",
+   "t": 24.247,
+   "regel": 4
+  },
+  {
+   "kind": "buzz",
+   "t": 37.448,
+   "regel": 5
+  },
+  {
+   "kind": "buzz",
+   "t": 61.79,
+   "regel": 6
+  },
+  {
+   "kind": "buzz",
+   "t": 78.503,
+   "regel": 7
+  },
+  {
+   "kind": "buzz",
+   "t": 97.227,
+   "regel": 8
+  },
+  {
+   "kind": "endkarte",
+   "t": 106.523
+  },
+  {
+   "kind": "weiss",
+   "t": 10.057
+  },
+  {
+   "kind": "zeitsprung",
+   "t": 46.471,
+   "t1": 48.021,
+   "text": "08:18\nNOCH 3 MINUTEN"
+  },
+  {
+   "kind": "schranke_v",
+   "t": 0.12
+  },
+  {
+   "kind": "rueck_v",
+   "t": 6.742
+  },
+  {
+   "kind": "rumms_v",
+   "t": 7.042
+  },
+  {
+   "kind": "aufprall_v",
+   "t": 10.057
+  },
+  {
+   "kind": "schule",
+   "t": 10.057
+  },
+  {
+   "kind": "sprung0",
+   "t": 46.471
+  },
+  {
+   "kind": "sprung1",
+   "t": 48.021
+  },
+  {
+   "kind": "kurve",
+   "t": 57.939
+  },
+  {
+   "kind": "hupe",
+   "t": 65.711
+  },
+  {
+   "kind": "anfahren",
+   "t": 67.061
+  },
+  {
+   "kind": "blinken",
+   "t": 68.744
+  },
+  {
+   "kind": "handbremse",
+   "t": 69.794
+  },
+  {
+   "kind": "schranke_ab",
+   "t": 70.044
+  },
+  {
+   "kind": "zug1",
+   "t": 72.941
+  },
+  {
+   "kind": "tuer",
+   "t": 85.079
+  },
+  {
+   "kind": "lauf",
+   "t": 87.023
+  },
+  {
+   "kind": "unter",
+   "t": 89.073
+  },
+  {
+   "kind": "stecken",
+   "t": 91.555
+  },
+  {
+   "kind": "horn2",
+   "t": 94.19
+  }
+ ],
+ "total": 110.523,
+ "sr": 24000,
+ "vorlaeufig": false
+}

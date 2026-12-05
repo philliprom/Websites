@@ -1,0 +1,947 @@
+{
+ "v01": [
+  {
+   "datei": "v01_c2.wav",
+   "score": 1.768,
+   "wer": 0.0,
+   "rand": -72.1,
+   "mean": 0.99,
+   "min": 0.93,
+   "sim": 0.985,
+   "dur": 3.16,
+   "hyp": "Der Laster muss weiter. Wir stehen auf den Gleisen."
+  },
+  {
+   "datei": "v01_c1.wav",
+   "score": 1.444,
+   "wer": 0.0,
+   "rand": -33.2,
+   "mean": 0.98,
+   "min": 0.9,
+   "sim": 0.986,
+   "dur": 3.36,
+   "hyp": "Der Laster muss weiter. Wir stehen auf den Gleisen."
+  },
+  {
+   "datei": "v01_c0.wav",
+   "score": 1.424,
+   "wer": 0.0,
+   "rand": -34.5,
+   "mean": 0.98,
+   "min": 0.89,
+   "sim": 0.982,
+   "dur": 2.91,
+   "hyp": "Der Laster muss weiter. Wir stehen auf den Gleisen."
+  }
+ ],
+ "v02": [
+  {
+   "datei": "v02_c1.wav",
+   "score": 1.656,
+   "wer": 0.0,
+   "rand": -74.0,
+   "mean": 0.95,
+   "min": 0.84,
+   "sim": 0.98,
+   "dur": 2.79,
+   "hyp": "Zurück! Fahren Sie zurück! Schnell!"
+  },
+  {
+   "datei": "v02_c0.wav",
+   "score": 1.633,
+   "wer": 0.0,
+   "rand": -74.7,
+   "mean": 0.95,
+   "min": 0.82,
+   "sim": 0.979,
+   "dur": 2.39,
+   "hyp": "Zurück! Fahren Sie zurück! Schnell!"
+  },
+  {
+   "datei": "v02_c2.wav",
+   "score": 1.344,
+   "wer": 0.0,
+   "rand": -32.9,
+   "mean": 0.95,
+   "min": 0.83,
+   "sim": 0.979,
+   "dur": 2.85,
+   "hyp": "Zurück! Fahren Sie zurück! Schnell!"
+  }
+ ],
+ "v03": [
+  {
+   "datei": "v03_c1.wav",
+   "score": 1.402,
+   "wer": 0.17,
+   "rand": -86.2,
+   "mean": 0.97,
+   "min": 0.91,
+   "sim": 0.987,
+   "dur": 2.37,
+   "hyp": "Herr Wolf, da kommt ein Zug!"
+  },
+  {
+   "datei": "v03_c2.wav",
+   "score": 1.377,
+   "wer": 0.17,
+   "rand": -82.3,
+   "mean": 0.97,
+   "min": 0.88,
+   "sim": 0.984,
+   "dur": 2.32,
+   "hyp": "Herr Wolf, da kommt ein Zug!"
+  },
+  {
+   "datei": "v03_c0.wav",
+   "score": 1.318,
+   "wer": 0.17,
+   "rand": -56.4,
+   "mean": 0.95,
+   "min": 0.85,
+   "sim": 0.972,
+   "dur": 2.59,
+   "hyp": "Herr Wolf, da kommt ein Zug!"
+  }
+ ],
+ "w01": [
+  {
+   "datei": "w01_c1.wav",
+   "score": 1.36,
+   "wer": 0.1,
+   "rand": -40.7,
+   "mean": 0.95,
+   "min": 0.72,
+   "sim": 0.983,
+   "dur": 3.85,
+   "hyp": "Hier. Wir stehen alle auf der Liste. Herr Wolf zuerst."
+  },
+  {
+   "datei": "w01_c0.wav",
+   "score": 1.32,
+   "wer": 0.1,
+   "rand": -73.6,
+   "mean": 0.95,
+   "min": 0.67,
+   "sim": 0.982,
+   "dur": 4.16,
+   "hyp": "Hier, wir stehen alle auf der Liste. Herr Wolf zuerst."
+  },
+  {
+   "datei": "w01_c2.wav",
+   "score": 1.17,
+   "wer": 0.1,
+   "rand": -39.1,
+   "mean": 0.97,
+   "min": 0.84,
+   "sim": 0.984,
+   "dur": 4.07,
+   "hyp": "Hier. Wir stehen alle auf der Liste. Herr Wolf zuerst."
+  }
+ ],
+ "w02": [
+  {
+   "datei": "w02_c2.wav",
+   "score": 1.659,
+   "wer": 0.0,
+   "rand": -75.8,
+   "mean": 0.97,
+   "min": 0.83,
+   "sim": 0.982,
+   "dur": 2.73,
+   "hyp": "Was soll der Mist? Hast du das geschrieben?"
+  },
+  {
+   "datei": "w02_c1.wav",
+   "score": 1.632,
+   "wer": 0.0,
+   "rand": -78.3,
+   "mean": 0.96,
+   "min": 0.81,
+   "sim": 0.974,
+   "dur": 2.42,
+   "hyp": "Was soll der Mist? Hast du das geschrieben?"
+  },
+  {
+   "datei": "w02_c0.wav",
+   "score": 1.61,
+   "wer": 0.0,
+   "rand": -75.4,
+   "mean": 0.95,
+   "min": 0.78,
+   "sim": 0.982,
+   "dur": 2.83,
+   "hyp": "Was soll der Mist? Hast du das geschrieben?"
+  }
+ ],
+ "w03": [
+  {
+   "datei": "w03_c1.wav",
+   "score": 1.464,
+   "wer": 0.0,
+   "rand": -31.7,
+   "mean": 0.98,
+   "min": 0.94,
+   "sim": 0.975,
+   "dur": 2.32,
+   "hyp": "Die Nummer wusste das mit dem Bus. Vorher!"
+  },
+  {
+   "datei": "w03_c2.wav",
+   "score": 1.384,
+   "wer": 0.0,
+   "rand": -24.5,
+   "mean": 0.97,
+   "min": 0.85,
+   "sim": 0.978,
+   "dur": 2.8,
+   "hyp": "Die Nummer wusste das mit dem Bus. Vorher!"
+  },
+  {
+   "datei": "w03_c0.wav",
+   "score": 1.329,
+   "wer": 0.0,
+   "rand": -22.8,
+   "mean": 0.96,
+   "min": 0.79,
+   "sim": 0.98,
+   "dur": 2.4,
+   "hyp": "Die Nummer wusste das mit dem Bus. Vorher!"
+  }
+ ],
+ "r4": [
+  {
+   "datei": "r4_c2.wav",
+   "score": 0.963,
+   "wer": 0.33,
+   "rand": -81.5,
+   "mean": 0.92,
+   "min": 0.84,
+   "sim": 0.984,
+   "dur": 3.75,
+   "hyp": "Regel 4. Herr Wolf stirbt um 8 .21 Uhr."
+  },
+  {
+   "datei": "r4_c0.wav",
+   "score": 0.834,
+   "wer": 0.33,
+   "rand": -82.5,
+   "mean": 0.9,
+   "min": 0.71,
+   "sim": 0.981,
+   "dur": 4.06,
+   "hyp": "Regel 4. Herr Wolf stirbt um 8 .21 Uhr."
+  },
+  {
+   "datei": "r4_c1.wav",
+   "score": 0.759,
+   "wer": 0.33,
+   "rand": -87.4,
+   "mean": 0.89,
+   "min": 0.63,
+   "sim": 0.986,
+   "dur": 3.56,
+   "hyp": "Regel 4. Herr Wolf stirbt um 8 .21 Uhr."
+  }
+ ],
+ "w04": [
+  {
+   "datei": "w04_c0.wav",
+   "score": 1.336,
+   "wer": 0.2,
+   "rand": -82.0,
+   "mean": 0.97,
+   "min": 0.92,
+   "sim": 0.981,
+   "dur": 1.74,
+   "hyp": "Das ist in 15 Minuten."
+  },
+  {
+   "datei": "w04_c2.wav",
+   "score": 1.329,
+   "wer": 0.2,
+   "rand": -74.1,
+   "mean": 0.97,
+   "min": 0.92,
+   "sim": 0.973,
+   "dur": 1.58,
+   "hyp": "Das ist in 15 Minuten!"
+  },
+  {
+   "datei": "w04_c1.wav",
+   "score": 1.309,
+   "wer": 0.2,
+   "rand": -70.9,
+   "mean": 0.96,
+   "min": 0.9,
+   "sim": 0.978,
+   "dur": 1.73,
+   "hyp": "Das ist in 15 Minuten."
+  }
+ ],
+ "w05": [
+  {
+   "datei": "w05_c1.wav",
+   "score": 1.641,
+   "wer": 0.0,
+   "rand": -45.0,
+   "mean": 0.95,
+   "min": 0.82,
+   "sim": 0.986,
+   "dur": 3.84,
+   "hyp": "Schluss jetzt. Ins Auto. Ich bring euch nach Hause."
+  },
+  {
+   "datei": "w05_c2.wav",
+   "score": 1.287,
+   "wer": 0.11,
+   "rand": -53.5,
+   "mean": 0.92,
+   "min": 0.69,
+   "sim": 0.986,
+   "dur": 4.0,
+   "hyp": "Schluss jetzt. Ins Auto. Ich bringe euch nach Hause."
+  },
+  {
+   "datei": "w05_c0.wav",
+   "score": 1.256,
+   "wer": 0.0,
+   "rand": -37.8,
+   "mean": 0.94,
+   "min": 0.73,
+   "sim": 0.98,
+   "dur": 3.49,
+   "hyp": "Schluss jetzt. Ins Auto. Ich bring euch nach Hause."
+  }
+ ],
+ "w06": [
+  {
+   "datei": "w06_c2.wav",
+   "score": 1.607,
+   "wer": 0.0,
+   "rand": -85.5,
+   "mean": 0.93,
+   "min": 0.81,
+   "sim": 0.978,
+   "dur": 2.78,
+   "hyp": "Nein, ich hab gesehen, wie sie sterben."
+  },
+  {
+   "datei": "w06_c0.wav",
+   "score": 1.484,
+   "wer": 0.0,
+   "rand": -83.2,
+   "mean": 0.91,
+   "min": 0.68,
+   "sim": 0.983,
+   "dur": 2.59,
+   "hyp": "Nein, ich hab gesehen, wie sie sterben."
+  },
+  {
+   "datei": "w06_c1.wav",
+   "score": 1.446,
+   "wer": 0.0,
+   "rand": -59.5,
+   "mean": 0.91,
+   "min": 0.63,
+   "sim": 0.978,
+   "dur": 2.4,
+   "hyp": "Nein! Ich hab gesehen, wie sie sterben!"
+  }
+ ],
+ "r5": [
+  {
+   "datei": "r5_c1.wav",
+   "score": 1.561,
+   "wer": 0.0,
+   "rand": -84.9,
+   "mean": 0.9,
+   "min": 0.78,
+   "sim": 0.986,
+   "dur": 3.26,
+   "hyp": "Regel 5. Setz dich nach vorn, neben ihn."
+  },
+  {
+   "datei": "r5_c0.wav",
+   "score": 1.554,
+   "wer": 0.0,
+   "rand": -85.3,
+   "mean": 0.91,
+   "min": 0.76,
+   "sim": 0.983,
+   "dur": 3.5,
+   "hyp": "Regel 5. Setz dich nach vorn, neben ihn."
+  },
+  {
+   "datei": "r5_c2.wav",
+   "score": 1.445,
+   "wer": 0.0,
+   "rand": -80.2,
+   "mean": 0.88,
+   "min": 0.66,
+   "sim": 0.984,
+   "dur": 3.9,
+   "hyp": "Regel 5. Setz dich nach vorn. Neben ihn."
+  }
+ ],
+ "w07": [
+  {
+   "datei": "w07_c2.wav",
+   "score": 1.665,
+   "wer": 0.0,
+   "rand": -83.3,
+   "mean": 0.94,
+   "min": 0.86,
+   "sim": 0.987,
+   "dur": 2.79,
+   "hyp": "Ich sitz vorne. Hinten wird mir schlecht."
+  },
+  {
+   "datei": "w07_c1.wav",
+   "score": 1.659,
+   "wer": 0.0,
+   "rand": -76.0,
+   "mean": 0.94,
+   "min": 0.86,
+   "sim": 0.988,
+   "dur": 2.85,
+   "hyp": "Ich sitz vorne. Hinten wird mir schlecht."
+  },
+  {
+   "datei": "w07_c0.wav",
+   "score": 1.639,
+   "wer": 0.0,
+   "rand": -63.1,
+   "mean": 0.93,
+   "min": 0.85,
+   "sim": 0.985,
+   "dur": 2.8,
+   "hyp": "Ich sitz vorne. Hinten wird mir schlecht."
+  }
+ ],
+ "w08": [
+  {
+   "datei": "w08_c1.wav",
+   "score": 1.646,
+   "wer": 0.0,
+   "rand": -42.4,
+   "mean": 0.92,
+   "min": 0.87,
+   "sim": 0.978,
+   "dur": 1.82,
+   "hyp": "Heute nicht Lara, bitte."
+  },
+  {
+   "datei": "w08_c2.wav",
+   "score": 1.631,
+   "wer": 0.0,
+   "rand": -85.1,
+   "mean": 0.91,
+   "min": 0.86,
+   "sim": 0.979,
+   "dur": 2.03,
+   "hyp": "Heute nicht Lara, bitte."
+  },
+  {
+   "datei": "w08_c0.wav",
+   "score": 1.488,
+   "wer": 0.0,
+   "rand": -82.4,
+   "mean": 0.89,
+   "min": 0.71,
+   "sim": 0.98,
+   "dur": 1.94,
+   "hyp": "Heute nicht Lara, bitte."
+  }
+ ],
+ "w09": [
+  {
+   "datei": "w09_c1.wav",
+   "score": 1.759,
+   "wer": 0.0,
+   "rand": -82.1,
+   "mean": 0.98,
+   "min": 0.93,
+   "sim": 0.983,
+   "dur": 2.28,
+   "hyp": "Kreuzbach. Da ist der Bahnübergang."
+  },
+  {
+   "datei": "w09_c0.wav",
+   "score": 1.756,
+   "wer": 0.0,
+   "rand": -72.5,
+   "mean": 0.98,
+   "min": 0.93,
+   "sim": 0.982,
+   "dur": 2.17,
+   "hyp": "Kreuzbach, da ist der Bahnübergang."
+  },
+  {
+   "datei": "w09_c2.wav",
+   "score": 1.756,
+   "wer": 0.0,
+   "rand": -81.2,
+   "mean": 0.98,
+   "min": 0.93,
+   "sim": 0.981,
+   "dur": 2.32,
+   "hyp": "Kreuzbach. Da ist der Bahnübergang."
+  }
+ ],
+ "w10": [
+  {
+   "datei": "w10_c1.wav",
+   "score": 1.706,
+   "wer": 0.0,
+   "rand": -71.6,
+   "mean": 0.96,
+   "min": 0.89,
+   "sim": 0.976,
+   "dur": 1.8,
+   "hyp": "Es gibt keinen anderen Weg, Finn."
+  },
+  {
+   "datei": "w10_c0.wav",
+   "score": 1.684,
+   "wer": 0.0,
+   "rand": -69.4,
+   "mean": 0.96,
+   "min": 0.87,
+   "sim": 0.974,
+   "dur": 1.97,
+   "hyp": "Es gibt keinen anderen Weg, Finn."
+  },
+  {
+   "datei": "w10_c2.wav",
+   "score": 1.68,
+   "wer": 0.0,
+   "rand": -53.1,
+   "mean": 0.96,
+   "min": 0.87,
+   "sim": 0.973,
+   "dur": 1.84,
+   "hyp": "Es gibt keinen anderen Weg, Finn."
+  }
+ ],
+ "w11": [
+  {
+   "datei": "w11_c2.wav",
+   "score": 1.524,
+   "wer": 0.0,
+   "rand": -84.8,
+   "mean": 0.92,
+   "min": 0.71,
+   "sim": 0.981,
+   "dur": 2.69,
+   "hyp": "Der gelbe Laster, den hab ich gesehen."
+  },
+  {
+   "datei": "w11_c0.wav",
+   "score": 1.482,
+   "wer": 0.0,
+   "rand": -60.2,
+   "mean": 0.92,
+   "min": 0.67,
+   "sim": 0.977,
+   "dur": 2.4,
+   "hyp": "Der gelbe Laster, den hab ich gesehen."
+  },
+  {
+   "datei": "w11_c1.wav",
+   "score": 1.286,
+   "wer": 0.0,
+   "rand": -36.9,
+   "mean": 0.93,
+   "min": 0.78,
+   "sim": 0.979,
+   "dur": 1.84,
+   "hyp": "Der gelbe Laster, den hab ich gesehen."
+  }
+ ],
+ "r6": [
+  {
+   "datei": "r6_c1.wav",
+   "score": 1.74,
+   "wer": 0.0,
+   "rand": -78.5,
+   "mean": 0.96,
+   "min": 0.93,
+   "sim": 0.984,
+   "dur": 3.08,
+   "hyp": "Regel 6. Wenn einer hupt, Handbremse."
+  },
+  {
+   "datei": "r6_c2.wav",
+   "score": 1.734,
+   "wer": 0.0,
+   "rand": -82.8,
+   "mean": 0.96,
+   "min": 0.93,
+   "sim": 0.98,
+   "dur": 3.54,
+   "hyp": "Regel 6. Wenn einer hupt, Handbremse."
+  },
+  {
+   "datei": "r6_c0.wav",
+   "score": 1.714,
+   "wer": 0.0,
+   "rand": -85.2,
+   "mean": 0.95,
+   "min": 0.91,
+   "sim": 0.986,
+   "dur": 3.08,
+   "hyp": "Regel 6. Wenn einer hupt, Handbremse."
+  }
+ ],
+ "w12": [
+  {
+   "datei": "w12_c0.wav",
+   "score": 1.138,
+   "wer": 0.17,
+   "rand": -60.5,
+   "mean": 0.9,
+   "min": 0.67,
+   "sim": 0.983,
+   "dur": 2.66,
+   "hyp": "Der drängelt. Ich fahre jetzt rüber."
+  },
+  {
+   "datei": "w12_c2.wav",
+   "score": 1.067,
+   "wer": 0.17,
+   "rand": -60.1,
+   "mean": 0.89,
+   "min": 0.59,
+   "sim": 0.987,
+   "dur": 2.56,
+   "hyp": "Der drängelt. Ich fahre jetzt rüber."
+  },
+  {
+   "datei": "w12_c1.wav",
+   "score": 0.891,
+   "wer": 0.17,
+   "rand": -68.6,
+   "mean": 0.86,
+   "min": 0.4,
+   "sim": 0.989,
+   "dur": 2.9,
+   "hyp": "Der drängelt. Ich fahre jetzt rüber."
+  }
+ ],
+ "w13": [
+  {
+   "datei": "w13_c0.wav",
+   "score": 1.762,
+   "wer": 0.0,
+   "rand": -81.5,
+   "mean": 0.98,
+   "min": 0.94,
+   "sim": 0.982,
+   "dur": 2.02,
+   "hyp": "Nein, die Schranke geht runter."
+  },
+  {
+   "datei": "w13_c1.wav",
+   "score": 1.74,
+   "wer": 0.0,
+   "rand": -79.1,
+   "mean": 0.98,
+   "min": 0.92,
+   "sim": 0.98,
+   "dur": 2.44,
+   "hyp": "Nein, die Schranke geht runter."
+  },
+  {
+   "datei": "w13_c2.wav",
+   "score": 1.727,
+   "wer": 0.0,
+   "rand": -85.2,
+   "mean": 0.97,
+   "min": 0.9,
+   "sim": 0.98,
+   "dur": 2.62,
+   "hyp": "Nein! Die Schranke geht runter!"
+  }
+ ],
+ "w14": [
+  {
+   "datei": "w14_c1.wav",
+   "score": 1.276,
+   "wer": 0.0,
+   "rand": -48.6,
+   "mean": 0.81,
+   "min": 0.54,
+   "sim": 0.984,
+   "dur": 2.02,
+   "hyp": "Finn, du hattest recht."
+  },
+  {
+   "datei": "w14_c2.wav",
+   "score": 1.211,
+   "wer": 0.0,
+   "rand": -56.5,
+   "mean": 0.79,
+   "min": 0.48,
+   "sim": 0.987,
+   "dur": 2.07,
+   "hyp": "Finn, du hattest recht."
+  },
+  {
+   "datei": "w14_c0.wav",
+   "score": 1.015,
+   "wer": 0.0,
+   "rand": -36.8,
+   "mean": 0.81,
+   "min": 0.58,
+   "sim": 0.986,
+   "dur": 2.0,
+   "hyp": "Finn, du hattest recht."
+  }
+ ],
+ "r7": [
+  {
+   "datei": "r7_c1.wav",
+   "score": 1.274,
+   "wer": 0.09,
+   "rand": -63.8,
+   "mean": 0.92,
+   "min": 0.63,
+   "sim": 0.984,
+   "dur": 4.6,
+   "hyp": "Regel 7. Herr Wolf ist übersprungen. Jetzt ist Lara die Erste."
+  },
+  {
+   "datei": "r7_c0.wav",
+   "score": 1.114,
+   "wer": 0.09,
+   "rand": -81.1,
+   "mean": 0.87,
+   "min": 0.48,
+   "sim": 0.984,
+   "dur": 5.09,
+   "hyp": "Regel 7, Herr Wolf ist übersprungen. Jetzt ist Lara die erste."
+  },
+  {
+   "datei": "r7_c2.wav",
+   "score": 0.771,
+   "wer": 0.09,
+   "rand": -62.1,
+   "mean": 0.85,
+   "min": 0.08,
+   "sim": 0.984,
+   "dur": 5.09,
+   "hyp": "Regel 7 – Herr Wolf ist übersprungen. Jetzt ist Lara die Erste."
+  }
+ ],
+ "w15": [
+  {
+   "datei": "w15_c2.wav",
+   "score": 1.684,
+   "wer": 0.0,
+   "rand": -85.6,
+   "mean": 0.96,
+   "min": 0.86,
+   "sim": 0.989,
+   "dur": 2.71,
+   "hyp": "Nein, ich bleib nicht in diesem Auto."
+  },
+  {
+   "datei": "w15_c0.wav",
+   "score": 1.662,
+   "wer": 0.0,
+   "rand": -81.5,
+   "mean": 0.95,
+   "min": 0.85,
+   "sim": 0.985,
+   "dur": 3.12,
+   "hyp": "Nein! Ich bleib nicht in diesem Auto!"
+  },
+  {
+   "datei": "w15_c1.wav",
+   "score": 1.619,
+   "wer": 0.0,
+   "rand": -85.6,
+   "mean": 0.94,
+   "min": 0.8,
+   "sim": 0.986,
+   "dur": 2.87,
+   "hyp": "Nein! Ich bleib nicht in diesem Auto!"
+  }
+ ],
+ "w16": [
+  {
+   "datei": "w16_c2.wav",
+   "score": 1.772,
+   "wer": 0.0,
+   "rand": -74.7,
+   "mean": 0.99,
+   "min": 0.93,
+   "sim": 0.986,
+   "dur": 3.43,
+   "hyp": "Lara! Warte! Die Schranke ist noch unten!"
+  },
+  {
+   "datei": "w16_c0.wav",
+   "score": 1.756,
+   "wer": 0.0,
+   "rand": -71.1,
+   "mean": 0.98,
+   "min": 0.92,
+   "sim": 0.985,
+   "dur": 3.3,
+   "hyp": "Lara, warte! Die Schranke ist noch unten."
+  },
+  {
+   "datei": "w16_c1.wav",
+   "score": 1.655,
+   "wer": 0.0,
+   "rand": -70.8,
+   "mean": 0.97,
+   "min": 0.81,
+   "sim": 0.986,
+   "dur": 3.2,
+   "hyp": "Lara! Warte, die Schranke ist noch unten!"
+  }
+ ],
+ "w17": [
+  {
+   "datei": "w17_c2.wav",
+   "score": 1.772,
+   "wer": 0.0,
+   "rand": -79.0,
+   "mean": 0.99,
+   "min": 0.95,
+   "sim": 0.976,
+   "dur": 1.63,
+   "hyp": "Warum geht die Schranke nicht hoch?"
+  },
+  {
+   "datei": "w17_c0.wav",
+   "score": 1.76,
+   "wer": 0.0,
+   "rand": -69.2,
+   "mean": 0.99,
+   "min": 0.94,
+   "sim": 0.973,
+   "dur": 1.62,
+   "hyp": "Warum geht die Schranke nicht hoch?"
+  },
+  {
+   "datei": "w17_c1.wav",
+   "score": 1.759,
+   "wer": 0.0,
+   "rand": -80.9,
+   "mean": 0.99,
+   "min": 0.93,
+   "sim": 0.977,
+   "dur": 1.68,
+   "hyp": "Warum geht die Schranke nicht hoch?"
+  }
+ ],
+ "w18": [
+  {
+   "datei": "w18_c2.wav",
+   "score": 1.686,
+   "wer": 0.0,
+   "rand": -81.5,
+   "mean": 0.97,
+   "min": 0.85,
+   "sim": 0.979,
+   "dur": 2.15,
+   "hyp": "Da kommt noch ein Zug, von rechts!"
+  },
+  {
+   "datei": "w18_c1.wav",
+   "score": 1.681,
+   "wer": 0.0,
+   "rand": -76.6,
+   "mean": 0.97,
+   "min": 0.85,
+   "sim": 0.979,
+   "dur": 2.31,
+   "hyp": "Da kommt noch ein Zug, von rechts!"
+  },
+  {
+   "datei": "w18_c0.wav",
+   "score": 1.359,
+   "wer": 0.0,
+   "rand": -29.4,
+   "mean": 0.97,
+   "min": 0.83,
+   "sim": 0.979,
+   "dur": 1.92,
+   "hyp": "Da kommt noch ein Zug! Von rechts!"
+  }
+ ],
+ "r8": [
+  {
+   "datei": "r8_c0.wav",
+   "score": 1.7,
+   "wer": 0.0,
+   "rand": -84.9,
+   "mean": 0.97,
+   "min": 0.87,
+   "sim": 0.986,
+   "dur": 4.44,
+   "hyp": "Regel 8. Lauf nicht zu ihr. Ruf nicht ihren Namen."
+  },
+  {
+   "datei": "r8_c2.wav",
+   "score": 1.687,
+   "wer": 0.0,
+   "rand": -77.6,
+   "mean": 0.96,
+   "min": 0.86,
+   "sim": 0.988,
+   "dur": 4.23,
+   "hyp": "Regel 8. Lauf nicht zu ihr. Ruf nicht ihren Namen."
+  },
+  {
+   "datei": "r8_c1.wav",
+   "score": 1.407,
+   "wer": 0.0,
+   "rand": -30.8,
+   "mean": 0.96,
+   "min": 0.9,
+   "sim": 0.98,
+   "dur": 3.68,
+   "hyp": "Regel 8. Lauf nicht zu ihr. Ruf nicht ihren Namen."
+  }
+ ],
+ "w19": [
+  {
+   "datei": "w19_c2.wav",
+   "score": 1.657,
+   "wer": 0.0,
+   "rand": -44.0,
+   "mean": 0.96,
+   "min": 0.83,
+   "sim": 0.985,
+   "dur": 2.31,
+   "hyp": "Finn, mach was! Der Zug kommt!"
+  },
+  {
+   "datei": "w19_c1.wav",
+   "score": 1.63,
+   "wer": 0.0,
+   "rand": -67.6,
+   "mean": 0.95,
+   "min": 0.8,
+   "sim": 0.987,
+   "dur": 2.45,
+   "hyp": "Finn! Mach was! Der Zug kommt!"
+  },
+  {
+   "datei": "w19_c0.wav",
+   "score": 1.298,
+   "wer": 0.0,
+   "rand": -39.4,
+   "mean": 0.95,
+   "min": 0.77,
+   "sim": 0.984,
+   "dur": 2.16,
+   "hyp": "Finn! Mach was, der Zug kommt!"
+  }
+ ]
+}

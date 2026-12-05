@@ -1,0 +1,42 @@
+[
+ {
+  "j": 0,
+  "wer": 0.0,
+  "f0": 216,
+  "dur": 4.88,
+  "cps": 15.6,
+  "hyp": "Nach dem Busunglück bleibt die Talbrücke gesperrt. Umleitung über Kreuzbach."
+ },
+ {
+  "j": 1,
+  "wer": 0.1,
+  "f0": 236,
+  "dur": 4.8,
+  "cps": 15.8,
+  "hyp": "Nach dem Bußunglück bleibt die Talbrücke gesperrt. Umleitung über Kreuzbach."
+ },
+ {
+  "j": 2,
+  "wer": 0.0,
+  "f0": 214,
+  "dur": 4.64,
+  "cps": 16.4,
+  "hyp": "Nach dem Busunglück bleibt die Talbrücke gesperrt. Umleitung über Kreuzbach."
+ },
+ {
+  "j": 3,
+  "wer": 0.0,
+  "f0": 202,
+  "dur": 4.96,
+  "cps": 15.3,
+  "hyp": "Nach dem Busunglück bleibt die Talbrücke gesperrt. Umleitung über Kreuzbach."
+ },
+ {
+  "j": 4,
+  "wer": 0.1,
+  "f0": 234,
+  "dur": 5.92,
+  "cps": 12.8,
+  "hyp": "Nach dem Buschunglück bleibt die Talbrücke gesperrt. Umleitung über Kreuzbach."
+ }
+]

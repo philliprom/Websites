@@ -1,0 +1,914 @@
+{
+ "v01": {
+  "gewinner": 3,
+  "alt": {
+   "sim": 0.986,
+   "neig": -12.5,
+   "f0": 98
+  },
+  "kandidaten": [
+   {
+    "id": "v01",
+    "j": 0,
+    "dur": 2.88,
+    "f0": 290,
+    "wer": 0.0,
+    "hyp": "Der Laster muss weiter! Wir stehen auf den Gleisen!",
+    "sec": 17.0,
+    "sim": 0.937,
+    "neig": -0.2
+   },
+   {
+    "id": "v01",
+    "j": 1,
+    "dur": 3.12,
+    "f0": 239,
+    "wer": 0.0,
+    "hyp": "Der Laster muss weiter! Wir stehen auf den Gleisen!",
+    "sec": 14.5,
+    "sim": 0.944,
+    "neig": 0.2
+   },
+   {
+    "id": "v01",
+    "j": 2,
+    "dur": 2.8,
+    "f0": 279,
+    "wer": 0.0,
+    "hyp": "Der Laster muss weiter, wir stehen auf den Gleisen!",
+    "sec": 13.0,
+    "sim": 0.924,
+    "neig": 3.3
+   },
+   {
+    "id": "v01",
+    "j": 3,
+    "dur": 3.28,
+    "f0": 203,
+    "wer": 0.0,
+    "hyp": "Der Laster muss weiter! Wir stehen auf den Gleisen!",
+    "sec": 15.8,
+    "sim": 0.953,
+    "neig": -2.6
+   },
+   {
+    "id": "v01",
+    "j": 4,
+    "dur": 3.2,
+    "f0": 332,
+    "wer": 0.0,
+    "hyp": "Der Laster muss weiter! Wir stehen auf den Gleisen!",
+    "sec": 19.2,
+    "sim": 0.934,
+    "neig": 0.7
+   },
+   {
+    "id": "v01",
+    "j": 5,
+    "dur": 2.72,
+    "f0": 338,
+    "wer": 0.0,
+    "hyp": "Der Laster muss weiter! Wir stehen auf den Gleisen!",
+    "sec": 16.4,
+    "sim": 0.934,
+    "neig": 3.3
+   }
+  ]
+ },
+ "v02": {
+  "gewinner": 5,
+  "alt": {
+   "sim": 0.98,
+   "neig": -2.5,
+   "f0": 357
+  },
+  "kandidaten": [
+   {
+    "id": "v02",
+    "j": 0,
+    "dur": 3.36,
+    "f0": 279,
+    "wer": 0.4,
+    "hyp": "Zurück! Fahre die zurück! Schnell!",
+    "sec": 17.3,
+    "sim": 0.947,
+    "neig": 5.5
+   },
+   {
+    "id": "v02",
+    "j": 1,
+    "dur": 4.88,
+    "f0": 302,
+    "wer": 0.2,
+    "hyp": "Zurück! Fahren Sie zurück! Schnee!",
+    "sec": 49.6,
+    "sim": 0.95,
+    "neig": 12.2
+   },
+   {
+    "id": "v02",
+    "j": 2,
+    "dur": 2.88,
+    "f0": 427,
+    "wer": 0.0,
+    "hyp": "Zurück! Fahren Sie zurück! Schnell!",
+    "sec": 13.2,
+    "sim": 0.96,
+    "neig": 3.0
+   },
+   {
+    "id": "v02",
+    "j": 3,
+    "dur": 2.72,
+    "f0": 444,
+    "wer": 0.0,
+    "hyp": "Zurück! Fahren Sie zurück! Schnell!",
+    "sec": 14.1,
+    "sim": 0.958,
+    "neig": 3.8
+   },
+   {
+    "id": "v02",
+    "j": 4,
+    "dur": 2.8,
+    "f0": 419,
+    "wer": 0.0,
+    "hyp": "Zurück! Fahren Sie zurück! Schnell!",
+    "sec": 16.2,
+    "sim": 0.967,
+    "neig": 2.1
+   },
+   {
+    "id": "v02",
+    "j": 5,
+    "dur": 3.2,
+    "f0": 277,
+    "wer": 0.0,
+    "hyp": "Zurück! Fahren Sie zurück! Schnell!",
+    "sec": 17.5,
+    "sim": 0.947,
+    "neig": 2.2
+   }
+  ]
+ },
+ "v03": {
+  "gewinner": null,
+  "alt": {
+   "sim": 0.986,
+   "neig": -2.1,
+   "f0": 317
+  },
+  "kandidaten": [
+   {
+    "id": "v03",
+    "j": 0,
+    "dur": 2.8,
+    "f0": 396,
+    "wer": 0.33,
+    "hyp": "Hervor! Da kommt ein Zug!",
+    "sec": 13.9,
+    "sim": 0.938,
+    "neig": -5.7
+   },
+   {
+    "id": "v03",
+    "j": 1,
+    "dur": 2.56,
+    "f0": 343,
+    "wer": 0.17,
+    "hyp": "Herr Wolf, da kommt ein Zug!",
+    "sec": 12.0,
+    "sim": 0.96,
+    "neig": -0.5
+   },
+   {
+    "id": "v03",
+    "j": 2,
+    "dur": 2.56,
+    "f0": 290,
+    "wer": 0.33,
+    "hyp": "Herr Wolf, da kommt dein Zug!",
+    "sec": 12.0,
+    "sim": 0.961,
+    "neig": -2.4
+   },
+   {
+    "id": "v03",
+    "j": 3,
+    "dur": 3.44,
+    "f0": 305,
+    "wer": 0.17,
+    "hyp": "Herr Wolf, da kommt ein Zug!",
+    "sec": 17.0,
+    "sim": 0.958,
+    "neig": 6.3
+   },
+   {
+    "id": "v03",
+    "j": 4,
+    "dur": 2.24,
+    "f0": 276,
+    "wer": 0.33,
+    "hyp": "Herr Wolf, da kommt dein Zug!",
+    "sec": 13.1,
+    "sim": 0.961,
+    "neig": 5.9
+   },
+   {
+    "id": "v03",
+    "j": 5,
+    "dur": 2.48,
+    "f0": 304,
+    "wer": 0.33,
+    "hyp": "Herr Wolf, da kommt ein Zog!",
+    "sec": 13.7,
+    "sim": 0.969,
+    "neig": 4.6
+   }
+  ]
+ },
+ "w02": {
+  "gewinner": 3,
+  "alt": {
+   "sim": 0.982,
+   "neig": -12.1,
+   "f0": 91
+  },
+  "kandidaten": [
+   {
+    "id": "w02",
+    "j": 0,
+    "dur": 4.16,
+    "f0": 413,
+    "wer": 0.0,
+    "hyp": "Was soll der Mist? Hast du das geschrieben?",
+    "sec": 19.8,
+    "sim": 0.925,
+    "neig": -1.4
+   },
+   {
+    "id": "w02",
+    "j": 1,
+    "dur": 4.32,
+    "f0": 361,
+    "wer": 0.0,
+    "hyp": "Was soll der Mist? Hast du das geschrieben?",
+    "sec": 18.1,
+    "sim": 0.93,
+    "neig": 3.6
+   },
+   {
+    "id": "w02",
+    "j": 2,
+    "dur": 4.4,
+    "f0": 316,
+    "wer": 0.0,
+    "hyp": "Was soll der Mist? Hast du das geschrieben?",
+    "sec": 19.2,
+    "sim": 0.954,
+    "neig": 1.3
+   },
+   {
+    "id": "w02",
+    "j": 3,
+    "dur": 4.64,
+    "f0": 159,
+    "wer": 0.0,
+    "hyp": "Was soll der Mist? Hast du das geschrieben?",
+    "sec": 22.1,
+    "sim": 0.955,
+    "neig": -0.1
+   },
+   {
+    "id": "w02",
+    "j": 4,
+    "dur": 4.24,
+    "f0": 357,
+    "wer": 0.0,
+    "hyp": "Was soll der Mist? Hast du das geschrieben?",
+    "sec": 21.3,
+    "sim": 0.93,
+    "neig": 6.3
+   },
+   {
+    "id": "w02",
+    "j": 5,
+    "dur": 2.96,
+    "f0": 296,
+    "wer": 0.0,
+    "hyp": "Was soll der Mist? Hast du das geschrieben?",
+    "sec": 15.9,
+    "sim": 0.944,
+    "neig": -0.1
+   }
+  ]
+ },
+ "w06": {
+  "gewinner": 1,
+  "alt": {
+   "sim": 0.978,
+   "neig": -12.9,
+   "f0": 194
+  },
+  "kandidaten": [
+   {
+    "id": "w06",
+    "j": 0,
+    "dur": 3.12,
+    "f0": 246,
+    "wer": 0.0,
+    "hyp": "Nein! Ich hab gesehen, wie sie sterben!",
+    "sec": 15.7,
+    "sim": 0.946,
+    "neig": -4.8
+   },
+   {
+    "id": "w06",
+    "j": 1,
+    "dur": 2.64,
+    "f0": 282,
+    "wer": 0.0,
+    "hyp": "Nein! Ich hab gesehen, wie sie sterben!",
+    "sec": 12.7,
+    "sim": 0.938,
+    "neig": 6.3
+   },
+   {
+    "id": "w06",
+    "j": 2,
+    "dur": 3.2,
+    "f0": 266,
+    "wer": 0.0,
+    "hyp": "Nein, ich hab gesehen, wie sie sterben.",
+    "sec": 14.8,
+    "sim": 0.963,
+    "neig": -4.3
+   },
+   {
+    "id": "w06",
+    "j": 3,
+    "dur": 3.68,
+    "f0": 372,
+    "wer": 0.0,
+    "hyp": "Nein! Ich hab gesehen, wie sie sterben!",
+    "sec": 17.2,
+    "sim": 0.936,
+    "neig": -0.6
+   },
+   {
+    "id": "w06",
+    "j": 4,
+    "dur": 4.32,
+    "f0": 372,
+    "wer": 0.0,
+    "hyp": "Nein! Ich hab gesehen, wie sie sterben!",
+    "sec": 23.4,
+    "sim": 0.949,
+    "neig": 0.1
+   },
+   {
+    "id": "w06",
+    "j": 5,
+    "dur": 3.52,
+    "f0": 412,
+    "wer": 0.0,
+    "hyp": "Nein! Ich hab gesehen, wie sie sterben!",
+    "sec": 20.7,
+    "sim": 0.935,
+    "neig": -0.0
+   }
+  ]
+ },
+ "w12": {
+  "gewinner": 5,
+  "alt": {
+   "sim": 0.984,
+   "neig": -9.0,
+   "f0": 101
+  },
+  "kandidaten": [
+   {
+    "id": "w12",
+    "j": 0,
+    "dur": 2.32,
+    "f0": 226,
+    "wer": 0.17,
+    "hyp": "Er drängelt! Ich fahr jetzt rüber!",
+    "sec": 12.2,
+    "sim": 0.947,
+    "neig": 5.4
+   },
+   {
+    "id": "w12",
+    "j": 1,
+    "dur": 2.96,
+    "f0": 260,
+    "wer": 0.17,
+    "hyp": "Der drängelt! Ich fahre jetzt rüber!",
+    "sec": 13.1,
+    "sim": 0.952,
+    "neig": 0.0
+   },
+   {
+    "id": "w12",
+    "j": 2,
+    "dur": 2.96,
+    "f0": 168,
+    "wer": 0.0,
+    "hyp": "Der drängelt! Ich fahr jetzt rüber!",
+    "sec": 14.1,
+    "sim": 0.962,
+    "neig": -1.7
+   },
+   {
+    "id": "w12",
+    "j": 3,
+    "dur": 4.24,
+    "f0": 217,
+    "wer": 0.0,
+    "hyp": "Der drängelt! Ich fahr jetzt rüber!",
+    "sec": 21.6,
+    "sim": 0.945,
+    "neig": -1.9
+   },
+   {
+    "id": "w12",
+    "j": 4,
+    "dur": 3.12,
+    "f0": 248,
+    "wer": 0.0,
+    "hyp": "Der drängelt! Ich fahr jetzt rüber!",
+    "sec": 17.2,
+    "sim": 0.951,
+    "neig": -1.0
+   },
+   {
+    "id": "w12",
+    "j": 5,
+    "dur": 2.72,
+    "f0": 216,
+    "wer": 0.0,
+    "hyp": "Der drängelt! Ich fahr jetzt rüber!",
+    "sec": 17.4,
+    "sim": 0.951,
+    "neig": 0.7
+   }
+  ]
+ },
+ "w13": {
+  "gewinner": 3,
+  "alt": {
+   "sim": 0.983,
+   "neig": -6.8,
+   "f0": 153
+  },
+  "kandidaten": [
+   {
+    "id": "w13",
+    "j": 0,
+    "dur": 2.88,
+    "f0": 442,
+    "wer": 0.0,
+    "hyp": "Nein! Die Schranke geht runter!",
+    "sec": 21.1,
+    "sim": 0.931,
+    "neig": -1.4
+   },
+   {
+    "id": "w13",
+    "j": 1,
+    "dur": 3.12,
+    "f0": 288,
+    "wer": 0.0,
+    "hyp": "Nein! Die Schranke geht runter!",
+    "sec": 13.4,
+    "sim": 0.939,
+    "neig": -4.4
+   },
+   {
+    "id": "w13",
+    "j": 2,
+    "dur": 2.96,
+    "f0": 426,
+    "wer": 0.0,
+    "hyp": "Nein! Die Schranke geht runter!",
+    "sec": 13.3,
+    "sim": 0.927,
+    "neig": 3.9
+   },
+   {
+    "id": "w13",
+    "j": 3,
+    "dur": 3.12,
+    "f0": 272,
+    "wer": 0.0,
+    "hyp": "Nein! Die Schranke geht runter!",
+    "sec": 17.0,
+    "sim": 0.92,
+    "neig": 1.1
+   },
+   {
+    "id": "w13",
+    "j": 4,
+    "dur": 5.12,
+    "f0": 421,
+    "wer": 0.2,
+    "hyp": "Nein, nein! Die Schranke geht runter!",
+    "sec": 26.2,
+    "sim": 0.92,
+    "neig": -5.5
+   },
+   {
+    "id": "w13",
+    "j": 5,
+    "dur": 2.64,
+    "f0": 415,
+    "wer": 0.0,
+    "hyp": "Nein! Die Schranke geht runter!",
+    "sec": 17.2,
+    "sim": 0.93,
+    "neig": -1.4
+   }
+  ]
+ },
+ "w14": {
+  "gewinner": 4,
+  "alt": {
+   "sim": 0.984,
+   "neig": -13.8,
+   "f0": 95
+  },
+  "kandidaten": [
+   {
+    "id": "w14",
+    "j": 0,
+    "dur": 3.2,
+    "f0": 96,
+    "wer": 0.0,
+    "hyp": "Finn... Du hattest Recht.",
+    "sec": 23.4,
+    "sim": 0.968,
+    "neig": -6.6
+   },
+   {
+    "id": "w14",
+    "j": 1,
+    "dur": 5.44,
+    "f0": 93,
+    "wer": 0.0,
+    "hyp": "Finn, du hattest recht.",
+    "sec": 21.3,
+    "sim": 0.967,
+    "neig": -5.8
+   },
+   {
+    "id": "w14",
+    "j": 2,
+    "dur": 4.16,
+    "f0": 121,
+    "wer": 0.25,
+    "hyp": "Finne, du hattest recht.",
+    "sec": 17.4,
+    "sim": 0.96,
+    "neig": -11.8
+   },
+   {
+    "id": "w14",
+    "j": 3,
+    "dur": 2.72,
+    "f0": 132,
+    "wer": 0.0,
+    "hyp": "Finn, du hattest recht.",
+    "sec": 14.9,
+    "sim": 0.97,
+    "neig": -11.8
+   },
+   {
+    "id": "w14",
+    "j": 4,
+    "dur": 4.8,
+    "f0": 122,
+    "wer": 0.0,
+    "hyp": "Finn, du hattest recht.",
+    "sec": 24.3,
+    "sim": 0.965,
+    "neig": 3.1
+   },
+   {
+    "id": "w14",
+    "j": 5,
+    "dur": 3.28,
+    "f0": 121,
+    "wer": 0.0,
+    "hyp": "Finn, du hattest recht.",
+    "sec": 20.6,
+    "sim": 0.963,
+    "neig": -7.5
+   }
+  ]
+ },
+ "w15": {
+  "gewinner": 2,
+  "alt": {
+   "sim": 0.989,
+   "neig": -8.2,
+   "f0": 280
+  },
+  "kandidaten": [
+   {
+    "id": "w15",
+    "j": 0,
+    "dur": 3.2,
+    "f0": 302,
+    "wer": 0.0,
+    "hyp": "Nein! Ich bleib nicht in diesem Auto!",
+    "sec": 21.7,
+    "sim": 0.96,
+    "neig": 1.1
+   },
+   {
+    "id": "w15",
+    "j": 1,
+    "dur": 9.6,
+    "f0": 301,
+    "wer": 0.86,
+    "hyp": "Nein! Ich bleib' nicht in diesem Auto! Ich bleib' nicht in diesem Auto!",
+    "sec": 38.9,
+    "sim": 0.955,
+    "neig": 7.5
+   },
+   {
+    "id": "w15",
+    "j": 2,
+    "dur": 3.04,
+    "f0": 319,
+    "wer": 0.0,
+    "hyp": "Nein! Ich bleib nicht in diesem Auto!",
+    "sec": 14.8,
+    "sim": 0.942,
+    "neig": 6.4
+   },
+   {
+    "id": "w15",
+    "j": 3,
+    "dur": 3.92,
+    "f0": 297,
+    "wer": 0.0,
+    "hyp": "Nein! Ich bleib nicht in diesem Auto!",
+    "sec": 20.8,
+    "sim": 0.959,
+    "neig": 4.3
+   },
+   {
+    "id": "w15",
+    "j": 4,
+    "dur": 3.28,
+    "f0": 359,
+    "wer": 0.0,
+    "hyp": "Nein! Ich bleib nicht in diesem Auto!",
+    "sec": 17.5,
+    "sim": 0.973,
+    "neig": 1.5
+   },
+   {
+    "id": "w15",
+    "j": 5,
+    "dur": 2.96,
+    "f0": 285,
+    "wer": 0.0,
+    "hyp": "Nein! Ich bleib nicht in diesem Auto!",
+    "sec": 24.6,
+    "sim": 0.96,
+    "neig": -1.3
+   }
+  ]
+ },
+ "w16": {
+  "gewinner": null,
+  "alt": {
+   "sim": 0.987,
+   "neig": -3.5,
+   "f0": 311
+  },
+  "kandidaten": [
+   {
+    "id": "w16",
+    "j": 0,
+    "dur": 2.96,
+    "f0": 419,
+    "wer": 0.14,
+    "hyp": "Mara! Warte! Die Schranke ist noch unten!",
+    "sec": 22.7,
+    "sim": 0.954,
+    "neig": 3.9
+   },
+   {
+    "id": "w16",
+    "j": 1,
+    "dur": 4.16,
+    "f0": 317,
+    "wer": 0.14,
+    "hyp": "Mara! Warte! Die Schranke ist noch unten!",
+    "sec": 17.7,
+    "sim": 0.956,
+    "neig": 5.2
+   },
+   {
+    "id": "w16",
+    "j": 2,
+    "dur": 3.84,
+    "f0": 438,
+    "wer": 0.14,
+    "hyp": "Noah! Warte! Die Schranke ist noch unten!",
+    "sec": 17.8,
+    "sim": 0.954,
+    "neig": -1.7
+   },
+   {
+    "id": "w16",
+    "j": 3,
+    "dur": 4.08,
+    "f0": 338,
+    "wer": 0.29,
+    "hyp": "Clara! Warte! Die Schonke ist noch unten!",
+    "sec": 24.0,
+    "sim": 0.951,
+    "neig": 4.1
+   },
+   {
+    "id": "w16",
+    "j": 4,
+    "dur": 4.72,
+    "f0": 399,
+    "wer": 0.29,
+    "hyp": "Laura! Warte! Die Schranke ist doch unten!",
+    "sec": 21.4,
+    "sim": 0.97,
+    "neig": -4.3
+   },
+   {
+    "id": "w16",
+    "j": 5,
+    "dur": 4.8,
+    "f0": 301,
+    "wer": 0.29,
+    "hyp": "Laya! Warte! Die Schanke ist noch unten!",
+    "sec": 36.9,
+    "sim": 0.941,
+    "neig": 8.5
+   }
+  ]
+ },
+ "w18": {
+  "gewinner": 2,
+  "alt": {
+   "sim": 0.98,
+   "neig": -10.0,
+   "f0": 293
+  },
+  "kandidaten": [
+   {
+    "id": "w18",
+    "j": 0,
+    "dur": 3.12,
+    "f0": 313,
+    "wer": 0.0,
+    "hyp": "Da kommt noch ein Zug, von rechts!",
+    "sec": 23.0,
+    "sim": 0.938,
+    "neig": -0.9
+   },
+   {
+    "id": "w18",
+    "j": 1,
+    "dur": 2.4,
+    "f0": 292,
+    "wer": 0.14,
+    "hyp": "Da guckt noch ein Zug! Von rechts!",
+    "sec": 12.0,
+    "sim": 0.949,
+    "neig": 2.8
+   },
+   {
+    "id": "w18",
+    "j": 2,
+    "dur": 2.48,
+    "f0": 311,
+    "wer": 0.0,
+    "hyp": "Da kommt noch ein Zug! Von rechts!",
+    "sec": 12.8,
+    "sim": 0.946,
+    "neig": 13.3
+   },
+   {
+    "id": "w18",
+    "j": 3,
+    "dur": 2.08,
+    "f0": 317,
+    "wer": 0.0,
+    "hyp": "Da kommt noch ein Zug, von rechts!",
+    "sec": 12.4,
+    "sim": 0.937,
+    "neig": 5.1
+   },
+   {
+    "id": "w18",
+    "j": 4,
+    "dur": 3.2,
+    "f0": 400,
+    "wer": 0.29,
+    "hyp": "Da gibt's noch einen Zug! Von rechts!",
+    "sec": 17.3,
+    "sim": 0.918,
+    "neig": 3.6
+   },
+   {
+    "id": "w18",
+    "j": 5,
+    "dur": 2.96,
+    "f0": 360,
+    "wer": 0.14,
+    "hyp": "Da kommt doch ein Zug! Von rechts!",
+    "sec": 24.4,
+    "sim": 0.961,
+    "neig": 6.4
+   }
+  ]
+ },
+ "w19": {
+  "gewinner": 4,
+  "alt": {
+   "sim": 0.985,
+   "neig": -4.8,
+   "f0": 245
+  },
+  "kandidaten": [
+   {
+    "id": "w19",
+    "j": 0,
+    "dur": 2.96,
+    "f0": 286,
+    "wer": 0.0,
+    "hyp": "Finn, mach was! Der Zug kommt!",
+    "sec": 20.5,
+    "sim": 0.954,
+    "neig": 3.3
+   },
+   {
+    "id": "w19",
+    "j": 1,
+    "dur": 4.96,
+    "f0": 398,
+    "wer": 0.5,
+    "hyp": "Ah, nein! Ich mach was! Der Zug kommt!",
+    "sec": 21.1,
+    "sim": 0.951,
+    "neig": -0.5
+   },
+   {
+    "id": "w19",
+    "j": 2,
+    "dur": 3.04,
+    "f0": 291,
+    "wer": 0.0,
+    "hyp": "Finn! Mach was! Der Zug kommt!",
+    "sec": 14.3,
+    "sim": 0.948,
+    "neig": 6.9
+   },
+   {
+    "id": "w19",
+    "j": 3,
+    "dur": 2.96,
+    "f0": 445,
+    "wer": 0.0,
+    "hyp": "Finn, mach was, der Zug kommt!",
+    "sec": 17.0,
+    "sim": 0.957,
+    "neig": 6.3
+   },
+   {
+    "id": "w19",
+    "j": 4,
+    "dur": 3.2,
+    "f0": 314,
+    "wer": 0.0,
+    "hyp": "Finn! Mach was! Der Zug kommt!",
+    "sec": 16.4,
+    "sim": 0.948,
+    "neig": 7.5
+   },
+   {
+    "id": "w19",
+    "j": 5,
+    "dur": 3.28,
+    "f0": 342,
+    "wer": 0.0,
+    "hyp": "Finn! Mach was! Der Zug kommt!",
+    "sec": 27.3,
+    "sim": 0.959,
+    "neig": 1.9
+   }
+  ]
+ }
+}
