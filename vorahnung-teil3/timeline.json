@@ -5,8 +5,8 @@
    "who": "lara",
    "kind": "zeile",
    "start": 0.35,
-   "end": 2.504,
-   "dur": 2.154,
+   "end": 2.151,
+   "dur": 1.801,
    "sub": "Emil! Der Draht!",
    "rot": [
     "Draht"
@@ -18,9 +18,9 @@
    "id": "v02",
    "who": "emil",
    "kind": "zeile",
-   "start": 2.624,
-   "end": 4.19,
-   "dur": 1.566,
+   "start": 2.271,
+   "end": 3.874,
+   "dur": 1.602,
    "sub": "Finn! Hilf mir!",
    "rot": [
     "Hilf mir"
@@ -32,9 +32,9 @@
    "id": "v03",
    "who": "finn",
    "kind": "zeile",
-   "start": 4.29,
-   "end": 6.551,
-   "dur": 2.261,
+   "start": 3.974,
+   "end": 5.158,
+   "dur": 1.184,
    "sub": "Emil! Nein!",
    "rot": [
     "Nein"
@@ -46,8 +46,8 @@
    "id": "a01",
    "who": "finn",
    "kind": "zeile",
-   "start": 8.001,
-   "end": 10.355,
+   "start": 6.608,
+   "end": 8.962,
    "dur": 2.355,
    "sub": "Lara! Halt still! Ich komme!",
    "rot": [
@@ -60,8 +60,8 @@
    "id": "w00",
    "who": "lara",
    "kind": "zeile",
-   "start": 10.605,
-   "end": 13.082,
+   "start": 9.212,
+   "end": 11.689,
    "dur": 2.477,
    "sub": "Mein Fuß steckt fest!",
    "rot": [
@@ -74,8 +74,8 @@
    "id": "a02",
    "who": "finn",
    "kind": "zeile",
-   "start": 13.282,
-   "end": 15.262,
+   "start": 11.889,
+   "end": 13.869,
    "dur": 1.98,
    "sub": "Raus aus dem Schuh! Jetzt!",
    "rot": [
@@ -88,8 +88,8 @@
    "id": "a03",
    "who": "finn",
    "kind": "regel",
-   "start": 17.962,
-   "end": 22.21,
+   "start": 16.569,
+   "end": 20.817,
    "dur": 4.248,
    "sub": "Du hast Regel 8 gebrochen. Dafür zahlt Emil.",
    "rot": [
@@ -102,8 +102,8 @@
    "id": "w01",
    "who": "lara",
    "kind": "zeile",
-   "start": 23.71,
-   "end": 25.715,
+   "start": 22.317,
+   "end": 24.321,
    "dur": 2.005,
    "sub": "Ich lebe noch…",
    "rot": [
@@ -116,8 +116,8 @@
    "id": "w02",
    "who": "finn",
    "kind": "zeile",
-   "start": 26.815,
-   "end": 29.338,
+   "start": 25.421,
+   "end": 27.945,
    "dur": 2.523,
    "sub": "Der Draht… genau das hab ich gesehen!",
    "rot": [
@@ -130,8 +130,8 @@
    "id": "r10",
    "who": "finn",
    "kind": "regel",
-   "start": 30.088,
-   "end": 34.093,
+   "start": 28.695,
+   "end": 32.7,
    "dur": 4.005,
    "sub": "Wenn der Draht reißt: Fass NICHTS aus Metall an.",
    "rot": [
@@ -144,8 +144,8 @@
    "id": "w03",
    "who": "finn",
    "kind": "zeile",
-   "start": 34.543,
-   "end": 36.514,
+   "start": 33.15,
+   "end": 35.121,
    "dur": 1.971,
    "sub": "Emil! Lass die Schranke los!",
    "rot": [
@@ -158,8 +158,8 @@
    "id": "w04",
    "who": "emil",
    "kind": "zeile",
-   "start": 36.664,
-   "end": 37.43,
+   "start": 35.271,
+   "end": 36.037,
    "dur": 0.766,
    "sub": "Was ist los?",
    "rot": [],
@@ -170,8 +170,8 @@
    "id": "w05",
    "who": "emil",
    "kind": "zeile",
-   "start": 39.33,
-   "end": 40.942,
+   "start": 37.937,
+   "end": 39.549,
    "dur": 1.612,
    "sub": "Alter… das war knapp.",
    "rot": [
@@ -184,8 +184,8 @@
    "id": "w06",
    "who": "wolff",
    "kind": "zeile",
-   "start": 41.492,
-   "end": 43.762,
+   "start": 40.099,
+   "end": 42.369,
    "dur": 2.27,
    "sub": "Kinder! Seid ihr verletzt?",
    "rot": [
@@ -198,8 +198,8 @@
    "id": "w07",
    "who": "finn",
    "kind": "zeile",
-   "start": 43.962,
-   "end": 46.934,
+   "start": 42.569,
+   "end": 45.541,
    "dur": 2.972,
    "sub": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!",
    "rot": [
@@ -212,8 +212,8 @@
    "id": "r11",
    "who": "finn",
    "kind": "regel",
-   "start": 47.734,
-   "end": 51.275,
+   "start": 46.341,
+   "end": 49.882,
    "dur": 3.541,
    "sub": "Emil ist übersprungen. Jetzt bist DU dran.",
    "rot": [
@@ -226,8 +226,8 @@
    "id": "w08",
    "who": "emil",
    "kind": "zeile",
-   "start": 52.725,
-   "end": 54.449,
+   "start": 51.332,
+   "end": 53.056,
    "dur": 1.724,
    "sub": "Finn… die Nummer ruft dich an.",
    "rot": [
@@ -240,77 +240,77 @@
  "events": [
   {
    "kind": "buzz",
-   "t": 17.312,
+   "t": 15.919,
    "regel": 9
   },
   {
    "kind": "buzz",
-   "t": 29.438,
+   "t": 28.045,
    "regel": 10
   },
   {
    "kind": "buzz",
-   "t": 47.084,
+   "t": 45.691,
    "regel": 11
   },
   {
    "kind": "endkarte",
-   "t": 55.949
+   "t": 54.556
   },
   {
    "kind": "weiss",
-   "t": 6.671
+   "t": 5.278
   },
   {
    "kind": "riss_v",
-   "t": 2.474
+   "t": 2.121
   },
   {
    "kind": "weiss_v",
-   "t": 6.671
+   "t": 5.278
   },
   {
    "kind": "start_r",
-   "t": 7.101
+   "t": 5.708
   },
   {
    "kind": "lauf",
-   "t": 8.101
+   "t": 6.708
   },
   {
    "kind": "raus",
-   "t": 14.962
+   "t": 13.569
   },
   {
    "kind": "sprung",
-   "t": 15.312
+   "t": 13.919
   },
   {
    "kind": "vorbei",
-   "t": 15.912
+   "t": 14.519
   },
   {
    "kind": "halt",
-   "t": 25.912
+   "t": 24.519
   },
   {
    "kind": "sack",
-   "t": 24.212
+   "t": 22.819
   },
   {
    "kind": "schnitt",
-   "t": 26.215
+   "t": 24.821
   },
   {
    "kind": "riss",
-   "t": 37.55
+   "t": 36.157
   },
   {
    "kind": "anruf",
-   "t": 51.725
+   "t": 50.332
   }
  ],
- "total": 59.949,
+ "total": 58.556,
  "sr": 24000,
  "vorlaeufig": false
 }
