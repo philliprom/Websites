@@ -152,18 +152,7 @@
   ]
  },
  "v03": {
-  "gewinner": {
-   "id": "v03",
-   "j": 4,
-   "dur": 2.56,
-   "f0": 391,
-   "wer": 0.0,
-   "hyp": "Emil, nein!",
-   "sec": 17.4,
-   "sim": 0.915,
-   "neig": 5.8,
-   "manuell": "e2 war mit Pausen 3,8 s lang (Haken zu träge); e4: gleicher Sprecher-Ähnlichkeitswert, langer Schrei, über F0-Grenze, weil geschrien"
-  },
+  "gewinner": 4,
   "alt": {
    "sim": 0.972,
    "neig": -11.1,
@@ -236,7 +225,8 @@
     "sim": 0.908,
     "neig": 1.5
    }
-  ]
+  ],
+  "manuell": "e2 war mit Pausen 3,8 s lang (Haken zu träge); e4: gleicher Sprecher-Ähnlichkeitswert, langer Schrei, über F0-Grenze, weil geschrien"
  },
  "a01": {
   "gewinner": 4,
