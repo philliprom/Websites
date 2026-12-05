@@ -1,7 +1,7 @@
 #!/bin/bash
 # Teil 3: beide Zweige nacheinander: Zeitleiste (echte Stimmen) -> Handybilder -> Einstellungsliste -> Rendern (2 Prozesse)
 # -> Ton -> Schnitt -> Lautheit. Die Vision (00a-00c) wird nur in Zweig A gerendert und für B kopiert, wenn die Zeiten gleich sind.
-# Aufruf: ablauf.sh [A B]   (Standard: A B)
+# Aufruf: S=<ordner> bash ablauf.sh [A B]   (Standard: A B); NUR_TON=1: nur Ton, Schnitt, Prüfung (Bilder liegen schon)
 set -eo pipefail
 S=${S:?S auf den Ordner mit bl/, vx/, models/ setzen}
 cd "$(dirname "$0")"
@@ -13,6 +13,10 @@ log() { echo "[$(date +%T)] $*"; }
 for Z in $ZWEIGE; do
   export ZWEIG=$Z
   log "== Zweig $Z =="
+  FR=build/frames_$Z
+  if [ -n "$NUR_TON" ]; then   # nur Ton/Schnitt neu (Bilder liegen schon): gespeicherte Listen des Zweigs nehmen
+    cp build/timeline_$Z.json timeline.json; cp build/shots_$Z.json build/shots.json; cp build/ton_$Z.json build/ton.json
+  else
   QA_WHISPER=$S/models/whisper-medium python3 timeline.py > $LOGS/tl_$Z.log 2>&1
   tail -3 $LOGS/tl_$Z.log
   cp timeline.json build/timeline_$Z.json
@@ -73,6 +77,7 @@ EOF
   done
   for p in "${P[@]}"; do wait $p || { log "RENDER FEHLER ($Z)"; exit 1; }; done
   grep -h "Bilder (" $LOGS/render_${Z}_*.log
+  fi
   log "Ton"
   STEMS=1 $S/vx/bin/python sound.py > $LOGS/sound_$Z.log 2>&1
   cp build/mix.wav build/mix_$Z.wav
