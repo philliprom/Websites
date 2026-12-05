@@ -24,16 +24,17 @@ TL = json.load(open(os.path.join(HERE, "timeline.json"), encoding="utf-8"))
 SHOTS = json.load(open(os.path.join(BUILD, "shots.json"), encoding="utf-8"))
 TOTAL = TL["total"]
 ENDK = [e["t"] for e in TL["events"] if e["kind"] == "endkarte"][0]
-TIMES = {1: "07:42", 2: "08:05", 3: "08:05", 4: "08:06", 5: "08:07", 6: "08:20", 7: "08:21", 8: "08:22"}
+TIMES = {1: "07:42", 2: "08:05", 3: "08:05", 4: "08:06", 5: "08:07", 6: "08:20", 7: "08:21", 8: "08:22", 9: "08:22",
+         10: "08:23", 11: "08:23"}
 YELLOW = (255, 204, 0)
 _LN0 = {l["id"]: l for l in TL["lines"]}
 RED = (255, 59, 48)
 
 sys.path.insert(0, HERE)
-from story import CATCHER, ENDKARTE, INTRO, TITLE, PART  # noqa: E402
+from story import CATCHER, ENDKARTE, INTRO, TITLE, PART, ZWEIG  # noqa: E402
 import glanz as GL  # noqa: E402
 EV = {e["kind"]: e["t"] for e in TL["events"]}
-T_AUFPRALL = EV.get("aufprall_v", -1.0)
+T_AUFPRALL = EV.get("weiss_v", EV.get("aufprall_v", -1.0))   # Teil 3: Vision bis zum Weiß
 GLANZ = {}
 
 
@@ -357,6 +358,35 @@ def icon_liste(sz, col):
     return im
 
 
+def icon_hoerer(sz, col, ab=False):
+    """Telefonhörer im runden Knopf (Teil 3: RANGEHEN grün und schräg, WEGDRÜCKEN rot und waagrecht aufgelegt)."""
+    s = 4
+    S_ = sz * s
+    img = Image.new("RGBA", (S_, S_), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse((S_ * 0.04, S_ * 0.04, S_ * 0.96, S_ * 0.96), fill=col)
+    h = Image.new("RGBA", (S_, S_), (0, 0, 0, 0))
+    dh = ImageDraw.Draw(h)
+    w = (255, 255, 255, 255)
+    cx, cy, R = S_ * 0.5, S_ * 0.36, S_ * 0.27          # Griff: Bogen nach unten, Muscheln an den Enden
+    dh.arc((cx - R, cy - R, cx + R, cy + R), start=10, end=170, fill=w, width=int(S_ * 0.1))
+    for ang in (10, 170):
+        x, y = cx + R * math.cos(math.radians(ang)), cy + R * math.sin(math.radians(ang))
+        r = S_ * 0.085
+        dh.rounded_rectangle((x - r * 1.15, y - r * 1.5, x + r * 1.15, y + r * 0.35), int(r * 0.6), fill=w)
+    h = h.rotate(180 if ab else 40, resample=Image.BICUBIC, center=(S_ / 2, S_ / 2))
+    img.alpha_composite(h, (0, int(S_ * (0.06 if ab else -0.02))))
+    return img.resize((sz, sz), Image.LANCZOS)
+
+
+def icon_annehmen(sz, col):
+    return icon_hoerer(sz, col, ab=False)
+
+
+def icon_ablehnen(sz, col):
+    return icon_hoerer(sz, col, ab=True)
+
+
 def endcard():
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -367,7 +397,10 @@ def endcard():
     f = font(76)
     d.text(((W - d.textlength(q, font=f)) / 2, 340), q, font=f, fill=(255, 255, 255))
     # zwei Kacheln
-    tiles = [(ENDKARTE["a"], (36, 122, 220), icon_rennen), (ENDKARTE["b"], (214, 64, 52), icon_schranke)]
+    if ENDKARTE["a"][0] == "RANGEHEN":   # Teil 3: Anruf der unbekannten Nummer
+        tiles = [(ENDKARTE["a"], (52, 199, 89), icon_annehmen), (ENDKARTE["b"], (255, 59, 48), icon_ablehnen)]
+    else:
+        tiles = [(ENDKARTE["a"], (36, 122, 220), icon_rennen), (ENDKARTE["b"], (214, 64, 52), icon_schranke)]
     tw = (x1 - x0 - 30) // 2
     for k, ((title, sub), col, ic) in enumerate(tiles):
         tx = x0 + k * (tw + 30)
@@ -559,7 +592,7 @@ def catcher_text(text, col, size=88, maxw=1000):
     return img
 
 
-CATCH = [catcher_text(t, c) for t, c in CATCHER]   # Stromausfall Teil 1: leer (kein Catcher-Text)
+CATCH = [catcher_text(t, c, size=78 if max(len(x) for x, _ in CATCHER) > 22 else 88) for t, c in CATCHER]   # Stromausfall Teil 1: leer (kein Catcher-Text)
 _LN = {l["id"]: l for l in TL["lines"]}
 if "c01" in _LN:   # Text erscheint genau, wenn Noah ihn flüstert, und bleibt bis kurz nach dem zweiten Satz
     _ende = _LN["c02"]["end"] + 0.45
@@ -567,7 +600,10 @@ if "c01" in _LN:   # Text erscheint genau, wenn Noah ihn flüstert, und bleibt b
 else:
     CATCH_T = [(0.0, 2.6), (1.1, 2.6)]          # Vorahnung: Text-Haken über der Vorschau
 CATCH_Y = [320, 432]       # über Papas Kopf, jede Aussage in einer Zeile (88 px)
-if "w01" in _LN:   # Teil 2: genau dann, wenn Finn die Liste zeigt
+if "start_r" in EV:   # Teil 3: direkt nach dem Weiß, zurück in der Wirklichkeit
+    INTRO_T = (EV["start_r"] + 0.1, EV["start_r"] + 2.7)
+    INTRO_Y = 300
+elif "w01" in _LN:   # Teil 2: genau dann, wenn Finn die Liste zeigt
     INTRO_T = (_LN["w00"]["start"] + 0.4, _LN["w01"]["end"] + 0.4)
     INTRO_Y = 300
 else:
@@ -707,7 +743,7 @@ def ease(x):
 
 
 _VOR = [None, None]
-HAKEN = 2.64          # Vorschau-Crash: Bewegungsunschärfe, mehr Kontrast und Sättigung
+HAKEN = T_AUFPRALL if "start_r" in EV else 2.64   # Vorschau: Bewegungsunschärfe, mehr Kontrast und Sättigung
 
 
 def compose(frame, t):
@@ -737,7 +773,7 @@ def compose(frame, t):
         if e_["kind"] == "countdown" and e_["t"] <= t <= e_["t1"] + 0.7:
             rest = max(0, math.ceil(e_["t1"] - t - 1e-6))
             img.alpha_composite(countdown_img(rest), ((W - 560) // 2, 300))
-        if e_["kind"] == "riss" and e_["t"] <= t <= e_["t1"]:
+        if e_["kind"] == "riss" and "t1" in e_ and e_["t"] <= t <= e_["t1"]:   # Teil 3: „riss“ = Fahrdraht, ohne t1
             img.alpha_composite(riss_img())
         if e_["kind"] == "weiss" and -0.12 <= t - e_["t"] < 0.6:     # Aufprall: Licht flutet, weiß, Schule taucht auf
             u = t - e_["t"]
@@ -807,7 +843,7 @@ def main():
                 compose(Image.open(p).convert("RGB"), (f - 1) / FPS).save(os.path.join(BUILD, f"check_{tt:06.2f}.png"))
         return
     os.makedirs(OUT, exist_ok=True)
-    name = "vorahnung_teil2_tiktok.mp4"
+    name = f"vorahnung_teil3_{ZWEIG}_tiktok.mp4"
     if len(sys.argv) > 3 and sys.argv[2] == "teil":  # Probe: nur die ersten N Sekunden
         nf = int(float(sys.argv[3]) * FPS)
         name = f"probe_{sys.argv[3]}s.mp4"

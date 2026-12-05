@@ -33,3 +33,4 @@
 {"id": "v01", "j": 2, "dur": 2.24, "f0": 301, "wer": 0.67, "hyp": "Emil! Teatat!", "sec": 19.1}
 {"id": "v02", "j": 2, "dur": 3.36, "f0": 382, "wer": 0.0, "hyp": "Finn, hilf mir!", "sec": 26.8}
 {"id": "v03", "j": 2, "dur": 5.68, "f0": 294, "wer": 0.0, "hyp": "Emil! Nein!", "sec": 45.1}
+{"id": "a01", "j": 2, "dur": 5.28, "f0": 445, "wer": 0.6, "hyp": "LANGER! HALT STILL! HIKAMA!", "sec": 38.0}
