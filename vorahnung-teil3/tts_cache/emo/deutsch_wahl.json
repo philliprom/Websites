@@ -1,0 +1,658 @@
+{
+ "v01": {
+  "sieger": "n2",
+  "kandidaten": [
+   {
+    "k": "alt",
+    "hyp": "Emil! Der Draht!",
+    "wer": 0.0,
+    "pde": 0.832,
+    "pen": 0.072,
+    "sim": 0.98,
+    "f0": 351,
+    "neig": 2.8,
+    "dur": 2.4
+   },
+   {
+    "k": "d0",
+    "hyp": "Emu! Detrot!",
+    "wer": 1.0,
+    "pde": 0.008,
+    "pen": 0.779,
+    "sim": 0.948,
+    "f0": 311,
+    "neig": 1.1,
+    "dur": 2.24
+   },
+   {
+    "k": "d1",
+    "hyp": "Emil, der Draht!",
+    "wer": 0.0,
+    "pde": 0.005,
+    "pen": 0.939,
+    "sim": 0.952,
+    "f0": 263,
+    "neig": 4.4,
+    "dur": 2.16
+   },
+   {
+    "k": "d2",
+    "hyp": "Emilia! Der Draht!",
+    "wer": 0.33,
+    "pde": 0.861,
+    "pen": 0.035,
+    "sim": 0.953,
+    "f0": 296,
+    "neig": 10.4,
+    "dur": 2.88
+   },
+   {
+    "k": "e0",
+    "hyp": "Emu! Tietle art!",
+    "wer": 1.0,
+    "pde": 0.032,
+    "pen": 0.226,
+    "sim": 0.959,
+    "f0": 301,
+    "neig": 5.4,
+    "dur": 2.16
+   },
+   {
+    "k": "e1",
+    "hyp": "Emil! Der Draht!",
+    "wer": 0.0,
+    "pde": 0.015,
+    "pen": 0.811,
+    "sim": 0.964,
+    "f0": 275,
+    "neig": 5.8,
+    "dur": 2.24
+   },
+   {
+    "k": "e2",
+    "hyp": "Emil! Der Duart!",
+    "wer": 0.33,
+    "pde": 0.026,
+    "pen": 0.494,
+    "sim": 0.963,
+    "f0": 301,
+    "neig": -2.2,
+    "dur": 2.24
+   },
+   {
+    "k": "e3",
+    "hyp": "EMIL! TEACH IT!",
+    "wer": 0.67,
+    "pde": 0.005,
+    "pen": 0.711,
+    "sim": 0.918,
+    "f0": 367,
+    "neig": 4.1,
+    "dur": 2.08
+   },
+   {
+    "k": "e4",
+    "hyp": "Es geht eit! Neeeeiiin! Es geht eit!!! Zone E therefore",
+    "wer": 3.33,
+    "pde": 0.017,
+    "pen": 0.232,
+    "sim": 0.917,
+    "f0": 354,
+    "neig": 3.8,
+    "dur": 8.8
+   },
+   {
+    "k": "e5",
+    "hyp": "Emilia, der Draht!",
+    "wer": 0.33,
+    "pde": 0.029,
+    "pen": 0.663,
+    "sim": 0.955,
+    "f0": 264,
+    "neig": 0.1,
+    "dur": 1.68
+   },
+   {
+    "k": "k0",
+    "hyp": "Emil! Der Draht!",
+    "wer": 0.0,
+    "pde": 0.65,
+    "pen": 0.06,
+    "sim": 0.959,
+    "f0": 288,
+    "neig": -7.7,
+    "dur": 2.16
+   },
+   {
+    "k": "k1",
+    "hyp": "Emil! Der Draht!",
+    "wer": 0.0,
+    "pde": 0.64,
+    "pen": 0.107,
+    "sim": 0.97,
+    "f0": 296,
+    "neig": -5.5,
+    "dur": 2.64
+   },
+   {
+    "k": "k2",
+    "hyp": "Emil! Der Draht!",
+    "wer": 0.0,
+    "pde": 0.741,
+    "pen": 0.058,
+    "sim": 0.969,
+    "f0": 274,
+    "neig": -3.7,
+    "dur": 2.08
+   },
+   {
+    "k": "k3",
+    "hyp": "Emil, der Draht!",
+    "wer": 0.0,
+    "pde": 0.651,
+    "pen": 0.1,
+    "sim": 0.972,
+    "f0": 296,
+    "neig": -4.0,
+    "dur": 2.56
+   },
+   {
+    "k": "k4",
+    "hyp": "Emil, der Draht!",
+    "wer": 0.0,
+    "pde": 0.682,
+    "pen": 0.107,
+    "sim": 0.971,
+    "f0": 290,
+    "neig": 0.6,
+    "dur": 2.0
+   },
+   {
+    "k": "k5",
+    "hyp": "Emil, der Draht!",
+    "wer": 0.0,
+    "pde": 0.852,
+    "pen": 0.044,
+    "sim": 0.969,
+    "f0": 303,
+    "neig": -3.9,
+    "dur": 2.24,
+    "robust": [
+     "Emil, der Draht!",
+     "Emil, der Draht!",
+     "Emil, der Draht!",
+     "Emil, der Draht!"
+    ]
+   },
+   {
+    "k": "n0",
+    "hyp": "Emil, der Draht!",
+    "wer": 0.0,
+    "pde": 0.85,
+    "pen": 0.065,
+    "sim": 0.974,
+    "f0": 436,
+    "neig": -5.3,
+    "dur": 2.0
+   },
+   {
+    "k": "n1",
+    "hyp": "Emil! Der Draht!",
+    "wer": 0.0,
+    "pde": 0.585,
+    "pen": 0.12,
+    "sim": 0.967,
+    "f0": 319,
+    "neig": 3.8,
+    "dur": 1.92
+   },
+   {
+    "k": "n2",
+    "hyp": "Emil! Der Draht!",
+    "wer": 0.0,
+    "pde": 0.935,
+    "pen": 0.027,
+    "sim": 0.98,
+    "f0": 282,
+    "neig": -3.8,
+    "dur": 1.92
+   }
+  ],
+  "manuell": "n2 statt k5: deutlich sicherer deutsch (p(de) 0,94 statt 0,85), gleiche Intensität, besteht Mix/Begrenzer/AAC"
+ },
+ "v02": {
+  "sieger": "e0",
+  "kandidaten": [
+   {
+    "k": "alt",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.993,
+    "pen": 0.004,
+    "sim": 0.977,
+    "f0": 324,
+    "neig": -12.6,
+    "dur": 1.44
+   },
+   {
+    "k": "d0",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.982,
+    "pen": 0.014,
+    "sim": 0.953,
+    "f0": 461,
+    "neig": 2.1,
+    "dur": 1.92
+   },
+   {
+    "k": "d1",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.305,
+    "pen": 0.606,
+    "sim": 0.962,
+    "f0": 351,
+    "neig": -4.3,
+    "dur": 1.52
+   },
+   {
+    "k": "d2",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.496,
+    "pen": 0.399,
+    "sim": 0.95,
+    "f0": 423,
+    "neig": -8.6,
+    "dur": 2.72
+   },
+   {
+    "k": "e0",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.968,
+    "pen": 0.025,
+    "sim": 0.956,
+    "f0": 330,
+    "neig": -0.3,
+    "dur": 1.68,
+    "robust": [
+     "Finn, hilf mir!",
+     "Finn, hilf mir!",
+     "Finn, hilf mir!",
+     "Finn, hilf mir!"
+    ]
+   },
+   {
+    "k": "e1",
+    "hyp": "Finn! Hilf mir!",
+    "wer": 0.0,
+    "pde": 0.535,
+    "pen": 0.349,
+    "sim": 0.934,
+    "f0": 330,
+    "neig": -6.8,
+    "dur": 2.24
+   },
+   {
+    "k": "e2",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.935,
+    "pen": 0.039,
+    "sim": 0.953,
+    "f0": 382,
+    "neig": -5.3,
+    "dur": 3.36
+   },
+   {
+    "k": "e3",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.807,
+    "pen": 0.147,
+    "sim": 0.952,
+    "f0": 386,
+    "neig": -6.9,
+    "dur": 2.16
+   },
+   {
+    "k": "e4",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.551,
+    "pen": 0.359,
+    "sim": 0.953,
+    "f0": 381,
+    "neig": -1.8,
+    "dur": 1.6
+   },
+   {
+    "k": "e5",
+    "hyp": "Finn! Hilf mir!",
+    "wer": 0.0,
+    "pde": 0.022,
+    "pen": 0.832,
+    "sim": 0.935,
+    "f0": 299,
+    "neig": 0.6,
+    "dur": 1.6
+   },
+   {
+    "k": "k0",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.989,
+    "pen": 0.006,
+    "sim": 0.974,
+    "f0": 281,
+    "neig": -6.3,
+    "dur": 1.76
+   },
+   {
+    "k": "k1",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.982,
+    "pen": 0.01,
+    "sim": 0.974,
+    "f0": 268,
+    "neig": -9.3,
+    "dur": 1.6
+   },
+   {
+    "k": "k2",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.985,
+    "pen": 0.011,
+    "sim": 0.972,
+    "f0": 257,
+    "neig": -13.6,
+    "dur": 1.84
+   },
+   {
+    "k": "k3",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.98,
+    "pen": 0.011,
+    "sim": 0.972,
+    "f0": 252,
+    "neig": -11.8,
+    "dur": 1.6
+   },
+   {
+    "k": "k4",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.985,
+    "pen": 0.008,
+    "sim": 0.97,
+    "f0": 278,
+    "neig": -9.1,
+    "dur": 1.52
+   },
+   {
+    "k": "k5",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.988,
+    "pen": 0.009,
+    "sim": 0.975,
+    "f0": 292,
+    "neig": -6.9,
+    "dur": 1.76
+   },
+   {
+    "k": "n0",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.992,
+    "pen": 0.005,
+    "sim": 0.974,
+    "f0": 273,
+    "neig": -8.0,
+    "dur": 1.36
+   },
+   {
+    "k": "n1",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.996,
+    "pen": 0.002,
+    "sim": 0.973,
+    "f0": 317,
+    "neig": -10.2,
+    "dur": 1.36
+   },
+   {
+    "k": "n2",
+    "hyp": "Finn, hilf mir!",
+    "wer": 0.0,
+    "pde": 0.992,
+    "pen": 0.004,
+    "sim": 0.973,
+    "f0": 334,
+    "neig": -11.6,
+    "dur": 1.44
+   }
+  ]
+ },
+ "v03": {
+  "sieger": "k5",
+  "kandidaten": [
+   {
+    "k": "alt",
+    "hyp": "Emil, nein!",
+    "wer": 0.0,
+    "pde": 0.388,
+    "pen": 0.231,
+    "sim": 0.972,
+    "f0": 226,
+    "neig": -11.1,
+    "dur": 1.76
+   },
+   {
+    "k": "d0",
+    "hyp": "E -Mail! Nein!",
+    "wer": 1.0,
+    "pde": 0.007,
+    "pen": 0.935,
+    "sim": 0.901,
+    "f0": 398,
+    "neig": 7.4,
+    "dur": 2.4
+   },
+   {
+    "k": "d1",
+    "hyp": "Emil! Nein!",
+    "wer": 0.0,
+    "pde": 0.126,
+    "pen": 0.388,
+    "sim": 0.91,
+    "f0": 286,
+    "neig": 6.3,
+    "dur": 1.68
+   },
+   {
+    "k": "d2",
+    "hyp": "Hey Miu! Nein!",
+    "wer": 1.0,
+    "pde": 0.009,
+    "pen": 0.893,
+    "sim": 0.91,
+    "f0": 447,
+    "neig": 0.2,
+    "dur": 2.96
+   },
+   {
+    "k": "e0",
+    "hyp": "Oh mein Gott! Nein!",
+    "wer": 1.5,
+    "pde": 0.011,
+    "pen": 0.246,
+    "sim": 0.912,
+    "f0": 295,
+    "neig": -5.0,
+    "dur": 2.08
+   },
+   {
+    "k": "e1",
+    "hyp": "I'm here! BING!",
+    "wer": 1.5,
+    "pde": 0.027,
+    "pen": 0.777,
+    "sim": 0.921,
+    "f0": 306,
+    "neig": -0.7,
+    "dur": 3.6
+   },
+   {
+    "k": "e2",
+    "hyp": "Emil! Nein!",
+    "wer": 0.0,
+    "pde": 0.549,
+    "pen": 0.221,
+    "sim": 0.922,
+    "f0": 294,
+    "neig": -3.2,
+    "dur": 5.68
+   },
+   {
+    "k": "e3",
+    "hyp": "Emil! Nein!",
+    "wer": 0.0,
+    "pde": 0.008,
+    "pen": 0.467,
+    "sim": 0.923,
+    "f0": 410,
+    "neig": -8.7,
+    "dur": 2.4
+   },
+   {
+    "k": "e4",
+    "hyp": "Emil, nein!",
+    "wer": 0.0,
+    "pde": 0.043,
+    "pen": 0.442,
+    "sim": 0.915,
+    "f0": 391,
+    "neig": 5.8,
+    "dur": 2.56
+   },
+   {
+    "k": "e5",
+    "hyp": "Emil! Nein!",
+    "wer": 0.0,
+    "pde": 0.054,
+    "pen": 0.703,
+    "sim": 0.908,
+    "f0": 429,
+    "neig": 1.5,
+    "dur": 3.68
+   },
+   {
+    "k": "k0",
+    "hyp": "Emil! Nein!",
+    "wer": 0.0,
+    "pde": 0.184,
+    "pen": 0.705,
+    "sim": 0.934,
+    "f0": 373,
+    "neig": 3.3,
+    "dur": 1.6
+   },
+   {
+    "k": "k1",
+    "hyp": "Emil! Nein!",
+    "wer": 0.0,
+    "pde": 0.554,
+    "pen": 0.26,
+    "sim": 0.944,
+    "f0": 285,
+    "neig": -0.4,
+    "dur": 1.6
+   },
+   {
+    "k": "k2",
+    "hyp": "Emil, nein!",
+    "wer": 0.0,
+    "pde": 0.142,
+    "pen": 0.743,
+    "sim": 0.931,
+    "f0": 348,
+    "neig": 2.2,
+    "dur": 1.36
+   },
+   {
+    "k": "k3",
+    "hyp": "Emil, nein!",
+    "wer": 0.0,
+    "pde": 0.608,
+    "pen": 0.258,
+    "sim": 0.934,
+    "f0": 326,
+    "neig": 2.8,
+    "dur": 1.2
+   },
+   {
+    "k": "k4",
+    "hyp": "Emil... NEIN!",
+    "wer": 0.0,
+    "pde": 0.523,
+    "pen": 0.274,
+    "sim": 0.94,
+    "f0": 259,
+    "neig": 2.7,
+    "dur": 1.44
+   },
+   {
+    "k": "k5",
+    "hyp": "Emil, nein!",
+    "wer": 0.0,
+    "pde": 0.771,
+    "pen": 0.109,
+    "sim": 0.928,
+    "f0": 294,
+    "neig": 0.7,
+    "dur": 1.2
+   },
+   {
+    "k": "n0",
+    "hyp": "Emil. Nein.",
+    "wer": 0.0,
+    "pde": 0.217,
+    "pen": 0.305,
+    "sim": 0.969,
+    "f0": 173,
+    "neig": -16.7,
+    "dur": 1.44
+   },
+   {
+    "k": "n1",
+    "hyp": "Emil. Nein.",
+    "wer": 0.0,
+    "pde": 0.15,
+    "pen": 0.482,
+    "sim": 0.967,
+    "f0": 162,
+    "neig": -12.0,
+    "dur": 1.44
+   },
+   {
+    "k": "n2",
+    "hyp": "Emil, nein!",
+    "wer": 0.0,
+    "pde": 0.247,
+    "pen": 0.469,
+    "sim": 0.966,
+    "f0": 211,
+    "neig": -17.6,
+    "dur": 1.2
+   }
+  ],
+  "manuell": "k5: am deutschesten (p(de) 0,77, p(en) 0,11); bei nur zwei Wörtern erreicht kein Take 0,85, selbst der ruhige Klon nur 0,39; besteht Mix/Begrenzer/AAC"
+ }
+}

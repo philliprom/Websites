@@ -1,5 +1,5 @@
 """Robustheit einzelner Takes: Whisper sauber, mit dem echten Hintergrund aus dem A-Mix und mit Begrenzer (wie Lautheit/AAC).
-Aufruf (im Folgenordner, nach einem Durchlauf mit STEMS=1): QA_WHISPER=... vx/bin/python takes_pruefen.py a01 w00
+Aufruf (im Folgenordner, nach einem Durchlauf mit STEMS=1): QA_WHISPER=... vx/bin/python takes_pruefen.py a01 w00 v03:k5,k3
 """
 import json
 import os
@@ -34,13 +34,17 @@ def rms(x):
     return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
 
 
-for i in sys.argv[1:]:
+for arg in sys.argv[1:]:
+    i, _, nur = arg.partition(":")          # z. B. v03:k5,k3 = nur diese Kandidaten
     l = pos[i]
     s0 = int(l["start"] * sr)
     ref_rms = rms(voice[s0:int(l["end"] * sr)])
     kand = {"alt": f"tts_cache/alt/{i}.wav"}
-    for j in range(12):
-        kand[f"e{j}"] = f"tts_cache/emo/{i}_e{j}.wav"
+    import glob
+    for q in sorted(glob.glob(f"tts_cache/emo/{i}_[ekdn]*.wav")):
+        kand[q.rsplit("_", 1)[1][:-4]] = q
+    if nur:
+        kand = {k: q for k, q in kand.items() if k in nur.split(",")}
     erg = {}
     for name, p in kand.items():
         if not os.path.exists(p):
