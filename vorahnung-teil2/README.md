@@ -63,6 +63,16 @@ VoiceDesign-Auswahl. Die ersten 10 Sekunden sind in voller Auflösung mit 8×AA 
 - v03 (Laras Schrei) und w16 bleiben Klon-Takes, weil die Auswahl exakt erkannten Text verlangt: Bei w16 hat Whisper
   den Namen in keinem Entwurf als „Lara“ gehört („Mara“, „Noah“, „Clara“), bei v03 nur „Herr Wolf“ oder „dein Zug“.
 - Regeln trocken und leise wie ein Flüstern, Radio mit Bandpass 380–3400 Hz.
+- Nach der Endmix-Prüfung getauscht:
+  - w13 e3 → e1: e3 wurde als „Die Schlange geht unter“ gehört.
+  - w19 e4 → e0: e4 wurde als „Hin!“ statt „Finn!“ gehört.
+  - Ursache: Beide Takes waren grenzwertig. Roh wurden sie richtig erkannt, nach dem Trimmen (ohne Stille davor) und
+    im Mix nicht.
+  - Getestet wurde jeder Kandidat dreifach: einzeln getrimmt, mit 0,3 s Stille davor und im Mix-Umfeld (Rest = Mix
+    ohne Stimme). Die neuen Takes bestehen alle drei Tests und liegen unter der Tonhöhengrenze der Figur (Finn 340 Hz,
+    Emil 400 Hz).
+  - In `timeline.json` sind nur diese zwei Zeilen geändert (gleicher Start, neue Dauer und Wortzeiten). Ereignisse und
+    alle anderen Zeilen bleiben, also kein neues Rendern außer Shot 27 (Emils Mund zu w19).
 
 ## Ton
 
