@@ -106,6 +106,8 @@ def _auto_bahn(root):
     O = bpy.data.objects
     nm = root.name
     tuer, hb, hand, db = O[f"{nm}_tuer_hr"], O[f"{nm}_handbremse"], O[f"{nm}_finnhand"], O[f"{nm}_duftbaum"]
+    for o in [o for o in root.children_recursive if "_glanz_-1_0_" in o.name]:   # Teil 3: Fahrerscheibe offen
+        O.remove(o, do_unlink=True)
     for h in [o for o in root.children_recursive if o.name.endswith("_handyhalter")]:   # kein Fahrerhandy
         for k in list(h.children_recursive) + [h]:
             O.remove(k, do_unlink=True)

@@ -185,10 +185,11 @@ class Plan:
         # Knistern am Bruch (gleiche Zeiten wie die Stöße im Draht)
         bruch = lambda t: D.bruch(t)                                  # noqa: E731
         for tk in self.knister_zeiten():
-            F.stoss(tk, bruch(tk), n=10, v=3.0, auf=-0.4, life=(0.4, 0.9))
-            F.bogen(tk, tk + 0.12, lambda t: bruch(t) + np.array([0.0, 0.0, 0.25]), bruch, dicke=0.02)
-            F.glanz(tk, tk + 0.14, bruch, "bogen", 0.9, 0.4)
-        F.strom(e["sack"] + 0.4, e["riss"], bruch, rate=6, v=1.5, auf=-0.5, life=(0.6, 1.2))
+            F.stoss(tk, bruch(tk), n=18, v=3.5, auf=-0.4, life=(0.4, 0.9))
+            F.bogen(tk, tk + 0.14, lambda t: bruch(t) + np.array([0.0, 0.0, 0.4]), bruch, dicke=0.03)
+            F.glanz(tk, tk + 0.16, bruch, "bogen", 1.1, 0.4)
+        F.strom(e["sack"] + 0.4, e["riss"], bruch, rate=14, v=1.5, auf=-0.5, life=(0.6, 1.2))
+        F.glanz(e["sack"] + 0.4, e["riss"], bruch, "funke", 0.45, 0.8)              # Glutpunkt am Bruch
         # Riss
         p_riss = D.riss_pos if D.riss_pos is not None else np.array([-0.53, 0.0, 4.1])
         F.stoss(e["riss"], p_riss, n=70, v=8.0, auf=0.1, life=(0.5, 1.1))

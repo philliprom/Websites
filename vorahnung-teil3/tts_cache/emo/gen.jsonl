@@ -11,3 +11,19 @@
 {"id": "w02", "j": 0, "dur": 5.36, "f0": 371, "wer": 0.14, "hyp": "Der Draht! Genau das habe ich gesehen!", "sec": 35.4}
 {"id": "w03", "j": 0, "dur": 3.44, "f0": 303, "wer": 0.8, "hyp": "Emu, hast du Schalke los?", "sec": 24.5}
 {"id": "w05", "j": 0, "dur": 3.36, "f0": 329, "wer": 0.0, "hyp": "Alter, das war knapp!", "sec": 23.6}
+{"id": "w06", "j": 0, "dur": 2.24, "f0": 277, "wer": 0.0, "hyp": "Kinder! Seid ihr verletzt?", "sec": 17.9}
+{"id": "w07", "j": 0, "dur": 3.92, "f0": 410, "wer": 0.0, "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!", "sec": 27.8}
+{"id": "w08", "j": 0, "dur": 2.48, "f0": 437, "wer": 0.17, "hyp": "Find! Die Nummer ruft dich an!", "sec": 23.9}
+{"id": "v01", "j": 1, "dur": 2.24, "f0": 275, "wer": 0.0, "hyp": "Emil! Der Draht!", "sec": 22.8}
+{"id": "v02", "j": 1, "dur": 2.24, "f0": 330, "wer": 0.0, "hyp": "Finn, hilf mir!", "sec": 24.9}
+{"id": "v03", "j": 1, "dur": 3.6, "f0": 306, "wer": 1.5, "hyp": "I'm here! BANG!", "sec": 51.4}
+{"id": "a01", "j": 1, "dur": 4.16, "f0": 365, "wer": 0.0, "hyp": "Lara! Halt still! Ich komme!", "sec": 27.3}
+{"id": "b01", "j": 1, "dur": 3.76, "f0": 201, "wer": 0.0, "hyp": "Ich darf nicht... Ich darf nicht zu ihr.", "sec": 25.3}
+{"id": "b02", "j": 1, "dur": 1.04, "f0": 301, "wer": 0.0, "hyp": "Dann geh ich!", "sec": 10.7}
+{"id": "w00", "j": 1, "dur": 2.0, "f0": 377, "wer": 0.0, "hyp": "Mein Fuß steckt fest!", "sec": 16.1}
+{"id": "a02", "j": 1, "dur": 2.4, "f0": 298, "wer": 0.0, "hyp": "Raus aus dem Schuh! Jetzt!", "sec": 18.2}
+{"id": "b03", "j": 1, "dur": 2.88, "f0": 343, "wer": 0.4, "hyp": "Raus aus dem Schuuuul! JAAZT!", "sec": 20.9}
+{"id": "w01", "j": 1, "dur": 33.44, "f0": 307, "wer": 10.33, "hyp": "Ich lebe noch aus Teisger, Wisconsin, Cosei, Teis, aber auch noch in Dukkow. Ich lebe noch vor der Mende Schiefer, Bally, Ocasis, und Kolich, Kumpenau, Norde, Wintu, Kauing of the Moons, Odei, Obono, Kaisershiken.", "sec": 228.9}
+{"id": "w02", "j": 1, "dur": 3.2, "f0": 346, "wer": 0.0, "hyp": "Der Draht! Genau das hab ich gesehen!", "sec": 30.4}
+{"id": "w03", "j": 1, "dur": 2.96, "f0": 430, "wer": 0.2, "hyp": "Emil! Lass die Schalke los!", "sec": 24.4}
+{"id": "w05", "j": 1, "dur": 2.88, "f0": 294, "wer": 0.25, "hyp": "Ah, Alter, das war knapp!", "sec": 21.6}

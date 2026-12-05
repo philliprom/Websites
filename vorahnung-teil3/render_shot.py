@@ -380,6 +380,10 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
         for o in O:
             if "_glas_" in o.name and o.name.startswith("blaues_auto"):
                 o.hide_render = True
+    for pre in getattr(c, "aus_namen", ()):   # einzelne Objekte ausblenden (z. B. Glanzstreifen vor Wolffs Gesicht)
+        for o in O:
+            if o.name.startswith(pre):
+                o.hide_render = True
     if c.uhr and "Uhr_bild" in bpy.data.materials:
         _tex_setzen(bpy.data.materials["Uhr_bild"], f"uhr_{c.uhr}.png")
     uhr2 = None
@@ -613,6 +617,11 @@ def main():
                   open(os.path.join(HERE, "build", "shots.json"), "w"), indent=1)
         for s, a, b in allt:
             print(f'{s["id"]:24} {s["set"]:7} {a:7.2f} {b:7.2f} {b - a:5.2f}s')
+        P = SH.plan(Times())       # Teil 3: Ton-Ereignisse (Riss, Aufschlag, Knistern, Lampen) für sound.py
+        if hasattr(P, "ton_ereignisse"):
+            json.dump([dict(t=round(float(a), 3), art=k, s=float(g)) for a, k, g in P.ton_ereignisse()],
+                      open(os.path.join(HERE, "build", "ton.json"), "w"), indent=1)
+            print("build/ton.json geschrieben")
         return
     ids = [s["id"] for s, _, _ in allt] if which == "alle" else which.split(",")
     for s, a, b in allt:

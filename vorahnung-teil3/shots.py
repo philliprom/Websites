@@ -54,6 +54,10 @@ SCHUH = (1.25, -0.58, -0.02)
 EMIL_SCHRANKE = (-2.8, -3.64, 0.0)                # Hände auf dem linken Südbaum (x ≈ −3,1 und −2,5)
 FINN_SCHRANKE = V((-1.85, -4.5, 1.62))
 LARA_STRASSE = (-0.7, -5.2, 0.0)
+LARA_ROT = -40.0                                   # Lara im Gleis schaut zu Finn (Straßenseite), wie am Ende von Teil 2
+FINN_BODEN = V((-0.45, -2.75, 0.42))               # A: Finn liegt nach dem Sprung auf dem Asphalt
+LARA_BODEN = (0.45, -2.35)                         # Lara sitzt nach dem Sprung (wie in 05_lebe)
+EMIL_BODEN = (-0.35, -2.5)                         # B: Emil sitzt nach dem Sprung
 HAUBE = V((1.9, -3.95, 0.95))
 WOLFF_KOPF = V((BA.SPUR_X - 0.40, BA.HALT_Y + 0.26, 1.33))
 DRAHT_MITTE = V((-0.5, -0.1, 4.2))
@@ -91,11 +95,11 @@ def emil_an_schranke(c, e, t=None, griff=True):
 
 def lara_steckt(c, la, bis=None):
     """Lara steckt im Gleis A fest und zerrt an ihrem Fuß (wie am Ende von Teil 2)."""
-    la.place(LARA_GLEIS, 150)
+    la.place(LARA_GLEIS, LARA_ROT)
     la.brow(c.t0, "schreck", 0.01)
     la.bend(c.t0, (28.0, 10.0), 0.01)
     la.arm(c.t0, "beide", "greifen", 0.01)
-    la.look(c.t0, V((1.25, -0.9, 0.0)), 0.01)
+    la.look(c.t0, V((1.05, -0.8, 0.0)), 0.01)
     la.idle = 2.0
     bis = c.t1 if bis is None else bis
     for k in range(int((bis - c.t0) / 0.7) + 1):
@@ -206,9 +210,9 @@ def s01(c):
     em.place(EMIL_DRAUSSEN, heading(EMIL_DRAUSSEN, LARA_GLEIS))
     em.brow(c.t0, "schreck", 0.01)
     em.look(c.t0, kopf_steh(LARA_GLEIS, h=1.4), 0.01)
-    c.pov.at(c.t0, pos=FINN_DRAUSSEN, target=V((4.0, -0.4, 1.0)), dur=0.01, lens=21)
+    c.pov.at(c.t0, pos=FINN_DRAUSSEN, target=V((5.4, -0.5, 1.3)), dur=0.01, lens=16)   # links Lara, rechts der Zug
     if ZWEIG == "A":
-        c.pov.at(c.t0 + 0.4, target=V((1.25, -0.52, 0.8)), dur=0.5, lens=24)
+        c.pov.at(c.t0 + 0.55, target=V((1.25, -0.52, 0.8)), dur=0.45, lens=22)
     else:   # Finn steht wie festgefroren, flüstert, langsam näher an Lara
         c.pov.at(c.t0 + 0.4, target=V((1.25, -0.52, 0.75)), dur=c.t1 - c.t0 - 0.4, lens=34)
         c.pov.shake = 1.6
@@ -273,8 +277,9 @@ def s02b(c):
     if ZWEIG == "A":
         em.place(EMIL_DRAUSSEN, heading(EMIL_DRAUSSEN, LARA_GLEIS))
         em.brow(c.t0, "schreck", 0.01)
-        c.pov.at(c.t0, pos=V((0.62, -1.38, 1.05)), target=V((1.25, -0.6, 0.15)), dur=0.01, lens=24)
-        c.pov.at(c.S("w00") + 0.6, target=V((3.0, -0.4, 0.6)), dur=0.5, lens=22)    # Fuß und Zug im Bild
+        c.pov.at(c.t0, pos=V((0.62, -1.38, 1.05)), target=V((1.15, -0.65, 1.12)), dur=0.01, lens=20)   # ihr Gesicht
+        c.pov.at(c.S("w00") + 0.85, target=V((1.25, -0.6, 0.15)), dur=0.35, lens=24)                  # der Fuß
+        c.pov.at(c.E("w00") + 0.05, target=V((3.0, -0.4, 0.6)), dur=0.45, lens=22)    # Fuß und Zug im Bild
         c.pov.shake = 1.5
     else:
         em.place((0.85, -1.15, 0.0), heading((0.85, -1.15), LARA_GLEIS))
@@ -294,9 +299,9 @@ def s02c(c):
     raus, sprung = c.ev("raus"), c.ev("sprung")
     lara_steckt(c, la, bis=raus)
     la.look(c.t0, "cam", 0.01)
-    la.move(raus, sprung + 0.1, (1.05, -1.2, 0.0), walk=False, rot=170)
-    la.move(sprung + 0.1, sprung + 0.5, (0.65, -2.25, -0.25), walk=False)
-    la.bend(raus, (8.0, 0.0), 0.2)
+    la.move(raus, sprung + 0.1, (1.05, -1.25, 0.0), walk=False, rot=-20)
+    la.move(sprung + 0.1, sprung + 0.5, (LARA_BODEN[0], LARA_BODEN[1], -0.25), walk=False, rot=200)
+    la.bend(raus, (18.0, 0.0), 0.2)
     la.bend(sprung + 0.15, (-25.0, 0.0), 0.3)
     la.arm(sprung, "beide", "rudern", 0.2)
     c.schieb("schuh_gleis", [(c.t0, WEG), (sprung + 0.14, WEG), (sprung + 0.15, SCHUH)])
@@ -305,9 +310,9 @@ def s02c(c):
         em.place(EMIL_DRAUSSEN, heading(EMIL_DRAUSSEN, LARA_GLEIS))
         em.brow(c.t0, "schreck", 0.01)
         em.arm(c.t0, "beide", "abwehr", 0.2)
-        c.pov.at(c.t0, pos=V((0.55, -1.42, 1.15)), target=V((1.25, -0.6, 0.35)), dur=0.01, lens=22)
+        c.pov.at(c.t0, pos=V((0.55, -1.42, 1.15)), target=V((1.15, -0.65, 0.92)), dur=0.01, lens=20)
         c.pov.at(raus, target=V((4.5, -0.4, 1.4)), dur=0.3, lens=19)                  # der Zug
-        c.pov.at(sprung, pos=V((0.3, -2.4, 0.42)), target=V((3.0, -0.6, 3.0)), dur=0.45, lens=18)   # zurückgeworfen
+        c.pov.at(sprung, pos=FINN_BODEN, target=V((3.0, -0.6, 3.0)), dur=0.45, lens=18)   # zurückgeworfen
         c.pov.tilt(sprung, -14.0, 0.4)
         c.pov.stoss(sprung + 0.4, 0.05, 0.7)
         c.pov.shake = 2.0
@@ -316,7 +321,7 @@ def s02c(c):
         em.bend(c.t0, (42.0, 0.0), 0.01)
         em.arm(c.t0, "beide", "greifen", 0.01)
         em.brow(c.t0, "schreck", 0.01)
-        em.move(raus, sprung + 0.5, (0.2, -2.55, -0.25), walk=False, rot=200)
+        em.move(raus, sprung + 0.5, (EMIL_BODEN[0], EMIL_BODEN[1], -0.25), walk=False, rot=160)
         em.bend(sprung, (-20.0, 0.0), 0.3)
         em.arm(sprung, "beide", "rudern", 0.2)
         c.pov.at(c.t0, pos=FINN_DRAUSSEN, target=V((1.0, -0.8, 0.5)), dur=0.01, lens=30)
@@ -330,28 +335,30 @@ def s03(c):
     """Der Zug donnert vorbei, Funken spritzen von den Rädern. A: Finn liegt am Boden, Lara neben ihm. B: Finn sieht
     Emil und Lara direkt vor den Rädern liegen."""
     P, w = welt(c)
-    la = c.a["LaraS"]
+    la = c.a["Lara_s"]
     c.schieb("schuh_gleis", [(c.t0, SCHUH)])
     em = c.a["Emil"]
-    la.place((0.65, -2.25, -0.25), 170)
-    la.bend(c.t0, (-25.0, 0.0), 0.01)
-    la.arm(c.t0, "beide", "bauch", 0.3)
+    auf_boden_sitzen(la, LARA_BODEN, 200.0)
+    la.arm(c.t0, "beide", "abwehr", 0.01)
     la.brow(c.t0, "schreck", 0.01)
     la.look(c.t0, V((4.0, 0.0, 1.5)), 0.01)
+    la.look(c.t0 + 0.5, V((-3.0, 0.0, 1.5)), 0.6)
     if ZWEIG == "A":
-        em.place(EMIL_DRAUSSEN, heading(EMIL_DRAUSSEN, (0.6, -2.3)))
+        em.place(EMIL_DRAUSSEN, heading(EMIL_DRAUSSEN, LARA_BODEN))
         em.brow(c.t0, "schreck", 0.01)
         em.arm(c.t0, "beide", "abwehr", 0.01)
-        c.pov.at(c.t0, pos=V((0.3, -2.4, 0.42)), target=V((3.0, -0.6, 3.0)), dur=0.01, lens=18)
+        c.pov.at(c.t0, pos=FINN_BODEN, target=V((3.0, -0.6, 3.0)), dur=0.01, lens=18)
         c.pov.at(c.t0 + 0.3, target=V((-2.0, -0.8, 2.2)), dur=c.t1 - c.t0, lens=18)    # dem Zug nach
         c.pov.tilt(c.t0, -14.0, 0.01)
         c.pov.tilt(c.t0 + 0.4, -4.0, 1.0)
         c.pov.shake = 2.2
     else:
-        em.place((0.2, -2.55, -0.25), 200)
-        em.bend(c.t0, (-20.0, 0.0), 0.01)
-        em.arm(c.t0, "beide", "abwehr", 0.01)
-        em.look(c.t0, V((3.0, 0.0, 1.5)), 0.01)
+        em.place(WEG, 0)
+        es = c.a["Emil_s"]
+        auf_boden_sitzen(es, EMIL_BODEN, 160.0)
+        es.arm(c.t0, "beide", "abwehr", 0.01)
+        es.brow(c.t0, "schreck", 0.01)
+        es.look(c.t0, V((3.0, 0.0, 1.5)), 0.01)
         c.pov.at(c.t0, pos=FINN_DRAUSSEN, target=V((0.5, -1.6, 0.6)), dur=0.01, lens=24)
         c.pov.at(c.t0 + 0.5, target=V((-1.5, -0.5, 1.6)), dur=c.t1 - c.t0 - 0.5, lens=22)
         c.pov.shake = 2.0
@@ -361,19 +368,24 @@ def s03(c):
 def s04(c):
     """Regel 9 auf dem Handy, im Hintergrund rollt der Zug vorbei; über dem Übergang zuckt der Lichtbogen."""
     P, w = welt(c)
-    la = c.a["LaraS"]
+    la = c.a["Lara_s"]
     c.schieb("schuh_gleis", [(c.t0, SCHUH)])
     em = c.a["Emil"]
-    la.place((0.65, -2.25, -0.25), 170)
-    la.bend(c.t0, (-25.0, 0.0), 0.01)
+    auf_boden_sitzen(la, LARA_BODEN, 200.0)
     la.arm(c.t0, "beide", "bauch", 0.01)
+    la.brow(c.t0, "schreck", 0.01)
+    la.look(c.t0, V((-4.0, 0.0, 1.5)), 0.01)
     if ZWEIG == "A":
-        em.place(EMIL_DRAUSSEN, heading(EMIL_DRAUSSEN, (0.6, -2.3)))
-        pos = V((0.35, -2.5, 0.75))
+        em.place(EMIL_DRAUSSEN, heading(EMIL_DRAUSSEN, LARA_BODEN))
+        em.brow(c.t0, "schreck", 0.01)
+        pos = FINN_BODEN + V((0.0, 0.0, 0.33))
         handy(c, 9, pos, pos + V((0.5, 0.9, 0.35)))          # Finn sitzt am Boden, Handy vor dem Zug
     else:
-        em.place((0.2, -2.55, -0.25), 200)
-        em.bend(c.t0, (-20.0, 0.0), 0.01)
+        em.place(WEG, 0)
+        es = c.a["Emil_s"]
+        auf_boden_sitzen(es, EMIL_BODEN, 160.0)
+        es.arm(c.t0, "beide", "sitzen", 0.01)
+        es.look(c.t0, V((-4.0, 0.0, 1.5)), 0.01)
         handy(c, 9, FINN_DRAUSSEN, FINN_DRAUSSEN + V((0.55, 0.62, -0.72)))
 
 
@@ -430,8 +442,8 @@ def s06(c):
     """Finn schaut hoch: Der Fahrdraht hängt durch, knistert, Funken tropfen. „Genau das hab ich gesehen!“"""
     P, w, e, ls = sued(c)
     c.pov.at(c.t0, pos=FINN_SCHRANKE, target=kopf_steh(EMIL_SCHRANKE, -0.3), dur=0.01, lens=22)
-    c.pov.at(c.S("w02") - 0.2, target=DRAHT_MITTE + V((0.0, -0.6, 0.0)), dur=0.6, lens=20)    # hoch zum Draht
-    c.pov.at(c.S("w02") + 1.6, target=DRAHT_MITTE + V((0.3, -0.5, -0.3)), dur=1.0, lens=26)
+    c.pov.at(c.S("w02") - 0.2, target=V((-0.9, -0.8, 3.3)), dur=0.6, lens=18)    # hoch: Draht über Emils Schranke
+    c.pov.at(c.S("w02") + 1.6, target=V((-0.6, -0.4, 3.6)), dur=1.0, lens=22)
     c.pov.shake = 1.1
 
 
@@ -497,6 +509,7 @@ def s10(c):
 def s11(c):
     """Wolff im Auto, der Draht liegt funkensprühend auf der Haube; er greift zum Türgriff: Kinder! Seid ihr verletzt?"""
     P, w, e, ls = sued(c, griff=False)
+    c.aus_namen = ("blaues_auto_glanz_-1_0", "blaues_auto_glas_seite_-1_0")
     e.place(WEG, 0)
     es = c.a["Emil_s"]
     auf_boden_sitzen(es, (-2.35, -4.3), 180.0)
@@ -514,6 +527,7 @@ def s11(c):
 def s12(c):
     """Bleiben Sie im Auto! – Wolff erstarrt, die Hand am Griff; auf der Haube knistert der Draht."""
     P, w, e, ls = sued(c, griff=False)
+    c.aus_namen = ("blaues_auto_glanz_-1_0", "blaues_auto_glas_seite_-1_0")
     e.place(WEG, 0)
     es = c.a["Emil_s"]
     auf_boden_sitzen(es, (-2.35, -4.3), 180.0)

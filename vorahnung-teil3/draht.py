@@ -30,7 +30,7 @@ HAUBE = dict(x=(0.85, 2.65), y=(-4.72, -3.42), z=0.90)   # Wolffs Auto (Wirklich
 ZUG_L, ZUG_HALB, ZUG_DACH = 52.6, 1.47, 4.32         # Zug 2 (zwei Wagen): Länge, halbe Breite, Dachhöhe
 
 # Wirklichkeit: Glieder +1,5 %, Bruch links der Mitte; Spitzen auf Emils Schrankenbaum und auf Wolffs Haube
-REAL = dict(bx=-0.53, sigma=1.015,
+REAL = dict(bx=-0.53, sigma=1.03,
             ziel_l=(-2.8, BAUM_Y, BAUM_OBEN), ctrl_l=(-1.6, -2.4, 3.4), fall_l=0.78,
             ziel_r=(1.9, -3.95, HAUBE["z"] + R_DRAHT), ctrl_r=(0.9, -2.6, 3.2), fall_r=0.9)
 # Vision: der Stromabnehmer reißt den straffen Draht bei x = +1,2; links auf das Ende des Baums, rechts auf den rechten

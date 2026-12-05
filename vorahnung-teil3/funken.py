@@ -93,6 +93,7 @@ class Funken:
         self.P = np.zeros((n, steps, 3), np.float32)
         self.V = np.zeros((n, steps, 3), np.float32)
         dt = 1.0 / HZ
+        erster = np.full(n, -1)          # erster Bodenkontakt (Rechenschritt)
         for k in range(steps):
             self.P[:, k] = p
             self.V[:, k] = v
@@ -110,6 +111,11 @@ class Funken:
                 p[unter, 2] = boden[unter]
                 v[unter, 2] *= -0.3
                 v[unter, :2] *= 0.45
+                neu = unter & (erster < 0)
+                erster[neu] = k
+        # Am Boden springen Funken noch kurz weiter und verlöschen dann (sonst liegen matte Stäbchen herum)
+        hit = erster >= 0
+        self.life[hit] = np.minimum(self.life[hit], erster[hit] / HZ + 0.14)
         # Plätze im Vorrat verteilen
         self.platz = np.full(n, -1)
         frei_ab = np.full(POOL, -1e9)
