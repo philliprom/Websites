@@ -592,6 +592,9 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
         bpy.ops.render.render(animation=True)
     if out_path is None:
         json.dump({str(k): v for k, v in glanz.items()}, open(os.path.join(out_dir, f'glanz_{shot["id"]}.json'), "w"))
+    else:   # Standbild: Lichtschein daneben ablegen (make_cover.py <bild> <ordner> <bildnummer>)
+        json.dump({str(k): v for k, v in glanz.items()}, open(os.path.join(out_dir, "glanz_standbild.json"), "w"))
+        print("Standbild: Bildnummer", list(glanz.keys()) or frames, flush=True)
     print(f'{shot["id"]}: {len(frames)} Bilder ({t0:.2f}-{t1:.2f}s) in {time.time() - t_start:.0f}s', flush=True)
 
 

@@ -4,6 +4,7 @@
 
 Mit Bilderordner und Bildnummer kommt der Lichtschein (glanz_*.json) wie im Video auf das Standbild.
 Teil 2: Bild 302 aus 00e_zeitlupe (die Vision: der Zug direkt hinter dem Auto), der Zug rot umkreist wie der Gurt in Teil 1.
+Teil 3: Standbild aus 00c_baum beim Aufschlag (der Draht schlägt neben Emils Händen auf den Baum), Aufschlag rot umkreist.
 """
 import os
 import sys
@@ -20,9 +21,9 @@ sys.path.insert(0, HERE)
 from story import PART  # noqa: E402
 import glanz as GL  # noqa: E402
 
-SCHLAGZEILE = [("ER STIRBT UM 8:21", False), ("UND ICH WEISS, WIE.", True)]
-ZOOM, OBEN = 1.3, 20                    # Ausschnitt: Himmel oben für die Schrift, Zug und Auto in der unteren Hälfte
-KREIS = (205, 795, 800, 1190)           # rote Markierung (Ellipse im fertigen Bild): die Zugspitze hinter dem Auto
+SCHLAGZEILE = [("LARA HAT ÜBERLEBT…", False), ("JETZT IST EMIL DRAN.", True)]
+ZOOM, OBEN = float(os.environ.get("ZOOM", "1.3")), int(os.environ.get("OBEN", "20"))   # Ausschnitt (Teil 2: 1,3 / 20)
+KREIS = tuple(int(v) for v in os.environ.get("KREIS", "205,795,800,1190").split(","))   # rote Markierung (Ellipse)
 
 
 def font(sz):
@@ -40,7 +41,7 @@ def main():
         items = GL.laden(sys.argv[2]).get(int(sys.argv[3]), [])
         src = Image.fromarray(GL.anwenden(np.asarray(src).astype(np.float32), items).astype(np.uint8))
     cw, ch = int(W / ZOOM), int(H / ZOOM)
-    x0, y0 = (W - cw) // 2 - 10, max(0, min(H - ch, OBEN))
+    x0, y0 = max(0, (W - cw) // 2 - 10 - int(os.environ.get("LINKS", "0"))), max(0, min(H - ch, OBEN))
     img = src.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.LANCZOS)
     img = ImageEnhance.Contrast(img).enhance(1.08)
     img = ImageEnhance.Color(img).enhance(1.1)

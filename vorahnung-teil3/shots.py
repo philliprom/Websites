@@ -58,6 +58,7 @@ LARA_ROT = -40.0                                   # Lara im Gleis schaut zu Fin
 FINN_BODEN = V((-0.45, -2.75, 0.42))               # A: Finn liegt nach dem Sprung auf dem Asphalt
 LARA_BODEN = (0.45, -2.35)                         # Lara sitzt nach dem Sprung (wie in 05_lebe)
 EMIL_BODEN = (-0.35, -2.5)                         # B: Emil sitzt nach dem Sprung
+EMIL_FUSS = (1.75, -0.85, 0.0)                     # B: Emil kniet rechts neben Lara (beide von Finn aus sichtbar)
 HAUBE = V((1.9, -3.95, 0.95))
 WOLFF_KOPF = V((BA.SPUR_X - 0.40, BA.HALT_Y + 0.26, 1.33))
 DRAHT_MITTE = V((-0.5, -0.1, 4.2))
@@ -258,7 +259,7 @@ def s02a_b(c):
     em.move(los + 0.45, los + 0.85, (-0.2, -3.0, -0.32), walk=False)       # duckt sich unter dem Baum durch
     em.bend(los + 0.4, (70.0, 0.0), 0.2)
     em.bend(los + 0.9, (10.0, 0.0), 0.25)
-    em.move(los + 0.85, c.t1, (0.85, -1.15, 0.0), walk=True)
+    em.move(los + 0.85, c.t1, EMIL_FUSS, walk=True)
     em.look(los + 0.3, kopf_steh(LARA_GLEIS, h=1.3), 0.25)
     c.pov.at(t0, pos=FINN_DRAUSSEN, target=kopf_steh(EMIL_DRAUSSEN, -0.15), dur=0.01, lens=22)
     c.pov.at(los, target=V((0.5, -1.8, 1.0)), dur=0.7, lens=22)
@@ -282,12 +283,12 @@ def s02b(c):
         c.pov.at(c.E("w00") + 0.05, target=V((3.0, -0.4, 0.6)), dur=0.45, lens=22)    # Fuß und Zug im Bild
         c.pov.shake = 1.5
     else:
-        em.place((0.85, -1.15, 0.0), heading((0.85, -1.15), LARA_GLEIS))
+        em.place(EMIL_FUSS, heading(EMIL_FUSS, SCHUH))
         em.bend(c.t0, (42.0, 0.0), 0.01)
         em.arm(c.t0, "beide", "greifen", 0.01)
         em.brow(c.t0, "schreck", 0.01)
         em.look(c.t0, V((1.25, -0.6, 0.0)), 0.01)
-        c.pov.at(c.t0, pos=FINN_DRAUSSEN, target=V((1.1, -0.7, 0.5)), dur=0.01, lens=40)
+        c.pov.at(c.t0, pos=FINN_DRAUSSEN, target=V((1.45, -0.7, 0.6)), dur=0.01, lens=36)
         c.pov.at(c.S("w00") + 0.6, target=V((2.4, -0.5, 0.8)), dur=0.6, lens=30)
         c.pov.shake = 1.4
 
@@ -317,7 +318,7 @@ def s02c(c):
         c.pov.stoss(sprung + 0.4, 0.05, 0.7)
         c.pov.shake = 2.0
     else:
-        em.place((0.85, -1.15, 0.0), heading((0.85, -1.15), LARA_GLEIS))
+        em.place(EMIL_FUSS, heading(EMIL_FUSS, SCHUH))
         em.bend(c.t0, (42.0, 0.0), 0.01)
         em.arm(c.t0, "beide", "greifen", 0.01)
         em.brow(c.t0, "schreck", 0.01)
