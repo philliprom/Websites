@@ -159,6 +159,16 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
 - Geländer oder Leitplanke beim Durchbruch nicht verschwinden lassen, das wirkt wie Durchglitschen. Stattdessen um die
   Kante kippen und abreißen (`abreissen()` in `vorahnung-teil1/shots.py`). Die Kontaktecke des Fahrzeugs vorher genau an
   die Leitplanke legen, sonst steckt sie schon vor dem Aufprall darin.
+- Lichtschein (Vorahnung Teil 2: Zuglichter, Blinklichter, Schrankenlampen) nicht in Blender, sondern im Schnitt:
+  `render_shot.py` schreibt je Bild die Bildposition jeder Lampe nach `glanz_<shot>.json` (verdeckte per Strahltest
+  raus), `assemble.py` legt den Schein additiv drauf (`vorahnung-teil2/glanz.py`, Radius wächst mit der Nähe). Den
+  Lampen-Punkt knapp **vor** die Geometrie legen: Liegt er in der Stirnwand, gilt er als verdeckt und der Schein fehlt.
+- Geräusche einer Vision in einen eigenen Puffer legen und beim Schnitt ins Weiß/Schwarz hart abschneiden
+  (`vis` in `vorahnung-teil2/sound.py`), sonst hallen Hupe, Horn oder Schreie in die nächste Szene.
+- `look()` ist auf ±110° begrenzt (Rumpf 20 %, Hals 30 %, Kopf 50 %). Soll eine Figur hinter sich schauen (z. B. Lara
+  im Gleis zu Finn), erst den Körper drehen (`move(t0, t1, ort, walk=False, rot=…)`), sonst schaut sie nur zur Seite.
+- Rendern nach Kosten verteilen: Haken in voller Auflösung mit 8×AA ≈ 10 s/Bild, der Rest 0,5–1 s/Bild. Ein Prozess
+  nur für den Haken, die übrigen Einstellungen nach Bildzahl auf die anderen Prozesse.
 
 ## 8. Fortsetzungen (Teil 2, 3 …)
 
