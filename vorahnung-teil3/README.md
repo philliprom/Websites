@@ -6,9 +6,9 @@ Fortsetzung von `vorahnung-teil2/` im Format „Unbekannte Nummer“ (Skill `unb
 der Berührung weiß geschnitten. Die Staffel ist kurz geplant (3, höchstens 4 Teile); Teil 3 endet mit der Entscheidung
 fürs Finale.
 
-## Geschichte (Zweig A ca. 58,6 s, Zweig B ca. 61 s, vorläufig)
+## Geschichte (Zweig A 60,0 s, Zweig B 61,6 s)
 
-0. **Haken = Vision (0–4,3 s, für beide Zweige gleich).** Zug 2 bremst mit Funken durch den Bahnübergang, am
+0. **Haken = Vision (0–7,1 s, für beide Zweige gleich, drei Schreie hintereinander).** Zug 2 bremst mit Funken durch den Bahnübergang, am
    Stromabnehmer flackert ein Lichtbogen, der Fahrdraht reißt (Blitz) und peitscht herunter auf den linken
    Schrankenbaum, an dem sich Emil mit beiden Händen festhält. Funken laufen über den Baum, die Lampen platzen.
    Lara: „Emil! Der Draht!“ – Emil: „Finn! Hilf mir!“ – Finn: „Emil! Nein!“ – weiß. Catcher: „Lara hat überlebt…“ /
@@ -65,33 +65,31 @@ Die Hakenbilder (00a–00c) werden in voller Auflösung mit 8×AA gerendert.
 - Endkarte: WAS TUST DU? · grüner Hörer RANGEHEN / roter Hörer WEGDRÜCKEN · „Das Finale entscheidet ihr.“
 - Ausgabe `out/vorahnung_teil3_<ZWEIG>_tiktok.mp4`; Texte: `out/beschreibung_A.txt` bzw. `_B.txt`, `out/kommentar.txt`.
 
-## Stand (vor dem Limit-Reset)
+## Stand (5. Dezember, vor dem Limit-Reset)
 
-- Fertig und getestet: Geschichte beider Zweige, Set mit Effekten, alle Einstellungen (Testbilder Zweig A komplett
-  geprüft, Zweig B Testlauf), Ton (läuft komplett durch, Stimmen fehlten im Test noch), Schnitt mit Einblendungen und
-  Endkarte (Vorschaubilder geprüft).
-- Stimmen: Klon und Auswahl fertig (`tts_cache/auswahl2.json`), emotionale Takes (`tts_cache/emo/`) liefen beim
-  letzten Commit noch; danach `emo wahl` laufen lassen (siehe unten).
-- Nach der Abstimmung: Zeitleiste mit echten Stimmen, Handybilder, Vollrendern, Ton, Schnitt, Lautheit, Prüfung,
-  Titelbild.
+- **Beide Zweige fertig:** `out/vorahnung_teil3_A_tiktok.mp4` (60,0 s) und `out/vorahnung_teil3_B_tiktok.mp4` (61,6 s),
+  je −14,6 LUFS, Spitze unter −1,5 dBTP. Kontaktbögen `build/kontakt_A.png`, `build/kontakt_B.png` geprüft. Die Videos
+  liegen nicht im Repo (`out/*.mp4` ignoriert); nach einem Neustart mit `ablauf.sh` neu erzeugen (ca. 1 h für beide).
+- **Aussprache im Endmix:** A 15/17, B 16/18 exakt; die übrigen zwei (Regel 10, Regel 11) sind nur Schreibweisen
+  („10“/„zehn“, „fasst“/„fass“).
+- **Stimmen:** 13 Zeilen mit emotionalen Takes (`tts_cache/emo/wahl.json`, Gewinner nach `tts_cache/<id>.wav`, alte Takes in
+  `tts_cache/alt/`). Von Hand: v03 kürzerer Schrei (e4, sonst wäre die Vision 8,6 s lang), a01 neu und deutlicher
+  geschrien (e7), w00 e4. Grund für a01/w00: im Endmix wurde „Halt still“ zu „Hatsch dir“ und „steckt fest“ zu
+  „steckt fast“/„deckt fest“. `takes_pruefen.py` prüft Takes jetzt sauber, im echten Mix, mit Begrenzer und nach AAC.
+- **Nach der Abstimmung:** Gewinner-Video, `out/titelbild.png`, `out/beschreibung_<ZWEIG>.txt` und `out/kommentar.txt`
+  abgeben.
 
 ## Weitermachen
 
 ```bash
-S=<scratchpad>; cd vorahnung-teil3
-export ZWEIG=A            # oder B, je nach Abstimmung
-# 1. Stimmen fertig auswählen (falls emo wahl noch fehlt), dann Zeitleiste mit echten Wortzeiten
-ZWEIG=alle QA_WHISPER=$S/models/whisper-medium $S/qw/bin/python voices_emo.py wahl $S/models/Qwen3-TTS-Base
-QA_WHISPER=$S/models/whisper-medium python3 timeline.py
-# 2. Handybilder nur für den Gewinner-Zweig (r10/r11 werden je Zweig überschrieben)
-python3 phone.py
-# 3. Set neu bauen (build/ ist nicht im Repo), Einstellungsliste + build/ton.json, Testbilder
+export S=<scratchpad>     # Ordner mit bl/, vx/, qw/, models/ (scripts/setup.sh des Skills)
+cd vorahnung-teil3
+# Set neu bauen, falls build/ fehlt (build/ ist nicht im Repo)
 LP_NUM_THREADS=2 EGL_PLATFORM=surfaceless $S/bl/bin/python build_base.py bahn build/bahn.blend
-EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py liste build build
-LP_NUM_THREADS=2 EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py alle build build/test test
-# 4. Vollrendern (zwei Prozesse), Ton, Schnitt, Lautheit, Prüfung
-$S/bl/bin/python render_shot.py <ids> build build/frames
-STEMS=1 $S/vx/bin/python sound.py
-python3 assemble.py build/frames
-$S/vx/bin/python lautheit.py out/vorahnung_teil3_${ZWEIG}_tiktok.mp4 build/mix.wav -14.5
+# Alles für einen oder beide Zweige: Zeitleiste mit echten Wortzeiten, Handybilder, Einstellungsliste + build/ton.json,
+# Rendern in zwei Prozessen (die Vision wird aus frames_A übernommen, wenn ihre Zeiten gleich sind), Ton, Schnitt,
+# Lautheit, Kontaktbogen, Aussprache-Prüfung im Endmix. Protokolle in build/logs/.
+bash ablauf.sh A B
+# Einzelne Takes gegen den echten Mix prüfen (nach einem Durchlauf, braucht die Stems)
+QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python takes_pruefen.py a01 w00
 ```
