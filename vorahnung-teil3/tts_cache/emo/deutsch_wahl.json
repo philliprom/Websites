@@ -221,7 +221,7 @@
   "manuell": "n2 statt k5: deutlich sicherer deutsch (p(de) 0,94 statt 0,85), gleiche Intensität, besteht Mix/Begrenzer/AAC"
  },
  "v02": {
-  "sieger": "e0",
+  "sieger": "n0",
   "kandidaten": [
    {
     "k": "alt",
@@ -438,7 +438,8 @@
     "neig": -11.6,
     "dur": 1.44
    }
-  ]
+  ],
+  "manuell": "n0 statt e0: e0 (VoiceDesign) wurde im flüssigeren Mix zu „Wen hilf mir“/„Wen pünft ihr“; n0 ist der intensivste Klon, der in den Schlitz passt (f0 273, Neigung −8,0, p(de) 0,99), besteht sauber/Mix/Begrenzer/AAC; beginnt 0,3 s nach dem Draht-Knall, der Aufschlag fällt in die Pause vor „Hilf mir!“"
  },
  "v03": {
   "sieger": "k5",

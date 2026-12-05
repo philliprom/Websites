@@ -4,9 +4,9 @@
    "id": "v01",
    "who": "lara",
    "kind": "zeile",
-   "start": 0.35,
+   "start": 0.6,
    "end": 2.151,
-   "dur": 1.801,
+   "dur": 1.551,
    "sub": "Emil! Der Draht!",
    "rot": [
     "Draht"
@@ -18,9 +18,9 @@
    "id": "v02",
    "who": "emil",
    "kind": "zeile",
-   "start": 2.271,
-   "end": 3.874,
-   "dur": 1.602,
+   "start": 2.371,
+   "end": 3.713,
+   "dur": 1.342,
    "sub": "Finn! Hilf mir!",
    "rot": [
     "Hilf mir"

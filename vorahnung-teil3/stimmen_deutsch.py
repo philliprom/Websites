@@ -137,7 +137,7 @@ def wahl(ids):
     def robust(i, p):
         """sauber / im echten Mix / mit Begrenzer / nach AAC: jedes Mal exakt erkannt?"""
         s0 = int(tl[i]["start"] * sr)
-        w = TL.cap_pauses(TL.trim(laden(p), sr), sr)
+        w = TL.cap_pauses(TL.trim(laden(p), sr), sr, TL.PAUSE.get(i, TL.MAX_PAUSE))
         w = w * rms(voice[s0:int(tl[i]["end"] * sr)]) / rms(w)
         a, b = int(0.1 * sr), int(0.15 * sr)
         clean = np.concatenate([np.zeros(a, np.float32), w, np.zeros(b, np.float32)])

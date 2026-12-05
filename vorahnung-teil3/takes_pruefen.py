@@ -53,7 +53,7 @@ for arg in sys.argv[1:]:
         w = w.mean(1) if w.ndim > 1 else w
         if r != sr:
             w = rs(w, r, sr)
-        w = TL.cap_pauses(TL.trim(w, sr), sr)
+        w = TL.cap_pauses(TL.trim(w, sr), sr, TL.PAUSE.get(i, TL.MAX_PAUSE))
         w = w * ref_rms / rms(w)
         n = len(w)
         pad = int(0.1 * sr), int(0.15 * sr)

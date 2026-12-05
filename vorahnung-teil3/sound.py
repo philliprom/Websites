@@ -16,9 +16,9 @@ import os
 
 import numpy as np
 import soundfile as sf
-from scipy.ndimage import maximum_filter1d
 from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
 
+import mischung as MI
 from story import LINES, ZWEIG
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -82,6 +82,7 @@ bed = np.zeros((n, 2))     # Läutewerk, Motor, Umgebung (wird unter Stimmen abg
 fx = np.zeros((n, 2))      # Ereignisse
 mus = np.zeros((n, 2))     # Musik
 schrei = np.zeros((n, 2))  # Schreie: eigene, schnelle Absenkung (unter den Wörtern leise, in den Pausen voll)
+akz = np.zeros((n, 2))     # Vision: Akzente (Riss-Knall, Aufschlag), nur unter Silben kurz abgesenkt (mischung.py)
 
 
 def _pan_gain(pan):
@@ -591,11 +592,11 @@ if _v is not None:                                # lautester Teil des Vorbeifah
 put(vis, knistern(WEISS + 0.2, 45, 1.0) * 0.16, 0.0, 1.0, PV)        # Bremsfunken an den Rädern
 put(vis, brummen(RISS_V + 0.05, 100.0, 1.0, 14, seed=3) * 0.32, 0.0, 1.0, 0.1)   # Lichtbogen am Stromabnehmer
 put(vis, wusch(0.5, 0.9), RISS_V - 0.45, 1.0, 0.1)
-put(vis, peitsche(0.95), RISS_V, 1.0, 0.05)                           # der Draht reißt
-put(vis, zapp(0.9), RISS_V, 1.0, 0.1)
+put(akz, peitsche(0.95), RISS_V, 1.0, 0.05)                           # der Draht reißt
+put(akz, zapp(0.9), RISS_V, 1.0, 0.1)
 put(vis, wusch(LAND_V - RISS_V, 1.1), RISS_V + 0.02, 1.0, [(RISS_V, 0.1), (LAND_V, -0.3)])   # peitscht herunter
-put(vis, zapp(1.0, 0.6), LAND_V, 1.0, -0.25)                          # Aufschlag auf dem Schrankenbaum
-setze("rohr", LAND_V, 0.7, -0.25, hall=("draussen", 0.06), ausrichten=True, buf=vis)
+put(akz, zapp(1.0, 0.6), LAND_V, 1.0, -0.25)                          # Aufschlag auf dem Schrankenbaum
+setze("rohr", LAND_V, 0.7, -0.25, hall=("draussen", 0.06), ausrichten=True, buf=akz)
 put(vis, brummen(WEISS - LAND_V + 0.1, 100.0, 1.0, 25, seed=4) * 0.55, LAND_V + 0.05, 1.0, -0.25)  # Strom im Baum
 put(vis, knistern(WEISS - LAND_V + 0.1, 60, 1.0) * 0.4, LAND_V + 0.02, 1.0, -0.2)
 for k in range(3):                                                     # Lampen platzen kurz vor dem Weiß
@@ -625,6 +626,7 @@ schrei_ein("schrei_finn", LAND_V + 0.03, -19, -0.25, ende=WEISS, halbton=1.0)   
 schrei_ein("395735_00", E("v03") + 0.02, -20, 0.3, ende=WEISS)                   # Lara, bis zum Weiß
 _k = np.clip((WEISS - t) / 0.005, 0, 1)                       # harter Schnitt beim Weiß
 fx += vis * _k[:, None]
+akz *= _k[:, None]
 # Weiß: Entladung, sofort Stille – nur ein Pfeifton, dann Herzschlag
 put(fx, zapp(1.0, 0.18), WEISS - 0.01, 1.0, 0.0)
 put(fx, thump(40, 0.9, 1.6), WEISS, 1.0, 0.0)
@@ -734,7 +736,8 @@ lvl = (0.035 * mask(0.0, WEISS, 0.05) + 0.03 * mask(WEISS + 1.0, HALT, 1.0) + 0.
 put(mus, drone * lvl, 0)
 high = pad([440.0, 466.2], D + 0.6, 1.0)[:n]
 put(mus, bp(high, 300, 3000) * (0.015 * mask(SACK + 1.0, RISS, 1.5) + 0.02 * mask(ANRUF, ENDK, 0.5)), 0)
-for at, g, tail in ((RISS_V, 0.9, 1.2), (LAND_V, 1.0, 1.2), (WEISS, 1.2, 2.5), (START_R, 0.7, 1.6),
+# Vision: Riss und Aufschlag halb so laut wie früher (lagen unter der starken Absenkung, jetzt frei in den Lücken)
+for at, g, tail in ((RISS_V, 0.45, 1.2), (LAND_V, 0.5, 1.2), (WEISS, 1.2, 2.5), (START_R, 0.7, 1.6),
                     (VORBEI, 1.0, 2.2), (E(R9) + 0.03, 0.9, 2.4), (E("r10") + 0.03, 0.8, 2.2), (RISS, 1.1, 2.0),
                     (LAND_L, 1.0, 2.4), (E("r11") + 0.03, 1.0, 2.6), (ANRUF, 0.9, 2.2)):
     put(mus, hit(g, tail), at)
@@ -759,71 +762,24 @@ _i0 = int((ENDK - ANRUF) * SR)
 put(fx, _kl[_i0:] * 0.32, ENDK, 1.0, 0.0)           # unter der Entscheidung: RANGEHEN oder WEGDRÜCKEN?
 
 
-# ---------------------------------------------------------------- Mischen: Hintergrund mind. 12 dB unter der Stimme
-def short_db(x, win=0.1):
-    k = int(win * SR)
-    p = np.convolve((x ** 2).mean(1) if x.ndim > 1 else x ** 2, np.ones(k) / k, mode="same")
-    return 10 * np.log10(p + 1e-10)
-
-
-back = bed + mus + fx
-v_db = short_db(voice)
-b_db = short_db(back)
-# Bezug: Pegel der lauten Silben (±0,25 s gehalten). Vorher galt der Augenblickspegel: in leisen Stellen und Pausen
-# zwischen den Wörtern wurde der Hintergrund dadurch bis zu 30 dB weggedrückt -> Schrei, Loch, Schrei („abgehackt“).
-v_ref = maximum_filter1d(v_db, size=int(0.5 * SR))
-active = v_ref > -45
-# Vision: dichte Effekte (Bögen, Knistern, Schreie) verdecken Konsonanten -> dort 22 dB Abstand, sonst 13,5 dB
-_vis = np.arange(n) < int(WEISS * SR)
-need = np.where(active, np.minimum(0.0, (v_ref - np.where(_vis, float(os.environ.get("VIS_ABST", 22.0)), 13.5)) - b_db), 0.0)
-need = np.maximum(need, np.where(_vis, -26.0, -20.0))    # höchstens 20 dB (Vision 26 dB) absenken: Action bleibt hörbar
-_la = int(0.03 * SR)
-need = -maximum_filter1d(-need, size=_la, origin=-(_la // 2))          # 30 ms Vorlauf: Konsonanten frei
-g = np.zeros(n)
-cur = 0.0
-a_att, a_rel = math.exp(-1 / (0.02 * SR)), math.exp(-1 / (0.3 * SR))
-for i in range(0, n, 64):
-    tgt = need[i]
-    a = a_att if tgt < cur else a_rel
-    for _ in range(64):
-        cur = tgt + (cur - tgt) * a
-    g[i:i + 64] = cur
-gain = 10 ** (g / 20)
-mix = back * gain[:, None]
-
-
-def huelle_db(x, win=0.03):
-    k = int(win * SR)
-    return 10 * np.log10(np.convolve(x ** 2, np.ones(k) / k, mode="same") + 1e-10)
-
-
-_la = int(0.025 * SR)                              # Schreie: 25 ms Vorlauf, unter den Wörtern mind. 15 dB leiser
-_vd = maximum_filter1d(huelle_db(voice.mean(1)), size=int(0.5 * SR))   # gehalten: keine Schrei-Spitzen in Wortpausen
-_need = np.where(_vd > -45, np.minimum(0.0, (_vd - 22.0) - huelle_db(schrei.mean(1))), 0.0)   # Schreie verdecken Sprache am stärksten
-_z = _need[::64]
-_g = np.zeros(len(_z))
-cur = 0.0
-for i, z in enumerate(_z):
-    cur = z + (cur - z) * (math.exp(-64 / (0.008 * SR)) if z < cur else math.exp(-64 / (0.09 * SR)))
-    _g[i] = cur
-schrei *= (10 ** (np.repeat(_g, 64)[:n] / 20))[:, None]
-mix = mix + schrei
+# ---------------------------------------------------------------- Mischen (mischung.py): Hintergrund, Schreie, Akzente
+_vz = [(l["start"], l["end"]) for l in TL["lines"] if l["start"] < WEISS]     # Zeilen der Vision
+if os.environ.get("VORMISCH"):          # Spuren vor dem Mischen sichern: Mischwerte ohne Neuberechnung testen
+    np.savez(os.environ["VORMISCH"], bed=bed.astype(np.float32), mus=mus.astype(np.float32), fx=fx.astype(np.float32),
+             schrei=schrei.astype(np.float32), akz=akz.astype(np.float32), voice=voice.astype(np.float32), sr=SR,
+             weiss=WEISS, zeilen=np.array(_vz))
+M = MI.mischen(bed, mus, fx, schrei, akz, voice, SR, WEISS, _vz, stems=bool(os.environ.get("STEMS")))
 if os.environ.get("STEMS"):
     os.makedirs(BUILD, exist_ok=True)
-    for nm, b in (("bed", bed), ("fx", fx), ("mus", mus)):
-        sf.write(os.path.join(BUILD, f"stem_{nm}.wav"), (b * gain[:, None]).astype(np.float32), SR)
-    sf.write(os.path.join(BUILD, "stem_schrei.wav"), schrei.astype(np.float32), SR)
-mix = np.tanh(mix * 1.1) / 1.1
-mix = mix + voice * 0.95
-peak = np.abs(mix).max()
-if peak > 0.98:
-    mix = mix / peak * 0.98
+    for nm in ("bed", "fx", "mus", "schrei"):
+        sf.write(os.path.join(BUILD, f"stem_{nm}.wav"), M[nm].astype(np.float32), SR)
+mix, voice_mix = MI.endmix(M, voice)
 os.makedirs(BUILD, exist_ok=True)
 sf.write(os.path.join(BUILD, "mix.wav"), mix.astype(np.float32), SR)
-sf.write(os.path.join(BUILD, "voice.wav"), (voice * 0.95 * (0.98 / max(peak, 0.98))).astype(np.float32), SR)
+sf.write(os.path.join(BUILD, "voice.wav"), voice_mix.astype(np.float32), SR)
 for nm, (a, b) in dict(vision=(0.0, WEISS), zug=(START_R, HALT), draht=(HALT, RISS), riss=(RISS, RISS + 3.0),
                        ende=(RISS + 3.0, ENDK)).items():
     i0, i1 = int(a * SR), int(b * SR)
-    print(f"{nm:9} Stimme {rms_db(voice[i0:i1]):6.1f} dB  Rest {rms_db(back[i0:i1] * gain[i0:i1, None]):6.1f} dB"
-          f"  Schreie {rms_db(schrei[i0:i1]):6.1f} dB")
+    print(f"{nm:9} Stimme {rms_db(voice[i0:i1]):6.1f} dB  Rest {rms_db(M['back'][i0:i1] + M['akz'][i0:i1]):6.1f} dB"
+          f"  Schreie {rms_db(M['schrei'][i0:i1]):6.1f} dB")
 print("Mischung fertig:", round(D, 2), "s")

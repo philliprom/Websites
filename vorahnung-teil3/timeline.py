@@ -17,9 +17,11 @@ TRIM = os.path.join(CACHE, "trim")
 
 # Pause VOR der Zeile (Sekunden); Standard 0.2
 GAP = {   # Pause VOR der Zeile (Teil 3, beide Zweige)
-    "v01": 0.35,         # Sekunde 0: Zug 2 kreischt mit Funken durch den Übergang, Lichtbogen am Stromabnehmer
-    "v02": 0.12,         # der Draht reißt, peitscht herunter
-    "v03": 0.1,          # Funken laufen über den Schrankenbaum zu Emils Händen -> weiß
+    "v01": 0.6,          # Sekunde 0: Zug 2 kreischt mit Funken durch den Übergang, Lichtbogen am Stromabnehmer
+                         # (Ende wie bisher bei 2,151 s: die Pause in „Emil! Der Draht!“ ist jetzt kürzer)
+    "v02": 0.22,         # der Draht reißt (Knall bei riss_v), 0,3 s später „Finn!“; der Aufschlag auf dem Baum
+                         # fällt in die Pause vor „Hilf mir!“
+    "v03": 0.2605,       # Funken laufen über den Schrankenbaum zu Emils Händen -> weiß (Beginn wie bisher 3,974 s)
     "a01": 1.45, "b01": 1.45,   # weiß, Teil-3-Pille: Lara im Gleis, Zug 2 kommt (Horn, Bremsen kreischen)
     "b02": 0.15, "w00": 0.25, "a02": 0.2, "b03": 0.2,
     "a03": 2.7, "b04": 2.7,     # Sprung zurück, der Zug donnert vorbei (Funken), dann die Nachricht
@@ -35,6 +37,7 @@ END_PAUSE = 1.5
 END_CARD = 4.0
 REGEL_TEMPO = 1.0       # keine künstliche Beschleunigung mehr (klang unnatürlich)
 MAX_PAUSE = 0.45        # nur sehr lange Pausen innerhalb einer Zeile kürzen
+PAUSE = {"v01": 0.2}    # Panikrufe in einem Atemzug: „Emil! Der Draht!“ hatte 0,46 s Pause (klang abgehackt)
 
 
 def cap_pauses(w, sr, max_pause=MAX_PAUSE, thr_db=-40):
@@ -116,7 +119,7 @@ def dauer_von(l):
     w, sr = sf.read(os.path.join(CACHE, f'{l["id"]}.wav'), dtype="float32")
     if w.ndim > 1:
         w = w.mean(1)
-    w = cap_pauses(trim(w, sr), sr, MAX_PAUSE)
+    w = cap_pauses(trim(w, sr), sr, PAUSE.get(l["id"], MAX_PAUSE))
     return w, len(w) / sr, sr
 
 
@@ -142,7 +145,8 @@ def main():
     S, E = (lambda i: L[i]["start"]), (lambda i: L[i]["end"])
     zw = "b" if "b01" in L else "a"
     ev = dict(
-        riss_v=S("v02") - 0.15,                           # Vision: der Stromabnehmer reißt den Draht (Knall, Blitz)
+        riss_v=E("v01") - 0.03,                           # Vision: der Stromabnehmer reißt den Draht (Knall, Blitz),
+                                                          # gleich nach Laras „Draht!“ (vorher S("v02") - 0,15)
         weiss_v=E("v03") + 0.12,                          # die Funken erreichen Emils Hände -> weiß
         start_r=E("v03") + 0.55,                          # Wirklichkeit: Lara im Gleis, Zug 2 kommt
         lauf=(S("a01") + 0.1) if zw == "a" else (S("b02") - 0.05),   # A: Finn rennt los, B: Emil rennt los
