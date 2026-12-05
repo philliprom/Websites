@@ -151,6 +151,7 @@ def wahl(ids):
                      "-ar", "44100", f"{td}/h.m4a"], ["-i", f"{td}/h.m4a", "-ac", "1", "-ar", str(sr), f"{td}/d.wav"]):
             subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error"] + cmd, check=True)
         aac, _ = sf.read(f"{td}/d.wav", dtype="float32")
+        shutil.rmtree(td, ignore_errors=True)
         hyps = [asr.asr(x, sr) for x in (clean, misch, hart, aac)]
         return all(asr.norm(h) == asr.norm(LINE[i]["say"]) for h in hyps), hyps
 

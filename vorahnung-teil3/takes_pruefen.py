@@ -70,6 +70,8 @@ for arg in sys.argv[1:]:
         subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", f"{td}/h.m4a", "-ac", "1", "-ar", str(sr),
                         f"{td}/d.wav"], check=True)
         aac, _ = sf.read(f"{td}/d.wav", dtype="float32")
+        import shutil
+        shutil.rmtree(td, ignore_errors=True)
         res = []
         for x in (clean, misch, hart, aac):
             hyp = asr.asr(x, sr)

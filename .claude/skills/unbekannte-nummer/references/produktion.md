@@ -169,6 +169,14 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
   im Gleis zu Finn), erst den Körper drehen (`move(t0, t1, ort, walk=False, rot=…)`), sonst schaut sie nur zur Seite.
 - Rendern nach Kosten verteilen: Haken in voller Auflösung mit 8×AA ≈ 10 s/Bild, der Rest 0,5–1 s/Bild. Ein Prozess
   nur für den Haken, die übrigen Einstellungen nach Bildzahl auf die anderen Prozesse.
+- **Dichte Szene mit Rufen (Vision): nicht je Wort absenken.** Mit gehaltenem Bezug, 22 dB Abstand und Wortpausen-Schwelle
+  lag die ganze Kulisse bei −40 dB, zwischen den Rufen war fast Stille, der Knall ging unter. Rückmeldung: „abgehackt,
+  unflüssig“. Lösung in `vorahnung-teil3/mischung.py`: je Zeile absenken (Zeitleiste), nur das Sprachband voll, Bässe
+  zu 30 %, in den Lücken schnell zurück; Knall und Aufschlag auf eigener Akzent-Spur. Prüfen: Mix in den Lücken etwa
+  auf Rufpegel, nirgends unter −32 dB, alle Rufe im Endmix exakt. Testen ohne Neuberechnung: `VORMISCH=…`/`MISCH=…`.
+  Knall und Aufschlag in Pausen legen (Zeile verschieben, Ende gleich lassen, dann nur die Vision neu rendern).
+- `/tmp` lief voll (115 liegengebliebene Temp-Ordner, `lautheit.py` je Lauf ~40 MB), ffmpeg brach mit „No space left
+  on device“ ab. Temp-Ordner immer wieder löschen (`atexit` + `shutil.rmtree`).
 
 ## 8. Fortsetzungen (Teil 2, 3 …)
 

@@ -38,6 +38,8 @@ und das Verfahren, das sie behoben hat:
 | „Hier ist Pohl“ / „Hausmeister Pohl“ → „Paul“ (alle Takes, schon bei leichtem Hall) | Name an Vornamen-Stelle, Whisper-Sprachmodell erwartet „Paul“ | „Hier spricht **Herr Pohl, der Hausmeister**“: 4/4 Takes auch mit Lautsprecher-Effekt richtig; Takes vorab durch die Effektkette prüfen (`feueralarm-teil5/durchsage_check.py`) |
 | Ben in einer Zeile 191 Hz statt ~280 Hz | Klon-Variante in tieferer Lage, Whisper-Auswahl merkt das nicht | Tonhöhe je Figur nach der Auswahl prüfen (parselmouth, ±30 %), Variante in Normallage nehmen, Pause danach um die Längendifferenz kürzen |
 | Take mit hart abgeschnittenem Anfang/Ende (Sprache schon im ersten bzw. noch im letzten 20-ms-Stück, z. B. „Der bewegt sich nicht mal.“ −20 dB am Anfang) | Klon bricht mitten im Laut ab; Whisper hört trotzdem alles | `voices2.py wahl` stuft solche Takes ab (Spalte `rand` > −40 dB → −0,3); `sound.py` blendet jede Zeile 6 ms ein und 30 ms aus (kein Knacken). Beim Tausch wegen Tonhöhe die Ränder mitprüfen |
+| Panikschreie klangen „halb Deutsch, halb Englisch“ (Vorahnung Teil 3) | VoiceDesign-Takes mit englischer Emotionsangabe schreien mit englischem Akzent; Whisper ohne Sprachvorgabe: p(en) bis 0,83 | Klone einer geschrienen **deutschen** Referenz derselben Figur (`vorahnung-teil3/stimmen_deutsch.py`), Auswahl nach p(de) ≥ 0,85. Jeden emotionalen Take mit der Whisper-Spracherkennung prüfen |
+| Panikruf „Emil! … Der Draht!“ klang abgehackt | Klon setzt zwischen zwei Ausrufen 0,46 s ab | Pause je Zeile begrenzen (`PAUSE` in `vorahnung-teil3/timeline.py`, Panikrufe ≤ 0,2 s) |
 
 Zahlen nach dem Verfahren (Feueralarm): alle 37 Zeilen trocken exakt erkannt; im Endmix 36 von 37 (verbliebener Rest:
 „dem/den“ beim Rennen).

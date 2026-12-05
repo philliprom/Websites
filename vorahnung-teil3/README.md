@@ -57,6 +57,10 @@ Die Hakenbilder (00a–00c) werden in voller Auflösung mit 8×AA gerendert.
   Druckwelle, Schritte (A: Finn selbst, B: Emil läuft vorbei), Sprung, Schreie; Draht brummt und knistert lauter bis
   zum Riss; nach dem Aufschlag einzelne Überschläge bis zur Endkarte.
 - Das Handy klingelt ab dem Anruf **bis in die Endkarte hinein** (leiser), während RANGEHEN / WEGDRÜCKEN steht.
+- Mischung in `mischung.py`. Wirklichkeit: Hintergrund ≥ 13,5 dB unter dem gehaltenen Silbenpegel. Vision: je Zeile
+  abgesenkt (nicht je Wort), nur das Sprachband voll (20 dB), Bässe zu 30 %, in den Lücken schnell zurück; Riss-Knall
+  und Aufschlag liegen auf einer eigenen Akzent-Spur (nur unter Silben kurz abgesenkt). Werte testen ohne
+  Neuberechnung: `VORMISCH=<datei.npz>` beim Tonlauf, dann `MISCH='{"vis_abst": 18}'`.
 
 ## Schnitt (`assemble.py`)
 
@@ -65,16 +69,23 @@ Die Hakenbilder (00a–00c) werden in voller Auflösung mit 8×AA gerendert.
 - Endkarte: WAS TUST DU? · grüner Hörer RANGEHEN / roter Hörer WEGDRÜCKEN · „Das Finale entscheidet ihr.“
 - Ausgabe `out/vorahnung_teil3_<ZWEIG>_tiktok.mp4`; Texte: `out/beschreibung_A.txt` bzw. `_B.txt`, `out/kommentar.txt`.
 
-## Stand (5. Dezember, vor dem Limit-Reset)
+## Stand (5. Dezember, abends)
 
 - **Beide Zweige fertig:** `out/vorahnung_teil3_A_tiktok.mp4` (58,6 s) und `out/vorahnung_teil3_B_tiktok.mp4` (60,3 s),
   je −14,6 LUFS, Spitze unter −1,5 dBTP. Kontaktbögen `build/kontakt_A.png`, `build/kontakt_B.png` geprüft. Die Videos
   liegen nicht im Repo (`out/*.mp4` ignoriert); nach einem Neustart mit `ablauf.sh` neu erzeugen (ca. 1 h für beide).
-- **Aussprache im Endmix:** A 15/17, B 16/18 exakt; die übrigen zwei (Regel 10, Regel 11) sind nur Schreibweisen
-  („10“/„zehn“, „fasst“/„fass“).
+- **Aussprache im Endmix:** A 15/17, B 16/18 exakt, alle drei Vision-Rufe dabei; die übrigen zwei (Regel 10, Regel 11)
+  sind nur Schreibweisen („10“/„zehn“, „fasst“/„fass“).
+- **Vision flüssig** (Rückmeldung 2: „klingt abgehackt, so unflüssig“). Ursache war die Mischung: Mit gehaltener
+  Absenkung und 22 dB Abstand lag die ganze Kulisse der Vision bei etwa −40 dB, zwischen den Rufen war fast Stille,
+  der Draht-Knall ging unter. Jetzt (`mischung.py`, Endvideo A): Rufe −13 bis −14 dB, Lücken −12 bis −17 dB,
+  leiseste Stelle −29 dB, Knall und Aufschlag hörbar. Außerdem: „Emil! Der Draht!“ mit 0,2 statt 0,46 s Pause
+  (Lara beginnt bei 0,6 s, Ende und Riss wie bisher); „Finn! Hilf mir!“ als deutscher Klon n0, 0,3 s nach dem Knall,
+  der Aufschlag fällt in die Pause vor „Hilf mir!“; Musik-Schläge der Vision halb so laut. Neu gerendert wurden nur
+  00a–00c (Mundbewegung), alles nach dem Weiß ist unverändert.
 - **Vision deutsch neu vertont** (Rückmeldung: „halb Deutsch, halb Englisch“): Whisper ohne Sprachvorgabe hielt
   v01/v02/v03 für Englisch (p(en) 0,80/0,83/0,44). `stimmen_deutsch.py` erzeugt Klone einer geschrienen deutschen
-  Referenz derselben Figur und wählt nach p(de); jetzt v01 n2 (p(de) 0,94), v02 e0 (0,97), v03 k5 (0,77, bei zwei
+  Referenz derselben Figur und wählt nach p(de); jetzt v01 n2 (p(de) 0,94), v02 n0 (0,99), v03 k5 (0,77, bei zwei
   Wörtern das Höchste aller Takes). **Künftig jeden emotionalen Take mit p(de) prüfen.**
 - **Stimmen:** 13 Zeilen mit emotionalen Takes (`tts_cache/emo/wahl.json`, Gewinner nach `tts_cache/<id>.wav`, alte Takes in
   `tts_cache/alt/`). Von Hand: a01 neu und deutlicher
@@ -94,6 +105,11 @@ LP_NUM_THREADS=2 EGL_PLATFORM=surfaceless $S/bl/bin/python build_base.py bahn bu
 # Rendern in zwei Prozessen (die Vision wird aus frames_A übernommen, wenn ihre Zeiten gleich sind), Ton, Schnitt,
 # Lautheit, Kontaktbogen, Aussprache-Prüfung im Endmix. Protokolle in build/logs/.
 bash ablauf.sh A B
+# Nur einzelne Einstellungen neu (z. B. die Vision nach einem Stimmtausch, Ende der Zeile gleich lassen): Zeitleiste und
+# `render_shot.py liste` für A und B (shots/ton müssen gleich bleiben), dann rendern, Bilder samt glanz_<id>.json
+# nach build/frames_B kopieren und nur Ton, Schnitt, Prüfung neu:
+LP_NUM_THREADS=4 EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py 00a_zug,00b_riss,00c_baum build build/frames_A
+NUR_TON=1 bash ablauf.sh A B
 # Einzelne Takes gegen den echten Mix prüfen (nach einem Durchlauf, braucht die Stems)
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python takes_pruefen.py a01 w00
 ```

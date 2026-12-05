@@ -11,8 +11,10 @@ gesenkt und neu gerechnet.
 
 Ohne quelle.wav wird der Ton des Videos selbst genommen (zweite AAC-Generation, nur als Notlösung).
 """
+import atexit
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -66,6 +68,7 @@ def main():
     ziel = float(sys.argv[3]) if len(sys.argv) > 3 else -14.5
     vorher = messen(video)
     tmp = tempfile.mkdtemp()
+    atexit.register(shutil.rmtree, tmp, True)   # je Lauf ca. 40 MB: sonst läuft /tmp voll
     roh, neu, aus = os.path.join(tmp, "ton.wav"), os.path.join(tmp, "neu.wav"), video.replace(".mp4", "_laut.mp4")
     if quelle:      # wie assemble.py, nur ohne alimiter (den ersetzt der Begrenzer hier)
         ff("-i", quelle, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "pcm_f32le", roh)
