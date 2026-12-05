@@ -1,0 +1,1229 @@
+{
+ "v01": {
+  "gewinner": 1,
+  "alt": {
+   "sim": 0.98,
+   "neig": 2.8,
+   "f0": 351
+  },
+  "kandidaten": [
+   {
+    "id": "v01",
+    "j": 0,
+    "dur": 2.16,
+    "f0": 301,
+    "wer": 1.0,
+    "hyp": "Emu! Tietle art!",
+    "sec": 188.3,
+    "sim": 0.959,
+    "neig": 5.4
+   },
+   {
+    "id": "v01",
+    "j": 1,
+    "dur": 2.24,
+    "f0": 275,
+    "wer": 0.0,
+    "hyp": "Emil! Der Draht!",
+    "sec": 22.8,
+    "sim": 0.964,
+    "neig": 5.8
+   },
+   {
+    "id": "v01",
+    "j": 2,
+    "dur": 2.24,
+    "f0": 301,
+    "wer": 0.67,
+    "hyp": "Emil! Teatat!",
+    "sec": 19.1,
+    "sim": 0.963,
+    "neig": -2.2
+   },
+   {
+    "id": "v01",
+    "j": 3,
+    "dur": 2.08,
+    "f0": 367,
+    "wer": 0.67,
+    "hyp": "EMIL! TEACH IT!",
+    "sec": 14.8,
+    "sim": 0.918,
+    "neig": 4.1
+   },
+   {
+    "id": "v01",
+    "j": 4,
+    "dur": 8.8,
+    "f0": 354,
+    "wer": 2.0,
+    "hyp": "Ich tritt, ich tritt, ich tritt",
+    "sec": 48.9,
+    "sim": 0.917,
+    "neig": 3.8
+   },
+   {
+    "id": "v01",
+    "j": 5,
+    "dur": 1.68,
+    "f0": 264,
+    "wer": 0.33,
+    "hyp": "Emilia, der Draht!",
+    "sec": 13.4,
+    "sim": 0.955,
+    "neig": 0.1
+   }
+  ]
+ },
+ "v02": {
+  "gewinner": 5,
+  "alt": {
+   "sim": 0.977,
+   "neig": -12.6,
+   "f0": 324
+  },
+  "kandidaten": [
+   {
+    "id": "v02",
+    "j": 0,
+    "dur": 1.68,
+    "f0": 330,
+    "wer": 0.0,
+    "hyp": "Finn, hilf mir!",
+    "sec": 17.1,
+    "sim": 0.956,
+    "neig": -0.3
+   },
+   {
+    "id": "v02",
+    "j": 1,
+    "dur": 2.24,
+    "f0": 330,
+    "wer": 0.0,
+    "hyp": "Finn, hilf mir!",
+    "sec": 24.9,
+    "sim": 0.934,
+    "neig": -6.8
+   },
+   {
+    "id": "v02",
+    "j": 2,
+    "dur": 3.36,
+    "f0": 382,
+    "wer": 0.0,
+    "hyp": "Finn, hilf mir!",
+    "sec": 26.8,
+    "sim": 0.953,
+    "neig": -5.3
+   },
+   {
+    "id": "v02",
+    "j": 3,
+    "dur": 2.16,
+    "f0": 386,
+    "wer": 0.0,
+    "hyp": "Finn, hilf mir!",
+    "sec": 16.1,
+    "sim": 0.952,
+    "neig": -6.9
+   },
+   {
+    "id": "v02",
+    "j": 4,
+    "dur": 1.6,
+    "f0": 381,
+    "wer": 0.0,
+    "hyp": "Finn, hilf mir!",
+    "sec": 11.9,
+    "sim": 0.953,
+    "neig": -1.8
+   },
+   {
+    "id": "v02",
+    "j": 5,
+    "dur": 1.6,
+    "f0": 299,
+    "wer": 0.0,
+    "hyp": "Finn, hilf mir!",
+    "sec": 13.1,
+    "sim": 0.935,
+    "neig": 0.6
+   }
+  ]
+ },
+ "v03": {
+  "gewinner": {
+   "id": "v03",
+   "j": 4,
+   "dur": 2.56,
+   "f0": 391,
+   "wer": 0.0,
+   "hyp": "Emil, nein!",
+   "sec": 17.4,
+   "sim": 0.915,
+   "neig": 5.8,
+   "manuell": "e2 war mit Pausen 3,8 s lang (Haken zu träge); e4: gleicher Sprecher-Ähnlichkeitswert, langer Schrei, über F0-Grenze, weil geschrien"
+  },
+  "alt": {
+   "sim": 0.972,
+   "neig": -11.1,
+   "f0": 226
+  },
+  "kandidaten": [
+   {
+    "id": "v03",
+    "j": 0,
+    "dur": 2.08,
+    "f0": 295,
+    "wer": 1.5,
+    "hyp": "Oh mein Gott! Nein!",
+    "sec": 18.2,
+    "sim": 0.912,
+    "neig": -5.0
+   },
+   {
+    "id": "v03",
+    "j": 1,
+    "dur": 3.6,
+    "f0": 306,
+    "wer": 1.5,
+    "hyp": "I'm here! BANG!",
+    "sec": 51.4,
+    "sim": 0.921,
+    "neig": -0.7
+   },
+   {
+    "id": "v03",
+    "j": 2,
+    "dur": 5.68,
+    "f0": 294,
+    "wer": 0.0,
+    "hyp": "Emil! Nein!",
+    "sec": 45.1,
+    "sim": 0.922,
+    "neig": -3.2
+   },
+   {
+    "id": "v03",
+    "j": 3,
+    "dur": 2.4,
+    "f0": 410,
+    "wer": 0.0,
+    "hyp": "Emil! Nein!",
+    "sec": 17.4,
+    "sim": 0.923,
+    "neig": -8.7
+   },
+   {
+    "id": "v03",
+    "j": 4,
+    "dur": 2.56,
+    "f0": 391,
+    "wer": 0.0,
+    "hyp": "Emil, nein!",
+    "sec": 17.4,
+    "sim": 0.915,
+    "neig": 5.8
+   },
+   {
+    "id": "v03",
+    "j": 5,
+    "dur": 3.68,
+    "f0": 429,
+    "wer": 0.0,
+    "hyp": "Emil! Nein!",
+    "sec": 25.0,
+    "sim": 0.908,
+    "neig": 1.5
+   }
+  ]
+ },
+ "a01": {
+  "gewinner": 4,
+  "alt": {
+   "sim": 0.976,
+   "neig": -8.0,
+   "f0": 177
+  },
+  "kandidaten": [
+   {
+    "id": "a01",
+    "j": 0,
+    "dur": 5.84,
+    "f0": 464,
+    "wer": 0.0,
+    "hyp": "Lara! Halt still! Ich komme!",
+    "sec": 40.4,
+    "sim": 0.922,
+    "neig": 5.7
+   },
+   {
+    "id": "a01",
+    "j": 1,
+    "dur": 4.16,
+    "f0": 365,
+    "wer": 0.0,
+    "hyp": "Lara! Halt still! Ich komme!",
+    "sec": 27.3,
+    "sim": 0.92,
+    "neig": 1.2
+   },
+   {
+    "id": "a01",
+    "j": 2,
+    "dur": 5.28,
+    "f0": 445,
+    "wer": 0.6,
+    "hyp": "LANGER! HALT STILL! HIKAMA!",
+    "sec": 38.0,
+    "sim": 0.917,
+    "neig": 5.5
+   },
+   {
+    "id": "a01",
+    "j": 3,
+    "dur": 4.24,
+    "f0": 265,
+    "wer": 0.2,
+    "hyp": "Lara! Hand still! Ich komme!",
+    "sec": 27.8,
+    "sim": 0.919,
+    "neig": 2.9
+   },
+   {
+    "id": "a01",
+    "j": 4,
+    "dur": 2.88,
+    "f0": 327,
+    "wer": 0.0,
+    "hyp": "Lara! Halt still! Ich komme!",
+    "sec": 19.1,
+    "sim": 0.928,
+    "neig": -5.2
+   },
+   {
+    "id": "a01",
+    "j": 5,
+    "dur": 6.4,
+    "f0": 374,
+    "wer": 0.2,
+    "hyp": "Lehrer! Halt still! Ich komme!",
+    "sec": 38.8,
+    "sim": 0.927,
+    "neig": 1.0
+   }
+  ]
+ },
+ "b01": {
+  "gewinner": 1,
+  "alt": {
+   "sim": 0.984,
+   "neig": -9.7,
+   "f0": 158
+  },
+  "kandidaten": [
+   {
+    "id": "b01",
+    "j": 0,
+    "dur": 47.04,
+    "f0": 221,
+    "wer": 1.0,
+    "hyp": "",
+    "sec": 322.9,
+    "sim": 0.917,
+    "neig": 8.0
+   },
+   {
+    "id": "b01",
+    "j": 1,
+    "dur": 3.76,
+    "f0": 201,
+    "wer": 0.0,
+    "hyp": "Ich darf nicht... Ich darf nicht zu ihr.",
+    "sec": 25.3,
+    "sim": 0.972,
+    "neig": -1.3
+   },
+   {
+    "id": "b01",
+    "j": 2,
+    "dur": 8.32,
+    "f0": 247,
+    "wer": 0.0,
+    "hyp": "Ich darf nicht, ich darf nicht zu ihr!",
+    "sec": 57.9,
+    "sim": 0.965,
+    "neig": -5.3
+   },
+   {
+    "id": "b01",
+    "j": 3,
+    "dur": 3.36,
+    "f0": 166,
+    "wer": 0.0,
+    "hyp": "Ich darf nicht, ich darf nicht zu ihr.",
+    "sec": 22.4,
+    "sim": 0.975,
+    "neig": -9.9
+   },
+   {
+    "id": "b01",
+    "j": 4,
+    "dur": 6.72,
+    "f0": 108,
+    "wer": 0.0,
+    "hyp": "Ich darf nicht, ich darf nicht zu ihr.",
+    "sec": 39.9,
+    "sim": 0.976,
+    "neig": -18.0
+   },
+   {
+    "id": "b01",
+    "j": 5,
+    "dur": 4.0,
+    "f0": 287,
+    "wer": 0.0,
+    "hyp": "Ich darf nicht, ich darf nicht zu ihr.",
+    "sec": 25.7,
+    "sim": 0.956,
+    "neig": -9.4
+   }
+  ]
+ },
+ "b02": {
+  "gewinner": 4,
+  "alt": {
+   "sim": 0.954,
+   "neig": -6.1,
+   "f0": 319
+  },
+  "kandidaten": [
+   {
+    "id": "b02",
+    "j": 0,
+    "dur": 1.36,
+    "f0": 428,
+    "wer": 0.33,
+    "hyp": "Dann gehe ich!",
+    "sec": 18.1,
+    "sim": 0.95,
+    "neig": 5.2
+   },
+   {
+    "id": "b02",
+    "j": 1,
+    "dur": 1.04,
+    "f0": 301,
+    "wer": 0.0,
+    "hyp": "Dann geh ich!",
+    "sec": 10.7,
+    "sim": 0.949,
+    "neig": 3.2
+   },
+   {
+    "id": "b02",
+    "j": 2,
+    "dur": 1.44,
+    "f0": 417,
+    "wer": 0.33,
+    "hyp": "Oh, dann geh ich!",
+    "sec": 13.0,
+    "sim": 0.955,
+    "neig": -2.4
+   },
+   {
+    "id": "b02",
+    "j": 3,
+    "dur": 1.04,
+    "f0": 458,
+    "wer": 0.0,
+    "hyp": "Dann geh ich!",
+    "sec": 9.9,
+    "sim": 0.944,
+    "neig": 2.8
+   },
+   {
+    "id": "b02",
+    "j": 4,
+    "dur": 0.96,
+    "f0": 284,
+    "wer": 0.0,
+    "hyp": "Dann geh ich!",
+    "sec": 9.4,
+    "sim": 0.944,
+    "neig": 3.9
+   },
+   {
+    "id": "b02",
+    "j": 5,
+    "dur": 1.04,
+    "f0": 403,
+    "wer": 0.0,
+    "hyp": "Dann geh ich!",
+    "sec": 10.5,
+    "sim": 0.939,
+    "neig": 8.4
+   }
+  ]
+ },
+ "w00": {
+  "gewinner": 1,
+  "alt": {
+   "sim": 0.98,
+   "neig": -7.8,
+   "f0": 297
+  },
+  "kandidaten": [
+   {
+    "id": "w00",
+    "j": 0,
+    "dur": 2.48,
+    "f0": 374,
+    "wer": 0.25,
+    "hyp": "Gah! Mein Fuß steckt fest!",
+    "sec": 25.1,
+    "sim": 0.965,
+    "neig": -5.7
+   },
+   {
+    "id": "w00",
+    "j": 1,
+    "dur": 2.0,
+    "f0": 377,
+    "wer": 0.0,
+    "hyp": "Mein Fuß steckt fest!",
+    "sec": 16.1,
+    "sim": 0.938,
+    "neig": 1.6
+   },
+   {
+    "id": "w00",
+    "j": 2,
+    "dur": 2.96,
+    "f0": 433,
+    "wer": 0.0,
+    "hyp": "Mein Fuß steckt fest!",
+    "sec": 28.2,
+    "sim": 0.969,
+    "neig": -3.9
+   },
+   {
+    "id": "w00",
+    "j": 3,
+    "dur": 2.08,
+    "f0": 343,
+    "wer": 0.5,
+    "hyp": "Mein Fuß schreckt fast!",
+    "sec": 15.6,
+    "sim": 0.942,
+    "neig": 5.1
+   },
+   {
+    "id": "w00",
+    "j": 4,
+    "dur": 2.56,
+    "f0": 262,
+    "wer": 0.0,
+    "hyp": "Mein Fuß steckt fest!",
+    "sec": 17.9,
+    "sim": 0.966,
+    "neig": -3.5
+   },
+   {
+    "id": "w00",
+    "j": 5,
+    "dur": 1.6,
+    "f0": 302,
+    "wer": 0.5,
+    "hyp": "Oh, und Fuss steckt fest!",
+    "sec": 13.0,
+    "sim": 0.943,
+    "neig": 3.8
+   }
+  ]
+ },
+ "a02": {
+  "gewinner": 1,
+  "alt": {
+   "sim": 0.976,
+   "neig": -8.7,
+   "f0": 149
+  },
+  "kandidaten": [
+   {
+    "id": "a02",
+    "j": 0,
+    "dur": 4.4,
+    "f0": 361,
+    "wer": 0.0,
+    "hyp": "Raus aus dem Schuh! Jetzt!",
+    "sec": 42.9,
+    "sim": 0.952,
+    "neig": -10.6
+   },
+   {
+    "id": "a02",
+    "j": 1,
+    "dur": 2.4,
+    "f0": 298,
+    "wer": 0.0,
+    "hyp": "Raus aus dem Schuh! Jetzt!",
+    "sec": 18.2,
+    "sim": 0.951,
+    "neig": -8.2
+   },
+   {
+    "id": "a02",
+    "j": 2,
+    "dur": 7.84,
+    "f0": 424,
+    "wer": 1.2,
+    "hyp": "A -A -A! Aus aus dem Schuh! Jaaaaaaaaaaaaaaaaaaaaaaaa! Jassss!",
+    "sec": 158.9,
+    "sim": 0.923,
+    "neig": -5.6
+   },
+   {
+    "id": "a02",
+    "j": 3,
+    "dur": 2.72,
+    "f0": 296,
+    "wer": 0.0,
+    "hyp": "Raus aus dem Schuh... jetzt!",
+    "sec": 19.6,
+    "sim": 0.957,
+    "neig": -12.4
+   },
+   {
+    "id": "a02",
+    "j": 4,
+    "dur": 2.16,
+    "f0": 352,
+    "wer": 0.2,
+    "hyp": "Haus aus dem Schuh, JETZT!",
+    "sec": 16.8,
+    "sim": 0.935,
+    "neig": -10.2
+   },
+   {
+    "id": "a02",
+    "j": 5,
+    "dur": 2.96,
+    "f0": 397,
+    "wer": 1.0,
+    "hyp": "Was hast du mit dem Show? Jetzt!",
+    "sec": 21.2,
+    "sim": 0.935,
+    "neig": 0.7
+   }
+  ]
+ },
+ "b03": {
+  "gewinner": null,
+  "alt": {
+   "sim": 0.976,
+   "neig": -14.1,
+   "f0": 266
+  },
+  "kandidaten": [
+   {
+    "id": "b03",
+    "j": 0,
+    "dur": 3.28,
+    "f0": 305,
+    "wer": 0.2,
+    "hyp": "Füß aus dem Schuh! JETZT!",
+    "sec": 27.9,
+    "sim": 0.939,
+    "neig": 5.9
+   },
+   {
+    "id": "b03",
+    "j": 1,
+    "dur": 2.88,
+    "f0": 343,
+    "wer": 0.4,
+    "hyp": "Raus aus dem Schuuuul! JAAZT!",
+    "sec": 20.9,
+    "sim": 0.919,
+    "neig": 0.5
+   },
+   {
+    "id": "b03",
+    "j": 2,
+    "dur": 2.88,
+    "f0": 447,
+    "wer": 0.0,
+    "hyp": "Raus aus dem Schuh! JETZT!",
+    "sec": 26.6,
+    "sim": 0.952,
+    "neig": -4.5
+   },
+   {
+    "id": "b03",
+    "j": 3,
+    "dur": 2.48,
+    "f0": 366,
+    "wer": 0.2,
+    "hyp": "Los aus dem Schuh! Jetzt!",
+    "sec": 24.2,
+    "sim": 0.925,
+    "neig": -0.5
+   },
+   {
+    "id": "b03",
+    "j": 4,
+    "dur": 2.56,
+    "f0": 322,
+    "wer": 0.2,
+    "hyp": "Ah! Raus aus dem Schuh! Jetzt!",
+    "sec": 19.7,
+    "sim": 0.943,
+    "neig": -4.2
+   },
+   {
+    "id": "b03",
+    "j": 5,
+    "dur": 3.04,
+    "f0": 427,
+    "wer": 0.0,
+    "hyp": "Raus aus dem Schuh! JETZT!",
+    "sec": 22.3,
+    "sim": 0.952,
+    "neig": 4.9
+   }
+  ]
+ },
+ "w01": {
+  "gewinner": 2,
+  "alt": {
+   "sim": 0.972,
+   "neig": -9.3,
+   "f0": 346
+  },
+  "kandidaten": [
+   {
+    "id": "w01",
+    "j": 0,
+    "dur": 2.16,
+    "f0": 431,
+    "wer": 0.0,
+    "hyp": "Ich lebe noch!",
+    "sec": 16.8,
+    "sim": 0.967,
+    "neig": -12.4
+   },
+   {
+    "id": "w01",
+    "j": 1,
+    "dur": 33.44,
+    "f0": 307,
+    "wer": 10.33,
+    "hyp": "Ich lebe noch aus Teisger, Wisconsin, Cosei, Teis, aber auch noch in Dukkow. Ich lebe noch vor der Mende Schiefer, Bally, Ocasis, und Kolich, Kumpenau, Norde, Wintu, Kauing of the Moons, Odei, Obono, Kaisershiken.",
+    "sec": 228.9,
+    "sim": 0.972,
+    "neig": -4.7
+   },
+   {
+    "id": "w01",
+    "j": 2,
+    "dur": 2.48,
+    "f0": 382,
+    "wer": 0.0,
+    "hyp": "Ich lebe noch!",
+    "sec": 24.6,
+    "sim": 0.969,
+    "neig": 0.1
+   },
+   {
+    "id": "w01",
+    "j": 3,
+    "dur": 5.36,
+    "f0": 398,
+    "wer": 0.33,
+    "hyp": "Ich... liebe noch...",
+    "sec": 32.4,
+    "sim": 0.971,
+    "neig": -8.8
+   },
+   {
+    "id": "w01",
+    "j": 4,
+    "dur": 1.6,
+    "f0": 418,
+    "wer": 0.0,
+    "hyp": "Ich lebe noch!",
+    "sec": 13.8,
+    "sim": 0.957,
+    "neig": -2.5
+   },
+   {
+    "id": "w01",
+    "j": 5,
+    "dur": 7.92,
+    "f0": 371,
+    "wer": 2.67,
+    "hyp": "Ich... lebe noch... Ju... Eben... Juuff, it was a butter -party!",
+    "sec": 54.3,
+    "sim": 0.963,
+    "neig": -0.3
+   }
+  ]
+ },
+ "w02": {
+  "gewinner": 2,
+  "alt": {
+   "sim": 0.983,
+   "neig": -13.4,
+   "f0": 147
+  },
+  "kandidaten": [
+   {
+    "id": "w02",
+    "j": 0,
+    "dur": 5.36,
+    "f0": 371,
+    "wer": 0.14,
+    "hyp": "Der Draht! Genau das habe ich gesehen!",
+    "sec": 35.4,
+    "sim": 0.94,
+    "neig": -1.6
+   },
+   {
+    "id": "w02",
+    "j": 1,
+    "dur": 3.2,
+    "f0": 346,
+    "wer": 0.0,
+    "hyp": "Der Draht! Genau das hab ich gesehen!",
+    "sec": 30.4,
+    "sim": 0.943,
+    "neig": -3.6
+   },
+   {
+    "id": "w02",
+    "j": 2,
+    "dur": 3.04,
+    "f0": 299,
+    "wer": 0.0,
+    "hyp": "Der Draht! Genau das hab ich gesehen!",
+    "sec": 22.1,
+    "sim": 0.966,
+    "neig": -1.3
+   },
+   {
+    "id": "w02",
+    "j": 3,
+    "dur": 4.88,
+    "f0": 0,
+    "wer": 0.0,
+    "hyp": "Der Draht. Genau das hab ich gesehen.",
+    "sec": 30.6,
+    "sim": 0.944,
+    "neig": 7.7
+   },
+   {
+    "id": "w02",
+    "j": 4,
+    "dur": 4.96,
+    "f0": 333,
+    "wer": 0.14,
+    "hyp": "Der... der Draht! Genau das hab ich gesehen!",
+    "sec": 34.0,
+    "sim": 0.956,
+    "neig": -2.2
+   },
+   {
+    "id": "w02",
+    "j": 5,
+    "dur": 3.2,
+    "f0": 307,
+    "wer": 0.0,
+    "hyp": "Der Draht! Genau das hab ich gesehen!",
+    "sec": 23.1,
+    "sim": 0.947,
+    "neig": -3.4
+   }
+  ]
+ },
+ "w03": {
+  "gewinner": null,
+  "alt": {
+   "sim": 0.981,
+   "neig": -10.6,
+   "f0": 152
+  },
+  "kandidaten": [
+   {
+    "id": "w03",
+    "j": 0,
+    "dur": 3.44,
+    "f0": 303,
+    "wer": 0.8,
+    "hyp": "Emu, hast du Schalke los?",
+    "sec": 24.5,
+    "sim": 0.913,
+    "neig": 3.2
+   },
+   {
+    "id": "w03",
+    "j": 1,
+    "dur": 2.96,
+    "f0": 430,
+    "wer": 0.2,
+    "hyp": "Emil! Lass die Schalke los!",
+    "sec": 24.4,
+    "sim": 0.918,
+    "neig": 2.9
+   },
+   {
+    "id": "w03",
+    "j": 2,
+    "dur": 2.72,
+    "f0": 431,
+    "wer": 1.0,
+    "hyp": "Emil, hast du dich schon gelohnt?",
+    "sec": 23.7,
+    "sim": 0.932,
+    "neig": -4.7
+   },
+   {
+    "id": "w03",
+    "j": 3,
+    "dur": 4.32,
+    "f0": 436,
+    "wer": 0.0,
+    "hyp": "Emil, lass die Schranke los!",
+    "sec": 27.2,
+    "sim": 0.924,
+    "neig": -1.6
+   },
+   {
+    "id": "w03",
+    "j": 4,
+    "dur": 3.68,
+    "f0": 451,
+    "wer": 0.6,
+    "hyp": "Emil, hast du die Schrake los?",
+    "sec": 23.3,
+    "sim": 0.933,
+    "neig": -5.1
+   },
+   {
+    "id": "w03",
+    "j": 5,
+    "dur": 4.16,
+    "f0": 299,
+    "wer": 0.4,
+    "hyp": "Demir, lass die Schwacke los!",
+    "sec": 30.1,
+    "sim": 0.937,
+    "neig": -0.4
+   }
+  ]
+ },
+ "w05": {
+  "gewinner": 3,
+  "alt": {
+   "sim": 0.985,
+   "neig": -7.8,
+   "f0": 266
+  },
+  "kandidaten": [
+   {
+    "id": "w05",
+    "j": 0,
+    "dur": 3.36,
+    "f0": 329,
+    "wer": 0.0,
+    "hyp": "Alter, das war knapp!",
+    "sec": 23.6,
+    "sim": 0.975,
+    "neig": -3.3
+   },
+   {
+    "id": "w05",
+    "j": 1,
+    "dur": 2.88,
+    "f0": 294,
+    "wer": 0.25,
+    "hyp": "Ah, Alter, das war knapp!",
+    "sec": 21.6,
+    "sim": 0.961,
+    "neig": 2.1
+   },
+   {
+    "id": "w05",
+    "j": 2,
+    "dur": 4.32,
+    "f0": 394,
+    "wer": 0.25,
+    "hyp": "Alters! Das war knapp!",
+    "sec": 30.4,
+    "sim": 0.965,
+    "neig": -0.4
+   },
+   {
+    "id": "w05",
+    "j": 3,
+    "dur": 1.76,
+    "f0": 388,
+    "wer": 0.0,
+    "hyp": "Alter, das war knapp!",
+    "sec": 12.9,
+    "sim": 0.96,
+    "neig": -1.0
+   },
+   {
+    "id": "w05",
+    "j": 4,
+    "dur": 1.68,
+    "f0": 199,
+    "wer": 0.0,
+    "hyp": "Alter, das war knapp!",
+    "sec": 13.2,
+    "sim": 0.975,
+    "neig": -6.7
+   },
+   {
+    "id": "w05",
+    "j": 5,
+    "dur": 2.24,
+    "f0": 302,
+    "wer": 0.25,
+    "hyp": "Also, das war knapp!",
+    "sec": 17.6,
+    "sim": 0.963,
+    "neig": -0.2
+   }
+  ]
+ },
+ "w06": {
+  "gewinner": null,
+  "alt": {
+   "sim": 0.979,
+   "neig": -17.5,
+   "f0": 107
+  },
+  "kandidaten": [
+   {
+    "id": "w06",
+    "j": 0,
+    "dur": 2.24,
+    "f0": 277,
+    "wer": 0.0,
+    "hyp": "Kinder! Seid ihr verletzt?",
+    "sec": 17.9,
+    "sim": 0.946,
+    "neig": 0.2
+   },
+   {
+    "id": "w06",
+    "j": 1,
+    "dur": 3.04,
+    "f0": 435,
+    "wer": 0.0,
+    "hyp": "Kinder! Seid ihr verletzt?",
+    "sec": 22.7,
+    "sim": 0.921,
+    "neig": 1.4
+   },
+   {
+    "id": "w06",
+    "j": 2,
+    "dur": 1.92,
+    "f0": 299,
+    "wer": 0.0,
+    "hyp": "Kinder, seid ihr verletzt?",
+    "sec": 14.7,
+    "sim": 0.938,
+    "neig": -1.5
+   },
+   {
+    "id": "w06",
+    "j": 3,
+    "dur": 8.16,
+    "f0": 276,
+    "wer": 0.0,
+    "hyp": "Kinder, seid ihr verletzt?",
+    "sec": 46.1,
+    "sim": 0.947,
+    "neig": -0.4
+   },
+   {
+    "id": "w06",
+    "j": 4,
+    "dur": 2.32,
+    "f0": 425,
+    "wer": 0.0,
+    "hyp": "Kinder! Seid ihr verletzt?",
+    "sec": 16.7,
+    "sim": 0.91,
+    "neig": 1.6
+   },
+   {
+    "id": "w06",
+    "j": 5,
+    "dur": 2.48,
+    "f0": 274,
+    "wer": 0.0,
+    "hyp": "Kinder! Seid ihr verletzt?",
+    "sec": 18.4,
+    "sim": 0.944,
+    "neig": 2.1
+   }
+  ]
+ },
+ "w07": {
+  "gewinner": 4,
+  "alt": {
+   "sim": 0.978,
+   "neig": -10.0,
+   "f0": 143
+  },
+  "kandidaten": [
+   {
+    "id": "w07",
+    "j": 0,
+    "dur": 3.92,
+    "f0": 410,
+    "wer": 0.0,
+    "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!",
+    "sec": 27.8,
+    "sim": 0.922,
+    "neig": -1.3
+   },
+   {
+    "id": "w07",
+    "j": 1,
+    "dur": 4.08,
+    "f0": 440,
+    "wer": 0.0,
+    "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!",
+    "sec": 30.9,
+    "sim": 0.912,
+    "neig": 1.0
+   },
+   {
+    "id": "w07",
+    "j": 2,
+    "dur": 3.28,
+    "f0": 416,
+    "wer": 0.0,
+    "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!",
+    "sec": 22.3,
+    "sim": 0.917,
+    "neig": 0.8
+   },
+   {
+    "id": "w07",
+    "j": 3,
+    "dur": 3.12,
+    "f0": 446,
+    "wer": 0.0,
+    "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!",
+    "sec": 21.3,
+    "sim": 0.91,
+    "neig": -0.9
+   },
+   {
+    "id": "w07",
+    "j": 4,
+    "dur": 3.12,
+    "f0": 321,
+    "wer": 0.0,
+    "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!",
+    "sec": 22.0,
+    "sim": 0.93,
+    "neig": -1.8
+   },
+   {
+    "id": "w07",
+    "j": 5,
+    "dur": 3.52,
+    "f0": 354,
+    "wer": 0.0,
+    "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!",
+    "sec": 26.1,
+    "sim": 0.925,
+    "neig": 0.2
+   }
+  ]
+ },
+ "w08": {
+  "gewinner": 1,
+  "alt": {
+   "sim": 0.982,
+   "neig": -11.4,
+   "f0": 222
+  },
+  "kandidaten": [
+   {
+    "id": "w08",
+    "j": 0,
+    "dur": 2.48,
+    "f0": 437,
+    "wer": 0.17,
+    "hyp": "Find! Die Nummer ruft dich an!",
+    "sec": 23.9,
+    "sim": 0.961,
+    "neig": -4.4
+   },
+   {
+    "id": "w08",
+    "j": 1,
+    "dur": 1.76,
+    "f0": 355,
+    "wer": 0.0,
+    "hyp": "Finn, die Nummer ruft dich an!",
+    "sec": 16.2,
+    "sim": 0.952,
+    "neig": -12.3
+   },
+   {
+    "id": "w08",
+    "j": 2,
+    "dur": 2.88,
+    "f0": 342,
+    "wer": 0.0,
+    "hyp": "Finn, die Nummer ruft dich an.",
+    "sec": 19.1,
+    "sim": 0.97,
+    "neig": -12.4
+   },
+   {
+    "id": "w08",
+    "j": 3,
+    "dur": 1.84,
+    "f0": 411,
+    "wer": 0.17,
+    "hyp": "Hin! Die Nummer ruft dich an!",
+    "sec": 13.6,
+    "sim": 0.958,
+    "neig": -6.2
+   },
+   {
+    "id": "w08",
+    "j": 4,
+    "dur": 2.8,
+    "f0": 451,
+    "wer": 0.17,
+    "hyp": "Sven! Die Nummer ruft dich an!",
+    "sec": 20.2,
+    "sim": 0.956,
+    "neig": -5.2
+   },
+   {
+    "id": "w08",
+    "j": 5,
+    "dur": 2.4,
+    "f0": 246,
+    "wer": 0.0,
+    "hyp": "Finn, die Nummer ruft dich an.",
+    "sec": 17.8,
+    "sim": 0.968,
+    "neig": -12.2
+   }
+  ]
+ }
+}

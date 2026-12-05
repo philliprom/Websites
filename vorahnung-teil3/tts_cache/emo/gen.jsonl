@@ -58,3 +58,39 @@
 {"id": "w01", "j": 3, "dur": 5.36, "f0": 398, "wer": 0.33, "hyp": "Ich... liebe noch...", "sec": 32.4}
 {"id": "w02", "j": 3, "dur": 4.88, "f0": 0, "wer": 0.0, "hyp": "Der Draht. Genau das hab ich gesehen.", "sec": 30.6}
 {"id": "w03", "j": 3, "dur": 4.32, "f0": 436, "wer": 0.0, "hyp": "Emil, lass die Schranke los!", "sec": 27.2}
+{"id": "w05", "j": 3, "dur": 1.76, "f0": 388, "wer": 0.0, "hyp": "Alter, das war knapp!", "sec": 12.9}
+{"id": "w06", "j": 3, "dur": 8.16, "f0": 276, "wer": 0.0, "hyp": "Kinder, seid ihr verletzt?", "sec": 46.1}
+{"id": "w07", "j": 3, "dur": 3.12, "f0": 446, "wer": 0.0, "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!", "sec": 21.3}
+{"id": "w08", "j": 3, "dur": 1.84, "f0": 411, "wer": 0.17, "hyp": "Hin! Die Nummer ruft dich an!", "sec": 13.6}
+{"id": "v01", "j": 4, "dur": 8.8, "f0": 354, "wer": 2.0, "hyp": "Ich tritt, ich tritt, ich tritt", "sec": 48.9}
+{"id": "v02", "j": 4, "dur": 1.6, "f0": 381, "wer": 0.0, "hyp": "Finn, hilf mir!", "sec": 11.9}
+{"id": "v03", "j": 4, "dur": 2.56, "f0": 391, "wer": 0.0, "hyp": "Emil, nein!", "sec": 17.4}
+{"id": "a01", "j": 4, "dur": 2.88, "f0": 327, "wer": 0.0, "hyp": "Lara! Halt still! Ich komme!", "sec": 19.1}
+{"id": "b01", "j": 4, "dur": 6.72, "f0": 108, "wer": 0.0, "hyp": "Ich darf nicht, ich darf nicht zu ihr.", "sec": 39.9}
+{"id": "b02", "j": 4, "dur": 0.96, "f0": 284, "wer": 0.0, "hyp": "Dann geh ich!", "sec": 9.4}
+{"id": "w00", "j": 4, "dur": 2.56, "f0": 262, "wer": 0.0, "hyp": "Mein Fuß steckt fest!", "sec": 17.9}
+{"id": "a02", "j": 4, "dur": 2.16, "f0": 352, "wer": 0.2, "hyp": "Haus aus dem Schuh, JETZT!", "sec": 16.8}
+{"id": "b03", "j": 4, "dur": 2.56, "f0": 322, "wer": 0.2, "hyp": "Ah! Raus aus dem Schuh! Jetzt!", "sec": 19.7}
+{"id": "w01", "j": 4, "dur": 1.6, "f0": 418, "wer": 0.0, "hyp": "Ich lebe noch!", "sec": 13.8}
+{"id": "w02", "j": 4, "dur": 4.96, "f0": 333, "wer": 0.14, "hyp": "Der... der Draht! Genau das hab ich gesehen!", "sec": 34.0}
+{"id": "w03", "j": 4, "dur": 3.68, "f0": 451, "wer": 0.6, "hyp": "Emil, hast du die Schrake los?", "sec": 23.3}
+{"id": "w05", "j": 4, "dur": 1.68, "f0": 199, "wer": 0.0, "hyp": "Alter, das war knapp!", "sec": 13.2}
+{"id": "w06", "j": 4, "dur": 2.32, "f0": 425, "wer": 0.0, "hyp": "Kinder! Seid ihr verletzt?", "sec": 16.7}
+{"id": "w07", "j": 4, "dur": 3.12, "f0": 321, "wer": 0.0, "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!", "sec": 22.0}
+{"id": "w08", "j": 4, "dur": 2.8, "f0": 451, "wer": 0.17, "hyp": "Sven! Die Nummer ruft dich an!", "sec": 20.2}
+{"id": "v01", "j": 5, "dur": 1.68, "f0": 264, "wer": 0.33, "hyp": "Emilia, der Draht!", "sec": 13.4}
+{"id": "v02", "j": 5, "dur": 1.6, "f0": 299, "wer": 0.0, "hyp": "Finn, hilf mir!", "sec": 13.1}
+{"id": "v03", "j": 5, "dur": 3.68, "f0": 429, "wer": 0.0, "hyp": "Emil! Nein!", "sec": 25.0}
+{"id": "a01", "j": 5, "dur": 6.4, "f0": 374, "wer": 0.2, "hyp": "Lehrer! Halt still! Ich komme!", "sec": 38.8}
+{"id": "b01", "j": 5, "dur": 4.0, "f0": 287, "wer": 0.0, "hyp": "Ich darf nicht, ich darf nicht zu ihr.", "sec": 25.7}
+{"id": "b02", "j": 5, "dur": 1.04, "f0": 403, "wer": 0.0, "hyp": "Dann geh ich!", "sec": 10.5}
+{"id": "w00", "j": 5, "dur": 1.6, "f0": 302, "wer": 0.5, "hyp": "Oh, und Fuss steckt fest!", "sec": 13.0}
+{"id": "a02", "j": 5, "dur": 2.96, "f0": 397, "wer": 1.0, "hyp": "Was hast du mit dem Show? Jetzt!", "sec": 21.2}
+{"id": "b03", "j": 5, "dur": 3.04, "f0": 427, "wer": 0.0, "hyp": "Raus aus dem Schuh! JETZT!", "sec": 22.3}
+{"id": "w01", "j": 5, "dur": 7.92, "f0": 371, "wer": 2.67, "hyp": "Ich... lebe noch... Ju... Eben... Juuff, it was a butter -party!", "sec": 54.3}
+{"id": "w02", "j": 5, "dur": 3.2, "f0": 307, "wer": 0.0, "hyp": "Der Draht! Genau das hab ich gesehen!", "sec": 23.1}
+{"id": "w03", "j": 5, "dur": 4.16, "f0": 299, "wer": 0.4, "hyp": "Demir, lass die Schwacke los!", "sec": 30.1}
+{"id": "w05", "j": 5, "dur": 2.24, "f0": 302, "wer": 0.25, "hyp": "Also, das war knapp!", "sec": 17.6}
+{"id": "w06", "j": 5, "dur": 2.48, "f0": 274, "wer": 0.0, "hyp": "Kinder! Seid ihr verletzt?", "sec": 18.4}
+{"id": "w07", "j": 5, "dur": 3.52, "f0": 354, "wer": 0.0, "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!", "sec": 26.1}
+{"id": "w08", "j": 5, "dur": 2.4, "f0": 246, "wer": 0.0, "hyp": "Finn, die Nummer ruft dich an.", "sec": 17.8}
