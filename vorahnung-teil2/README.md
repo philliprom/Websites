@@ -90,7 +90,20 @@ VoiceDesign-Auswahl. Die ersten 10 Sekunden sind in voller Auflösung mit 8×AA 
 
 ## Prüfung
 
-(wird nach dem Schnitt eingetragen)
+- 1080×1920, 30 fps, 110,5 s, H.264 + AAC 192 kbit/s, 42 MB. 3316 Bilder, davon die ersten 302 (Haken) in voller
+  Auflösung mit 8×AA.
+- Lautheit −14,6 LUFS, echte Spitze −1,7 dBTP. Direkt aus `assemble.py` waren es −14,5 LUFS bei +0,1 dBTP (Gefahr
+  des Übersteuerns beim Umwandeln), deshalb `lautheit.py` mit `build/mix.wav` als Quelle. Nebeneffekt: Der Ton liegt
+  jetzt 5 ms früher und damit genau auf dem Mix; die 5 ms waren der Vorlauf von alimiter.
+- Aussprache im fertigen Video (Whisper medium):
+  - Erste Prüfung: 22/29 wörtlich, zwei echte Fehler (w13, w19; siehe Stimmen).
+  - Nach dem Tausch: 29/29 inhaltlich richtig, 24 wörtlich. Die übrigen fünf weichen nur in der Schreibweise ab:
+    „Wolf“ statt „Wolff“ (v03, w01, r4, r7), Ziffern statt Zahlwörter (r4, w04, r7) und „erste“ klein.
+- Stimme gegen Hintergrund (10. Perzentil je Zeile):
+  - ohne Schreie: ≥ 10,3 dB in allen Zeilen
+  - mit Schreien: ≥ 8,9 dB in der Vision (v01, gewollt chaotisch), sonst ≥ 10,3 dB
+- Kontaktbogen alle 3 s und Einzelbilder mit Einblendungen geprüft: Catcher, Pille „Ihr habt gewählt“, Regel-Banner
+  4–8 mit Uhrzeit, Zeitsprung, Endkarte, alles in der Sicherheitszone.
 
 ## Ausgabe
 
