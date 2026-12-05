@@ -172,7 +172,7 @@ for l in TL["lines"]:
         pan = 0.35
     else:                       # draußen am Bahnübergang; Hall darf ausklingen (vorher am Zeilenende abgeschnitten)
         w = np.concatenate([w, np.zeros(int(0.45 * SR))])
-        w = reverb(w, "draussen", 0.07 if l["start"] < WEISS else 0.035)   # Vision: etwas mehr Raum, verbindet die Rufe
+        w = reverb(w, "draussen", float(os.environ.get("VIS_HALL", 0.04)) if l["start"] < WEISS else 0.035)   # Vision: etwas mehr Raum, verbindet die Rufe
         k = int(0.3 * SR)
         w[-k:] *= np.linspace(1, 0, k)
         pan = PAN.get(l["who"], 0.0) * 0.6
@@ -773,8 +773,10 @@ b_db = short_db(back)
 # zwischen den Wörtern wurde der Hintergrund dadurch bis zu 30 dB weggedrückt -> Schrei, Loch, Schrei („abgehackt“).
 v_ref = maximum_filter1d(v_db, size=int(0.5 * SR))
 active = v_ref > -45
-need = np.where(active, np.minimum(0.0, (v_ref - 13.5) - b_db), 0.0)   # 1,5 dB Reserve über dem Ziel von 12 dB
-need = np.maximum(need, -20.0)                                          # höchstens 20 dB absenken: Action bleibt hörbar
+# Vision: dichte Effekte (Bögen, Knistern, Schreie) verdecken Konsonanten -> dort 22 dB Abstand, sonst 13,5 dB
+_vis = np.arange(n) < int(WEISS * SR)
+need = np.where(active, np.minimum(0.0, (v_ref - np.where(_vis, float(os.environ.get("VIS_ABST", 22.0)), 13.5)) - b_db), 0.0)
+need = np.maximum(need, np.where(_vis, -26.0, -20.0))    # höchstens 20 dB (Vision 26 dB) absenken: Action bleibt hörbar
 _la = int(0.03 * SR)
 need = -maximum_filter1d(-need, size=_la, origin=-(_la // 2))          # 30 ms Vorlauf: Konsonanten frei
 g = np.zeros(n)
@@ -797,7 +799,7 @@ def huelle_db(x, win=0.03):
 
 _la = int(0.025 * SR)                              # Schreie: 25 ms Vorlauf, unter den Wörtern mind. 15 dB leiser
 _vd = maximum_filter1d(huelle_db(voice.mean(1)), size=int(0.5 * SR))   # gehalten: keine Schrei-Spitzen in Wortpausen
-_need = np.where(_vd > -45, np.minimum(0.0, (_vd - 15.0) - huelle_db(schrei.mean(1))), 0.0)
+_need = np.where(_vd > -45, np.minimum(0.0, (_vd - 22.0) - huelle_db(schrei.mean(1))), 0.0)   # Schreie verdecken Sprache am stärksten
 _z = _need[::64]
 _g = np.zeros(len(_z))
 cur = 0.0
