@@ -48,3 +48,12 @@
 {"id": "w08", "j": 2, "dur": 2.88, "f0": 342, "wer": 0.0, "hyp": "Finn, die Nummer ruft dich an.", "sec": 19.1}
 {"id": "v01", "j": 3, "dur": 2.08, "f0": 367, "wer": 0.67, "hyp": "EMIL! TEACH IT!", "sec": 14.8}
 {"id": "v02", "j": 3, "dur": 2.16, "f0": 386, "wer": 0.0, "hyp": "Finn, hilf mir!", "sec": 16.1}
+{"id": "v03", "j": 3, "dur": 2.4, "f0": 410, "wer": 0.0, "hyp": "Emil! Nein!", "sec": 17.4}
+{"id": "a01", "j": 3, "dur": 4.24, "f0": 265, "wer": 0.2, "hyp": "Lara! Hand still! Ich komme!", "sec": 27.8}
+{"id": "b01", "j": 3, "dur": 3.36, "f0": 166, "wer": 0.0, "hyp": "Ich darf nicht, ich darf nicht zu ihr.", "sec": 22.4}
+{"id": "b02", "j": 3, "dur": 1.04, "f0": 458, "wer": 0.0, "hyp": "Dann geh ich!", "sec": 9.9}
+{"id": "w00", "j": 3, "dur": 2.08, "f0": 343, "wer": 0.5, "hyp": "Mein Fuß schreckt fast!", "sec": 15.6}
+{"id": "a02", "j": 3, "dur": 2.72, "f0": 296, "wer": 0.0, "hyp": "Raus aus dem Schuh... jetzt!", "sec": 19.6}
+{"id": "b03", "j": 3, "dur": 2.48, "f0": 366, "wer": 0.2, "hyp": "Los aus dem Schuh! Jetzt!", "sec": 24.2}
+{"id": "w01", "j": 3, "dur": 5.36, "f0": 398, "wer": 0.33, "hyp": "Ich... liebe noch...", "sec": 32.4}
+{"id": "w02", "j": 3, "dur": 4.88, "f0": 0, "wer": 0.0, "hyp": "Der Draht. Genau das hab ich gesehen.", "sec": 30.6}
