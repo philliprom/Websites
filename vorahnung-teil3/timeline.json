@@ -47,8 +47,8 @@
    "who": "finn",
    "kind": "zeile",
    "start": 8.001,
-   "end": 10.732,
-   "dur": 2.731,
+   "end": 10.355,
+   "dur": 2.355,
    "sub": "Lara! Halt still! Ich komme!",
    "rot": [
     "Ich komme"
@@ -60,9 +60,9 @@
    "id": "w00",
    "who": "lara",
    "kind": "zeile",
-   "start": 10.982,
-   "end": 12.982,
-   "dur": 2.0,
+   "start": 10.605,
+   "end": 13.082,
+   "dur": 2.477,
    "sub": "Mein Fuß steckt fest!",
    "rot": [
     "steckt fest"
@@ -74,8 +74,8 @@
    "id": "a02",
    "who": "finn",
    "kind": "zeile",
-   "start": 13.182,
-   "end": 15.163,
+   "start": 13.282,
+   "end": 15.262,
    "dur": 1.98,
    "sub": "Raus aus dem Schuh! Jetzt!",
    "rot": [
@@ -88,8 +88,8 @@
    "id": "a03",
    "who": "finn",
    "kind": "regel",
-   "start": 17.863,
-   "end": 22.11,
+   "start": 17.962,
+   "end": 22.21,
    "dur": 4.248,
    "sub": "Du hast Regel 8 gebrochen. Dafür zahlt Emil.",
    "rot": [
@@ -102,8 +102,8 @@
    "id": "w01",
    "who": "lara",
    "kind": "zeile",
-   "start": 23.61,
-   "end": 25.615,
+   "start": 23.71,
+   "end": 25.715,
    "dur": 2.005,
    "sub": "Ich lebe noch…",
    "rot": [
@@ -116,8 +116,8 @@
    "id": "w02",
    "who": "finn",
    "kind": "zeile",
-   "start": 26.715,
-   "end": 29.238,
+   "start": 26.815,
+   "end": 29.338,
    "dur": 2.523,
    "sub": "Der Draht… genau das hab ich gesehen!",
    "rot": [
@@ -130,8 +130,8 @@
    "id": "r10",
    "who": "finn",
    "kind": "regel",
-   "start": 29.988,
-   "end": 33.993,
+   "start": 30.088,
+   "end": 34.093,
    "dur": 4.005,
    "sub": "Wenn der Draht reißt: Fass NICHTS aus Metall an.",
    "rot": [
@@ -144,8 +144,8 @@
    "id": "w03",
    "who": "finn",
    "kind": "zeile",
-   "start": 34.443,
-   "end": 36.414,
+   "start": 34.543,
+   "end": 36.514,
    "dur": 1.971,
    "sub": "Emil! Lass die Schranke los!",
    "rot": [
@@ -158,8 +158,8 @@
    "id": "w04",
    "who": "emil",
    "kind": "zeile",
-   "start": 36.564,
-   "end": 37.33,
+   "start": 36.664,
+   "end": 37.43,
    "dur": 0.766,
    "sub": "Was ist los?",
    "rot": [],
@@ -170,8 +170,8 @@
    "id": "w05",
    "who": "emil",
    "kind": "zeile",
-   "start": 39.23,
-   "end": 40.843,
+   "start": 39.33,
+   "end": 40.942,
    "dur": 1.612,
    "sub": "Alter… das war knapp.",
    "rot": [
@@ -184,8 +184,8 @@
    "id": "w06",
    "who": "wolff",
    "kind": "zeile",
-   "start": 41.393,
-   "end": 43.662,
+   "start": 41.492,
+   "end": 43.762,
    "dur": 2.27,
    "sub": "Kinder! Seid ihr verletzt?",
    "rot": [
@@ -198,8 +198,8 @@
    "id": "w07",
    "who": "finn",
    "kind": "zeile",
-   "start": 43.862,
-   "end": 46.834,
+   "start": 43.962,
+   "end": 46.934,
    "dur": 2.972,
    "sub": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!",
    "rot": [
@@ -212,8 +212,8 @@
    "id": "r11",
    "who": "finn",
    "kind": "regel",
-   "start": 47.634,
-   "end": 51.175,
+   "start": 47.734,
+   "end": 51.275,
    "dur": 3.541,
    "sub": "Emil ist übersprungen. Jetzt bist DU dran.",
    "rot": [
@@ -226,8 +226,8 @@
    "id": "w08",
    "who": "emil",
    "kind": "zeile",
-   "start": 52.625,
-   "end": 54.35,
+   "start": 52.725,
+   "end": 54.449,
    "dur": 1.724,
    "sub": "Finn… die Nummer ruft dich an.",
    "rot": [
@@ -240,22 +240,22 @@
  "events": [
   {
    "kind": "buzz",
-   "t": 17.213,
+   "t": 17.312,
    "regel": 9
   },
   {
    "kind": "buzz",
-   "t": 29.338,
+   "t": 29.438,
    "regel": 10
   },
   {
    "kind": "buzz",
-   "t": 46.984,
+   "t": 47.084,
    "regel": 11
   },
   {
    "kind": "endkarte",
-   "t": 55.85
+   "t": 55.949
   },
   {
    "kind": "weiss",
@@ -279,38 +279,38 @@
   },
   {
    "kind": "raus",
-   "t": 14.863
+   "t": 14.962
   },
   {
    "kind": "sprung",
-   "t": 15.213
+   "t": 15.312
   },
   {
    "kind": "vorbei",
-   "t": 15.813
+   "t": 15.912
   },
   {
    "kind": "halt",
-   "t": 25.813
+   "t": 25.912
   },
   {
    "kind": "sack",
-   "t": 24.113
+   "t": 24.212
   },
   {
    "kind": "schnitt",
-   "t": 26.115
+   "t": 26.215
   },
   {
    "kind": "riss",
-   "t": 37.45
+   "t": 37.55
   },
   {
    "kind": "anruf",
-   "t": 51.625
+   "t": 51.725
   }
  ],
- "total": 59.85,
+ "total": 59.949,
  "sr": 24000,
  "vorlaeufig": false
 }
