@@ -6,9 +6,9 @@ Fortsetzung von `vorahnung-teil2/` im Format „Unbekannte Nummer“ (Skill `unb
 der Berührung weiß geschnitten. Die Staffel ist kurz geplant (3, höchstens 4 Teile); Teil 3 endet mit der Entscheidung
 fürs Finale.
 
-## Geschichte (Zweig A 60,0 s, Zweig B 61,6 s)
+## Geschichte (Zweig A 58,6 s, Zweig B 60,3 s)
 
-0. **Haken = Vision (0–7,1 s, für beide Zweige gleich, drei Schreie hintereinander).** Zug 2 bremst mit Funken durch den Bahnübergang, am
+0. **Haken = Vision (0–5,3 s, für beide Zweige gleich, drei Schreie hintereinander).** Zug 2 bremst mit Funken durch den Bahnübergang, am
    Stromabnehmer flackert ein Lichtbogen, der Fahrdraht reißt (Blitz) und peitscht herunter auf den linken
    Schrankenbaum, an dem sich Emil mit beiden Händen festhält. Funken laufen über den Baum, die Lampen platzen.
    Lara: „Emil! Der Draht!“ – Emil: „Finn! Hilf mir!“ – Finn: „Emil! Nein!“ – weiß. Catcher: „Lara hat überlebt…“ /
@@ -67,13 +67,17 @@ Die Hakenbilder (00a–00c) werden in voller Auflösung mit 8×AA gerendert.
 
 ## Stand (5. Dezember, vor dem Limit-Reset)
 
-- **Beide Zweige fertig:** `out/vorahnung_teil3_A_tiktok.mp4` (60,0 s) und `out/vorahnung_teil3_B_tiktok.mp4` (61,6 s),
+- **Beide Zweige fertig:** `out/vorahnung_teil3_A_tiktok.mp4` (58,6 s) und `out/vorahnung_teil3_B_tiktok.mp4` (60,3 s),
   je −14,6 LUFS, Spitze unter −1,5 dBTP. Kontaktbögen `build/kontakt_A.png`, `build/kontakt_B.png` geprüft. Die Videos
   liegen nicht im Repo (`out/*.mp4` ignoriert); nach einem Neustart mit `ablauf.sh` neu erzeugen (ca. 1 h für beide).
 - **Aussprache im Endmix:** A 15/17, B 16/18 exakt; die übrigen zwei (Regel 10, Regel 11) sind nur Schreibweisen
   („10“/„zehn“, „fasst“/„fass“).
+- **Vision deutsch neu vertont** (Rückmeldung: „halb Deutsch, halb Englisch“): Whisper ohne Sprachvorgabe hielt
+  v01/v02/v03 für Englisch (p(en) 0,80/0,83/0,44). `stimmen_deutsch.py` erzeugt Klone einer geschrienen deutschen
+  Referenz derselben Figur und wählt nach p(de); jetzt v01 n2 (p(de) 0,94), v02 e0 (0,97), v03 k5 (0,77, bei zwei
+  Wörtern das Höchste aller Takes). **Künftig jeden emotionalen Take mit p(de) prüfen.**
 - **Stimmen:** 13 Zeilen mit emotionalen Takes (`tts_cache/emo/wahl.json`, Gewinner nach `tts_cache/<id>.wav`, alte Takes in
-  `tts_cache/alt/`). Von Hand: v03 kürzerer Schrei (e4, sonst wäre die Vision 8,6 s lang), a01 neu und deutlicher
+  `tts_cache/alt/`). Von Hand: a01 neu und deutlicher
   geschrien (e7), w00 e4. Grund für a01/w00: im Endmix wurde „Halt still“ zu „Hatsch dir“ und „steckt fest“ zu
   „steckt fast“/„deckt fest“. `takes_pruefen.py` prüft Takes jetzt sauber, im echten Mix, mit Begrenzer und nach AAC.
 - **Nach der Abstimmung:** Gewinner-Video, `out/titelbild.png`, `out/beschreibung_<ZWEIG>.txt` und `out/kommentar.txt`
