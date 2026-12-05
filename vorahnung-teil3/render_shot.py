@@ -107,6 +107,9 @@ class Ctx(Times):
         self.uhr = None           # "0818": Textur des Displays im Auto
         self.uhr_wechsel = None   # (t, "0821"): Display springt um
         self.finnhand = False     # Finns Hand an der Handbremse sichtbar
+        self.jeder_frame = []     # Teil 3: fn(t, f) je Bild (Draht, Funken, Lichtbögen: effekte.py)
+        self.mat_fn = {}          # {Materialname: fn(t) -> lineares RGB}: Farbe je Bild (z. B. platzende Lampen)
+        self.leuchten = None      # fn(t) -> [(punkt, art, stärke)]: zusätzliche Lichtscheine (glanz.py)
 
     def loc_fn(self, name, fn):
         """Objekt folgt fn(t) -> (x, y, z)."""
@@ -121,8 +124,13 @@ class Ctx(Times):
 
     def env(self, i):
         if i not in self._env:
-            w, sr = sf.read(os.path.join(HERE, "tts_cache", "trim", f"{i}.wav"), dtype="float32")
-            self._env[i] = AN.envelope(w, sr)
+            p = os.path.join(HERE, "tts_cache", "trim", f"{i}.wav")
+            if not os.path.exists(p):      # Probe ohne Stimmen: Mund bleibt zu
+                import numpy as np
+                self._env[i] = np.zeros(int(LINE[i]["dur"] * FPS) + 2 if i in LINE else 2)
+            else:
+                w, sr = sf.read(p, dtype="float32")
+                self._env[i] = AN.envelope(w, sr)
         return self._env[i]
 
     def phone(self, state, raise_at=None, lower_at=None, low=False):
@@ -253,8 +261,14 @@ def lichtquellen(c, O, t):
             ob = O.get(nm)
             if ob is None:
                 continue
+            if nm == "schranke_s_l" and "SchrankeLicht_sl" in c.mat_fn and \
+                    c.mat_fn["SchrankeLicht_sl"](t)[1] < 0.06 and c.mat_fn["SchrankeLicht_sl"](t)[0] < 0.5:
+                continue                     # Teil 3: Lampen dieses Baums sind geplatzt
             for a in (1.0, 2.3, 3.6):
                 q.append((ob.matrix_world @ Vector((d * a, 0.0, 0.17)), None, "lampe", 1.0))
+    if c.leuchten is not None:
+        for p, art, k in c.leuchten(t):
+            q.append((Vector(tuple(float(v) for v in p)), None, art, k))
     return q
 
 
@@ -526,6 +540,13 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
             else:
                 ob.location = Vector(val)
                 ob.keyframe_insert("location", frame=f)
+        for mn, fn in c.mat_fn.items():
+            m = bpy.data.materials.get(mn)
+            if m is not None:
+                m.diffuse_color = (*fn(t), 1)
+                m.keyframe_insert("diffuse_color", frame=f)
+        for fn in c.jeder_frame:
+            fn(t, f)
         if ampel_plan:
             zustand = [z for tz, z in ampel_plan if tz <= t + 1e-6]
             an = AMPEL[zustand[-1] if zustand else ampel_plan[0][1]]

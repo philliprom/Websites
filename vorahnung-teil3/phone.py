@@ -12,11 +12,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(HERE, "assets")
 FB = os.path.join(A, "fonts", "Nunito-Black.ttf")
 W, H = 540, 1160
-TIMES = {1: "07:42", 2: "08:05", 3: "08:05", 4: "08:06", 5: "08:07", 6: "08:20", 7: "08:21", 8: "08:22"}   # wie Teil 1
-# Teil 2: Regeln aus Teil 1 stehen als ältere Mitteilungen darunter (Finn zeigt diese Liste)
-ALT = [dict(id="r1", n=1, kind="regel", sub="Steig aus. Bevor die Türen zugehen."),
-       dict(id="r2", n=2, kind="regel", sub="Ihr hättet heute sterben sollen. Jetzt holt er euch. In der richtigen Reihenfolge."),
-       dict(id="r3", n=3, kind="regel", sub="Erst Herr Wolff. Dann Lara. Dann Emil. Dann du.")]
+TIMES = {7: "08:21", 8: "08:22", 9: "08:22", 10: "08:23", 11: "08:23"}   # Teil 3: wie Teil 2, kurz danach
+# Teil 3: die letzten Regeln aus Teil 2 stehen als ältere Mitteilungen darunter
+ALT = [dict(id="r7", n=7, kind="regel", sub="Herr Wolff ist übersprungen. Jetzt ist Lara die Erste."),
+       dict(id="r8", n=8, kind="regel", sub="Lauf NICHT zu ihr. Ruf NICHT ihren Namen.")]
 
 
 def font(sz):
@@ -81,11 +80,6 @@ def main():
     handy_r17b.png zeigt beide Nachrichten als neu („jetzt“), die zweite oben."""
     base().save(os.path.join(A, "handy_leer.png"))
     regeln = ALT + [l for l in LINES if l["kind"] == "regel"]
-    im = base("08:05")                                   # Liste zeigen: Regel 3 oben, darunter 2 und 1
-    y = 360
-    for m in reversed(ALT):
-        y = notification(im, y, m["n"], m["sub"], TIMES[m["n"]], highlight=False)
-    im.save(os.path.join(A, "handy_liste.png"))
     for k, l in enumerate(regeln):
         if l in ALT:
             continue
@@ -104,5 +98,31 @@ def main():
     print("Handy-Bildschirme fertig:", [l["id"] for l in regeln])
 
 
+def anruf():
+    """Teil 3, Ende: eingehender Anruf der unbekannten Nummer (Annehmen grün, Ablehnen rot)."""
+    im = Image.new("RGB", (W, H))
+    px = im.load()
+    for y in range(H):
+        for x in range(W):
+            t = y / H
+            px[x, y] = (int(14 + 22 * t), int(16 + 14 * t), int(30 + 26 * (1 - t)))
+    d = ImageDraw.Draw(im)
+    f_s, f_n = font(28), font(44)
+    s = "Eingehender Anruf"
+    d.text(((W - d.textlength(s, font=f_s)) / 2, 150), s, font=f_s, fill=(190, 194, 210))
+    d.ellipse((W / 2 - 90, 230, W / 2 + 90, 410), fill=(96, 100, 116))
+    d.text((W / 2 - 22, 262), "?", font=font(110), fill=(240, 240, 246))
+    for k, s in enumerate(("UNBEKANNTE", "NUMMER")):
+        d.text(((W - d.textlength(s, font=f_n)) / 2, 450 + 56 * k), s, font=f_n, fill=(248, 248, 252))
+    s = "Mobil · 08:23"
+    d.text(((W - d.textlength(s, font=f_s)) / 2, 580), s, font=f_s, fill=(170, 174, 190))
+    for cx, farbe, txt in ((W * 0.27, (232, 52, 46), "Ablehnen"), (W * 0.73, (52, 199, 89), "Annehmen")):
+        d.ellipse((cx - 62, 880, cx + 62, 1004), fill=farbe)
+        d.rounded_rectangle((cx - 34, 930, cx + 34, 954), 12, fill=(255, 255, 255))
+        d.text((cx - d.textlength(txt, font=f_s) / 2, 1020), txt, font=f_s, fill=(230, 232, 240))
+    im.save(os.path.join(A, "handy_anruf.png"))
+
+
 if __name__ == "__main__":
     main()
+    anruf()

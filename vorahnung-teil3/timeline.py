@@ -16,27 +16,22 @@ CACHE = os.path.join(HERE, "tts_cache")
 TRIM = os.path.join(CACHE, "trim")
 
 # Pause VOR der Zeile (Sekunden); Standard 0.2
-GAP = {   # Pause VOR der Zeile
-    "v01": 0.45,         # Sekunde 0: Schranke knallt auf die Motorhaube, Glocken, Hupe, Zug-Signal
-    "v02": 0.1, "v03": 0.75,   # vor v03: Rückwärtsgang, RUMMS in den Transporter
-    "w00": 1.55,         # Aufprall -> weiß, Finn steht wieder vor der Schule (Herzschlag), Teil-2-Pille
-    "w01": 0.35, "w02": 0.3, "w03": 0.25, "r4": 0.75, "w04": 0.35, "w05": 0.4, "w06": 0.25, "r5": 0.75, "w07": 0.35,
-    "w08": 0.3,
-    "f01": 2.1,          # Zeitsprung-Karte „08:18 / NOCH 3 MINUTEN“, dann im Auto: Verkehrsfunk
-    "w09": 0.45, "w10": 0.25,
-    "w11": 1.6,          # Kurve, der Bahnübergang taucht auf, vorn der gelbe Laster
-    "r6": 0.75,
-    "w12": 1.0,          # der Transporter hinten hupt
-    "w13": 0.5,          # Lichter blinken, Glocken – Finn reißt die Handbremse hoch
-    "w14": 3.5,          # Schranke vor der Motorhaube, der erste Zug donnert vorbei (8:21)
-    "r7": 0.8, "w15": 0.4,
-    "w16": 0.9,          # Lara reißt die Tür auf und rennt zur Schranke
-    "w17": 1.1,          # sie duckt sich unter der Schranke durch, bleibt im Gleis hängen
-    "w18": 0.75,         # Signalhorn von rechts
-    "r8": 0.7, "w19": 0.45,
+GAP = {   # Pause VOR der Zeile (Teil 3, beide Zweige)
+    "v01": 0.35,         # Sekunde 0: Zug 2 kreischt mit Funken durch den Übergang, Lichtbogen am Stromabnehmer
+    "v02": 0.12,         # der Draht reißt, peitscht herunter
+    "v03": 0.1,          # Funken laufen über den Schrankenbaum zu Emils Händen -> weiß
+    "a01": 1.45, "b01": 1.45,   # weiß, Teil-3-Pille: Lara im Gleis, Zug 2 kommt (Horn, Bremsen kreischen)
+    "b02": 0.15, "w00": 0.25, "a02": 0.2, "b03": 0.2,
+    "a03": 2.7, "b04": 2.7,     # Sprung zurück, der Zug donnert vorbei (Funken), dann die Nachricht
+    "w01": 1.5,          # der Zug ist durch, Stille, über dem Übergang knistert der Fahrdraht
+    "w02": 1.1,          # Finn schaut hoch: der Draht hängt durch
+    "r10": 0.75, "w03": 0.45, "w04": 0.15,
+    "w05": 1.9,          # der Draht reißt, Finn reißt Emil zurück, Aufschlag auf Schranke und Motorhaube
+    "w06": 0.55, "w07": 0.2, "r11": 0.8,
+    "w08": 1.45,         # Finns Handy klingelt: UNBEKANNTE NUMMER
 }
 PROV = os.environ.get("PROV") == "1"   # Probe-Zeitleiste ohne Stimmen (13 Zeichen/s geschätzt)
-END_PAUSE = 1.4
+END_PAUSE = 1.5
 END_CARD = 4.0
 REGEL_TEMPO = 1.0       # keine künstliche Beschleunigung mehr (klang unnatürlich)
 MAX_PAUSE = 0.45        # nur sehr lange Pausen innerhalb einer Zeile kürzen
@@ -135,7 +130,7 @@ def main():
         gap = GAP.get(l["id"], 0.2)
         if l["kind"] == "regel" and l["n"] not in seen_n:
             seen_n.add(l["n"])
-            events.append(dict(kind="buzz", t=round(t + 0.1, 3), regel=l["n"]))
+            events.append(dict(kind="buzz", t=round(t + max(0.1, gap - 0.65), 3), regel=l["n"]))   # kurz vor der Regel
         t += gap
         out.append(dict(id=l["id"], who=l["who"], kind=l["kind"], start=round(t, 3), end=round(t + d, 3), dur=round(d, 3),
                         sub=l["sub"], rot=l.get("rot", []), n=l.get("n"),
@@ -145,28 +140,22 @@ def main():
     events.append(dict(kind="endkarte", t=round(t, 3)))
     L = {o["id"]: o for o in out}
     S, E = (lambda i: L[i]["start"]), (lambda i: L[i]["end"])
+    zw = "b" if "b01" in L else "a"
     ev = dict(
-        schranke_v=0.12,                                  # Vision: Schranke knallt auf die Motorhaube
-        rueck_v=E("v02") + 0.12, rumms_v=E("v02") + 0.42,  # Rückwärts, Aufprall am Transporter
-        aufprall_v=E("v03") + 0.35,                       # Zug trifft das Auto -> weiß
-        schule=E("v03") + 0.35,
-        sprung0=E("w08") + 0.25, sprung1=S("f01") - 0.3,  # Zeitsprung-Karte
-        kurve=E("w10") + 0.1,                             # Bahnübergang kommt in Sicht
-        hupe=S("w12") - GAP["w12"] + 0.2,                 # Transporter hupt
-        anfahren=S("w12") + 0.55,                         # Wolff lässt die Kupplung kommen
-        blinken=E("w12") - 0.25,                          # Lichtzeichen + Läutewerk
-        handbremse=S("w13") + 0.3,                        # Finn reißt die Handbremse hoch
-        schranke_ab=S("w13") + 0.55,                      # Schranken senken sich (ca. 2,6 s)
-        zug1=E("w13") + 0.55,                             # Zugspitze von Zug 1 auf der Straßenmitte
-        tuer=S("w15") + 0.95,                             # Lara stößt die Tür auf
-        lauf=E("w15") + 0.05,                             # Lara rennt los
-        unter=S("w16") + 1.2,                             # Lara duckt sich unter der Schranke durch
-        stecken=E("w16") + 0.25,                          # ihr Schuh steckt in der Rille fest
-        horn2=S("w18") - 0.6,                             # Signalhorn von Zug 2 (rechts)
+        riss_v=S("v02") - 0.15,                           # Vision: der Stromabnehmer reißt den Draht (Knall, Blitz)
+        weiss_v=E("v03") + 0.12,                          # die Funken erreichen Emils Hände -> weiß
+        start_r=E("v03") + 0.55,                          # Wirklichkeit: Lara im Gleis, Zug 2 kommt
+        lauf=(S("a01") + 0.1) if zw == "a" else (S("b02") - 0.05),   # A: Finn rennt los, B: Emil rennt los
+        raus=E("a02" if zw == "a" else "b03") - 0.3,      # der Fuß rutscht aus dem Schuh
+        sprung=E("a02" if zw == "a" else "b03") + 0.05,   # beide werfen sich zurück
     )
-    events.append(dict(kind="weiss", t=round(ev["aufprall_v"], 3)))
-    events.append(dict(kind="zeitsprung", t=round(ev["sprung0"], 3), t1=round(ev["sprung1"], 3),
-                       text="08:18\nNOCH 3 MINUTEN"))
+    ev["vorbei"] = ev["sprung"] + 0.6                     # die Zugspitze ist an Laras Platz vorbei
+    ev["halt"] = ev["vorbei"] + 10.0                       # Zug steht (Ende hinter dem Übergang)
+    ev["sack"] = ev["vorbei"] + 8.3                        # das Zugende ist durch: der Draht sackt durch
+    ev["schnitt"] = S("w02") - 0.6                         # alle wieder auf der Straßenseite
+    ev["riss"] = E("w04") + 0.12                           # der Draht reißt
+    ev["anruf"] = E("r11") + 0.45                          # das Handy klingelt
+    events.append(dict(kind="weiss", t=round(ev["weiss_v"], 3)))
     for k, v in ev.items():
         events.append(dict(kind=k, t=round(v, 3)))
     total = round(t + END_CARD, 3)

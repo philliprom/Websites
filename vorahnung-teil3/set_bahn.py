@@ -40,6 +40,25 @@ LASTER_Y = SCHRANKE_N + 0.6 + LASTER_HECK   # Heck knapp hinter der Nordschranke
 TRANSPORTER_L = 5.4
 ZUG_V = 31.0                     # m/s (ca. 110 km/h)
 ZUG_WAGEN, ZUG_WAGEN_L = 3, 26.0
+ZUG2_WAGEN = 2                   # Teil 3: Zug 2 hat zwei Wagen …
+ZUG2_LAENGE = ZUG2_WAGEN * ZUG_WAGEN_L + (ZUG2_WAGEN - 1) * 0.6
+ZUG2_SA = -ZUG2_LAENGE + 3.0     # … und den Stromabnehmer am Ende des hinteren Wagens (lokales x, Front bei 0)
+
+
+def rad_x(wagen=ZUG2_WAGEN):
+    """Lokale x aller Radsätze eines Zugs (Front bei 0, Wagen nach −x)."""
+    out = []
+    L = ZUG_WAGEN_L
+    for w in range(wagen):
+        x1 = -w * (L + 0.6)
+        kx0 = x1 - (1.4 if w == 0 else 0.0)
+        kx1 = x1 - L + (1.4 if w == wagen - 1 else 0.0)
+        for bx in (kx0 - 2.6, kx1 + 2.6):
+            out += [bx - 1.05, bx + 1.05]
+    return out
+
+
+ZUG2_RAEDER = rad_x()
 WEG = (0.0, -3000.0, -800.0)
 
 
@@ -163,9 +182,16 @@ def oberleitung(m):
             if abs(x) < 20:   # Hochspannungs-Warnschild zur Straße
                 T.plane(f"blitz_{g}{k}", (0.45, 0.45), T.mat("WarnBlitz", "#f2c200", tex=tex("warn_blitz.png")),
                         loc=(x - math.copysign(0.17, x), ym, FELD_Z + 2.6), rot=(90, 0, 90 if x < 0 else -90))
-        T.box(f"fahrdraht_{g}", (960.0, 0.025, 0.025), m["draht"], loc=(0, yc, 5.5), line=0)
+        if g == "a":     # Teil 3: zwischen x = −9 und +9 hängt der bewegliche Draht (bewegliches(), draht.py)
+            for sx in (-1, 1):
+                T.box(f"fahrdraht_{g}{sx}", (471.0, 0.025, 0.025), m["draht"], loc=(sx * 244.5, yc, 5.5), line=0)
+        else:
+            T.box(f"fahrdraht_{g}", (960.0, 0.025, 0.025), m["draht"], loc=(0, yc, 5.5), line=0)
         T.box(f"tragseil_{g}", (960.0, 0.03, 0.03), m["draht"], loc=(0, yc, 6.65), line=0)
         for x in [-60 + 7.5 * k for k in range(17)]:   # Hänger zwischen Trag- und Fahrdraht
+            if g == "a" and abs(x) < 9:                  # Teil 3: über dem Übergang abgerissen
+                T.box(f"haenger_rest_{g}_{x:.0f}", (0.012, 0.012, 0.35), m["draht"], loc=(x, yc, 6.47), line=0)
+                continue
             T.box(f"haenger_{g}_{x:.0f}", (0.012, 0.012, 1.15), m["draht"], loc=(x, yc, 6.08), line=0)
 
 
@@ -208,7 +234,7 @@ def schranken_antrieb(m):
               line=0.004)
 
 
-def schranke_baum(name, x, y, links, m):
+def schranke_baum(name, x, y, links, m, licht=None):
     """Beweglicher Schrankenbaum: Drehpunkt bei (x, y, SCHRANKE_Z), Baum zur Straßenmitte, rot-weiß, drei Lampen."""
     piv = T.empty(name, (x, y, SCHRANKE_Z))
     d = 1 if links else -1           # Richtung des Baums in lokalem X
@@ -219,7 +245,8 @@ def schranke_baum(name, x, y, links, m):
               loc=(d * (0.15 + seg * (k + 0.5)), 0, 0), parent=piv, line=0.003)
     T.box(f"{name}_spitze", (0.05, 0.11, 0.13), m["rot"], loc=(d * (0.15 + SCHRANKE_L), 0, 0), parent=piv, line=0.002)
     for k, a in enumerate((1.0, 2.3, 3.6)):
-        T.cylinder(f"{name}_lampe{k}", 0.055, 0.07, m["schranke_licht"], loc=(d * a, 0, 0.1), parent=piv, segs=12,
+        T.cylinder(f"{name}_lampe{k}", 0.055, 0.07, licht or m["schranke_licht"], loc=(d * a, 0, 0.1), parent=piv,
+                   segs=12,
                    line=0.002)
         T.cylinder(f"{name}_sockel{k}", 0.065, 0.03, m["schwarz"], loc=(d * a, 0, 0.065), parent=piv, segs=12, line=0)
     T.box(f"{name}_gewicht", (0.55, 0.16, 0.3), m["schwarz"], loc=(-d * 0.45, 0, 0), parent=piv, line=0.004)
@@ -453,8 +480,9 @@ def transporter(name="transporter", loc=(0.0, 0.0, 0.0)):
     return piv, [kz]
 
 
-def zug(name, loc, rot_z):
-    """Regionalzug aus drei Wagen; Front bei lokalem x=0, Wagen nach −x. Rad-Unterkante auf Schienenoberkante (z=0)."""
+def zug(name, loc, rot_z, wagen=ZUG_WAGEN, sa_x=None):
+    """Regionalzug aus `wagen` Wagen; Front bei lokalem x=0, Wagen nach −x. Rad-Unterkante auf Schienenoberkante (z=0).
+    sa_x: lokales x des Stromabnehmers (Standard: mittlerer Wagen)."""
     weiss, rot = T.mat("ZugWeiss", "#f2f2ee"), T.mat("ZugRot", "#c8102e")
     grau, fenster = T.mat("ZugGrau", "#5d6168"), T.mat("ZugFenster", "#1b2836")
     tuer, dunkel = T.mat("ZugTuer", "#d5d8db"), T.mat("ZugDunkel", "#222429")
@@ -462,11 +490,11 @@ def zug(name, loc, rot_z):
     piv = T.empty(name, loc)
     piv.rotation_euler[2] = math.radians(rot_z)
     L = ZUG_WAGEN_L
-    for w in range(ZUG_WAGEN):
+    for w in range(wagen):
         x1 = -0.0 - w * (L + 0.6)            # Vorderkante dieses Wagens
         xc = x1 - L / 2
         vorn = w == 0
-        hinten = w == ZUG_WAGEN - 1
+        hinten = w == wagen - 1
         kx0 = x1 - (1.4 if vorn else 0.0)     # Kasten endet vor der Nase
         kx1 = x1 - L + (1.4 if hinten else 0.0)
         kl, kc = kx0 - kx1, (kx0 + kx1) / 2
@@ -518,7 +546,7 @@ def zug(name, loc, rot_z):
     o = T.box(f"{name}_raeumer", (0.25, 2.6, 0.55), dunkel, loc=(0.0, 0, 0.42), parent=piv, line=0.005)
     o.rotation_euler[1] = math.radians(20)
     # Stromabnehmer auf dem mittleren Wagen (berührt den Fahrdraht bei z=5,5)
-    px = -(L + 0.6) - L / 2 + 4.0
+    px = -(L + 0.6) - L / 2 + 4.0 if sa_x is None else sa_x
     T.box(f"{name}_sa_fuss", (1.4, 1.0, 0.2), dunkel, loc=(px, 0, 4.32), parent=piv, line=0.004)
     stab(f"{name}_sa_unten", (px - 0.5, 0, 4.4), (px + 0.9, 0, 5.0), 0.04, dunkel, piv, segs=6, line=0.002)
     stab(f"{name}_sa_oben", (px + 0.9, 0, 5.0), (px - 0.1, 0, 5.43), 0.035, dunkel, piv, segs=6, line=0.002)
@@ -618,7 +646,8 @@ def bewegliches():
     for sy, y in (("s", SCHRANKE_S), ("n", SCHRANKE_N)):
         for sx, links in (("r", False), ("l", True)):
             x = SCHRANKE_X if sx == "r" else -SCHRANKE_X
-            piv = schranke_baum(f"schranke_{sy}_{sx}", x, y, links, m)
+            licht = T.mat("SchrankeLicht_sl", "#ff2a1a") if (sy, sx) == ("s", "l") else None   # Teil 3: platzt
+            piv = schranke_baum(f"schranke_{sy}_{sx}", x, y, links, m, licht=licht)
             T.merge_children(piv, recursive=True)
             piv.rotation_euler[1] = math.radians(OFFEN if not links else -OFFEN)
     piv, keep = laster(loc=(SPUR_X, LASTER_Y, 0.0))
@@ -626,7 +655,10 @@ def bewegliches():
     piv, keep = transporter(loc=(SPUR_X, -30.0, 0.0))
     T.merge_children(piv, recursive=True, keep=keep)
     for name, y, rz in (("zug1", GLEIS_B, 0.0), ("zug2", GLEIS_A, 180.0)):
-        piv, keep, flares = zug(name, (-600.0 if rz == 0 else 600.0, y, 0.0), rz)
+        if name == "zug2":
+            piv, keep, flares = zug(name, (600.0, y, 0.0), rz, wagen=ZUG2_WAGEN, sa_x=ZUG2_SA)
+        else:
+            piv, keep, flares = zug(name, (-600.0, y, 0.0), rz)
         T.merge_children(piv, recursive=True, keep=keep + flares)
         for fl in flares:
             T.merge_children(fl, recursive=True)
@@ -640,3 +672,52 @@ def bauen():
     oberleitung(m)
     schilder(m)
     umgebung(m)
+
+
+# ---------------------------------------------------------------------------------------------- Teil 3: Effekte
+FUNKEN_POOL = 300
+BOEGEN = 4
+
+
+def _kurve(name, laengen, dicke, mat, punkte=None):
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = dicke
+    cu.bevel_resolution = 2
+    cu.use_fill_caps = True
+    for k, n in enumerate(laengen):
+        sp = cu.splines.new("POLY")
+        sp.points.add(n - 1)
+        sp.use_smooth = True
+        for i in range(n):
+            p = punkte[k][i] if punkte is not None else (0.0, 0.0, -50.0 - i * 0.01)
+            sp.points[i].co = (p[0], p[1], p[2], 1.0)
+    cu.materials.append(mat)
+    ob = bpy.data.objects.new(name, cu)
+    bpy.context.scene.collection.objects.link(ob)
+    return ob
+
+
+def effekte():
+    """Fallender Fahrdraht (zwei Splines, draht.py), Funkenvorrat (je Funke ein eigenes Material für die Farbe),
+    Lichtbögen (Kurven), Laras Schuh in der Rille."""
+    import draht as DR
+    m = M()
+    pl = [(x, 0.0, 5.5) for x in [DR.S_L[0] + (DR.REAL["bx"] - DR.S_L[0]) * i / (DR.N_L - 1) for i in range(DR.N_L)]]
+    pr = [(x, 0.0, 5.5) for x in [DR.REAL["bx"] + (DR.S_R[0] - DR.REAL["bx"]) * i / (DR.N_R - 1) for i in range(DR.N_R)]]
+    _kurve("fahrdraht_fall", (DR.N_L, DR.N_R), DR.R_DRAHT, m["draht"], (pl, pr))
+    for k in range(FUNKEN_POOL):
+        o = T.box(f"funke_{k:03d}", (1.0, 1.0, 1.0), T.mat(f"Funke_{k:03d}", "#fff2c4"), loc=(0, 0, -60), line=0)
+        o.rotation_mode = "QUATERNION"
+        o.scale = (0.001, 0.001, 0.001)
+    bm = T.mat("Bogen", "#eef6ff")
+    for k in range(BOEGEN):
+        _kurve(f"bogen_{k}", (10,), 0.02, bm).hide_render = True
+    # Schuh (Turnschuh) in der Rille vor der Schiene, Spitze nach Süden
+    piv = T.empty("schuh_gleis", (0.0, -80.0, -40.0))
+    T.ellipsoid("schuh_gleis_oben", (0.115, 0.25, 0.10), T.mat("SchuhLara", "#e9e4dc"), loc=(0, 0, 0.05), parent=piv,
+                line=0.004)
+    T.ellipsoid("schuh_gleis_sohle", (0.12, 0.255, 0.04), T.mat("SohleLara", "#f6f3ee"), loc=(0, 0, 0.012),
+                parent=piv, line=0.003)
+    T.ellipsoid("schuh_gleis_loch", (0.07, 0.11, 0.03), m["schwarz"], loc=(0, 0.05, 0.1), parent=piv, line=0)
+    T.merge_children(piv, recursive=True)

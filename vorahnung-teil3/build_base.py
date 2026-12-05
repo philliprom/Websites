@@ -250,11 +250,23 @@ def main():
         BA.bauen()
         T.flatten_static()
         BA.bewegliches()
+        BA.effekte()                    # Teil 3: fallender Fahrdraht, Funken, Lichtbögen, Laras Schuh im Gleis
         root, _g, _h, _u = BA.wolffs_auto((BA.SPUR_X, BA.WARTE_Y, 0.0))
         _auto_bahn(root)
         for nm, key, pose in (("Wolff_s", "wolff", "sitzen"), ("Emil_s", "emil", "sitzen"), ("Lara_s", "lara", "sitzen"),
-                              ("Emil", "emil", "stehen"), ("Lara", "lara", "stehen")):
+                              ("Emil", "emil", "stehen"), ("Lara", "lara", "stehen"), ("LaraS", "lara", "stehen")):
             R = C.baue(nm, key, pose=pose)
+            if nm in ("Lara_s", "LaraS"):   # Teil 3: der linke Schuh steckt noch im Gleis – nur Socke
+                O = bpy.data.objects
+                schuh = O.get(f"{nm}_schuh_l")
+                if schuh is not None:
+                    schuh.data.materials.clear()
+                    schuh.data.materials.append(T.mat("SockeLara", "#f2f0ec"))
+                    schuh.data.materials.append(T.black())
+                    schuh.scale = (0.82, 0.78, 0.8)
+                sohle = O.get(f"{nm}_sohle_l")
+                if sohle is not None:
+                    O.remove(sohle, do_unlink=True)
             T.merge_rig(R)
             rigs[nm] = rig_names(R)
     elif which == "schule":  # DIE VORAHNUNG Teil 2: vor der Schule (wie Ende Teil 1), Wolffs Auto parkt am Rand

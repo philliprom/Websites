@@ -1,4 +1,5 @@
-"""Lichtschein im Schnitt: Zug-Spitzenlichter, rote Blinklichter am Andreaskreuz, Lampen auf den Schrankenbäumen.
+"""Lichtschein im Schnitt: Zug-Spitzenlichter, rote Blinklichter am Andreaskreuz, Lampen auf den Schrankenbäumen,
+Teil 3: Lichtbögen, Funken und Blitze am Fahrdraht.
 
 render_shot.py schreibt je Einstellung glanz_<id>.json (Bildnummer -> [[x, y, r, stärke, art], ...]; x, y, r relativ zur
 Bildbreite bzw. -höhe, y von oben). Hier wird der Schein additiv auf das fertige Bild gelegt (numpy, float 0..255).
@@ -14,6 +15,11 @@ ARTEN = {   # Kern, Hof, Strahl (Farben 0..255), Anteile
     "zug": dict(kern=(255, 252, 238), hof=(255, 226, 170), strahl=(255, 240, 210), k=1.0, h=0.55, s=0.55),
     "rot": dict(kern=(255, 214, 200), hof=(255, 36, 24), strahl=(255, 90, 70), k=0.75, h=0.85, s=0.25),
     "lampe": dict(kern=(255, 200, 190), hof=(255, 40, 28), strahl=(255, 80, 60), k=0.6, h=0.7, s=0.0),
+    # Teil 3: Lichtbogen (blauweiß), glühende Funken (orange), Blitz beim Riss und Aufschlag (sehr hell, groß)
+    "bogen": dict(kern=(236, 246, 255), hof=(105, 155, 255), strahl=(190, 220, 255), k=1.0, h=0.9, s=0.35),
+    "funke": dict(kern=(255, 246, 215), hof=(255, 145, 40), strahl=(255, 200, 120), k=0.9, h=0.75, s=0.0),
+    "blitz": dict(kern=(255, 255, 255), hof=(185, 212, 255), strahl=(232, 242, 255), k=1.0, h=1.0, s=0.6),
+    "funkchen": dict(kern=(255, 242, 205), hof=(255, 150, 50), strahl=(255, 200, 120), k=0.85, h=0.6, s=0.0),
 }
 _KERNEL = {}
 
@@ -75,7 +81,8 @@ def laden(fdir):
 
 def radius(art, d, lens):
     """Scheinradius relativ zur Bildbreite: wächst, wenn die Lampe näher kommt; Teleobjektiv vergrößert etwas."""
-    basis = {"zug": 0.105, "rot": 0.05, "lampe": 0.022}[art]
+    basis = {"zug": 0.105, "rot": 0.05, "lampe": 0.022, "bogen": 0.07, "funke": 0.035, "blitz": 0.2,
+             "funkchen": 0.006}[art]
     unten = 0.5 if art == "zug" else 0.32          # ferner Zug: Lichter bleiben als heller Stern sichtbar
     return basis * min(3.2, max(unten, (18.0 / max(d, 0.5)) ** 0.55)) * (lens / 24.0) ** 0.35
 

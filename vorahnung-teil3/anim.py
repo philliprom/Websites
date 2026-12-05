@@ -67,6 +67,8 @@ ARM = {  # Schulter: Euler ZXY (erst Drehen um den Oberarm, dann heben, dann abs
     "kabel": (-160, 15, 0, -20),
     "fenster": (-60, 10, -15, -40),
     "huefte": (-5, 14, 0, -30),
+    "schranke": (-30, 9, -12, -14),        # Teil 3: beide Hände auf dem Schrankenbaum (mit Vorbeugen)
+    "rudern": (-120, 35, 0, -40),          # Teil 3: nach hinten gerissen, Arme fliegen hoch
 }
 BRAUE = {  # (Neigung innen, Höhe)
     "neutral": (0, 0.0),
