@@ -682,7 +682,8 @@ ZUG2_FERN = V((80.0, 0.0, 2.1))
 
 @shot("24_draussen", "bahn", lambda c: c.E("w16") + 0.45)
 def s24(c):
-    """Warum geht die Schranke nicht hoch? – Lara im Gleis, gegenüber blinken die Lichter, dann Zoom: ihr Schuh steckt fest."""
+    """Warum geht die Schranke nicht hoch? – Lara im Gleis, gegenüber blinken die Lichter, dann näher (45 mm): sie zerrt
+    an ihrem Fuß, der Schuh steckt fest."""
     P, la, em = draussen(c)
     c.pov.at(c.t0, pos=FINN_DRAUSSEN, target=V((1.25, -0.52, 0.95)), dur=0.01, lens=24)
     c.pov.at(c.S("w17") + 0.05, target=V((0.3, 7.9, 2.15)), dur=0.45, lens=22)       # Blinklichter gegenüber

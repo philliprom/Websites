@@ -1,118 +1,89 @@
-# DIE VORAHNUNG · TEIL 1
+# DIE VORAHNUNG · TEIL 2
 
-Neue Serie im Format „Unbekannte Nummer“ (Skill `unbekannte-nummer`), angelehnt an den Stil von Vorahnungs-Horror
-(Vision eines Unglücks, Rettung in letzter Sekunde, „der Tod holt sich die Überlebenden in Reihenfolge“). Eigene
-Geschichte und Figuren, kein Filmname, kein Blut: Der Absturz wird schwarz geschnitten.
+Fortsetzung von `vorahnung-teil1/` im Format „Unbekannte Nummer“ (Skill `unbekannte-nummer`). Abstimmung zu Teil 1:
+**LISTE ZEIGEN** hat gewonnen. Eigene Geschichte und Figuren, kein Filmname, kein Blut: Der Aufprall in der Vision wird
+weiß geschnitten.
 
-## Geschichte (85,9 s inkl. Endkarte)
+Lehren aus Teil 1 (Rückmeldungen „catcht nicht“, „Stimmen emotionslos“, „sieht billo aus“, „ein paar Schreie“):
+Sekunde 0 zeigt schon die Katastrophe, mit Catcher-Text, mehreren Schreien und den emotionalen Stimmen aus der
+VoiceDesign-Auswahl. Die ersten 10 Sekunden sind in voller Auflösung mit 8×AA gerendert.
 
-0. **Haken (0–2,6 s, 3. Fassung nach Rückmeldung „catcht nicht“):** Sekunde 0 zeigt schon den Höhepunkt – Außenkamera,
-   der Bus schlingert schon aufs Geländer zu, kracht durch (Splitter, Lara schreit), kippt über die Kante und stürzt
-   in die Tiefe; die Kamera schwenkt mit nach unten (ganz von außen, damit es im kleinen Bild sofort lesbar ist). Groß im Bild:
-   „Du siehst den Unfall…“ / „…bevor er passiert.“ (rot). Weißer Blitz, Schnitt in die Vision.
-1. **Vision:** Finn (POV) sitzt vorn im Reisebus der Klassenfahrt. Emil zeigt sofort auf den Laster vorn: „Guck mal,
-   beim Laster da vorne ist ein Gurt locker.“ – Lara: „Hör auf! Mir ist eh schon schlecht.“ **Unfall in fünf schnellen Schnitten** (Überarbeitung nach
-   Rückmeldung „zu billig“): Gurt-Nahaufnahme, Gurt reißt, Laster schlingert – Rohre überschlagen sich, springen auf
-   der Fahrbahn, eins knallt in die Frontscheibe (Sprung im Glas, weißer Blitz) – der Fahrer reißt das Lenkrad herum
-   („Festhalten!“) – Außenkamera neben der Brücke über dem Abgrund: der Bus kracht durchs Geländer (Splitter, Funken)
-   und kippt über die Kante – innen: durch die Frontscheibe rasen die Pfeiler vorbei, das Wasser füllt die Scheibe,
-   schwarz.
-2. **Aufwachen:** Der Bus steht noch vor der Schule, oben „ABFAHRT IN 0:SS“ (Countdown bis die Tür zugeht). Lara sagt
-   exakt denselben Satz wie in der Vision (dieselbe Aufnahme). Regel 1: „Steig aus. Bevor die Türen zugehen.“
-3. Finn schreit „Alle raus hier!“, Herr Wolff schickt ihn raus, Emil und Lara kommen mit. Die Tür zischt zu, der Bus fährt
-   ohne sie. „Super. Jetzt sind wir die Idioten.“
-4. **„12 MINUTEN SPÄTER“:** Martinshörner. Herr Wolff am Telefon: „Der Bus ist… von der Brücke gestürzt?“ – Lara: „Finn…
-   woher wusstest du das?“ Regel 2: „Ihr hättet heute sterben sollen. Jetzt holt er euch. In der richtigen Reihenfolge.“
-   Regel 3: „Erst Herr Wolff. Dann Lara. Dann Emil. Dann du.“ – Lara: „Finn… was steht da? Zeig her!“
-5. Endkarte **WAS TUST DU?** LISTE ZEIGEN / GEHEIM HALTEN · „Teil 2 entscheidet ihr.“ · „Schreib's in die Kommentare!“
+## Geschichte (110,5 s inkl. Endkarte)
+
+0. **Haken = Vision (0–10,1 s).** Wolffs Auto steht auf dem Bahnübergang Kreuzbach, vorn blockiert ein gelber Kieslaster,
+   hinten steht ein Transporter.
+   - 00a, außen: Die Schranke knallt auf die Motorhaube (0,12 s), hinter dem Auto die Lichter des Zuges. Groß im Bild:
+     „Er stirbt um 8:21…“ / „…und ich weiß, wie.“ (rot). Bis 2,64 s mit Bewegungsunschärfe, mehr Kontrast und Sättigung.
+   - 00b, innen (Finn hinten rechts): Wolff hämmert auf die Hupe: „Der Laster muss weiter! Wir stehen auf den Gleisen!“
+   - 00c: Emil: „Zurück! Fahren Sie zurück! Schnell!“ Rückwärtsgang, RUMMS in den Transporter (7,04 s).
+   - 00d: Lara schreit „Herr Wolff! Da kommt ein Zug!“, Finn reißt den Kopf nach links: der Zug im Seitenfenster.
+   - 00e: Zeitlupe außen, die Zugspitze füllt das Bild hinter dem Auto, weiß (10,06 s), Pfeifton.
+1. **Wirklichkeit vor der Schule** (direkt nach Teil 1): Laras letzte Zeile aus Teil 1 (dieselbe Aufnahme), Pille
+   „TEIL 2 · Ihr habt gewählt: LISTE ZEIGEN“. Finn zeigt allen die Liste: „Herr Wolff zuerst.“ Wolff glaubt ihm nicht,
+   Emil hält zu Finn („Die Nummer wusste das mit dem Bus. Vorher!“).
+2. **Regel 4:** „Herr Wolff stirbt um 8:21.“ – „Das ist in fünfzehn Minuten!“ Wolff will die drei heimfahren, Finn:
+   „Nein! Ich hab gesehen, wie Sie sterben!“
+3. **Regel 5:** „Setz dich nach vorn. Neben ihn.“ Lara will vorn sitzen („Hinten wird mir schlecht!“), Finn: „Heute
+   nicht, Lara. Bitte.“ So sitzt diesmal Finn vorn – anders als in der Vision.
+4. **Zeitsprung „08:18 · NOCH 3 MINUTEN“**, im Auto: Verkehrsfunk „Nach dem Busunglück bleibt die Talbrücke gesperrt.
+   Umleitung über Kreuzbach.“ Finn: „Da ist der Bahnübergang!“ Vor dem Übergang steht der gelbe Laster aus der Vision.
+5. **Regel 6:** „Wenn einer hupt: Handbremse.“ Der Transporter hupt (65,7 s), Wolff: „Der drängelt! Ich fahr jetzt
+   rüber!“ Das Auto rollt an, die Lichter blinken, Finn reißt die Handbremse hoch (69,8 s), die Schranke senkt sich
+   direkt vor der Haube. Zug 1 rast über die leere Stelle (dieselbe Perspektive wie im Haken), die Uhr springt auf 08:21.
+6. Wolff: „Finn… du hattest recht.“ **Regel 7:** „Herr Wolff ist übersprungen. Jetzt ist Lara die Erste.“ Lara in
+   Panik: „Ich bleib nicht in diesem Auto!“, stößt die Tür auf, rennt los, duckt sich unter der Schranke durch aufs Gleis
+   und bleibt mit dem Schuh stecken. Die Schranke bleibt unten.
+7. Signalhorn von rechts: „Da kommt noch ein Zug! Von rechts!“ **Regel 8:** „Lauf NICHT zu ihr. Ruf NICHT ihren
+   Namen.“ Emil: „Finn! Mach was! Der Zug kommt!“ Lara dreht sich zu Finn um, Zug 2 kommt näher, das Bild friert ein.
+8. Endkarte **WAS TUST DU?** ZU LARA RENNEN (Regel brechen) / STEHEN BLEIBEN (Regel befolgen) · „Teil 3 entscheidet
+   ihr.“ · „Schreib's in die Kommentare!“
 
 ## Technik (neu)
 
 | Datei | Neu |
 |---|---|
-| `set_bus.py` | Reisebus (innen/außen, beweglich, Mitschüler fahren mit), Brücke (Deck, Geländer, Laternen, Pfeiler, Fluss 50 m tiefer, Boote, Ufer), Laster mit Rohren und Gurt, Schule mit Haltestelle |
-| `shots.py` | Bus steht, **die Welt fährt** (`welt_bruecke` −y, 15 m/s); Kurve und Absturz drehen/verschieben `welt_dreh` (Drehpunkt am Bus) |
-| `timeline.py` | Ereignisse `schwarz` (Absturz), `countdown` (bis die Bustür zugeht), `zeitsprung` („12 MINUTEN SPÄTER“) |
-| `assemble.py` | Text-Haken über der Crash-Vorschau (0–2,6 s), Countdown, Zeitsprung-Tafel, Tageslicht-Look, Aufblenden nach dem Schwarz |
-| `sound.py` | echte CC0-Geräusche (Reisebus, Reifen + Aufprall, Crash, Rohr, Martinshörner, Wusch; `assets/sfx/QUELLEN.md`) |
-| `story.py` | Stimmen: Finn = Leon, Emil = Ben, Lara = Lina, Herr Wolff = Kramer, Fahrer (Referenzen in `tts_cache/refs/`) |
+| `set_bahn.py` | Bahnübergang Kreuzbach: zweigleisige Strecke mit Oberleitung, vier Schrankenbäume, Andreaskreuze mit Blinklicht und Läutewerk, Landstraße mit Baken und Leitpfosten, Felder, Dorf mit Kirche; Wolffs Kombi mit Innenraum (Handbremse, Uhr-Display, Duftbaum), gelber Kieslaster, weißer Transporter, zwei Züge |
+| `tex_bahn.py` | Texturen: Baken, Gefahrzeichen, Ortsschild, Zugzielanzeige, Uhr im Auto, Laster-Heckklappe, Warnschilder |
+| `fahrt.py` | Bewegungsplan (Auto, Laster, Transporter, Züge, Schranken, Lichter), alle Zeiten aus der Zeitleiste |
+| `shots.py` | 34 Einstellungen; im Auto fahren Figuren und Kamera mit (`c.mitfahrer`, `c.pov_im_auto`); Lara mit Zerren am festen Fuß (`draussen()`) |
+| `glanz.py` | Lichtschein im Schnitt: Zug-Spitzenlichter, rote Blinklichter, Schrankenlampen. `render_shot.py` schreibt je Bild die Lichter (verdeckte per Strahltest weg), `assemble.py` legt den Schein additiv drauf |
+| `radio_stimme.py` | Radiosprecherin für den Verkehrsfunk (VoiceDesign, Whisper-geprüft); im Ton Bandpass + Sättigung + Rauschen |
+| `pausen.py` | zu lange Pausen in Panik-Takes kürzen |
+| `sound.py` | neu für den Bahnübergang (siehe unten) |
+| `make_cover.py` | Titelbild aus Bild 302 (Vision, Zug hinter dem Auto) mit Lichtschein, Zug rot umkreist |
 
-## 4. Fassung (Rückmeldung: „Stimmen emotionslos“, „sieht billo aus“, „Riss wie ein Einschussloch“)
+## Stimmen
 
-- **Stimmen:** Die alten Takes waren Klone neutraler Referenzen. `voices_emo.py` erzeugt für die 7 dramatischsten Zeilen
-  (Emil v03, Fahrer v04, Lara v05, Finn w04/w06, Wolff w05/w11) je 6 VoiceDesign-Entwürfe aus der ursprünglichen
-  Figurenbeschreibung + starker Emotion. Auswahl: Text exakt (Whisper), Sprecher nah an der Referenz, dann die
-  angestrengteste Variante (Spektral-Neigung). Fahrer v04 von Hand (e2, 252 Hz, alle Entwürfe lagen über der 230-Hz-Grenze).
-  Alte Takes: `tts_cache/alt/`.
-- **Details** (`details_bus.py`, vor allem für die ersten Sekunden): Schrägseil-Pylone mit Seilfächern, Leitplanke,
-  dichteres Geländer in 6-m-Abschnitten (bricht an der Absturzstelle auf), Schaum/Wellen/Kielwasser, Wolken, Hügel,
-  Stadt mit Kirche; Bus außen (Spiegel, Klima, Wischer, Zielanzeige, Schriftzug „KLASSENFAHRT“, „Reisen Brandt“),
-  innen (Gepäckablagen mit Taschen, Lichtleisten, Monitor, Innenspiegel, Sonnenblenden, Armaturen, Nothammer, Teppich).
-  Crash: 28 Funken (Bus schrammt ab dem ersten Bild an der Leitplanke), 18 Glassplitter, 12 Geländerteile (Wurfparabeln).
-- **Look:** Höhlen-Schattierung (Workbench-Cavity) im Bus-Set; der Haken (0–2,64 s) in voller Auflösung mit 8×AA,
-  im Schnitt Bewegungsunschärfe, mehr Kontrast und Sättigung.
-- **Riss:** über den ganzen Bildschirm (Spinnennetz, Äste bis über die Ränder, Splitterkern, Glasschleier).
+- Figuren wie in Teil 1: Finn = Leon, Emil = Ben, Lara = Lina, Herr Wolff = Kramer (`tts_cache/refs/`), dazu die
+  Radiosprecherin.
+- `w00` ist Laras Aufnahme aus Teil 1 (dieselbe Zeile, nahtloser Anschluss).
+- Emotionale Takes (`voices_emo.py`, je 6 VoiceDesign-Entwürfe, Auswahl: Text exakt, Sprecher nah an der Referenz,
+  dann die angestrengteste Variante): v01, v02, w02, w06, w12, w13, w15, w18, w19. w14 („Finn… du hattest recht.“)
+  von Hand gewählt (`tts_cache/emo/w14_e3.wav`, atemloser und leiser als der automatische Gewinner).
+- v03 (Laras Schrei) und w16 bleiben Klon-Takes, weil die Auswahl exakt erkannten Text verlangt: Bei w16 hat Whisper
+  den Namen in keinem Entwurf als „Lara“ gehört („Mara“, „Noah“, „Clara“), bei v03 nur „Herr Wolf“ oder „dein Zug“.
+- Regeln trocken und leise wie ein Flüstern, Radio mit Bandpass 380–3400 Hz.
 
-## 5. Fassung (Rückmeldung: „ein paar Schreie, bis jetzt nur die eine Dame, die Nein ruft“)
+## Ton
 
-- Nur der Ton ist neu (kein neuer Render): `sound.py` baut mit `menge()` einen schreienden Bus aus 21 einzelnen
-  Angstschreien (`assets/sfx/schreie/`, CC0). Jeder Einsatz hat eine andere Tonhöhe (−3 bis +2 Halbtöne), Seite und
-  Lautstärke, dazu Raumhall.
-- Auswahl: Ein AudioSet-Erkenner (AST) hat jede Aufnahme geprüft. Genommen wurden nur Stellen mit „Screaming“ ≥ 0,4 und
-  ohne Lachen, Jubel, Sprache oder Musik. Menschenmengen- und Spielplatz-Aufnahmen klangen für ihn nach Reden oder Jubel
-  und sind deshalb nicht drin.
-- Einsätze:
-  - Haken: Der ganze Bus schreit, ab dem ersten Bild leiser, ab dem Aufprall voll, bis zum weißen Blitz.
-  - Vision: ab dem Rohr in der Scheibe. Außen (04d) dumpf durch die Buswand, innen (04e) nah, dazu ein Mädchen direkt
-    neben Finn. Beim Schwarz harter Schnitt in die Stille.
-  - Aufwachen: Finn schreit kurz (+3 Halbtöne), passend zu Emils „Du hast geschrien“. Das ersetzt das Einatmen.
-- Die Schreie haben eine eigene schnelle Absenkung (25 ms Vorlauf): Während der Wörter liegen sie ≥ 15 dB unter der
-  Stimme, in den Pausen zwischen den Wörtern sind sie voll da.
-- Messung: Anteil der Zeit-Frequenz-Punkte (0,8–5 kHz), in denen die Schreie lauter sind als alles andere:
-
-  | Stelle | Anteil |
-  |---|---|
-  | Haken | 33 % |
-  | Fahrer-Zeile | 31 % |
-  | außen | 42 % |
-  | Laras Zeile | 30 % |
-  | Aufwachen | 34 % |
-
-## 6. Fassung (Rückmeldung: „Schreie am Anfang hört man kaum“, „nochmal so einen Catcher“, „der Bus glitscht durch die Leitplanke“)
-
-- **Zeitlupe im Haken** (`zeitlupe.py`):
-  - Schrammen in Echtzeit, ab 0,3 s weich auf 0,4-fach: Der Bus kracht in Zeitlupe durchs Geländer und kippt über die
-    Kante.
-  - Ab 1,55 s weich auf 1,4-fach in den Sturz.
-  - Der Haken bleibt 2,64 s lang, der Rest des Videos ist unverändert. `render_shot.py` rechnet die Bildzeit über
-    `c.zeit` in die Animationszeit um.
-- **Geländer:**
-  - Vorher steckte die vordere rechte Ecke des Busses schon vor dem Aufprall bis zu 0,5 m in der Leitplanke, und die
-    Abschnitte verschwanden einfach.
-  - Jetzt schrammt die Ecke genau an der Leitplanke entlang (Rattern, Funken).
-  - Beim Durchbruch werden die Abschnitte (Geländer + Leitplanke) nach außen gedrückt, reißen ab und stürzen mit
-    (`abreissen()` in `shots.py`). Das gilt auch für die Außenansicht in der Vision (04d).
-- **Ton im Haken:**
-  - Die Schreie sind deutlich lauter: 60 % der Zeit-Frequenz-Punkte (0,8–5 kHz), vorher 33 %.
-  - Drei einzelne, nahe Schreie: beim Schrammen, beim Aufprall und beim Sturz.
-  - Die Reifen sind leiser, weil sie die Schreie verdeckt haben. Dazu schleifendes Metall.
-  - Die Zeitlupe ist hörbar: Abwärts-Wusch, Aufprall 2,5-fach gedehnt und tiefer mit Hall, Aufwärts-Wusch in den Sturz.
+- Echte CC0-Aufnahmen (`assets/sfx/QUELLEN.md`, Abschnitt „Neu in Teil 2“): Läutewerk, Zug vorbei, Signalhorn, naher
+  Zug (Bahnübergang in Oldenburg), Hupen, Handbremse, Reifen, Fahrgeräusch innen. Synthetisch: Motor nach Drehzahlkurve,
+  Bremsenquietschen, Schienenrumpeln mit Stoßklacken, Schienensingen, Getriebe, Schrankenmotor, Funkrauschen, Vögel.
+- Vision: eigener Puffer mit hartem Schnitt bei Weiß (nichts klingt in die Schule hinein). Hupen außen und innen,
+  Läutewerk, Rumms, Bremsen, Zeitlupe (alles sackt ab, Signal tief und gedehnt), Pfeifton.
+- Schreie (Rückmeldung aus Teil 1): mehrere einzelne Angstschreie (`assets/sfx/schreie/`, CC0) in der Vision, Finn
+  (+1 und +2 Halbtöne) beim Rumms und vor dem Aufprall, ein Schrei kurz vor der Endkarte. Eigene schnelle Absenkung
+  (25 ms Vorlauf): während der Wörter ≥ 15 dB unter der Stimme, in den Pausen voll da.
+- Musik: Drone und hohe Flächen, Schläge an den Wendepunkten, Herzschlag (nach dem Weiß 118 → 84 Schläge/min; nach der
+  Handbremse; draußen 96 → 150 bis zur Endkarte), Steigerung vor der Endkarte, dann harter Schnitt.
+- Hintergrund 13,5 dB unter der Stimme (20 ms Anstieg, 300 ms Rückgang, 30 ms Vorlauf).
 
 ## Prüfung
 
-- 6. Fassung: neu gerendert sind nur der Haken (79 Bilder, 16 min) und 04d (32 Bilder). 87,7 s, −14,5 LUFS, Spitze
-  −2,1 dBFS. Aussprache 19/21 exakt, dieselben zwei Abweichungen. Stimme überall ≥ 16,0 dB über dem Hintergrund.
-- 5. Fassung: 87,7 s, −14,5 LUFS, Spitze −2,1 dBFS. Aussprache 19/21 exakt, dieselben zwei Abweichungen wie in der
-  4. Fassung (r3 nur Schreibweise; v05 als „Ben? Nein! Nein!“). Stimme überall ≥ 16,0 dB über dem Hintergrund.
-- 1080×1920, 87,7 s (4. Fassung: emotionale Takes, mehr Details, Riss über den ganzen Bildschirm); Lautheit nach
-  `assemble.py` −15,9 LUFS, danach Verstärkung mit 4× überabgetastetem Begrenzer auf ca. −14,5 LUFS, Spitze ≤ −1,5 dBFS.
-  Aussprache 19/21 exakt: r3 nur Schreibweise („3“/„Wolf“); v05 („Finn! Nein! Nein!“) wird im Endmix als „Ben?“
-  gehört – der Schrei liegt im Crash-Lärm, einzeln erkennt Whisper ihn richtig, der Untertitel trägt den Namen.
-- Aussprache im fertigen Video: 22/22 richtig (20 wörtlich; „50“ statt „fünfzig“, „Wolf“ statt „Wolff“ sind nur
-  Schreibweisen)
-- Stimme überall ≥ 15,6 dB über dem Hintergrund; Tonhöhe je Figur geprüft (Emils „Gurt locker“ gegen eine Aufnahme in
-  Normallage getauscht)
+(wird nach dem Schnitt eingetragen)
 
 ## Ausgabe
 
-- `out/vorahnung_teil1_tiktok.mp4` (nicht im Repo), `out/titelbild.png`, `out/beschreibung.txt`, `out/kommentar.txt`
+- `out/vorahnung_teil2_tiktok.mp4` (nicht im Repo), `out/titelbild.png`, `out/beschreibung.txt`, `out/kommentar.txt`
+- Befehle: `render_shot.py` (Einstellungen), `sound.py` → `build/mix.wav`, `assemble.py <bilderordner>` → Video,
+  `make_cover.py <bild> <bilderordner> 302` → Titelbild

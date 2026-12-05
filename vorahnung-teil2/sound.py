@@ -81,6 +81,7 @@ voice = np.zeros((n, 2))
 bed = np.zeros((n, 2))     # Läutewerk, Motor, Umgebung (wird unter Stimmen abgesenkt)
 fx = np.zeros((n, 2))      # Ereignisse
 mus = np.zeros((n, 2))     # Musik
+schrei = np.zeros((n, 2))  # Schreie: eigene, schnelle Absenkung (unter den Wörtern leise, in den Pausen voll)
 
 
 def _pan_gain(pan):
@@ -495,12 +496,31 @@ _h = probe("zug_horn", start=7.0, dauer=1.0, peak_db=-3, fade=0.05)
 if _h is not None:
     _h = resample_poly(_h, 5, 2)[:int((WEISS - T_ZL) * SR)]
     put(vis, reverb(_h, "hall", 0.3) * 0.8, T_ZL, 1.0, -0.3)
-# Laras Schrei geht in den Lärm über, bis zum Weiß
-_s = probe(os.path.join("schreie", "395735_00"), peak_db=-1, fade=0.0)
-if _s is not None:
-    _s = _s[:int((WEISS - E("v03") - 0.03) * SR)].copy()
-    _s[-int(0.012 * SR):] *= np.linspace(1, 0, int(0.012 * SR))
-    put(vis, reverb(_s / (np.sqrt((_s ** 2).mean()) + 1e-9) * 10 ** (-21 / 20), "auto", 0.05), E("v03") + 0.02, 1.0, 0.3)
+# Schreie im Auto: Lara beim Knall der Schranke, zwischen Wolffs Rufen, beim Rumms; Emil beim Rumms und am Ende;
+# Laras Schrei geht nach ihrem Satz in den Lärm über – alles endet hart beim Weiß
+def schrei_ein(name, at, db, pan, ende=None, halbton=0.0, ab=0.0, raum=("auto", 0.06)):
+    w = probe(name if name.startswith("schrei_") else os.path.join("schreie", name), peak_db=-1, fade=0.0)
+    if w is None:
+        return
+    if halbton:
+        w = resample_poly(w, 100, int(round(100 * 2 ** (halbton / 12))))
+    w = w[int(ab * SR):]
+    if ende is not None:
+        w = w[:max(0, int((ende - at) * SR))]
+    if len(w) < int(0.05 * SR):
+        return
+    w = w.copy()
+    w[:int(0.008 * SR)] *= np.linspace(0, 1, int(0.008 * SR))
+    w[-int(0.012 * SR):] *= np.linspace(1, 0, int(0.012 * SR))
+    put(schrei, reverb(w / (np.sqrt((w ** 2).mean()) + 1e-9) * 10 ** (db / 20), *raum), at, 1.0, pan)
+
+
+schrei_ein("261419_00", T_SCHR + 0.03, -17, 0.3, ende=WEISS)                    # Lara, als die Schranke knallt
+schrei_ein("850492_12", 1.0, -22, 0.3, ende=T_INNEN + 1.4)                       # Lara schreit weiter
+schrei_ein("850492_07", T_RUMMS + 0.03, -19, 0.3, ende=WEISS)                   # Rumms: Lara …
+schrei_ein("schrei_finn", T_RUMMS + 0.05, -20, -0.3, ende=WEISS, halbton=1.0)   # … und Emil
+schrei_ein("395735_00", E("v03") + 0.02, -20, 0.3, ende=WEISS)                  # Lara, bis zum Weiß
+schrei_ein("schrei_finn", E("v03") - 0.9, -21, -0.3, ende=WEISS, halbton=2.0, ab=0.2)   # Emil
 _k = np.clip((WEISS - t) / 0.005, 0, 1)                       # harter Schnitt beim Weiß
 fx += vis * _k[:, None]
 # Weiß: Aufprall-Anschlag, sofort Stille – nur ein Pfeifton, dann Herzschlag
@@ -619,13 +639,7 @@ if _n is not None:                                 # echtes Heranrollen am Bahn�
 setze("zug_horn", E("r8") - 0.3, 0.55, 0.7, hall=("weit", 0.3), dumpf=3200, start=6.4, dauer=3.0, fade=0.1)
 setze("zug_horn", ENDK - 1.9, 0.85, 0.6, hall=("draussen", 0.2), dumpf=5000, start=0.45, dauer=1.95, fade=0.04)
 # Laras Schrei, als sie sich zu Finn umdreht – hart abgeschnitten von der Endkarte
-_s2 = probe(os.path.join("schreie", "406088_00"), peak_db=-1, fade=0.0)
-if _s2 is not None:
-    _a = max(E("w19") + 0.08, ENDK - 1.25)
-    _s2 = _s2[:int((ENDK - _a) * SR)].copy()
-    _s2[:int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))
-    _s2[-int(0.01 * SR):] *= np.linspace(1, 0, int(0.01 * SR))
-    put(fx, reverb(_s2 / (np.sqrt((_s2 ** 2).mean()) + 1e-9) * 10 ** (-23 / 20), "draussen", 0.12), _a, 1.0, 0.25)
+schrei_ein("406088_00", max(E("w19") + 0.08, ENDK - 1.25), -21, 0.25, ende=ENDK, raum=("draussen", 0.12))
 for nr, tb in BUZZ.items():                        # Regeln: Vibration + Ton
     setze("vibration", tb, 0.75, 0.0, hall=None) or put(fx, buzz(), tb, 0.8)
     put(fx, ping(), tb + 0.3, 0.55)
@@ -685,10 +699,29 @@ for i in range(0, n, 64):
     g[i:i + 64] = cur
 gain = 10 ** (g / 20)
 mix = back * gain[:, None]
+
+
+def huelle_db(x, win=0.03):
+    k = int(win * SR)
+    return 10 * np.log10(np.convolve(x ** 2, np.ones(k) / k, mode="same") + 1e-10)
+
+
+_la = int(0.025 * SR)                              # Schreie: 25 ms Vorlauf, unter den Wörtern mind. 15 dB leiser
+_vd = maximum_filter1d(huelle_db(voice.mean(1)), size=_la, origin=-(_la // 2))
+_need = np.where(_vd > -45, np.minimum(0.0, (_vd - 15.0) - huelle_db(schrei.mean(1))), 0.0)
+_z = _need[::64]
+_g = np.zeros(len(_z))
+cur = 0.0
+for i, z in enumerate(_z):
+    cur = z + (cur - z) * (math.exp(-64 / (0.008 * SR)) if z < cur else math.exp(-64 / (0.09 * SR)))
+    _g[i] = cur
+schrei *= (10 ** (np.repeat(_g, 64)[:n] / 20))[:, None]
+mix = mix + schrei
 if os.environ.get("STEMS"):
     os.makedirs(BUILD, exist_ok=True)
     for nm, b in (("bed", bed), ("fx", fx), ("mus", mus)):
         sf.write(os.path.join(BUILD, f"stem_{nm}.wav"), (b * gain[:, None]).astype(np.float32), SR)
+    sf.write(os.path.join(BUILD, "stem_schrei.wav"), schrei.astype(np.float32), SR)
 mix = np.tanh(mix * 1.1) / 1.1
 mix = mix + voice * 0.95
 peak = np.abs(mix).max()
@@ -700,5 +733,6 @@ sf.write(os.path.join(BUILD, "voice.wav"), (voice * 0.95 * (0.98 / max(peak, 0.9
 for nm, (a, b) in dict(haken=(0.0, 3.5), vision=(3.5, WEISS), schule=(WEISS, ZS["t"]), auto=(T_AUTO, T_HB),
                        zug1=(T_ZUG1 - 1, T_ZUG1 + 2.5), draussen=(T_DRAUSSEN, ENDK)).items():
     i0, i1 = int(a * SR), int(b * SR)
-    print(f"{nm:9} Stimme {rms_db(voice[i0:i1]):6.1f} dB  Rest {rms_db(back[i0:i1] * gain[i0:i1, None]):6.1f} dB")
+    print(f"{nm:9} Stimme {rms_db(voice[i0:i1]):6.1f} dB  Rest {rms_db(back[i0:i1] * gain[i0:i1, None]):6.1f} dB"
+          f"  Schreie {rms_db(schrei[i0:i1]):6.1f} dB")
 print("Mischung fertig:", round(D, 2), "s")

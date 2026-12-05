@@ -1,11 +1,15 @@
 """Titelbild (1080x1920) aus einem Standbild in voller Auflösung + Schlagzeile.
 
-  python3 make_cover.py <standbild.png>  ->  out/titelbild.png
+  python3 make_cover.py <standbild> [<bilderordner> <bildnummer>]  ->  out/titelbild.png
+
+Mit Bilderordner und Bildnummer kommt der Lichtschein (glanz_*.json) wie im Video auf das Standbild.
+Teil 2: Bild 302 aus 00e_zeitlupe (die Vision: der Zug direkt hinter dem Auto), der Zug rot umkreist wie der Gurt in Teil 1.
 """
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+import numpy as np
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "assets", "fonts", "Nunito-Black.ttf")
@@ -14,8 +18,11 @@ W, H = 1080, 1920
 
 sys.path.insert(0, HERE)
 from story import PART  # noqa: E402
+import glanz as GL  # noqa: E402
 
-SCHLAGZEILE = [("DU SIEHST DEN UNFALL", False), ("BEVOR ER PASSIERT.", True)]
+SCHLAGZEILE = [("ER STIRBT UM 8:21", False), ("UND ICH WEISS, WIE.", True)]
+ZOOM, OBEN = 1.3, 20                    # Ausschnitt: Himmel oben für die Schrift, Zug und Auto in der unteren Hälfte
+KREIS = (205, 795, 800, 1190)           # rote Markierung (Ellipse im fertigen Bild): die Zugspitze hinter dem Auto
 
 
 def font(sz):
@@ -29,11 +36,11 @@ def centered(d, y, text, f, fill, stroke=12):
 
 def main():
     src = Image.open(sys.argv[1]).convert("RGB").resize((W, H))
-    # leicht hineinzoomen auf das Gesicht, Kontrast etwas hoch
-    z = 1.3
-    cw, ch = int(W / z), int(H / z)
-    x0, y0 = (W - cw) // 2 - 10, 110   # Gesicht unten in der Mitte, Schrift oben auf Wand und Uhr
-    y0 = max(0, min(H - ch, y0))
+    if len(sys.argv) > 3:                                   # Lichtschein wie im Schnitt
+        items = GL.laden(sys.argv[2]).get(int(sys.argv[3]), [])
+        src = Image.fromarray(GL.anwenden(np.asarray(src).astype(np.float32), items).astype(np.uint8))
+    cw, ch = int(W / ZOOM), int(H / ZOOM)
+    x0, y0 = (W - cw) // 2 - 10, max(0, min(H - ch, OBEN))
     img = src.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.LANCZOS)
     img = ImageEnhance.Contrast(img).enhance(1.08)
     img = ImageEnhance.Color(img).enhance(1.1)
@@ -44,6 +51,9 @@ def main():
         sd.line((0, y, W, y), fill=int(185 * max(0, 1 - y / 1000) ** 1.3))
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade)
     d = ImageDraw.Draw(img)
+    # rote Markierung mit dunklem Rand, damit sie auch auf dem roten Zug lesbar bleibt
+    d.ellipse(KREIS, outline=(8, 8, 10), width=22)
+    d.ellipse(KREIS, outline=(255, 59, 48), width=13)
     # Pille oben
     t = "POV: VORAHNUNG"
     f = font(60)
