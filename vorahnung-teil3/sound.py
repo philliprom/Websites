@@ -1,14 +1,14 @@
-"""Ton für DIE VORAHNUNG · Teil 2: Bahnübergang Kreuzbach.
+"""Ton für DIE VORAHNUNG · Teil 3: Fahrdraht über dem Bahnübergang Kreuzbach.
 
-Vision (Sekunde 0): Schranke knallt auf die Motorhaube, Läutewerk, Wolff hämmert auf die Hupe, Zugsignal von links,
-Rückwärtsgang – RUMMS in den Transporter, der Zug bremst kreischend, Zeitlupe, weiß: Pfeifton, Herzschlag.
-Schule: Vögel, ferner Verkehr, Handy-Vibration bei den Regeln. Zeitsprung (Wusch, Ticken). Im Auto: Fahrgeräusch,
-Verkehrsfunk mit Rauschen, Motor im Leerlauf, der Transporter hupt, Läutewerk setzt ein, Handbremse (Ratsche, Reifen,
-Ruck, Motor stirbt ab), Schrankenmotor, Zug 1 donnert vorbei (Horn, Druckwelle). Danach: Tür, Laras Schritte, draußen
-das Läutewerk laut, Signalhorn von rechts, Zug 2 kommt näher bis zur Endkarte. Echte CC0-Aufnahmen (assets/sfx, Quellen
-in QUELLEN.md), Rest synthetisch.
+Vision (Sekunde 0): Zug 2 bremst kreischend mit Funken durch den Übergang, Lichtbogen am Stromabnehmer brummt und knallt,
+der Fahrdraht reißt (Peitschenknall), schlägt auf den Schrankenbaum: Überschlag, Zischen, Schreie, weiß.
+Wirklichkeit: Signalhorn, Notbremsung, Rollen, Schritte; Zug donnert vorbei (Druckwelle). Danach Stille mit Läutewerk,
+der beschädigte Draht brummt und knistert, reißt, schlägt auf den Baum (Lampen platzen) und auf Wolffs Motorhaube,
+knistert weiter. Handy: Vibration bei den Regeln, am Ende klingelt es (UNBEKANNTE NUMMER) bis in die Endkarte.
+Ereigniszeiten aus timeline.json und build/ton.json (render_shot.py liste). Echte CC0-Aufnahmen (assets/sfx, Quellen in
+QUELLEN.md), Strom-Geräusche synthetisch.
 
-  <vx>/bin/python sound.py   (liest timeline.json, build/shots.json; schreibt build/mix.wav, build/voice.wav)
+  <vx>/bin/python sound.py   (liest timeline.json, build/shots.json, build/ton.json; schreibt build/mix.wav, build/voice.wav)
 """
 import json
 import math
@@ -19,7 +19,7 @@ import soundfile as sf
 from scipy.ndimage import maximum_filter1d
 from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
 
-from story import LINES
+from story import LINES, ZWEIG
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, "build")
@@ -35,9 +35,9 @@ t = np.arange(n) / SR
 rs = np.random.RandomState(21)
 EV = {e["kind"]: e["t"] for e in TL["events"] if "t" in e and e["kind"] not in ("buzz",)}
 BUZZ = {e["regel"]: e["t"] for e in TL["events"] if e["kind"] == "buzz"}
-ZS = [e for e in TL["events"] if e["kind"] == "zeitsprung"][0]
 ENDK = EV["endkarte"]
-WEISS = EV["aufprall_v"]
+WEISS = EV["weiss_v"]
+TON = json.load(open(os.path.join(BUILD, "ton.json"), encoding="utf-8"))
 
 
 def bp(x, lo=None, hi=None, order=2):
@@ -141,7 +141,11 @@ E = lambda i: LN[i]["end"]  # noqa: E731
 # ---------------------------------------------------------------- Stimmen
 PAN = {"emil": -0.3, "lara": 0.3, "wolff": -0.15, "finn": 0.0, "radio": 0.05}
 for l in TL["lines"]:
-    w, sr = sf.read(os.path.join(HERE, "tts_cache", "trim", f'{l["id"]}.wav'), dtype="float32")
+    _p = os.path.join(HERE, "tts_cache", "trim", f'{l["id"]}.wav')
+    if not os.path.exists(_p):        # vorläufige Zeitleiste ohne fertige Stimmen: Ton trotzdem prüfen
+        print("Stimme fehlt:", l["id"])
+        continue
+    w, sr = sf.read(_p, dtype="float32")
     w = resample_poly(w, SR, sr).astype(np.float64)
     fi, fo = int(0.006 * SR), int(0.03 * SR)          # kurze Blenden: kein Knacken
     w[:fi] *= np.linspace(0, 1, fi)
@@ -163,10 +167,10 @@ for l in TL["lines"]:
         w = reverb(w, "auto", 0.12)
         w *= 10 ** ((-22.0 - rms_db(w)) / 20)
         pan = 0.05
-    elif lid.startswith("v") or ("w09" <= lid <= "w16"):   # im Auto
-        w = reverb(w, "auto", 0.06)
-        pan = PAN.get(l["who"], 0.0)
-    else:                       # draußen (Schule, Bahnübergang)
+    elif l["who"] == "wolff":   # Wolff im Auto, Fahrerscheibe offen
+        w = reverb(w, "auto", 0.05)
+        pan = 0.35
+    else:                       # draußen am Bahnübergang
         w = reverb(w, "draussen", 0.035)
         pan = PAN.get(l["who"], 0.0) * 0.6
     put(voice, w, l["start"], 1.0, pan)
@@ -450,55 +454,152 @@ def hupe(at, dauer, gain=1.0, pan=0.0, dumpf=None, buf=None):  # noqa: C901
     put(fx if buf is None else buf, y, at, gain, pan)
 
 
+# ================================================================ Teil 3: Strom-Geräusche (synthetisch)
+def brummen(dauer, f=100.0, g=1.0, knack=8.0, seed=None):
+    """Hochspannung/Lichtbogen: rauer 100-Hz-Ton mit Obertönen, unruhig schwankend, Zischen und Knackser."""
+    r = np.random.RandomState(seed) if seed is not None else rs
+    m = int(dauer * SR)
+    k = np.arange(m) / SR
+    y = np.tanh(2.5 * (np.sin(2 * np.pi * f * k) + 0.6 * np.sin(2 * np.pi * 2 * f * k + 0.4)
+                       + 0.35 * np.sin(2 * np.pi * 3 * f * k + 1.1)))
+    wob = np.clip(0.75 + 6.0 * bp(r.randn(m), None, 9), 0.25, 1.4)          # unruhig, flackernd
+    out = bp(y, 70, 5000) * wob * 0.6 + bp(r.randn(m), 2500, 10000) * 0.22 * wob
+    for _ in range(int(dauer * knack)):
+        i = r.randint(0, max(1, m - int(0.04 * SR)))
+        c = click(0.03, 1500, 11000, 260) * (0.4 + r.rand())
+        out[i:i + len(c)] += c[:m - i] * 1.6
+    return out / (np.abs(out).max() + 1e-9) * g
+
+
+def zapp(g=1.0, dauer=0.45):
+    """Überschlag: harter Knall, kurz lautes Brummen, Zischen, Nachknistern."""
+    m = int(dauer * SR)
+    k = np.arange(m) / SR
+    knall = bp(rs.randn(m), 250, 12000) * np.exp(-k * 38)
+    br = brummen(dauer, 100.0, 1.0, 40.0) * np.exp(-k * 5.5)
+    y = knall * 1.3 + br * 0.9 + thump(68, dauer, 0.9)[:m]
+    return y / (np.abs(y).max() + 1e-9) * g
+
+
+def peitsche(g=1.0):
+    """Der Draht reißt: scharfer Peitschenknall, metallisches Nachsingen der Leitung."""
+    m = int(1.2 * SR)
+    k = np.arange(m) / SR
+    crack = bp(rs.randn(m), 1200, 15000) * np.exp(-k * 80)
+    sing = sum(np.sin(2 * np.pi * f * k * (1 - 0.04 * k)) * np.exp(-k * a)
+               for f, a in ((1870, 4.0), (2630, 5.5), (3410, 7.0), (930, 3.0))) * 0.12
+    y = crack + sing + thump(90, 1.2, 0.7)[:m]
+    return y / (np.abs(y).max() + 1e-9) * g
+
+
+def knistern(dauer, rate=30.0, g=1.0):
+    """Funkensprühen: feine, dichte Knackser über leisem Zischen."""
+    m = int(dauer * SR)
+    out = bp(rs.randn(m), 3000, 10000) * 0.12
+    for _ in range(int(dauer * rate)):
+        i = rs.randint(0, max(1, m - 2000))
+        c = click(0.012, 2000, 12000, 420) * rs.rand()
+        out[i:i + len(c)] += c[:m - i]
+    return out / (np.abs(out).max() + 1e-9) * g
+
+
+def plopp(g=1.0):
+    """Schrankenlampe platzt: kurzer Knall, Glas klirrt."""
+    m = int(0.6 * SR)
+    k = np.arange(m) / SR
+    knall = bp(rs.randn(m), 500, 9000) * np.exp(-k * 55)
+    glas = sum(np.sin(2 * np.pi * f * k + 6 * rs.rand()) * np.exp(-k * (18 + 25 * rs.rand()))
+               for f in rs.uniform(3200, 7800, 8)) * 0.13 * (k > 0.012)
+    y = knall + glas
+    return y / (np.abs(y).max() + 1e-9) * g
+
+
+def klingelton(dauer, g=1.0):
+    """Handy klingelt: kurze helle Tonfolge (Marimba-artig), 1,0 s an, 0,6 s Pause."""
+    m = int(dauer * SR)
+    k = np.arange(m) / SR
+    ph = k % 1.6
+    noten = np.array([1318.5, 1568.0, 1975.5, 1568.0, 1318.5, 1975.5, 2349.3, 1975.5])
+    idx = np.minimum((ph / 0.125).astype(int), len(noten) - 1)
+    f = noten[idx]
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.25 * np.sin(2 * np.pi * np.cumsum(3 * f) / SR)
+    y *= np.exp(-(ph % 0.125) * 18) * (ph < 1.0)
+    return bp(y, 400, 7000) * 0.5 * g
+
+
+def rascheln(dauer=0.35, g=1.0):
+    m = int(dauer * SR)
+    return bp(rs.randn(m), 900, 6000) * env(m, 0.04, dauer * 0.35) * 0.4 * g
+
+
+def sturz(g=1.0):
+    """Körper fällt auf den Asphalt."""
+    m = int(0.5 * SR)
+    return (thump(58, 0.5, 1.2) + bp(rs.randn(m), 120, 2500) * env(m, 0.003, 0.07) * 0.8) * g
+
+
+# ================================================================ Zeiten
+RISS_V, START_R, LAUF = EV["riss_v"], EV["start_r"], EV["lauf"]
+RAUS, SPRUNG, VORBEI, HALT = EV["raus"], EV["sprung"], EV["vorbei"], EV["halt"]
+SACK, RISS, ANRUF = EV["sack"], EV["riss"], EV["anruf"]
+TON_V = [e for e in TON if e["t"] < WEISS]
+TON_R = [e for e in TON if e["t"] >= WEISS]
+_auf_v = [e["t"] for e in TON_V if e["art"] == "aufschlag"]
+LAND_V = _auf_v[0] if _auf_v else RISS_V + 0.72
+_auf_r = sorted((e["t"], e["s"]) for e in TON_R if e["art"] == "aufschlag")
+LAND_L = _auf_r[0][0] if _auf_r else RISS + 0.78                 # Schrankenbaum (stärker)
+LAND_R = _auf_r[1][0] if len(_auf_r) > 1 else RISS + 0.9          # Motorhaube
+LAMPEN = next((e["t"] for e in TON_R if e["art"] == "lampen"), LAND_L + 0.12)
+SCHADEN = next((e["t"] for e in TON_R if e["art"] == "bogen"), VORBEI + 5.4)
+KNISTER = [e["t"] for e in TON_R if e["art"] == "knister"]
+V_VORBEI, A_BREMS, LARA_X, ZUG_HALB = 13.0, 1.3, 1.25, 26.3
+
+
+def front_r(tt):
+    s = np.minimum(np.asarray(tt, float) - VORBEI, V_VORBEI / A_BREMS)
+    return LARA_X - V_VORBEI * s + 0.5 * A_BREMS * s * s
+
+
+def front_v(tt):
+    s = np.minimum(np.asarray(tt, float) - RISS_V, 5.0)
+    return 1.2 - 49.6 - 10.0 * s + s * s
+
+
+def zug_pan(front, t0, t1, schritte=40, weit=25.0):
+    """Panorama-Verlauf der Zugmitte (Finn schaut nach Norden: +x rechts)."""
+    tt = np.linspace(t0, t1, schritte)
+    return [(float(a), float(np.clip((front(a) + ZUG_HALB) / weit, -0.85, 0.85))) for a in tt]
+
+
 # ================================================================ VISION (Sekunde 0 bis weiß)
-T_SCHR, T_RUECK, T_RUMMS = EV["schranke_v"], EV["rueck_v"], EV["rumms_v"]
-T_ZL = SHID["00e_zeitlupe"]["t0"]              # Zeitlupe außen (00e) bis weiß
-T_INNEN = SHID["00b_hupe"]["t0"]                # ab hier im Auto
 vis = np.zeros((n, 2))                          # alles aus der Vision endet hart beim Weiß
-# Läutewerk: draußen laut, im Auto dumpf; in der Zeitlupe verlangsamt
 gl = schleife("bahnglocke", WEISS + 0.2)
-gl_innen = bp(gl, None, 2600) * 1.4
-gl_mix = gl * mask(-1, T_INNEN, 0.05)[:len(gl)] * 0.75 + gl_innen * mask(T_INNEN, T_ZL, 0.05)[:len(gl)] * 0.5
-put(vis, gl_mix, 0.0, 1.0, 0.15)
-gl_zl = resample_poly(gl[int(T_ZL * SR):int((T_ZL + 0.3) * SR)], 5, 2)[:int((WEISS - T_ZL) * SR)]
-put(vis, gl_zl * 0.45, T_ZL, 1.0, 0.1)
-# Schranke knallt auf die Motorhaube (Sekunde 0,12) und federt zweimal nach
-setze("rohr", T_SCHR, 0.9, 0.1, hall=("draussen", 0.06), ausrichten=True, buf=vis)
-put(vis, thump(68, 0.45, 1.3) + bp(rs.randn(int(0.45 * SR)), 200, 4000) * env(int(0.45 * SR), 0.002, 0.05) * 0.7,
-    T_SCHR, 1.0, 0.1)
-for k, dt in enumerate((0.17, 0.33)):
-    put(vis, summe(click(0.05, 900, 6000, 80) * (0.5 - 0.15 * k), thump(95, 0.15, 0.35 - 0.1 * k)), T_SCHR + dt, 1.0, 0.12)
-# Wolff hämmert auf die Hupe: draußen (00a) dumpfer, innen (00b, Faustschläge wie shots.py) laut
-for a, d in ((0.62, 0.32), (1.05, 0.2), (1.38, 0.22), (1.74, 0.18)):
-    hupe(a, d, 0.55, -0.05, dumpf=3500, buf=vis)
-for k in range(5):
-    hupe(T_INNEN + 0.05 + 0.38 * k, 0.19, 0.75, -0.1, buf=vis)
-# Zug von links: fernes Signal, dann langes Signal, Bremsen kreischen, Rollen schwillt an
-setze("zug_horn", 0.15, 0.32, -0.75, hall=("weit", 0.35), dumpf=2500, start=0.4, dauer=2.8, fade=0.15, buf=vis)
-setze("zug_horn", 5.3, 0.55, -0.7, hall=("weit", 0.25), dumpf=3200, start=6.4, dauer=3.6, fade=0.1, buf=vis)
-_q = quietschen(WEISS - 3.6, 1.0)
-put(vis, kurve(_q, 3.6, [(3.6, -40), (6.0, -22), (8.5, -14), (WEISS, -9)]), 3.6, 1.0, -0.6)
-_r = rumpeln(WEISS - 2.0, 1.0, klack=0.35, rate=2.4)
-put(vis, kurve(_r, 2.0, [(2.0, -40), (6.0, -24), (9.0, -12), (WEISS, -6)]), 2.0, 1.0, -0.55)
-_b = probe("zug_berlin", start=0.0, dauer=8.0, peak_db=-3, fade=0.05)
-if _b is not None:                                # echtes Heranrollen (Brückenrattern), endet hart bei weiß
-    put(vis, kurve(_b, WEISS - 7.0, [(WEISS - 7.0, -30), (WEISS - 2.0, -14), (WEISS, -8)]), WEISS - 7.0, 1.0, -0.5)
-# Rückwärtsgang, Motor heult auf, RUMMS in den Transporter
-put(vis, getriebe(), T_RUECK - 0.05, 0.8, -0.1)
-_m = motor(T_RUMMS - T_RUECK + 0.6, [(0, 900), (0.15, 2600), (T_RUMMS - T_RUECK, 3400), (T_RUMMS - T_RUECK + 0.6, 1500)],
-           last=1.0)
-put(vis, _m * env(len(_m), 0.08, 0.9) * 0.35, T_RUECK + 0.05, 1.0, -0.05)
-setze("crash", T_RUMMS, 1.0, 0.0, hall=("auto", 0.1), ausrichten=True, buf=vis)
-put(vis, thump(52, 0.6, 1.5), T_RUMMS, 1.0, 0.0)
-# Zeitlupe: alles sackt ab (Wusch abwärts), das Signal tief und gedehnt
-put(vis, riser(0.35, 0.55)[::-1], T_ZL - 0.05, 1.0, 0.0)
-_h = probe("zug_horn", start=7.0, dauer=1.0, peak_db=-3, fade=0.05)
-if _h is not None:
-    _h = resample_poly(_h, 5, 2)[:int((WEISS - T_ZL) * SR)]
-    put(vis, reverb(_h, "hall", 0.3) * 0.8, T_ZL, 1.0, -0.3)
-# Schreie im Auto: Lara beim Knall der Schranke, zwischen Wolffs Rufen, beim Rumms; Emil beim Rumms und am Ende;
-# Laras Schrei geht nach ihrem Satz in den Lärm über – alles endet hart beim Weiß
-def schrei_ein(name, at, db, pan, ende=None, halbton=0.0, ab=0.0, raum=("auto", 0.06)):
+put(vis, gl * 0.55, 0.0, 1.0, 0.25)
+PV = zug_pan(front_v, 0.0, WEISS + 0.2)
+_q = quietschen(WEISS + 0.2, 1.0)               # Notbremsung: Kreischen, Rollen, echtes Vorbeirauschen
+put(vis, kurve(_q, 0.0, [(0.0, -12), (RISS_V, -10), (WEISS, -9)]), 0.0, 1.0, PV)
+_r = rumpeln(WEISS + 0.2, 1.0, klack=0.45, rate=3.2)
+put(vis, kurve(_r, 0.0, [(0.0, -9), (WEISS, -8)]), 0.0, 1.0, PV)
+_v = probe("zug_vorbei", peak_db=-1, fade=0.03)
+if _v is not None:                                # lautester Teil des Vorbeifahrens gleich am Anfang
+    _i = int(np.argmax(np.convolve(_v ** 2, np.ones(int(0.5 * SR)), mode="same")))
+    _v = _v[max(0, _i - int(0.3 * SR)):]
+    put(vis, _v[:int((WEISS + 0.2) * SR)] * 0.6, 0.0, 1.0, PV)
+put(vis, knistern(WEISS + 0.2, 45, 1.0) * 0.16, 0.0, 1.0, PV)        # Bremsfunken an den Rädern
+put(vis, brummen(RISS_V + 0.05, 100.0, 1.0, 14, seed=3) * 0.32, 0.0, 1.0, 0.1)   # Lichtbogen am Stromabnehmer
+put(vis, wusch(0.5, 0.9), RISS_V - 0.45, 1.0, 0.1)
+put(vis, peitsche(0.95), RISS_V, 1.0, 0.05)                           # der Draht reißt
+put(vis, zapp(0.9), RISS_V, 1.0, 0.1)
+put(vis, wusch(LAND_V - RISS_V, 1.1), RISS_V + 0.02, 1.0, [(RISS_V, 0.1), (LAND_V, -0.3)])   # peitscht herunter
+put(vis, zapp(1.0, 0.6), LAND_V, 1.0, -0.25)                          # Aufschlag auf dem Schrankenbaum
+setze("rohr", LAND_V, 0.7, -0.25, hall=("draussen", 0.06), ausrichten=True, buf=vis)
+put(vis, brummen(WEISS - LAND_V + 0.1, 100.0, 1.0, 25, seed=4) * 0.55, LAND_V + 0.05, 1.0, -0.25)  # Strom im Baum
+put(vis, knistern(WEISS - LAND_V + 0.1, 60, 1.0) * 0.4, LAND_V + 0.02, 1.0, -0.2)
+for k in range(3):                                                     # Lampen platzen kurz vor dem Weiß
+    put(vis, plopp(0.6), WEISS - 0.32 + 0.07 * k, 1.0, -0.35 + 0.15 * k)
+
+
+def schrei_ein(name, at, db, pan, ende=None, halbton=0.0, ab=0.0, raum=("draussen", 0.08), buf=None):
     w = probe(name if name.startswith("schrei_") else os.path.join("schreie", name), peak_db=-1, fade=0.0)
     if w is None:
         return
@@ -512,157 +613,136 @@ def schrei_ein(name, at, db, pan, ende=None, halbton=0.0, ab=0.0, raum=("auto", 
     w = w.copy()
     w[:int(0.008 * SR)] *= np.linspace(0, 1, int(0.008 * SR))
     w[-int(0.012 * SR):] *= np.linspace(1, 0, int(0.012 * SR))
-    put(schrei, reverb(w / (np.sqrt((w ** 2).mean()) + 1e-9) * 10 ** (db / 20), *raum), at, 1.0, pan)
+    put(schrei if buf is None else buf, reverb(w / (np.sqrt((w ** 2).mean()) + 1e-9) * 10 ** (db / 20), *raum), at,
+        1.0, pan)
 
 
-schrei_ein("261419_00", T_SCHR + 0.03, -17, 0.3, ende=WEISS)                    # Lara, als die Schranke knallt
-schrei_ein("850492_12", 1.0, -22, 0.3, ende=T_INNEN + 1.4)                       # Lara schreit weiter
-schrei_ein("850492_07", T_RUMMS + 0.03, -19, 0.3, ende=WEISS)                   # Rumms: Lara …
-schrei_ein("schrei_finn", T_RUMMS + 0.05, -20, -0.3, ende=WEISS, halbton=1.0)   # … und Emil
-schrei_ein("395735_00", E("v03") + 0.02, -20, 0.3, ende=WEISS)                  # Lara, bis zum Weiß
-schrei_ein("schrei_finn", E("v03") - 0.9, -21, -0.3, ende=WEISS, halbton=2.0, ab=0.2)   # Emil
+schrei_ein("261419_00", RISS_V + 0.05, -19, 0.3, ende=WEISS)                      # Lara, als der Draht reißt
+schrei_ein("schrei_finn", LAND_V + 0.03, -19, -0.25, ende=WEISS, halbton=1.0)     # Emil am Baum
+schrei_ein("395735_00", E("v03") + 0.02, -20, 0.3, ende=WEISS)                   # Lara, bis zum Weiß
 _k = np.clip((WEISS - t) / 0.005, 0, 1)                       # harter Schnitt beim Weiß
 fx += vis * _k[:, None]
-# Weiß: Aufprall-Anschlag, sofort Stille – nur ein Pfeifton, dann Herzschlag
-_c = probe("crash", peak_db=-1, fade=0.0)
-if _c is not None:
-    _i = int(np.argmax(np.abs(_c[:int(3 * SR)])))
-    _c = _c[max(0, _i - int(0.01 * SR)):_i + int(0.16 * SR)].copy()
-    _c[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))
-    put(fx, _c, WEISS - 0.01, 1.0, -0.2)
+# Weiß: Entladung, sofort Stille – nur ein Pfeifton, dann Herzschlag
+put(fx, zapp(1.0, 0.18), WEISS - 0.01, 1.0, 0.0)
 put(fx, thump(40, 0.9, 1.6), WEISS, 1.0, 0.0)
 put(fx, pfeifton(4.0, 3400, 0.05), WEISS + 0.05, 1.0, 0.0)
 
-# ================================================================ SCHULE (Wirklichkeit, 8:05)
-T_AUTO = ZS["t1"]                                  # Schnitt ins fahrende Auto
-SCH = (WEISS + 0.3, ZS["t"])
-umgebung = bp(rs.randn(n), 70, 700) * 0.006 + bp(rs.randn(n), 1500, 5000) * 0.0012   # ferner Verkehr, Blätter
-put(bed, umgebung * mask(SCH[0], SCH[1] + 0.3, 0.8), 0, 1.0, 0.1)
-tt = SCH[0] + 0.8
-while tt < SCH[1] - 0.5:                           # Vögel in den Bäumen
-    put(bed, reverb(vogel(), "draussen", 0.25) * rs.uniform(0.006, 0.016), tt, 1.0, rs.uniform(-0.8, 0.8))
-    tt += rs.uniform(0.35, 2.2)
-for _ in range(3):                                 # ein Auto fährt auf der Straße vorbei
-    a = rs.uniform(SCH[0] + 3, SCH[1] - 4)
-    m_ = int(3.0 * SR)
-    k_ = np.arange(m_) / SR
-    put(bed, bp(rs.randn(m_), 80, 1500) * np.sin(np.pi * k_ / 3.0) ** 2 * 0.012, a, 1.0, [(a, -0.7), (a + 3, 0.7)])
-steps(E("w05") - 0.15, E("w05") + 1.35, 1.9, 0.12, 0.25, "asphalt")                     # Wolff geht zum Auto (07/08)
-steps(SHID["10_auto"]["t0"] + 0.1, SHID["10_auto"]["t1"], 1.9, 0.05, -0.25, "asphalt")     # Wolff am Auto, weiter weg
-steps(E("w08") - 0.05, ZS["t"] - 0.02, 1.9, 0.12, 0.05, "asphalt")                         # Lara kommt zurück
-# Zeitsprung-Karte: Wusch, Uhr tickt zweimal
-setze("woosh", ZS["t"], 0.8, 0.0, hall=None)
-for k in range(2):
-    put(fx, summe(click(0.03, 2500, 9000, 260) * 0.5, click(0.02, 800, 3000, 300) * 0.3), ZS["t"] + 0.45 + 0.5 * k, 1.0, 0.0)
-
-# ================================================================ FAHRT (im Auto, 8:18 bis 8:21)
-T_STOP = S("w11") + 1.3                            # fahrt.py: Auto steht hinter der Haltlinie
-T_AN, T_HB = EV["anfahren"], EV["handbremse"]
-T_HUPE, T_BLINK, T_SAB, T_ZUG1 = EV["hupe"], EV["blinken"], EV["schranke_ab"], EV["zug1"]
-T_TUER = EV["tuer"]
-fahrt = schleife("auto_innen", T_STOP - T_AUTO + 1.0)
-fahrt = kurve(fahrt, T_AUTO - 0.15, [(T_AUTO - 0.15, -60), (T_AUTO + 0.1, 0), (T_STOP - 4.0, 0), (T_STOP - 0.3, -14),
-                                       (T_STOP + 0.4, -60)])
-put(bed, fahrt, T_AUTO - 0.15, 0.55, 0.0)
-# Motor: Fahrt, Bremsen, Leerlauf, Anfahren, abgewürgt von der Handbremse
-_dur = T_HB + 0.6 - T_AUTO
-_rpm = [(0, 2200), (T_STOP - 4.0 - T_AUTO, 2100), (T_STOP - T_AUTO, 850), (T_AN - T_AUTO, 850), (T_AN + 0.4 - T_AUTO, 1800),
-        (T_HB - T_AUTO, 1500), (T_HB + 0.35 - T_AUTO, 300), (_dur, 0)]
-mot = motor(_dur, _rpm, last=0.3)
-mot = kurve(mot, T_AUTO, [(T_AUTO - 0.1, -60), (T_AUTO + 0.15, -9), (T_STOP - 4.0, -9), (T_STOP, -12), (T_AN, -12),
-                          (T_AN + 0.4, -7), (T_HB, -8), (T_HB + 0.4, -30), (T_HB + 0.55, -80)])
-put(bed, mot, T_AUTO, 0.35, -0.05)
-# Verkehrsfunk: Kennung, Rauschen unter der Ansage, Wolff macht das Radio aus
-put(fx, jingle(), S("f01") - 0.78, 0.5, 0.05)
-_fr = rauschen_funk(E("f01") - S("f01") + 1.4)
-put(bed, kurve(_fr, S("f01") - 0.7, [(S("f01") - 0.7, -60), (S("f01") - 0.5, -36), (E("f01") + 0.4, -36),
-                                      (E("f01") + 0.6, -80)]), S("f01") - 0.7, 1.0, 0.05)
-put(fx, click(0.03, 1000, 6000, 200) * 0.5, E("f01") + 0.55, 1.0, -0.05)
-# der Transporter hinten hupt (lang, dann kurz), dumpf durchs Heckfenster
-setze("hupe_lang", T_HUPE, 0.55, 0.0, hall=("draussen", 0.12), dumpf=2600, start=0.0, dauer=1.35, fade=0.04)
-setze("hupe_kurz", T_HUPE + 1.55, 0.5, 0.0, hall=("draussen", 0.12), dumpf=2600, start=1.38, dauer=0.55, fade=0.02)
-# Läutewerk setzt ein (vorn, dumpf durchs Auto; offene Tür: lauter; draußen: voll)
-T_DRAUSSEN = SHID["24_draussen"]["t0"]
-gl2 = schleife("bahnglocke", ENDK - T_BLINK + 0.05)
-gl2_d = bp(gl2, None, 2400) * 1.5
-tt_ = T_BLINK + np.arange(len(gl2)) / SR
-w_innen = np.interp(tt_, [T_BLINK, T_TUER, T_TUER + 0.4, T_DRAUSSEN - 0.05, T_DRAUSSEN], [0.38, 0.38, 0.55, 0.55, 0.0])
-w_aussen = np.interp(tt_, [T_BLINK, T_TUER, T_TUER + 0.4, T_DRAUSSEN - 0.05, T_DRAUSSEN], [0.0, 0.0, 0.18, 0.18, 0.62])
-gl2_mix = gl2_d * w_innen + gl2 * w_aussen
-gl2_mix[:int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))
-gl2_mix[-int(0.01 * SR):] *= np.linspace(1, 0, int(0.01 * SR))
-put(bed, gl2_mix, T_BLINK, 1.0, 0.1)
-# Handbremse: Ratsche, Reifen quietschen kurz, Ruck; Schrankenmotor, Bäume legen sich vor der Haube ab
-setze("handbremse2", T_HB - 0.25, 0.7, 0.15, hall=("auto", 0.05))
-setze("handbremse", T_HB, 1.0, 0.12, hall=("auto", 0.05), ausrichten=True)
-setze("reifen", T_HB + 0.05, 0.55, 0.0, hall=("draussen", 0.08), dumpf=5000)
-put(fx, thump(48, 0.5, 1.2), T_HB + 0.08, 1.0, 0.0)
-put(fx, schrankenmotor(2.6), T_SAB, 0.6, 0.1)
-put(fx, bp(schrankenmotor(2.6), None, 1500), T_SAB + 0.9, 0.3, 0.2)
-# Zug 1: Signal von links, Druckwelle, donnert vorbei (31 m/s), Rattern; danach nur noch das Läutewerk
-P1 = [(T_ZUG1 - 3.0, -0.9), (T_ZUG1 - 0.3, -0.5), (T_ZUG1 + 0.4, 0.0), (T_ZUG1 + 2.6, 0.8)]
-setze("zug_horn", T_ZUG1 - 2.3, 0.6, -0.7, hall=("weit", 0.18), dumpf=4500, start=6.4, dauer=2.9, fade=0.1)
+# ================================================================ WIRKLICHKEIT: Zug 2 kommt (Ende von Teil 2)
+put(bed, bp(rs.randn(n), 200, 1800) * 0.006 * mask(START_R - 0.3, ENDK, 0.2), 0, 1.0, -0.2)   # Wind
+gl2 = schleife("bahnglocke", ENDK - START_R + 0.5)
+put(bed, kurve(gl2, START_R, [(START_R, -4), (HALT, -6), (HALT + 2, -9), (ENDK, -9)]) * 0.45, START_R, 1.0, 0.2)
+PR = zug_pan(front_r, START_R, HALT + 1.0)
+setze("zug_horn", START_R - 0.05, 0.75, 0.6, hall=("weit", 0.25), dumpf=4200, start=0.45, dauer=1.95, fade=0.04)
+setze("zug_horn", LAUF + 0.9, 0.85, 0.55, hall=("draussen", 0.2), dumpf=5000, start=6.4, dauer=3.0, fade=0.1)
+_q = quietschen(HALT - START_R + 0.3, 1.0)
+put(fx, kurve(_q, START_R, [(START_R, -24), (VORBEI - 2.0, -13), (VORBEI, -8), (VORBEI + 3.0, -12), (HALT - 1.5, -22),
+                            (HALT, -60)]), START_R, 1.0, PR)
+_r = rumpeln(HALT - START_R + 0.3, 1.0, klack=0.5, rate=3.6)
+put(fx, kurve(_r, START_R, [(START_R, -30), (VORBEI - 2.0, -14), (VORBEI, -6), (VORBEI + 4.0, -10), (HALT - 2.0, -22),
+                            (HALT, -60)]), START_R, 1.0, PR)
+_n = probe("zug_nah", start=0.0, dauer=9.0, peak_db=-3, fade=0.05)
+if _n is not None:                                 # Heranrollen bis zur Vorbeifahrt
+    _a = max(START_R, VORBEI - 9.0)
+    put(fx, kurve(_n, _a, [(_a, -22), (VORBEI - 2.0, -10), (VORBEI, -6)])[:int((VORBEI + 0.3 - _a) * SR)], _a, 1.0, 0.6)
 _v = probe("zug_vorbei", peak_db=-1, fade=0.05)
 if _v is not None:
-    _v = kurve(_v, T_ZUG1 - 3.25, [(T_ZUG1 - 3.25, -12), (T_ZUG1 + 2.0, 0), (T_ZUG1 + 2.6, -4), (T_ZUG1 + 3.4, -40)])
-    put(fx, _v[:int(6.8 * SR)], T_ZUG1 - 3.25, 0.95, P1)
-_r1 = rumpeln(3.2, 1.0, klack=0.6, rate=4.5)
-put(fx, kurve(_r1, T_ZUG1 - 0.1, [(T_ZUG1 - 0.1, -10), (T_ZUG1 + 2.4, -6), (T_ZUG1 + 3.1, -40)]), T_ZUG1 - 0.1, 0.9, P1)
-put(fx, thump(36, 1.0, 1.6) + bp(rs.randn(int(1.0 * SR)), 40, 900) * env(int(1.0 * SR), 0.03, 0.3) * 0.8, T_ZUG1 - 0.05,
-    1.0, -0.3)                                     # Druckwelle: das Auto wackelt
-put(fx, wusch(0.6, 1.2), T_ZUG1 - 0.5, 1.0, -0.6)
-# Tür, Laras Schritte (Asphalt, dann Schotter), unter der Schranke durch, Schuh steckt fest
-setze("klinke", T_TUER - 0.15, 0.55, 0.35, hall=("auto", 0.08), ausrichten=True)
-put(fx, click(0.06, 300, 3000, 40) * 0.6, T_TUER + 0.05, 1.0, 0.45)
-lauf_pan = lambda x: float(np.interp(x, [EV["lauf"], EV["unter"]], [0.55, 0.15]))  # noqa: E731
-steps(EV["lauf"], EV["unter"] - 0.2, 3.4, 0.16, lauf_pan, "asphalt")
-put(fx, bp(rs.randn(int(0.35 * SR)), 900, 5000) * env(int(0.35 * SR), 0.05, 0.12) * 0.18, EV["unter"] - 0.2, 1.0, 0.1)
-steps(EV["unter"] + 0.25, EV["stecken"] - 0.05, 3.0, 0.2, 0.1, "kies")
-put(fx, summe(thump(110, 0.2, 0.6), click(0.05, 700, 5000, 90) * 0.7), EV["stecken"], 1.0, 0.1)
-tt = EV["stecken"] + 0.6
-while tt < ENDK - 1.5:                             # sie zerrt am Fuß
-    put(fx, reverb(zerren(), "draussen", 0.15), tt, 0.35 if tt > T_DRAUSSEN else 0.18, 0.2)
+    _v = kurve(_v, VORBEI - 3.25, [(VORBEI - 3.25, -14), (VORBEI + 1.0, 0), (VORBEI + 3.0, -4), (VORBEI + 6.0, -30)])
+    put(fx, _v[:int(7.0 * SR)], VORBEI - 3.25, 0.95, PR)
+put(fx, thump(36, 1.0, 1.6) + bp(rs.randn(int(1.0 * SR)), 40, 900) * env(int(1.0 * SR), 0.03, 0.3) * 0.8, VORBEI - 0.05,
+    1.0, 0.3)                                      # Druckwelle
+put(fx, wusch(0.6, 1.3), VORBEI - 0.45, 1.0, 0.5)
+_kn = knistern(HALT - START_R, 40, 1.0)            # Bremsfunken
+put(fx, kurve(_kn, START_R, [(START_R, -40), (VORBEI - 1.0, -24), (VORBEI + 1.0, -20), (HALT - 1.0, -34), (HALT, -60)]),
+    START_R, 1.0, PR)
+# Stromabnehmer unter dem Übergang: Lichtbögen, Überschlag (beschädigt den Draht)
+put(fx, kurve(brummen(1.6, 100.0, 1.0, 20, seed=5), SCHADEN - 0.8, [(SCHADEN - 0.8, -40), (SCHADEN, -20),
+                                                                     (SCHADEN + 0.8, -40)]), SCHADEN - 0.8, 1.0, 0.1)
+put(fx, zapp(0.7), SCHADEN, 1.0, 0.05)
+put(fx, knistern(1.2, 50, 0.3), SCHADEN, 1.0, 0.0)
+# Rennen und Sprung
+if ZWEIG == "A":                                   # Finn rennt los (eigene Schritte, nah), unter dem Baum durch
+    steps(LAUF + 0.1, SHID["02b_fuss"]["t0"] - 0.1, 3.8, 0.22, 0.0, "asphalt")
+    put(fx, rascheln(0.4, 1.0), LAUF + 0.1 + 0.3 * (SHID["02b_fuss"]["t0"] - LAUF - 0.1) - 0.2, 1.0, 0.0)
+else:                                              # Emil rennt an Finn vorbei
+    _l0 = E("b02") - 0.2
+    steps(_l0, SHID["02b_fuss"]["t0"], 3.6, 0.16, lambda x: float(np.interp(x, [_l0, _l0 + 1.2], [-0.3, 0.35])),
+          "asphalt")
+tt = START_R + 0.3
+while tt < RAUS - 0.2:                              # Lara zerrt am Fuß
+    put(fx, reverb(zerren(), "draussen", 0.12), tt, 0.3, 0.25)
     tt += 0.7
-# draußen: Wind
-put(bed, bp(rs.randn(n), 200, 1800) * 0.006 * mask(T_DRAUSSEN, ENDK, 0.1), 0, 1.0, -0.2)
-# Zug 2 von rechts: Signalhorn fern, Rollen schwillt an, Schienen singen, Signal wieder, immer näher – Endkarte
-T_H2 = EV["horn2"]
-setze("zug_horn", T_H2 - 0.25, 0.42, 0.75, hall=("weit", 0.4), dumpf=2200, start=0.4, dauer=2.8, fade=0.15)
-_dur2 = ENDK - T_H2
-_r2 = rumpeln(_dur2, 1.0, klack=0.0)
-put(fx, kurve(_r2, T_H2, [(T_H2, -40), (T_H2 + 4, -28), (ENDK - 2.0, -14), (ENDK, -6)]), T_H2, 1.0, 0.65)
-_ss = schienensingen(_dur2, 1.0)
-put(fx, kurve(_ss, T_H2, [(T_H2, -60), (T_H2 + 3, -40), (ENDK - 1.0, -22), (ENDK, -18)]), T_H2, 1.0, 0.5)
-_n = probe("zug_nah", start=0.0, dauer=9.0, peak_db=-3, fade=0.05)
-if _n is not None:                                 # echtes Heranrollen am Bahnübergang (Oldenburg)
-    put(fx, kurve(_n, ENDK - 9.0, [(ENDK - 9.0, -24), (ENDK - 3.0, -10), (ENDK, -4)]), ENDK - 9.0, 1.0, 0.6)
-setze("zug_horn", E("r8") - 0.3, 0.55, 0.7, hall=("weit", 0.3), dumpf=3200, start=6.4, dauer=3.0, fade=0.1)
-setze("zug_horn", ENDK - 1.9, 0.85, 0.6, hall=("draussen", 0.2), dumpf=5000, start=0.45, dauer=1.95, fade=0.04)
-# Laras Schrei, als sie sich zu Finn umdreht – hart abgeschnitten von der Endkarte
-schrei_ein("406088_00", max(E("w19") + 0.08, ENDK - 1.25), -21, 0.25, ende=ENDK, raum=("draussen", 0.12))
-for nr, tb in BUZZ.items():                        # Regeln: Vibration + Ton
+put(fx, summe(click(0.05, 600, 5000, 80) * 0.8, thump(120, 0.2, 0.6)), RAUS, 1.0, 0.15)   # Fuß raus aus dem Schuh
+put(fx, rascheln(0.45, 1.3), SPRUNG - 0.05, 1.0, 0.0)
+put(fx, sturz(1.0), SPRUNG + 0.42, 1.0, -0.1)       # beide landen auf dem Asphalt
+put(fx, sturz(0.7), SPRUNG + 0.5, 1.0, 0.25)
+schrei_ein("850492_07", SPRUNG - 0.05, -20, 0.25, ende=VORBEI + 1.2)               # Lara schreit beim Sprung
+schrei_ein("schrei_finn", SPRUNG + 0.02, -23, -0.1, ende=VORBEI + 0.8, halbton=1.5, ab=0.15)
+
+# ================================================================ DRAHT: hängt durch, knistert, reißt
+_h = brummen(RISS - SACK, 100.0, 1.0, 4, seed=6)
+put(bed, kurve(_h, SACK, [(SACK, -60), (SACK + 1.0, -36), (RISS - 4.0, -30), (RISS, -24)]), SACK, 1.0, -0.1)
+for tk in KNISTER:
+    put(fx, zapp(0.32, 0.25), tk, 1.0, -0.1)
+    put(fx, knistern(0.5, 70, 0.22), tk, 1.0, -0.05)
+put(mus, riser(1.3, 0.35), RISS - 1.3)
+put(fx, peitsche(1.0), RISS, 1.0, -0.15)            # der Draht reißt
+put(fx, zapp(0.95, 0.5), RISS, 1.0, -0.1)
+put(fx, wusch(LAND_L - RISS, 1.2), RISS + 0.02, 1.0, [(RISS, -0.1), (LAND_L, -0.35)])
+put(fx, rascheln(0.4, 1.4), RISS + 0.06, 1.0, -0.25)   # Finn reißt Emil an der Kapuze zurück
+put(fx, sturz(1.0), RISS + 0.45, 1.0, -0.3)
+put(fx, zapp(1.0, 0.7), LAND_L, 1.0, -0.35)          # Aufschlag auf dem Baum, wo eben noch Emils Hände lagen
+setze("rohr", LAND_L, 0.75, -0.35, hall=("draussen", 0.08), ausrichten=True)
+put(fx, knistern(1.6, 80, 0.5), LAND_L, 1.0, -0.3)
+for k in range(3):                                   # Lampen platzen
+    put(fx, plopp(0.7 - 0.1 * k), LAMPEN + [0.0, 0.04, 0.14][k], 1.0, -0.45 + 0.15 * k)
+put(fx, zapp(0.85, 0.6), LAND_R, 1.0, 0.45)          # das andere Ende auf Wolffs Motorhaube
+put(fx, thump(85, 0.4, 0.8), LAND_R, 1.0, 0.45)
+put(fx, knistern(1.4, 70, 0.45), LAND_R, 1.0, 0.45)
+schrei_ein("850492_12", LAND_L + 0.02, -21, 0.2, ende=LAND_L + 1.3)              # Lara schreit auf
+# danach: beide Enden knistern und brummen weiter bis in die Endkarte
+_b = brummen(ENDK - LAND_L, 100.0, 1.0, 3, seed=8)
+put(bed, kurve(_b, LAND_L, [(LAND_L, -18), (LAND_L + 2.0, -28), (ENDK, -32)]), LAND_L, 1.0, -0.15)
+put(bed, knistern(ENDK - LAND_L, 18, 1.0) * 0.06, LAND_L, 1.0, 0.1)
+_rr = np.random.RandomState(9)
+tt = LAND_L + 1.2
+while tt < ENDK - 0.3:                               # einzelne Überschläge
+    put(fx, zapp(0.18 + 0.12 * _rr.rand(), 0.2), tt, 1.0, float(_rr.choice([-0.35, 0.45])))
+    tt += 0.9 + 1.8 * _rr.rand()
+# Wolff greift zum Türgriff
+setze("klinke", S("w06") + 0.3, 0.3, 0.4, hall=("auto", 0.08), ausrichten=True)
+
+# ================================================================ Handy: Regeln (Vibration), Anruf (Klingelton)
+for nr, tb in BUZZ.items():
     setze("vibration", tb, 0.75, 0.0, hall=None) or put(fx, buzz(), tb, 0.8)
     put(fx, ping(), tb + 0.3, 0.55)
+_kl = klingelton(D + 0.5 - ANRUF, 1.0)
+put(fx, _kl * 0.5, ANRUF, 1.0, 0.0)
+_vb = probe("vibration", peak_db=-6, fade=0.01)
+if _vb is not None:
+    tt = ANRUF
+    while tt < ENDK:
+        put(fx, _vb[:int(0.9 * SR)] * 0.5, tt, 1.0, 0.0)
+        tt += 1.6
 
 # ================================================================ Musik: Spannungsfläche, Schläge, Herzschlag
+R9 = "a03" if ZWEIG == "A" else "b04"
 drone = pad([55.0, 82.4, 110.0], D + 0.6, 1.0)[:n]
-lvl = (0.05 * mask(WEISS + 1.5, ENDK, 1.5) + 0.03 * mask(S("w11"), ENDK, 1.0) + 0.04 * mask(T_DRAUSSEN, ENDK, 0.5)
-       + 0.03 * mask(0.0, WEISS, 0.05))
+lvl = (0.035 * mask(0.0, WEISS, 0.05) + 0.03 * mask(WEISS + 1.0, HALT, 1.0) + 0.05 * mask(SACK, ENDK, 1.5))
 put(mus, drone * lvl, 0)
 high = pad([440.0, 466.2], D + 0.6, 1.0)[:n]
-put(mus, bp(high, 300, 3000) * (0.012 * mask(S("w01"), ZS["t"], 0.8) + 0.02 * mask(T_H2, ENDK, 1.0)), 0)
-for at, g, tail in ((T_SCHR, 1.0, 1.2), (T_RUMMS, 0.8, 1.0), (WEISS, 1.2, 2.5), (E("w01") + 0.05, 0.7, 2.2),
-                    (E("r4") + 0.03, 0.8, 2.2), (E("w06") + 0.03, 0.6, 2.0), (ZS["t"] + 0.02, 0.8, 2.0),
-                    (S("w11") + 0.05, 0.7, 2.0), (T_HB + 0.05, 0.9, 1.8), (T_ZUG1, 1.0, 2.5), (E("r7") + 0.03, 0.9, 2.4),
-                    (EV["stecken"] + 0.02, 0.8, 2.2), (T_H2, 0.9, 2.4), (E("r8") + 0.03, 0.8, 2.2)):
+put(mus, bp(high, 300, 3000) * (0.015 * mask(SACK + 1.0, RISS, 1.5) + 0.02 * mask(ANRUF, ENDK, 0.5)), 0)
+for at, g, tail in ((RISS_V, 0.9, 1.2), (LAND_V, 1.0, 1.2), (WEISS, 1.2, 2.5), (START_R, 0.7, 1.6),
+                    (VORBEI, 1.0, 2.2), (E(R9) + 0.03, 0.9, 2.4), (E("r10") + 0.03, 0.8, 2.2), (RISS, 1.1, 2.0),
+                    (LAND_L, 1.0, 2.4), (E("r11") + 0.03, 1.0, 2.6), (ANRUF, 0.9, 2.2)):
     put(mus, hit(g, tail), at)
-put(mus, riser(1.2, 0.3), T_HB - 1.2)
-heart(WEISS + 0.35, S("w01") - 0.2, 118, 84, 1.0)
-heart(T_HB + 0.4, S("r7"), 105, 96, 0.8)
-heart(T_DRAUSSEN, ENDK - 0.05, 96, 150, 1.0)
+heart(WEISS + 0.35, START_R - 0.05, 124, 112, 1.0)
+heart(VORBEI + 2.5, S("w01") - 0.1, 110, 92, 0.7)
+heart(S("w02"), RISS - 0.1, 84, 140, 1.0)
+heart(LAND_L + 1.5, S("w06") - 0.2, 126, 100, 0.7)
+heart(ANRUF + 0.4, ENDK - 0.05, 100, 140, 0.9)
 put(mus, riser(1.4, 0.35), ENDK - 1.4)
 
-# ---------------------------------------------------------------- Endkarte: harter Schnitt (Bild friert ein)
+# ---------------------------------------------------------------- Endkarte: harter Schnitt, das Handy klingelt weiter
 _cut = np.ones(n)
 _i = int(ENDK * SR)
 _cut[_i:] = 0.0
@@ -670,8 +750,10 @@ _cut[_i - int(0.006 * SR):_i] = np.linspace(1, 0, int(0.006 * SR))
 fx *= _cut[:, None]
 bed *= _cut[:, None]
 mus *= _cut[:, None]
-put(mus, hit(1.1, 3.5), ENDK)                       # unter der Endkarte: der Schlag und leise die Fläche
+put(mus, hit(1.1, 3.5), ENDK)
 put(mus, drone * 0.05 * mask(ENDK, D + 1, 0.4), 0)
+_i0 = int((ENDK - ANRUF) * SR)
+put(fx, _kl[_i0:] * 0.32, ENDK, 1.0, 0.0)           # unter der Entscheidung: RANGEHEN oder WEGDRÜCKEN?
 
 
 # ---------------------------------------------------------------- Mischen: Hintergrund mind. 12 dB unter der Stimme
@@ -730,8 +812,8 @@ if peak > 0.98:
 os.makedirs(BUILD, exist_ok=True)
 sf.write(os.path.join(BUILD, "mix.wav"), mix.astype(np.float32), SR)
 sf.write(os.path.join(BUILD, "voice.wav"), (voice * 0.95 * (0.98 / max(peak, 0.98))).astype(np.float32), SR)
-for nm, (a, b) in dict(haken=(0.0, 3.5), vision=(3.5, WEISS), schule=(WEISS, ZS["t"]), auto=(T_AUTO, T_HB),
-                       zug1=(T_ZUG1 - 1, T_ZUG1 + 2.5), draussen=(T_DRAUSSEN, ENDK)).items():
+for nm, (a, b) in dict(vision=(0.0, WEISS), zug=(START_R, HALT), draht=(HALT, RISS), riss=(RISS, RISS + 3.0),
+                       ende=(RISS + 3.0, ENDK)).items():
     i0, i1 = int(a * SR), int(b * SR)
     print(f"{nm:9} Stimme {rms_db(voice[i0:i1]):6.1f} dB  Rest {rms_db(back[i0:i1] * gain[i0:i1, None]):6.1f} dB"
           f"  Schreie {rms_db(schrei[i0:i1]):6.1f} dB")

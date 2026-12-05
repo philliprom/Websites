@@ -27,3 +27,9 @@
 {"id": "w02", "j": 1, "dur": 3.2, "f0": 346, "wer": 0.0, "hyp": "Der Draht! Genau das hab ich gesehen!", "sec": 30.4}
 {"id": "w03", "j": 1, "dur": 2.96, "f0": 430, "wer": 0.2, "hyp": "Emil! Lass die Schalke los!", "sec": 24.4}
 {"id": "w05", "j": 1, "dur": 2.88, "f0": 294, "wer": 0.25, "hyp": "Ah, Alter, das war knapp!", "sec": 21.6}
+{"id": "w06", "j": 1, "dur": 3.04, "f0": 435, "wer": 0.0, "hyp": "Kinder! Seid ihr verletzt?", "sec": 22.7}
+{"id": "w07", "j": 1, "dur": 4.08, "f0": 440, "wer": 0.0, "hyp": "Bleiben Sie im Auto! Der Draht liegt auf der Haube!", "sec": 30.9}
+{"id": "w08", "j": 1, "dur": 1.76, "f0": 355, "wer": 0.0, "hyp": "Finn, die Nummer ruft dich an!", "sec": 16.2}
+{"id": "v01", "j": 2, "dur": 2.24, "f0": 301, "wer": 0.67, "hyp": "Emil! Teatat!", "sec": 19.1}
+{"id": "v02", "j": 2, "dur": 3.36, "f0": 382, "wer": 0.0, "hyp": "Finn, hilf mir!", "sec": 26.8}
+{"id": "v03", "j": 2, "dur": 5.68, "f0": 294, "wer": 0.0, "hyp": "Emil! Nein!", "sec": 45.1}
