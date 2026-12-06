@@ -20,6 +20,12 @@ Keine Drogen: „high“ kommt nur vom Schlafmangel und den Energydrinks.
 
 Länge 65 s, 30 fps, 1080×1920, Lautheit −14 LUFS. Inhalte im sicheren Bereich (y 288–1248).
 
+**Prüfung (Endmix):** Whisper erkennt alle 18 Zeilen wortgleich; die 3 Abweichungen der Skill-Prüfung sind nur
+Schreibweisen von Zusammensetzungen (Neon-Weste/Neonweste, Drecks-Sekte/Dreckssekte, Drecks-Feuerball/Drecksfeuerball).
+Alle vier Refrains einzeln angehört: „Du bist so fucking high!“ (englisches „high“, mit Beat darunter).
+Lautheit −14,6 LUFS (ohne Musik −14,7), Spitze −1,5 dBFS. Kontaktbogen jede Sekunde geprüft; lange Wörter werden auf
+höchstens 840 px verkleinert (frei von den TikTok-Knöpfen rechts).
+
 ## Ablauf (Befehle)
 
 ```bash
