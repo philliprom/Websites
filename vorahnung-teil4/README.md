@@ -65,7 +65,7 @@ S=<ordner mit bl/, vx/, models/>
 ZEITLEISTE_FEST=1 S=$S bash ablauf.sh A B      # beide Zweige: Liste, Rendern (2 Prozesse), Ton, Schnitt, Prüfungen
 NUR_TON=1 S=$S bash ablauf.sh A               # nur Ton und Schnitt neu (Bilder liegen schon)
 ZWEIG=A $S/bl/bin/python render_shot.py alle build build/test_A test   # Testbilder (3 je Einstellung)
-python3 make_cover.py build/frames_A/f_XXXXX.jpg build/frames_A XXXXX  # Titelbild mit Lichtschein
+ZOOM=1.15 OBEN=60 KREIS="190,830,790,1290" python3 make_cover.py build/frames_A/f_00066.jpg build/frames_A 66  # Titelbild
 ```
 
 `ZEITLEISTE_FEST=1` nimmt die gespeicherten `build/timeline_A.json` und `build/timeline_B.json`. Ohne den Schalter läuft

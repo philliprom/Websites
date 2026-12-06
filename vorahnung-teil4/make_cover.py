@@ -5,7 +5,8 @@
 Mit Bilderordner und Bildnummer kommt der Lichtschein (glanz_*.json) wie im Video auf das Standbild.
 Teil 2: Bild 302 aus 00e_zeitlupe (die Vision: der Zug direkt hinter dem Auto), der Zug rot umkreist wie der Gurt in Teil 1.
 Teil 3: Standbild aus 00c_baum beim Aufschlag (der Draht schlägt neben Emils Händen auf den Baum), Aufschlag rot umkreist.
-Teil 4 (FINALE): Standbild aus der Vision nach dem Aufschlag (Funken kriechen über den Asphalt), Funken rot umkreist.
+Teil 4 (FINALE): Bild 66 aus 00b_boden (Vision nach dem Aufschlag: Funken kriechen über den Asphalt), Funken rot
+umkreist: ZOOM=1.15 OBEN=60 KREIS="190,830,790,1290".
 """
 import os
 import sys
