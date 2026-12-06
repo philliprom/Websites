@@ -5,6 +5,7 @@
 Mit Bilderordner und Bildnummer kommt der Lichtschein (glanz_*.json) wie im Video auf das Standbild.
 Teil 2: Bild 302 aus 00e_zeitlupe (die Vision: der Zug direkt hinter dem Auto), der Zug rot umkreist wie der Gurt in Teil 1.
 Teil 3: Standbild aus 00c_baum beim Aufschlag (der Draht schlägt neben Emils Händen auf den Baum), Aufschlag rot umkreist.
+Teil 4 (FINALE): Standbild aus der Vision nach dem Aufschlag (Funken kriechen über den Asphalt), Funken rot umkreist.
 """
 import os
 import sys
@@ -21,7 +22,7 @@ sys.path.insert(0, HERE)
 from story import PART  # noqa: E402
 import glanz as GL  # noqa: E402
 
-SCHLAGZEILE = [("LARA HAT ÜBERLEBT…", False), ("JETZT IST EMIL DRAN.", True)]
+SCHLAGZEILE = [("EMIL HAT ÜBERLEBT…", False), ("JETZT BIN ICH DRAN.", True)]
 ZOOM, OBEN = float(os.environ.get("ZOOM", "1.3")), int(os.environ.get("OBEN", "20"))   # Ausschnitt (Teil 2: 1,3 / 20)
 KREIS = tuple(int(v) for v in os.environ.get("KREIS", "205,795,800,1190").split(","))   # rote Markierung (Ellipse)
 
@@ -69,7 +70,8 @@ def main():
     # Teil
     f2 = font(46)
     yp = 380 + 150 * len(SCHLAGZEILE) + 20                  # direkt unter der Schlagzeile
-    d.rounded_rectangle((W / 2 - 110, yp, W / 2 + 110, yp + 76), 22, fill=(214, 40, 40))
+    bw = d.textlength(PART, font=f2) / 2 + 40                 # Pille wächst mit dem Text („TEIL 4 · FINALE“)
+    d.rounded_rectangle((W / 2 - bw, yp, W / 2 + bw, yp + 76), 22, fill=(214, 40, 40))
     d.text((W / 2 - d.textlength(PART, font=f2) / 2, yp + 6), PART, font=f2, fill=(255, 255, 255))
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     img.save(os.path.join(HERE, "out", "titelbild.png"))
