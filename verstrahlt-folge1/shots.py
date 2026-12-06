@@ -357,9 +357,11 @@ def s17(c):
     x = _lauf(t0, t1)
     c.pov.shake = 1.2
     c.pov.linear = True
+    # Kamera innerhalb der Pollerreihe (y −2,4), damit kein Poller durchs Bild wischt; Blick etwas unter die Füße,
+    # damit die Socken oberhalb der Wort-Untertitel (y 1000) liegen
     for k in range(8):
         t = c.t0 + k * 0.2
-        c.pov.at(t, (x(t) - 0.25, LAUF_Y - 0.85, 0.26), (x(t) + 0.15, LAUF_Y, 0.12), 0.2, lens=20)
+        c.pov.at(t, (x(t) - 0.3, LAUF_Y - 0.55, 0.2), (x(t) + 0.1, LAUF_Y, 0.0), 0.2, lens=18)
 
 
 @shot("18_headset", "strasse", lambda T: T.W("p08", 4))

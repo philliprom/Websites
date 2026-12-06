@@ -29,6 +29,8 @@ WEISS = (255, 255, 255)
 ROT = (255, 59, 48)
 DUNKEL = (20, 16, 26)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
+WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
+ZEIGER_Y = {"SOCKEN": 420}   # Zeiger-Schilder, die nicht auf y 610 sitzen sollen (Socken liegen bei y 520–800)
 KLEIN = {"du", "so", "ist", "die", "der", "den", "am", "es", "er", "in", "und", "da", "mit", "zu", "dir", "ein",
          "eine", "für", "das", "wie", "alle", "auf", "dein", "dich", "an", "was", "seit", "zum", "mal", "sind"}
 _F = {}
@@ -58,13 +60,18 @@ def mit_schatten(img, blur=7, dy=6, alpha=0.55):
     return out
 
 
-def text_bild(text, size, col, stroke=None, stroke_col=DUNKEL, pad=30):
-    f = font(size)
-    stroke = stroke if stroke is not None else max(6, size // 12)
+def text_bild(text, size, col, stroke=None, stroke_col=DUNKEL, pad=30, maxb=None):
+    """maxb: größte Textbreite in px; lange Wörter werden so lange verkleinert, bis sie passen."""
     d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
-    bb = d0.textbbox((0, 0), text, font=f, stroke_width=stroke)
+    while True:
+        f = font(size)
+        st = stroke if stroke is not None else max(6, size // 12)
+        bb = d0.textbbox((0, 0), text, font=f, stroke_width=st)
+        if maxb is None or bb[2] - bb[0] <= maxb or size <= 40:
+            break
+        size = max(40, min(size - 1, int(size * maxb / (bb[2] - bb[0]))))
     img = Image.new("RGBA", (bb[2] - bb[0] + 2 * pad, bb[3] - bb[1] + 2 * pad), (0, 0, 0, 0))
-    ImageDraw.Draw(img).text((pad - bb[0], pad - bb[1]), text, font=f, fill=col, stroke_width=stroke,
+    ImageDraw.Draw(img).text((pad - bb[0], pad - bb[1]), text, font=f, fill=col, stroke_width=st,
                              stroke_fill=stroke_col)
     return mit_schatten(img)
 
@@ -90,13 +97,13 @@ for l in TL["lines"]:
         key = norm(w).replace("hai", "high")
         high = rk is not None and i == rk + 4
         if high:
-            img = text_bild(anzeige(w), 176, GELB, stroke=13)
+            img = text_bild(anzeige(w), 176, GELB, stroke=13, maxb=WORT_MAX)
         elif key in gelb or key.strip("-") in gelb:
-            img = text_bild(anzeige(w), 128, GELB)
+            img = text_bild(anzeige(w), 128, GELB, maxb=WORT_MAX)
         elif key in KLEIN:
-            img = text_bild(anzeige(w), 88, WEISS)
+            img = text_bild(anzeige(w), 88, WEISS, maxb=WORT_MAX)
         else:
-            img = text_bild(anzeige(w), 118, WEISS)
+            img = text_bild(anzeige(w), 118, WEISS, maxb=WORT_MAX)
         WORTE.append(dict(t0=t0 - 0.03, t1=t1, img=img, high=high))
 WORTE.sort(key=lambda x: x["t0"])
 for cur, nxt in zip(WORTE, WORTE[1:]):
@@ -189,6 +196,7 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
         img = img.rotate(winkel, resample=Image.BICUBIC, expand=True)
     dx = {"gross": 0, "zeiger": 0, "kalender": 250 * _seite, "uhr": 0}.get(art, 170 * _seite)
     y = {"gross": 560, "zeiger": 610, "kalender": 520, "uhr": 640}.get(art, 600)
+    y = ZEIGER_Y.get(text, y) if art == "zeiger" else y
     SCHILDER.append(dict(t0=e["t"], t1=e["t"] + (99.0 if art == "gross" else 1.15), img=img, x=(W - img.width) // 2 + dx,
                          y=y - img.height // 2, art=art, folge="sonne" if text == "FEUERBALL" else None))
 for cur, nxt in zip(SCHILDER, SCHILDER[1:]):     # nicht zwei Schilder übereinander
