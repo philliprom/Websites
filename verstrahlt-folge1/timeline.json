@@ -1,0 +1,1636 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.15,
+   "end": 3.598,
+   "dur": 3.448,
+   "sub": "Du bist so fucking high. Drei Tage durchgezockt, null Schlaf.",
+   "gelb": [
+    "fucking",
+    "high",
+    "Drei",
+    "Tage",
+    "null"
+   ],
+   "schilder": [
+    [
+     5,
+     "72 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high."
+    ],
+    [
+     1.724,
+     2.069,
+     "Drei"
+    ],
+    [
+     2.069,
+     2.414,
+     "Tage"
+    ],
+    [
+     2.414,
+     2.759,
+     "durchgezockt,"
+    ],
+    [
+     2.759,
+     3.103,
+     "null"
+    ],
+    [
+     3.103,
+     3.448,
+     "Schlaf."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 3.698,
+   "end": 8.181,
+   "dur": 4.483,
+   "sub": "Dein Energy ist leer. Dein scheiß Kühlschrank ist leer. Dein Kopf ist leer.",
+   "gelb": [
+    "leer",
+    "scheiß"
+   ],
+   "schilder": [
+    [
+     3,
+     "LEER.",
+     "klein"
+    ],
+    [
+     8,
+     "LEER.",
+     "klein"
+    ],
+    [
+     12,
+     "LEER.",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Dein"
+    ],
+    [
+     0.345,
+     0.69,
+     "Energy"
+    ],
+    [
+     0.69,
+     1.034,
+     "ist"
+    ],
+    [
+     1.034,
+     1.379,
+     "leer."
+    ],
+    [
+     1.379,
+     1.724,
+     "Dein"
+    ],
+    [
+     1.724,
+     2.069,
+     "scheiß"
+    ],
+    [
+     2.069,
+     2.414,
+     "Kühlschrank"
+    ],
+    [
+     2.414,
+     2.759,
+     "ist"
+    ],
+    [
+     2.759,
+     3.103,
+     "leer."
+    ],
+    [
+     3.103,
+     3.448,
+     "Dein"
+    ],
+    [
+     3.448,
+     3.793,
+     "Kopf"
+    ],
+    [
+     3.793,
+     4.138,
+     "ist"
+    ],
+    [
+     4.138,
+     4.483,
+     "leer."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 8.281,
+   "end": 11.384,
+   "dur": 3.103,
+   "sub": "Du musst raus. Zum ersten Mal seit fucking Montag.",
+   "gelb": [
+    "raus",
+    "fucking",
+    "Montag"
+   ],
+   "schilder": [
+    [
+     8,
+     "MO",
+     "kalender"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "musst"
+    ],
+    [
+     0.69,
+     1.034,
+     "raus."
+    ],
+    [
+     1.034,
+     1.379,
+     "Zum"
+    ],
+    [
+     1.379,
+     1.724,
+     "ersten"
+    ],
+    [
+     1.724,
+     2.069,
+     "Mal"
+    ],
+    [
+     2.069,
+     2.414,
+     "seit"
+    ],
+    [
+     2.414,
+     2.759,
+     "fucking"
+    ],
+    [
+     2.759,
+     3.103,
+     "Montag."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 11.484,
+   "end": 16.657,
+   "dur": 5.172,
+   "sub": "Du machst die Haustür auf, und da hängt er: ein riesiger, gelber Feuerball am Himmel.",
+   "gelb": [
+    "Haustür",
+    "riesiger",
+    "gelber",
+    "Feuerball"
+   ],
+   "schilder": [
+    [
+     4,
+     "KNARZ",
+     "geraeusch"
+    ],
+    [
+     12,
+     "FEUERBALL",
+     "zeiger"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "machst"
+    ],
+    [
+     0.69,
+     1.034,
+     "die"
+    ],
+    [
+     1.034,
+     1.379,
+     "Haustür"
+    ],
+    [
+     1.379,
+     1.724,
+     "auf,"
+    ],
+    [
+     1.724,
+     2.069,
+     "und"
+    ],
+    [
+     2.069,
+     2.414,
+     "da"
+    ],
+    [
+     2.414,
+     2.759,
+     "hängt"
+    ],
+    [
+     2.759,
+     3.103,
+     "er:"
+    ],
+    [
+     3.103,
+     3.448,
+     "ein"
+    ],
+    [
+     3.448,
+     3.793,
+     "riesiger,"
+    ],
+    [
+     3.793,
+     4.138,
+     "gelber"
+    ],
+    [
+     4.138,
+     4.483,
+     "Feuerball"
+    ],
+    [
+     4.483,
+     4.828,
+     "am"
+    ],
+    [
+     4.828,
+     5.172,
+     "Himmel."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 16.757,
+   "end": 21.929,
+   "dur": 5.172,
+   "sub": "Er brennt dir die fucking Augen raus. Atomunfall. Hundert Prozent. Du bist so fucking high.",
+   "gelb": [
+    "fucking",
+    "Augen",
+    "Atomunfall",
+    "Hundert",
+    "high"
+   ],
+   "schilder": [
+    [
+     5,
+     "TSSS!",
+     "geraeusch"
+    ],
+    [
+     8,
+     "100 %",
+     "klein"
+    ]
+   ],
+   "refrain": 10,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Er"
+    ],
+    [
+     0.345,
+     0.69,
+     "brennt"
+    ],
+    [
+     0.69,
+     1.034,
+     "dir"
+    ],
+    [
+     1.034,
+     1.379,
+     "die"
+    ],
+    [
+     1.379,
+     1.724,
+     "fucking"
+    ],
+    [
+     1.724,
+     2.069,
+     "Augen"
+    ],
+    [
+     2.069,
+     2.414,
+     "raus."
+    ],
+    [
+     2.414,
+     2.759,
+     "Atomunfall."
+    ],
+    [
+     2.759,
+     3.103,
+     "Hundert"
+    ],
+    [
+     3.103,
+     3.448,
+     "Prozent."
+    ],
+    [
+     3.448,
+     3.793,
+     "Du"
+    ],
+    [
+     3.793,
+     4.138,
+     "bist"
+    ],
+    [
+     4.138,
+     4.483,
+     "so"
+    ],
+    [
+     4.483,
+     4.828,
+     "fucking"
+    ],
+    [
+     4.828,
+     5.172,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 22.029,
+   "end": 28.236,
+   "dur": 6.207,
+   "sub": "Und dann die Kackvögel. Hunderte. Die schreien alle gleichzeitig. Das ist kein Gesang, das ist ein scheiß Angriff.",
+   "gelb": [
+    "Kackvögel",
+    "Hunderte",
+    "schreien",
+    "scheiß",
+    "Angriff"
+   ],
+   "schilder": [
+    [
+     4,
+     "PIEP!",
+     "geraeusch"
+    ],
+    [
+     6,
+     "KRÄÄH!",
+     "geraeusch"
+    ],
+    [
+     8,
+     "PIEP!",
+     "geraeusch"
+    ],
+    [
+     17,
+     "ANGRIFF!",
+     "rot"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Und"
+    ],
+    [
+     0.345,
+     0.69,
+     "dann"
+    ],
+    [
+     0.69,
+     1.034,
+     "die"
+    ],
+    [
+     1.034,
+     1.379,
+     "Kackvögel."
+    ],
+    [
+     1.379,
+     1.724,
+     "Hunderte."
+    ],
+    [
+     1.724,
+     2.069,
+     "Die"
+    ],
+    [
+     2.069,
+     2.414,
+     "schreien"
+    ],
+    [
+     2.414,
+     2.759,
+     "alle"
+    ],
+    [
+     2.759,
+     3.103,
+     "gleichzeitig."
+    ],
+    [
+     3.103,
+     3.448,
+     "Das"
+    ],
+    [
+     3.448,
+     3.793,
+     "ist"
+    ],
+    [
+     3.793,
+     4.138,
+     "kein"
+    ],
+    [
+     4.138,
+     4.483,
+     "Gesang,"
+    ],
+    [
+     4.483,
+     4.828,
+     "das"
+    ],
+    [
+     4.828,
+     5.172,
+     "ist"
+    ],
+    [
+     5.172,
+     5.517,
+     "ein"
+    ],
+    [
+     5.517,
+     5.862,
+     "scheiß"
+    ],
+    [
+     5.862,
+     6.207,
+     "Angriff."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 28.336,
+   "end": 34.198,
+   "dur": 5.862,
+   "sub": "Ein Typ in Neonweste kommt auf dich zu. Und er lächelt. Niemand lächelt in der Apokalypse. Niemand.",
+   "gelb": [
+    "Neonweste",
+    "lächelt",
+    "Niemand",
+    "Apokalypse"
+   ],
+   "schilder": [
+    [
+     3,
+     "NEONWESTE",
+     "zeiger"
+    ],
+    [
+     10,
+     ":)",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Ein"
+    ],
+    [
+     0.345,
+     0.69,
+     "Typ"
+    ],
+    [
+     0.69,
+     1.034,
+     "in"
+    ],
+    [
+     1.034,
+     1.379,
+     "Neonweste"
+    ],
+    [
+     1.379,
+     1.724,
+     "kommt"
+    ],
+    [
+     1.724,
+     2.069,
+     "auf"
+    ],
+    [
+     2.069,
+     2.414,
+     "dich"
+    ],
+    [
+     2.414,
+     2.759,
+     "zu."
+    ],
+    [
+     2.759,
+     3.103,
+     "Und"
+    ],
+    [
+     3.103,
+     3.448,
+     "er"
+    ],
+    [
+     3.448,
+     3.793,
+     "lächelt."
+    ],
+    [
+     3.793,
+     4.138,
+     "Niemand"
+    ],
+    [
+     4.138,
+     4.483,
+     "lächelt"
+    ],
+    [
+     4.483,
+     4.828,
+     "in"
+    ],
+    [
+     4.828,
+     5.172,
+     "der"
+    ],
+    [
+     5.172,
+     5.517,
+     "Apokalypse."
+    ],
+    [
+     5.517,
+     5.862,
+     "Niemand."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 34.298,
+   "end": 38.091,
+   "dur": 3.793,
+   "sub": "Du rennst. In Socken. Mit Headset. Du bist so fucking high.",
+   "gelb": [
+    "rennst",
+    "Socken",
+    "Headset",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     3,
+     "SOCKEN",
+     "zeiger"
+    ],
+    [
+     5,
+     "HEADSET",
+     "zeiger"
+    ]
+   ],
+   "refrain": 6,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "rennst."
+    ],
+    [
+     0.69,
+     1.034,
+     "In"
+    ],
+    [
+     1.034,
+     1.379,
+     "Socken."
+    ],
+    [
+     1.379,
+     1.724,
+     "Mit"
+    ],
+    [
+     1.724,
+     2.069,
+     "Headset."
+    ],
+    [
+     2.069,
+     2.414,
+     "Du"
+    ],
+    [
+     2.414,
+     2.759,
+     "bist"
+    ],
+    [
+     2.759,
+     3.103,
+     "so"
+    ],
+    [
+     3.103,
+     3.448,
+     "fucking"
+    ],
+    [
+     3.448,
+     3.793,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 38.191,
+   "end": 43.019,
+   "dur": 4.828,
+   "sub": "Du rettest dich in den Kiosk. Drinnen sind alle gut drauf, wie eine Drecks-Sekte.",
+   "gelb": [
+    "Kiosk",
+    "gut",
+    "drauf",
+    "Drecks-Sekte"
+   ],
+   "schilder": [
+    [
+     6,
+     "KLING!",
+     "geraeusch"
+    ],
+    [
+     13,
+     "SEKTE?!",
+     "rot"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "rettest"
+    ],
+    [
+     0.69,
+     1.034,
+     "dich"
+    ],
+    [
+     1.034,
+     1.379,
+     "in"
+    ],
+    [
+     1.379,
+     1.724,
+     "den"
+    ],
+    [
+     1.724,
+     2.069,
+     "Kiosk."
+    ],
+    [
+     2.069,
+     2.414,
+     "Drinnen"
+    ],
+    [
+     2.414,
+     2.759,
+     "sind"
+    ],
+    [
+     2.759,
+     3.103,
+     "alle"
+    ],
+    [
+     3.103,
+     3.448,
+     "gut"
+    ],
+    [
+     3.448,
+     3.793,
+     "drauf,"
+    ],
+    [
+     3.793,
+     4.138,
+     "wie"
+    ],
+    [
+     4.138,
+     4.483,
+     "eine"
+    ],
+    [
+     4.483,
+     4.828,
+     "Drecks-Sekte."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 43.119,
+   "end": 45.188,
+   "dur": 2.069,
+   "sub": "Der Typ an der Kasse sagt:",
+   "gelb": [
+    "Kasse"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Der"
+    ],
+    [
+     0.345,
+     0.69,
+     "Typ"
+    ],
+    [
+     0.69,
+     1.034,
+     "an"
+    ],
+    [
+     1.034,
+     1.379,
+     "der"
+    ],
+    [
+     1.379,
+     1.724,
+     "Kasse"
+    ],
+    [
+     1.724,
+     2.069,
+     "sagt:"
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "kassierer",
+   "kind": "zeile",
+   "start": 45.408,
+   "end": 46.108,
+   "dur": 0.7,
+   "sub": "Guten Morgen!",
+   "gelb": [
+    "Morgen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "words": [
+    [
+     0.0,
+     0.35,
+     "Guten"
+    ],
+    [
+     0.35,
+     0.7,
+     "Morgen!"
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 46.228,
+   "end": 48.642,
+   "dur": 2.414,
+   "sub": "Morgen? MORGEN?! Du bist so fucking high.",
+   "gelb": [
+    "Morgen",
+    "MORGEN",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 2,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Morgen?"
+    ],
+    [
+     0.345,
+     0.69,
+     "MORGEN?!"
+    ],
+    [
+     0.69,
+     1.034,
+     "Du"
+    ],
+    [
+     1.034,
+     1.379,
+     "bist"
+    ],
+    [
+     1.379,
+     1.724,
+     "so"
+    ],
+    [
+     1.724,
+     2.069,
+     "fucking"
+    ],
+    [
+     2.069,
+     2.414,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 48.742,
+   "end": 51.156,
+   "dur": 2.414,
+   "sub": "Du kaufst zwölf Energy. Für den Bunker.",
+   "gelb": [
+    "zwölf",
+    "Bunker"
+   ],
+   "schilder": [
+    [
+     2,
+     "12×",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "kaufst"
+    ],
+    [
+     0.69,
+     1.034,
+     "zwölf"
+    ],
+    [
+     1.034,
+     1.379,
+     "Energy."
+    ],
+    [
+     1.379,
+     1.724,
+     "Für"
+    ],
+    [
+     1.724,
+     2.069,
+     "den"
+    ],
+    [
+     2.069,
+     2.414,
+     "Bunker."
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 51.256,
+   "end": 54.014,
+   "dur": 2.759,
+   "sub": "Draußen ist der Drecks-Feuerball höher. Er verfolgt dich.",
+   "gelb": [
+    "Drecks-Feuerball",
+    "höher",
+    "verfolgt"
+   ],
+   "schilder": [
+    [
+     4,
+     "HÖHER?!",
+     "rot"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Draußen"
+    ],
+    [
+     0.345,
+     0.69,
+     "ist"
+    ],
+    [
+     0.69,
+     1.034,
+     "der"
+    ],
+    [
+     1.034,
+     1.379,
+     "Drecks-Feuerball"
+    ],
+    [
+     1.379,
+     1.724,
+     "höher."
+    ],
+    [
+     1.724,
+     2.069,
+     "Er"
+    ],
+    [
+     2.069,
+     2.414,
+     "verfolgt"
+    ],
+    [
+     2.414,
+     2.759,
+     "dich."
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 54.114,
+   "end": 59.631,
+   "dur": 5.517,
+   "sub": "Du rufst Mama an und flüsterst: Mama, am Himmel ist was Gelbes. Es geht nicht weg.",
+   "gelb": [
+    "Mama",
+    "flüsterst",
+    "Gelbes",
+    "nicht",
+    "weg"
+   ],
+   "schilder": [
+    [
+     2,
+     "MAMA",
+     "handy"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "rufst"
+    ],
+    [
+     0.69,
+     1.034,
+     "Mama"
+    ],
+    [
+     1.034,
+     1.379,
+     "an"
+    ],
+    [
+     1.379,
+     1.724,
+     "und"
+    ],
+    [
+     1.724,
+     2.069,
+     "flüsterst:"
+    ],
+    [
+     2.069,
+     2.414,
+     "Mama,"
+    ],
+    [
+     2.414,
+     2.759,
+     "am"
+    ],
+    [
+     2.759,
+     3.103,
+     "Himmel"
+    ],
+    [
+     3.103,
+     3.448,
+     "ist"
+    ],
+    [
+     3.448,
+     3.793,
+     "was"
+    ],
+    [
+     3.793,
+     4.138,
+     "Gelbes."
+    ],
+    [
+     4.138,
+     4.483,
+     "Es"
+    ],
+    [
+     4.483,
+     4.828,
+     "geht"
+    ],
+    [
+     4.828,
+     5.172,
+     "nicht"
+    ],
+    [
+     5.172,
+     5.517,
+     "weg."
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 59.781,
+   "end": 62.195,
+   "dur": 2.414,
+   "sub": "Mama ist still. Drei fucking Sekunden lang.",
+   "gelb": [
+    "still",
+    "fucking",
+    "Sekunden"
+   ],
+   "schilder": [
+    [
+     3,
+     "…",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Mama"
+    ],
+    [
+     0.345,
+     0.69,
+     "ist"
+    ],
+    [
+     0.69,
+     1.034,
+     "still."
+    ],
+    [
+     1.034,
+     1.379,
+     "Drei"
+    ],
+    [
+     1.379,
+     1.724,
+     "fucking"
+    ],
+    [
+     1.724,
+     2.069,
+     "Sekunden"
+    ],
+    [
+     2.069,
+     2.414,
+     "lang."
+    ]
+   ]
+  },
+  {
+   "id": "m01",
+   "who": "mama",
+   "kind": "zeile",
+   "start": 63.545,
+   "end": 65.269,
+   "dur": 1.724,
+   "sub": "Schatz… das ist die Sonne.",
+   "gelb": [
+    "Sonne"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Schatz…"
+    ],
+    [
+     0.345,
+     0.69,
+     "das"
+    ],
+    [
+     0.69,
+     1.034,
+     "ist"
+    ],
+    [
+     1.034,
+     1.379,
+     "die"
+    ],
+    [
+     1.379,
+     1.724,
+     "Sonne."
+    ]
+   ]
+  },
+  {
+   "id": "p16",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 65.819,
+   "end": 68.578,
+   "dur": 2.759,
+   "sub": "Du gehst wieder rein. Rollladen runter. Tag vier.",
+   "gelb": [
+    "Rollladen",
+    "runter",
+    "Tag",
+    "vier"
+   ],
+   "schilder": [
+    [
+     5,
+     "RATTATATA",
+     "geraeusch"
+    ],
+    [
+     6,
+     "TAG 4",
+     "gross"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "gehst"
+    ],
+    [
+     0.69,
+     1.034,
+     "wieder"
+    ],
+    [
+     1.034,
+     1.379,
+     "rein."
+    ],
+    [
+     1.379,
+     1.724,
+     "Rollladen"
+    ],
+    [
+     1.724,
+     2.069,
+     "runter."
+    ],
+    [
+     2.069,
+     2.414,
+     "Tag"
+    ],
+    [
+     2.414,
+     2.759,
+     "vier."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.15,
+   "high": 1.529,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.874,
+   "text": "72 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 4.732,
+   "text": "LEER.",
+   "art": "klein",
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 6.457,
+   "text": "LEER.",
+   "art": "klein",
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 7.836,
+   "text": "LEER.",
+   "art": "klein",
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 11.04,
+   "text": "MO",
+   "art": "kalender",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 12.863,
+   "text": "KNARZ",
+   "art": "geraeusch",
+   "id": "p04"
+  },
+  {
+   "kind": "schild",
+   "t": 15.622,
+   "text": "FEUERBALL",
+   "art": "zeiger",
+   "id": "p04"
+  },
+  {
+   "kind": "refrain",
+   "t": 20.205,
+   "high": 21.585,
+   "id": "p05"
+  },
+  {
+   "kind": "schild",
+   "t": 18.481,
+   "text": "TSSS!",
+   "art": "geraeusch",
+   "id": "p05"
+  },
+  {
+   "kind": "schild",
+   "t": 19.516,
+   "text": "100 %",
+   "art": "klein",
+   "id": "p05"
+  },
+  {
+   "kind": "schild",
+   "t": 23.408,
+   "text": "PIEP!",
+   "art": "geraeusch",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 24.098,
+   "text": "KRÄÄH!",
+   "art": "geraeusch",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 24.788,
+   "text": "PIEP!",
+   "art": "geraeusch",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 27.891,
+   "text": "ANGRIFF!",
+   "art": "rot",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 29.37,
+   "text": "NEONWESTE",
+   "art": "zeiger",
+   "id": "p07"
+  },
+  {
+   "kind": "schild",
+   "t": 31.784,
+   "text": ":)",
+   "art": "klein",
+   "id": "p07"
+  },
+  {
+   "kind": "refrain",
+   "t": 36.367,
+   "high": 37.746,
+   "id": "p08"
+  },
+  {
+   "kind": "schild",
+   "t": 35.332,
+   "text": "SOCKEN",
+   "art": "zeiger",
+   "id": "p08"
+  },
+  {
+   "kind": "schild",
+   "t": 36.022,
+   "text": "HEADSET",
+   "art": "zeiger",
+   "id": "p08"
+  },
+  {
+   "kind": "schild",
+   "t": 40.26,
+   "text": "KLING!",
+   "art": "geraeusch",
+   "id": "p09"
+  },
+  {
+   "kind": "schild",
+   "t": 42.674,
+   "text": "SEKTE?!",
+   "art": "rot",
+   "id": "p09"
+  },
+  {
+   "kind": "refrain",
+   "t": 46.918,
+   "high": 48.297,
+   "id": "p11"
+  },
+  {
+   "kind": "schild",
+   "t": 49.432,
+   "text": "12×",
+   "art": "klein",
+   "id": "p12"
+  },
+  {
+   "kind": "schild",
+   "t": 52.635,
+   "text": "HÖHER?!",
+   "art": "rot",
+   "id": "p13"
+  },
+  {
+   "kind": "schild",
+   "t": 54.804,
+   "text": "MAMA",
+   "art": "handy",
+   "id": "p14"
+  },
+  {
+   "kind": "schild",
+   "t": 60.815,
+   "text": "…",
+   "art": "klein",
+   "id": "p15"
+  },
+  {
+   "kind": "schild",
+   "t": 67.543,
+   "text": "RATTATATA",
+   "art": "geraeusch",
+   "id": "p16"
+  },
+  {
+   "kind": "schild",
+   "t": 67.888,
+   "text": "TAG 4",
+   "art": "gross",
+   "id": "p16"
+  }
+ ],
+ "total": 69.878,
+ "sr": 24000,
+ "vorlaeufig": true
+}

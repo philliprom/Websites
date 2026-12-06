@@ -1,0 +1,180 @@
+"""Set „zimmer“: dunkles Gamer-Zimmer. Zwei Monitore (Spiel, Chat), Dosen überall, Pizzakarton, Bett, Mini-Kühlschrank
+(leer, Tür beweglich), Fenster mit Rollladen (beweglich), Kalender, Poster, Neon-Leiste.
+
+Koordinaten: Raum x −2,1…2,1, y −2…2, Höhe 2,6. Schreibtisch an der Nordwand (+Y), der Gamer sitzt davor mit Blick +Y.
+"""
+import math
+import os
+
+import toon as T
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+A = os.path.join(HERE, "assets")
+
+W, D, H = 4.2, 4.0, 2.6
+SITZ = (0.0, 0.92, 0.0)            # Wurzel des sitzenden Gamers (rot 180: Blick zum Schreibtisch)
+MONI = [(-0.36, 1.80, 12.0), (0.36, 1.80, -12.0)]   # (x, y, Drehung) der Monitore
+KUEHL = (1.80, 1.15)               # Mitte des Kühlschranks (an der Ostwand, Tür zeigt nach −X)
+KUEHL_TUER = (1.545, 0.90)         # Scharnier vorn links
+KUEHL_H = 1.70                     # hoher Kühlschrank (Kamera passt aufs oberste Fach)
+KUEHL_FAECHER = (0.44, 0.86, 1.26)
+FENSTER = (-2.1, 0.45, 1.55)       # Mitte der Fensteröffnung in der Westwand (Breite 1,2, Höhe 1,3)
+F_B, F_H, F_U = 1.2, 1.3, 0.9      # Fensterbreite, -höhe, Brüstung
+ROLL_AUF = 1.32                    # Rollladen-Versatz in z: 0 = ganz unten (zu); +1,32 = ganz oben (offen)
+ROLL_START = 0.2                   # Anfang: fast zu, unten ein heller Streifen
+TUER = (1.25, -2.0)
+
+
+def _dosen(rnd_seed=5):
+    """Leere Energydosen auf Tisch und Boden (eigene Fantasiemarke: neongrün mit weißem Band)."""
+    import random
+    rnd = random.Random(rnd_seed)
+    gruen = T.mat("Dose_gruen", "#4fe04a")
+    band = T.mat("Dose_band", "#f4f4f0")
+    deckel = T.mat("Dose_deckel", "#b9bec6")
+    plaetze = []
+    for k in range(9):    # auf dem Tisch (stehend)
+        plaetze.append(((-0.85 + 0.21 * k + rnd.uniform(-0.05, 0.05), 1.42 + rnd.uniform(-0.12, 0.2), 0.83), 0, 0))
+    for k in range(16):   # auf dem Boden (liegend, verstreut)
+        x = rnd.uniform(-1.7, 1.3)
+        y = rnd.uniform(-1.6, 1.1)
+        if abs(x - SITZ[0]) < 0.45 and abs(y - SITZ[1]) < 0.55:
+            continue
+        plaetze.append(((x, y, 0.035), 90, rnd.uniform(0, 180)))
+    for k, (p, kipp, dreh) in enumerate(plaetze):
+        piv = T.empty(f"dose_{k}", p)
+        piv.rotation_euler = (math.radians(kipp), 0, math.radians(dreh))
+        T.cylinder(f"dose_{k}_koerper", 0.033, 0.122, gruen, parent=piv, line=0.004, segs=14)
+        T.cylinder(f"dose_{k}_band", 0.0335, 0.03, band, loc=(0, 0, 0.012), parent=piv, line=0, segs=14)
+        T.cylinder(f"dose_{k}_deckel", 0.028, 0.01, deckel, loc=(0, 0, 0.064), parent=piv, line=0.003, segs=14)
+
+
+def bauen():
+    wand = T.mat("Z_wand", "#2e2a48")
+    boden = T.mat("Z_boden", "#3d302c")
+    decke = T.mat("Z_decke", "#211f32")
+    T.box("z_boden", (W + 0.4, D + 0.4, 0.1), boden, loc=(0, 0, -0.05), line=0)
+    T.box("z_teppich", (1.9, 1.5, 0.012), T.mat("Z_teppich", "#45305e"), loc=(-0.2, 0.2, 0.006), line=0)
+    T.box("z_decke", (W + 0.4, D + 0.4, 0.1), decke, loc=(0, 0, H + 0.05), line=0)
+    T.box("z_wand_n", (W, 0.1, H), wand, loc=(0, D / 2 + 0.05, H / 2), line=0)
+    T.box("z_wand_s", (W, 0.1, H), wand, loc=(0, -D / 2 - 0.05, H / 2), line=0)
+    T.box("z_wand_o", (0.1, D, H), wand, loc=(W / 2 + 0.05, 0, H / 2), line=0)
+    # Westwand mit Fensteröffnung
+    fx, fy, fz = FENSTER
+    y0, y1 = fy - F_B / 2, fy + F_B / 2
+    z0, z1 = F_U, F_U + F_H
+    xw = -W / 2 - 0.05
+    T.box("z_wand_w_unten", (0.1, D, z0), wand, loc=(xw, 0, z0 / 2), line=0)
+    T.box("z_wand_w_oben", (0.1, D, H - z1), wand, loc=(xw, 0, (H + z1) / 2), line=0)
+    T.box("z_wand_w_links", (0.1, y0 + D / 2, F_H), wand, loc=(xw, (y0 - D / 2) / 2, (z0 + z1) / 2), line=0)
+    T.box("z_wand_w_rechts", (0.1, D / 2 - y1, F_H), wand, loc=(xw, (y1 + D / 2) / 2, (z0 + z1) / 2), line=0)
+    rahmen = T.mat("Z_rahmen", "#e9e6df")
+    for nm, sz, lc in (("u", (0.12, F_B + 0.1, 0.06), (xw + 0.03, fy, z0)), ("o", (0.12, F_B + 0.1, 0.06), (xw + 0.03, fy, z1)),
+                       ("l", (0.12, 0.06, F_H), (xw + 0.03, y0, (z0 + z1) / 2)),
+                       ("r", (0.12, 0.06, F_H), (xw + 0.03, y1, (z0 + z1) / 2))):
+        T.box(f"z_fensterrahmen_{nm}", sz, rahmen, loc=lc, line=0.006)
+    T.box("z_fensterbank", (0.22, F_B + 0.2, 0.04), rahmen, loc=(xw + 0.12, fy, z0 - 0.02), line=0.006)
+    T.plane("z_draussen", (3.0, 2.6), T.mat("Z_draussen", "#fff0b0"), loc=(-W / 2 - 0.5, fy, 1.5), rot=(90, 0, 90))
+    # Schreibtisch, Monitore, Tastatur, Maus
+    holz = T.mat("Z_tisch", "#1d1c22")
+    T.box("z_tischplatte", (1.95, 0.72, 0.05), holz, loc=(0, 1.62, 0.745), line=0.008, bevel=0.01)
+    for sx in (-1, 1):
+        T.box(f"z_tischbein_{sx}", (0.05, 0.6, 0.72), holz, loc=(sx * 0.92, 1.62, 0.36), line=0.006)
+    rgb = T.mat("Z_rgb", "#39f08a")
+    T.box("z_tastatur", (0.46, 0.15, 0.025), T.mat("Z_tastatur", "#26262e"), loc=(0, 1.40, 0.785), line=0.004,
+          bevel=0.004)
+    T.box("z_tastatur_rgb", (0.46, 0.012, 0.012), rgb, loc=(0, 1.322, 0.785), line=0)
+    T.ellipsoid("z_maus", (0.06, 0.1, 0.035), T.mat("Z_maus", "#26262e"), loc=(0.36, 1.40, 0.785), line=0.004)
+    T.box("z_mauspad", (0.3, 0.26, 0.006), T.mat("Z_mauspad", "#5b3aa8"), loc=(0.36, 1.42, 0.772), line=0)
+    gehaeuse = T.mat("Z_monitor", "#121216")
+    for k, (x, y, rz) in enumerate(MONI):
+        piv = T.empty(f"z_monitor_{k}", (x, y, 1.13))
+        piv.rotation_euler[2] = math.radians(rz)
+        T.box(f"z_monitor_{k}_rahmen", (0.64, 0.035, 0.40), gehaeuse, parent=piv, line=0.006, bevel=0.006)
+        tex = os.path.join(A, "bildschirm_spiel.png" if k == 1 else "bildschirm_chat.png")
+        T.plane(f"z_monitor_{k}_bild", (0.6, 0.355), T.mat(f"Z_bild_{k}", "#7fd8ff", tex=tex), loc=(0, -0.019, 0),
+                parent=piv)
+        T.box(f"z_monitor_{k}_fuss", (0.06, 0.05, 0.26), gehaeuse, loc=(0, 0.04, -0.27), parent=piv, line=0.005)
+        T.box(f"z_monitor_{k}_platte", (0.24, 0.18, 0.015), gehaeuse, loc=(0, 0.02, -0.375), parent=piv, line=0.005)
+    # PC-Turm mit Leuchtstreifen
+    T.box("z_pc", (0.22, 0.48, 0.48), T.mat("Z_pc", "#18181e"), loc=(0.78, 1.66, 0.24), line=0.006, bevel=0.008)
+    T.box("z_pc_rgb", (0.012, 0.4, 0.012), T.mat("Z_pc_rgb", "#c04dff"), loc=(0.665, 1.66, 0.42), line=0)
+    # Gamingstuhl (Sitz unter den Oberschenkeln, Lehne hinter dem Rücken)
+    lila, schwarz = T.mat("Z_stuhl_lila", "#6b3fd0"), T.mat("Z_stuhl", "#1a1a20")
+    sx_, sy_ = SITZ[0], SITZ[1]
+    T.box("z_sitz", (0.54, 0.52, 0.1), schwarz, loc=(sx_, sy_ + 0.12, 0.42), line=0.007, bevel=0.03)
+    T.box("z_lehne", (0.56, 0.12, 0.9), schwarz, loc=(sx_, sy_ - 0.24, 0.98), line=0.007, bevel=0.04)
+    T.box("z_lehne_streifen", (0.12, 0.13, 0.86), lila, loc=(sx_, sy_ - 0.24, 0.98), line=0)
+    T.box("z_kopfteil", (0.42, 0.13, 0.16), lila, loc=(sx_, sy_ - 0.25, 1.38), line=0.006, bevel=0.03)
+    T.cylinder("z_stuhlsaeule", 0.035, 0.3, schwarz, loc=(sx_, sy_ + 0.1, 0.22), line=0.005)
+    for k in range(5):
+        a = 2 * math.pi * k / 5
+        o = T.box(f"z_stuhlfuss_{k}", (0.32, 0.05, 0.04), schwarz, loc=(sx_ + 0.15 * math.cos(a), sy_ + 0.1 + 0.15 * math.sin(a),
+                                                                       0.06), line=0.004)
+        o.rotation_euler[2] = a
+    # Bett (hinten links), zerwühlte Decke
+    T.box("z_bettrahmen", (1.05, 2.0, 0.34), T.mat("Z_bett", "#3a2f3f"), loc=(-1.5, -0.95, 0.17), line=0.007)
+    T.box("z_matratze", (1.0, 1.95, 0.16), T.mat("Z_matratze", "#e8e4ea"), loc=(-1.5, -0.95, 0.42), line=0.006,
+          bevel=0.03)
+    decke_m = T.mat("Z_bettdecke", "#3d6fb8")
+    for k, (x, y, s) in enumerate(((-1.45, -1.1, 0.6), (-1.6, -0.6, 0.5), (-1.35, -1.5, 0.45))):
+        T.ellipsoid(f"z_bettdecke_{k}", (s * 1.4, s * 1.5, 0.22), decke_m, loc=(x, y, 0.55), line=0.007)
+    T.ellipsoid("z_kissen", (0.6, 0.36, 0.16), T.mat("Z_kissen", "#f2f0f4"), loc=(-1.5, -1.75, 0.56), line=0.006)
+    # Kühlschrank (hohl, innen hell, leer) – Tür kommt beweglich dazu
+    weiss = T.mat("Z_kuehl", "#e6e8ee")
+    innen = T.mat("Z_kuehl_innen", "#f6fbff")
+    kx, ky = KUEHL
+    kh = KUEHL_H
+    T.box("z_kuehl_hinten", (0.05, 0.5, kh), weiss, loc=(kx + 0.225, ky, kh / 2), line=0.006)
+    T.box("z_kuehl_innenwand", (0.01, 0.42, kh - 0.1), innen, loc=(kx + 0.195, ky, kh / 2), line=0)
+    for sy in (-1, 1):
+        T.box(f"z_kuehl_seite_{sy}", (0.5, 0.04, kh), weiss, loc=(kx, ky + sy * 0.23, kh / 2), line=0.006)
+    T.box("z_kuehl_deckel", (0.5, 0.5, 0.05), weiss, loc=(kx, ky, kh - 0.025), line=0.006)
+    T.box("z_kuehl_boden", (0.5, 0.5, 0.06), weiss, loc=(kx, ky, 0.03), line=0.006)
+    for k, fz in enumerate(KUEHL_FAECHER):
+        T.box(f"z_kuehl_fach_{k}", (0.42, 0.42, 0.012), T.mat("Z_fach", "#c9ced8"), loc=(kx + 0.02, ky, fz), line=0.003)
+    T.box("z_kuehl_lampe", (0.03, 0.12, 0.03), T.mat("Z_lampe", "#fffbe0"), loc=(kx + 0.17, ky, kh - 0.09), line=0)
+    # einsames Senfglas auf dem obersten Fach (das Einzige im Kühlschrank, vorn im Bild der Kühlschrank-Einstellung)
+    T.cylinder("z_senf", 0.032, 0.085, T.mat("Z_senf", "#e5c02a"), loc=(kx - 0.1, ky + 0.13, KUEHL_FAECHER[-1] + 0.049),
+               line=0.004, segs=12)
+    # Pizzakarton, Kalender, Poster, Neon-Leiste, Tür
+    o = T.box("z_pizza", (0.38, 0.38, 0.045), T.mat("Z_pizza", "#c9a36b"), loc=(-0.75, 0.35, 0.025), line=0.006)
+    o.rotation_euler[2] = math.radians(18)
+    T.plane("z_kalender", (0.30, 0.37), T.mat("Z_kalender", "#ffffff", tex=os.path.join(A, "kalender.png")),
+            loc=(-1.05, D / 2 - 0.004, 1.5))
+    T.plane("z_poster_1", (0.46, 0.64), T.mat("Z_poster_1", "#ffffff", tex=os.path.join(A, "poster_lvl.png")),
+            loc=(1.2, D / 2 - 0.004, 1.55))
+    T.plane("z_poster_2", (0.46, 0.64), T.mat("Z_poster_2", "#ffffff", tex=os.path.join(A, "poster_neon.png")),
+            loc=(W / 2 - 0.004, -0.7, 1.55), rot=(90, 0, -90))
+    T.box("z_neon", (W - 0.1, 0.03, 0.03), T.mat("Z_neon", "#c04dff"), loc=(0, D / 2 - 0.03, H - 0.06), line=0)
+    T.box("z_neon_o", (0.03, D - 0.1, 0.03), T.mat("Z_neon", "#c04dff"), loc=(W / 2 - 0.03, 0, H - 0.06), line=0)
+    tx, ty = TUER
+    T.box("z_tuer", (0.92, 0.06, 2.06), T.mat("Z_tuer", "#d9d2c4"), loc=(tx, ty + 0.02, 1.03), line=0.007)
+    T.ellipsoid("z_klinke", (0.12, 0.05, 0.03), T.mat("Z_klinke", "#b9bec6"), loc=(tx - 0.34, ty + 0.07, 1.02), line=0.004)
+    _dosen()
+
+
+def beweglich():
+    """Kühlschranktür (Drehpunkt am Scharnier, öffnet nach −X) und Rollladen (Drehpunkt, Verschiebung in z)."""
+    weiss = T.mat("Z_kuehl", "#e6e8ee")
+    tx, ty = KUEHL_TUER
+    tuer = T.empty("kuehl_tuer", (tx, ty, KUEHL_H / 2))
+    T.box("kuehl_tuer_blatt", (0.045, 0.5, KUEHL_H), weiss, loc=(0, 0.25, 0), parent=tuer, line=0.006, bevel=0.01)
+    T.box("kuehl_tuer_griff", (0.03, 0.03, 0.3), T.mat("Z_griff", "#9aa0aa"), loc=(-0.035, 0.44, 0.1), parent=tuer,
+          line=0.004)
+    T.box("kuehl_tuer_innen", (0.01, 0.42, KUEHL_H - 0.12), T.mat("Z_kuehl_innen", "#f6fbff"), loc=(0.026, 0.25, 0),
+          parent=tuer,
+          line=0)
+    fx, fy, fz = FENSTER
+    roll = T.empty("rollladen", (-W / 2 - 0.02, fy, F_U + F_H / 2))
+    lam = T.mat("Z_lamelle", "#bfbab0")
+    fuge = T.mat("Z_fuge", "#6e6a63")
+    n = 13
+    for k in range(n):
+        z = -F_H / 2 + (k + 0.5) * F_H / n
+        T.box(f"rollladen_lamelle_{k}", (0.03, F_B, F_H / n - 0.008), lam, loc=(0.03, 0, z), parent=roll, line=0)
+        T.box(f"rollladen_fuge_{k}", (0.028, F_B, 0.008), fuge, loc=(0.03, 0, z - F_H / (2 * n)), parent=roll, line=0)
+    T.box("rollladen_schiene", (0.04, F_B, 0.05), T.mat("Z_schiene", "#8f8a82"), loc=(0.04, 0, -F_H / 2 + 0.02),
+          parent=roll, line=0.004)
+    T.box("rollladen_gurt", (0.02, 0.04, 0.9), T.mat("Z_gurt", "#d7d2c8"), loc=(0.06, F_B / 2 + 0.12, -0.2), line=0)
+    return [tuer, roll]

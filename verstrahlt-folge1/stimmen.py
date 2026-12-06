@@ -1,0 +1,154 @@
+"""Stimmen für SO HIGH · Folge 1 (Qwen3-TTS lokal, Whisper-Prüfung).
+
+  QWEN_DTYPE=bf16 qw/bin/python stimmen.py klon <Base-Modell> [ids…]     Erzähler-Abschnitte als Klon der Referenz
+  QWEN_DTYPE=bf16 qw/bin/python stimmen.py design <VoiceDesign-Modell>    Kassierer und Mama (je ein Satz)
+  QA_WHISPER=<medium> vx/bin/python stimmen.py messen                      Text, p(de), Tempo, Pausen -> takes/mess.json
+  QA_WHISPER=<medium> vx/bin/python stimmen.py wahl                        beste Takes -> tts_cache/<id>.wav
+
+Referenz des Erzählers: REF (Standard erzaehler_11 aus stimme_erzaehler.py), Klon = gleiche Stimme in jedem Abschnitt.
+Auswahl: Text exakt (WER 0, „high“ = „hai“), deutscher Klang p(de) ≥ 0,85, dann das flüssigste Tempo (Vorbild 3,3 W/s).
+"""
+import json
+import os
+import shutil
+import sys
+import time
+
+import numpy as np
+import soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from story import LINES  # noqa: E402
+
+CACHE = os.path.join(HERE, "tts_cache")
+TAKES = os.path.join(CACHE, "takes")
+REF = os.environ.get("REF", "erzaehler_11")
+VARIANTEN = [(1, 0.85), (2, 0.95)]          # (seed, Temperatur) je Abschnitt
+DE = "Native German speaker with clear standard German pronunciation, no accent."
+DESIGN = {
+    "kassierer": "A cheerful German kiosk owner in his forties with a warm, friendly, loud voice. " + DE +
+                 " He greets a customer brightly and very happily, beaming.",
+    "mama": "A German mother in her fifties with a calm, warm, slightly tired voice. " + DE +
+            " She speaks softly and lovingly on the phone, patient and a little amused.",
+}
+SEEDS_DESIGN = (3, 8, 15, 21)
+
+
+def ref_text():
+    import stimme_erzaehler
+    return stimme_erzaehler.TEXT
+
+
+def klon(model, ids):
+    import qwen3_engine as T
+    T.load(model)
+    os.makedirs(TAKES, exist_ok=True)
+    ref = os.path.join(CACHE, "entwurf", f"{REF}.wav")
+    rt = ref_text()
+    for l in LINES:
+        if l["who"] != "erzaehler" or (ids and l["id"] not in ids):
+            continue
+        for seed, temp in VARIANTEN:
+            p = os.path.join(TAKES, f'{l["id"]}_{REF}_{seed}.wav')
+            if os.path.exists(p):
+                continue
+            t0 = time.time()
+            w = T.clone(l["say"], ref, rt, seed=seed, temperature=temp)
+            sf.write(p, w, T.sample_rate())
+            print(f'{l["id"]}_{REF}_{seed}: {len(w) / T.sample_rate():.1f} s in {time.time() - t0:.0f} s', flush=True)
+
+
+def design(model):
+    import qwen3_engine as T
+    T.load(model)
+    os.makedirs(TAKES, exist_ok=True)
+    for l in LINES:
+        if l["who"] not in DESIGN:
+            continue
+        for seed in SEEDS_DESIGN:
+            p = os.path.join(TAKES, f'{l["id"]}_d_{seed}.wav')
+            if os.path.exists(p):
+                continue
+            w = T.design(l["say"], DESIGN[l["who"]], seed=seed)
+            sf.write(p, w, T.sample_rate())
+            print(f'{l["id"]}_d_{seed}: {len(w) / T.sample_rate():.1f} s', flush=True)
+
+
+def _tempo(ws, n_ref, max_pause=0.15):
+    """Wörter je Sekunde: roh (erstes bis letztes Wort) und mit gekappten Pausen (wie im Schnitt)."""
+    if not ws:
+        return 0.0, 0.0, 0.0
+    roh = ws[-1][2] - ws[0][1]
+    kurz = sum(w[2] - w[1] for w in ws) + sum(min(max(0.0, b[1] - a[2]), max_pause) for a, b in zip(ws, ws[1:]))
+    groesste = max([b[1] - a[2] for a, b in zip(ws, ws[1:])] or [0.0])
+    return n_ref / max(roh, 0.1), n_ref / max(kurz, 0.1), groesste
+
+
+def messen():
+    import asr
+    m = asr.model()
+    import parselmouth
+    from parselmouth.praat import call
+    L = {l["id"]: l for l in LINES}
+    p_json = os.path.join(TAKES, "mess.json")
+    rows = json.load(open(p_json)) if os.path.exists(p_json) else {}
+    for f in sorted(os.listdir(TAKES)):
+        if not f.endswith(".wav") or f[:-4] in rows:
+            continue
+        lid = f.split("_")[0]
+        if lid not in L:
+            continue
+        w, sr = sf.read(os.path.join(TAKES, f), dtype="float32")
+        w = w.mean(1) if w.ndim > 1 else w
+        ws, hyp = asr.words(w, sr)
+        _, info = m.transcribe(asr._16k(w, sr), language=None, beam_size=1)
+        pde = dict(info.all_language_probs or []).get("de", 0.0)
+        snd = parselmouth.Sound(w.astype(np.float64), sampling_frequency=sr)
+        f0 = call(call(snd, "To Pitch", 0.0, 70, 450), "Get quantile", 0, 0, 0.5, "Hertz")
+        n = len(L[lid]["say"].split())
+        roh, kurz, gp = _tempo(ws, n)
+        r = dict(id=lid, wer=round(asr.wer(L[lid]["say"], hyp), 3), pde=round(pde, 3), f0=round(f0 or 0),
+                 tempo=round(roh, 2), tempo_kurz=round(kurz, 2), pause=round(gp, 2), dauer=round(len(w) / sr, 2),
+                 sicher=round(float(np.mean([x[3] for x in ws] or [0])), 3), hyp=hyp)
+        rows[f[:-4]] = r
+        print(f"{f[:-4]:22} wer {r['wer']:.2f} de {r['pde']:.2f} f0 {r['f0']:3d} tempo {r['tempo']:.2f}/{r['tempo_kurz']:.2f}"
+              f" pause {r['pause']:.2f} | {hyp}", flush=True)
+        json.dump(rows, open(p_json, "w"), indent=1, ensure_ascii=False)
+
+
+def wahl():
+    rows = json.load(open(os.path.join(TAKES, "mess.json")))
+    out = {}
+    for l in LINES:
+        cand = [(k, r) for k, r in rows.items() if r["id"] == l["id"]]
+        if l["who"] == "erzaehler":
+            cand = [(k, r) for k, r in cand if f"_{REF}_" in k]
+        if not cand:
+            print("fehlt:", l["id"])
+            continue
+        n = len(l["say"].split())
+        min_de = 0.6 if n <= 2 else 0.85
+
+        def note(kr):
+            k, r = kr
+            ok = r["wer"] == 0 and r["pde"] >= min_de
+            return (0 if ok else 1, r["wer"], -r["pde"] if r["pde"] < min_de else 0.0, -r["tempo_kurz"])
+        k, r = sorted(cand, key=note)[0]
+        shutil.copy(os.path.join(TAKES, f"{k}.wav"), os.path.join(CACHE, f'{l["id"]}.wav'))
+        out[l["id"]] = dict(take=k, **{x: r[x] for x in ("wer", "pde", "tempo_kurz", "pause")})
+        warn = "" if r["wer"] == 0 and r["pde"] >= min_de else "  <-- PRÜFEN"
+        print(f'{l["id"]:4} {k:22} wer {r["wer"]:.2f} de {r["pde"]:.2f} tempo {r["tempo_kurz"]:.2f}{warn} | {r["hyp"]}')
+    json.dump(out, open(os.path.join(CACHE, "wahl.json"), "w"), indent=1, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    if cmd == "klon":
+        klon(sys.argv[2], sys.argv[3:])
+    elif cmd == "design":
+        design(sys.argv[2])
+    elif cmd == "messen":
+        messen()
+    else:
+        wahl()
