@@ -102,6 +102,9 @@ class Draht:
                 if self.t_sack is not None:
                     k = 1.0 + (c["sigma"] - 1.0) * _ease(self.t_sack, self.t_sack + 1.4, t)
                 rest = self.l0 * k
+                if self.rutsch is not None and t >= self.rutsch["t"]:     # Teil 4: Draht gibt nach (Nachspannung)
+                    R = self.rutsch
+                    rest[N_L - 1:] *= 1.0 + R.get("dehnung", 0.0) * _ease(R["t"] - 0.1, R["t"] + R["dauer"][0], t)
                 if not gerissen and t >= self.t_riss:
                     gerissen = True
                     self.riss_pos = pos[tip_l].copy()
@@ -110,6 +113,8 @@ class Draht:
                         inv[i] = 0.0
                 # Verlet
                 vel = (pos - prev) * 0.9985
+                if self.rutsch is not None and t >= self.rutsch["t"] + sum(self.rutsch["dauer"]):
+                    vel[N_L:] *= self.rutsch.get("daempfung", 0.996)    # liegt: Schwingen klingt schnell ab
                 prev = pos.copy()
                 pos = pos + vel
                 pos[:, 2] -= G * dt * dt * inv
@@ -203,7 +208,18 @@ class Draht:
             ina = frei & (pos[:, 0] > h["x"][0]) & (pos[:, 0] < h["x"][1]) & (pos[:, 1] > h["y"][0]) & \
                 (pos[:, 1] < h["y"][1]) & (pos[:, 2] < h["z"] + r) & (pos[:, 2] > h["z"] - 0.35)
             if ina.any():
-                pos[ina, 2] = h["z"] + r
+                # von oben: auf die Haube legen; von der Seite (Teil 4, Draht hängt über die Kante): seitlich hinaus
+                oben = ina & (prev[:, 2] >= h["z"] + r - 0.03)
+                pos[oben, 2] = h["z"] + r
+                seite = ina & ~oben
+                if seite.any():
+                    d = np.stack([pos[:, 0] - h["x"][0], h["x"][1] - pos[:, 0], pos[:, 1] - h["y"][0],
+                                  h["y"][1] - pos[:, 1]], axis=1)
+                    k = np.argmin(d, axis=1)
+                    for j, (ax, ziel) in enumerate(((0, h["x"][0] - r), (0, h["x"][1] + r), (1, h["y"][0] - r),
+                                                    (1, h["y"][1] + r))):
+                        m = seite & (k == j)
+                        pos[m, ax] = ziel
                 prev[ina] = pos[ina] - (pos[ina] - prev[ina]) * 0.4
         # Zugdach (der fahrende Zug nimmt den Draht ein Stück mit)
         if self.zug is not None:

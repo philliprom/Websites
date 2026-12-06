@@ -363,18 +363,23 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
         o.rotation_euler[2] = math.radians(15)
     # Handy-Bildschirm
     plan = c.phone_plan
+    bildfolge = []      # Teil 4: [(ab_zeit, Bildschirm-Objekt)] – das Display wechselt innerhalb der Einstellung
     if plan and plan["state"]:
-        img = bpy.data.images.load(os.path.join(HERE, "assets", f'handy_{plan["state"]}.png'), check_existing=True)
+        folge = plan["state"] if isinstance(plan["state"], (list, tuple)) else [(-1e9, plan["state"])]
         m = bpy.data.materials.get("Handy_bild")
-        nt = m.node_tree
-        tn = next((n for n in nt.nodes if n.type == "TEX_IMAGE"), None)
-        if tn is None:
-            tn = nt.nodes.new("ShaderNodeTexImage")
-            bsdf = nt.nodes.get("Principled BSDF")
-            if bsdf:
-                nt.links.new(tn.outputs["Color"], bsdf.inputs["Base Color"])
-        tn.image = img
-        nt.nodes.active = tn
+        _tex_setzen(m, f"handy_{folge[0][1]}.png")
+        b0 = bpy.data.objects.get("handy_bild")
+        bildfolge.append((folge[0][0], b0))
+        for k, (tk, st) in enumerate(folge[1:], 1):
+            ob = b0.copy()
+            ob.data = b0.data.copy()
+            bpy.context.scene.collection.objects.link(ob)
+            m2 = m.copy()
+            _tex_setzen(m2, f"handy_{st}.png")
+            ob.data.materials.clear()
+            ob.data.materials.append(m2)
+            ob.location.z += 0.0002 * k
+            bildfolge.append((tk, ob))
     O = bpy.data.objects
     if getattr(c, "glas_aus", False):   # Workbench kann kein durchsichtiges Glas: innen ausblenden, Glanzstreifen bleiben
         for o in O:
@@ -457,6 +462,11 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
                 a.keys(f)
         rig.location = (0, hand_offset(plan, t, t0), 0)
         rig.keyframe_insert("location", frame=f)
+        if len(bildfolge) > 1:
+            akt = max(k for k, (tk, _) in enumerate(bildfolge) if tk <= t or k == 0)
+            for k, (_, ob) in enumerate(bildfolge):
+                ob.hide_render = k != akt
+                ob.keyframe_insert("hide_render", frame=f)
         if follow is not None:
             car.location = follow(t)
             car.keyframe_insert("location", frame=f)
