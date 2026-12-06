@@ -7,7 +7,8 @@ Format und Stil sind von einem TikTok-Vorbild inspiriert. Geschichte, Figuren, B
 **Inhalt:** 72 Stunden durchgezockt, kein Schlaf, nur Energy. Er muss raus und hält die Sonne für einen Atomunfall.
 Die Vögel greifen an, der Müllmann lächelt (verdächtig), im Kiosk sind alle gut drauf wie eine Sekte, und Mama sagt
 am Telefon: „Schatz… das ist die Sonne.“ Rollladen runter, Tag 4. Das Ende läuft in den Anfang zurück.
-Keine Drogen: „high“ kommt nur vom Schlafmangel und den Energydrinks.
+Keine Drogen: „high“ kommt nur vom Schlafmangel und den Energydrinks. Seine Augen sind rot wie im Vorbild
+(72 Stunden wach): rosa Augenweiß, rote Äderchen, roter Rand unten.
 
 ## Ergebnis
 
@@ -30,6 +31,7 @@ höchstens 840 px verkleinert (frei von den TikTok-Knöpfen rechts).
 
 ```bash
 S=<scratchpad>; export EGL_PLATFORM=surfaceless; W=$S/models/whisper-medium
+python3 tex_augen.py                                               # rote Augen: assets/augen_rot.png
 QWEN_DTYPE=bf16 $S/qw/bin/python stimme_erzaehler.py entwurf $S/models/Qwen3-TTS-VoiceDesign   # Stimmentwürfe
 QA_WHISPER=$W $S/vx/bin/python stimme_erzaehler.py messen        # Erzähler 11 gewählt
 REF=erzaehler_11 QWEN_DTYPE=bf16 $S/qw/bin/python stimmen.py klon $S/models/Qwen3-TTS-Base     # Erzähler-Takes
@@ -54,7 +56,9 @@ Testbilder: `render_shot.py alle build build/test test` (3 Bilder je Einstellung
   per VoiceDesign. Auswahl: Whisper erkennt jede Zeile exakt (WER 0), Deutsch-Wahrscheinlichkeit ≥ 0,85.
   Wortzusammensetzungen („Neon-Weste“/„Neonweste“) zählen nicht als Fehler (`asr.py`).
 - `set_zimmer.py`, `set_strasse.py`, `set_kiosk.py`: Sets. `figur.py`, `cast.py`: Figuren (Gamer mit Headset,
-  Augenringen und Lidern; Müllmann, Kassierer, Oma, Joggerin). `anim.py`: Posen, Augen-Zustände.
+  Augenringen, Lidern und roten Augen; Müllmann, Kassierer, Oma, Joggerin). `anim.py`: Posen, Augen-Zustände.
+- `tex_augen.py`: Augapfel-Textur für den Gamer (rosa, Äderchen zur Pupille, roter Rand unten); `figur.py` legt sie
+  von vorn auf den Augapfel (`augen_tex` in `cast.py`).
 - `shots.py`: 32 Einstellungen, etwa eine je Satz. `render_shot.py`: rendert, schreibt Sonnenposition je Bild
   (`punkte_<einstellung>.json`) für den Glanz im Schnitt.
 - `sound.py`: eigener Electro-Beat (128 BPM, a-Moll), setzt beim ersten „high“ ein. Bei jedem Refrain wird er
