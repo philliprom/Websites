@@ -1,12 +1,14 @@
-"""Ton für SO HIGH · Folge 1: Erzähler nah und trocken, eigener Electro-Beat (6–9 dB unter der Stimme), Refrain-Drop.
+"""Ton für SO HIGH · Folge 2 „Der Nikolaus“: Erzähler nah und trocken, eigener Electro-Beat mit Schlittenschellen
+(6–9 dB unter der Stimme), Refrain-Drop.
 
 Der Beat setzt beim ersten „high“ ein. Bei jedem weiteren Refrain wird er ab „Du bist so …“ dumpf und leiser, ein Rauschen
-steigt an, und auf „high“ kommt der Drop mit Schlag. Bei „Mama ist still.“ ist die Musik weg (nur Grillen), nach Mamas
-Satz geht es mit dem Beat weiter bis „TAG 4“. Danach Zimmergeräusche und das Spiel startet neu: das Video läuft in den
-Anfang.
+steigt an, und auf „high“ kommt der Drop mit Schlag. Ab der Türklingel bleibt er dumpf bis „Brav? BRAV?!“. Bei
+„Mama seufzt.“ ist die Musik weg (nur die Uhr im Flur), nach Mamas Satz geht es mit dem Beat weiter bis „TAG 6“. Danach
+Zimmergeräusche und das Spiel startet neu: das Video läuft in den Anfang.
 
-Geräusche synthetisch (Knarzen, Zischen, Geigerzähler, Vögel, Glöckchen, Plattenkratzer, Dosen, Rollladen, Grillen,
-Freizeichen), Haustür-Knall als CC0-Aufnahme (assets/sfx, Quellen in QUELLEN.md).
+Geräusche synthetisch (Schellen, Schritte im Schnee, Türklingel, Blech-Stich für den Endgegner, Dosen, Lichter-Blips,
+Morsepiepen, Lotusflöte, Plattenkratzer, Freizeichen, Seufzer, Schokopapier, Kauen, Rollladen, Wind), Klopfen als
+CC0-Aufnahme (assets/sfx, Quellen in QUELLEN.md).
 
   <vx>/bin/python sound.py      liest timeline.json, build/shots.json; schreibt build/mix.wav (mit Musik),
                                 build/mix_ohne_musik.wav (Stimme + Geräusche, für einen TikTok-Sound), build/voice.wav
@@ -142,10 +144,11 @@ for l in TL["lines"]:
         w = np.tanh(bp(w, 320, 3300, order=3) * 2.5) / 2.5
         w = w * 10 ** ((-20.5 - rms_db(w[w != 0])) / 20)
         put(voice, w, l["start"], 1.0, 0.1)
-    elif l["who"] == "kassierer":   # im Kiosk, etwas Raum
-        w = hall(w, "kiosk", 0.1)
+    elif l["who"] == "nikolaus":    # draußen vor der Tür: etwas dumpf (durch die Tür), Straßenhall
+        w = bp(w, 110, 3200, order=2)
+        w = hall(w, "draussen", 0.06)
         w = w * 10 ** ((-18.5 - rms_db(w[np.abs(w) > 1e-4])) / 20)
-        put(voice, w, l["start"], 1.0, 0.2)
+        put(voice, w, l["start"], 1.0, 0.0)
     else:                           # Erzähler: nah, trocken, ein Hauch Raum
         w = hall(w, "nah", 0.035)
         w = w * 10 ** ((-17.5 - rms_db(w[np.abs(w) > 1e-4])) / 20)
@@ -209,6 +212,23 @@ def pad(fs, dur):
     return bp(y, 150, 2200) * e * 0.06
 
 
+def schellen(dur=0.14, n_b=6):
+    """Schlittenschellen: Bündel kleiner, heller Glöckchen mit leicht versetztem Anschlag."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    y = np.zeros(m)
+    for _ in range(n_b):
+        d0 = rs.uniform(0, 0.018)
+        kk = np.maximum(0, k - d0)
+        y += (rs.uniform(0.4, 1.0) * np.sin(2 * np.pi * rs.uniform(3800, 7600) * kk + rs.rand() * 6)
+              * np.exp(-kk * rs.uniform(25, 45)) * (k >= d0))
+    y += bp(rs.randn(m), 6000, 12000) * np.exp(-k * 60) * 0.3
+    return y * 0.25
+
+
+SCHELLEN = [schellen() for _ in range(8)]
+
+
 def beat(dur, ab_takt=0):
     """Stereo-Beat der Länge dur (Takt 1 bei 0), mit Pumpen (Sidechain auf Bass, Pluck, Fläche)."""
     m = int(dur * SR) + SR
@@ -229,6 +249,11 @@ def beat(dur, ab_takt=0):
             hh = hat(offen=(h == 1))
             j = int((t0 + h * BEAT / 2) * SR)
             dr[j:j + len(hh)] += hh[:max(0, min(len(hh), m - j))] * (0.7 if h == 0 else 1.0)
+        for h8 in (0, 1):   # Schellen in Achteln, Nachschlag lauter
+            sb = SCHELLEN[(b * 2 + h8) % len(SCHELLEN)]
+            j = int((t0 + h8 * BEAT / 2) * SR)
+            q = max(0, min(len(sb), m - j))
+            dr[j:j + q] += sb[:q] * (0.55 if h8 else 0.3)
         # Pumpen: nach jedem Kick kurz leiser
         L = int(0.3 * SR)
         kk = np.arange(min(L, m - i)) / SR
@@ -273,39 +298,41 @@ def impact(g=1.0):
     return hall(sub * 1.1 + crash + snap, "draussen", 0.18) * g
 
 
-# Abschnitte: Drop auf jedem „high“, dumpf ab dem nächsten Refrain, Pause bei „Mama ist still.“
+# Abschnitte: Drop auf jedem „high“, dumpf ab dem nächsten Refrain (ab der Klingel), Pause bei „Mama seufzt.“
 HIGHS = [e["high"] for e in REFR]
 STARTS = [e["t"] for e in REFR]
-T_STILL = S("p15") - 0.05
-T_WEITER = S("p16") - 0.02
-T_TAG4 = SCHILD.get(("p16", "TAG 4"), E("p16"))
+T_STILL = S("p16") - 0.05
+T_WEITER = S("p17") - 0.02
+T_TAG = SCHILD.get(("p17", "TAG 6"), E("p17"))
+T_DING = SCHILD[("p10", "DING DONG!")]
 segmente = []
 for k, h in enumerate(HIGHS):
     ende = HIGHS[k + 1] if k + 1 < len(HIGHS) else T_STILL
-    segmente.append((h, ende, STARTS[k + 1] if k + 1 < len(HIGHS) else None))
-segmente.append((T_WEITER, T_TAG4, None))
+    riser_ab = STARTS[k + 1] if k + 1 < len(HIGHS) else None
+    dumpf_ab = T_DING if riser_ab is not None and h < T_DING < riser_ab else riser_ab
+    segmente.append((h, ende, dumpf_ab, riser_ab))
+segmente.append((T_WEITER, T_TAG, None, None))
 PEGEL_MUSIK = -22.0          # dBFS (RMS) des Beats ohne Absenkung, Stimme liegt bei −17,5 (Vorbild: Musik 3–7 dB darunter)
-for a, b, dumpf_ab in segmente:
+for a, b, dumpf_ab, riser_ab in segmente:
     y = beat(b - a + 0.02)
     y = y * 10 ** ((PEGEL_MUSIK - rms_db(y)) / 20)
-    if dumpf_ab is not None:     # ab „Du bist so …“: Tiefpass und leiser, Rauschen steigt bis zum Drop
+    if dumpf_ab is not None:     # Tiefpass und leiser, Rauschen steigt ab „Du bist so …“ bis zum Drop
         i0 = int((dumpf_ab - a) * SR)
         lp = bp(y, None, 450, order=2) * 0.55
         mix_k = np.clip((np.arange(len(y)) - i0) / (0.12 * SR), 0, 1)[:, None]
         y = y * (1 - mix_k) + lp * mix_k
-        rd = max(0.3, b - dumpf_ab)
-        r = riser(rd, 1.0)
-        put(mus, norm(r, -20), dumpf_ab, 1.0, 0.0)
+        rd = max(0.3, b - riser_ab)
+        put(mus, norm(riser(rd, 1.0), -20), riser_ab, 1.0, 0.0)
     else:
         fo = int(0.05 * SR)
         y[-fo:] *= np.linspace(1, 0, fo)[:, None]
     i = int(a * SR)
     j = min(n, i + len(y))
     mus[i:j] += y[:j - i]
-# Schlag auf jedem „high“ (auch ohne Musik: liegt bei den Geräuschen) und auf „TAG 4“
+# Schlag auf jedem „high“ (auch ohne Musik: liegt bei den Geräuschen) und auf „TAG 6“
 for h in HIGHS:
     put(fx, norm(impact(), -6.5), h - 0.01, 1.0, 0.0)
-put(fx, norm(impact(), -5.5), T_TAG4 - 0.01, 1.0, 0.0)
+put(fx, norm(impact(), -5.5), T_TAG - 0.01, 1.0, 0.0)
 # vor dem ersten „high“: leises Rauschen steigt an
 put(mus, norm(riser(max(0.4, HIGHS[0] - 0.1), 1.0), -24), 0.1, 1.0, 0.0)
 
@@ -521,122 +548,220 @@ def tasten(dur, rate=9.0):
     return y
 
 
+# ---------------------------------------------------------------- Geräusche Folge 2
+def klopfer():
+    """Ein Knöchel-Klopfer: erster Schlag der CC0-Aufnahme (sonst synthetisch)."""
+    w = probe("klopfen", -3)
+    if w is not None:
+        a0, a1 = int(0.18 * SR), int(0.34 * SR)
+        i = a0 + int(np.argmax(np.abs(w[a0:a1])))
+        seg = w[max(0, i - int(0.012 * SR)): i + int(0.2 * SR)].copy()
+        seg[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))
+        return seg
+    m = int(0.18 * SR)
+    k = np.arange(m) / SR
+    return bp(rs.randn(m), 80, 900) * np.exp(-k * 45) + np.sin(2 * np.pi * 140 * k) * np.exp(-k * 30) * 0.6
+
+
+def dingdong():
+    out = np.zeros(int(1.7 * SR))
+    for f, t in ((659.3, 0.0), (523.3, 0.42)):
+        m = int(1.2 * SR)
+        k = np.arange(m) / SR
+        y = sum(a * np.sin(2 * np.pi * f * r * k) * np.exp(-k * d) for r, a, d in
+                ((1, 1, 2.6), (2.0, 0.35, 4), (3.0, 0.18, 6), (4.2, 0.08, 9)))
+        y *= np.minimum(1, k / 0.004)
+        i = int(t * SR)
+        out[i:i + m] += y[:len(out) - i]
+    return out
+
+
+def schnee_schritt():
+    m = int(0.16 * SR)
+    k = np.arange(m) / SR
+    kn = (rs.rand(m) < 0.05) * rs.randn(m)                     # Knirschen
+    return bp(kn, 1200, 6000) * np.exp(-k * 18) * 2.0 + bp(rs.randn(m), 100, 700) * np.exp(-k * 35) * 0.5
+
+
+def floete_runter(dur=0.6):
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    f = 1700 * (380 / 1700) ** (k / dur) * (1 + 0.015 * np.sin(2 * np.pi * 6 * k))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, k / 0.03) * np.minimum(1, (dur - k) / 0.08)
+
+
+def morse(code, f=760.0, dit=0.065):
+    outs = []
+    for ch in code:
+        d = dit if ch == "." else dit * 3
+        m = int(d * SR)
+        k = np.arange(m) / SR
+        outs.append(np.sin(2 * np.pi * f * k) * np.minimum(1, k / 0.004) * np.minimum(1, (d - k) / 0.004))
+        outs.append(np.zeros(int(dit * SR)))
+    return np.concatenate(outs)
+
+
+def blip(f, dur=0.09):
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    return (np.sin(2 * np.pi * f * k) * np.exp(-k * 30) + np.sin(2 * np.pi * f * 2 * k) * np.exp(-k * 45) * 0.3) * \
+        np.minimum(1, k / 0.002)
+
+
+def blech(dur=1.3, root=55.0):
+    """Boss-Stich: tiefe Blechbläser (Sägezähne, der Tiefpass öffnet sich), angezerrt."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    y = sum(saw(f, m, d) for f in (root, root * 1.5, root * 2) for d in (-0.006, 0.0, 0.007))
+    sw = np.minimum(1, k / 0.12)
+    y = bp(y, None, 900, order=2) * (1 - sw * 0.6) + bp(y, None, 2600, order=2) * sw * 0.6
+    env = np.minimum(1, k / 0.02) * np.exp(-k * 1.6)
+    return np.tanh(y * env * 1.5)
+
+
+def knistern(dur=0.8):
+    """Alufolie / Schokopapier."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    kn = (rs.rand(m) < 0.02) * rs.randn(m) * (0.5 + rs.rand(m))
+    y = bp(kn, 2500, 11000) * 3 + bp(rs.randn(m), 3000, 9000) * 0.08
+    return y * np.minimum(1, k / 0.03) * np.minimum(1, (dur - k) / 0.05)
+
+
+def kauen(dur=1.2, rate=3.2):
+    m = int(dur * SR)
+    y = np.zeros(m)
+    tt = 0.05
+    while tt < dur - 0.15:
+        c = bp(rs.randn(int(0.12 * SR)), 120, 900) * np.exp(-np.arange(int(0.12 * SR)) / SR * 30)
+        i = int(tt * SR)
+        y[i:i + len(c)] += c[:max(0, min(len(c), m - i))]
+        tt += 1 / rate * (0.85 + 0.3 * rs.rand())
+    return y
+
+
+def tick():
+    m = int(0.03 * SR)
+    k = np.arange(m) / SR
+    return bp(rs.randn(m), 2500, 7000) * np.exp(-k * 250) + np.sin(2 * np.pi * 3100 * k) * np.exp(-k * 160) * 0.4
+
+
+def wind(dur, g=1.0):
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    lfo = 0.55 + 0.45 * np.sin(2 * np.pi * 0.23 * k + 1.3) * np.sin(2 * np.pi * 0.07 * k)
+    y = bp(rs.randn(m), 180, 900, order=2) * lfo + bp(rs.randn(m), 1200, 2600) * lfo ** 2 * 0.25
+    return y * np.minimum(1, k / 0.2) * np.minimum(1, (dur - k) / 0.2) * g
+
+
+def seufzer(dur=0.9):
+    """Mamas Seufzer am Telefon: Atem, abfallend, schmal wie die Telefonstimme."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    y = bp(rs.randn(m), 400, 2200) * np.sin(np.pi * k / dur) ** 1.5
+    y += bp(rs.randn(m), 700, 1100) * np.exp(-k * 2.5) * 0.8
+    return np.tanh(bp(y, 320, 3300, order=3) * 2.0)
+
+
 # ---------------------------------------------------------------- Atmosphären je Set
 for s in SHOTS:
     a, b = s["t0"], min(s["t1"], D + 0.5)
     if b - a < 0.05:
         continue
+    L = b - a + 0.1
     if s["set"] == "zimmer":
-        put(amb, norm(brummen(b - a + 0.1, 50.0), -36), a, 1.0, 0.0)          # PC-Lüfter, Netzbrummen
+        put(amb, norm(brummen(L, 50.0), -36), a, 1.0, 0.0)                    # PC-Lüfter, Netzbrummen
     elif s["set"] == "strasse":
-        put(amb, norm(rauschen(b - a + 0.1, 60, 400), -33), a, 1.0, -0.2)     # Stadt in der Ferne
-        put(amb, norm(rauschen(b - a + 0.1, 800, 3000), -46), a, 1.0, 0.3)
+        put(amb, norm(wind(L), -31), a, 1.0, -0.2)                            # Winterwind
+        put(amb, norm(rauschen(L, 60, 300), -39), a, 1.0, 0.25)               # Stadt in der Ferne
     else:
-        put(amb, norm(brummen(b - a + 0.1, 60.0), -38), a, 1.0, 0.1)          # Kühltheke
+        put(amb, norm(brummen(L, 50.0, 0.4) + wind(L, 0.5), -41), a, 1.0, 0.1)  # Flur: leise, Wind hinter der Tür
 # Tastatur am Anfang und am Ende (Schleife)
 a, b = shot("00a_refrain")
 put(fx, norm(tasten(SH["00b_zimmer"]["t1"] - a), -30), a, 1.0, 0.25)
-a, b = shot("32_tag4")
-put(fx, norm(tasten(D + 0.5 - a, 11.0), -29), a + 0.3, 1.0, 0.25)
-put(fx, norm(powerup(), -20), T_TAG4 + 0.45, 1.0, 0.0)
+a, b = shot("17c_tag6")
+put(fx, norm(tasten(D + 0.2 - a, 11.0), -29), a + 0.3, 1.0, 0.25)
+put(fx, norm(powerup(), -20), T_TAG + 0.45, 1.0, 0.0)
 
 # ---------------------------------------------------------------- Ereignisse
-a, b = shot("03_energy")
-tt = a + 0.25
-while tt < a + 1.2:                                   # leere Dose schütteln
-    put(fx, tonk(1400 + 300 * rs.rand(), 0.25)[:int(0.08 * SR)], tt, 0.5, 0.25)
-    tt += 0.07 + 0.03 * rs.rand()
-for txt in ("LEER.",):
-    for e in TL["events"]:
-        if e["kind"] == "schild" and e["text"] == txt:
-            put(fx, norm(tonk(430), -15), e["t"], 1.0, 0.0)
-a, b = shot("04_kuehl")
-put(fx, norm(rauschen(0.25, 300, 3000) + np.concatenate([np.sin(2 * np.pi * 80 * np.arange(int(0.25 * SR)) / SR) *
-                                                          np.exp(-np.arange(int(0.25 * SR)) / SR * 20)]), -16), a + 0.02)
-put(amb, norm(brummen(b - a, 60.0), -30), a, 1.0, 0.15)
-a, b = shot("06_raus")
-t_geh = W("p03", 3)
-tt = t_geh
-while tt < min(b, t_geh + 1.9):
-    put(fx, hall(schritt_socke(), "zimmer", 0.1), tt, 0.35, 0.0)
-    tt += 0.52
-put(fx, norm(rauschen(0.3, 1500, 6000), -26), SCHILD[("p03", "MO")], 1.0, -0.2)      # Kalenderblatt
-t_knarz = SCHILD[("p04", "KNARZ")]
-put(fx, norm(hall(knarz(0.8), "draussen", 0.12), -12), t_knarz - 0.05, 1.0, -0.1)
-put(fx, norm(chor(2.4), -19), SCHILD[("p04", "FEUERBALL")] - 0.3, 1.0, 0.0)
-put(fx, norm(wusch(0.5), -18), SH["08_sonne"]["t0"] - 0.45, 1.0, 0.0)
-put(fx, norm(zischen(1.0), -15), SCHILD[("p05", "TSSS!")] - 0.02, 1.0, 0.0)
-put(fx, norm(geiger(1.2), -17), W("p05", 6) - 0.1, 1.0, 0.15)            # „Atomunfall“
-put(fx, norm(freizeichen(0.12) * 0.7, -20), SCHILD[("p05", "100 %")], 1.0, 0.0)
-# Vögel: erst einzelne, dann Krach, beim Angriff ganz nah
-a11, _ = shot("11_voegel")
-_, b12 = shot("12_angriff")
-tt = a11 - 0.3
-while tt < b12:
-    dichte = 0.35 if tt < SCHILD[("p06", "KRÄÄH!")] else 0.13
-    put(amb, norm(hall(piep(rs.randint(2, 5), 2800 + 900 * rs.rand()), "draussen", 0.2), -30 + 6 * rs.rand()), tt, 1.0,
-        rs.uniform(-0.8, 0.8))
-    tt += dichte * (0.5 + rs.rand())
-put(fx, norm(hall(piep(4, 3300), "draussen", 0.1), -16), SCHILD[("p06", "PIEP!")], 1.0, -0.4)
-put(fx, norm(hall(kraeh(), "draussen", 0.15), -14), SCHILD[("p06", "KRÄÄH!")], 1.0, 0.45)
-put(fx, norm(hall(kraeh(0.3), "draussen", 0.15), -19), SCHILD[("p06", "KRÄÄH!")] + 0.45, 1.0, 0.3)
-for e in TL["events"]:
-    if e["kind"] == "schild" and e["id"] == "p06" and e["text"] == "PIEP!" and e["t"] > SCHILD[("p06", "KRÄÄH!")]:
-        put(fx, norm(piep(5, 3600), -17), e["t"], 1.0, 0.5)
-t_angriff = SCHILD[("p06", "ANGRIFF!")]
-for k in range(5):                                    # Flügelschläge ganz nah
-    put(fx, norm(wusch(0.22), -20), t_angriff - 0.5 + 0.18 * k, 1.0, (-0.6, 0.6)[k % 2])
-put(fx, norm(np.sin(2 * np.pi * np.cumsum(700 + 500 * np.sin(2 * np.pi * 3 * np.arange(int(0.8 * SR)) / SR)) / SR) *
-             np.minimum(1, np.arange(int(0.8 * SR)) / SR / 0.03), -22), t_angriff, 1.0, 0.0)   # Alarm-Heuler
-# Müllmann: Tonne rollt, Lächeln blitzt
-a, b = shot("13_muellmann")
-put(fx, norm(hall(rauschen(b - a, 90, 700) * (0.6 + 0.4 * np.sin(2 * np.pi * 11 * np.arange(int((b - a) * SR)) / SR)),
-                  "draussen", 0.1), -27), a, 1.0, -0.3)
-put(fx, norm(glocke()[:int(0.5 * SR)] * np.exp(-np.arange(int(0.5 * SR)) / SR * 6), -20), SCHILD[("p07", ":)")], 1.0, 0.2)
-put(fx, norm(impact(0.6), -14), W("p07", len(LN["p07"]["words"]) - 1) - 0.02, 1.0, 0.0)   # das letzte „Niemand.“
-# Rennen in Socken: dumpfe Schritte, Atem, Vorbeiflug
-t_r0, t_r1 = S("p08") - 0.2, S("p09") + 1.8
-tt = t_r0
-while tt < t_r1:
-    put(fx, hall(schritt_socke(), "draussen", 0.06), tt, 0.55, rs.uniform(-0.15, 0.15))
+put(fx, norm(powerup(), -22), SCHILD[("p02", "GG")], 1.0, 0.2)                     # „GG“: die Sonne gibt auf
+for tk in (W("p03", 1), W("p03", 3), W("p03", 3) + 0.3):                           # dreimal Klopfen
+    put(fx, norm(hall(klopfer(), "zimmer", 0.12), -7), tk - 0.012, 1.0, 0.0)
+put(fx, norm(glocke()[:int(0.6 * SR)] * np.exp(-np.arange(int(0.6 * SR)) / SR * 5), -22),
+    SCHILD[("p03", "STIEFEL")], 1.0, 0.15)
+put(fx, norm(knistern(0.35), -27), SH["04_schoko"]["t0"] + 0.15, 1.0, 0.1)
+t_falle = SCHILD[("p04", "FALLE!")]
+put(fx, norm(impact(0.6), -13), t_falle - 0.02, 1.0, 0.0)
+put(fx, norm(blech(0.9, 49.0), -18), t_falle - 0.02, 1.0, 0.0)
+for d in (0.0, 0.5):                                                               # „Er tickt nicht.“ – oder?
+    put(fx, norm(tick(), -27), SCHILD[("p05", "TICK…?")] + d, 1.0, 0.3)
+# Nikolaus schleicht: Schritte im Schnee, leise Schellen am Sack
+tt, k_ = S("p06") + 0.1, 0
+while tt < W("p06", 15) + 0.4:
+    put(fx, norm(schnee_schritt(), -29), tt, 1.0, -0.35)
+    if k_ % 2 == 0:
+        put(fx, norm(schellen(0.18, 5), -33), tt + 0.02, 1.0, -0.35)
+    tt += 0.4
+    k_ += 1
+m_ = int(0.3 * SR)
+put(fx, norm(rauschen(0.3, 150, 1200) + bp(rs.randn(m_), 60, 200) * np.exp(-np.arange(m_) / SR * 15), -22),
+    SCHILD[("p06", "SACK")], 1.0, 0.0)
+# Endgegner: Blech-Stich und Schlag
+t_boss = SCHILD[("p07", "ENDGEGNER")]
+put(fx, norm(blech(1.6, 55.0), -11), t_boss - 0.03, 1.0, 0.0)
+put(fx, norm(impact(0.8), -10), t_boss - 0.02, 1.0, 0.0)
+# Barrikade: Dosen stapeln, die letzte setzt er auf „Energiedosen“
+a, b = shot("08_barrikade")
+t_setz = W("p08", 7) + 0.1
+tt = a + 0.15
+while tt < t_setz - 0.35:
+    put(fx, norm(hall(tonk(430 + 140 * rs.rand()), "zimmer", 0.1), -21 - 4 * rs.rand()), tt, 1.0, rs.uniform(-0.4, 0.4))
+    tt += 0.22 + 0.12 * rs.rand()
+put(fx, norm(hall(tonk(470), "zimmer", 0.1), -14), t_setz, 1.0, 0.1)
+# Lichter: Blips im Blinktakt (wie lichter() in shots.py), auf „Rot. Grün. Rot. Grün.“ deutlich; dann Morsen
+w9 = [W("p09", k) for k in range(4, 9)]
+ev = []
+tt, flip = S("p09") + 0.05, True
+while tt < w9[0] - 0.08:
+    ev.append((tt, flip, False))
+    flip = not flip
     tt += 0.3
-tt = t_r0 + 0.1
-while tt < t_r1:
-    put(fx, norm(atem(), -31), tt, 1.0, 0.0)
-    tt += 0.62
-put(fx, norm(wusch(0.4), -19), SH["18_headset"]["t0"] + 0.4, 1.0, 0.5)
-# Kiosk: Glöckchen, Plattenkratzer, Kasse, Dosen
-put(fx, norm(hall(glocke(), "kiosk", 0.15), -15), SCHILD[("p09", "KLING!")], 1.0, -0.2)
-put(fx, norm(kratzer(), -13), SCHILD[("p09", "SEKTE?!")] - 0.05, 1.0, 0.0)
-put(fx, norm(hall(np.concatenate([tonk(1900, 0.6)[:int(0.12 * SR)], tonk(2400, 0.6)[:int(0.3 * SR)]]), "kiosk", 0.1),
-             -22), S("k01") - 0.4, 1.0, 0.3)          # Kassen-Piep
-t12 = W("p12", 2)
-for k in range(6):                                    # zwölf Dosen knallen auf die Theke
-    put(fx, norm(hall(tonk(480 + 90 * rs.rand()), "kiosk", 0.1), -14 - 2 * rs.rand()), t12 + 0.035 * k, 1.0,
-        rs.uniform(-0.4, 0.4))
-put(fx, norm(impact(0.5), -16), t12 + 0.1, 1.0, 0.0)
-# draußen: höher, verfolgt
-put(fx, norm(floete_hoch(0.55), -17), SCHILD[("p13", "HÖHER?!")] - 0.1, 1.0, 0.0)
-a, b = shot("25_verfolgt")
-put(fx, norm(riser(b - a + 0.2, 1.0), -19), a, 1.0, 0.0)
+ev += [(w9[0], True, True), (w9[1], False, True), (w9[2], True, True), (w9[3], False, True)]
+tt, flip = w9[4], True
+while tt < SH["09c_signale"]["t1"]:
+    ev.append((tt, flip, False))
+    flip = not flip
+    tt += 0.42
+for tt, rot, laut in ev:
+    put(fx, norm(blip(660.0 if rot else 990.0), -21 if laut else -31), tt, 1.0, -0.25 if rot else 0.25)
+put(fx, norm(morse("...---..."), -24), SCHILD[("p09", "SIGNALE?!")] + 0.05, 1.0, 0.0)
+# Klingel
+put(fx, norm(hall(dingdong(), "zimmer", 0.15), -12), SCHILD[("p10", "DING DONG!")] - 0.02, 1.0, 0.0)
+# „Brav? BRAV?!“: Plattenkratzer
+put(fx, norm(kratzer(), -13), W("p11", 1) - 0.05, 1.0, 0.0)
+put(fx, norm(wusch(0.35), -21), SH["12b_headset"]["t0"] - 0.25, 1.0, 0.0)
+# der Bart rutscht: Lotusflöte runter; Müllmann: Schlag + Blech; Lächeln: Glöckchen (wie in Folge 1)
+put(fx, norm(floete_runter(0.6), -18), W("p13", 1), 1.0, 0.0)
+t_mm = SCHILD[("p13", "MÜLLMANN?!")]
+put(fx, norm(impact(0.9), -10), t_mm - 0.02, 1.0, 0.0)
+put(fx, norm(blech(1.2, 46.25), -14), t_mm - 0.02, 1.0, 0.0)
+put(fx, norm(glocke()[:int(0.5 * SR)] * np.exp(-np.arange(int(0.5 * SR)) / SR * 6), -20), SCHILD[("p14", ":)")], 1.0, 0.2)
 # Anruf: Freizeichen, Abheben
-t_mama = SCHILD[("p14", "MAMA")]
-put(fx, norm(bp(freizeichen(0.8), 300, 3400), -24), t_mama + 0.25, 1.0, 0.1)
-put(fx, norm(click(0.02, 800, 4000, 200), -24), W("p14", 6) - 0.12, 1.0, 0.1)
-# Stille: nur Grillen (Musik ist aus)
-put(amb, norm(grillen(S("m01") - S("p15") + 0.8), -27), S("p15") - 0.1, 1.0, -0.3)
-put(amb, norm(grillen(S("m01") - S("p15") + 0.6)[::-1], -33), S("p15") + 0.2, 1.0, 0.4)
+t_mama = SCHILD[("p15", "MAMA")]
+put(fx, norm(bp(freizeichen(0.8), 300, 3400), -24), t_mama + 0.2, 1.0, 0.1)
+put(fx, norm(click(0.02, 800, 4000, 200), -24), W("p15", 6) - 0.12, 1.0, 0.1)
+# Stille (Musik aus): Uhr im Flur, Mamas Seufzer, nach ihrem Satz das Womp
+tt = T_STILL
+while tt < T_WEITER - 0.1:
+    put(amb, norm(tick(), -33), tt, 1.0, 0.35)
+    tt += 0.5
+put(fx, norm(seufzer(0.8), -22), E("p16") + 0.02, 1.0, 0.1)
 put(fx, norm(womp(), -18), E("m01") + 0.12, 1.0, 0.0)
-# zurück ins Haus: Tür knallt, Rollladen
-a, b = shot("30_rein")
-t_knall = a + 1.05 + 0.22
-_tz = probe("tuer_zu", -4)
-if _tz is not None:
-    i = int(np.argmax(np.abs(_tz[:int(2 * SR)])))
-    put(fx, hall(_tz, "draussen", 0.1), t_knall - i / SR, 0.85, 0.0)
-else:
-    put(fx, norm(impact(0.7), -10), t_knall, 1.0, 0.0)
-a, b = shot("31_rollladen")
+# Ende: Schokopapier, Kauen, Rollladen
+a, b = shot("17_essen")
+put(fx, norm(knistern(b - a - 0.1), -27), a + 0.05, 1.0, 0.15)
+put(fx, norm(kauen(b - a), -27), a + 0.1, 1.0, 0.0)
+a, b = shot("17b_rollladen")
 put(fx, norm(hall(rollladen(), "zimmer", 0.1), -12), a + 0.1, 1.0, -0.3)
 
 # ---------------------------------------------------------------- Ausgabe

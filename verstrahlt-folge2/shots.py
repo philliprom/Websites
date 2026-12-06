@@ -244,18 +244,21 @@ def klopfzeiten(c):
 
 @shot("03b_stiefel", "strasse", lambda T: T.W("p03", 4))
 def s03b(c):
-    """„Vor deiner Tür steht ein fucking Stiefel.“ – Untersicht: Stiefel vorn, die Tür geht auf, er lugt raus."""
+    """„Vor deiner Tür steht ein fucking Stiefel.“ – flach vom Gehweg: Stiefel vorn, die Tür geht auf, er lugt raus."""
     lichter(c)
     t_auf = c.t0 + 0.1
     c.dreh("haustuer", 2, [(c.t0, 0.0), (t_auf, 0.0), (t_auf + 0.55, 70.0)], ease="out")
     g = gamer(c, (0.12, 0.55), 0.0, look=(STIEFEL[0], STIEFEL[1], 0.2), schwank=0.6)
     g.bend(c.t0, (12.0, 0.0), 0.01)
+    g.bend(t_auf + 0.5, (18.0, 0.0), 0.5)          # beugt sich zum Stiefel vor
     g.eyes(c.t0, "halb", 0.01)
     g.brow(c.t0 + 0.6, "skeptisch", 0.2)
     g.move(t_auf + 0.15, t_auf + 0.9, (0.1, 0.22, 0.0), walk=True)
     c.pov.shake = 0.5
-    c.pov.at(c.t0, (0.55, -1.22, 0.52), (0.05, 0.0, 0.95), 0.01, lens=20)
-    c.pov.at(c.t0 + 0.05, (0.5, -1.12, 0.5), None, 2.0)
+    # flach über dem Gehweg, leicht von rechts: Stiefel links unten im sicheren Bereich (über der TikTok-Beschreibung,
+    # neben den Untertiteln), er rechts in der Tür
+    c.pov.at(c.t0, (1.1, -2.3, 0.3), (0.2, 0.0, 0.54), 0.01, lens=22)
+    c.pov.at(c.t0 + 0.05, (1.08, -2.24, 0.3), None, 2.0)
 
 
 @shot("04_schoko", "strasse", lambda T: T.S("p04"))

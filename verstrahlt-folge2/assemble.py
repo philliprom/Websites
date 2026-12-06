@@ -25,6 +25,16 @@ FPS = 30
 W, H = 1080, 1920
 TL = json.load(open(os.path.join(HERE, "timeline.json"), encoding="utf-8"))
 SHOTS = json.load(open(os.path.join(BUILD, "shots.json"), encoding="utf-8"))
+
+
+def set_ende(t):
+    """Ende der Einstellung, die zur Zeit t läuft."""
+    for s in SHOTS:
+        if s["t0"] <= t + 1e-6 < s["t1"]:
+            return s["t1"]
+    return TOTAL
+
+
 TOTAL = TL["total"]
 GELB = (255, 210, 31)
 WEISS = (255, 255, 255)
@@ -32,8 +42,10 @@ ROT = (255, 59, 48)
 GRUEN = (64, 232, 96)
 DUNKEL = (20, 16, 26)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
+CAP_Y_SHOT = {"03b_stiefel": 660}   # Einstellungen, in denen die Wörter höher stehen (Stiefel unten frei)
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
-ZEIGER_POS = {}              # Zeiger-Schilder, die nicht mittig auf y 610 sitzen sollen: Text -> (dx, y)
+ZEIGER_POS = {"STIEFEL": (-120, 870)}   # Zeiger-Schilder, die nicht mittig auf y 610 sitzen: Text -> (dx, y)
+OHNE_SCHILD = {"HEADSET", "SACK"}   # HEADSET: Nahaufnahme, der Zeiger träfe die Stirn; SACK: das Wort steht schon auf dem Sack
 KLEIN = {"du", "so", "ist", "die", "der", "den", "am", "es", "er", "in", "und", "da", "mit", "zu", "dir", "ein",
          "eine", "für", "das", "wie", "alle", "auf", "dein", "dich", "an", "was", "seit", "zum", "mal", "sind"}
 _F = {}
@@ -180,7 +192,7 @@ def boss_bild(text):
 
 SCHILDER = []
 _seite = 1
-for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
+for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild" and e["text"] not in OHNE_SCHILD]):
     art, text = e["art"], e["text"]
     balken = None
     if art == "uhr":
@@ -208,6 +220,11 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
     if art == "zeiger" and text in ZEIGER_POS:
         dx, y = ZEIGER_POS[text]
     dauer = {"gross": 99.0, "boss": 1.6}.get(art, 1.15)
+    if art == "zeiger":                         # zeigt auf etwas im Bild: endet spätestens mit der Einstellung
+        dauer = min(dauer, max(0.45, set_ende(e["t"]) - 0.02 - e["t"]))
+    for _s in SHOTS:                             # dort stehen die Wörter höher: Schilder von davor enden am Schnitt
+        if _s["id"] in CAP_Y_SHOT and e["t"] < _s["t0"] < e["t"] + dauer:
+            dauer = _s["t0"] - 0.02 - e["t"]
     SCHILDER.append(dict(t0=e["t"], t1=e["t"] + dauer, img=img, x=(W - img.width) // 2 + dx, y=y - img.height // 2,
                          art=art, balken=balken))
 SCHILDER.sort(key=lambda x: x["t0"])
@@ -296,13 +313,16 @@ def grade(a, shot):
     return a * vignette(0.35)
 
 
-def bloom(a, schwelle, stark):
+def bloom(a, schwelle, stark, blau_weg=False):
     """Leuchten: helle/gesättigte Lichter (Fenster, Lichterkette, Laternen, Monitore) weich überstrahlen."""
     klein = np.asarray(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize((W // 4, H // 4), Image.BILINEAR),
                        dtype=np.float32)
     m = klein.max(axis=2, keepdims=True)
     sat = (m - klein.min(axis=2, keepdims=True)) / np.maximum(m, 1.0)
     w = np.clip((m - schwelle) / (255.0 - schwelle), 0, 1) ** 1.2 * (0.3 + 0.7 * sat)   # farbige Lichter > Weiß
+    if blau_weg:   # Nacht: Lichter sind warm, rot oder grün; Blaues/Lila (Hoodie im Türlicht, Schnee) leuchtet nicht
+        blau = klein[..., 2:3] - np.maximum(klein[..., 0:1], klein[..., 1:2])
+        w = w * (1.0 - 0.85 * np.clip(blau / 40.0, 0, 1))
     hell = klein * w
     hb = Image.fromarray(np.clip(hell * 1.6, 0, 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))  # kleine Birnen größer
     g = (np.asarray(hb.filter(ImageFilter.GaussianBlur(3)), dtype=np.float32) * 0.9
@@ -470,7 +490,7 @@ def compose(frame, t):
     if "rotgruen" in fx:
         a = rotgruen(a, t)
     if shot["set"] == "strasse":
-        a = bloom(a, 140, 1.0)
+        a = bloom(a, 140, 1.0, blau_weg=True)
     elif shot["set"] == "zimmer":
         a = bloom(a, 185, 0.7)
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
@@ -521,7 +541,7 @@ def compose(frame, t):
                 if rot:
                     ov = ov.rotate(rot, resample=Image.BICUBIC, expand=True)
             x = (W - ov.width) // 2
-            img.alpha_composite(ov, (max(0, x), CAP_Y - ov.height // 2))
+            img.alpha_composite(ov, (max(0, x), CAP_Y_SHOT.get(shot["id"], CAP_Y) - ov.height // 2))
             break
     funkeln(img, t)
     for b in BLASEN:
