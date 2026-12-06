@@ -66,85 +66,52 @@
    ]
   },
   {
-   "id": "a01",
+   "id": "b01",
    "who": "finn",
    "kind": "zeile",
    "start": 6.945,
-   "end": 7.371,
-   "dur": 0.426,
-   "sub": "Hallo…?",
-   "rot": [],
-   "n": null,
-   "words": [
-    [
-     0.0,
-     0.32,
-     "Hallo?"
-    ]
-   ]
-  },
-  {
-   "id": "a02",
-   "who": "ich",
-   "kind": "zeile",
-   "start": 7.771,
-   "end": 10.926,
-   "dur": 3.155,
-   "sub": "Hör zu, Finn. Gleich rutscht der Draht runter.",
+   "end": 8.907,
+   "dur": 1.962,
+   "sub": "Nein. Ich geh nicht ran.",
    "rot": [
-    "Draht"
+    "nicht ran"
    ],
    "n": null,
    "words": [
     [
      0.0,
-     0.32,
-     "Hör"
+     0.42,
+     "Nein,"
     ],
     [
-     0.32,
-     0.62,
-     "zu,"
+     1.14,
+     1.2,
+     "ich"
     ],
     [
-     0.8,
-     0.94,
-     "Finn!"
+     1.2,
+     1.42,
+     "geh"
     ],
     [
-     1.46,
-     1.78,
-     "Gleich"
+     1.42,
+     1.66,
+     "nicht"
     ],
     [
-     1.78,
-     2.2,
-     "rutscht"
-    ],
-    [
-     2.2,
-     2.42,
-     "der"
-    ],
-    [
-     2.42,
-     2.68,
-     "Draht"
-    ],
-    [
-     2.68,
-     3.0,
-     "runter!"
+     1.66,
+     1.84,
+     "ran."
     ]
    ]
   },
   {
-   "id": "a03",
-   "who": "ich",
+   "id": "b02",
+   "who": "finn",
    "kind": "regel",
-   "start": 11.176,
-   "end": 15.67,
-   "dur": 4.494,
+   "start": 9.907,
+   "end": 14.928,
+   "dur": 5.021,
    "sub": "Wenn der Draht den Boden berührt: NICHT rennen. Kleine Schritte.",
    "rot": [
     "Kleine Schritte"
@@ -153,126 +120,129 @@
    "words": [
     [
      0.0,
-     0.42,
+     0.36,
      "Regel"
     ],
     [
-     0.42,
-     1.04,
-     "zwölf,"
+     0.36,
+     0.86,
+     "12."
     ],
     [
-     1.12,
-     1.28,
-     "wenn"
+     1.26,
+     1.44,
+     "Wenn"
     ],
     [
-     1.28,
-     1.56,
+     1.44,
+     1.7,
      "der"
     ],
     [
-     1.56,
-     1.82,
+     1.7,
+     1.98,
      "Draht"
     ],
     [
-     1.82,
      1.98,
+     2.16,
      "den"
     ],
     [
-     1.98,
-     2.24,
+     2.16,
+     2.42,
      "Boden"
     ],
     [
-     2.24,
-     2.64,
+     2.42,
+     2.9,
      "berührt,"
     ],
     [
-     2.86,
-     2.94,
+     3.36,
+     3.58,
      "nicht"
     ],
     [
-     2.94,
-     3.48,
+     3.58,
+     4.18,
      "rennen."
     ],
     [
-     3.72,
-     4.02,
+     4.46,
+     4.72,
      "Kleine"
     ],
     [
-     4.02,
-     4.38,
-     "Schritte!"
+     4.72,
+     5.0,
+     "Schritte."
     ]
    ]
   },
   {
-   "id": "a04",
-   "who": "lara",
+   "id": "b03",
+   "who": "emil",
    "kind": "zeile",
-   "start": 16.22,
-   "end": 17.231,
-   "dur": 1.011,
-   "sub": "Wer war das?",
+   "start": 15.378,
+   "end": 16.357,
+   "dur": 0.979,
+   "sub": "Wer schreibt dir das?",
    "rot": [],
    "n": null,
    "words": [
     [
      0.0,
-     0.4,
+     0.28,
      "Wer"
     ],
     [
-     0.4,
-     0.7,
-     "war"
+     0.28,
+     0.58,
+     "schreibt"
     ],
     [
-     0.7,
-     0.92,
+     0.58,
+     0.8,
+     "dir"
+    ],
+    [
+     0.8,
+     0.94,
      "das?"
     ]
    ]
   },
   {
-   "id": "a05",
+   "id": "b04",
    "who": "finn",
    "kind": "zeile",
-   "start": 17.531,
-   "end": 18.545,
-   "dur": 1.013,
-   "sub": "Das… war meine Stimme.",
-   "rot": [
-    "meine Stimme"
-   ],
+   "start": 16.657,
+   "end": 17.439,
+   "dur": 0.782,
+   "sub": "Ich weiß es nicht…",
+   "rot": [],
    "n": null,
    "words": [
     [
      0.0,
-     0.22,
-     "Das"
+     0.2,
+     "Ich"
     ],
     [
-     0.22,
+     0.2,
      0.4,
-     "war"
+     "weiß"
     ],
     [
      0.4,
-     0.64,
-     "meine"
+     0.58,
+     "es"
     ],
     [
-     0.64,
-     0.98,
-     "Stimme."
+     0.58,
+     0.7,
+     "nicht."
     ]
    ]
   },
@@ -280,8 +250,8 @@
    "id": "c01",
    "who": "emil",
    "kind": "zeile",
-   "start": 19.545,
-   "end": 20.825,
+   "start": 18.439,
+   "end": 19.719,
    "dur": 1.28,
    "sub": "Der Draht rutscht runter!",
    "rot": [
@@ -315,8 +285,8 @@
    "id": "c02",
    "who": "lara",
    "kind": "zeile",
-   "start": 21.275,
-   "end": 23.257,
+   "start": 20.169,
+   "end": 22.151,
    "dur": 1.982,
    "sub": "Finn! Lauf! Lauf!",
    "rot": [
@@ -345,8 +315,8 @@
    "id": "c03",
    "who": "finn",
    "kind": "zeile",
-   "start": 23.407,
-   "end": 25.821,
+   "start": 22.301,
+   "end": 24.715,
    "dur": 2.414,
    "sub": "Nein! Keiner rennt! Kleine Schritte!",
    "rot": [
@@ -385,8 +355,8 @@
    "id": "c04",
    "who": "finn",
    "kind": "zeile",
-   "start": 26.321,
-   "end": 28.543,
+   "start": 25.215,
+   "end": 27.437,
    "dur": 2.222,
    "sub": "Füße zusammen… kleine Schritte…",
    "rot": [
@@ -420,8 +390,8 @@
    "id": "c05",
    "who": "wolff",
    "kind": "zeile",
-   "start": 30.243,
-   "end": 32.694,
+   "start": 29.137,
+   "end": 31.589,
    "dur": 2.452,
    "sub": "Der Strom ist weg! Es ist vorbei!",
    "rot": [
@@ -470,8 +440,8 @@
    "id": "r13",
    "who": "finn",
    "kind": "regel",
-   "start": 33.994,
-   "end": 37.603,
+   "start": 32.889,
+   "end": 36.498,
    "dur": 3.608,
    "sub": "Alle leben. Jetzt schick Regel 1 ab.",
    "rot": [
@@ -530,8 +500,8 @@
    "id": "c06",
    "who": "lara",
    "kind": "zeile",
-   "start": 38.103,
-   "end": 41.06,
+   "start": 36.998,
+   "end": 39.954,
    "dur": 2.957,
    "sub": "Finn… das ist deine Nummer.",
    "rot": [
@@ -570,8 +540,8 @@
    "id": "c07",
    "who": "finn",
    "kind": "zeile",
-   "start": 41.41,
-   "end": 43.275,
+   "start": 40.304,
+   "end": 42.17,
    "dur": 1.866,
    "sub": "Ich war das. Die ganze Zeit.",
    "rot": [
@@ -615,8 +585,8 @@
    "id": "r1",
    "who": "finn",
    "kind": "regel",
-   "start": 44.275,
-   "end": 47.443,
+   "start": 43.17,
+   "end": 46.338,
    "dur": 3.167,
    "sub": "Steig aus. Bevor die Türen zugehen.",
    "rot": [
@@ -670,12 +640,17 @@
  "events": [
   {
    "kind": "buzz",
-   "t": 33.344,
+   "t": 9.257,
+   "regel": 12
+  },
+  {
+   "kind": "buzz",
+   "t": 32.239,
    "regel": 13
   },
   {
    "kind": "endkarte",
-   "t": 49.943
+   "t": 48.838
   },
   {
    "kind": "weiss",
@@ -695,38 +670,34 @@
   },
   {
    "kind": "rutsch",
-   "t": 19.245
+   "t": 18.139
   },
   {
    "kind": "schritte",
-   "t": 25.871
+   "t": 24.765
   },
   {
    "kind": "strom_weg",
-   "t": 29.293
+   "t": 28.187
   },
   {
    "kind": "tippen",
-   "t": 43.675
+   "t": 42.57
   },
   {
    "kind": "senden",
-   "t": 47.693
+   "t": 46.588
   },
   {
    "kind": "zugestellt",
-   "t": 48.243
+   "t": 47.138
   },
   {
-   "kind": "ran",
-   "t": 6.645
-  },
-  {
-   "kind": "aufgelegt",
-   "t": 16.02
+   "kind": "weg",
+   "t": 8.957
   }
  ],
- "total": 53.943,
+ "total": 52.838,
  "sr": 24000,
  "vorlaeufig": false
 }
