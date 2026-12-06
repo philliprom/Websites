@@ -16,28 +16,25 @@ CACHE = os.path.join(HERE, "tts_cache")
 TRIM = os.path.join(CACHE, "trim")
 
 # Pause VOR der Zeile (Sekunden); Standard 0.2
-GAP = {   # Pause VOR der Zeile (Teil 3, beide Zweige)
-    "v01": 0.6,          # Sekunde 0: Zug 2 kreischt mit Funken durch den Übergang, Lichtbogen am Stromabnehmer
-                         # (Ende wie bisher bei 2,151 s: die Pause in „Emil! Der Draht!“ ist jetzt kürzer)
-    "v02": 0.22,         # der Draht reißt (Knall bei riss_v), 0,3 s später „Finn!“; der Aufschlag auf dem Baum
-                         # fällt in die Pause vor „Hilf mir!“
-    "v03": 0.2605,       # Funken laufen über den Schrankenbaum zu Emils Händen -> weiß (Beginn wie bisher 3,974 s)
-    "a01": 1.45, "b01": 1.45,   # weiß, Teil-3-Pille: Lara im Gleis, Zug 2 kommt (Horn, Bremsen kreischen)
-    "b02": 0.15, "w00": 0.25, "a02": 0.2, "b03": 0.2,
-    "a03": 2.7, "b04": 2.7,     # Sprung zurück, der Zug donnert vorbei (Funken), dann die Nachricht
-    "w01": 1.5,          # der Zug ist durch, Stille, über dem Übergang knistert der Fahrdraht
-    "w02": 1.1,          # Finn schaut hoch: der Draht hängt durch
-    "r10": 0.75, "w03": 0.45, "w04": 0.15,
-    "w05": 1.9,          # der Draht reißt, Finn reißt Emil zurück, Aufschlag auf Schranke und Motorhaube
-    "w06": 0.55, "w07": 0.2, "r11": 0.8,
-    "w08": 1.45,         # Finns Handy klingelt: UNBEKANNTE NUMMER
+GAP = {   # Pause VOR der Zeile (Teil 4 · Finale, beide Zweige)
+    "v01": 0.55,         # Sekunde 0: der Draht liegt funkensprühend auf Wolffs Haube und beginnt zu rutschen
+    "v02": 0.5,          # Aufschlag auf dem Asphalt (Blitz), Funken kriechen auf Finn zu
+    "a01": 1.9, "b01": 1.9,     # weiß, Catcher, dann klingelt das Handy: UNBEKANNTE NUMMER
+    "a02": 0.4, "a03": 0.25, "a04": 0.55, "a05": 0.3,
+    "b02": 1.0,          # weggedrückt, sofort vibriert es: Regel 12 als Nachricht
+    "b03": 0.45, "b04": 0.3,
+    "c01": 1.0,          # Stille, Knistern: der Draht rutscht wirklich
+    "c02": 0.45, "c03": 0.15, "c04": 0.5,
+    "c05": 1.7,          # alle schieben sich weg, dann sind die Funken weg (Strom aus)
+    "r13": 1.3, "c06": 0.5, "c07": 0.35,
+    "r1": 1.0,           # Finn tippt Regel 1 und schickt sie ab
 }
 PROV = os.environ.get("PROV") == "1"   # Probe-Zeitleiste ohne Stimmen (13 Zeichen/s geschätzt)
 END_PAUSE = 1.5
 END_CARD = 4.0
 REGEL_TEMPO = 1.0       # keine künstliche Beschleunigung mehr (klang unnatürlich)
 MAX_PAUSE = 0.45        # nur sehr lange Pausen innerhalb einer Zeile kürzen
-PAUSE = {"v01": 0.2}    # Panikrufe in einem Atemzug: „Emil! Der Draht!“ hatte 0,46 s Pause (klang abgehackt)
+PAUSE = {"v02": 0.22, "c02": 0.22}    # Panikrufe in einem Atemzug
 
 
 def cap_pauses(w, sr, max_pause=MAX_PAUSE, thr_db=-40):
@@ -131,7 +128,7 @@ def main():
         if w is not None:
             sf.write(os.path.join(TRIM, f'{l["id"]}.wav'), w, sr)
         gap = GAP.get(l["id"], 0.2)
-        if l["kind"] == "regel" and l["n"] not in seen_n:
+        if l["kind"] == "regel" and l["n"] not in seen_n and l["who"] != "ich" and l["id"] != "r1":
             seen_n.add(l["n"])
             events.append(dict(kind="buzz", t=round(t + max(0.1, gap - 0.65), 3), regel=l["n"]))   # kurz vor der Regel
         t += gap
@@ -145,20 +142,21 @@ def main():
     S, E = (lambda i: L[i]["start"]), (lambda i: L[i]["end"])
     zw = "b" if "b01" in L else "a"
     ev = dict(
-        riss_v=E("v01") - 0.03,                           # Vision: der Stromabnehmer reißt den Draht (Knall, Blitz),
-                                                          # gleich nach Laras „Draht!“ (vorher S("v02") - 0,15)
-        weiss_v=E("v03") + 0.12,                          # die Funken erreichen Emils Hände -> weiß
-        start_r=E("v03") + 0.55,                          # Wirklichkeit: Lara im Gleis, Zug 2 kommt
-        lauf=(S("a01") + 0.1) if zw == "a" else (S("b02") - 0.05),   # A: Finn rennt los, B: Emil rennt los
-        raus=E("a02" if zw == "a" else "b03") - 0.3,      # der Fuß rutscht aus dem Schuh
-        sprung=E("a02" if zw == "a" else "b03") + 0.05,   # beide werfen sich zurück
+        rutsch_v=S("v01") + 0.15,                         # Vision: der Draht rutscht von der Haube
+        weiss_v=E("v02") + 0.25,                          # ein Bogen springt vom Boden hoch -> weiß
+        anruf=(S("a01") if zw == "a" else S("b01")) - 1.35,   # das Handy klingelt
+        rutsch=S("c01") - 0.3,                            # Wirklichkeit: der Draht rutscht
+        schritte=E("c03") + 0.05,                         # alle schieben sich mit kleinen Schritten weg
+        strom_weg=E("c04") + 0.75,                        # Funken erlöschen: der Strom ist weg
+        tippen=S("r1") - 0.6,                             # Finn tippt Regel 1
+        senden=E("r1") + 0.25,                            # abgeschickt …
     )
-    ev["vorbei"] = ev["sprung"] + 0.6                     # die Zugspitze ist an Laras Platz vorbei
-    ev["halt"] = ev["vorbei"] + 10.0                       # Zug steht (Ende hinter dem Übergang)
-    ev["sack"] = ev["vorbei"] + 8.3                        # das Zugende ist durch: der Draht sackt durch
-    ev["schnitt"] = S("w02") - 0.6                         # alle wieder auf der Straßenseite
-    ev["riss"] = E("w04") + 0.12                           # der Draht reißt
-    ev["anruf"] = E("r11") + 0.45                          # das Handy klingelt
+    ev["zugestellt"] = ev["senden"] + 0.55                # … zugestellt um 07:42
+    if zw == "a":
+        ev["ran"] = S("a01") - 0.3                        # A: Finn nimmt ab (Lautsprecher)
+        ev["aufgelegt"] = E("a03") + 0.35                 # das Gespräch bricht ab
+    else:
+        ev["weg"] = E("b01") + 0.05                       # B: Finn drückt weg
     events.append(dict(kind="weiss", t=round(ev["weiss_v"], 3)))
     for k, v in ev.items():
         events.append(dict(kind=k, t=round(v, 3)))

@@ -52,12 +52,14 @@ class Draht:
     """Simulation eines Ablaufs. zug: fn(t) -> x der Zugspitze (Front nach −x) oder None; knister: Zeiten kleiner
     Stöße am Bruch (Lichtbögen)."""
 
-    def __init__(self, cfg, t_riss, t_sack=None, t_start=None, t_end=None, zug=None, knister=(), auto=True, seed=7):
+    def __init__(self, cfg, t_riss, t_sack=None, t_start=None, t_end=None, zug=None, knister=(), auto=True, seed=7,
+                 rutsch=None):
         self.c = dict(cfg)
         self.t_riss, self.t_sack = t_riss, t_sack
         self.t_start = (t_sack if t_sack is not None else t_riss) - 0.2 if t_start is None else t_start
         self.t_end = t_riss + 4.0 if t_end is None else t_end
         self.zug, self.auto = zug, auto
+        self.rutsch = rutsch      # Teil 4: dict(t, kante, boden, dauer=(rutschen, fallen)) für die rechte Spitze
         self.knister = sorted(knister)
         self.rng = np.random.default_rng(seed)
         bx = self.c["bx"]
@@ -120,6 +122,11 @@ class Draht:
                 # Spitzen nach dem Riss: Bahn
                 if gerissen:
                     for s, i in (("l", tip_l), ("r", tip_r)):
+                        if s == "r" and self.rutsch is not None and t >= self.rutsch["t"]:
+                            p = self._rutsch_pos(t)          # Teil 4: rutscht von der Haube auf den Asphalt
+                            prev[i] = pos[i] if "r2" not in self.landung else p
+                            pos[i] = p
+                            continue
                         u = min(1.0, (t - self.t_riss) / fall[s])
                         p = _bez(start[s], ctrl[s], ziel[s], u ** 1.7)
                         if u >= 1.0:
@@ -147,6 +154,24 @@ class Draht:
                 self._kollision(pos, prev, inv, t, dt)
             if f >= f0:
                 self.frames[f] = (pos[:N_L].copy(), pos[N_L:].copy())
+
+    def _rutsch_pos(self, t):
+        """Teil 4: Die rechte Spitze rutscht über die Haube zur Kante (immer schneller) und fällt auf den Asphalt."""
+        R = self.rutsch
+        a = np.array(self.c["ziel_r"], float)
+        k = np.array(R["kante"], float)
+        b = np.array(R["boden"], float)
+        d1, d2 = R["dauer"]
+        u = t - R["t"]
+        if u < d1:
+            return a + (k - a) * (u / d1) ** 2
+        u -= d1
+        if u < d2:
+            ctrl = k + np.array(R.get("schub", (-0.22, -0.08, 0.05)))
+            return _bez(k, ctrl, b, (u / d2) ** 1.7)
+        self.landung.setdefault("r2", R["t"] + d1 + d2)
+        tl = u - d2
+        return b + np.array([0.0, 0.0, 0.07 * math.exp(-tl / 0.08) * abs(math.sin(2 * math.pi * 6.0 * tl))])
 
     def _kollision(self, pos, prev, inv, t, dt):
         frei = inv > 0

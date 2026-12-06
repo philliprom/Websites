@@ -105,6 +105,8 @@ class Actor:
         self.blink_off = False
         self.mouth_closed = 0.3
         self.idle = 1.0
+        self.takt = 1.9           # Schritte/s beim Gehen
+        self.schritt = 1.0        # Schrittweite (Teil 4: kleine Schritte, Füße zusammen = 0,3)
         self.lean = []            # (t, (x, z) Grad, dauer) Oberkörper
         rest = "sitzen" if seated else "stehen"
         for s in ("l", "r"):
@@ -240,17 +242,17 @@ class Actor:
                                  lambda a_, b_, w: tuple(x + (y - x) * w for x, y in zip(a_, b_)))
             sxr, ab, sz, el = a
             if walking > 0:
-                ph = 2 * math.pi * 1.9 * t + (0 if s == "l" else math.pi)
-                sxr += walking * 28 * math.sin(ph)
-                el += walking * -25
+                ph = 2 * math.pi * self.takt * t + (0 if s == "l" else math.pi)
+                sxr += walking * 28 * self.schritt * math.sin(ph)
+                el += walking * -25 * self.schritt
             o[f"schulter_{s}"].rotation_euler = (math.radians(sxr), math.radians(-sx * ab), math.radians(sx * sz))
             o[f"ellbogen_{s}"].rotation_euler = (math.radians(el), 0, 0)
         # Beine beim Gehen
         if not self.seated:
-            ph = 2 * math.pi * 1.9 * t
+            ph = 2 * math.pi * self.takt * t
             for s, off in (("l", 0), ("r", math.pi)):
-                hip = walking * 26 * math.sin(ph + off)
-                knee = walking * 38 * max(0.0, math.sin(ph + off + 1.3))
+                hip = walking * 26 * self.schritt * math.sin(ph + off)
+                knee = walking * 38 * self.schritt * max(0.0, math.sin(ph + off + 1.3))
                 o[f"huefte_{s}"].rotation_euler = (math.radians(-hip), 0, 0)
                 o[f"knie_{s}"].rotation_euler = (math.radians(knee), 0, 0)
             o["becken"].location.z = self.becken_z0 + walking * 0.025 * abs(math.sin(ph))
