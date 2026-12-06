@@ -699,6 +699,10 @@ for k in range(4):                               # nach einer Weile: Vögel
 # ================================================================ Handy
 _kl_bis = (RAN if RAN is not None else WEG) or (ANRUF + 3.0)
 _kl = klingelton(_kl_bis - ANRUF + 0.05, 1.0)
+if "b01" in LN:   # B: Finn spricht, während es klingelt – Klingelton darunter leiser (sonst klingt „geh“ wie „gehe“)
+    _tt = ANRUF + np.arange(len(_kl)) / SR
+    _a, _e = LN["b01"]["start"] - 0.05, LN["b01"]["end"] + 0.05
+    _kl = _kl * (1 - 0.7 * np.clip(np.minimum((_tt - _a + 0.1) / 0.1, (_e + 0.1 - _tt) / 0.1), 0, 1))
 put(fx, _kl * 0.5, ANRUF, 1.0, 0.0)
 _vb = probe("vibration", peak_db=-6, fade=0.01)
 if _vb is not None:
