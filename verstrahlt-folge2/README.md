@@ -24,7 +24,13 @@ Keine Drogen: „high“ kommt nur vom Schlafmangel und den Energydrinks.
 
 Länge 73,6 s, 30 fps, 1080×1920, Lautheit −14 LUFS. Inhalte im sicheren Bereich (y 288–1248).
 
-**Prüfung (Endmix):** PRUEFUNG
+**Prüfung (Endmix):** Whisper erkennt alle 19 Zeilen wortgleich; die 3 Abweichungen der Skill-Prüfung sind nur
+Schreibweisen (Nullschlaf/null Schlaf, Dreckssonne/Drecks-Sonne, 40/vierzig). Alle vier Refrains werden als
+„Du bist so fucking high!“ erkannt (englisches „high“). Lautheit −14,5 LUFS (ohne Musik −14,6), echte Spitze
+−1,7 dBTP (ohne Musik −1,6). Kontaktbogen jede Sekunde geprüft: Stiefel, Gesichter, Schilder und Sprechblasen im
+sicheren Bereich; lange Wörter höchstens 840 px breit (frei von den TikTok-Knöpfen rechts). In der Stiefel-Einstellung
+(`03b_stiefel`) stehen die Wörter höher (`CAP_Y_SHOT`), damit der Stiefel frei bleibt; Zeiger- und Endgegner-Schild
+enden mit ihrer Einstellung.
 
 ## Ablauf (Befehle)
 
@@ -71,5 +77,5 @@ Vorschau einzelner Zeitpunkte mit allen Effekten: `python3 assemble.py build/fra
 - `assemble.py`: Nachtstimmung je Set, Leuchten (Laternen, Fenster, Lichterkette), Schnee, Türspion-Fischauge mit
   Messingring, rot-grünes Blinken auf dem Gesicht, Endgegner-Schild mit Lebensbalken, Wort-Untertitel (Schlüsselwörter
   gelb, „Rot. Grün.“ farbig), Refrain-Effekt (Ranzoom, wackelndes HIGH, Funkeln), Schilder und Geräuschwörter,
-  Sprechblasen (Nikolaus, Mama), „TAG 6“.
+  Sprechblasen (Nikolaus im Türspion, Mama mit Anruf-Abzeichen), „TAG 6“.
 - `make_cover.py`: Titelbild aus einem Bild im Türspion, mit Leuchten, Schnee und Fischauge wie im Schnitt.

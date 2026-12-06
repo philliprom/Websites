@@ -220,7 +220,7 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild" and e["t
     if art == "zeiger" and text in ZEIGER_POS:
         dx, y = ZEIGER_POS[text]
     dauer = {"gross": 99.0, "boss": 1.6}.get(art, 1.15)
-    if art == "zeiger":                         # zeigt auf etwas im Bild: endet spätestens mit der Einstellung
+    if art in ("zeiger", "boss"):               # gehört zu etwas im Bild: endet spätestens mit der Einstellung
         dauer = min(dauer, max(0.45, set_ende(e["t"]) - 0.02 - e["t"]))
     for _s in SHOTS:                             # dort stehen die Wörter höher: Schilder von davor enden am Schnitt
         if _s["id"] in CAP_Y_SHOT and e["t"] < _s["t0"] < e["t"] + dauer:
@@ -263,8 +263,10 @@ def blase(text, telefon=False, gelb_w=()):
             d.text((x, y), w, font=f, fill=col)
             x += d0.textlength(w + " ", font=f)
         y += lh
-    if telefon:
-        icon_handy(d, 20 + bw - 70, 2, 64, DUNKEL)
+    if telefon:                                 # Anruf-Abzeichen oben rechts: dunkler Kreis mit weißem Handy
+        cx, cy, r = 20 + bw - 34, 32, 32
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=DUNKEL, outline=(255, 255, 255), width=4)
+        icon_handy(d, cx - 20, cy - 20, 40, (255, 255, 255))
     return mit_schatten(img)
 
 
@@ -515,7 +517,7 @@ def compose(frame, t):
             if s["balken"]:                         # Lebensbalken läuft voll
                 ov = ov.copy()
                 x0, y0, x1, y1 = s["balken"]
-                f = ease(u / 0.5)
+                f = ease(u / 0.35)
                 if f > 0.01:
                     ImageDraw.Draw(ov).rounded_rectangle((x0, y0, x0 + (x1 - x0) * f, y1), radius=8, fill=(232, 36, 40))
             if s["art"] == "geraeusch":
