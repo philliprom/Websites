@@ -190,7 +190,7 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
     dx = {"gross": 0, "zeiger": 0, "kalender": 250 * _seite, "uhr": 0}.get(art, 170 * _seite)
     y = {"gross": 560, "zeiger": 610, "kalender": 520, "uhr": 640}.get(art, 600)
     SCHILDER.append(dict(t0=e["t"], t1=e["t"] + (99.0 if art == "gross" else 1.15), img=img, x=(W - img.width) // 2 + dx,
-                         y=y - img.height // 2, art=art))
+                         y=y - img.height // 2, art=art, folge="sonne" if text == "FEUERBALL" else None))
 for cur, nxt in zip(SCHILDER, SCHILDER[1:]):     # nicht zwei Schilder übereinander
     if cur["art"] != "gross":
         cur["t1"] = min(cur["t1"], nxt["t0"] - 0.02)
@@ -316,7 +316,7 @@ def grade(arr, t, shot):
     a = arr.astype(np.float32)
     st = shot["set"]
     if st == "zimmer":
-        a = a * np.array([0.92, 0.9, 1.12], dtype=np.float32) + np.array([4, 0, 14], dtype=np.float32)
+        a = a * np.array([0.95, 0.93, 1.07], dtype=np.float32) + np.array([2, 0, 9], dtype=np.float32)
         a = a * vignette(0.55)
     elif st == "strasse":
         grau = a.mean(axis=2, keepdims=True)
@@ -403,8 +403,13 @@ def compose(frame, t):
                 ov = ov.rotate(3 * math.sin(t * 40), resample=Image.BILINEAR)
             if sc > 1.001:
                 ov = ov.resize((int(ov.width * sc), int(ov.height * sc)), Image.BILINEAR)
-            img.alpha_composite(ov, (max(0, min(W - ov.width, s["x"] - (ov.width - s["img"].width) // 2)),
-                                     max(0, s["y"] - (ov.height - s["img"].height) // 2)))
+            sx, sy = s["x"], s["y"]
+            p = PUNKTE.get(f_nr, {}).get("sonne") if s.get("folge") == "sonne" else None
+            if p:                                   # Zeiger sitzt über der Sonne und zeigt auf sie
+                sx = int(p[0] * W - s["img"].width / 2)
+                sy = max(300, int(p[1] * H - p[2] * W - s["img"].height - 6))
+            img.alpha_composite(ov, (max(0, min(W - ov.width, sx - (ov.width - s["img"].width) // 2)),
+                                     max(0, sy - (ov.height - s["img"].height) // 2)))
     for w in WORTE:
         if w["t0"] <= t < w["t1"]:
             u = t - w["t0"]

@@ -284,7 +284,7 @@ for k, h in enumerate(HIGHS):
     ende = HIGHS[k + 1] if k + 1 < len(HIGHS) else T_STILL
     segmente.append((h, ende, STARTS[k + 1] if k + 1 < len(HIGHS) else None))
 segmente.append((T_WEITER, T_TAG4, None))
-PEGEL_MUSIK = -23.5          # dBFS (RMS) des Beats ohne Absenkung, Stimme liegt bei −17,5
+PEGEL_MUSIK = -22.0          # dBFS (RMS) des Beats ohne Absenkung, Stimme liegt bei −17,5 (Vorbild: Musik 3–7 dB darunter)
 for a, b, dumpf_ab in segmente:
     y = beat(b - a + 0.02)
     y = y * 10 ** ((PEGEL_MUSIK - rms_db(y)) / 20)

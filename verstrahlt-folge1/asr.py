@@ -52,8 +52,23 @@ def norm(s):
     return [re.sub(r"([aeiouäöü])h(?=[^aeiouäöü]|$)", r"\1", w) for w in out]
 
 
+def _verbinde(a, b):
+    """Zusammengesetzte Wörter angleichen: „Neon -Weste“ = Neonweste, „Scheißangriff“ = scheiß Angriff."""
+    ziel, out, i = set(b), [], 0
+    while i < len(a):
+        if i + 1 < len(a) and a[i] + a[i + 1] in ziel:
+            out.append(a[i] + a[i + 1])
+            i += 2
+        else:
+            out.append(a[i])
+            i += 1
+    return out
+
+
 def wer(ref, hyp):
     r, h = norm(ref), norm(hyp)
+    h = _verbinde(h, r)
+    r = _verbinde(r, h)
     d = list(range(len(h) + 1))
     for i in range(1, len(r) + 1):
         prev, d[0] = d[0], i

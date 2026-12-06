@@ -118,10 +118,13 @@ def messen():
 
 
 def wahl():
+    import asr
     rows = json.load(open(os.path.join(TAKES, "mess.json")))
     out = {}
     for l in LINES:
         cand = [(k, r) for k, r in rows.items() if r["id"] == l["id"]]
+        for _k, r in cand:      # WER neu aus dem gespeicherten Text (Wortzusammensetzungen werden jetzt angeglichen)
+            r["wer"] = round(asr.wer(l["say"], r["hyp"]), 3)
         if l["who"] == "erzaehler":
             cand = [(k, r) for k, r in cand if f"_{REF}_" in k]
         if not cand:
