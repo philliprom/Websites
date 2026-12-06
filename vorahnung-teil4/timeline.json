@@ -1,0 +1,703 @@
+{
+ "lines": [
+  {
+   "id": "v01",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 0.55,
+   "end": 1.83,
+   "dur": 1.28,
+   "sub": "Der Draht rutscht runter!",
+   "rot": [
+    "rutscht runter"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Der"
+    ],
+    [
+     0.22,
+     0.56,
+     "Draht"
+    ],
+    [
+     0.56,
+     0.84,
+     "rutscht"
+    ],
+    [
+     0.84,
+     1.16,
+     "runter!"
+    ]
+   ]
+  },
+  {
+   "id": "v02",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 2.33,
+   "end": 5.045,
+   "dur": 2.715,
+   "sub": "Finn! Lauf! Lauf!",
+   "rot": [
+    "Lauf"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.5,
+     "Finn!"
+    ],
+    [
+     1.12,
+     1.52,
+     "Lauf!"
+    ],
+    [
+     2.1,
+     2.62,
+     "Lauf!"
+    ]
+   ]
+  },
+  {
+   "id": "b01",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 6.945,
+   "end": 8.907,
+   "dur": 1.962,
+   "sub": "Nein. Ich geh nicht ran.",
+   "rot": [
+    "nicht ran"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Nein,"
+    ],
+    [
+     1.14,
+     1.2,
+     "ich"
+    ],
+    [
+     1.2,
+     1.42,
+     "geh"
+    ],
+    [
+     1.42,
+     1.66,
+     "nicht"
+    ],
+    [
+     1.66,
+     1.84,
+     "ran."
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "who": "finn",
+   "kind": "regel",
+   "start": 9.907,
+   "end": 14.928,
+   "dur": 5.021,
+   "sub": "Wenn der Draht den Boden berührt: NICHT rennen. Kleine Schritte.",
+   "rot": [
+    "Kleine Schritte"
+   ],
+   "n": 12,
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Regel"
+    ],
+    [
+     0.36,
+     0.86,
+     "12."
+    ],
+    [
+     1.26,
+     1.44,
+     "Wenn"
+    ],
+    [
+     1.44,
+     1.7,
+     "der"
+    ],
+    [
+     1.7,
+     1.98,
+     "Draht"
+    ],
+    [
+     1.98,
+     2.16,
+     "den"
+    ],
+    [
+     2.16,
+     2.42,
+     "Boden"
+    ],
+    [
+     2.42,
+     2.9,
+     "berührt,"
+    ],
+    [
+     3.36,
+     3.58,
+     "nicht"
+    ],
+    [
+     3.58,
+     4.18,
+     "rennen."
+    ],
+    [
+     4.46,
+     4.72,
+     "Kleine"
+    ],
+    [
+     4.72,
+     5.0,
+     "Schritte."
+    ]
+   ]
+  },
+  {
+   "id": "b03",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 15.378,
+   "end": 16.357,
+   "dur": 0.979,
+   "sub": "Wer schreibt dir das?",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Wer"
+    ],
+    [
+     0.28,
+     0.58,
+     "schreibt"
+    ],
+    [
+     0.58,
+     0.8,
+     "dir"
+    ],
+    [
+     0.8,
+     0.94,
+     "das?"
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 16.657,
+   "end": 17.439,
+   "dur": 0.782,
+   "sub": "Ich weiß es nicht…",
+   "rot": [],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Ich"
+    ],
+    [
+     0.2,
+     0.4,
+     "weiß"
+    ],
+    [
+     0.4,
+     0.58,
+     "es"
+    ],
+    [
+     0.58,
+     0.7,
+     "nicht."
+    ]
+   ]
+  },
+  {
+   "id": "c01",
+   "who": "emil",
+   "kind": "zeile",
+   "start": 18.439,
+   "end": 19.719,
+   "dur": 1.28,
+   "sub": "Der Draht rutscht runter!",
+   "rot": [
+    "rutscht runter"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Der"
+    ],
+    [
+     0.22,
+     0.56,
+     "Draht"
+    ],
+    [
+     0.56,
+     0.84,
+     "rutscht"
+    ],
+    [
+     0.84,
+     1.16,
+     "runter!"
+    ]
+   ]
+  },
+  {
+   "id": "c02",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 20.169,
+   "end": 22.151,
+   "dur": 1.982,
+   "sub": "Finn! Lauf! Lauf!",
+   "rot": [
+    "Lauf"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Finn!"
+    ],
+    [
+     0.92,
+     1.28,
+     "Lauf!"
+    ],
+    [
+     1.58,
+     1.96,
+     "Lauf!"
+    ]
+   ]
+  },
+  {
+   "id": "c03",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 22.301,
+   "end": 24.715,
+   "dur": 2.414,
+   "sub": "Nein! Keiner rennt! Kleine Schritte!",
+   "rot": [
+    "Keiner rennt"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.46,
+     "Nein!"
+    ],
+    [
+     0.88,
+     1.08,
+     "Keiner"
+    ],
+    [
+     1.08,
+     1.56,
+     "rennt!"
+    ],
+    [
+     1.84,
+     2.04,
+     "Kleine"
+    ],
+    [
+     2.04,
+     2.32,
+     "Schritte!"
+    ]
+   ]
+  },
+  {
+   "id": "c04",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 25.215,
+   "end": 27.437,
+   "dur": 2.222,
+   "sub": "Füße zusammen… kleine Schritte…",
+   "rot": [
+    "Füße zusammen"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.48,
+     "Füße"
+    ],
+    [
+     0.48,
+     1.12,
+     "zusammen,"
+    ],
+    [
+     1.6,
+     1.8,
+     "kleine"
+    ],
+    [
+     1.8,
+     2.2,
+     "Schritte."
+    ]
+   ]
+  },
+  {
+   "id": "c05",
+   "who": "wolff",
+   "kind": "zeile",
+   "start": 29.137,
+   "end": 31.589,
+   "dur": 2.452,
+   "sub": "Der Strom ist weg! Es ist vorbei!",
+   "rot": [
+    "vorbei"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Der"
+    ],
+    [
+     0.24,
+     0.64,
+     "Strom"
+    ],
+    [
+     0.64,
+     0.92,
+     "ist"
+    ],
+    [
+     0.92,
+     1.14,
+     "weg."
+    ],
+    [
+     1.6,
+     1.74,
+     "Es"
+    ],
+    [
+     1.74,
+     2.02,
+     "ist"
+    ],
+    [
+     2.02,
+     2.28,
+     "vorbei."
+    ]
+   ]
+  },
+  {
+   "id": "r13",
+   "who": "finn",
+   "kind": "regel",
+   "start": 32.889,
+   "end": 36.498,
+   "dur": 3.608,
+   "sub": "Alle leben. Jetzt schick Regel 1 ab.",
+   "rot": [
+    "Regel 1"
+   ],
+   "n": 13,
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Regel"
+    ],
+    [
+     0.36,
+     0.92,
+     "13."
+    ],
+    [
+     1.32,
+     1.54,
+     "Alle"
+    ],
+    [
+     1.54,
+     1.86,
+     "leben."
+    ],
+    [
+     2.38,
+     2.68,
+     "Jetzt"
+    ],
+    [
+     2.68,
+     2.92,
+     "schick"
+    ],
+    [
+     2.92,
+     3.14,
+     "Regel"
+    ],
+    [
+     3.14,
+     3.44,
+     "1"
+    ],
+    [
+     3.44,
+     3.58,
+     "ab."
+    ]
+   ]
+  },
+  {
+   "id": "c06",
+   "who": "lara",
+   "kind": "zeile",
+   "start": 36.998,
+   "end": 39.954,
+   "dur": 2.957,
+   "sub": "Finn… das ist deine Nummer.",
+   "rot": [
+    "deine Nummer"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.44,
+     "Finn,"
+    ],
+    [
+     1.04,
+     1.12,
+     "das"
+    ],
+    [
+     1.12,
+     1.38,
+     "ist"
+    ],
+    [
+     1.38,
+     1.54,
+     "deine"
+    ],
+    [
+     1.54,
+     1.92,
+     "Nummer!"
+    ]
+   ]
+  },
+  {
+   "id": "c07",
+   "who": "finn",
+   "kind": "zeile",
+   "start": 40.304,
+   "end": 42.17,
+   "dur": 1.866,
+   "sub": "Ich war das. Die ganze Zeit.",
+   "rot": [
+    "Ich war das"
+   ],
+   "n": null,
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Ich"
+    ],
+    [
+     0.2,
+     0.38,
+     "war"
+    ],
+    [
+     0.38,
+     0.74,
+     "das."
+    ],
+    [
+     1.08,
+     1.32,
+     "Die"
+    ],
+    [
+     1.32,
+     1.56,
+     "ganze"
+    ],
+    [
+     1.56,
+     1.84,
+     "Zeit."
+    ]
+   ]
+  },
+  {
+   "id": "r1",
+   "who": "finn",
+   "kind": "regel",
+   "start": 43.17,
+   "end": 46.338,
+   "dur": 3.167,
+   "sub": "Steig aus. Bevor die Türen zugehen.",
+   "rot": [
+    "Steig aus"
+   ],
+   "n": 1,
+   "words": [
+    [
+     0.0,
+     0.32,
+     "Regel"
+    ],
+    [
+     0.32,
+     0.92,
+     "1."
+    ],
+    [
+     1.22,
+     1.44,
+     "Steig"
+    ],
+    [
+     1.44,
+     1.84,
+     "aus,"
+    ],
+    [
+     2.22,
+     2.38,
+     "bevor"
+    ],
+    [
+     2.38,
+     2.58,
+     "die"
+    ],
+    [
+     2.58,
+     2.8,
+     "Türen"
+    ],
+    [
+     2.8,
+     3.1,
+     "zugehen."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "buzz",
+   "t": 9.257,
+   "regel": 12
+  },
+  {
+   "kind": "buzz",
+   "t": 32.239,
+   "regel": 13
+  },
+  {
+   "kind": "endkarte",
+   "t": 47.838
+  },
+  {
+   "kind": "weiss",
+   "t": 5.295
+  },
+  {
+   "kind": "rutsch_v",
+   "t": 0.7
+  },
+  {
+   "kind": "weiss_v",
+   "t": 5.295
+  },
+  {
+   "kind": "anruf",
+   "t": 5.595
+  },
+  {
+   "kind": "rutsch",
+   "t": 18.139
+  },
+  {
+   "kind": "schritte",
+   "t": 24.765
+  },
+  {
+   "kind": "strom_weg",
+   "t": 28.187
+  },
+  {
+   "kind": "tippen",
+   "t": 42.57
+  },
+  {
+   "kind": "senden",
+   "t": 46.588
+  },
+  {
+   "kind": "zugestellt",
+   "t": 47.138
+  },
+  {
+   "kind": "weg",
+   "t": 8.957
+  }
+ ],
+ "total": 51.838,
+ "sr": 24000,
+ "vorlaeufig": false
+}
