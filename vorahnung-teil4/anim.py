@@ -291,6 +291,7 @@ class POV:
         self.linear = False  # True: Position gleichmäßig (Laufen)
         self.follow = None   # fn(t) -> Vector: Versatz (fahrendes Auto)
         self.stoesse = []    # (t, amp in m, dauer): Ruck/Aufprall, abklingendes Rütteln
+        self.trippeln = []   # (t0, t1): Teil 4: kleine schnelle Schritte, Füße zusammen
 
     def stoss(self, t, amp=0.03, dur=0.6):
         self.stoesse.append((t, amp, dur))
@@ -337,6 +338,12 @@ class POV:
         if run > 0:
             p = p + Vector((0.025 * math.sin(2 * math.pi * 1.5 * t) * run, 0, 0.04 * abs(math.sin(2 * math.pi * 1.5 * t))
                             * run))
+        tr = 0.0
+        for (t0, t1) in self.trippeln:
+            tr = max(tr, min(smooth(t0, t0 + 0.2, t), 1 - smooth(t1 - 0.2, t1, t)))
+        if tr > 0:
+            p = p + Vector((0.006 * math.sin(2 * math.pi * 1.3 * t) * tr, 0,
+                            0.014 * abs(math.sin(2 * math.pi * 1.3 * t)) * tr))
         ruck = 0.0
         for (t0, amp, dur) in self.stoesse:
             if t0 <= t < t0 + dur:

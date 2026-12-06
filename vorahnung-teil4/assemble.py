@@ -1,7 +1,8 @@
-"""Schnitt DIE VORAHNUNG · Teil 2: Farbstimmung (Vision kühler), Lichtschein der Züge und Blinklichter (glanz.py),
-Untertitel (weiß, Schlüsselwörter rot), Regel-Banner der unbekannten Nummer, Hinweis „Ihr habt gewählt: LISTE ZEIGEN“,
-Zeitsprung-Karte, weißer Blitz beim Aufprall, Entscheidungskarte, Ton.
-Ergebnis: out/vorahnung_teil2_tiktok.mp4
+"""Schnitt DIE VORAHNUNG · Teil 4 · FINALE: Farbstimmung (Vision kühler), Lichtschein von Funken und Blinklichtern
+(glanz.py), Untertitel (weiß, Schlüsselwörter rot), Catcher, Hinweis „FINALE · Ihr habt gewählt: …“, Regel-Banner
+(Regel 12 von der unbekannten Nummer, Regel 13 von FINN (ICH), Regel 1 an FINN (ICH) mit „Zugestellt 07:42“),
+weißer Blitz am Ende der Vision, ENDE-Karte, Ton.
+Ergebnis: out/vorahnung_teil4_<Zweig>_tiktok.mp4
 
   python3 assemble.py <frames-ordner> [vorschau]   (vorschau: nur Standbilder an Prüfzeiten nach build/check_*.png)
 """
@@ -25,13 +26,13 @@ SHOTS = json.load(open(os.path.join(BUILD, "shots.json"), encoding="utf-8"))
 TOTAL = TL["total"]
 ENDK = [e["t"] for e in TL["events"] if e["kind"] == "endkarte"][0]
 TIMES = {1: "07:42", 2: "08:05", 3: "08:05", 4: "08:06", 5: "08:07", 6: "08:20", 7: "08:21", 8: "08:22", 9: "08:22",
-         10: "08:23", 11: "08:23"}
+         10: "08:23", 11: "08:23", 12: "08:24", 13: "08:25"}
 YELLOW = (255, 204, 0)
 _LN0 = {l["id"]: l for l in TL["lines"]}
 RED = (255, 59, 48)
 
 sys.path.insert(0, HERE)
-from story import CATCHER, ENDKARTE, INTRO, TITLE, PART, ZWEIG  # noqa: E402
+from story import CATCHER, ENDKARTE, INTRO, TITLE, PART, ZWEIG, UHR  # noqa: E402
 import glanz as GL  # noqa: E402
 EV = {e["kind"]: e["t"] for e in TL["events"]}
 T_AUFPRALL = EV.get("weiss_v", EV.get("aufprall_v", -1.0))   # Teil 3: Vision bis zum Weiß
@@ -137,12 +138,16 @@ def wrap(d, text, f, width):
     return lines
 
 
-def render_banner(n, text):
+ICH_BLAU = (52, 120, 246)        # wie in phone.py: Finns eigene Nummer (FINN (ICH))
+
+
+def render_banner(n, text, absender="UNBEKANNTE NUMMER", zeit=None, avatar=None, fuss=None):
+    """Regel-Banner. avatar: None = graues „?“, sonst (Buchstabe, Farbe). fuss: Zusatzzeile [(text, farbe), …]."""
     bw = 860
     f_h, f_r, f_t = font(30), font(64), font(46)
     tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     lines = wrap(tmp, text, f_t, bw - 80)
-    bh = 60 + 78 + 58 * len(lines) + 34
+    bh = 60 + 78 + 58 * len(lines) + 34 + (70 if fuss else 0)
     img = Image.new("RGBA", (bw + 40, bh + 40), (0, 0, 0, 0))
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).rounded_rectangle((20, 26, 20 + bw, 26 + bh), 34, fill=(0, 0, 0, 150))
@@ -151,11 +156,17 @@ def render_banner(n, text):
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((20, 20, 20 + bw, 20 + bh), 34, fill=(18, 18, 22, 238), outline=YELLOW, width=5)
     # Kopfzeile: Symbol, Absender, Uhrzeit
-    d.rounded_rectangle((50, 44, 92, 86), 10, fill=(90, 90, 100))
-    d.text((62, 44), "?", font=font(34), fill=(255, 255, 255))
-    d.text((108, 50), "UNBEKANNTE NUMMER", font=f_h, fill=(185, 185, 195))
-    tw = d.textlength(TIMES[n], font=f_h)
-    d.text((20 + bw - 34 - tw, 50), TIMES[n], font=f_h, fill=(185, 185, 195))
+    if avatar is None:
+        d.rounded_rectangle((50, 44, 92, 86), 10, fill=(90, 90, 100))
+        d.text((62, 44), "?", font=font(34), fill=(255, 255, 255))
+    else:
+        d.ellipse((50, 44, 92, 86), fill=avatar[1])
+        fa = font(30)
+        d.text((71 - d.textlength(avatar[0], font=fa) / 2, 46), avatar[0], font=fa, fill=(255, 255, 255))
+    d.text((108, 50), absender, font=f_h, fill=(185, 185, 195) if avatar is None else (225, 232, 255))
+    zeit = TIMES[n] if zeit is None else zeit
+    tw = d.textlength(zeit, font=f_h)
+    d.text((20 + bw - 34 - tw, 50), zeit, font=f_h, fill=(185, 185, 195))
     d.text((50, 100), f"REGEL {n}", font=f_r, fill=YELLOW)
     for k, ln in enumerate(lines):
         y = 100 + 82 + 58 * k
@@ -165,6 +176,13 @@ def render_banner(n, text):
                 245, 245, 245)
             d.text((x, y), w, font=f_t, fill=col)
             x += d.textlength(w + " ", font=f_t)
+    if fuss:   # Teil 4: „Zugestellt · 07:42“ unter der gesendeten Regel 1
+        y = 100 + 82 + 58 * len(lines) + 10
+        d.line((50, y - 6, 20 + bw - 30, y - 6), fill=(70, 70, 80), width=2)
+        x = 50
+        for txt, col in fuss:
+            d.text((x, y + 4), txt, font=f_t, fill=col)
+            x += d.textlength(txt, font=f_t)
     return img
 
 
@@ -173,13 +191,30 @@ _regeln = [l for l in TL["lines"] if l["kind"] == "regel"]
 for l in _regeln:
     zweite = l["id"].endswith("b") and any(m["n"] == l["n"] and m["id"] != l["id"] for m in _regeln)
     buzz = [e["t"] for e in TL["events"] if e["kind"] == "buzz" and e.get("regel") == l["n"]
-            and bool(e.get("zweite")) == zweite][0]
+            and bool(e.get("zweite")) == zweite]
     gleiche = [m for m in _regeln if m["n"] == l["n"]]
     if len(gleiche) > 1:   # Teil 5: zwei Nachrichten „Regel 17“ – beide stehen, bis die zweite vorgelesen ist
         t1 = max(m["end"] for m in gleiche) + 0.7
     else:
         t1 = l["end"] + 0.7
-    BANNERS.append(dict(t0=buzz + 0.3, t1=t1, img=render_banner(l["n"], l["sub"]), zweite=zweite))
+    art = dict()
+    if l["who"] == "ich":          # Teil 4 A: Regel 12 kommt gesprochen, im Anruf der unbekannten Nummer
+        t0 = l["start"] - 0.1
+        art = dict(absender="UNBEKANNTE NUMMER · ANRUF", zeit=UHR["r12"])
+    elif l["n"] == 13 and "rutsch" in EV:   # Teil 4: Regel 13 kommt von Finns eigener Nummer
+        t0 = buzz[0] + 0.3
+        art = dict(absender="FINN (ICH)", avatar=("F", ICH_BLAU), zeit=UHR["r13"])
+    elif l["n"] == 1 and "zugestellt" in EV:   # Teil 4: Finn schickt Regel 1 an sich selbst
+        t0 = EV["tippen"] + 0.35
+        t1 = ENDK - 0.05
+        art = dict(absender="AN: FINN (ICH)", avatar=("F", ICH_BLAU), zeit=UHR["r13"])
+    else:
+        t0 = buzz[0] + 0.3
+    b_ = dict(t0=t0, t1=t1, img=render_banner(l["n"], l["sub"], **art), zweite=zweite)
+    if l["n"] == 1 and "zugestellt" in EV:   # ab „Zugestellt“: Fußzeile mit der roten Uhrzeit
+        b_["img2"] = render_banner(l["n"], l["sub"], **art, fuss=[("Zugestellt · ", (200, 200, 210)), (UHR["r1"], RED)])
+        b_["t2"] = EV["zugestellt"]
+    BANNERS.append(b_)
 for b in BANNERS:   # die zweite Nachricht schiebt sich unter die erste
     b["y"] = 290
     if b["zweite"]:
@@ -387,7 +422,37 @@ def icon_ablehnen(sz, col):
     return icon_hoerer(sz, col, ab=True)
 
 
+def endcard_ende():
+    """Teil 4 (FINALE): großes ENDE, Dank, Frage an die Kommentare (gelbe Pille), Serientitel; alles in der sicheren
+    Zone (y 288–1248)."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    t = ENDKARTE["titel"]
+    f = font(230)
+    tw = d.textlength(t, font=f)
+    d.text(((W - tw) / 2, 360), t, font=f, fill=(255, 255, 255), stroke_width=14, stroke_fill=(8, 8, 10))
+    d.rounded_rectangle((W / 2 - 170, 672, W / 2 + 170, 684), 6, fill=RED + (255,))
+    ft = font(50)
+    zeilen = wrap(d, ENDKARTE["text"], ft, 900)
+    for k, ln in enumerate(zeilen):
+        d.text(((W - d.textlength(ln, font=ft)) / 2, 720 + k * 64), ln, font=ft, fill=(255, 255, 255), stroke_width=6,
+               stroke_fill=(8, 8, 10))
+    y = 720 + 64 * len(zeilen) + 46
+    p_ = ENDKARTE["pille"]
+    fp = font(52)
+    wp = d.textlength(p_, font=fp)
+    d.rounded_rectangle(((W - wp) / 2 - 40, y, (W + wp) / 2 + 40, y + 92), 46, fill=YELLOW + (255,))
+    d.text(((W - wp) / 2, y + 12), p_, font=fp, fill=(20, 20, 20))
+    fu = ENDKARTE["fuss"]
+    ff = font(32)
+    d.text(((W - d.textlength(fu, font=ff)) / 2, y + 128), fu, font=ff, fill=(220, 220, 228), stroke_width=4,
+           stroke_fill=(8, 8, 10))
+    return img
+
+
 def endcard():
+    if ENDKARTE.get("typ") == "ende":      # Teil 4: Finale – ENDE statt Abstimmung
+        return endcard_ende()
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     x0, x1 = 120, 960
@@ -454,7 +519,11 @@ def intro_pill():
     x += w1 + 34 + 26
     d.text((x, 33), rest, font=f2, fill=(255, 255, 255))
     x += w2 + 18
-    img.alpha_composite(icon_liste(ic, (36, 122, 220, 255)), (int(x), 22))
+    if "anruf" in EV and "rutsch" in EV:   # Teil 4: RANGEHEN / WEGDRÜCKEN
+        ic_fn, ic_col = (icon_annehmen, (52, 199, 89, 255)) if ZWEIG == "A" else (icon_ablehnen, (255, 59, 48, 255))
+        img.alpha_composite(ic_fn(ic, ic_col), (int(x), 22))
+    else:
+        img.alpha_composite(icon_liste(ic, (36, 122, 220, 255)), (int(x), 22))
     return img
 
 
@@ -594,7 +663,7 @@ def catcher_text(text, col, size=88, maxw=1000):
 
 CATCH = [catcher_text(t, c, size=78 if max(len(x) for x, _ in CATCHER) > 22 else 88) for t, c in CATCHER]   # Stromausfall Teil 1: leer (kein Catcher-Text)
 _LN = {l["id"]: l for l in TL["lines"]}
-if "c01" in _LN:   # Text erscheint genau, wenn Noah ihn flüstert, und bleibt bis kurz nach dem zweiten Satz
+if "c01" in _LN and "v01" not in _LN:   # Text erscheint genau, wenn Noah ihn flüstert, bis nach dem zweiten Satz
     _ende = _LN["c02"]["end"] + 0.45
     CATCH_T = [(max(0.0, _LN["c01"]["start"] - 0.08), _ende), (_LN["c02"]["start"] - 0.08, _ende)]
 else:
@@ -602,6 +671,9 @@ else:
 CATCH_Y = [320, 432]       # über Papas Kopf, jede Aussage in einer Zeile (88 px)
 if "start_r" in EV:   # Teil 3: direkt nach dem Weiß, zurück in der Wirklichkeit
     INTRO_T = (EV["start_r"] + 0.1, EV["start_r"] + 2.7)
+    INTRO_Y = 300
+elif "anruf" in EV and "rutsch" in EV:   # Teil 4: nach dem Weiß, wenn Finn rangeht bzw. wegdrückt
+    INTRO_T = (EV["weiss"] + 0.6, EV["weiss"] + 3.3)
     INTRO_Y = 300
 elif "w01" in _LN:   # Teil 2: genau dann, wenn Finn die Liste zeigt
     INTRO_T = (_LN["w00"]["start"] + 0.4, _LN["w01"]["end"] + 0.4)
@@ -743,7 +815,7 @@ def ease(x):
 
 
 _VOR = [None, None]
-HAKEN = T_AUFPRALL if "start_r" in EV else 2.64   # Vorschau: Bewegungsunschärfe, mehr Kontrast und Sättigung
+HAKEN = T_AUFPRALL if ("start_r" in EV or "rutsch_v" in EV) else 2.64   # Vision: Unschärfe, mehr Kontrast
 
 
 def compose(frame, t):
@@ -807,8 +879,12 @@ def compose(frame, t):
             k_out = 1 - ease((t - b["t1"]) / 0.25) if t > b["t1"] else 1
             alpha = k_in * k_out
             y = int(b["y"] - 50 * (1 - k_in))
-            ov = b["img"].copy()
+            neu_ = "img2" in b and t >= b["t2"]
+            ov = (b["img2"] if neu_ else b["img"]).copy()
             ov.putalpha(ov.getchannel("A").point(lambda v: int(v * alpha)))
+            if neu_ and t < b["t2"] + 0.16:     # „Zugestellt“ ploppt kurz auf
+                sc = 1.0 + 0.06 * (1 - (t - b["t2"]) / 0.16)
+                ov = ov.resize((int(ov.width * sc), int(ov.height * sc)), Image.BILINEAR)
             img.alpha_composite(ov, ((W - ov.width) // 2, y))
     if t < ENDK:
         for s in SUBS:
@@ -843,7 +919,7 @@ def main():
                 compose(Image.open(p).convert("RGB"), (f - 1) / FPS).save(os.path.join(BUILD, f"check_{tt:06.2f}.png"))
         return
     os.makedirs(OUT, exist_ok=True)
-    name = f"vorahnung_teil3_{ZWEIG}_tiktok.mp4"
+    name = f"vorahnung_teil4_{ZWEIG}_tiktok.mp4"
     if len(sys.argv) > 3 and sys.argv[2] == "teil":  # Probe: nur die ersten N Sekunden
         nf = int(float(sys.argv[3]) * FPS)
         name = f"probe_{sys.argv[3]}s.mp4"

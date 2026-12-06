@@ -30,7 +30,7 @@ GAP = {   # Pause VOR der Zeile (Teil 4 · Finale, beide Zweige)
     "r1": 1.0,           # Finn tippt Regel 1 und schickt sie ab
 }
 PROV = os.environ.get("PROV") == "1"   # Probe-Zeitleiste ohne Stimmen (13 Zeichen/s geschätzt)
-END_PAUSE = 1.5
+END_PAUSE = 2.5     # Teil 4: „Zugestellt 07:42“ muss wirken, bevor ENDE kommt
 END_CARD = 4.0
 REGEL_TEMPO = 1.0       # keine künstliche Beschleunigung mehr (klang unnatürlich)
 MAX_PAUSE = 0.45        # nur sehr lange Pausen innerhalb einer Zeile kürzen

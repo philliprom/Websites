@@ -30,12 +30,12 @@ LAMPEN_SL = (-3.45, -2.15, -0.85)   # Lampen auf dem linken Südschrankenbaum (W
 # --- Orte (Weltkoordinaten, Füße auf dem Asphalt); shots.py benutzt dieselben
 AUGE = 1.57
 FINN_FUSS = (-1.7, -4.85)           # Finn am Ende von Teil 3
-LARA_FUSS = (-0.7, -5.2)
-EMIL_FUSS = (-2.45, -4.15)          # Emil ist aufgestanden
-# Wirklichkeit: kleine Schritte weg vom Draht (Füße zusammen)
-FINN_ZIEL = (-2.45, -6.25)
-LARA_ZIEL = (-1.5, -6.75)
-EMIL_ZIEL = (-3.35, -5.55)
+LARA_FUSS = (-0.55, -5.05)          # rechts vor Finn (Blick zum Auto)
+EMIL_FUSS = (-0.7, -4.05)           # links vor Finn: Emil ist aufgestanden
+# Wirklichkeit: kleine Schritte weg vom Draht (Füße zusammen), alle rückwärts, Blick zum Draht
+FINN_ZIEL = (-2.85, -5.0)
+LARA_ZIEL = (-1.3, -5.35)
+EMIL_ZIEL = (-1.45, -4.0)
 # Vision: Finn rennt nach Südwesten
 LAUF_V = ((-1.7, -4.85), (-3.9, -10.2))
 
@@ -47,9 +47,9 @@ RUTSCH = dict(kante=KANTE, boden=tuple(BODEN), dauer=(0.45, 0.32), dehnung=0.2)
 
 # Funkenfinger auf dem Asphalt: Richtung (Zielpunkt), Länge (m) Wirklichkeit / Vision, Zeitkonstante (s)
 FINGER = [
-    dict(ziel=FINN_FUSS, lang=1.35, lang_v=1.7, tau=1.3, seed=1),     # auf Finn zu
-    dict(ziel=LARA_FUSS, lang=0.85, lang_v=1.1, tau=1.0, seed=2),     # auf Lara zu
-    dict(ziel=EMIL_FUSS, lang=1.15, lang_v=1.4, tau=1.6, seed=3),     # auf Emil zu
+    dict(ziel=FINN_FUSS, lang=1.3, lang_v=1.7, tau=1.3, seed=1),      # zwischen Emil und Lara auf Finn zu
+    dict(ziel=LARA_FUSS, lang=0.75, lang_v=0.8, tau=1.0, seed=2),     # auf Lara zu
+    dict(ziel=EMIL_FUSS, lang=0.8, lang_v=0.9, tau=1.4, seed=3),      # auf Emil zu
     dict(ziel=(0.25, -6.1), lang=1.0, lang_v=1.1, tau=1.2, seed=4),   # am Auto entlang nach hinten
     dict(ziel=(0.0, -3.3), lang=0.7, lang_v=0.8, tau=0.9, seed=5),    # nach vorn zur Schranke
 ]
@@ -178,11 +178,19 @@ class Plan:
             F.bogen(t, t + 0.08, lambda tt: ZIEL_L + np.array([0.0, 0.0, 0.18]), lambda tt: ZIEL_L, dicke=0.015)
             t += 0.4 + 1.2 * rng.random()
 
-    def _rutschen(self, F, D, t_r, t_land, t_aus, staerke=1.0):
-        """Rutschen über die Haube (Funkenspur), Aufschlag auf dem Asphalt, danach knistert das Ende am Boden."""
+    def _rutschen(self, F, D, t_r, t_land, t_aus, staerke=1.0, t_haube=None):
+        """Rutschen über die Haube (Funkenspur), Aufschlag auf dem Asphalt, danach knistert das Ende am Boden.
+        Ab t_haube knistert das Ende auf der Haube (Funken, bläulicher Schein, kleine Überschläge)."""
         tip = lambda t: D.punkte(t)[1][0]                         # noqa: E731
-        F.strom(t_r - 1.5, t_r, lambda t: ZIEL_R, rate=18, v=3.0, auf=0.9, life=(0.2, 0.6))
-        F.glanz(t_r - 1.5, t_r, lambda t: ZIEL_R, "funke", 0.7, 0.8)
+        th0 = t_r - 1.5 if t_haube is None else t_haube
+        F.strom(th0, t_r, lambda t: ZIEL_R, rate=18, v=3.0, auf=0.9, life=(0.2, 0.6))
+        F.glanz(th0, t_r, lambda t: ZIEL_R, "funke", 0.7, 0.8)
+        F.glanz(th0, t_r, lambda t: ZIEL_R + np.array([0.0, 0.0, 0.05]), "bogen", 0.5 * staerke, 0.9)
+        rng = np.random.default_rng(3)
+        t = th0 + 0.1
+        while t < t_r - 0.1:
+            F.bogen(t, t + 0.07, lambda tt: ZIEL_R + np.array([0.0, 0.0, 0.14]), lambda tt: ZIEL_R, dicke=0.012)
+            t += 0.45 + 1.2 * rng.random()
         F.strom(t_r, t_land, tip, rate=260, v=3.2, auf=0.5, life=(0.2, 0.55), richtung=(0.6, 0.3, 0.0))
         F.glanz(t_r, t_land, tip, "bogen", 1.0, 0.6)
         F.bogen(t_r + 0.1, t_r + 0.3, lambda t: tip(t) + np.array([0.0, 0.0, 0.25]), tip, dicke=0.02)
@@ -215,7 +223,7 @@ class Plan:
         land = self.land_v()
         aus = e["weiss_v"] + 0.15
         self._liegend(F, -0.5, aus)
-        self._rutschen(F, D, e["rutsch_v"], land, aus, 1.1)
+        self._rutschen(F, D, e["rutsch_v"], land, aus, 1.1, t_haube=-0.5)
         # die Finger wachsen schneller als in Wirklichkeit; der erste jagt Finn
         self.finger_v = [Finger(c, land, c["lang_v"], c["tau"] * 0.6) for c in FINGER[1:]]
         self._finger(F, self.finger_v, aus, rate=80)
@@ -286,7 +294,7 @@ class Plan:
         land = self.land_r()
         aus = e["strom_weg"]
         self._liegend(F, max(0.0, e["weiss_v"] - 0.2), aus)
-        self._rutschen(F, D, e["rutsch"], land, aus)
+        self._rutschen(F, D, e["rutsch"], land, aus, t_haube=max(0.0, e["weiss_v"] - 0.2))
         self.finger_r = [Finger(c, land, c["lang"], c["tau"]) for c in FINGER]
         self._finger(F, self.finger_r, aus, rate=60)
         # Strom weg: ein letztes Aufzucken an beiden Enden, dann nichts mehr

@@ -133,8 +133,8 @@ class Ctx(Times):
                 self._env[i] = AN.envelope(w, sr)
         return self._env[i]
 
-    def phone(self, state, raise_at=None, lower_at=None, low=False):
-        self.phone_plan = dict(state=state, raise_at=raise_at, lower_at=lower_at, low=low)
+    def phone(self, state, raise_at=None, lower_at=None, low=False, nah=None):
+        self.phone_plan = dict(state=state, raise_at=raise_at, lower_at=lower_at, low=low, nah=nah)
 
     def dreh(self, name, achse, keys, ease="inout"):
         """Teil 5: Objekt (Drehpunkt) drehen. achse 0/1/2 = X/Y/Z, keys = [(t, grad), …] (linear interpoliert,
@@ -178,6 +178,15 @@ def car_y_fn(allt):
         r = dur - u
         return y1 - 0.5 * v / td * r * r
     return y, v
+
+
+def hand_nah(plan, t):
+    """Teil 4: Finn holt das Handy näher heran (plan["nah"] = (ab_zeit, hoch, näher) in Kamerakoordinaten)."""
+    nah = plan.get("nah") if plan else None
+    if not nah:
+        return 0.0, 0.0
+    k = AN.smooth(nah[0], nah[0] + 0.55, t)
+    return nah[1] * k, nah[2] * k
 
 
 def hand_offset(plan, t, t0):
@@ -460,7 +469,8 @@ def run(shot, t0, t1, allt, base_dir, out_dir, test=False, only=None, out_path=N
             if a.base_pos is not None:
                 a.pose_at(t, cp)
                 a.keys(f)
-        rig.location = (0, hand_offset(plan, t, t0), 0)
+        _dy, _dz = hand_nah(plan, t)
+        rig.location = (0, hand_offset(plan, t, t0) + _dy, _dz)
         rig.keyframe_insert("location", frame=f)
         if len(bildfolge) > 1:
             akt = max(k for k, (tk, _) in enumerate(bildfolge) if tk <= t or k == 0)

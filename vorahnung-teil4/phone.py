@@ -210,20 +210,20 @@ def chat(text, status=None, tippen=True):
     else:
         lines = wrap(d, text, f_t, W - 170)
         h = 34 + 40 * len(lines)
-        y = 520
+        y = 300                     # weit oben: der Daumen liegt rechts in der unteren Hälfte
         d.rounded_rectangle((110, y, W - 24, y + h), 30, fill=(52, 120, 246))
         for k, ln in enumerate(lines):
             d.text((134, y + 16 + 40 * k), ln, font=f_t, fill=(255, 255, 255))
-        if status == "zugestellt":
+        if status == "zugestellt":  # mittig und groß, damit „07:42“ neben dem Daumen lesbar bleibt
             s1, s2 = "Zugestellt ", "07:42"
-            f_s = font(34)
+            f_s = font(42)
             w1 = d.textlength(s1, font=f_s)
-            x = W - 24 - w1 - d.textlength(s2, font=f_s)
-            d.text((x, y + h + 18), s1, font=f_s, fill=(90, 90, 100))
-            d.text((x + w1, y + h + 18), s2, font=f_s, fill=(230, 40, 40))
+            x = (W - w1 - d.textlength(s2, font=f_s)) / 2
+            d.text((x, y + h + 22), s1, font=f_s, fill=(90, 90, 100))
+            d.text((x + w1, y + h + 22), s2, font=f_s, fill=(230, 40, 40))
         else:
             s = "Wird gesendet…" if status == "senden" else "Gesendet"
-            d.text((W - 24 - d.textlength(s, font=font(28)), y + h + 18), s, font=font(28), fill=(120, 120, 130))
+            d.text(((W - d.textlength(s, font=font(32))) / 2, y + h + 24), s, font=font(32), fill=(120, 120, 130))
     return im
 
 

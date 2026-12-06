@@ -1,7 +1,9 @@
 #!/bin/bash
-# Teil 3: beide Zweige nacheinander: Zeitleiste (echte Stimmen) -> Handybilder -> Einstellungsliste -> Rendern (2 Prozesse)
-# -> Ton -> Schnitt -> Lautheit. Die Vision (00a-00c) wird nur in Zweig A gerendert und für B kopiert, wenn die Zeiten gleich sind.
-# Aufruf: S=<ordner> bash ablauf.sh [A B]   (Standard: A B); NUR_TON=1: nur Ton, Schnitt, Prüfung (Bilder liegen schon)
+# Teil 4 (FINALE): beide Zweige nacheinander: Zeitleiste (echte Stimmen) -> Handybilder -> Einstellungsliste -> Rendern
+# (2 Prozesse) -> Ton -> Schnitt -> Lautheit. Die Vision (00a-00c) wird nur in Zweig A gerendert und für B kopiert, wenn
+# die Zeiten gleich sind.
+# Aufruf: S=<ordner> bash ablauf.sh [A B]   (Standard: A B); NUR_TON=1: nur Ton, Schnitt, Prüfung (Bilder liegen schon);
+# ZEITLEISTE_FEST=1: gespeicherte build/timeline_<Zweig>.json nehmen statt timeline.py (Whisper) neu laufen zu lassen
 set -eo pipefail
 S=${S:?S auf den Ordner mit bl/, vx/, models/ setzen}
 cd "$(dirname "$0")"
@@ -17,9 +19,14 @@ for Z in $ZWEIGE; do
   if [ -n "$NUR_TON" ]; then   # nur Ton/Schnitt neu (Bilder liegen schon): gespeicherte Listen des Zweigs nehmen
     cp build/timeline_$Z.json timeline.json; cp build/shots_$Z.json build/shots.json; cp build/ton_$Z.json build/ton.json
   else
-  QA_WHISPER=$S/models/whisper-medium python3 timeline.py > $LOGS/tl_$Z.log 2>&1
-  tail -3 $LOGS/tl_$Z.log
-  cp timeline.json build/timeline_$Z.json
+  if [ -n "$ZEITLEISTE_FEST" ] && [ -f build/timeline_$Z.json ]; then
+    cp build/timeline_$Z.json timeline.json
+    log "Zeitleiste $Z: gespeicherte Fassung"
+  else
+    QA_WHISPER=$S/models/whisper-medium python3 timeline.py > $LOGS/tl_$Z.log 2>&1
+    tail -3 $LOGS/tl_$Z.log
+    cp timeline.json build/timeline_$Z.json
+  fi
   python3 phone.py > $LOGS/phone_$Z.log 2>&1
   # Bezug für die Vision: die zuletzt in frames_A gerenderte Fassung (vor dem Überschreiben sichern)
   rm -f build/haken_ref.json; [ -f build/shots_A.json ] && cp build/shots_A.json build/haken_ref.json
@@ -83,14 +90,14 @@ EOF
   cp build/mix.wav build/mix_$Z.wav
   log "Schnitt"
   python3 assemble.py $FR > $LOGS/assemble_$Z.log 2>&1
-  $S/vx/bin/python lautheit.py out/vorahnung_teil3_${Z}_tiktok.mp4 build/mix.wav -14.5 > $LOGS/lautheit_$Z.log 2>&1
+  $S/vx/bin/python lautheit.py out/vorahnung_teil4_${Z}_tiktok.mp4 build/mix.wav -14.5 > $LOGS/lautheit_$Z.log 2>&1
   tail -2 $LOGS/lautheit_$Z.log
   SK=../.claude/skills/unbekannte-nummer/scripts
-  bash $SK/kontaktbogen.sh out/vorahnung_teil3_${Z}_tiktok.mp4 build/kontakt_$Z.png 2 || log "Kontaktbogen fehlgeschlagen"
-  QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python $SK/aussprache_endmix.py . out/vorahnung_teil3_${Z}_tiktok.mp4 \
+  bash $SK/kontaktbogen.sh out/vorahnung_teil4_${Z}_tiktok.mp4 build/kontakt_$Z.png 2 || log "Kontaktbogen fehlgeschlagen"
+  QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python $SK/aussprache_endmix.py . out/vorahnung_teil4_${Z}_tiktok.mp4 \
     > $LOGS/aussprache_$Z.log 2>&1 || log "Aussprache-Prüfung fehlgeschlagen"
   tail -6 $LOGS/aussprache_$Z.log
-  log "Zweig $Z fertig: out/vorahnung_teil3_${Z}_tiktok.mp4"
+  log "Zweig $Z fertig: out/vorahnung_teil4_${Z}_tiktok.mp4"
 done
 # Arbeitsstand wieder auf A (timeline.json, Handy, Listen), damit Folgeschritte zu A passen
 if [ -f build/timeline_A.json ] && [ "$ZWEIG" != A ]; then
