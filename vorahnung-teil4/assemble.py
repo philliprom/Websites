@@ -203,7 +203,7 @@ for l in _regeln:
         art = dict(absender="UNBEKANNTE NUMMER · ANRUF", zeit=UHR["r12"])
     elif l["n"] == 13 and "rutsch" in EV:   # Teil 4: Regel 13 kommt von Finns eigener Nummer
         t0 = buzz[0] + 0.3
-        t1 = l["end"] + 0.25                 # weg, bevor Laras Gesicht kommt („…das ist deine Nummer.“)
+        t1 = l["end"]                        # ausgeblendet (0,25 s) genau beim Schnitt auf Laras Gesicht
         art = dict(absender="FINN (ICH)", avatar=("F", ICH_BLAU), zeit=UHR["r13"])
     elif l["n"] == 1 and "zugestellt" in EV:   # Teil 4: Finn schickt Regel 1 an sich selbst
         t0 = EV["tippen"] + 0.35
