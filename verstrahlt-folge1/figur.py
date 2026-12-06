@@ -28,8 +28,18 @@ SPEC_DEFAULT = dict(
     width=1.0, cap=None, lips=None, lashes=False, sole="#d9d9d9",
     # VERSTRAHLT: Schlafaugen (Lider), Augenringe, Headset, Socken statt Schuhe, Warnweste, Lächeln
     augenweiss="#fbfbf8", lider=False, augenringe=None, headset=None, headset_akzent="#39f08a", socken=False,
-    weste=None, laecheln=False,
+    weste=None, laecheln=False, augen_tex=None,
 )
+
+
+def _uv_vorn(o, sx, sz, spiegeln=False):
+    """Planare UV-Projektion von vorn (x/z) für Augen-Texturen: u = x/Breite + 0,5, v = z/Höhe + 0,5."""
+    me = o.data
+    uv = me.uv_layers[0] if me.uv_layers else me.uv_layers.new(name="UVMap")
+    for li, lo in enumerate(me.loops):
+        co = me.vertices[lo.vertex_index].co
+        u = co.x / sx + 0.5
+        uv.data[li].uv = (1.0 - u if spiegeln else u, co.z / sz + 0.5)
 
 
 def figur(name, spec=None, pose="stehen", loc=(0, 0, 0), rot=0.0, line=0.0065, detail=True):
@@ -39,7 +49,8 @@ def figur(name, spec=None, pose="stehen", loc=(0, 0, 0), rot=0.0, line=0.0065, d
     W = s["width"]
     M = {k: T.mat(f"{name}_{k}", s[k]) for k in ("skin", "hair", "top", "pants", "shoes", "brow", "eyes", "mouth", "sole")}
     white = T.mat("Augenweiss", "#fbfbf8")
-    eye_white = white if s["augenweiss"] == "#fbfbf8" else T.mat(f"{name}_augenweiss", s["augenweiss"])
+    eye_white = white if s["augenweiss"] == "#fbfbf8" else T.mat(f"{name}_augenweiss", s["augenweiss"],
+                                                                 tex=s["augen_tex"])
     R = {}
     root = T.empty(f"{name}_root", loc)
     root.rotation_euler[2] = math.radians(rot)
@@ -173,7 +184,10 @@ def figur(name, spec=None, pose="stehen", loc=(0, 0, 0), rot=0.0, line=0.0065, d
     ey = -HD * 0.43
     for side, sx in (("l", 1), ("r", -1)):
         ep = T.empty(f"{name}_auge_{side}", (sx * 0.055 * hs, ey, cz + 0.018 * hs), kopf)
-        T.ellipsoid(f"{name}_augapfel_{side}", (0.066 * hs, 0.035, 0.084 * hs), eye_white, parent=ep, line=line * 0.8)
+        ap = T.ellipsoid(f"{name}_augapfel_{side}", (0.066 * hs, 0.035, 0.084 * hs), eye_white, parent=ep,
+                         line=line * 0.8)
+        if s["augen_tex"]:   # rote Augen: Textur von vorn projiziert (rechtes Auge gespiegelt)
+            _uv_vorn(ap, 0.066 * hs, 0.084 * hs, spiegeln=(side == "r"))
         if s["lider"]:   # Schlafaugen: Oberlid bis knapp unter die Mitte (Pupille halb verdeckt)
             lid_m = T.mat(f"{name}_lid", _shade(s["skin"], 0.9))
             lp = T.empty(f"{name}_lidpunkt_{side}", (0, 0, 0), ep)     # eigener Drehpunkt: Lider ein-/ausblendbar

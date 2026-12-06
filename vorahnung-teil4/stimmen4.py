@@ -94,6 +94,9 @@ def klon(model, ids):
             plan += [("k", sr_[0], sr_[1], t) for t in TEMP_K]
         else:
             plan += [("n", ref_n, open(os.path.join(REFDIR, f"{who}.txt")).read(), t) for t in (0.95, 1.0)]
+        # NACHBESSERN: EXTRA_N=<n> erzeugt zusätzliche Klone der normalen Referenz (neue Seeds, Dateien n2, n3, …)
+        plan += [("n", ref_n, open(os.path.join(REFDIR, f"{who}.txt")).read(), t)
+                 for t in (0.95, 0.85, 1.0, 0.9, 1.1, 0.8)[:int(os.environ.get("EXTRA_N", "0"))]]
         zaehler = {"k": 0, "n": 0}
         for art, ref, txt, temp in plan:
             j = zaehler[art]
@@ -236,7 +239,10 @@ def wahl(ids):
                 sieger = z
                 break
         if sieger is None and (ok or rest):
-            sieger = (ok + rest)[0]
+            # keiner besteht alle vier: den nehmen, der in den meisten Fassungen exakt erkannt wird (bei Gleichstand
+            # die Reihenfolge der Rangliste)
+            treffer = lambda z: sum(asr.norm(h) == asr.norm(LINE[i]["say"]) for h in z.get("robust", []))  # noqa: E731
+            sieger = max(ok + rest, key=treffer)
             fehlt.append(i)
             print(f'{i}: kein Take besteht alle vier Prüfungen – nehme {sieger["k"]}', flush=True)
         if sieger is None:

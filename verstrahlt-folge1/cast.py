@@ -1,5 +1,6 @@
 """Besetzung: Aussehen aller Figuren, POV-Hände mit Handy."""
 import math
+import os
 
 import toon as T
 from figur import figur, _hash
@@ -118,7 +119,8 @@ def baue(name, which, pose="stehen", loc=(0, 0, 0), rot=0.0, detail=True, line=0
 
 # SO HIGH (neue Serie): der Gamer (Hauptfigur, nie mit Namen), Müllmann, Kiosk-Kassierer, zwei Kundinnen
 GAMER = dict(skin="#f0c6a6", hair="#3b2a20", hair_style="stachel", head=1.14, top="#6a45c2", top_style="hoodie",
-             pants="#8d919b", shoes="#f6f6f2", socken=True, brow="#3b2a20", augenweiss="#fde2da", lider=True,
+             pants="#8d919b", shoes="#f6f6f2", socken=True, brow="#3b2a20", augenweiss="#f4b2aa", lider=True,
+             augen_tex=os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "augen_rot.png"),
              augenringe="#a8788c", headset="#1c1e24", headset_akzent="#39f08a", mouth="#6b2a2a")
 MUELLMANN = dict(skin="#e3b08c", hair="#7a6f66", hair_style="kurz", head=1.08, top="#2f4b6e", top_style="jacke",
                  shirt="#2f4b6e", pants="#2c3d58", shoes="#2a2420", sole="#1a1512", h=1.08, width=1.12, shoulder=0.54,
