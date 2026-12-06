@@ -1,0 +1,1719 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 3.913,
+   "dur": 3.793,
+   "sub": "Du bist so fucking high. Tag fünf. Immer noch null Schlaf.",
+   "gelb": [
+    "fucking",
+    "high",
+    "fünf",
+    "null"
+   ],
+   "schilder": [
+    [
+     5,
+     "120 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high."
+    ],
+    [
+     1.724,
+     2.069,
+     "Tag"
+    ],
+    [
+     2.069,
+     2.414,
+     "fünf."
+    ],
+    [
+     2.414,
+     2.759,
+     "Immer"
+    ],
+    [
+     2.759,
+     3.103,
+     "noch"
+    ],
+    [
+     3.103,
+     3.448,
+     "null"
+    ],
+    [
+     3.448,
+     3.793,
+     "Schlaf."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 3.983,
+   "end": 8.121,
+   "dur": 4.138,
+   "sub": "Draußen ist es dunkel. Um halb fünf. Die Drecks-Sonne hat endlich aufgegeben.",
+   "gelb": [
+    "dunkel",
+    "halb",
+    "Drecks-Sonne",
+    "aufgegeben"
+   ],
+   "schilder": [
+    [
+     4,
+     "16:30",
+     "uhr"
+    ],
+    [
+     11,
+     "GG",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Draußen"
+    ],
+    [
+     0.345,
+     0.69,
+     "ist"
+    ],
+    [
+     0.69,
+     1.034,
+     "es"
+    ],
+    [
+     1.034,
+     1.379,
+     "dunkel."
+    ],
+    [
+     1.379,
+     1.724,
+     "Um"
+    ],
+    [
+     1.724,
+     2.069,
+     "halb"
+    ],
+    [
+     2.069,
+     2.414,
+     "fünf."
+    ],
+    [
+     2.414,
+     2.759,
+     "Die"
+    ],
+    [
+     2.759,
+     3.103,
+     "Drecks-Sonne"
+    ],
+    [
+     3.103,
+     3.448,
+     "hat"
+    ],
+    [
+     3.448,
+     3.793,
+     "endlich"
+    ],
+    [
+     3.793,
+     4.138,
+     "aufgegeben."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 8.191,
+   "end": 11.984,
+   "dur": 3.793,
+   "sub": "Dann klopft es. Dreimal. Vor deiner Tür steht ein fucking Stiefel.",
+   "gelb": [
+    "klopft",
+    "Dreimal",
+    "fucking",
+    "Stiefel"
+   ],
+   "schilder": [
+    [
+     1,
+     "KLOPF!",
+     "geraeusch"
+    ],
+    [
+     3,
+     "KLOPF! KLOPF!",
+     "geraeusch"
+    ],
+    [
+     10,
+     "STIEFEL",
+     "zeiger"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Dann"
+    ],
+    [
+     0.345,
+     0.69,
+     "klopft"
+    ],
+    [
+     0.69,
+     1.034,
+     "es."
+    ],
+    [
+     1.034,
+     1.379,
+     "Dreimal."
+    ],
+    [
+     1.379,
+     1.724,
+     "Vor"
+    ],
+    [
+     1.724,
+     2.069,
+     "deiner"
+    ],
+    [
+     2.069,
+     2.414,
+     "Tür"
+    ],
+    [
+     2.414,
+     2.759,
+     "steht"
+    ],
+    [
+     2.759,
+     3.103,
+     "ein"
+    ],
+    [
+     3.103,
+     3.448,
+     "fucking"
+    ],
+    [
+     3.448,
+     3.793,
+     "Stiefel."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 12.054,
+   "end": 16.192,
+   "dur": 4.138,
+   "sub": "Voll mit Schokolade. Niemand schenkt dir was. Niemand. Das ist eine Falle.",
+   "gelb": [
+    "Schokolade",
+    "Niemand",
+    "Falle"
+   ],
+   "schilder": [
+    [
+     11,
+     "FALLE!",
+     "rot"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Voll"
+    ],
+    [
+     0.345,
+     0.69,
+     "mit"
+    ],
+    [
+     0.69,
+     1.034,
+     "Schokolade."
+    ],
+    [
+     1.034,
+     1.379,
+     "Niemand"
+    ],
+    [
+     1.379,
+     1.724,
+     "schenkt"
+    ],
+    [
+     1.724,
+     2.069,
+     "dir"
+    ],
+    [
+     2.069,
+     2.414,
+     "was."
+    ],
+    [
+     2.414,
+     2.759,
+     "Niemand."
+    ],
+    [
+     2.759,
+     3.103,
+     "Das"
+    ],
+    [
+     3.103,
+     3.448,
+     "ist"
+    ],
+    [
+     3.448,
+     3.793,
+     "eine"
+    ],
+    [
+     3.793,
+     4.138,
+     "Falle."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 16.262,
+   "end": 21.434,
+   "dur": 5.172,
+   "sub": "Du hältst dein Ohr dran. Er tickt nicht. Noch nicht. Du bist so fucking high.",
+   "gelb": [
+    "Ohr",
+    "tickt",
+    "Noch",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     6,
+     "TICK…?",
+     "klein"
+    ]
+   ],
+   "refrain": 10,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "hältst"
+    ],
+    [
+     0.69,
+     1.034,
+     "dein"
+    ],
+    [
+     1.034,
+     1.379,
+     "Ohr"
+    ],
+    [
+     1.379,
+     1.724,
+     "dran."
+    ],
+    [
+     1.724,
+     2.069,
+     "Er"
+    ],
+    [
+     2.069,
+     2.414,
+     "tickt"
+    ],
+    [
+     2.414,
+     2.759,
+     "nicht."
+    ],
+    [
+     2.759,
+     3.103,
+     "Noch"
+    ],
+    [
+     3.103,
+     3.448,
+     "nicht."
+    ],
+    [
+     3.448,
+     3.793,
+     "Du"
+    ],
+    [
+     3.793,
+     4.138,
+     "bist"
+    ],
+    [
+     4.138,
+     4.483,
+     "so"
+    ],
+    [
+     4.483,
+     4.828,
+     "fucking"
+    ],
+    [
+     4.828,
+     5.172,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 21.504,
+   "end": 28.056,
+   "dur": 6.552,
+   "sub": "Auf der Straße schleicht ein alter Mann von Haus zu Haus. In Rot. Mit Bart. Mit einem riesigen Sack.",
+   "gelb": [
+    "schleicht",
+    "Rot",
+    "Bart",
+    "riesigen",
+    "Sack"
+   ],
+   "schilder": [
+    [
+     17,
+     "SACK",
+     "zeiger"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Auf"
+    ],
+    [
+     0.345,
+     0.69,
+     "der"
+    ],
+    [
+     0.69,
+     1.034,
+     "Straße"
+    ],
+    [
+     1.034,
+     1.379,
+     "schleicht"
+    ],
+    [
+     1.379,
+     1.724,
+     "ein"
+    ],
+    [
+     1.724,
+     2.069,
+     "alter"
+    ],
+    [
+     2.069,
+     2.414,
+     "Mann"
+    ],
+    [
+     2.414,
+     2.759,
+     "von"
+    ],
+    [
+     2.759,
+     3.103,
+     "Haus"
+    ],
+    [
+     3.103,
+     3.448,
+     "zu"
+    ],
+    [
+     3.448,
+     3.793,
+     "Haus."
+    ],
+    [
+     3.793,
+     4.138,
+     "In"
+    ],
+    [
+     4.138,
+     4.483,
+     "Rot."
+    ],
+    [
+     4.483,
+     4.828,
+     "Mit"
+    ],
+    [
+     4.828,
+     5.172,
+     "Bart."
+    ],
+    [
+     5.172,
+     5.517,
+     "Mit"
+    ],
+    [
+     5.517,
+     5.862,
+     "einem"
+    ],
+    [
+     5.862,
+     6.207,
+     "riesigen"
+    ],
+    [
+     6.207,
+     6.552,
+     "Sack."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 28.126,
+   "end": 33.988,
+   "dur": 5.862,
+   "sub": "Er nimmt nichts mit. Er lässt was da. Das ist kein Einbrecher. Das ist der fucking Endgegner.",
+   "gelb": [
+    "nichts",
+    "lässt",
+    "Einbrecher",
+    "fucking",
+    "Endgegner"
+   ],
+   "schilder": [
+    [
+     16,
+     "ENDGEGNER",
+     "boss"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Er"
+    ],
+    [
+     0.345,
+     0.69,
+     "nimmt"
+    ],
+    [
+     0.69,
+     1.034,
+     "nichts"
+    ],
+    [
+     1.034,
+     1.379,
+     "mit."
+    ],
+    [
+     1.379,
+     1.724,
+     "Er"
+    ],
+    [
+     1.724,
+     2.069,
+     "lässt"
+    ],
+    [
+     2.069,
+     2.414,
+     "was"
+    ],
+    [
+     2.414,
+     2.759,
+     "da."
+    ],
+    [
+     2.759,
+     3.103,
+     "Das"
+    ],
+    [
+     3.103,
+     3.448,
+     "ist"
+    ],
+    [
+     3.448,
+     3.793,
+     "kein"
+    ],
+    [
+     3.793,
+     4.138,
+     "Einbrecher."
+    ],
+    [
+     4.138,
+     4.483,
+     "Das"
+    ],
+    [
+     4.483,
+     4.828,
+     "ist"
+    ],
+    [
+     4.828,
+     5.172,
+     "der"
+    ],
+    [
+     5.172,
+     5.517,
+     "fucking"
+    ],
+    [
+     5.517,
+     5.862,
+     "Endgegner."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 34.058,
+   "end": 38.541,
+   "dur": 4.483,
+   "sub": "Du baust eine Barrikade. Aus vierzig leeren Energy-Dosen. Du bist so fucking high.",
+   "gelb": [
+    "Barrikade",
+    "vierzig",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     5,
+     "40×",
+     "klein"
+    ]
+   ],
+   "refrain": 8,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "baust"
+    ],
+    [
+     0.69,
+     1.034,
+     "eine"
+    ],
+    [
+     1.034,
+     1.379,
+     "Barrikade."
+    ],
+    [
+     1.379,
+     1.724,
+     "Aus"
+    ],
+    [
+     1.724,
+     2.069,
+     "vierzig"
+    ],
+    [
+     2.069,
+     2.414,
+     "leeren"
+    ],
+    [
+     2.414,
+     2.759,
+     "Energy-Dosen."
+    ],
+    [
+     2.759,
+     3.103,
+     "Du"
+    ],
+    [
+     3.103,
+     3.448,
+     "bist"
+    ],
+    [
+     3.448,
+     3.793,
+     "so"
+    ],
+    [
+     3.793,
+     4.138,
+     "fucking"
+    ],
+    [
+     4.138,
+     4.483,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 38.611,
+   "end": 43.439,
+   "dur": 4.828,
+   "sub": "Gegenüber blinken scheiß Lichter. Rot. Grün. Rot. Grün. Die senden Signale. An den Endgegner.",
+   "gelb": [
+    "blinken",
+    "scheiß",
+    "Signale",
+    "Endgegner"
+   ],
+   "schilder": [
+    [
+     10,
+     "SIGNALE?!",
+     "rot"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {
+    "4": "rot",
+    "5": "gruen",
+    "6": "rot",
+    "7": "gruen"
+   },
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Gegenüber"
+    ],
+    [
+     0.345,
+     0.69,
+     "blinken"
+    ],
+    [
+     0.69,
+     1.034,
+     "scheiß"
+    ],
+    [
+     1.034,
+     1.379,
+     "Lichter."
+    ],
+    [
+     1.379,
+     1.724,
+     "Rot."
+    ],
+    [
+     1.724,
+     2.069,
+     "Grün."
+    ],
+    [
+     2.069,
+     2.414,
+     "Rot."
+    ],
+    [
+     2.414,
+     2.759,
+     "Grün."
+    ],
+    [
+     2.759,
+     3.103,
+     "Die"
+    ],
+    [
+     3.103,
+     3.448,
+     "senden"
+    ],
+    [
+     3.448,
+     3.793,
+     "Signale."
+    ],
+    [
+     3.793,
+     4.138,
+     "An"
+    ],
+    [
+     4.138,
+     4.483,
+     "den"
+    ],
+    [
+     4.483,
+     4.828,
+     "Endgegner."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 43.539,
+   "end": 46.297,
+   "dur": 2.759,
+   "sub": "Dann klingelt es. Du schaust durch den Türspion.",
+   "gelb": [
+    "klingelt",
+    "Türspion"
+   ],
+   "schilder": [
+    [
+     1,
+     "DING DONG!",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Dann"
+    ],
+    [
+     0.345,
+     0.69,
+     "klingelt"
+    ],
+    [
+     0.69,
+     1.034,
+     "es."
+    ],
+    [
+     1.034,
+     1.379,
+     "Du"
+    ],
+    [
+     1.379,
+     1.724,
+     "schaust"
+    ],
+    [
+     1.724,
+     2.069,
+     "durch"
+    ],
+    [
+     2.069,
+     2.414,
+     "den"
+    ],
+    [
+     2.414,
+     2.759,
+     "Türspion."
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "nikolaus",
+   "kind": "zeile",
+   "start": 46.547,
+   "end": 48.961,
+   "dur": 2.414,
+   "sub": "Na, warst du dieses Jahr auch brav?",
+   "gelb": [
+    "brav"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Na,"
+    ],
+    [
+     0.345,
+     0.69,
+     "warst"
+    ],
+    [
+     0.69,
+     1.034,
+     "du"
+    ],
+    [
+     1.034,
+     1.379,
+     "dieses"
+    ],
+    [
+     1.379,
+     1.724,
+     "Jahr"
+    ],
+    [
+     1.724,
+     2.069,
+     "auch"
+    ],
+    [
+     2.069,
+     2.414,
+     "brav?"
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 49.081,
+   "end": 51.495,
+   "dur": 2.414,
+   "sub": "Brav? BRAV?! Du bist so fucking high.",
+   "gelb": [
+    "Brav",
+    "BRAV",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 2,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Brav?"
+    ],
+    [
+     0.345,
+     0.69,
+     "BRAV?!"
+    ],
+    [
+     0.69,
+     1.034,
+     "Du"
+    ],
+    [
+     1.034,
+     1.379,
+     "bist"
+    ],
+    [
+     1.379,
+     1.724,
+     "so"
+    ],
+    [
+     1.724,
+     2.069,
+     "fucking"
+    ],
+    [
+     2.069,
+     2.414,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 51.565,
+   "end": 55.358,
+   "dur": 3.793,
+   "sub": "Du schreist durch die Tür: Nimm alles! Aber nicht das Headset!",
+   "gelb": [
+    "schreist",
+    "alles",
+    "nicht",
+    "Headset"
+   ],
+   "schilder": [
+    [
+     10,
+     "HEADSET",
+     "zeiger"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "schreist"
+    ],
+    [
+     0.69,
+     1.034,
+     "durch"
+    ],
+    [
+     1.034,
+     1.379,
+     "die"
+    ],
+    [
+     1.379,
+     1.724,
+     "Tür:"
+    ],
+    [
+     1.724,
+     2.069,
+     "Nimm"
+    ],
+    [
+     2.069,
+     2.414,
+     "alles!"
+    ],
+    [
+     2.414,
+     2.759,
+     "Aber"
+    ],
+    [
+     2.759,
+     3.103,
+     "nicht"
+    ],
+    [
+     3.103,
+     3.448,
+     "das"
+    ],
+    [
+     3.448,
+     3.793,
+     "Headset!"
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 55.508,
+   "end": 59.301,
+   "dur": 3.793,
+   "sub": "Da rutscht ihm der Bart runter. Und darunter: der fucking Müllmann.",
+   "gelb": [
+    "rutscht",
+    "Bart",
+    "fucking",
+    "Müllmann"
+   ],
+   "schilder": [
+    [
+     10,
+     "MÜLLMANN?!",
+     "rot"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Da"
+    ],
+    [
+     0.345,
+     0.69,
+     "rutscht"
+    ],
+    [
+     0.69,
+     1.034,
+     "ihm"
+    ],
+    [
+     1.034,
+     1.379,
+     "der"
+    ],
+    [
+     1.379,
+     1.724,
+     "Bart"
+    ],
+    [
+     1.724,
+     2.069,
+     "runter."
+    ],
+    [
+     2.069,
+     2.414,
+     "Und"
+    ],
+    [
+     2.414,
+     2.759,
+     "darunter:"
+    ],
+    [
+     2.759,
+     3.103,
+     "der"
+    ],
+    [
+     3.103,
+     3.448,
+     "fucking"
+    ],
+    [
+     3.448,
+     3.793,
+     "Müllmann."
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 59.371,
+   "end": 61.095,
+   "dur": 1.724,
+   "sub": "Und er lächelt. Schon wieder.",
+   "gelb": [
+    "lächelt",
+    "Schon",
+    "wieder"
+   ],
+   "schilder": [
+    [
+     2,
+     ":)",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Und"
+    ],
+    [
+     0.345,
+     0.69,
+     "er"
+    ],
+    [
+     0.69,
+     1.034,
+     "lächelt."
+    ],
+    [
+     1.034,
+     1.379,
+     "Schon"
+    ],
+    [
+     1.379,
+     1.724,
+     "wieder."
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 61.245,
+   "end": 66.073,
+   "dur": 4.828,
+   "sub": "Du rufst Mama an und flüsterst: Mama, der Müllmann verteilt Schokolade. An alle. Freiwillig.",
+   "gelb": [
+    "Mama",
+    "flüsterst",
+    "Schokolade",
+    "alle",
+    "Freiwillig"
+   ],
+   "schilder": [
+    [
+     2,
+     "MAMA",
+     "handy"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "rufst"
+    ],
+    [
+     0.69,
+     1.034,
+     "Mama"
+    ],
+    [
+     1.034,
+     1.379,
+     "an"
+    ],
+    [
+     1.379,
+     1.724,
+     "und"
+    ],
+    [
+     1.724,
+     2.069,
+     "flüsterst:"
+    ],
+    [
+     2.069,
+     2.414,
+     "Mama,"
+    ],
+    [
+     2.414,
+     2.759,
+     "der"
+    ],
+    [
+     2.759,
+     3.103,
+     "Müllmann"
+    ],
+    [
+     3.103,
+     3.448,
+     "verteilt"
+    ],
+    [
+     3.448,
+     3.793,
+     "Schokolade."
+    ],
+    [
+     3.793,
+     4.138,
+     "An"
+    ],
+    [
+     4.138,
+     4.483,
+     "alle."
+    ],
+    [
+     4.483,
+     4.828,
+     "Freiwillig."
+    ]
+   ]
+  },
+  {
+   "id": "p16",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 66.193,
+   "end": 67.572,
+   "dur": 1.379,
+   "sub": "Mama seufzt. Schon wieder.",
+   "gelb": [
+    "seufzt",
+    "Schon",
+    "wieder"
+   ],
+   "schilder": [
+    [
+     1,
+     "SEUFZ",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Mama"
+    ],
+    [
+     0.345,
+     0.69,
+     "seufzt."
+    ],
+    [
+     0.69,
+     1.034,
+     "Schon"
+    ],
+    [
+     1.034,
+     1.379,
+     "wieder."
+    ]
+   ]
+  },
+  {
+   "id": "m01",
+   "who": "mama",
+   "kind": "zeile",
+   "start": 68.472,
+   "end": 69.851,
+   "dur": 1.379,
+   "sub": "Schatz… heute ist Nikolaus.",
+   "gelb": [
+    "Nikolaus"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Schatz…"
+    ],
+    [
+     0.345,
+     0.69,
+     "heute"
+    ],
+    [
+     0.69,
+     1.034,
+     "ist"
+    ],
+    [
+     1.034,
+     1.379,
+     "Nikolaus."
+    ]
+   ]
+  },
+  {
+   "id": "p17",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 70.301,
+   "end": 74.094,
+   "dur": 3.793,
+   "sub": "Du isst den Stiefel leer. Rollladen runter. Schon wieder. Tag sechs.",
+   "gelb": [
+    "Stiefel",
+    "leer",
+    "Rollladen",
+    "Schon",
+    "wieder",
+    "Tag",
+    "sechs"
+   ],
+   "schilder": [
+    [
+     6,
+     "RATTATATA",
+     "geraeusch"
+    ],
+    [
+     9,
+     "TAG 6",
+     "gross"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "isst"
+    ],
+    [
+     0.69,
+     1.034,
+     "den"
+    ],
+    [
+     1.034,
+     1.379,
+     "Stiefel"
+    ],
+    [
+     1.379,
+     1.724,
+     "leer."
+    ],
+    [
+     1.724,
+     2.069,
+     "Rollladen"
+    ],
+    [
+     2.069,
+     2.414,
+     "runter."
+    ],
+    [
+     2.414,
+     2.759,
+     "Schon"
+    ],
+    [
+     2.759,
+     3.103,
+     "wieder."
+    ],
+    [
+     3.103,
+     3.448,
+     "Tag"
+    ],
+    [
+     3.448,
+     3.793,
+     "sechs."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.499,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.844,
+   "text": "120 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 5.362,
+   "text": "16:30",
+   "art": "uhr",
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 7.776,
+   "text": "GG",
+   "art": "klein",
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 8.536,
+   "text": "KLOPF!",
+   "art": "geraeusch",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 9.225,
+   "text": "KLOPF! KLOPF!",
+   "art": "geraeusch",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 11.639,
+   "text": "STIEFEL",
+   "art": "zeiger",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 15.847,
+   "text": "FALLE!",
+   "art": "rot",
+   "id": "p04"
+  },
+  {
+   "kind": "refrain",
+   "t": 19.71,
+   "high": 21.09,
+   "id": "p05"
+  },
+  {
+   "kind": "schild",
+   "t": 18.331,
+   "text": "TICK…?",
+   "art": "klein",
+   "id": "p05"
+  },
+  {
+   "kind": "schild",
+   "t": 27.366,
+   "text": "SACK",
+   "art": "zeiger",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 33.643,
+   "text": "ENDGEGNER",
+   "art": "boss",
+   "id": "p07"
+  },
+  {
+   "kind": "refrain",
+   "t": 36.817,
+   "high": 38.196,
+   "id": "p08"
+  },
+  {
+   "kind": "schild",
+   "t": 35.782,
+   "text": "40×",
+   "art": "klein",
+   "id": "p08"
+  },
+  {
+   "kind": "schild",
+   "t": 42.059,
+   "text": "SIGNALE?!",
+   "art": "rot",
+   "id": "p09"
+  },
+  {
+   "kind": "schild",
+   "t": 43.884,
+   "text": "DING DONG!",
+   "art": "geraeusch",
+   "id": "p10"
+  },
+  {
+   "kind": "refrain",
+   "t": 49.771,
+   "high": 51.15,
+   "id": "p11"
+  },
+  {
+   "kind": "schild",
+   "t": 55.013,
+   "text": "HEADSET",
+   "art": "zeiger",
+   "id": "p12"
+  },
+  {
+   "kind": "schild",
+   "t": 58.956,
+   "text": "MÜLLMANN?!",
+   "art": "rot",
+   "id": "p13"
+  },
+  {
+   "kind": "schild",
+   "t": 60.061,
+   "text": ":)",
+   "art": "klein",
+   "id": "p14"
+  },
+  {
+   "kind": "schild",
+   "t": 61.935,
+   "text": "MAMA",
+   "art": "handy",
+   "id": "p15"
+  },
+  {
+   "kind": "schild",
+   "t": 66.538,
+   "text": "SEUFZ",
+   "art": "klein",
+   "id": "p16"
+  },
+  {
+   "kind": "schild",
+   "t": 72.37,
+   "text": "RATTATATA",
+   "art": "geraeusch",
+   "id": "p17"
+  },
+  {
+   "kind": "schild",
+   "t": 73.404,
+   "text": "TAG 6",
+   "art": "gross",
+   "id": "p17"
+  }
+ ],
+ "total": 75.394,
+ "sr": 24000,
+ "vorlaeufig": true
+}
