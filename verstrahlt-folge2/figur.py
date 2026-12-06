@@ -463,14 +463,19 @@ def _mantel(name, s, torso, becken, h, W, line):
     T.box(f"{name}_schnalle", (0.11, 0.02, 0.09), gold, loc=(0, -ry * kb - 0.02, zb), parent=torso, line=line * 0.6,
           bevel=0.006)
     T.box(f"{name}_schnalle_innen", (0.06, 0.022, 0.045), gm, loc=(0, -ry * kb - 0.022, zb), parent=torso, line=0)
-    # Rock am Becken (folgt dem Becken; Beine schwingen darunter)
-    k_y = ry / rx * 1.15
-    rock = T.cylinder(f"{name}_rock", rx * kb, 0.30, mm, loc=(0, 0, -0.11), parent=becken, line=line, segs=28,
-                      r2=rx * 1.1)
+    # Rock am Becken (folgt dem Becken; Beine schwingen darunter): schließt oben bündig unter dem Gürtel an den
+    # Mantel an und weitet sich nach unten bis knapp übers Knie; unten offen, Pelzsaum, Pelzkante vorn
+    k_y = ry / rx * 1.06
+    zo = 0.02 + zb + 0.012                  # Oberkante im Beckenraum (Rumpf sitzt 0,02 über dem Becken)
+    lr = 0.44
+    r_o, r_u = rx * kb + 0.004, rx * 1.24
+    rock = T.cylinder(f"{name}_rock", r_u, lr, mm, loc=(0, 0, zo - lr / 2), parent=becken, line=line, segs=28,
+                      r2=r_o, caps=False)
     rock.scale = (1.0, k_y, 1.0)
-    _oval(f"{name}_saum", rx * 1.12, rx * 1.12 * k_y, 0.07, pelz, (0, 0, -0.255), becken, line * 0.8)
-    T.box(f"{name}_rockkante", (0.07, 0.02, 0.27), pelz, loc=(0, -rx * 1.02 * k_y - 0.008, -0.12), parent=becken,
-          line=line * 0.6, bevel=0.01)
+    zu = zo - lr
+    _oval(f"{name}_saum", r_u + 0.014, (r_u + 0.014) * k_y, 0.075, pelz, (0, 0, zu + 0.02), becken, line * 0.8)
+    _stab(f"{name}_rockkante", (0, -r_o * k_y - 0.006, zo - 0.035), (0, -r_u * k_y - 0.008, zu + 0.045), 0.03, pelz,
+          becken, line * 0.6)
 
 
 def _zipfelmuetze(name, s, kopf, HW, HD, HH, cz, line):
@@ -509,12 +514,15 @@ def _fakebart(name, s, kopf, HW, HD, HH, cz, hs, line):
     def oben(v):   # obere Kante: Mitte knapp unter dem Schnauzer, an den Seiten höher (Koteletten); hinten offen
         return v.z > 0.09 + 0.6 * abs(v.x) or v.y > 0.03
     T.ellipsoid(f"{name}_bartform", (bx, by, bz), bm, loc=(0, -0.012, zc), parent=piv, line=line, cut=oben)
+    # Füllung: schließt die hinten offene Bartschale, damit man oben am Rand nicht hindurchsieht (Warnweste!)
+    T.ellipsoid(f"{name}_bartfuell", (bx * 0.9, by * 0.8, bz * 0.88), bm, loc=(0, -0.006, zc), parent=piv, line=0,
+                cut=lambda v: v.z > 0.072 + 0.6 * abs(v.x) or v.y > 0.03)
     for k, (x, z, r) in enumerate(((-0.07, -0.25, 0.10), (0.0, -0.28, 0.11), (0.07, -0.25, 0.10), (-0.11, -0.16, 0.09),
                                    (0.11, -0.16, 0.09))):
         T.ellipsoid(f"{name}_bartlocke_{k}", (r, r * 0.8, r * 1.1), bm, loc=(x, -0.03, z), parent=piv, line=line * 0.8,
                     segs=14, rings=8)
     for sx in (1, -1):   # Schnauzer: zwei Bögen über dem Mund
-        o = T.ellipsoid(f"{name}_schnauzer_{sx}", (0.115 * hs, 0.05, 0.048 * hs), bm, loc=(sx * 0.047 * hs, -0.036, 0.016),
+        o = T.ellipsoid(f"{name}_schnauzer_{sx}", (0.115 * hs, 0.05, 0.048 * hs), bm, loc=(sx * 0.047 * hs, -0.07, 0.022),
                         parent=piv, line=line * 0.7, segs=14, rings=8)
         o.rotation_euler[1] = math.radians(sx * 14)
     return piv

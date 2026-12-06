@@ -44,7 +44,7 @@ ALLE = [
     dict(id="p07", who="erzaehler",
          sub="Er nimmt nichts mit. Er lässt was da. Das ist kein Einbrecher. Das ist der fucking Endgegner.",
          gelb=["nichts", "lässt", "Einbrecher", "fucking", "Endgegner"], schilder=[(16, "ENDGEGNER", "boss")]),
-    dict(id="p08", who="erzaehler", sub="Du baust eine Barrikade. Aus vierzig leeren Energy-Dosen. Du bist so fucking high.",
+    dict(id="p08", who="erzaehler", sub="Du baust eine Barrikade. Aus vierzig leeren Energiedosen. Du bist so fucking high.",
          gelb=["Barrikade", "vierzig", "fucking", "high"], refrain=8, schilder=[(5, "40×", "klein")]),
     dict(id="p09", who="erzaehler",
          sub="Gegenüber blinken scheiß Lichter. Rot. Grün. Rot. Grün. Die senden Signale. An den Endgegner.",
@@ -58,6 +58,7 @@ ALLE = [
     dict(id="p12", who="erzaehler", sub="Du schreist durch die Tür: Nimm alles! Aber nicht das Headset!",
          gelb=["schreist", "alles", "nicht", "Headset"], schilder=[(10, "HEADSET", "zeiger")]),
     dict(id="p13", who="erzaehler", sub="Da rutscht ihm der Bart runter. Und darunter: der fucking Müllmann.",
+         say="Da rutscht ihm der Bart. Runter. Und darunter: der fucking Müllmann.",   # sonst „Bad“
          gelb=["rutscht", "Bart", "fucking", "Müllmann"], schilder=[(10, "MÜLLMANN?!", "rot")]),
     dict(id="p14", who="erzaehler", sub="Und er lächelt. Schon wieder.", gelb=["lächelt", "Schon", "wieder"],
          schilder=[(2, ":)", "klein")]),

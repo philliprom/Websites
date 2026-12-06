@@ -102,6 +102,15 @@ def haus_gegenueber(k, x0, x1, hoehe, farbe, y=GEGEN_Y, tiefe=8.0):
     dach(name, x0, x1, y, y - tiefe, hoehe, front=1)
 
 
+def lichtkreis(name, mitte, r, ky):
+    """Heller Lichtfleck am Boden mit weichem Rand: drei flache Ellipsen, innen am hellsten."""
+    # feste Nachtfarben (L_: nicht umgefärbt), etwas heller und wärmer als der Gehweg (#7789ba bei Nacht)
+    for k, (f, col) in enumerate(((1.0, "#8590b6"), (0.72, "#9c9cb0"), (0.44, "#b8b0a2"))):
+        o = T.cylinder(f"{name}_{k}", r * f, 0.006, T.mat(f"L_lichtkreis_{k}", col),
+                       loc=(mitte[0], mitte[1], 0.004 + 0.002 * k), line=0, segs=40)
+        o.scale = (1.0, ky, 1.0)
+
+
 def laterne(name, x, y, seite):
     """Straßenlaterne mit leuchtendem Kopf und hellem Lichtkreis am Boden."""
     grau = T.mat("S_laterne", "#41454d")
@@ -109,9 +118,7 @@ def laterne(name, x, y, seite):
     T.box(f"{name}_arm", (0.08, 0.7, 0.08), grau, loc=(x, y - seite * 0.3, 5.0), line=0.005)
     T.box(f"{name}_kopf", (0.42, 0.26, 0.12), grau, loc=(x, y - seite * 0.62, 5.0), line=0.006)
     T.box(f"{name}_licht", (0.36, 0.2, 0.04), T.mat("L_laterne", "#fff1c2"), loc=(x, y - seite * 0.62, 4.93), line=0)
-    o = T.cylinder(f"{name}_kreis", 2.3, 0.008, T.mat("H_lichtkreis", "#b9ad92"), loc=(x, y - seite * 0.5, 0.006), line=0,
-                   segs=40)
-    o.scale = (1.0, 0.62, 1.0)
+    lichtkreis(f"{name}_kreis", (x, y - seite * 0.5), 2.3, 0.62)
 
 
 def tanne(name, x, y, hoehe=3.4):
@@ -202,9 +209,7 @@ def _bauen():
     T.box("s_vordach", (1.8, 0.9, 0.08), T.mat("S_vordach", "#5a5f6e"), loc=(0, -0.45, th + 0.45), line=0.008)
     T.box("s_vordachschnee", (1.76, 0.86, 0.07), schnee, loc=(0, -0.45, th + 0.52), line=0.006)
     T.box("s_lampe", (0.16, 0.1, 0.22), T.mat("L_lampe", "#fff2c4"), loc=(0.9, -0.06, th + 0.05), line=0.006)
-    o = T.cylinder("s_lampenkreis", 1.25, 0.008, T.mat("H_lichtkreis", "#b9ad92"), loc=(0.1, -0.85, 0.006), line=0,
-                   segs=36)
-    o.scale = (1.0, 0.75, 1.0)
+    lichtkreis("s_lampenkreis", (0.1, -0.85), 1.25, 0.75)
     # Klingel mit zwei Knöpfen (der obere leuchtet) und Namensschildern
     kx, ky, kz = KLINGEL
     T.box("s_klingel", (0.12, 0.04, 0.26), T.mat("S_klingel", "#c9ced6"), loc=KLINGEL, line=0.004)
@@ -241,8 +246,7 @@ def _bauen():
           line=0.008)
     T.box("s_kiosk_tuerrahmen", (1.24, 0.06, 2.34), T.mat("S_kioskrahmen", "#2b2d33"), loc=(9.2, -0.01, 1.17), line=0.008)
     T.box("s_kiosk_tuerglas", (1.0, 0.04, 2.1), T.mat("L_kioskfenster", "#ffe3a3"), loc=(9.2, -0.045, 1.1), line=0)
-    o = T.cylinder("s_kioskkreis", 2.0, 0.008, T.mat("H_lichtkreis", "#b9ad92"), loc=(7.4, -1.2, 0.006), line=0, segs=36)
-    o.scale = (1.0, 0.5, 1.0)
+    lichtkreis("s_kioskkreis", (7.4, -1.2), 2.0, 0.5)
     rot, weiss2 = T.mat("S_markise_rot", "#d8343f"), T.mat("S_markise_weiss", "#f6f2ea")
     for k in range(12):
         o = T.box(f"s_markise_{k}", (0.42, 1.3, 0.05), rot if k % 2 == 0 else weiss2, line=0.004,
@@ -251,7 +255,7 @@ def _bauen():
     # gegenüber: fünf Häuser mit Türen; vor dreien steht schon ein Stiefel
     for k, (xa, xb, hh2, col, _d) in enumerate(GEGEN):
         haus_gegenueber(k, xa, xb, hh2, col)
-    P.lichterkette("lichter", lichterkette_punkte(), 46, r=0.075, teil="statisch")
+    P.lichterkette("lichter", lichterkette_punkte(), 46, r=0.09, teil="statisch")
     for k in STIEFEL_GEGEN:
         x, y = GEGEN_TUEREN[k]
         P.stiefel(f"s_stiefel_gegen_{k}", loc=(x + 0.18, y + 0.42, 0.02), rot=170 + 12 * k, s=0.9)
@@ -287,8 +291,7 @@ def beweglich():
             T.cylinder(f"haustuer_linse_{sy}", 0.016, 0.012, T.mat("S_linse", "#101820"),
                        loc=(TUER_B / 2 - 0.02, sy * 0.036, SPION_Z), parent=tuer, line=0, axis="Y", segs=14)
         out.append(tuer)
-        out.append(P.stiefel("stiefel", loc=(MATTE[0] + 0.05, MATTE[1] + 0.05, 0.02), rot=-8))
-        rot_, gruen = P.lichterkette("lichter", lichterkette_punkte(), 46, r=0.075)
+        rot_, gruen = P.lichterkette("lichter", lichterkette_punkte(), 46, r=0.09)
         out += [rot_, gruen]
         mond = T.empty("mond", MOND)
         T.cylinder("mond_scheibe", MOND_R, 0.4, T.mat("L_mond", "#fff4d2"), parent=mond, line=0, axis="Y", segs=48)
@@ -296,4 +299,7 @@ def beweglich():
             T.cylinder(f"mond_krater_{k}", r, 0.42, T.mat("L_mondkrater", "#ece0b8"), loc=(dx, -0.02, dz), parent=mond,
                        line=0, axis="Y", segs=20)
         out.append(mond)
+    # Der Stiefel steht im Licht der Haustürlampe: Originalfarben (setzt die gemeinsamen Stiefel-Materialien auch für die
+    # Stiefel gegenüber wieder auf leuchtendes Rot)
+    out.append(P.stiefel("stiefel", loc=(MATTE[0] + 0.05, MATTE[1] + 0.05, 0.02), rot=-8))
     return out

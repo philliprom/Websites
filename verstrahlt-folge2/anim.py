@@ -79,9 +79,9 @@ ARM = {  # Schulter: Euler ZXY (erst Drehen um den Oberarm, dann heben, dann abs
     "tuete": (-8, 12, 0, -20),             # Tüte hängt in der Hand
     # Folge 2
     "klingeln": (-66, 4, 0, -10),          # Arm nach vorn, Finger auf dem Klingelknopf
-    "headset": (-128, 52, -28, -138),      # Hände an den Ohrmuscheln (Headset festhalten)
+    "headset": (-110, 70, 60, -140),       # Hände an den Ohrmuscheln (Headset festhalten)
     "schleich": (-48, 16, -32, -98),       # Schleichen: Hände vor der Brust, Unterarme hoch
-    "sack": (-34, 8, -42, -118),           # Nikolaus: Hand hält die Sackkordel vor der Brust
+    "sack": (-25, 12, -20, -135),          # Nikolaus: Hand an der Schulter, hält die Sackkordel
     "faust": (-150, 18, -10, -128),        # Siegerfaust neben dem Kopf
     "stiefel_ohr": (-22, 100, 90, -128),   # Stiefel ans Ohr halten (wie Telefon)
     "essen": (-70, 16, -45, -122),         # Schoko-Nikolaus vor dem Mund

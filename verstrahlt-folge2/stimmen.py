@@ -26,6 +26,8 @@ CACHE = os.path.join(HERE, "tts_cache")
 TAKES = os.path.join(CACHE, "takes")
 REF = os.environ.get("REF", "erzaehler_11")
 VARIANTEN = [(1, 0.85), (2, 0.95)]          # (seed, Temperatur) je Abschnitt
+if os.environ.get("VAR"):                     # z. B. VAR="3:0.9,4:0.85" für Nachzügler-Takes einzelner Zeilen
+    VARIANTEN = [(int(v.split(":")[0]), float(v.split(":")[1])) for v in os.environ["VAR"].split(",")]
 DE = "Native German speaker with clear standard German pronunciation, no accent."
 DESIGN = {
     "nikolaus": "A jolly older German man in his sixties dressed up as Saint Nicholas, with a deep, warm, booming, "

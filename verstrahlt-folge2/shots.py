@@ -58,7 +58,7 @@ STIEFEL = (SS.MATTE[0] + 0.05, SS.MATTE[1] + 0.05)
 N_KLINGEL = (0.62, -0.68)                       # Nikolaus an der Klingel (rot 180)
 N_TUER = (0.08, -0.8)                           # Nikolaus vor der Tür, Blick zum Türspion (rot 180)
 SPION_AUSSEN = V((0.0, -0.06, SS.SPION_Z))      # Kamera am Türspion (Blick nach draußen)
-N_BOSS = (2.6, -10.55)                          # unter der Laterne gegenüber
+N_BOSS = (3.2, -9.45)                           # unter der Laterne gegenüber (Mast genau hinter ihm)
 N_LICHTER = (0.9, -10.9)                        # vor dem Haus mit der Lichterkette
 F_HINTER = (0.0, 0.62)                          # Flur: hinter der Barrikade (rot 0: Blick zur Tür)
 F_SPION = (0.0, 0.45)                           # Flur: an der Tür (vorgebeugt)
@@ -207,7 +207,7 @@ def s02b(c):
     roll(c, offen=True)
     lichter(c)
     g = gamer(c, G_FENSTER, -90.0, look=(-8.0, 0.2, 3.0), schwank=0.6)
-    g.arm(c.t0 + 0.1, "r", "faust", 0.25)
+    g.arm(c.t0 + 0.1, "l", "faust", 0.25)
     g.brow(c.t0, "skeptisch", 0.01)
     g.eyes(c.t0, "halb", 0.01)
     g.look(c.W("p02", 10), "cam", 0.3)
@@ -254,8 +254,8 @@ def s03b(c):
     g.brow(c.t0 + 0.6, "skeptisch", 0.2)
     g.move(t_auf + 0.15, t_auf + 0.9, (0.1, 0.22, 0.0), walk=True)
     c.pov.shake = 0.5
-    c.pov.at(c.t0, (0.55, -1.25, 0.32), (0.05, 0.0, 0.95), 0.01, lens=20)
-    c.pov.at(c.t0 + 0.05, (0.5, -1.15, 0.3), None, 2.0)
+    c.pov.at(c.t0, (0.55, -1.22, 0.52), (0.05, 0.0, 0.95), 0.01, lens=20)
+    c.pov.at(c.t0 + 0.05, (0.5, -1.12, 0.5), None, 2.0)
 
 
 @shot("04_schoko", "strasse", lambda T: T.S("p04"))
@@ -300,15 +300,23 @@ def s04c(c):
     c.pov.stoss(c.W("p04", 11) + 0.18, 0.02, 0.5)
 
 
+def stiefel_am_ohr(c, pos, rot):
+    """Stiefel aufrecht neben dem rechten Ohr, Spitze nach außen (Seitenansicht von vorn)."""
+    a = math.radians(rot)
+    rechts = V((-math.cos(a), -math.sin(a), 0.0))
+    p = kopf(pos) + rechts * 0.24 + V((0.0, 0.0, -0.17))
+    c.schieb("stiefel", [(c.t0, tuple(p))])
+    c.dreh("stiefel", 2, [(c.t0, rot - 90.0)])
+
+
 @shot("05_ohr", "strasse", lambda T: T.S("p05"))
 def s05(c):
     """„Du hältst dein Ohr dran. Er tickt nicht. Noch nicht.“ – er hält den Stiefel ans Ohr und lauscht."""
     lichter(c)
     c.dreh("haustuer", 2, [(c.t0, 70.0)])
-    c.schieb("stiefel", [(c.t0, WEG)])
-    g = gamer(c, TUER_AUS, 20.0, look=(-1.0, -3.0, 1.4), schwank=0.4)
+    stiefel_am_ohr(c, TUER_AUS, 20.0)
+    g = gamer(c, TUER_AUS, 20.0, look=(-1.0, -3.0, 1.4), schwank=0.0)
     g.arm(c.t0, "r", "stiefel_ohr", 0.01)
-    c.halte("Gamer", "r", "stiefel", loc=(0.0, -0.06, -0.05), rot=(0, 90, 0), s=0.8)
     g.eyes(c.t0, "zu", 0.01)
     g.brow(c.t0, "sorge", 0.01)
     g.eyes(c.W("p05", 8), "auf", 0.1)
@@ -324,10 +332,9 @@ def s05b(c):
     """„Du bist so fucking high.“ (2) – Ranzoom, Stiefel noch am Ohr."""
     lichter(c)
     c.dreh("haustuer", 2, [(c.t0, 70.0)])
-    c.schieb("stiefel", [(c.t0, WEG)])
-    g = gamer(c, TUER_AUS, 20.0, look="cam", schwank=2.2)
+    stiefel_am_ohr(c, TUER_AUS, 20.0)
+    g = gamer(c, TUER_AUS, 20.0, look="cam", schwank=0.0)
     g.arm(c.t0, "r", "stiefel_ohr", 0.01)
-    c.halte("Gamer", "r", "stiefel", loc=(0.0, -0.06, -0.05), rot=(0, 90, 0), s=0.8)
     g.eyes(c.t0, "halb", 0.01)
     c.pov.shake = 0.4
     k = kopf(TUER_AUS)
@@ -363,7 +370,7 @@ def s06(c):
     lichter(c)
     c.dreh("haustuer", 2, [(c.t0, 70.0)])
     c.schieb("stiefel", [(c.t0, WEG)])
-    g = gamer(c, (0.22, 0.12), heading((0.22, 0.12), (-7.0, -10.0)), look=(-7.0, -10.75, 1.5), schwank=0.3)
+    g = gamer(c, (0.3, -0.35), heading((0.3, -0.35), (-7.0, -10.0)), look=(-7.0, -10.75, 1.5), schwank=0.3)
     g.bend(c.t0, (6.0, 0.0), 0.01)
     n = c.a["Nikolaus"]
     t0, t1 = weg_zeiten(c)
@@ -372,8 +379,8 @@ def s06(c):
     n.look(c.t0 + 1.2, (-10.0, -12.3, 1.5), 0.4)
     n.mouth_closed = 0.8
     c.pov.shake = 0.5
-    c.pov.at(c.t0, (0.62, 0.62, 1.82), (-6.5, -10.75, 1.2), 0.01, lens=24)
-    c.pov.at(c.t0 + 0.05, None, (-5.5, -10.75, 1.25), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.55, 0.3, 1.85), (-9.2, -10.75, 1.3), 0.01, lens=34)     # er bleibt links der TikTok-Knöpfe
+    c.pov.at(c.t0 + 0.05, None, (-7.2, -10.75, 1.3), c.t1 - c.t0)
 
 
 @shot("06b_rot", "strasse", lambda T: T.W("p06", 9))
@@ -387,11 +394,12 @@ def s06b(c):
     t0, t1 = weg_zeiten(c)
     schleichen(n, t0, t1, N_WEG0, N_WEG1)
     n.arm(c.t0, "l", "sack", 0.01)
-    p = n_pos(c.t0 + 0.2, t0, t1, N_WEG0, N_WEG1)
+    p0 = n_pos(c.t0, t0, t1, N_WEG0, N_WEG1)
+    p1 = n_pos(c.t1, t0, t1, N_WEG0, N_WEG1)
     rot = heading(N_WEG0, N_WEG1)
     c.pov.shake = 0.4
-    c.pov.at(c.t0, vorn(p, rot, 1.0, 1.1) + V((0, 0.35, 0)), V((p[0], p[1], 1.05)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, vorn(p, rot, 0.95, 1.1) + V((0, 0.4, 0)), V((p[0] + 0.25, p[1], 1.05)), 0.8)
+    c.pov.at(c.t0, vorn(p0, rot, 1.55, 1.15) + V((0, 0.5, 0)), V((p0[0], p0[1], 1.2)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, vorn(p1, rot, 1.35, 1.12) + V((0, 0.5, 0)), V((p1[0], p1[1], 1.2)), c.t1 - c.t0)
 
 
 @shot("06c_bart", "strasse", lambda T: T.W("p06", 11))
@@ -473,36 +481,53 @@ def s07b(c):
     gamer(c, TUER_IN, 0.0)
     c.a["Gamer"].place(WEG, 0)
     n = niko(c, N_BOSS, 180.0, look=(-6.0, -8.0, 1.5))
-    n.look(c.W("p07", 12), "cam", 0.8)
-    n.brow(c.W("p07", 12), "boese", 0.5)
     n.idle = 0.3
-    cam = V((N_BOSS[0] - 0.25, N_BOSS[1] + 1.85, 0.28))
+    cam = V((N_BOSS[0] - 0.15, N_BOSS[1] + 1.85, 0.28))
     ziel = nkopf(N_BOSS) + V((0, 0, 0.05))
     mond_hinter(c, cam, ziel + V((-0.6, 0.0, 0.9)))
     c.pov.shake = 0.3
-    c.pov.at(c.t0, cam, ziel, 0.01, lens=17)
-    c.pov.at(c.t0 + 0.05, cam + V((0.0, -0.35, 0.05)), None, c.t1 - c.t0, lens=20)
+    c.pov.at(c.t0, cam, ziel, 0.01, lens=24)
+    c.pov.at(c.t0 + 0.05, cam + V((0.0, -0.3, 0.05)), None, c.t1 - c.t0, lens=28)
+
+
+@shot("07c_endgegner", "strasse", lambda T: T.W("p07", 12))
+def s07c(c):
+    """„Das ist der fucking Endgegner.“ – nah von unten: er dreht langsam den Kopf zu dir, böser Blick."""
+    lichter(c)
+    gamer(c, TUER_IN, 0.0)
+    c.a["Gamer"].place(WEG, 0)
+    n = niko(c, N_BOSS, 180.0, look=(-6.0, -8.0, 1.5))
+    n.look(c.t0 + 0.1, "cam", 0.7)
+    n.brow(c.t0 + 0.3, "boese", 0.4)
+    n.idle = 0.2
+    k = nkopf(N_BOSS)
+    cam = V((N_BOSS[0] - 0.12, N_BOSS[1] + 1.0, 0.95))
+    mond_hinter(c, cam, k + V((-0.3, 0.0, 0.7)))
+    c.pov.shake = 0.25
+    c.pov.at(c.t0, cam, k + V((0, 0, -0.05)), 0.01, lens=30)
+    c.pov.at(c.t0 + 0.05, cam + V((0.0, -0.18, 0.05)), None, c.t1 - c.t0, lens=36)
 
 
 # ================================================================== FLUR: Barrikade
 @shot("08_barrikade", "flur", lambda T: T.S("p08"))
 def s08(c):
     """„Du baust eine Barrikade. Aus vierzig leeren Energy-Dosen.“ – er setzt die letzte Dose auf die Pyramide."""
-    g = gamer(c, (0.05, 0.72), 0.0, look=(F.LETZTE[0], F.BARRIKADE_Y, 0.6), schwank=0.2)
+    g = gamer(c, (0.42, 0.66), -30.0, look=(F.LETZTE[0], F.BARRIKADE_Y, 0.6), schwank=0.2)
     g.bend(c.t0, (34.0, 0.0), 0.01)
     g.arm(c.t0, "r", "greifen", 0.01)
     g.eyes(c.t0, "halb", 0.01)
     g.brow(c.t0, "sorge", 0.01)
-    t_setz = c.t0 + 0.75
+    t_setz = c.W("p08", 7) + 0.1
     lx, lz = F.LETZTE
-    c.schieb("barrikade_letzte", [(c.t0, (lx + 0.08, 0.42, 0.98)), (t_setz - 0.15, (lx + 0.01, F.BARRIKADE_Y, lz + 0.07)),
+    c.schieb("barrikade_letzte", [(c.t0, (lx + 0.12, 0.44, 0.92)), (t_setz - 0.6, (lx + 0.05, 0.3, lz + 0.16)),
+                                  (t_setz - 0.15, (lx + 0.01, F.BARRIKADE_Y, lz + 0.07)),
                                   (t_setz, (lx, F.BARRIKADE_Y, lz + 0.002))], ease="inout")
     g.bend(t_setz + 0.2, (6.0, 0.0), 0.4)
     g.arm(t_setz + 0.2, "r", "stehen", 0.4)
     g.look(t_setz + 0.5, "cam", 0.3)
     c.pov.shake = 0.35
-    c.pov.at(c.t0, (0.98, 0.95, 0.6), (0.0, 0.28, 0.42), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, (0.9, 0.88, 0.62), None, 2.4)
+    c.pov.at(c.t0, (-0.85, 1.45, 1.25), (0.1, 0.3, 0.55), 0.01, lens=22)
+    c.pov.at(c.t0 + 0.05, (-0.8, 1.38, 1.22), None, 2.4)
 
 
 @shot("08b_refrain", "flur", lambda T: T.W("p08", 8))
@@ -524,8 +549,8 @@ def s09(c):
     gamer(c, TUER_IN, 0.0)
     c.a["Gamer"].place(WEG, 0)
     c.pov.shake = 0.5
-    c.pov.at(c.t0, (0.5, -1.2, 1.7), (0.45, -12.3, 4.9), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, (0.5, -1.6, 1.7), None, 2.2, lens=26)
+    c.pov.at(c.t0, (0.5, -2.4, 1.6), (0.45, -12.3, 4.6), 0.01, lens=30)
+    c.pov.at(c.t0 + 0.05, (0.5, -2.5, 1.6), None, c.t1 - c.t0, lens=55)
 
 
 @shot("09b_gesicht", "zimmer", lambda T: T.W("p09", 6), fx=["rotgruen"])
@@ -578,8 +603,8 @@ def s10b(c):
     g.eyes(c.t0, "zu", 0.01)
     g.arm(c.t0, "beide", "abwehr", 0.01)
     c.pov.shake = 0.25
-    c.pov.at(c.t0, (0.45, 0.16, 1.62), (0.0, 0.06, 1.58), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, (0.38, 0.15, 1.61), None, 1.2)
+    c.pov.at(c.t0, (0.9, 0.25, 1.55), (0.0, 0.15, 1.5), 0.01, lens=24)
+    c.pov.at(c.t0 + 0.05, (0.82, 0.25, 1.55), None, 1.4)
 
 
 @shot("k01_spion", "strasse", lambda T: T.S("k01"), fx=["spion"])
@@ -599,14 +624,14 @@ def sk01(c):
 def s11(c):
     """„Brav? BRAV?!“ – er fährt von der Tür zurück."""
     g = gamer(c, F_SPION, 0.0, look="cam", schwank=0.3)
-    g.bend(c.t0, (18.0, 0.0), 0.01)
+    g.bend(c.t0, (6.0, 0.0), 0.01)
     g.bend(c.t0 + 0.1, (-6.0, 0.0), 0.25)
     g.move(c.t0 + 0.05, c.t0 + 0.4, (0.0, 0.86, 0.0), walk=False)
     g.eyes(c.t0 + 0.05, "auf", 0.08)
     g.brow(c.t0 + 0.05, "schreck", 0.08)
     g.arm(c.t0 + 0.1, "beide", "abwehr", 0.2)
     c.pov.shake = 0.5
-    c.pov.at(c.t0, (0.14, 0.1, 1.55), (0.0, 0.8, 1.6), 0.01, lens=22)
+    c.pov.at(c.t0, (0.12, 0.04, 1.56), (0.0, 0.8, 1.6), 0.01, lens=22)
     c.pov.stoss(c.W("p11", 1), 0.012, 0.4)
 
 
@@ -632,12 +657,27 @@ def s12(c):
     g.brow(c.t0, "boese", 0.01)
     g.eyes(c.t0, "auf", 0.01)
     g.arm(c.t0, "beide", "abwehr", 0.01)
-    g.arm(c.W("p12", 7) - 0.1, "beide", "headset", 0.25)
     g.bend(c.W("p12", 5), (8.0, 0.0), 0.15)
     c.pov.shake = 0.6
     c.pov.at(c.t0, (0.12, 0.1, 1.5), kopf(p) + V((0, 0, -0.05)), 0.01, lens=22)
     c.pov.at(c.t0 + 0.05, (0.1, 0.16, 1.52), None, 2.0)
     c.pov.stoss(c.W("p12", 5), 0.012, 0.35)
+
+
+@shot("12b_headset", "flur", lambda T: T.W("p12", 7))
+def s12b(c):
+    """„Aber nicht das Headset!“ – nah: beide Hände packen die Ohrmuscheln."""
+    p = (0.0, 0.86)
+    g = gamer(c, p, 0.0, look="cam", schwank=0.3)
+    g.say(c.S("p12"), c.env_teil("p12", 5, 10))
+    g.brow(c.t0, "boese", 0.01)
+    g.eyes(c.t0, "auf", 0.01)
+    g.arm(c.t0, "beide", "abwehr", 0.01)
+    g.arm(c.t0 + 0.05, "beide", "headset", 0.2)
+    c.pov.shake = 0.5
+    k = kopf(p)
+    c.pov.at(c.t0, (-0.12, 0.3, 1.62), k, 0.01, lens=30)
+    c.pov.at(c.t0 + 0.05, (-0.1, 0.36, 1.62), None, 1.4)
     c.pov.stoss(c.W("p12", 10), 0.015, 0.4)
 
 
@@ -652,20 +692,21 @@ def s13(c):
     bart_unten(c, t, 0.5)
     n.eyes(t + 0.2, "auf", 0.1)
     n.brow(t + 0.2, "schreck", 0.1)
-    n.look(t + 0.35, (N_TUER[0], N_TUER[1] - 0.3, 0.9), 0.3)
+    n.look(t + 0.3, (N_TUER[0] + 0.15, N_TUER[1] + 0.5, 1.05), 0.2)      # kurzer Blick runter zum Bart
+    n.look(t + 0.95, (0.0, 0.0, 1.55), 0.2)                              # und erwischt zurück zum Spion
     c.pov.shake = 0.35
     k = nkopf(N_TUER)
-    c.pov.at(c.t0, (N_TUER[0] + 0.95, N_TUER[1] - 0.5, 1.68), k + V((0, 0, -0.1)), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, (N_TUER[0] + 0.85, N_TUER[1] - 0.45, 1.68), None, 1.5)
+    c.pov.at(c.t0, (N_TUER[0] + 0.6, -0.15, 1.62), k + V((0, 0, -0.18)), 0.01, lens=26)
+    c.pov.at(c.t0 + 0.05, (N_TUER[0] + 0.56, -0.15, 1.6), None, 1.5)
 
 
 @shot("13b_muellmann", "strasse", lambda T: T.W("p13", 6), fx=["spion"])
 def s13b(c):
     """„Und darunter: der fucking Müllmann.“ – durch den Spion: Schnurrbart, Grinsen, Warnweste."""
     lichter(c)
-    p = (0.05, -0.62)
+    p = (0.06, -0.84)
     n = niko(c, p, 180.0, look="cam")
-    n.bend(c.t0, (20.0, 0.0), 0.01)
+    n.bend(c.t0, (14.0, 0.0), 0.01)
     bart_unten(c)
     n.mouth_closed = 0.95
     c.pov.shake = 0.15
@@ -676,9 +717,10 @@ def s13b(c):
 def s14(c):
     """„Und er lächelt. Schon wieder.“ – ganz nah am Spion, er grinst und winkt."""
     lichter(c)
-    p = (0.04, -0.46)
+    p = (0.04, -0.62)
     n = niko(c, p, 180.0, look="cam")
-    n.bend(c.t0, (24.0, 0.0), 0.01)
+    n.bend(c.t0, (12.0, 0.0), 0.01)
+    n.bend(c.t0 + 0.2, (15.0, 0.0), 0.8)
     bart_unten(c)
     n.mouth_closed = 1.0
     n.arm(c.W("p14", 3) - 0.1, "r", "winken", 0.25)
@@ -695,14 +737,14 @@ F_HOCK = -0.42                                   # er hockt hinter der Barrikade
 def s15(c):
     """„Du rufst Mama an und flüsterst:“ – geduckt hinter den Dosen, auf dem Handy steht „Mama“."""
     g = gamer(c, F_HINTER, 0.0, look=None, schwank=0.3, z=F_HOCK)
-    g.bend(c.t0, (16.0, 0.0), 0.01)
+    g.bend(c.t0, (10.0, 0.0), 0.01)
     g.arm(c.t0, "r", "handy_schauen", 0.01)
     g.look(c.t0, (F_HINTER[0] - 0.1, F_HINTER[1] - 0.35, 1.65 + F_HOCK - 0.45), 0.01)
     c.halte("Gamer", "r", "handy", bild="handy_mama.png", loc=(0.0, -0.05, -0.08), rot=(-75, 0, 180))
     c.pov.shake = 0.35
     k = kopf(F_HINTER, z0=F_HOCK)
-    c.pov.at(c.t0, (0.32, 0.1, 1.2), k + V((0, -0.2, -0.2)), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, (0.3, 0.12, 1.18), None, 1.6)
+    c.pov.at(c.t0, (-0.92, 0.1, 1.15), V((0.06, 0.36, 1.0)), 0.01, lens=20)          # schräg von vorn: Gesicht + Handy
+    c.pov.at(c.t0 + 0.05, (-0.86, 0.12, 1.14), None, 1.8)
 
 
 @shot("15b_fluestern", "flur", lambda T: T.W("p15", 6))
@@ -717,8 +759,24 @@ def s15b(c):
     g.brow(c.t0, "sorge", 0.01)
     c.pov.shake = 0.3
     k = kopf(F_HINTER, z0=F_HOCK)
-    c.pov.at(c.t0, (0.22, 0.12, 1.3), k, 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, (0.2, 0.18, 1.28), None, 3.0)
+    c.pov.at(c.t0, (-0.36, 0.06, 1.28), k + V((0.0, -0.1, 0.0)), 0.01, lens=24)
+    c.pov.at(c.t0 + 0.05, (-0.32, 0.1, 1.27), None, 3.0)
+
+
+@shot("15c_freiwillig", "flur", lambda T: T.W("p15", 11))
+def s15c(c):
+    """„An alle. Freiwillig.“ – ganz nah, Augen weit, Flüstern."""
+    g = gamer(c, F_HINTER, 0.0, look="cam", schwank=0.2, z=F_HOCK)
+    g.bend(c.t0, (10.0, 0.0), 0.01)
+    g.arm(c.t0, "r", "telefon", 0.01)
+    c.halte("Gamer", "r", "handy", loc=(0.0, -0.03, -0.06), rot=(0, 0, 90))
+    g.say(c.S("p15"), c.env_teil("p15", 6, 13))
+    g.eyes(c.t0, "auf", 0.01)
+    g.brow(c.t0, "schreck", 0.01)
+    c.pov.shake = 0.2
+    k = kopf(F_HINTER, z0=F_HOCK)
+    c.pov.at(c.t0, (0.06, 0.12, 1.2), k + V((0.0, -0.1, 0.0)), 0.01, lens=30)
+    c.pov.at(c.t0 + 0.05, (0.06, 0.18, 1.2), None, 1.6)
 
 
 @shot("16_seufz", "flur", lambda T: T.S("p16"))
@@ -732,7 +790,7 @@ def s16(c):
     c.pov.shake = 0.15
     k = kopf(F_HINTER, z0=F_HOCK)
     c.pov.at(c.t0, (0.1, 0.1, 1.25), k, 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, (0.1, 0.2, 1.25), None, max(0.5, c.t1 - c.t0 - 0.1))
+    c.pov.at(c.t0 + 0.05, (0.1, 0.15, 1.25), None, max(0.5, c.t1 - c.t0 - 0.1))
 
 
 @shot("m01_nikolaus", "flur", lambda T: T.S("m01"))
@@ -752,20 +810,24 @@ def sm01(c):
 
 
 # ================================================================== ZIMMER (Ende)
+STIEFEL_TISCH = (0.42, 1.45, 0.77)               # leerer Stiefel vorn rechts auf dem Schreibtisch
+STIEFEL_ESSEN = (0.35, 1.35, 0.77)               # beim Essen: vorn an der Tischkante (unten rechts im Bild)
+
 @shot("17_essen", "zimmer", lambda T: T.S("p17"))
 def s17(c):
     """„Du isst den Stiefel leer.“ – im Stuhl, Stiefel auf dem Schoß, Papierchen überall, Schoko-Nikolaus im Mund."""
     roll(c, offen=True)
     lichter(c)
-    c.schieb("stiefel", [(c.t0, (0.12, 1.12, 0.56))])
+    c.schieb("stiefel", [(c.t0, STIEFEL_ESSEN)])
+    c.dreh("stiefel", 2, [(c.t0, 54.0)])
     g = gamer_s(c, look=(0.0, 1.6, 1.25), schwank=1.2)
     g.arm(c.t0, "r", "essen", 0.01)
-    c.halte("Gamer_s", "r", "schoko", rot=(0, 0, 0))
+    c.halte("Gamer_s", "r", "schoko", loc=(0.0, -0.05, 0.03), rot=(180, 0, 0))
     g.eyes(c.t0, "halb", 0.01)
     g.say(c.t0 + 0.1, [0.0, 0.6, 1.0, 0.4, 0.0, 0.5, 0.9, 0.3, 0.0, 0.6, 1.0, 0.2] * 4)
     c.pov.shake = 0.4
-    c.pov.at(c.t0, (0.78, 1.72, 1.42), (-0.05, 1.0, 1.05), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, (0.72, 1.66, 1.4), None, 1.6)
+    c.pov.at(c.t0, (1.0, 1.6, 1.3), (0.0, 1.0, 1.1), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, (0.95, 1.55, 1.28), None, 1.6)
 
 
 @shot("17b_rollladen", "zimmer", lambda T: T.W("p17", 5))
@@ -784,7 +846,8 @@ def s17b(c):
 def s17c(c):
     """„Schon wieder. Tag sechs.“ – zurück im Stuhl, Monitorlicht, wie am Anfang (Schleife)."""
     roll(c)
-    c.schieb("stiefel", [(c.t0, (0.12, 1.12, 0.56))])
+    c.schieb("stiefel", [(c.t0, STIEFEL_TISCH)])
+    c.dreh("stiefel", 2, [(c.t0, 54.0)])
     g = gamer_s(c, look="cam", schwank=2.0)
     g.bend(c.t0, (-4.0, 0.0), 0.01)
     k = kopf(SITZ, True)
