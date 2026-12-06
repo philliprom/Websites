@@ -15,7 +15,7 @@ W, H = 1080, 1920
 GELB = (255, 210, 31)
 DUNKEL = (14, 10, 20)
 ZOOM = float(os.environ.get("ZOOM", "1.18"))
-OBEN = int(os.environ.get("OBEN", "120"))
+OBEN = int(os.environ.get("OBEN", "293"))
 
 
 def font(sz):
