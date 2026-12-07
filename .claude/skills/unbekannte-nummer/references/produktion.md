@@ -178,7 +178,8 @@ Verdeckt jemand die Sicht? Ist der Täter groß genug?
 - `/tmp` lief voll (115 liegengebliebene Temp-Ordner, `lautheit.py` je Lauf ~40 MB), ffmpeg brach mit „No space left
   on device“ ab. Temp-Ordner immer wieder löschen (`atexit` + `shutil.rmtree`).
 - **Drop oder Schlag nicht auf ein kurzes Schlüsselwort legen** (SO HIGH Folge 3): Tiefbass, der nach dem Wort
-  weiterbrummt, machte im Endmix aus „high“ ein „heil“. Drop ans Wortende legen (siehe `stimmen.md`). Eine Endstufe
+  weiterbrummt, machte im Endmix aus „high“ ein „heil“. Drop ans Wortende legen und den Tiefbass-Boom des Schlags zur
+  Musik, nicht zu den Geräuschen, sonst bleibt das „heil“ in der Fassung ohne Musik (siehe `stimmen.md`). Eine Endstufe
   (Stimme verdichten, Lautheit linear in zwei Durchgängen) half dagegen nicht und machte mit Musik andere Zeilen
   undeutlicher. Bei der bewährten Kette `loudnorm` + `alimiter` bleiben.
 

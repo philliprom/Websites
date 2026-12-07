@@ -282,13 +282,19 @@ def riser(dur, g=1.0):
     return (y + tone) * g
 
 
-def impact(g=1.0):
+def impact_teile(g=1.0):
+    """Schlag in zwei Teilen (beide mit Hall): Tiefbass-Boom und Crash mit Snap."""
     m = int(1.6 * SR)
     k = np.arange(m) / SR
     sub = np.sin(2 * np.pi * np.cumsum(32 + 60 * np.exp(-k * 10)) / SR) * np.exp(-k * 2.6)
     crash = bp(rs.randn(m), 2500, 11000) * np.exp(-k * 3.5) * 0.35
     snap = bp(rs.randn(m), 300, 3000) * np.exp(-k * 25) * 0.6
-    return hall(sub * 1.1 + crash + snap, "draussen", 0.18) * g
+    return hall(sub * 1.1, "draussen", 0.18) * g, hall(crash + snap, "draussen", 0.18) * g
+
+
+def impact(g=1.0):
+    tief, hoch = impact_teile(g)
+    return tief + hoch
 
 
 def high_ende(e):
@@ -334,9 +340,14 @@ for k_, (a, b, dumpf_ab, riser_ab) in enumerate(segmente):
     i = int(a * SR)
     j = min(n, i + len(y))
     mus[i:j] += y[:j - i]
-# Schlag am Ende jedes „high“ (liegt bei den Geräuschen: auch in der Fassung ohne Musik), auf „Kalt?“ und „Zwei Millionen“
+# Schlag am Ende jedes „high“: Crash und Snap liegen bei den Geräuschen (auch in der Fassung ohne Musik), der
+# Tiefbass-Boom gehört zum Drop und liegt bei der Musik. (Ohne Musik machte der Boom direkt nach dem Wort aus „high“
+# im fertigen Video „heil“; leiser oder weich eingeblendet half nicht.) Dazu Schläge auf „Kalt?“ und „Zwei Millionen“.
 for he in HIGH_ENDE:
-    put(fx, norm(impact(), -6.5), he - 0.01, 1.0, 0.0)
+    tief, hoch = impact_teile()
+    s = 10 ** (-6.5 / 20) / (np.abs(tief + hoch).max() + 1e-9)
+    put(mus, tief * s, he - 0.01, 1.0, 0.0)
+    put(fx, hoch * s, he - 0.01, 1.0, 0.0)
 put(fx, norm(impact(0.7), -10), T_KALT, 1.0, 0.0)
 put(fx, norm(impact(0.8), -9), T_VIRAL, 1.0, 0.0)
 # vor dem ersten „high“: leises Rauschen steigt an

@@ -101,7 +101,9 @@ Testbilder: `render_shot.py alle build build/test test` (3 Bilder je Einstellung
 - `sound.py`: eigener Electro-Beat (Shaker statt Schellen, 6–9 dB unter der Stimme). **Drop wie im Meme-Schnitt:**
   Musik und Rauschen enden auf „high“, das Wort steht frei, Drop und Schlag setzen am Wortende ein. Lag der Drop auf
   dem Wort, brummten Bass und Schlag nach dem „ai“ weiter, und Whisper hörte im fertigen Video beim zweiten Refrain
-  „heil“ (bzw. „halb“ ohne Musik); Stimme allein: „high“. Im Kiosk auf „Lange.“ Plattenkratzer und Grillen bis „Kalt?“, vor
+  „heil“ (bzw. „halb“ ohne Musik); Stimme allein: „high“. Der Tiefbass-Boom des Schlags gehört zum Drop und liegt bei
+  der Musik. In der Fassung ohne Musik bleiben nur Crash und Snap, sonst wurde dort aus „high“ wieder „heil“ (ein
+  leiserer Schlag ergab „heif“, ein weich eingeblendeter Boom weiter „heil“). Im Kiosk auf „Lange.“ Plattenkratzer und Grillen bis „Kalt?“, vor
   „Junge… deine Hose.“ Stille, in der Auflösung drei absteigende Blech-Stiche, auf „Zwei Millionen“ Beat mit Pings.
   Geräusche synthetisch, das Martinshorn ist eine CC0-Aufnahme (`assets/sfx/QUELLEN.md`).
   Getestet und wieder verworfen: eine Endstufe (Stimme verdichten, Lautheit linear in zwei Durchgängen). Sie half beim
