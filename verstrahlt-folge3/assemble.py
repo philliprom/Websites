@@ -671,10 +671,20 @@ def main():
         if not os.path.exists(src):
             continue
         out = os.path.join(OUT, name)
-        subprocess.run(["ffmpeg", "-nostdin", "-y", "-hide_banner", "-loglevel", "error", "-i", tmp, "-i", src,
-                        "-af", "loudnorm=I=-14:TP=-1.5:LRA=7,alimiter=limit=0.8:level=0", "-c:v", "copy", "-c:a", "aac",
-                        "-b:a", "192k", "-ar", "44100", "-shortest", "-movflags", "+faststart", out], check=True)
-        print("fertig:", out)
+        # Lautheit in zwei Durchgängen, linear (feste Verstärkung): sound.py liefert schon −14 LUFS mit Spitzen bei
+        # −2,5 dBFS. Die einmalige, dynamische Fassung regelte die Stimme mitten im Wort herunter („heil“ statt „high“).
+        r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", src, "-af",
+                            "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True, check=True)
+        m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+        af = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+              f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
+              f"linear=true:print_format=json,alimiter=limit=0.8:level=0")
+        r = subprocess.run(["ffmpeg", "-nostdin", "-y", "-hide_banner", "-i", tmp, "-i", src,
+                            "-af", af, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-shortest",
+                            "-movflags", "+faststart", out], capture_output=True, text=True, check=True)
+        art = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])["normalization_type"]
+        print("fertig:", out, f"(Lautheit vorher {m['input_i']} LUFS, Spitze {m['input_tp']} dBTP, Anpassung {art})")
 
 
 if __name__ == "__main__":

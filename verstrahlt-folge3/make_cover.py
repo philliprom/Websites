@@ -61,16 +61,19 @@ def bild(f_nr):
 
 def main():
     roh = bild(int(sys.argv[1]))
-    hoch = int(os.environ.get("HOCH", "40"))        # Bild etwas nach oben schieben: Platz für die Schrift
+    hoch = int(os.environ.get("HOCH", "120"))        # Bild etwas nach oben schieben: Platz für die Schrift
     img = Image.new("RGB", (W, H), (10, 9, 14))
     img.paste(roh.crop((0, hoch, W, H)), (0, 0))
+    if hoch > 0:                                      # unten keinen schwarzen Streifen: Hoodie gespiegelt fortsetzen
+        img.paste(roh.crop((0, H - hoch, W, H)).transpose(Image.FLIP_TOP_BOTTOM), (0, H - hoch))
     img = ImageEnhance.Contrast(img).enhance(1.08)
     img = ImageEnhance.Color(img).enhance(1.1)
     # unten abdunkeln (Text liegt über dem Hoodie)
     shade = Image.new("L", (W, H), 0)
     sd = ImageDraw.Draw(shade)
-    for y in range(860, H):
-        sd.line((0, y, W, y), fill=int(200 * min(1.0, (y - 860) / 380) ** 1.2))
+    ty = int(os.environ.get("TEXT_Y", "1090"))           # Oberkante der Schlagzeile (unter dem Kinn)
+    for y in range(ty - 110, H):
+        sd.line((0, y, W, y), fill=int(200 * min(1.0, (y - ty + 110) / 380) ** 1.2))
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade).convert("RGBA")
     d = ImageDraw.Draw(img)
     t = "SO HIGH · FOLGE 3"
@@ -79,10 +82,11 @@ def main():
     d.rounded_rectangle(((W - tw) / 2 - 34, 300, (W + tw) / 2 + 34, 384), radius=42, fill=(255, 255, 255),
                         outline=DUNKEL, width=6)
     d.text(((W - tw) / 2, 312), t, font=f, fill=DUNKEL)
-    y = 940
-    y = zeile(img, y, "TAG 7 OHNE SCHLAF.", 74, (255, 255, 255), 10) - 10
-    y = zeile(img, y, "AB ZUM KIOSK.", 96, (255, 255, 255), 12) - 22
-    zeile(img, y, "ER HAT WAS VERGESSEN.", 124, GELB, 15, winkel=-3.0, maxb=900)
+    y = ty
+    y = zeile(img, y, "TAG 7 OHNE SCHLAF.", 62, (255, 255, 255), 9) - 12
+    y = zeile(img, y, "AB ZUM KIOSK.", 88, (255, 255, 255), 12) - 26
+    y = zeile(img, y, "ER HAT WAS", 132, GELB, 15, winkel=-3.0, maxb=900) - 46
+    zeile(img, y, "VERGESSEN.", 132, GELB, 15, winkel=-3.0, maxb=900)
     ziel = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "out", "titelbild.png")
     os.makedirs(os.path.dirname(os.path.abspath(ziel)), exist_ok=True)
     img.convert("RGB").save(ziel)
