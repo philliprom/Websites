@@ -1,0 +1,142 @@
+{
+ "p01": {
+  "take": "p01_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.952,
+  "tempo_kurz": 3.04,
+  "pause": 0.6
+ },
+ "p02": {
+  "take": "p02_erzaehler_11_2",
+  "wer": 0.071,
+  "pde": 0.946,
+  "tempo_kurz": 2.29,
+  "pause": 0.6
+ },
+ "p03": {
+  "take": "p03_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.968,
+  "tempo_kurz": 2.3,
+  "pause": 0.44
+ },
+ "p04": {
+  "take": "p04_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.928,
+  "tempo_kurz": 2.14,
+  "pause": 0.54
+ },
+ "p05": {
+  "take": "p05_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.98,
+  "tempo_kurz": 2.76,
+  "pause": 0.86
+ },
+ "p06": {
+  "take": "p06_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.979,
+  "tempo_kurz": 3.23,
+  "pause": 0.0
+ },
+ "p07": {
+  "take": "p07_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.887,
+  "tempo_kurz": 2.75,
+  "pause": 0.28
+ },
+ "p08": {
+  "take": "p08_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.962,
+  "tempo_kurz": 3.17,
+  "pause": 0.92
+ },
+ "p09": {
+  "take": "p09_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.905,
+  "tempo_kurz": 3.03,
+  "pause": 0.0
+ },
+ "p10": {
+  "take": "p10_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.945,
+  "tempo_kurz": 3.36,
+  "pause": 0.38
+ },
+ "p11": {
+  "take": "p11_erzaehler_11_5",
+  "wer": 0.0,
+  "pde": 0.985,
+  "tempo_kurz": 2.91,
+  "pause": 0.46
+ },
+ "k01": {
+  "take": "k01_d_8",
+  "wer": 0.0,
+  "pde": 0.986,
+  "tempo_kurz": 2.89,
+  "pause": 0.42
+ },
+ "p12": {
+  "take": "p12_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.985,
+  "tempo_kurz": 3.33,
+  "pause": 0.52
+ },
+ "p13": {
+  "take": "p13_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.985,
+  "tempo_kurz": 3.11,
+  "pause": 0.56
+ },
+ "p14": {
+  "take": "p14_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.99,
+  "tempo_kurz": 2.01,
+  "pause": 0.64
+ },
+ "p15": {
+  "take": "p15_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.991,
+  "tempo_kurz": 3.05,
+  "pause": 0.56
+ },
+ "p16": {
+  "take": "p16_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.984,
+  "tempo_kurz": 2.93,
+  "pause": 0.32
+ },
+ "m01": {
+  "take": "m01_muellmann_f2_3",
+  "wer": 0.0,
+  "pde": 0.556,
+  "tempo_kurz": 2.08,
+  "pause": 0.14
+ },
+ "p17": {
+  "take": "p17_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.947,
+  "tempo_kurz": 1.53,
+  "pause": 0.46
+ },
+ "p18": {
+  "take": "p18_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.94,
+  "tempo_kurz": 3.11,
+  "pause": 0.52
+ }
+}

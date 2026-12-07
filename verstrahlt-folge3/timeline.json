@@ -1,0 +1,1694 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 4.781,
+   "dur": 4.661,
+   "sub": "Du bist so fucking high. Tag sieben ohne Schlaf. Und die letzte scheiß Dose ist leer.",
+   "gelb": [
+    "fucking",
+    "high",
+    "sieben",
+    "scheiß",
+    "leer"
+   ],
+   "schilder": [
+    [
+     5,
+     "168 STUNDEN",
+     "uhr"
+    ],
+    [
+     15,
+     "LEER.",
+     "klein"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Du"
+    ],
+    [
+     0.16,
+     0.42,
+     "bist"
+    ],
+    [
+     0.42,
+     0.72,
+     "so"
+    ],
+    [
+     0.72,
+     1.04,
+     "fucking"
+    ],
+    [
+     1.04,
+     1.4,
+     "high."
+    ],
+    [
+     1.68,
+     1.82,
+     "Tag"
+    ],
+    [
+     1.82,
+     2.12,
+     "sieben"
+    ],
+    [
+     2.12,
+     2.38,
+     "ohne"
+    ],
+    [
+     2.38,
+     2.84,
+     "Schlaf."
+    ],
+    [
+     2.84,
+     3.1,
+     "Und"
+    ],
+    [
+     3.1,
+     3.28,
+     "die"
+    ],
+    [
+     3.28,
+     3.52,
+     "letzte"
+    ],
+    [
+     3.52,
+     3.868,
+     "scheiß"
+    ],
+    [
+     3.868,
+     4.1,
+     "Dose"
+    ],
+    [
+     4.1,
+     4.34,
+     "ist"
+    ],
+    [
+     4.34,
+     4.56,
+     "leer."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.851,
+   "end": 9.962,
+   "dur": 5.111,
+   "sub": "Du musst zum Kiosk. Aber inkognito. Du bist schließlich Streamer. Mit sieben fucking Zuschauern.",
+   "gelb": [
+    "Kiosk",
+    "inkognito",
+    "Streamer",
+    "sieben",
+    "fucking"
+   ],
+   "schilder": [
+    [
+     11,
+     "7 ZUSCHAUER",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.14,
+     "Du"
+    ],
+    [
+     0.14,
+     0.34,
+     "musst"
+    ],
+    [
+     0.34,
+     0.56,
+     "zum"
+    ],
+    [
+     0.56,
+     1.2,
+     "Kiosk."
+    ],
+    [
+     1.28,
+     1.4,
+     "Aber"
+    ],
+    [
+     1.4,
+     2.36,
+     "inkognito."
+    ],
+    [
+     2.36,
+     2.42,
+     "Du"
+    ],
+    [
+     2.42,
+     2.64,
+     "bist"
+    ],
+    [
+     2.64,
+     3.04,
+     "schließlich"
+    ],
+    [
+     3.04,
+     3.66,
+     "Streamer."
+    ],
+    [
+     3.78,
+     3.88,
+     "Mit"
+    ],
+    [
+     3.88,
+     4.24,
+     "sieben"
+    ],
+    [
+     4.24,
+     4.6,
+     "fucking"
+    ],
+    [
+     4.6,
+     5.08,
+     "Zuschauern."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 10.032,
+   "end": 13.929,
+   "dur": 3.897,
+   "sub": "Hoodie an. Kapuze auf. Sonnenbrille. Keiner wird dich erkennen.",
+   "gelb": [
+    "Hoodie",
+    "Kapuze",
+    "Sonnenbrille",
+    "Keiner"
+   ],
+   "schilder": [
+    [
+     2,
+     "FLUPP",
+     "geraeusch"
+    ],
+    [
+     6,
+     "100 % INKOGNITO",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.52,
+     "Hoodie"
+    ],
+    [
+     0.52,
+     0.74,
+     "an."
+    ],
+    [
+     1.1,
+     1.38,
+     "Kapuze"
+    ],
+    [
+     1.38,
+     1.72,
+     "auf."
+    ],
+    [
+     2.06,
+     2.66,
+     "Sonnenbrille."
+    ],
+    [
+     2.96,
+     3.1,
+     "Keiner"
+    ],
+    [
+     3.1,
+     3.26,
+     "wird"
+    ],
+    [
+     3.26,
+     3.48,
+     "dich"
+    ],
+    [
+     3.48,
+     3.78,
+     "erkennen."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 14.029,
+   "end": 17.425,
+   "dur": 3.396,
+   "sub": "Draußen: minus drei fucking Grad. Komisch frisch. Untenrum.",
+   "gelb": [
+    "minus",
+    "drei",
+    "fucking",
+    "Grad",
+    "frisch",
+    "Untenrum"
+   ],
+   "schilder": [
+    [
+     1,
+     "-3 °C",
+     "kalt"
+    ],
+    [
+     7,
+     "BRRR",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.66,
+     "Draußen:"
+    ],
+    [
+     0.86,
+     1.06,
+     "minus"
+    ],
+    [
+     1.06,
+     1.3,
+     "drei"
+    ],
+    [
+     1.3,
+     1.54,
+     "fucking"
+    ],
+    [
+     1.54,
+     1.92,
+     "Grad."
+    ],
+    [
+     2.24,
+     2.46,
+     "Komisch"
+    ],
+    [
+     2.46,
+     2.88,
+     "frisch."
+    ],
+    [
+     3.08,
+     3.36,
+     "Untenrum."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 17.495,
+   "end": 22.343,
+   "dur": 4.848,
+   "sub": "Trotzdem erkennt dich jeder. Eine Oma bekreuzigt sich. Und hält ihrem Dackel die Augen zu.",
+   "gelb": [
+    "jeder",
+    "Oma",
+    "bekreuzigt",
+    "Dackel",
+    "Augen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.6,
+     "Trotzdem"
+    ],
+    [
+     0.6,
+     1.0,
+     "erkennt"
+    ],
+    [
+     1.0,
+     1.22,
+     "dich"
+    ],
+    [
+     1.22,
+     1.56,
+     "jeder."
+    ],
+    [
+     1.86,
+     2.0,
+     "Eine"
+    ],
+    [
+     2.0,
+     2.34,
+     "Oma"
+    ],
+    [
+     2.34,
+     2.96,
+     "bekreuzigt"
+    ],
+    [
+     2.96,
+     3.14,
+     "sich."
+    ],
+    [
+     3.14,
+     3.44,
+     "Und"
+    ],
+    [
+     3.44,
+     3.68,
+     "hält"
+    ],
+    [
+     3.68,
+     3.9,
+     "ihrem"
+    ],
+    [
+     3.9,
+     4.2,
+     "Dackel"
+    ],
+    [
+     4.2,
+     4.38,
+     "die"
+    ],
+    [
+     4.38,
+     4.54,
+     "Augen"
+    ],
+    [
+     4.54,
+     4.78,
+     "zu."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 22.413,
+   "end": 25.216,
+   "dur": 2.803,
+   "sub": "Zwei Kinder zeigen auf dich und lachen sich fucking tot.",
+   "gelb": [
+    "Kinder",
+    "zeigen",
+    "lachen",
+    "fucking",
+    "tot"
+   ],
+   "schilder": [
+    [
+     6,
+     "HAHAHA",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Zwei"
+    ],
+    [
+     0.4,
+     0.66,
+     "Kinder"
+    ],
+    [
+     0.66,
+     0.96,
+     "zeigen"
+    ],
+    [
+     0.96,
+     1.12,
+     "auf"
+    ],
+    [
+     1.12,
+     1.34,
+     "dich"
+    ],
+    [
+     1.34,
+     1.7,
+     "und"
+    ],
+    [
+     1.7,
+     1.98,
+     "lachen"
+    ],
+    [
+     1.98,
+     2.2,
+     "sich"
+    ],
+    [
+     2.2,
+     2.46,
+     "fucking"
+    ],
+    [
+     2.46,
+     2.78,
+     "tot."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 25.286,
+   "end": 27.796,
+   "dur": 2.51,
+   "sub": "Ein Typ macht ein Foto. Mit fucking Blitz.",
+   "gelb": [
+    "Foto",
+    "fucking",
+    "Blitz"
+   ],
+   "schilder": [
+    [
+     4,
+     "KLICK!",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Ein"
+    ],
+    [
+     0.3,
+     0.5,
+     "Typ"
+    ],
+    [
+     0.5,
+     0.72,
+     "macht"
+    ],
+    [
+     0.72,
+     1.0,
+     "ein"
+    ],
+    [
+     1.0,
+     1.36,
+     "Foto."
+    ],
+    [
+     1.5,
+     1.72,
+     "Mit"
+    ],
+    [
+     1.72,
+     2.08,
+     "fucking"
+    ],
+    [
+     2.08,
+     2.44,
+     "Blitz."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 27.866,
+   "end": 30.628,
+   "dur": 2.762,
+   "sub": "Klar. Das sind Fans. Du bist ein fucking Star.",
+   "gelb": [
+    "Fans",
+    "fucking",
+    "Star"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.5,
+     "Klar."
+    ],
+    [
+     0.76,
+     0.82,
+     "Das"
+    ],
+    [
+     0.82,
+     1.08,
+     "sind"
+    ],
+    [
+     1.08,
+     1.36,
+     "Fans."
+    ],
+    [
+     1.56,
+     1.7,
+     "Du"
+    ],
+    [
+     1.7,
+     1.92,
+     "bist"
+    ],
+    [
+     1.92,
+     2.12,
+     "ein"
+    ],
+    [
+     2.12,
+     2.44,
+     "fucking"
+    ],
+    [
+     2.44,
+     2.7,
+     "Star."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 30.698,
+   "end": 34.345,
+   "dur": 3.647,
+   "sub": "Du winkst wie die Queen. Und gibst einem Kind ein Autogramm. Auf die Stirn.",
+   "gelb": [
+    "winkst",
+    "Queen",
+    "Autogramm",
+    "Stirn"
+   ],
+   "schilder": [
+    [
+     12,
+     "QUIETSCH",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Du"
+    ],
+    [
+     0.24,
+     0.52,
+     "winkst"
+    ],
+    [
+     0.52,
+     0.66,
+     "wie"
+    ],
+    [
+     0.66,
+     0.88,
+     "die"
+    ],
+    [
+     0.88,
+     1.08,
+     "Queen."
+    ],
+    [
+     1.08,
+     1.42,
+     "Und"
+    ],
+    [
+     1.42,
+     1.72,
+     "gibst"
+    ],
+    [
+     1.72,
+     1.86,
+     "einem"
+    ],
+    [
+     1.86,
+     2.12,
+     "Kind"
+    ],
+    [
+     2.12,
+     2.36,
+     "ein"
+    ],
+    [
+     2.36,
+     3.04,
+     "Autogramm."
+    ],
+    [
+     3.04,
+     3.22,
+     "Auf"
+    ],
+    [
+     3.22,
+     3.46,
+     "die"
+    ],
+    [
+     3.46,
+     3.62,
+     "Stirn."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 34.415,
+   "end": 37.532,
+   "dur": 3.117,
+   "sub": "Die Mutter ruft die fucking Polizei. Du bist so fucking high.",
+   "gelb": [
+    "Mutter",
+    "fucking",
+    "Polizei",
+    "high"
+   ],
+   "schilder": [
+    [
+     2,
+     "110",
+     "handy"
+    ]
+   ],
+   "refrain": 6,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Die"
+    ],
+    [
+     0.2,
+     0.46,
+     "Mutter"
+    ],
+    [
+     0.46,
+     0.78,
+     "ruft"
+    ],
+    [
+     0.78,
+     0.94,
+     "die"
+    ],
+    [
+     0.94,
+     1.18,
+     "fucking"
+    ],
+    [
+     1.18,
+     1.72,
+     "Polizei."
+    ],
+    [
+     1.98,
+     2.04,
+     "Du"
+    ],
+    [
+     2.04,
+     2.28,
+     "bist"
+    ],
+    [
+     2.28,
+     2.54,
+     "so"
+    ],
+    [
+     2.54,
+     2.84,
+     "fucking"
+    ],
+    [
+     2.84,
+     3.08,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 37.652,
+   "end": 41.033,
+   "dur": 3.381,
+   "sub": "Im Kiosk glotzt dich der Kassierer an. Lange. Sehr lange.",
+   "gelb": [
+    "Kiosk",
+    "glotzt",
+    "Lange",
+    "Sehr",
+    "lange"
+   ],
+   "schilder": [
+    [
+     0,
+     "KLING!",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.32,
+     "Im"
+    ],
+    [
+     0.32,
+     0.82,
+     "Kiosk"
+    ],
+    [
+     0.82,
+     1.1,
+     "glotzt"
+    ],
+    [
+     1.1,
+     1.2,
+     "dich"
+    ],
+    [
+     1.2,
+     1.38,
+     "der"
+    ],
+    [
+     1.38,
+     1.9,
+     "Kassierer"
+    ],
+    [
+     1.9,
+     2.12,
+     "an."
+    ],
+    [
+     2.4,
+     2.66,
+     "Lange."
+    ],
+    [
+     2.94,
+     3.14,
+     "Sehr"
+    ],
+    [
+     3.14,
+     3.36,
+     "lange."
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "kassierer",
+   "kind": "zeile",
+   "start": 41.433,
+   "end": 43.523,
+   "dur": 2.09,
+   "sub": "Junge… ist dir nicht kalt?",
+   "gelb": [
+    "kalt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.7,
+     "Junge…"
+    ],
+    [
+     1.12,
+     1.24,
+     "ist"
+    ],
+    [
+     1.24,
+     1.38,
+     "dir"
+    ],
+    [
+     1.38,
+     1.6,
+     "nicht"
+    ],
+    [
+     1.6,
+     2.0,
+     "kalt?"
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 43.673,
+   "end": 45.984,
+   "dur": 2.311,
+   "sub": "Kalt? Du hast doch einen Hoodie an. Idiot.",
+   "gelb": [
+    "Kalt",
+    "Hoodie",
+    "Idiot"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Kalt?"
+    ],
+    [
+     0.6,
+     0.66,
+     "Du"
+    ],
+    [
+     0.66,
+     0.8,
+     "hast"
+    ],
+    [
+     0.8,
+     0.98,
+     "doch"
+    ],
+    [
+     0.98,
+     1.14,
+     "einen"
+    ],
+    [
+     1.14,
+     1.52,
+     "Hoodie"
+    ],
+    [
+     1.52,
+     1.7,
+     "an."
+    ],
+    [
+     2.08,
+     2.28,
+     "Idiot."
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 46.054,
+   "end": 49.664,
+   "dur": 3.61,
+   "sub": "Du kaufst zwölf Dosen. Er gibt dir Rabatt, wenn du sofort gehst.",
+   "gelb": [
+    "zwölf",
+    "Rabatt",
+    "sofort"
+   ],
+   "schilder": [
+    [
+     2,
+     "12×",
+     "klein"
+    ],
+    [
+     7,
+     "-50 %",
+     "rot"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Du"
+    ],
+    [
+     0.2,
+     0.6,
+     "kaufst"
+    ],
+    [
+     0.6,
+     0.92,
+     "zwölf"
+    ],
+    [
+     0.92,
+     1.34,
+     "Dosen."
+    ],
+    [
+     1.34,
+     1.493,
+     "Er"
+    ],
+    [
+     1.493,
+     1.8,
+     "gibt"
+    ],
+    [
+     1.8,
+     1.94,
+     "dir"
+    ],
+    [
+     1.94,
+     2.4,
+     "Rabatt,"
+    ],
+    [
+     2.56,
+     2.62,
+     "wenn"
+    ],
+    [
+     2.62,
+     2.8,
+     "du"
+    ],
+    [
+     2.8,
+     3.2,
+     "sofort"
+    ],
+    [
+     3.2,
+     3.58,
+     "gehst."
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 49.784,
+   "end": 53.175,
+   "dur": 3.391,
+   "sub": "Draußen wartet schon die Polizei. Personenschutz. Endlich.",
+   "gelb": [
+    "Polizei",
+    "Personenschutz",
+    "Endlich"
+   ],
+   "schilder": [
+    [
+     5,
+     "VIP",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.46,
+     "Draußen"
+    ],
+    [
+     0.46,
+     0.82,
+     "wartet"
+    ],
+    [
+     0.82,
+     0.98,
+     "schon"
+    ],
+    [
+     0.98,
+     1.22,
+     "die"
+    ],
+    [
+     1.22,
+     1.64,
+     "Polizei."
+    ],
+    [
+     2.1,
+     2.72,
+     "Personenschutz."
+    ],
+    [
+     2.86,
+     3.3,
+     "Endlich."
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 53.245,
+   "end": 56.172,
+   "dur": 2.927,
+   "sub": "Die gucken dich an. Dann runter. Dann langsam wieder hoch.",
+   "gelb": [
+    "runter",
+    "langsam",
+    "hoch"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Die"
+    ],
+    [
+     0.22,
+     0.48,
+     "gucken"
+    ],
+    [
+     0.48,
+     0.68,
+     "dich"
+    ],
+    [
+     0.68,
+     1.02,
+     "an."
+    ],
+    [
+     1.2,
+     1.32,
+     "Dann"
+    ],
+    [
+     1.32,
+     1.7,
+     "runter."
+    ],
+    [
+     1.98,
+     2.08,
+     "Dann"
+    ],
+    [
+     2.08,
+     2.42,
+     "langsam"
+    ],
+    [
+     2.42,
+     2.64,
+     "wieder"
+    ],
+    [
+     2.64,
+     2.9,
+     "hoch."
+    ]
+   ]
+  },
+  {
+   "id": "p16",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 56.242,
+   "end": 60.717,
+   "dur": 4.476,
+   "sub": "Dann tippt dir der Müllmann auf die Schulter. Er lächelt nicht. Zum ersten fucking Mal.",
+   "gelb": [
+    "Müllmann",
+    "Schulter",
+    "nicht",
+    "ersten",
+    "fucking"
+   ],
+   "schilder": [
+    [
+     1,
+     "TIPP TIPP",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Dann"
+    ],
+    [
+     0.26,
+     0.62,
+     "tippt"
+    ],
+    [
+     0.62,
+     0.7,
+     "dir"
+    ],
+    [
+     0.7,
+     0.88,
+     "der"
+    ],
+    [
+     0.88,
+     1.24,
+     "Müllmann"
+    ],
+    [
+     1.24,
+     1.44,
+     "auf"
+    ],
+    [
+     1.44,
+     1.66,
+     "die"
+    ],
+    [
+     1.66,
+     2.02,
+     "Schulter."
+    ],
+    [
+     2.16,
+     2.32,
+     "Er"
+    ],
+    [
+     2.32,
+     2.74,
+     "lächelt"
+    ],
+    [
+     2.74,
+     3.04,
+     "nicht."
+    ],
+    [
+     3.24,
+     3.46,
+     "Zum"
+    ],
+    [
+     3.46,
+     3.86,
+     "ersten"
+    ],
+    [
+     3.86,
+     4.14,
+     "fucking"
+    ],
+    [
+     4.14,
+     4.44,
+     "Mal."
+    ]
+   ]
+  },
+  {
+   "id": "m01",
+   "who": "muellmann",
+   "kind": "zeile",
+   "start": 61.267,
+   "end": 62.535,
+   "dur": 1.268,
+   "sub": "Junge… deine Hose.",
+   "gelb": [
+    "Hose"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.54,
+     "Junge…"
+    ],
+    [
+     0.7,
+     0.8,
+     "deine"
+    ],
+    [
+     0.8,
+     1.16,
+     "Hose."
+    ]
+   ]
+  },
+  {
+   "id": "p17",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 62.885,
+   "end": 66.596,
+   "dur": 3.712,
+   "sub": "Du guckst runter. Herzchen-Boxershorts. Tennissocken. Badelatschen.",
+   "gelb": [
+    "Herzchen-Boxershorts",
+    "Tennissocken",
+    "Badelatschen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Du"
+    ],
+    [
+     0.26,
+     0.56,
+     "guckst"
+    ],
+    [
+     0.56,
+     0.9,
+     "runter."
+    ],
+    [
+     1.14,
+     2.04,
+     "Herzchen-Boxershorts."
+    ],
+    [
+     2.32,
+     2.86,
+     "Tennissocken."
+    ],
+    [
+     3.14,
+     3.68,
+     "Badelatschen."
+    ]
+   ]
+  },
+  {
+   "id": "p18",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 67.396,
+   "end": 73.271,
+   "dur": 5.875,
+   "sub": "Das Foto mit Blitz? Zwei Millionen Aufrufe. Jetzt bist du wirklich ein fucking Star. Du bist so fucking high.",
+   "gelb": [
+    "Blitz",
+    "Zwei",
+    "Millionen",
+    "wirklich",
+    "Star",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 14,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Das"
+    ],
+    [
+     0.22,
+     0.5,
+     "Foto"
+    ],
+    [
+     0.5,
+     0.66,
+     "mit"
+    ],
+    [
+     0.66,
+     1.04,
+     "Blitz?"
+    ],
+    [
+     1.22,
+     1.48,
+     "Zwei"
+    ],
+    [
+     1.48,
+     1.84,
+     "Millionen"
+    ],
+    [
+     1.84,
+     2.34,
+     "Aufrufe."
+    ],
+    [
+     2.6,
+     2.74,
+     "Jetzt"
+    ],
+    [
+     2.74,
+     2.94,
+     "bist"
+    ],
+    [
+     2.94,
+     3.1,
+     "du"
+    ],
+    [
+     3.1,
+     3.46,
+     "wirklich"
+    ],
+    [
+     3.46,
+     3.76,
+     "ein"
+    ],
+    [
+     3.76,
+     4.1,
+     "fucking"
+    ],
+    [
+     4.1,
+     4.42,
+     "Star."
+    ],
+    [
+     4.6,
+     4.66,
+     "Du"
+    ],
+    [
+     4.66,
+     4.86,
+     "bist"
+    ],
+    [
+     4.86,
+     5.2,
+     "so"
+    ],
+    [
+     5.2,
+     5.54,
+     "fucking"
+    ],
+    [
+     5.54,
+     5.78,
+     "high."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.16,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.8,
+   "text": "168 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 4.46,
+   "text": "LEER.",
+   "art": "klein",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 8.731,
+   "text": "7 ZUSCHAUER",
+   "art": "klein",
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 11.132,
+   "text": "FLUPP",
+   "art": "geraeusch",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 13.132,
+   "text": "100 % INKOGNITO",
+   "art": "klein",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 14.889,
+   "text": "-3 °C",
+   "art": "kalt",
+   "id": "p04"
+  },
+  {
+   "kind": "schild",
+   "t": 17.109,
+   "text": "BRRR",
+   "art": "geraeusch",
+   "id": "p04"
+  },
+  {
+   "kind": "schild",
+   "t": 24.113,
+   "text": "HAHAHA",
+   "art": "geraeusch",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 26.286,
+   "text": "KLICK!",
+   "art": "geraeusch",
+   "id": "p07"
+  },
+  {
+   "kind": "schild",
+   "t": 33.918,
+   "text": "QUIETSCH",
+   "art": "geraeusch",
+   "id": "p09"
+  },
+  {
+   "kind": "refrain",
+   "t": 36.395,
+   "high": 37.255,
+   "id": "p10"
+  },
+  {
+   "kind": "schild",
+   "t": 34.875,
+   "text": "110",
+   "art": "handy",
+   "id": "p10"
+  },
+  {
+   "kind": "schild",
+   "t": 37.652,
+   "text": "KLING!",
+   "art": "geraeusch",
+   "id": "p11"
+  },
+  {
+   "kind": "schild",
+   "t": 46.654,
+   "text": "12×",
+   "art": "klein",
+   "id": "p13"
+  },
+  {
+   "kind": "schild",
+   "t": 47.994,
+   "text": "-50 %",
+   "art": "rot",
+   "id": "p13"
+  },
+  {
+   "kind": "schild",
+   "t": 51.884,
+   "text": "VIP",
+   "art": "klein",
+   "id": "p14"
+  },
+  {
+   "kind": "schild",
+   "t": 56.502,
+   "text": "TIPP TIPP",
+   "art": "geraeusch",
+   "id": "p16"
+  },
+  {
+   "kind": "refrain",
+   "t": 71.996,
+   "high": 72.936,
+   "id": "p18"
+  }
+ ],
+ "total": 74.671,
+ "sr": 24000,
+ "vorlaeufig": false
+}

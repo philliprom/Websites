@@ -1,0 +1,74 @@
+{
+ "erzaehler_11": {
+  "wer": 0.0,
+  "pde": 0.946,
+  "f0": 174,
+  "tempo": 2.15,
+  "dauer": 10.68,
+  "sicher": 0.948,
+  "hyp": "Du bist so fucking verstrahlt. Drei Tage durchgezockt, null Schlaf. Dein Energy ist leer. Dein scheiß Kühlschrank ist leer. Dein Kopf ist leer."
+ },
+ "erzaehler_29": {
+  "wer": 0.0,
+  "pde": 0.97,
+  "f0": 171,
+  "tempo": 1.93,
+  "dauer": 11.94,
+  "sicher": 0.972,
+  "hyp": "Du bist so fucking verstrahlt. Drei Tage durchgezockt. Null Schlaf. Dein Energy ist leer. Dein scheiß Kühlschrank ist leer. Dein Kopf ist leer."
+ },
+ "hell_11": {
+  "wer": 0.0,
+  "pde": 0.986,
+  "f0": 316,
+  "tempo": 2.74,
+  "dauer": 8.4,
+  "sicher": 0.942,
+  "hyp": "Du bist so fucking verstrahlt! Drei Tage durchgezockt, null Schlaf, dein Energy ist leer, dein scheiß Kühlschrank ist leer, dein Kopf ist leer!"
+ },
+ "hell_29": {
+  "wer": 0.04,
+  "pde": 0.845,
+  "f0": 288,
+  "tempo": 1.94,
+  "dauer": 11.86,
+  "sicher": 0.94,
+  "hyp": "Du bist so fucking verstrahlt! Drei Tage durchgezockt! Nur Schlaf! Dein Energy ist leer! Dein scheiß Kühlschrank ist leer! Dein Kopf ist leer!"
+ },
+ "rau_11": {
+  "wer": 0.0,
+  "pde": 0.978,
+  "f0": 200,
+  "tempo": 1.62,
+  "dauer": 14.18,
+  "sicher": 0.934,
+  "hyp": "Du bist so fucking verstrahlt, drei Tage durchgezockt, null Schlaf. Dein Energy ist leer, dein scheiß Kühlschrank ist leer, dein Kopf ist leer."
+ },
+ "rau_29": {
+  "wer": 0.0,
+  "pde": 0.958,
+  "f0": 165,
+  "tempo": 2.1,
+  "dauer": 10.96,
+  "sicher": 0.926,
+  "hyp": "Du bist so fucking verstrahlt, drei Tage durchgezockt, null Schlaf, Dein Energy ist leer, Dein scheiß Kühlschrank ist leer, Dein Kopf ist leer"
+ },
+ "trocken_11": {
+  "wer": 0.09,
+  "pde": 0.992,
+  "f0": 176,
+  "tempo": 1.68,
+  "dauer": 13.66,
+  "sicher": 0.948,
+  "hyp": "Du bist so fucking verstrahlt. Drei Tage durchgezockt, null Schlaf. Dein Energy ist leer. Dein Scheißkühlschrank ist leer. Dein Kopf ist leer."
+ },
+ "trocken_29": {
+  "wer": 0.0,
+  "pde": 0.854,
+  "f0": 132,
+  "tempo": 1.83,
+  "dauer": 12.6,
+  "sicher": 0.925,
+  "hyp": "Du bist so fucking verstrahlt, drei Tage durchgezockt, Null Schlaf, Dein Energy ist leer, Dein Scheiß Kühlschrank ist leer, Dein Kopf ist leer."
+ }
+}
