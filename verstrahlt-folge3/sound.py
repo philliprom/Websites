@@ -915,10 +915,10 @@ for d in (0.0, 0.62):
 put(fx, norm(kraeh(), -31), T_STILL + 0.15, 1.0, 0.45)
 # p17: Blick runter (Wusch), drei absteigende Stiche: Boxershorts, Socken, Latschen
 put(fx, norm(wusch(0.4), -20), W("p17", 1) - 0.1, 1.0, 0.0)
-for k_, (wk, root, g) in enumerate(((3, 55.0, -12), (4, 49.0, -14), (5, 41.2, -12))):
+for k_, (wk, root, g) in enumerate(((3, 55.0, -16), (4, 49.0, -18), (5, 41.2, -16))):   # leiser: Stimme bleibt vorn
     put(fx, norm(blech(1.0 if k_ < 2 else 1.5, root), g), W("p17", wk) - 0.02, 1.0, 0.0)
-put(fx, norm(impact(0.8), -11), W("p17", 3) - 0.02, 1.0, 0.0)
-put(fx, norm(impact(0.6), -13), W("p17", 5) - 0.02, 1.0, 0.0)
+put(fx, norm(impact(0.8), -13), W("p17", 3) - 0.02, 1.0, 0.0)
+put(fx, norm(impact(0.6), -15), W("p17", 5) - 0.02, 1.0, 0.0)
 # p18: Auslöser + Blitz, Pings werden schneller („Zwei Millionen Aufrufe“), Glitzer bei „Star“
 t_bl = W("p18", 3)
 put(fx, norm(ausloeser(), -16), t_bl, 1.0, 0.0)

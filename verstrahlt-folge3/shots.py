@@ -302,12 +302,12 @@ def s04(c):
     g.eyes(c.t0, "wach", 0.01)
     g.brow(c.W("p04", 5), "sorge", 0.15)
     g.mund(c.W("p04", 5), "schock", 0.12)
-    g.look(c.W("p04", 7) - 0.05, (0.0, -0.9, 0.3), 0.18)
+    g.look(c.W("p04", 7) - 0.05, (0.0, -1.6, 1.05), 0.18)      # kurzer Blick runter, Gesicht bleibt sichtbar
     g.look(c.W("p04", 7) + 0.55, (0.0, -8.0, 1.8), 0.25)
     g.mund(c.W("p04", 7) + 0.55, "normal", 0.15)
     c.pov.shake = 0.45
     k = kopf("Gamer", G_TUER)
-    c.pov.at(c.t0, (0.25, -1.75, 1.66), k + V((0, 0, 0.03)), 0.01, lens=40)
+    c.pov.at(c.t0, (0.25, -1.75, 1.66), k + V((0, 0, -0.12)), 0.01, lens=40)   # Kopf im oberen Drittel (sicherer Bereich)
     c.pov.at(c.t0 + 0.05, (0.22, -1.6, 1.66), None, 2.4)
     c.pov.stoss(c.W("p04", 5), 0.004, 0.6)
 
@@ -460,7 +460,7 @@ def s09b(c):
     c.halte("Gamer", "r", "stift")
     c.skal("Gamer_kopf", [(c.t0, 0.0)])      # Ich-Sicht: sein Kopf liegt an der Kamera
     t0 = c.W("p09", 11)                      # „Auf“
-    t1 = c.W("p09", 13) + 0.3                # nach „Stirn“
+    t1 = min(c.W("p09", 13) + 0.3, c.t1 - 0.12)   # nach „Stirn“, fertig vor dem Schnitt
     g.arm(t0, "r", "autogramm_r", t1 - t0)
     c.wackel("Gamer_hand_r", 0, t0, t1, 9.0, 9.0)
     n_ = 13
@@ -735,8 +735,9 @@ def s19a(c):
     auge = V((G_KIOSK[0], G_KIOSK[1] - 0.2, 1.68))
     t_r, t_b = c.W("p17", 1), c.W("p17", 3)
     c.pov.at(c.t0, auge, (G_KIOSK[0], -4.0, 1.55), 0.01, lens=24)
-    c.pov.at(t_r, (G_KIOSK[0], G_KIOSK[1] - 0.55, 1.22), (G_KIOSK[0], G_KIOSK[1] - 0.05, 0.7),
-             max(0.35, t_b - t_r - 0.05), lens=28)
+    # steil nach unten: Kapuzensaum bis Badelatschen liegen ganz im sicheren Bereich (y ≈ 560…1215 von 1920)
+    c.pov.at(t_r, (G_KIOSK[0], G_KIOSK[1] - 0.85, 1.6), (G_KIOSK[0], G_KIOSK[1] - 0.05, 0.37),
+             max(0.35, t_b - t_r - 0.05), lens=30)
     c.pov.stoss(t_b, 0.008, 0.4)
 
 
@@ -763,8 +764,9 @@ def s19b(c):
     out["Typ"].arm(c.t0, "r", "foto", 0.01)
     c.halte("Typ", "r", "handy", loc=(0.0, -0.04, -0.08), rot=FOTO_HANDY)
     c.pov.shake = 0.2
-    c.pov.at(c.t0, (G_KIOSK[0] + 0.1, -4.25, 1.25), (G_KIOSK[0], G_KIOSK[1], 1.0), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, (G_KIOSK[0] + 0.1, -3.85, 1.22), None, max(1.0, c.t1 - c.t0))
+    # Augenhöhe eines Passanten, leicht nach unten: Kapuze bis Badelatschen im sicheren Bereich (y ≈ 500…1210)
+    c.pov.at(c.t0, (G_KIOSK[0] + 0.1, -4.25, 1.68), (G_KIOSK[0], G_KIOSK[1], 0.7), 0.01, lens=22)
+    c.pov.at(c.t0 + 0.05, (G_KIOSK[0] + 0.1, -3.85, 1.65), None, max(1.0, c.t1 - c.t0))
 
 
 @shot("20a_viral", "strasse", lambda T: T.S("p18"), fx=["viral"])
@@ -778,7 +780,8 @@ def s20a(c):
     lacht(t, c.t0 + 0.3, c.t1, 7.0, 0.24)
     c.pov.shake = 0.3
     kt = kopf("Typ", (6.75, -2.35))
-    c.pov.at(c.t0, kt + V((0.6, -1.0, 0.0)), kt + V((0, 0, -0.15)), 0.01, lens=32)
+    # Ziel etwas rechts vom Kopf: der Typ steht links im Bild, rechts ist Platz für das Handy im Schnitt
+    c.pov.at(c.t0, kt + V((0.6, -1.0, 0.0)), kt + V((0.146, 0.087, -0.15)), 0.01, lens=32)
 
 
 @shot("20b_star", "strasse", lambda T: T.W("p18", 7), fx=["glitzer"])
@@ -799,6 +802,6 @@ def s20b(c):
     g.bend(t_h - 0.05, (-8.0, 0.0), 0.12)
     g.bend(t_h + 0.3, (0.0, 0.0), 0.3)
     c.pov.shake = 0.3
-    c.pov.at(c.t0, (G_KIOSK[0] + 0.1, -2.75, 1.32), (G_KIOSK[0], G_KIOSK[1], 1.02), 0.01, lens=28)
+    c.pov.at(c.t0, (G_KIOSK[0] + 0.1, -2.75, 1.32), (G_KIOSK[0], G_KIOSK[1], 0.95), 0.01, lens=22)   # Kapuze unter der Kopfleiste
     c.pov.at(c.t0 + 0.05, (G_KIOSK[0] + 0.08, -2.55, 1.3), None, 3.0)
     c.pov.stoss(t_h, 0.01, 0.5)

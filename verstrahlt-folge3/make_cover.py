@@ -1,7 +1,7 @@
-"""Titelbild SO HIGH · Folge 2 (1080×1920): Blick durch den Türspion auf den Nikolaus (Bild aus build/frames mit
-Nachtstimmung, Leuchten, Schnee und Fischauge wie im Schnitt, aber ohne Untertitel) + Schlagzeile.
+"""Titelbild SO HIGH · Folge 3 (1080×1920): er mit Kapuze und Sonnenbrille draußen, bester Laune (Bild aus build/frames
+mit derselben Farbstimmung wie im Schnitt, ohne Untertitel) + Schlagzeile. Verrät die Hose nicht.
 
-  python3 make_cover.py <bildnummer>   ->  out/titelbild.png      (z. B. 1351: k01_spion, er beugt sich heran)
+  python3 make_cover.py <bildnummer> [ausgabe.png]   ->  out/titelbild.png      (z. B. 871: 08_star, Grinsen mit Brille)
 
 Schrift im sicheren Bereich (y 288–1248); TikTok zeigt im Raster die Mitte (3:4), dort liegen Gesicht und Text.
 """
@@ -44,18 +44,18 @@ def zeile(img, y, text, size, fill, stroke=14, winkel=0.0, maxb=960):
 
 
 def bild(f_nr):
-    """Bild wie im Schnitt (Farbe, Leuchten, Schnee, Türspion), ohne Schrift."""
+    """Bild wie im Schnitt (Farbe, Leuchten, Glitzer), ohne Schrift."""
     t = (f_nr - 1) / A.FPS
     shot = A.set_at(t)
     src = Image.open(A.frame_path(os.path.join(HERE, "build", "frames"), f_nr)).convert("RGB")
     a = A.grade(np.asarray(src.resize((W, H), Image.LANCZOS), dtype=np.float32), shot)
-    a = A.bloom(a, 140, 1.0, blau_weg=True)
+    if shot["set"] == "zimmer":
+        a = A.bloom(a, 185, 0.7)
+    elif shot["set"] == "kiosk":
+        a = A.bloom(a, 205, 0.45)
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
-    if shot["set"] == "strasse":
-        A.schnee(img, t)
-    if "spion" in (shot.get("fx") or []):
-        a = A.spion(np.asarray(img.convert("RGB"), dtype=np.float32))
-        img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    if "glitzer" in (shot.get("fx") or []):
+        A.glitzer(img, t, shot)
     return img.convert("RGB")
 
 
@@ -66,26 +66,27 @@ def main():
     img.paste(roh.crop((0, hoch, W, H)), (0, 0))
     img = ImageEnhance.Contrast(img).enhance(1.08)
     img = ImageEnhance.Color(img).enhance(1.1)
-    # unten abdunkeln (Text liegt über Bart und Mantel)
+    # unten abdunkeln (Text liegt über dem Hoodie)
     shade = Image.new("L", (W, H), 0)
     sd = ImageDraw.Draw(shade)
     for y in range(860, H):
         sd.line((0, y, W, y), fill=int(200 * min(1.0, (y - 860) / 380) ** 1.2))
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade).convert("RGBA")
     d = ImageDraw.Draw(img)
-    t = "SO HIGH · FOLGE 2"
+    t = "SO HIGH · FOLGE 3"
     f = font(54)
     tw = d.textlength(t, font=f)
     d.rounded_rectangle(((W - tw) / 2 - 34, 300, (W + tw) / 2 + 34, 384), radius=42, fill=(255, 255, 255),
                         outline=DUNKEL, width=6)
     d.text(((W - tw) / 2, 312), t, font=f, fill=DUNKEL)
     y = 940
-    y = zeile(img, y, "TAG 5 OHNE SCHLAF.", 74, (255, 255, 255), 10) - 10
-    y = zeile(img, y, "VOR DER TÜR STEHT", 92, (255, 255, 255), 12) - 22
-    zeile(img, y, "DER ENDGEGNER.", 124, GELB, 15, winkel=-3.0, maxb=900)
-    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    img.convert("RGB").save(os.path.join(HERE, "out", "titelbild.png"))
-    print("out/titelbild.png")
+    y = zeile(img, y, "TAG 7 OHNE SCHLAF.", 74, (255, 255, 255), 10) - 10
+    y = zeile(img, y, "AB ZUM KIOSK.", 96, (255, 255, 255), 12) - 22
+    zeile(img, y, "ER HAT WAS VERGESSEN.", 124, GELB, 15, winkel=-3.0, maxb=900)
+    ziel = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "out", "titelbild.png")
+    os.makedirs(os.path.dirname(os.path.abspath(ziel)), exist_ok=True)
+    img.convert("RGB").save(ziel)
+    print(ziel)
 
 
 if __name__ == "__main__":
