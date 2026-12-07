@@ -40,7 +40,7 @@ Vor dieser Folge wurde das Vorbild noch einmal angesehen. Übernommen:
 | `out/titelbild.png` | Titelbild 1080×1920 (er grinsend mit Kapuze, Sonnenbrille und Glitzer, „TAG 7 OHNE SCHLAF. AB ZUM KIOSK. ER HAT WAS VERGESSEN.“; verrät die Hose nicht) |
 | `out/beschreibung.txt`, `out/kommentar.txt` | Beschreibung und angepinnter Kommentar |
 
-Länge 74,7 s, 30 fps, 1080×1920, Lautheit −13,9 LUFS (ohne Musik −14,0), echte Spitze −2,0 dBTP (beide Fassungen).
+Länge 74,7 s, 30 fps, 1080×1920, Lautheit −14,7 LUFS (beide Fassungen), echte Spitze −1,5 dBTP (ohne Musik −1,7).
 Inhalte im sicheren Bereich (y 288–1248).
 
 **Prüfung (Endmix):** läuft noch (Whisper über beide fertigen Videos), Ergebnis folgt.
@@ -104,14 +104,12 @@ Testbilder: `render_shot.py alle build build/test test` (3 Bilder je Einstellung
   „heil“ (bzw. „halb“ ohne Musik); Stimme allein: „high“. Im Kiosk auf „Lange.“ Plattenkratzer und Grillen bis „Kalt?“, vor
   „Junge… deine Hose.“ Stille, in der Auflösung drei absteigende Blech-Stiche, auf „Zwei Millionen“ Beat mit Pings.
   Geräusche synthetisch, das Martinshorn ist eine CC0-Aufnahme (`assets/sfx/QUELLEN.md`).
-  **Endstufe:** Die KI-Stimme hat laute Silben bis 22 dB über ihrem Mittel. Deshalb wird nur die Stimme verdichtet
-  (3:1 ab −20 dBFS) und mit Vorlauf begrenzt (höchstens 12 dB über ihrem Mittel). Danach bekommt jede Mischung eine
-  feste Verstärkung auf −14 LUFS, mit Spitzen bei höchstens −2,5 dBFS. Musik und Geräusche werden dabei nicht
-  mitgeregelt.
+  Getestet und wieder verworfen: eine Endstufe (Stimme verdichten, Lautheit linear in zwei Durchgängen). Sie half beim
+  „high“ nicht (die Ursache war der Drop auf dem Wort), und mit Musik wurden zwei andere Zeilen undeutlicher
+  (mittlere Whisper-Sicherheit `p07` 0,93 → 0,84, `p15` 0,94 → 0,81).
 - `assemble.py`: Farbstimmung je Set (Zimmer lila, Straße Tageslicht, Kiosk warm) mit Leuchten, Frostrand,
   Kamerablitze, Glitzer, Handy mit Aufrufzähler, Wort-Untertitel (Schlüsselwörter gelb), Refrain-Effekt (Ranzoom,
   Funkeln), Schilder (Uhr, Kälte-Pille, Handy „110“, „-50 %“, „VIP“), Geräuschwörter, Sprechblasen (Kassierer,
-  Müllmann). Beim Zusammensetzen wird die Lautheit in zwei Durchgängen gemessen und nur linear angepasst
-  (`loudnorm … linear=true`; die Ausgabe meldet „Anpassung linear“). Die frühere Fassung in einem Durchgang regelte
-  dynamisch: Sie machte 5 dB lauter, fing dabei Spitzen ab und zog die ganze Mischung mit.
+  Müllmann). Beim Zusammensetzen bringt `loudnorm` beide Fassungen in einem Durchgang auf −14 LUFS, danach begrenzt
+  `alimiter` die Spitzen (dieselbe Kette wie in Folge 1 und 2).
 - `make_cover.py`: Titelbild aus einem Bild von `08_star`, mit Farbstimmung, Leuchten und Glitzer wie im Schnitt.

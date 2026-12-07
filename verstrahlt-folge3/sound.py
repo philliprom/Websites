@@ -16,8 +16,6 @@ Lotusflöte, Tippen, Herzschlag, Krähe), Martinshorn als CC0-Aufnahme (assets/s
 """
 import json
 import os
-import re
-import subprocess
 
 import numpy as np
 import soundfile as sf
@@ -945,92 +943,10 @@ while tt < W("p18", 7):
     dt_ = max(0.06, dt_ * 0.82)
 put(fx, norm(glitzer(1.4), -21), W("p18", 13) - 0.05, 1.0, 0.0)
 
-# ---------------------------------------------------------------- Endstufe
-# Früher machte erst assemble.py die Lautheit (loudnorm in einem Durchgang, dynamisch). Die Stimme hat aber laute
-# Silben bis 22 dB über ihrem Mittel: loudnorm musste 5 dB lauter machen und zugleich bis zu 6 dB Spitzen abfangen und
-# regelte dabei die ganze Mischung mit (Musik und Geräusche pumpten mit der Stimme). Jetzt: nur die Stimme verdichten und
-# begrenzen, jede Mischung mit fester Verstärkung auf −14 LUFS bringen und bei −2,5 dBFS begrenzen. assemble.py
-# verstärkt danach nur noch linear (loudnorm in zwei Durchgängen).
-BLK = 32                     # Blocklänge der Regelung (0,7 ms)
-
-
-def _bloecke(p, f=np.mean):
-    m = len(p) // BLK * BLK
-    pb = f(p[:m].reshape(-1, BLK), axis=1)
-    return np.concatenate([pb, [f(p[m:])]]) if len(p) > m else pb
-
-
-def _glaetten(z, an, ab, sofort=False):
-    """Hüllkurve auf Blockwerten: steigt mit Zeitkonstante an (sofort: ohne Verzögerung), fällt mit ab."""
-    a_an, a_ab = np.exp(-BLK / (an * SR)), np.exp(-BLK / (ab * SR))
-    out = np.empty_like(z)
-    c = float(z[0])
-    for i, v in enumerate(z.tolist()):
-        if v > c:
-            c = v if sofort else v + (c - v) * a_an
-        else:
-            c = v + (c - v) * a_ab
-        out[i] = c
-    return out
-
-
-def _auf_proben(zb, m):
-    return np.interp(np.arange(m), (np.arange(len(zb)) + 0.5) * BLK, zb)
-
-
-def kompressor(x, schwelle=-18.0, ratio=3.0, knie=6.0, an=0.004, ab=0.09):
-    """Verdichter (Pegel aus der Leistung, beide Kanäle gekoppelt). Gibt Signal und Absenkung in dB (je Block) zurück."""
-    pegel = 10 * np.log10(_glaetten(_bloecke((x ** 2).mean(1)), 0.002, 0.04) + 1e-12)
-    ueber, k = pegel - schwelle, 1 - 1 / ratio
-    gr = np.where(ueber <= -knie / 2, 0.0,
-                  np.where(ueber >= knie / 2, k * ueber, k * (ueber + knie / 2) ** 2 / (2 * knie)))
-    gr = _glaetten(gr, an, ab)
-    return x * (10 ** (-_auf_proben(gr, len(x)) / 20))[:, None], gr
-
-
-def begrenzer(x, decke_db, vorlauf=0.004, ab=0.05, name=None):
-    """Begrenzer mit Vorlauf: keine Probe über decke_db; die Absenkung beginnt vorlauf s vor der Spitze."""
-    from scipy.ndimage import minimum_filter1d
-    g = np.minimum(1.0, 10 ** (decke_db / 20) / (np.abs(x).max(1) + 1e-12))
-    L_ = max(2, int(vorlauf * SR) // 2 * 2)
-    zen = minimum_filter1d(g, size=L_ + 1, mode="nearest")             # Minimum über [i − L/2, i + L/2]
-    gmin = np.concatenate([zen[L_ // 2:], np.full(L_ // 2, zen[-1])])    # → Minimum über [i, i + L]
-    cs = np.cumsum(np.concatenate([np.ones(L_), gmin]))
-    gs = (cs[L_:] - cs[:-L_]) / L_                                       # Mittel über [i − L + 1, i]: ≤ g[i]
-    gr = 1 - _glaetten(1 - _bloecke(gs, np.min), 1e-4, ab, sofort=True)  # Absenkung sofort, Erholung mit ab
-    g = np.minimum(gs, _auf_proben(gr, len(x)))
-    if name:
-        print(f"Begrenzer {name}: höchstens {-20 * np.log10(g.min()):.1f} dB, "
-              f"mehr als 1 dB in {100 * (g < 10 ** (-1 / 20)).mean():.2f} % der Zeit")
-    return x * g[:, None]
-
-
-def lufs(x):
-    """Integrierte Lautheit (EBU R128) über ffmpeg."""
-    p = os.path.join(BUILD, "messung.wav")
-    sf.write(p, x.astype(np.float32), SR, subtype="FLOAT")
-    r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", p, "-af", "ebur128", "-f", "null", "-"],
-                       capture_output=True, text=True, check=True)
-    return float(re.search(r"I:\s+(-?[\d.]+) LUFS", r.stderr[r.stderr.rindex("Summary:"):]).group(1))
-
-
-def endstufe(x, name, ziel=-14.0, decke=-2.5):    # −2,5 dBFS: echte Spitze bleibt unter −1,5 dBTP
-    for k_ in range(2):                  # Begrenzen senkt die Lautheit etwas: zweimal nachstellen
-        x = begrenzer(x * 10 ** ((ziel - lufs(x)) / 20), decke, name=name if k_ else None)
-    return x
-
-
-sprech = np.abs(voice).mean(1) > 1e-3
-rms_vorher = rms_db(voice[sprech])
-voice, _gr = kompressor(voice, schwelle=-20.0)
-voice *= 10 ** ((rms_vorher - rms_db(voice[sprech])) / 20)      # Sprechpegel wie vorher
-voice = begrenzer(voice, rms_vorher + 12.0, name="Stimme")     # Spitzen höchstens 12 dB über dem Mittel
-print(f"Verdichter: Absenkung im Mittel {_gr[_gr > 0.05].mean():.1f} dB, höchstens {_gr.max():.1f} dB")
-
 # ---------------------------------------------------------------- Ausgabe
 fx_amb = fx + amb
-mix = endstufe(voice + mus + fx_amb, "Mischung")
-mix_om = endstufe(voice + fx_amb, "ohne Musik")
+mix = voice + mus + fx_amb
+mix_om = voice + fx_amb
 for nm, x in (("mix", mix), ("mix_ohne_musik", mix_om), ("voice", voice)):
     pk = np.abs(x).max()
     y = x / pk * 10 ** (-1.0 / 20) if pk > 10 ** (-1.0 / 20) else x
