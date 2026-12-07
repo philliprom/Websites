@@ -40,10 +40,14 @@ Vor dieser Folge wurde das Vorbild noch einmal angesehen. Übernommen:
 | `out/titelbild.png` | Titelbild 1080×1920 (er grinsend mit Kapuze, Sonnenbrille und Glitzer, „TAG 7 OHNE SCHLAF. AB ZUM KIOSK. ER HAT WAS VERGESSEN.“; verrät die Hose nicht) |
 | `out/beschreibung.txt`, `out/kommentar.txt` | Beschreibung und angepinnter Kommentar |
 
-Länge 74,7 s, 30 fps, 1080×1920, Lautheit −14,7 LUFS (beide Fassungen), echte Spitze −1,5 dBTP (ohne Musik −1,7).
+Länge 74,7 s, 30 fps, 1080×1920, Lautheit −14,7 LUFS, echte Spitze −1,6 dBTP (beide Fassungen).
 Inhalte im sicheren Bereich (y 288–1248).
 
-**Prüfung (Endmix):** läuft noch (Whisper über beide fertigen Videos), Ergebnis folgt.
+**Prüfung (Endmix):** Whisper über beide fertigen Videos: mit Musik 16 von 20 Zeilen exakt, ohne Musik 15 von 20.
+Alle drei „high“ werden in beiden Fassungen als „high“ erkannt. Die Abweichungen sind nur Schreibweisen oder
+verschliffene Wortgrenzen: „Tag 7“ und „Scheißdose“ (`p01`), „incognito“ (`p02`), „gibst deinem“ statt „gibst einem“
+(`p09`), „Ergib dir“ statt „Er gibt dir“ (`p13`), ohne Musik zusätzlich „glotz dich“ statt „glotzt dich“ (`p11`).
+Die Untertitel zeigen jeweils den richtigen Text.
 
 **Bildgröße:** Die Einzelbilder werden in 720×1280 gerendert (2/3) und erst in `assemble.py` mit LANCZOS auf
 1080×1920 hochgerechnet. Jede Messung für den sicheren Bereich gilt in Endkoordinaten: Bildpunkte aus `build/frames`
