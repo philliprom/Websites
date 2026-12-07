@@ -1,10 +1,11 @@
 """Ton für SO HIGH · Folge 3 „Die Hose“: Erzähler nah und trocken, eigener Electro-Beat (Shaker statt Schellen,
-6–9 dB unter der Stimme), Drop auf jedem der drei „high“.
+6–9 dB unter der Stimme), Drop direkt nach jedem der drei „high“ (das Wort selbst steht frei).
 
-Ablauf der Musik: Beat ab dem ersten „high“; beim zweiten Refrain dumpf mit Rauschen bis zum Drop. Im Kiosk auf „Lange.“
-Plattenkratzer, Musik aus, nur Grillen (peinliche Stille) bis „Kalt?“ – dann Schlag und Beat. Ab dem Müllmann-Tipp dumpf,
-vor „Junge… deine Hose.“ komplett still (nur Wind). Auflösung: drei absteigende Blech-Stiche (Boxershorts, Socken,
-Latschen). Auf „Zwei Millionen“ setzt der Beat mit Schlag und Benachrichtigungs-Pings wieder ein, letzter Drop am Ende.
+Ablauf der Musik: Beat ab dem Ende des ersten „high“; vor dem zweiten Refrain dumpf mit Rauschen bis zum Wort, Drop
+danach. Im Kiosk auf „Lange.“ Plattenkratzer, Musik aus, nur Grillen (peinliche Stille) bis „Kalt?“ – dann Schlag und
+Beat. Ab dem Müllmann-Tipp dumpf, vor „Junge… deine Hose.“ komplett still (nur Wind). Auflösung: drei absteigende
+Blech-Stiche (Boxershorts, Socken, Latschen). Auf „Zwei Millionen“ setzt der Beat mit Schlag und Benachrichtigungs-Pings
+wieder ein, letzter Drop am Ende.
 
 Geräusche synthetisch (Dose, Kapuze, Brillen-Glanz, Zähneklappern, Badelatschen-Schritte, Engelschor, Kinderlachen,
 Kamera-Auslöser und Blitz, Glitzer, Fanfare, Edding-Quietschen, 110 wählen, Ladenklingel, Dosen auf der Theke, Kasse,
@@ -283,33 +284,40 @@ def riser(dur, g=1.0):
     return (y + tone) * g
 
 
-def impact(g=1.0, sub_nach=0.0):
-    """Schlag. sub_nach: der Tiefbass setzt erst so viele Sekunden später ein (Knall sofort). Liegt der Bass auf dem
-    kurzen „high“, hört Whisper im fertigen Video „heil“: Bass 14–18 dB über der Stimme unter 150 Hz."""
+def impact(g=1.0):
     m = int(1.6 * SR)
     k = np.arange(m) / SR
     sub = np.sin(2 * np.pi * np.cumsum(32 + 60 * np.exp(-k * 10)) / SR) * np.exp(-k * 2.6)
-    if sub_nach > 0:
-        d = int(sub_nach * SR)
-        sub = np.concatenate([np.zeros(d), sub[:m - d]])
     crash = bp(rs.randn(m), 2500, 11000) * np.exp(-k * 3.5) * 0.35
     snap = bp(rs.randn(m), 300, 3000) * np.exp(-k * 25) * 0.6
     return hall(sub * 1.1 + crash + snap, "draussen", 0.18) * g
 
 
-# Abschnitte (a, b, dumpf_ab, riser_ab): Drop auf jedem „high“, dumpf mit Rauschen vor dem nächsten Drop
+def high_ende(e):
+    """Ende des Worts „high“ eines Refrains (aus den Wortzeiten)."""
+    l = next(x for x in TL["lines"] if x["id"] == e["id"])
+    for a, b, _w in l["words"]:
+        if abs(l["start"] + a - e["high"]) < 0.03:
+            return l["start"] + b
+    return e["high"] + 0.25
+
+
+# Abschnitte (a, b, dumpf_ab, riser_ab), dumpf mit Rauschen vor dem nächsten Drop. Drop wie im Meme-Schnitt: Musik und
+# Rauschen enden auf „high“, das Wort steht frei, Drop und Schlag setzen am Wortende ein. (Lag der Drop auf dem Wort,
+# brummten Bass und Schlag nach dem „ai“ weiter, und Whisper hörte im fertigen Video „heil“.)
 HIGHS = [e["high"] for e in REFR]
+HIGH_ENDE = [high_ende(e) for e in REFR]
 STARTS = [e["t"] for e in REFR]
 T_KRATZ = W("p11", 7) - 0.04          # „Lange.“: Plattenkratzer, Musik aus (Grillen)
 T_KALT = S("p12") - 0.02              # „Kalt?“: Schlag, Beat wieder da
 T_DUMPF = S("p16") - 0.02             # der Müllmann tippt: dumpf
 T_STILL = E("p16") + 0.05             # Stille vor „Junge… deine Hose.“
 T_VIRAL = W("p18", 4) - 0.02          # „Zwei Millionen Aufrufe“: Beat mit Schlag
-segmente = [(HIGHS[0], HIGHS[1], STARTS[1], STARTS[1]),
-            (HIGHS[1], T_KRATZ, None, None),
+segmente = [(HIGH_ENDE[0], HIGHS[1], STARTS[1], STARTS[1]),
+            (HIGH_ENDE[1], T_KRATZ, None, None),
             (T_KALT, T_STILL, T_DUMPF, None),
             (T_VIRAL, HIGHS[2], STARTS[2], STARTS[2]),
-            (HIGHS[2], D + 0.5, None, None)]
+            (HIGH_ENDE[2], D + 0.5, None, None)]
 PEGEL_MUSIK = -22.0          # dBFS (RMS) des Beats ohne Absenkung, Stimme liegt bei −17,5 (Vorbild: Musik 3–7 dB darunter)
 for k_, (a, b, dumpf_ab, riser_ab) in enumerate(segmente):
     if b - a < 0.1:
@@ -328,23 +336,9 @@ for k_, (a, b, dumpf_ab, riser_ab) in enumerate(segmente):
     i = int(a * SR)
     j = min(n, i + len(y))
     mus[i:j] += y[:j - i]
-# Schlag auf jedem „high“ (liegt bei den Geräuschen: auch in der Fassung ohne Musik), auf „Kalt?“ und „Zwei Millionen“.
-# Knall auf den Wortanfang, Tiefbass erst ans Wortende: so bleibt „high“ verständlich.
-def high_ende(e):
-    l = next(x for x in TL["lines"] if x["id"] == e["id"])
-    for a, b, _w in l["words"]:
-        if abs(l["start"] + a - e["high"]) < 0.03:
-            return l["start"] + b
-    return e["high"] + 0.25
-
-
-for e in REFR:
-    h = e["high"]
-    _zust = rs.get_state()
-    _ref = impact()                    # gleiches Rauschen, unverschoben: gibt den Pegel vor (Knall so laut wie vorher)
-    rs.set_state(_zust)
-    _x = impact(sub_nach=max(0.0, high_ende(e) - h))
-    put(fx, _x * (10 ** (-6.5 / 20) / np.abs(_ref).max()), h - 0.01, 1.0, 0.0)
+# Schlag am Ende jedes „high“ (liegt bei den Geräuschen: auch in der Fassung ohne Musik), auf „Kalt?“ und „Zwei Millionen“
+for he in HIGH_ENDE:
+    put(fx, norm(impact(), -6.5), he - 0.01, 1.0, 0.0)
 put(fx, norm(impact(0.7), -10), T_KALT, 1.0, 0.0)
 put(fx, norm(impact(0.8), -9), T_VIRAL, 1.0, 0.0)
 # vor dem ersten „high“: leises Rauschen steigt an
@@ -954,9 +948,9 @@ put(fx, norm(glitzer(1.4), -21), W("p18", 13) - 0.05, 1.0, 0.0)
 # ---------------------------------------------------------------- Endstufe
 # Früher machte erst assemble.py die Lautheit (loudnorm in einem Durchgang, dynamisch). Die Stimme hat aber laute
 # Silben bis 22 dB über ihrem Mittel: loudnorm musste 5 dB lauter machen und zugleich bis zu 6 dB Spitzen abfangen und
-# regelte die Stimme dabei mitten im Wort herunter (Whisper hörte im zweiten Refrain „heil“ statt „high“). Jetzt: Stimme
-# verdichten und begrenzen, jede Mischung mit fester Verstärkung auf −14 LUFS bringen und bei −2,5 dBFS begrenzen.
-# assemble.py verstärkt danach nur noch linear (loudnorm in zwei Durchgängen).
+# regelte dabei die ganze Mischung mit (Musik und Geräusche pumpten mit der Stimme). Jetzt: nur die Stimme verdichten und
+# begrenzen, jede Mischung mit fester Verstärkung auf −14 LUFS bringen und bei −2,5 dBFS begrenzen. assemble.py
+# verstärkt danach nur noch linear (loudnorm in zwei Durchgängen).
 BLK = 32                     # Blocklänge der Regelung (0,7 ms)
 
 

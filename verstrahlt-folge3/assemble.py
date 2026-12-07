@@ -672,7 +672,8 @@ def main():
             continue
         out = os.path.join(OUT, name)
         # Lautheit in zwei Durchgängen, linear (feste Verstärkung): sound.py liefert schon −14 LUFS mit Spitzen bei
-        # −2,5 dBFS. Die einmalige, dynamische Fassung regelte die Stimme mitten im Wort herunter („heil“ statt „high“).
+        # −2,5 dBFS. Die einmalige, dynamische Fassung musste 5 dB lauter machen, Spitzen abfangen und regelte dabei die
+        # ganze Mischung mit.
         r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", src, "-af",
                             "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
                            capture_output=True, text=True, check=True)
