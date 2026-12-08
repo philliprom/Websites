@@ -108,6 +108,7 @@ ARM = {  # Schulter: Euler ZXY (erst Drehen um den Oberarm, dann heben, dann abs
     "hochhalten": (-100, 8, -20, -50),     # etwas auf Kopfhöhe vor sich hochhalten (zeigen)
     "geben": (-62, 6, -10, -30),           # Hand nach vorn ausgestreckt (etwas überreichen)
     "kalender": (-30, 8, -38, -88),        # Adventskalender mit beiden Händen vor dem Bauch
+    "pokal": (-145, 4, 0, -30),            # etwas wie einen Pokal über die Schulter hochstemmen (Hand neben dem Kopf)
 }
 # SO HIGH: Augen-Zustände (Augengröße, Höhe für Zukneifen, Lider sichtbar, Pupillengröße)
 AUGEN = {

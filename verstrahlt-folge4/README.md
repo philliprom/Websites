@@ -64,7 +64,7 @@ $S/bl/bin/python render_shot.py <ids> build build/frames           # Einzelbilde
 $S/vx/bin/python sound.py                                          # build/mix.wav, build/mix_ohne_musik.wav
 python3 assemble.py build/frames                                   # out/*.mp4 (Bild und Ton)
 python3 assemble.py build/frames ohne_musik                        # nur den Ton neu anlegen (Bild aus build/video_ohne_ton.mp4)
-python3 make_cover.py <bild>                                       # out/titelbild.png
+HOCH=40 TEXT_Y=1120 python3 make_cover.py 355                      # out/titelbild.png (Bild aus 03a_mission)
 ```
 
 Testbilder: `render_shot.py alle build build/test test` (3 Bilder je Einstellung, halbe Größe). Einzelbild:

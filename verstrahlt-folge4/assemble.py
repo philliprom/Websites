@@ -55,11 +55,11 @@ EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
 CAP_Y_SHOT = {"01c_rechnung": 430,      # Zettel mit der Rechnung frei
               "04b_entspannt": 600,     # Totale: Wörter über den Köpfen, alle Figuren frei
-              "10a_tuerchen": 1170,     # Kalender frei, Wörter unter ihm
               "17c_aufwachen": 600}     # Handy mit Datum und verpassten Anrufen frei
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
-SCHILD_POS = {"216 STUNDEN": (0, 395), "HEUTE: 24.12.": (0, 420), "27.12.": (0, 385)}
+SCHILD_POS = {"216 STUNDEN": (0, 395), "HEUTE: 24.12.": (0, 420), "27.12.": (0, 385),
+              "TÜRCHEN 9": (0, 330)}     # über dem Kopf des Kindes: Gesicht und Türchen 9 bleiben frei
 SCHILD_T = {"27.12.": WT("p15", 10) - 0.02}   # Schilder mit eigenem Einsatz: das Datum zusammen mit dem Schlag
 GER_FARBE = {"KLING!": (255, 214, 70), "DÜDELDÜ": (150, 236, 160), "DING DONG": (255, 214, 70),
              "LA LA LAAA": (255, 255, 255), "KNISTER": (255, 150, 60)}
@@ -247,11 +247,11 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
     y = {"uhr": 640, "kalt": 470, "handy": 430}.get(art, 600)
     if text in SCHILD_POS:
         dx, y = SCHILD_POS[text]
-    dauer = 1.15
-    for _s in SHOTS:                             # dort stehen die Wörter woanders: Schilder von davor enden am Schnitt
-        if _s["id"] in CAP_Y_SHOT and e["t"] < _s["t0"] < e["t"] + dauer:
-            dauer = _s["t0"] - 0.02 - e["t"]
     t_s = SCHILD_T.get(text, e["t"])
+    dauer = 1.15
+    rest = set_ende(t_s) - 0.02 - t_s            # Folge 4: jedes Schild endet am Schnitt (gehört zu seinem Bild),
+    if rest >= 0.35:                             # außer es stünde dann kürzer als 0,35 s
+        dauer = min(dauer, rest)
     SCHILDER.append(dict(t0=t_s, t1=t_s + dauer, img=img, x=(W - img.width) // 2 + dx, y=y - img.height // 2,
                          art=art))
 SCHILDER.sort(key=lambda x: x["t0"])

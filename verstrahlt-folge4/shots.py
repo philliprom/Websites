@@ -654,12 +654,13 @@ def s11a(c):
 
 @shot("11b_refrain", "strasse", lambda T: T.W("p10", 7))
 def s11b(c):
-    """„Du bist so fucking high.“ – er hält die Schokolade hoch wie einen Pokal, breites Grinsen; Schlag auf „high“."""
+    """„Du bist so fucking high.“ – er stemmt die Schokolade wie einen Pokal über den Kopf, breites Grinsen; Schlag
+    auf „high“."""
     strasse(c)
     r = -15.0
     g = gamer(c, G_KIND, r, look="cam", schwank=0.4)
     g.eyes(c.t0, "wach", 0.01)
-    g.arm(c.t0, "r", "hochhalten", 0.01)
+    g.arm(c.t0, "r", "pokal", 0.01)
     g.arm(c.t0, "l", "tuete", 0.01)
     c.halte("Gamer", "r", "schokostueck", loc=(0.0, -0.03, -0.1), rot=(180, 0, 0), s=2.8)
     c.halte("Gamer", "l", "tuete4")
@@ -668,8 +669,8 @@ def s11b(c):
     refrain_schlag(c, g, t_h)
     c.pov.shake = 0.45
     k = kopf("Gamer", G_KIND)
-    c.pov.at(c.t0, vorn(G_KIND, r, 1.0, 1.58), k + V((0, 0, -0.1)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, vorn(G_KIND, r, 0.82, 1.58), None, max(0.5, t_h - c.t0))
+    c.pov.at(c.t0, vorn(G_KIND, r, 1.3, 1.62), k + V((0, 0, 0.02)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, vorn(G_KIND, r, 1.1, 1.62), None, max(0.5, t_h - c.t0))
 
 
 # ================================================================== ZU DEN ELTERN
