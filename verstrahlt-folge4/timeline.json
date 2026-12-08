@@ -1,0 +1,1505 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 5.22,
+   "dur": 5.1,
+   "sub": "Du bist so fucking high. Tag neun ohne Schlaf. Du hast nachgerechnet: Heute ist Heiligabend.",
+   "gelb": [
+    "fucking",
+    "high",
+    "neun",
+    "nachgerechnet",
+    "Heiligabend"
+   ],
+   "schilder": [
+    [
+     5,
+     "216 STUNDEN",
+     "uhr"
+    ],
+    [
+     12,
+     "HEUTE: 24.12.",
+     "haken"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.12,
+     "Du"
+    ],
+    [
+     0.12,
+     0.34,
+     "bist"
+    ],
+    [
+     0.34,
+     0.62,
+     "so"
+    ],
+    [
+     0.62,
+     0.94,
+     "fucking"
+    ],
+    [
+     0.94,
+     1.3,
+     "high."
+    ],
+    [
+     1.54,
+     1.7,
+     "Tag"
+    ],
+    [
+     1.7,
+     1.96,
+     "neun"
+    ],
+    [
+     1.96,
+     2.3,
+     "ohne"
+    ],
+    [
+     2.3,
+     2.72,
+     "Schlaf."
+    ],
+    [
+     2.9,
+     2.96,
+     "Du"
+    ],
+    [
+     2.96,
+     3.18,
+     "hast"
+    ],
+    [
+     3.18,
+     3.82,
+     "nachgerechnet:"
+    ],
+    [
+     4.0,
+     4.24,
+     "Heute"
+    ],
+    [
+     4.24,
+     4.44,
+     "ist"
+    ],
+    [
+     4.44,
+     5.08,
+     "Heiligabend."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 5.29,
+   "end": 8.525,
+   "dur": 3.234,
+   "sub": "Und du hast kein einziges fucking Geschenk. Nicht mal für Oma.",
+   "gelb": [
+    "kein",
+    "einziges",
+    "fucking",
+    "Geschenk",
+    "Oma"
+   ],
+   "schilder": [
+    [
+     6,
+     "0 GESCHENKE",
+     "rot"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Und"
+    ],
+    [
+     0.16,
+     0.28,
+     "du"
+    ],
+    [
+     0.28,
+     0.5,
+     "hast"
+    ],
+    [
+     0.5,
+     0.88,
+     "kein"
+    ],
+    [
+     0.88,
+     1.38,
+     "einziges"
+    ],
+    [
+     1.38,
+     1.7,
+     "fucking"
+    ],
+    [
+     1.7,
+     2.3,
+     "Geschenk."
+    ],
+    [
+     2.44,
+     2.56,
+     "Nicht"
+    ],
+    [
+     2.56,
+     2.7,
+     "mal"
+    ],
+    [
+     2.7,
+     2.86,
+     "für"
+    ],
+    [
+     2.86,
+     3.16,
+     "Oma."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 8.595,
+   "end": 13.632,
+   "dur": 5.038,
+   "sub": "Mission Weihnachten: Mütze. Rentiergeweih. Lichterkette. Und diesmal: mit Hose.",
+   "gelb": [
+    "Mission",
+    "Weihnachten",
+    "Mütze",
+    "Rentiergeweih",
+    "Lichterkette",
+    "Hose"
+   ],
+   "schilder": [
+    [
+     2,
+     "FLUPP",
+     "geraeusch"
+    ],
+    [
+     7,
+     "MIT HOSE",
+     "haken"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.48,
+     "Mission"
+    ],
+    [
+     0.48,
+     1.08,
+     "Weihnachten:"
+    ],
+    [
+     1.34,
+     1.72,
+     "Mütze."
+    ],
+    [
+     2.0,
+     2.74,
+     "Rentiergeweih."
+    ],
+    [
+     2.96,
+     3.5,
+     "Lichterkette."
+    ],
+    [
+     3.5,
+     3.88,
+     "Und"
+    ],
+    [
+     3.88,
+     4.4,
+     "diesmal:"
+    ],
+    [
+     4.4,
+     4.66,
+     "mit"
+    ],
+    [
+     4.66,
+     4.96,
+     "Hose."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 13.702,
+   "end": 17.861,
+   "dur": 4.159,
+   "sub": "Draußen: Weihnachtsstress? Fehlanzeige. Alle sind so fucking entspannt.",
+   "gelb": [
+    "Weihnachtsstress",
+    "Fehlanzeige",
+    "fucking",
+    "entspannt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.64,
+     "Draußen:"
+    ],
+    [
+     1.2,
+     1.68,
+     "Weihnachtsstress?"
+    ],
+    [
+     2.14,
+     2.62,
+     "Fehlanzeige."
+    ],
+    [
+     2.8,
+     2.96,
+     "Alle"
+    ],
+    [
+     2.96,
+     3.14,
+     "sind"
+    ],
+    [
+     3.14,
+     3.38,
+     "so"
+    ],
+    [
+     3.38,
+     3.62,
+     "fucking"
+    ],
+    [
+     3.62,
+     4.12,
+     "entspannt."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 17.931,
+   "end": 21.787,
+   "dur": 3.856,
+   "sub": "Die Kinder gehen zur Schule. An Heiligabend. Krasse fucking Streber.",
+   "gelb": [
+    "Schule",
+    "Heiligabend",
+    "Krasse",
+    "fucking",
+    "Streber"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Die"
+    ],
+    [
+     0.24,
+     0.48,
+     "Kinder"
+    ],
+    [
+     0.48,
+     0.74,
+     "gehen"
+    ],
+    [
+     0.74,
+     0.98,
+     "zur"
+    ],
+    [
+     0.98,
+     1.32,
+     "Schule."
+    ],
+    [
+     1.64,
+     1.7,
+     "An"
+    ],
+    [
+     1.7,
+     2.56,
+     "Heiligabend."
+    ],
+    [
+     2.82,
+     3.06,
+     "Krasse"
+    ],
+    [
+     3.06,
+     3.4,
+     "fucking"
+    ],
+    [
+     3.4,
+     3.78,
+     "Streber."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 21.857,
+   "end": 27.04,
+   "dur": 5.184,
+   "sub": "Im Kiosk kaufst du alles, was blinkt. Einen singenden Elch. Und einen Duftbaum für Papa.",
+   "gelb": [
+    "Kiosk",
+    "blinkt",
+    "singenden",
+    "Elch",
+    "Duftbaum",
+    "Papa"
+   ],
+   "schilder": [
+    [
+     0,
+     "KLING!",
+     "geraeusch"
+    ],
+    [
+     8,
+     "DÜDELDÜ",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Im"
+    ],
+    [
+     0.3,
+     0.72,
+     "Kiosk"
+    ],
+    [
+     0.72,
+     0.94,
+     "kaufst"
+    ],
+    [
+     0.94,
+     1.16,
+     "du"
+    ],
+    [
+     1.16,
+     1.42,
+     "alles,"
+    ],
+    [
+     1.42,
+     1.64,
+     "was"
+    ],
+    [
+     1.64,
+     2.14,
+     "blinkt."
+    ],
+    [
+     2.32,
+     2.48,
+     "Einen"
+    ],
+    [
+     2.48,
+     2.98,
+     "singenden"
+    ],
+    [
+     2.98,
+     3.5,
+     "Elch."
+    ],
+    [
+     3.5,
+     3.8,
+     "Und"
+    ],
+    [
+     3.8,
+     4.06,
+     "einen"
+    ],
+    [
+     4.06,
+     4.58,
+     "Duftbaum"
+    ],
+    [
+     4.58,
+     4.76,
+     "für"
+    ],
+    [
+     4.76,
+     5.06,
+     "Papa."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 27.11,
+   "end": 30.873,
+   "dur": 3.763,
+   "sub": "Der Kassierer erkennt dich sofort. Und guckt als Erstes auf deine Hose.",
+   "gelb": [
+    "erkennt",
+    "sofort",
+    "Erstes",
+    "Hose"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Der"
+    ],
+    [
+     0.2,
+     0.8,
+     "Kassierer"
+    ],
+    [
+     0.8,
+     1.12,
+     "erkennt"
+    ],
+    [
+     1.12,
+     1.3,
+     "dich"
+    ],
+    [
+     1.3,
+     1.78,
+     "sofort."
+    ],
+    [
+     1.78,
+     2.12,
+     "Und"
+    ],
+    [
+     2.12,
+     2.4,
+     "guckt"
+    ],
+    [
+     2.4,
+     2.66,
+     "als"
+    ],
+    [
+     2.66,
+     3.04,
+     "Erstes"
+    ],
+    [
+     3.04,
+     3.22,
+     "auf"
+    ],
+    [
+     3.22,
+     3.36,
+     "deine"
+    ],
+    [
+     3.36,
+     3.68,
+     "Hose."
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "kassierer",
+   "kind": "zeile",
+   "start": 31.223,
+   "end": 33.142,
+   "dur": 1.919,
+   "sub": "Willst du noch einen Adventskalender?",
+   "gelb": [
+    "Adventskalender"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Willst"
+    ],
+    [
+     0.42,
+     0.54,
+     "du"
+    ],
+    [
+     0.54,
+     0.7,
+     "noch"
+    ],
+    [
+     0.7,
+     0.98,
+     "einen"
+    ],
+    [
+     0.98,
+     1.82,
+     "Adventskalender?"
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 33.242,
+   "end": 37.197,
+   "dur": 3.954,
+   "sub": "Einen Adventskalender? An Heiligabend? Der Typ ist so fucking verpeilt.",
+   "gelb": [
+    "Adventskalender",
+    "Heiligabend",
+    "fucking",
+    "verpeilt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.38,
+     "Einen"
+    ],
+    [
+     0.38,
+     1.2,
+     "Adventskalender?"
+    ],
+    [
+     1.2,
+     1.54,
+     "An"
+    ],
+    [
+     1.54,
+     2.2,
+     "Heiligabend?"
+    ],
+    [
+     2.38,
+     2.52,
+     "Der"
+    ],
+    [
+     2.52,
+     2.68,
+     "Typ"
+    ],
+    [
+     2.68,
+     2.94,
+     "ist"
+    ],
+    [
+     2.94,
+     3.2,
+     "so"
+    ],
+    [
+     3.2,
+     3.44,
+     "fucking"
+    ],
+    [
+     3.44,
+     3.92,
+     "verpeilt."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 37.267,
+   "end": 41.616,
+   "dur": 4.349,
+   "sub": "Draußen öffnet ein Kind gerade Türchen Nummer neun. Der Kleine ist so im Rückstand.",
+   "gelb": [
+    "Türchen",
+    "neun",
+    "Rückstand"
+   ],
+   "schilder": [
+    [
+     6,
+     "TÜRCHEN 9",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.54,
+     "Draußen"
+    ],
+    [
+     0.54,
+     0.92,
+     "öffnet"
+    ],
+    [
+     0.92,
+     1.14,
+     "ein"
+    ],
+    [
+     1.14,
+     1.36,
+     "Kind"
+    ],
+    [
+     1.36,
+     1.74,
+     "gerade"
+    ],
+    [
+     1.74,
+     2.16,
+     "Türchen"
+    ],
+    [
+     2.16,
+     2.38,
+     "Nummer"
+    ],
+    [
+     2.38,
+     2.7,
+     "neun."
+    ],
+    [
+     2.88,
+     3.08,
+     "Der"
+    ],
+    [
+     3.08,
+     3.32,
+     "Kleine"
+    ],
+    [
+     3.32,
+     3.52,
+     "ist"
+    ],
+    [
+     3.52,
+     3.7,
+     "so"
+    ],
+    [
+     3.7,
+     3.86,
+     "im"
+    ],
+    [
+     3.86,
+     4.26,
+     "Rückstand."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 41.686,
+   "end": 45.393,
+   "dur": 3.708,
+   "sub": "Er schenkt dir seine Schokolade. Aus Mitleid. Du bist so fucking high.",
+   "gelb": [
+    "schenkt",
+    "Schokolade",
+    "Mitleid",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 7,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Er"
+    ],
+    [
+     0.2,
+     0.42,
+     "schenkt"
+    ],
+    [
+     0.42,
+     0.54,
+     "dir"
+    ],
+    [
+     0.54,
+     0.74,
+     "seine"
+    ],
+    [
+     0.74,
+     1.4,
+     "Schokolade."
+    ],
+    [
+     1.58,
+     1.8,
+     "Aus"
+    ],
+    [
+     1.8,
+     2.32,
+     "Mitleid."
+    ],
+    [
+     2.42,
+     2.54,
+     "Du"
+    ],
+    [
+     2.54,
+     2.78,
+     "bist"
+    ],
+    [
+     2.78,
+     3.06,
+     "so"
+    ],
+    [
+     3.06,
+     3.38,
+     "fucking"
+    ],
+    [
+     3.38,
+     3.62,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 45.493,
+   "end": 49.768,
+   "dur": 4.275,
+   "sub": "Du sprintest zu deinen Eltern. Klingelst. Und singst „Stille Nacht“. Alle Strophen.",
+   "gelb": [
+    "Eltern",
+    "Klingelst",
+    "Stille",
+    "Nacht",
+    "Alle",
+    "Strophen"
+   ],
+   "schilder": [
+    [
+     5,
+     "DING DONG",
+     "geraeusch"
+    ],
+    [
+     8,
+     "LA LA LAAA",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Du"
+    ],
+    [
+     0.26,
+     0.68,
+     "sprintest"
+    ],
+    [
+     0.68,
+     0.86,
+     "zu"
+    ],
+    [
+     0.86,
+     1.02,
+     "deinen"
+    ],
+    [
+     1.02,
+     1.4,
+     "Eltern."
+    ],
+    [
+     1.66,
+     2.12,
+     "Klingelst."
+    ],
+    [
+     2.12,
+     2.4,
+     "Und"
+    ],
+    [
+     2.4,
+     2.82,
+     "singst"
+    ],
+    [
+     2.82,
+     3.16,
+     "„Stille"
+    ],
+    [
+     3.16,
+     3.38,
+     "Nacht“."
+    ],
+    [
+     3.68,
+     3.84,
+     "Alle"
+    ],
+    [
+     3.84,
+     4.24,
+     "Strophen."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 49.968,
+   "end": 53.329,
+   "dur": 3.361,
+   "sub": "Mama macht auf. Im Bademantel. Mit Gurken im Gesicht.",
+   "gelb": [
+    "Mama",
+    "Bademantel",
+    "Gurken",
+    "Gesicht"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Mama"
+    ],
+    [
+     0.4,
+     0.68,
+     "macht"
+    ],
+    [
+     0.68,
+     1.06,
+     "auf."
+    ],
+    [
+     1.26,
+     1.4,
+     "Im"
+    ],
+    [
+     1.4,
+     2.16,
+     "Bademantel."
+    ],
+    [
+     2.3,
+     2.46,
+     "Mit"
+    ],
+    [
+     2.46,
+     2.8,
+     "Gurken"
+    ],
+    [
+     2.8,
+     3.0,
+     "im"
+    ],
+    [
+     3.0,
+     3.34,
+     "Gesicht."
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 53.399,
+   "end": 56.966,
+   "dur": 3.567,
+   "sub": "Kein Baum. Kein Essen. Papa liegt auf dem Sofa. Mit Chips.",
+   "gelb": [
+    "Kein",
+    "Baum",
+    "Essen",
+    "Papa",
+    "Sofa",
+    "Chips"
+   ],
+   "schilder": [
+    [
+     10,
+     "KNISTER",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Kein"
+    ],
+    [
+     0.4,
+     0.7,
+     "Baum."
+    ],
+    [
+     0.98,
+     1.08,
+     "Kein"
+    ],
+    [
+     1.08,
+     1.4,
+     "Essen."
+    ],
+    [
+     1.7,
+     1.82,
+     "Papa"
+    ],
+    [
+     1.82,
+     2.06,
+     "liegt"
+    ],
+    [
+     2.06,
+     2.24,
+     "auf"
+    ],
+    [
+     2.24,
+     2.42,
+     "dem"
+    ],
+    [
+     2.42,
+     2.84,
+     "Sofa."
+    ],
+    [
+     3.0,
+     3.16,
+     "Mit"
+    ],
+    [
+     3.16,
+     3.5,
+     "Chips."
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 57.036,
+   "end": 60.758,
+   "dur": 3.722,
+   "sub": "Oh nein. Die haben Weihnachten vergessen. Du nimmst Mama ganz fest in den Arm.",
+   "gelb": [
+    "vergessen",
+    "Mama",
+    "fest",
+    "Arm"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Oh"
+    ],
+    [
+     0.28,
+     0.46,
+     "nein."
+    ],
+    [
+     0.62,
+     0.78,
+     "Die"
+    ],
+    [
+     0.78,
+     0.98,
+     "haben"
+    ],
+    [
+     0.98,
+     1.46,
+     "Weihnachten"
+    ],
+    [
+     1.46,
+     1.84,
+     "vergessen."
+    ],
+    [
+     2.06,
+     2.18,
+     "Du"
+    ],
+    [
+     2.18,
+     2.5,
+     "nimmst"
+    ],
+    [
+     2.5,
+     2.68,
+     "Mama"
+    ],
+    [
+     2.68,
+     3.02,
+     "ganz"
+    ],
+    [
+     3.02,
+     3.18,
+     "fest"
+    ],
+    [
+     3.18,
+     3.36,
+     "in"
+    ],
+    [
+     3.36,
+     3.54,
+     "den"
+    ],
+    [
+     3.54,
+     3.64,
+     "Arm."
+    ]
+   ]
+  },
+  {
+   "id": "m01",
+   "who": "mama",
+   "kind": "zeile",
+   "start": 61.358,
+   "end": 63.949,
+   "dur": 2.591,
+   "sub": "Schatz… Heiligabend ist in zwei Wochen.",
+   "gelb": [
+    "zwei",
+    "Wochen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.68,
+     "Schatz…"
+    ],
+    [
+     1.06,
+     1.6,
+     "Heiligabend"
+    ],
+    [
+     1.6,
+     1.78,
+     "ist"
+    ],
+    [
+     1.78,
+     1.94,
+     "in"
+    ],
+    [
+     1.94,
+     2.18,
+     "zwei"
+    ],
+    [
+     2.18,
+     2.44,
+     "Wochen."
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 64.399,
+   "end": 72.272,
+   "dur": 7.873,
+   "sub": "Du gehst heim. Und schläfst. Endlich. Du wachst auf: am siebenundzwanzigsten Dezember. Weihnachten? Verpennt. Du bist so fucking high.",
+   "gelb": [
+    "schläfst",
+    "Endlich",
+    "siebenundzwanzigsten",
+    "Dezember",
+    "Verpennt",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     9,
+     "27.12.",
+     "rot"
+    ]
+   ],
+   "refrain": 14,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Du"
+    ],
+    [
+     0.18,
+     0.52,
+     "gehst"
+    ],
+    [
+     0.52,
+     0.82,
+     "heim."
+    ],
+    [
+     0.82,
+     1.16,
+     "Und"
+    ],
+    [
+     1.16,
+     1.72,
+     "schläfst."
+    ],
+    [
+     1.72,
+     2.26,
+     "Endlich."
+    ],
+    [
+     2.54,
+     2.68,
+     "Du"
+    ],
+    [
+     2.68,
+     3.04,
+     "wachst"
+    ],
+    [
+     3.04,
+     3.36,
+     "auf:"
+    ],
+    [
+     3.36,
+     3.6,
+     "am"
+    ],
+    [
+     3.6,
+     4.58,
+     "siebenundzwanzigsten"
+    ],
+    [
+     4.58,
+     5.18,
+     "Dezember."
+    ],
+    [
+     5.3,
+     5.9,
+     "Weihnachten?"
+    ],
+    [
+     5.9,
+     6.58,
+     "Verpennt."
+    ],
+    [
+     6.74,
+     6.84,
+     "Du"
+    ],
+    [
+     6.84,
+     7.02,
+     "bist"
+    ],
+    [
+     7.02,
+     7.28,
+     "so"
+    ],
+    [
+     7.28,
+     7.56,
+     "fucking"
+    ],
+    [
+     7.56,
+     7.84,
+     "high."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.06,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.66,
+   "text": "216 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 4.12,
+   "text": "HEUTE: 24.12.",
+   "art": "haken",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 6.99,
+   "text": "0 GESCHENKE",
+   "art": "rot",
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 9.935,
+   "text": "FLUPP",
+   "art": "geraeusch",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 12.995,
+   "text": "MIT HOSE",
+   "art": "haken",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 21.857,
+   "text": "KLING!",
+   "art": "geraeusch",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 24.337,
+   "text": "DÜDELDÜ",
+   "art": "geraeusch",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 39.427,
+   "text": "TÜRCHEN 9",
+   "art": "klein",
+   "id": "p09"
+  },
+  {
+   "kind": "refrain",
+   "t": 44.106,
+   "high": 45.066,
+   "id": "p10"
+  },
+  {
+   "kind": "schild",
+   "t": 47.153,
+   "text": "DING DONG",
+   "art": "geraeusch",
+   "id": "p11"
+  },
+  {
+   "kind": "schild",
+   "t": 48.313,
+   "text": "LA LA LAAA",
+   "art": "geraeusch",
+   "id": "p11"
+  },
+  {
+   "kind": "schild",
+   "t": 56.559,
+   "text": "KNISTER",
+   "art": "geraeusch",
+   "id": "p13"
+  },
+  {
+   "kind": "refrain",
+   "t": 71.139,
+   "high": 71.959,
+   "id": "p15"
+  },
+  {
+   "kind": "schild",
+   "t": 67.759,
+   "text": "27.12.",
+   "art": "rot",
+   "id": "p15"
+  }
+ ],
+ "total": 73.672,
+ "sr": 24000,
+ "vorlaeufig": false
+}

@@ -1,0 +1,330 @@
+"""Set „strasse“. Folge 3 (TAG = True): Wintertag, Schnee, Laternen aus, Fenster unbeleuchtet, kein Mond, keine Stiefel;
+Lichterkette gegenüber hängt noch. Darunter die Beschreibung der Nachtfassung aus Folge 2:
+
+Folge 2: dieselbe Wohnstraße wie in Folge 1, aber am 6. Dezember um halb fünf: dunkel, Schnee auf
+den Dächern, Laternen, erleuchtete Fenster, Mond. Sein Haus mit Haustür (beweglich, Türspion), Klingel, Fußmatte mit
+Nikolausstiefel (beweglich). Gegenüber Häuser mit Haustüren und Stiefeln davor; das Haus direkt gegenüber trägt eine
+rot-grüne Lichterkette (zwei bewegliche Leuchtgruppen zum Blinken).
+
+Koordinaten wie Folge 1: Straße entlang X, Hausfront bei y = 0 (Haus nach +Y), Gehweg y −2,6…0 (Oberkante z = 0),
+Fahrbahn y −9,7…−2,7, gegenüber Gehweg und Häuser (Fassaden bei y = −12,3, Blick +Y).
+Leuchtende Materialien heißen „L_…“ (bleiben hell), Schnee „H_…“ (nur wenig dunkler), alles andere wird nachtblau.
+"""
+import math
+import os
+
+import props as P
+import toon as T
+from nacht import Nacht
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+A = os.path.join(HERE, "assets")
+
+TUER = (0.0, 0.0)            # Mitte der Haustür (Öffnung 1,1 × 2,2)
+TUER_B, TUER_H = 1.1, 2.2
+SPION_Z = 1.55               # Türspion (Höhe)
+KLINGEL = (0.85, -0.03, 1.25)
+MATTE = (0.0, -0.45)
+MOND = (-34.0, -170.0, 74.0)
+MOND_R = 7.0
+TONNEN = [(2.25, -1.05, "#4a4f57"), (2.95, -1.05, "#2c5aa8")]
+GEGEN_Y = -12.3              # Fassaden gegenüber
+GEGEN_GEH = -10.75           # Laufweg des Nikolaus auf dem Gehweg gegenüber
+# Häuser gegenüber: (x0, x1, Höhe, Fassade, Dach); Tür in der Mitte
+GEGEN = ((-20, -12.1, 8.0, "#e6c9a8", "#7a4134"), (-12, -4.1, 7.0, "#bcd3c2", "#5a5f6e"),
+         (-4, 4.9, 8.6, "#f0e6d2", "#8a3b2e"), (5, 13, 7.4, "#d6c3e0", "#4f5566"), (13.1, 22, 8.2, "#e8d39a", "#7a4134"))
+GEGEN_TUEREN = [((a + b) / 2, GEGEN_Y) for a, b, *_ in GEGEN]
+STIEFEL_GEGEN = (0, 1, 3)    # vor diesen Türen steht schon ein Stiefel
+LATERNEN = [(-6.2, -2.35, 1), (3.2, -10.0, -1), (-15.0, -10.0, -1), (12.5, -2.35, 1)]   # (x, y, Seite: Arm zur Straße)
+LATERNE_BOSS = (3.2, -10.0)
+LICHTER_HAUS = 2             # Lichterkette am Haus direkt gegenüber
+TAG = True                   # Folge 3: Tagfassung
+KIOSK_TUER = (9.2, -0.045)   # Glastür des Kiosks (Mitte, Fassade bei y = 0)
+
+
+def fenster(name, x, y, z, w, h, front=-1, rahmen="#f4f2ec", licht=None):
+    """Fenster (front −1: Fassade schaut nach −Y, +1: nach +Y). licht: Farbe eines erleuchteten Fensters."""
+    rm = T.mat(f"S_rahmen_{rahmen}", rahmen)
+    if TAG:
+        licht = None
+    gm = T.mat(f"L_glas_{licht}", licht) if licht else T.mat("S_glas", "#2c4560")
+    T.box(f"{name}_rahmen", (w + 0.14, 0.08, h + 0.14), rm, loc=(x, y + front * 0.03, z), line=0.008)
+    T.box(f"{name}_glas", (w, 0.08, h), gm, loc=(x, y + front * 0.05, z), line=0)
+    if licht:   # Gardine als dunklere Kante oben, Lichtschein auf der Fensterbank
+        T.box(f"{name}_gardine", (w, 0.081, h * 0.16), T.mat("L_gardine", "#e6b36a"), loc=(x, y + front * 0.051,
+                                                                                         z + h * 0.42), line=0)
+    else:
+        o = T.box(f"{name}_glanz", (0.14, 0.081, h * 0.9), T.mat("S_glanz", "#5a7fa2"), loc=(x - w * 0.2, y + front * 0.051, z),
+                  line=0)
+        o.rotation_euler[1] = math.radians(25)
+    T.box(f"{name}_sprosse", (0.05, 0.085, h), rm, loc=(x, y + front * 0.052, z), line=0)
+    T.box(f"{name}_bank", (w + 0.24, 0.16, 0.05), rm, loc=(x, y + front * 0.09, z - h / 2 - 0.06), line=0.006)
+    T.box(f"{name}_bankschnee", (w + 0.2, 0.15, 0.035), T.mat("H_schnee", "#eef3fa"),
+          loc=(x, y + front * 0.09, z - h / 2 - 0.02), line=0.004)
+
+
+def dach(name, x0, x1, y0, y1, z, front=-1):
+    """Satteldach mit Schnee (First parallel zur Straße)."""
+    m = T.mat("H_schnee_dach", "#e6edf5")
+    tiefe = abs(y1 - y0)
+    ym = (y0 + y1) / 2
+    neig = 38.0
+    lang = tiefe / 2 / math.cos(math.radians(neig)) + 0.3
+    for s in (-1, 1):
+        o = T.box(f"{name}_dach_{s}", (x1 - x0 + 0.4, lang, 0.18), m, line=0.012,
+                  loc=((x0 + x1) / 2, ym + s * (tiefe / 4), z + tiefe / 4 * math.tan(math.radians(neig))))
+        o.rotation_euler[0] = math.radians(s * neig)
+    T.box(f"{name}_traufe", (x1 - x0 + 0.4, 0.2, 0.12), T.mat("S_traufe", "#e9e6df"),
+          loc=((x0 + x1) / 2, ym + front * (tiefe / 2 + 0.05), z - 0.02), line=0.008)
+
+
+def haus_gegenueber(k, x0, x1, hoehe, farbe, y=GEGEN_Y, tiefe=8.0):
+    """Haus gegenüber (Fassade schaut nach +Y): Tür in der Mitte, Lampe, Fußmatte, Fenster teils erleuchtet."""
+    name = f"s_gegenueber_{k}"
+    m = T.mat(f"S_fassade_{farbe}", farbe)
+    T.box(f"{name}_koerper", (x1 - x0, tiefe, hoehe), m, loc=((x0 + x1) / 2, y - tiefe / 2, hoehe / 2), line=0.012)
+    T.box(f"{name}_sockel", (x1 - x0 + 0.02, 0.06, 0.5), T.mat("S_sockel", "#8d8a84"), loc=((x0 + x1) / 2, y + 0.03, 0.25),
+          line=0.006)
+    xm = (x0 + x1) / 2
+    xs = [x0 + (x1 - x0) * j / 4 for j in (1, 2, 3)]
+    an = {0: (0, 2, 4), 1: (1, 3), 2: (0, 1, 3, 5), 3: (2, 3), 4: (0, 4, 5)}[k]
+    warm = ("#ffd98a", "#ffcf7a", "#ffe2a6")
+    n = 0
+    for j, fx in enumerate(xs):
+        for z in (hoehe * 0.68, 1.75):
+            if z == 1.75 and j == 1:
+                continue     # unten Mitte: Haustür
+            fenster(f"{name}_f_{n}", fx, y, z, 1.1, 1.3, front=1, licht=warm[n % 3] if n in an else None)
+            n += 1
+    # Haustür mit Vordach, Lampe und Fußmatte
+    T.box(f"{name}_tuer", (1.05, 0.08, 2.1), T.mat(f"S_tuer_{k}", ("#6b3b2a", "#2f4f6b", "#7a2a2a", "#3d5a3a",
+                                                                   "#4a3b5e")[k]), loc=(xm, y + 0.04, 1.05), line=0.008)
+    T.box(f"{name}_zarge", (1.25, 0.06, 2.22), T.mat("S_zarge", "#f4f2ec"), loc=(xm, y + 0.02, 1.11), line=0.006)
+    T.ellipsoid(f"{name}_knauf", (0.07, 0.05, 0.07), T.mat("S_knauf", "#d9b44a"), loc=(xm - 0.36, y + 0.1, 1.05),
+                line=0.003)
+    T.box(f"{name}_vordach", (1.7, 0.8, 0.08), T.mat("S_vordach", "#5a5f6e"), loc=(xm, y + 0.4, 2.55), line=0.008)
+    T.box(f"{name}_vordachschnee", (1.66, 0.76, 0.06), T.mat("H_schnee", "#eef3fa"), loc=(xm, y + 0.4, 2.62), line=0.006)
+    T.box(f"{name}_lampe", (0.15, 0.1, 0.2), T.mat("S_lampe_aus" if TAG else "L_lampe", "#ecebe4" if TAG else "#fff2c4"),
+          loc=(xm + 0.8, y + 0.07, 2.2), line=0.005)
+    T.box(f"{name}_matte", (0.9, 0.55, 0.02), T.mat("S_matte", "#7a5c3e"), loc=(xm, y + 0.38, 0.01), line=0.004)
+    dach(name, x0, x1, y, y - tiefe, hoehe, front=1)
+
+
+def lichtkreis(name, mitte, r, ky):
+    """Heller Lichtfleck am Boden mit weichem Rand: drei flache Ellipsen, innen am hellsten (nur nachts)."""
+    if TAG:
+        return
+    # feste Nachtfarben (L_: nicht umgefärbt), etwas heller und wärmer als der Gehweg (#7789ba bei Nacht)
+    for k, (f, col) in enumerate(((1.0, "#8590b6"), (0.72, "#9c9cb0"), (0.44, "#b8b0a2"))):
+        o = T.cylinder(f"{name}_{k}", r * f, 0.006, T.mat(f"L_lichtkreis_{k}", col),
+                       loc=(mitte[0], mitte[1], 0.004 + 0.002 * k), line=0, segs=40)
+        o.scale = (1.0, ky, 1.0)
+
+
+def laterne(name, x, y, seite):
+    """Straßenlaterne mit leuchtendem Kopf und hellem Lichtkreis am Boden."""
+    grau = T.mat("S_laterne", "#41454d")
+    T.cylinder(f"{name}_mast", 0.07, 5.0, grau, loc=(x, y, 2.5), line=0.006)
+    T.box(f"{name}_arm", (0.08, 0.7, 0.08), grau, loc=(x, y - seite * 0.3, 5.0), line=0.005)
+    T.box(f"{name}_kopf", (0.42, 0.26, 0.12), grau, loc=(x, y - seite * 0.62, 5.0), line=0.006)
+    T.box(f"{name}_licht", (0.36, 0.2, 0.04), T.mat("S_laterne_aus" if TAG else "L_laterne", "#e9e6da" if TAG else "#fff1c2"),
+          loc=(x, y - seite * 0.62, 4.93), line=0)
+    lichtkreis(f"{name}_kreis", (x, y - seite * 0.5), 2.3, 0.62)
+
+
+def tanne(name, x, y, hoehe=3.4):
+    """Tanne mit Schnee auf den Zweigen."""
+    T.cylinder(f"{name}_stamm", 0.12, 0.6, T.mat("S_stamm", "#5a4030"), loc=(x, y, 0.3), line=0.008)
+    gruen, schnee = T.mat("S_tanne", "#2f5a3c"), T.mat("H_schnee", "#eef3fa")
+    for k in range(4):
+        r = 1.15 * (1 - k * 0.22)
+        z = 0.55 + k * hoehe * 0.21
+        T.cylinder(f"{name}_ast_{k}", r, hoehe * 0.34, gruen, loc=(x, y, z + hoehe * 0.17), line=0.01, segs=18,
+                   r2=0.05)
+        T.cylinder(f"{name}_schnee_{k}", r * 0.55, hoehe * 0.1, schnee, loc=(x, y, z + hoehe * 0.27), line=0.006,
+                   segs=18, r2=0.04)
+
+
+def tonne(name, x, y, farbe, parent=None):
+    """Mülltonne mit Schneehaube."""
+    piv = T.empty(name, (x, y, 0.0), parent)
+    m = T.mat(f"S_tonne_{farbe}", farbe)
+    T.box(f"{name}_koerper", (0.58, 0.68, 0.98), m, loc=(0, 0, 0.52), parent=piv, line=0.008, bevel=0.03)
+    T.box(f"{name}_deckel", (0.62, 0.76, 0.06), m, loc=(0, -0.02, 1.04), parent=piv, line=0.008, bevel=0.02)
+    T.box(f"{name}_schnee", (0.56, 0.68, 0.06), T.mat("H_schnee", "#eef3fa"), loc=(0, -0.02, 1.09), parent=piv,
+          line=0.006, bevel=0.025)
+    for sx in (-1, 1):
+        T.cylinder(f"{name}_rad_{sx}", 0.1, 0.06, T.mat("S_rad", "#1b1b1e"), loc=(sx * 0.3, 0.3, 0.1), parent=piv,
+                   line=0.005, axis="X", segs=14)
+    return piv
+
+
+def lichterkette_punkte():
+    """Kette am Haus gegenüber: an der Traufe mit Durchhang, an den Ecken herunter, über der Tür ein Bogen."""
+    x0, x1, hh = GEGEN[LICHTER_HAUS][0] + 0.15, GEGEN[LICHTER_HAUS][1] - 0.15, GEGEN[LICHTER_HAUS][2]
+    y = GEGEN_Y + 0.16
+    pts = [(x0, y, 2.4), (x0, y, hh - 0.25)]
+    n = 6
+    for k in range(1, n + 1):
+        xa = x0 + (x1 - x0) * (k - 0.5) / n
+        xb = x0 + (x1 - x0) * k / n
+        pts.append((xa, y, hh - 0.62))
+        pts.append((xb, y, hh - 0.25))
+    pts.append((x1, y, 2.4))
+    return pts
+
+
+def bauen():
+    if TAG:
+        _bauen()
+        return
+    with Nacht():
+        _bauen()
+
+
+def _bauen():
+    # Gehwege (überzuckert), Bordsteine, Fahrbahn mit Schneerändern, Mittellinie
+    geh = T.mat("H_gehweg", "#b8bec8")
+    fuge = T.mat("H_fuge", "#9aa1ac")
+    T.box("s_gehweg", (60, 2.6, 0.12), geh, loc=(0, -1.3, -0.06), line=0)
+    T.box("s_gehweg_g", (60, 2.6, 0.12), geh, loc=(0, -11.0, -0.06), line=0)
+    for k in range(-30, 31):
+        T.box(f"s_fuge_{k}", (0.03, 2.6, 0.005), fuge, loc=(k * 1.0, -1.3, 0.0), line=0)
+        T.box(f"s_fuge_g_{k}", (0.03, 2.6, 0.005), fuge, loc=(k * 1.0, -11.0, 0.0), line=0)
+    bord = T.mat("S_bord", "#e0ddd6")
+    T.box("s_bord", (60, 0.16, 0.18), bord, loc=(0, -2.66, -0.05), line=0.006)
+    T.box("s_bord_g", (60, 0.16, 0.18), bord, loc=(0, -9.74, -0.05), line=0.006)
+    T.box("s_fahrbahn", (60, 7.2, 0.1), T.mat("S_asphalt", "#4c5058"), loc=(0, -6.2, -0.17), line=0)
+    schnee = T.mat("H_schnee", "#eef3fa")
+    for k, y in enumerate((-2.95, -9.45)):
+        T.box(f"s_schneerand_{k}", (60, 0.45, 0.07), schnee, loc=(0, y, -0.1), line=0.005, bevel=0.02)
+    weiss = T.mat("S_linie", "#f2f2ee")
+    for k in range(-10, 11):
+        T.box(f"s_linie_{k}", (1.6, 0.13, 0.006), weiss, loc=(k * 3.0, -6.2, -0.118), line=0)
+    # Sein Haus: Fassade mit Türöffnung, warmer Flur dahinter
+    farbe = T.mat("S_haus", "#efe1c6")
+    x0, x1, hh = -4.0, 4.0, 7.2
+    tb, th = TUER_B, TUER_H
+    T.box("s_haus_l", (-tb / 2 - x0, 0.3, hh), farbe, loc=((x0 - tb / 2) / 2, 0.15, hh / 2), line=0.012)
+    T.box("s_haus_r", (x1 - tb / 2, 0.3, hh), farbe, loc=((x1 + tb / 2) / 2, 0.15, hh / 2), line=0.012)
+    T.box("s_haus_o", (tb, 0.3, hh - th), farbe, loc=(0, 0.15, (hh + th) / 2), line=0.012)
+    T.box("s_haus_koerper", (x1 - x0, 7.6, hh), farbe, loc=(0, 4.2, hh / 2), line=0.012)
+    T.box("s_haus_sockel", (x1 - x0, 0.06, 0.5), T.mat("S_sockel", "#8d8a84"), loc=(0, -0.03, 0.25), line=0.006)
+    flur = T.mat("F_flur", "#6e5a48")
+    T.box("s_flur_boden", (tb, 2.2, 0.05), T.mat("F_flurboden", "#7a5a40"), loc=(0, 1.2, 0.0), line=0)
+    T.box("s_flur_hinten", (2.0, 0.1, th), flur, loc=(0, 2.3, th / 2), line=0)
+    for sx in (-1, 1):
+        T.box(f"s_flur_seite_{sx}", (0.1, 2.2, th), flur, loc=(sx * (tb / 2 + 0.05), 1.2, th / 2), line=0)
+    T.box("s_flur_decke", (tb + 0.2, 2.2, 0.1), flur, loc=(0, 1.2, th + 0.05), line=0)
+    zarge = T.mat("S_zarge", "#f4f2ec")
+    T.box("s_zarge_o", (tb + 0.24, 0.1, 0.12), zarge, loc=(0, -0.03, th + 0.06), line=0.006)
+    for sx in (-1, 1):
+        T.box(f"s_zarge_{sx}", (0.12, 0.1, th), zarge, loc=(sx * (tb / 2 + 0.06), -0.03, th / 2), line=0.006)
+    T.box("s_vordach", (1.8, 0.9, 0.08), T.mat("S_vordach", "#5a5f6e"), loc=(0, -0.45, th + 0.45), line=0.008)
+    T.box("s_vordachschnee", (1.76, 0.86, 0.07), schnee, loc=(0, -0.45, th + 0.52), line=0.006)
+    T.box("s_lampe", (0.16, 0.1, 0.22), T.mat("L_lampe", "#fff2c4"), loc=(0.9, -0.06, th + 0.05), line=0.006)
+    lichtkreis("s_lampenkreis", (0.1, -0.85), 1.25, 0.75)
+    # Klingel mit zwei Knöpfen (der obere leuchtet) und Namensschildern
+    kx, ky, kz = KLINGEL
+    T.box("s_klingel", (0.12, 0.04, 0.26), T.mat("S_klingel", "#c9ced6"), loc=KLINGEL, line=0.004)
+    for k, dz in enumerate((0.055, -0.055)):
+        T.cylinder(f"s_klingelknopf_{k}", 0.018, 0.02, T.mat("L_klingel" if k == 0 else "S_knopf",
+                                                             "#ffb347" if k == 0 else "#d9b44a"),
+                   loc=(kx + 0.025, ky - 0.03, kz + dz), line=0.002, axis="Y", segs=14)
+        T.box(f"s_namensschild_{k}", (0.05, 0.01, 0.022), T.mat("S_schild", "#f4f2ec"), loc=(kx - 0.03, ky - 0.022, kz + dz),
+              line=0)
+    T.box("s_fussmatte", (0.9, 0.55, 0.02), T.mat("S_matte", "#7a5c3e"), loc=(MATTE[0], MATTE[1], 0.01), line=0.004)
+    T.box("s_hausnummer", (0.22, 0.02, 0.16), T.mat("S_nummer", "#2b2d33"), loc=(-0.85, -0.02, 2.0), line=0.003)
+    zimmer = "#7f6cff"     # sein Zimmer unten links: Monitorlicht (lila-blau)
+    fenster("s_haus_f1_0", -2.4, 0.0, 1.75, 1.1, 1.3, licht=zimmer)
+    fenster("s_haus_f1_1", 2.4, 0.0, 1.75, 1.1, 1.3)
+    for k, fx in enumerate((-2.4, 0.0, 2.4)):
+        fenster(f"s_haus_f2_{k}", fx, 0.0, 4.9, 1.1, 1.3, licht="#ffd98a" if k == 2 else None)
+    dach("s_haus", x0, x1, 0.0, 8.0, hh)
+    # Nachbarhaus links, Kiosk-Haus rechts (Kiosk hat noch auf)
+    m = T.mat("S_fassade_nachbar", "#cddbe6")
+    T.box("s_nachbar_koerper", (7.95, 8.0, 7.6), m, loc=(-8.025, 4.0, 3.8), line=0.012)
+    for k, fx in enumerate((-10.0, -8.0, -6.0)):
+        fenster(f"s_nachbar_f2_{k}", fx, 0.0, 7.6 * 0.68, 1.1, 1.3, licht="#ffd98a" if k == 0 else None)
+        fenster(f"s_nachbar_f1_{k}", fx, 0.0, 1.75, 1.1, 1.3, licht="#ffcf7a" if k == 2 else None)
+    dach("s_nachbar", -12.0, -4.05, 0.0, 8.0, 7.6)
+    kf = T.mat("S_kioskhaus", "#f2d2a0")
+    T.box("s_kiosk_koerper", (6.9, 8.0, 7.0), kf, loc=(7.55, 4.0, 3.5), line=0.012)
+    for k, fx in enumerate((5.6, 7.6, 9.6)):
+        fenster(f"s_kiosk_f2_{k}", fx, 0.0, 4.8, 1.1, 1.3, licht="#ffe2a6" if k == 1 else None)
+    dach("s_kiosk", 4.1, 11.0, 0.0, 8.0, 7.0)
+    T.plane("s_kiosk_schild", (4.2, 1.02), T.mat("S_kioskschild", "#ffffff", tex=os.path.join(A, "kiosk_schild.png")),
+            loc=(7.1, -0.07, 3.05))
+    T.box("s_kiosk_fenster", (3.1, 0.04, 2.2), T.mat("L_kioskfenster", "#ffe3a3"), loc=(6.35, -0.03, 1.35), line=0)
+    T.box("s_kiosk_fensterrahmen", (3.3, 0.06, 2.4), T.mat("S_kioskrahmen", "#2b2d33"), loc=(6.35, -0.01, 1.35),
+          line=0.008)
+    T.box("s_kiosk_tuerrahmen", (1.24, 0.06, 2.34), T.mat("S_kioskrahmen", "#2b2d33"), loc=(9.2, -0.01, 1.17), line=0.008)
+    T.box("s_kiosk_tuerglas", (1.0, 0.04, 2.1), T.mat("L_kioskfenster", "#ffe3a3"), loc=(9.2, -0.045, 1.1), line=0)
+    lichtkreis("s_kioskkreis", (7.4, -1.2), 2.0, 0.5)
+    rot, weiss2 = T.mat("S_markise_rot", "#d8343f"), T.mat("S_markise_weiss", "#f6f2ea")
+    for k in range(12):
+        o = T.box(f"s_markise_{k}", (0.42, 1.3, 0.05), rot if k % 2 == 0 else weiss2, line=0.004,
+                  loc=(4.9 + k * 0.42, -0.6, 2.65))
+        o.rotation_euler[0] = math.radians(-22)
+    # gegenüber: fünf Häuser mit Türen; vor dreien steht schon ein Stiefel
+    for k, (xa, xb, hh2, col, _d) in enumerate(GEGEN):
+        haus_gegenueber(k, xa, xb, hh2, col)
+    P.lichterkette("lichter", lichterkette_punkte(), 46, r=0.09, teil="statisch")
+    for k in (() if TAG else STIEFEL_GEGEN):
+        x, y = GEGEN_TUEREN[k]
+        P.stiefel(f"s_stiefel_gegen_{k}", loc=(x + 0.18, y + 0.42, 0.02), rot=170 + 12 * k, s=0.9)
+    # Tannen, Laternen, Mülltonnen, Poller
+    tanne("s_tanne_1", -6.6, -1.9, 3.6)
+    tanne("s_tanne_2", 13.6, -1.9, 3.2)
+    tanne("s_tanne_3", -1.5, -11.2, 3.0)
+    for k, (x, y, sd) in enumerate(LATERNEN):
+        laterne(f"s_laterne_{k}", x, y, sd)
+    for k, (x, y, c) in enumerate(TONNEN):
+        tonne(f"s_tonne_{k}", x, y, c)
+    for k, x in enumerate((-3.0, 1.6, 5.5)):
+        T.cylinder(f"s_poller_{k}", 0.06, 0.9, T.mat("S_poller", "#2f3440"), loc=(x, -2.4, 0.45), line=0.005)
+        T.cylinder(f"s_pollerschnee_{k}", 0.065, 0.05, schnee, loc=(x, -2.4, 0.92), line=0.003)
+
+
+def beweglich():
+    """Haustür (mit Türspion), Lichterkette (zwei Leuchtgruppen); nachts Mond und Nikolausstiefel.
+    Folge 3 (Tag): Dackel der Oma und der Oma-Arm für die Nahaufnahme (Augen zuhalten)."""
+    out = []
+    import contextlib
+    with (contextlib.nullcontext() if TAG else Nacht()):
+        tuer = T.empty("haustuer", (-TUER_B / 2 + 0.02, 0.06, 0.0))
+        blau = T.mat("S_haustuer", "#2f5e8c")
+        T.box("haustuer_blatt", (TUER_B - 0.04, 0.07, TUER_H - 0.02), blau, loc=(TUER_B / 2 - 0.02, 0, TUER_H / 2),
+              parent=tuer, line=0.008, bevel=0.01)
+        for k, z in enumerate((0.55, 1.45)):
+            T.box(f"haustuer_kassette_{k}", (0.7, 0.02, 0.62), T.mat("S_haustuer_k", "#285178"),
+                  loc=(TUER_B / 2 - 0.02, -0.04, z), parent=tuer, line=0.004)
+        T.ellipsoid("haustuer_knauf", (0.08, 0.06, 0.08), T.mat("S_knauf", "#d9b44a"), loc=(TUER_B - 0.18, -0.07, 1.05),
+                    parent=tuer, line=0.004)
+        for sy in (-1, 1):   # Türspion: Messingring mit dunkler Linse (außen und innen)
+            T.torus(f"haustuer_spion_{sy}", 0.022, 0.008, T.mat("S_spion", "#d9b44a"),
+                    loc=(TUER_B / 2 - 0.02, sy * 0.04, SPION_Z), parent=tuer, line=0.0, axis="Y", segs=16, rsegs=6)
+            T.cylinder(f"haustuer_linse_{sy}", 0.016, 0.012, T.mat("S_linse", "#101820"),
+                       loc=(TUER_B / 2 - 0.02, sy * 0.036, SPION_Z), parent=tuer, line=0, axis="Y", segs=14)
+        out.append(tuer)
+        rot_, gruen = P.lichterkette("lichter", lichterkette_punkte(), 46, r=0.09)
+        out += [rot_, gruen]
+        if not TAG:
+            mond = T.empty("mond", MOND)
+            T.cylinder("mond_scheibe", MOND_R, 0.4, T.mat("L_mond", "#fff4d2"), parent=mond, line=0, axis="Y", segs=48)
+            for k, (dx, dz, r) in enumerate(((-2.0, 1.5, 1.4), (2.2, -1.0, 1.0), (0.4, -2.8, 0.8))):   # Krater
+                T.cylinder(f"mond_krater_{k}", r, 0.42, T.mat("L_mondkrater", "#ece0b8"), loc=(dx, -0.02, dz),
+                           parent=mond, line=0, axis="Y", segs=20)
+            out.append(mond)
+    if not TAG:
+        # Der Stiefel steht im Licht der Haustürlampe: Originalfarben
+        out.append(P.stiefel("stiefel", loc=(MATTE[0] + 0.05, MATTE[1] + 0.05, 0.02), rot=-8))
+        return out
+    out.append(P.dackel("dackel", loc=(3.6, -1.75, 0.0), rot=200))
+    out.append(P.omaarm("omaarm", loc=(0, -60, -20)))
+    # Folge 4: Adventskalender des Kindes (Türchen 1–8 offen, Klappe 9 beweglich) und das Schokostück
+    import bpy
+    out.append(P.adventskalender("kalkind", loc=(0, -60, -20), tex="kalender_9.png", s=0.8, tuer9=True))
+    out.append(bpy.data.objects["kalkind_tuer9"])
+    out.append(P.schokostueck("schokokind", loc=(0, -60, -20), s=1.3))
+    return out
