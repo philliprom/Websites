@@ -47,7 +47,40 @@ Keine Drogen: „high“ kommt nur vom Schlafmangel und den Energydrinks.
 
 ## Ergebnis
 
-Folgt nach dem Schnitt (Länge, Lautheit, Whisper-Prüfung beider Fassungen).
+| Datei | Inhalt |
+|---|---|
+| `out/so_high_folge4_tiktok.mp4` | fertiges Video mit Beat (nicht im Repo) |
+| `out/so_high_folge4_ohne_musik.mp4` | gleiches Bild, Ton nur Stimmen und Geräusche, z. B. für einen eigenen TikTok-Sound (nicht im Repo) |
+| `out/titelbild.png` | Titelbild aus `03a_mission` (volle Montur, rote Augen, Grinsen) |
+| `out/beschreibung.txt` | Beschreibung mit „Markier jemanden“-Aufruf und Hashtags |
+| `out/kommentar.txt` | angepinnter Kommentar als Auswahlfrage |
+
+- 73,7 s, 1080×1920, 30 fps, H.264 und AAC. 41 Einstellungen, 2.210 Einzelbilder.
+- Lautheit: −14,6 LUFS in beiden Fassungen. Spitze −1,3 dBTP mit Beat, −1,7 dBTP ohne Musik.
+- In der Fassung ohne Musik fehlen Beat, Spieluhr, Chor und Flächen. Kazoo-„Stille Nacht“ und der singende Elch
+  bleiben drin, sie gehören zur Handlung.
+- Whisper-Endkontrolle (`aussprache_endmix.py`): mit Beat 13 von 17 Zeilen exakt, ohne Musik 14 von 17. Alle drei
+  Refrains werden in beiden Fassungen als „so fucking high“ erkannt, der Drop am Wortende aus Folge 3 wirkt. Rest:
+  - `p01` (nur mit Beat) und `p15`: nur Schreibweise („Tag 9“, „heilig Abend“, „27.“ statt „siebenundzwanzigsten“).
+  - `p03`: „Rentiergeweihe“ statt „Rentiergeweih“. Whisper hört das schon im Original-Take, die Bedeutung bleibt
+    gleich.
+  - `p08`: „ein(en) Heiligabend?“ statt „An Heiligabend?“. Im Original-Take hört Whisper es richtig. Es kippt in der
+    Zeitleiste, wo die Erzähler-Pausen auf 0,13 s gekappt werden: Schon die reine Sprachspur `build/voice.wav` zeigt es.
+    Beat, Geräusche und Lautheit sind nicht die Ursache.
+
+**Korrekturen nach den Testbildern:**
+
+- Mamas Turban: Innenfutter mit nach innen gedrehten Flächen. Vorher waren schwarze Flecken im Turban.
+- `02a`: Der Blick nach links und rechts geht weniger weit, das Gesicht bleibt im Bild.
+- `04b`: Die Joggerin ist gestrichen, sie verdeckte die anderen. Typ und Müllmann stehen neu, jetzt sind Oma, Typ
+  und Müllmann alle zu sehen.
+- `10a`: Das Kind hält den Kalender nach außen zur Kamera, Türchen 9 geht im Bild auf. Vorher steckte die Kamera im
+  Kopf des Kindes, danach verdeckten Hände und Brust den Kalender.
+- `11b`: neue Pose „pokal“, er stemmt die Schokolade neben dem Kopf hoch. Im ersten Versuch war die Hand aus dem Bild.
+- Schilder enden spätestens am Schnitt. Vorher lief „KNISTER“ in die nächste Einstellung hinein.
+
+**Bekannte Schwächen:** Die Geräusch-Schilder „DING DONG“ und „KNISTER“ sind nur knapp eine halbe Sekunde zu sehen,
+weil ihre Einstellung danach endet. Die Schokolade aus Türchen 9 ist ein einfaches braunes Glöckchen.
 
 ## Ablauf (Befehle)
 
@@ -103,11 +136,12 @@ Testbilder: `render_shot.py alle build build/test test` (3 Bilder je Einstellung
 - `figur.py`, `cast.py`:
   - Gamer mit Weihnachtsmütze, Rentiergeweih und blinkender Lichterkette (springen nacheinander auf), Jeans und
     Tennissocken
-  - Mama mit Bademantel, Handtuch-Turban (mit Innenfutter, sonst schien die Kontur-Hülle schwarz durch), grüner
-    Gesichtsmaske und beweglichen Gurkenscheiben
+  - Mama mit Bademantel, Handtuch-Turban, grüner Gesichtsmaske und beweglichen Gurkenscheiben. Der Turban hat ein
+    Innenfutter mit nach innen gedrehten Flächen, sonst schien von innen die schwarze Kontur-Hülle durch.
   - Papa im Jogginganzug mit Chips
   - Das Kind aus Folge 3 mit Autogramm-Kritzel
-- `anim.py`: neue Posen (Kalender halten, hochhalten, geben, singen, umarmen) und der Hundeblick.
+- `anim.py`: neue Posen (Kalender halten, hochhalten, geben, singen, umarmen, „pokal“: etwas wie einen Pokal neben den
+  Kopf stemmen) und der Hundeblick.
 - `shots.py`: 41 Einstellungen (Zimmer 12, Straße 10, Kiosk 8, Eltern 11), etwa eine je Satz. `render_shot.py`: rendert.
 - `sound.py`:
   - Eigener Electro-Beat. Der Drop kommt wie im Meme-Schnitt am Ende des Worts „high“, das Wort selbst steht frei
