@@ -1,0 +1,1578 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 4.664,
+   "dur": 4.544,
+   "sub": "Du bist so fucking high. Tag zehn ohne Schlaf. Und du hast immer noch keinen Weihnachtsbaum.",
+   "gelb": [
+    "fucking",
+    "high",
+    "zehn",
+    "keinen",
+    "Weihnachtsbaum"
+   ],
+   "schilder": [
+    [
+     5,
+     "240 STUNDEN",
+     "uhr"
+    ],
+    [
+     14,
+     "0 BÄUME",
+     "rot"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.12,
+     "Du"
+    ],
+    [
+     0.12,
+     0.32,
+     "bist"
+    ],
+    [
+     0.32,
+     0.62,
+     "so"
+    ],
+    [
+     0.62,
+     0.9,
+     "fucking"
+    ],
+    [
+     0.9,
+     1.3,
+     "high."
+    ],
+    [
+     1.5,
+     1.66,
+     "Tag"
+    ],
+    [
+     1.66,
+     1.92,
+     "zehn"
+    ],
+    [
+     1.92,
+     2.2,
+     "ohne"
+    ],
+    [
+     2.2,
+     2.58,
+     "Schlaf."
+    ],
+    [
+     2.76,
+     2.84,
+     "Und"
+    ],
+    [
+     2.84,
+     2.92,
+     "du"
+    ],
+    [
+     2.92,
+     3.14,
+     "hast"
+    ],
+    [
+     3.14,
+     3.34,
+     "immer"
+    ],
+    [
+     3.34,
+     3.58,
+     "noch"
+    ],
+    [
+     3.58,
+     3.76,
+     "keinen"
+    ],
+    [
+     3.76,
+     4.44,
+     "Weihnachtsbaum."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.734,
+   "end": 9.212,
+   "dur": 4.478,
+   "sub": "Letztes Jahr: ein Kaktus mit Lametta. Dieses Jahr: der größte Baum der Stadt.",
+   "gelb": [
+    "Kaktus",
+    "Lametta",
+    "größte",
+    "Baum",
+    "Stadt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.6,
+     "Letztes"
+    ],
+    [
+     0.6,
+     0.82,
+     "Jahr:"
+    ],
+    [
+     0.82,
+     1.14,
+     "ein"
+    ],
+    [
+     1.14,
+     1.64,
+     "Kaktus"
+    ],
+    [
+     1.64,
+     1.82,
+     "mit"
+    ],
+    [
+     1.82,
+     2.32,
+     "Lametta."
+    ],
+    [
+     2.68,
+     2.8,
+     "Dieses"
+    ],
+    [
+     2.8,
+     3.16,
+     "Jahr:"
+    ],
+    [
+     3.16,
+     3.42,
+     "der"
+    ],
+    [
+     3.42,
+     3.86,
+     "größte"
+    ],
+    [
+     3.86,
+     4.02,
+     "Baum"
+    ],
+    [
+     4.02,
+     4.28,
+     "der"
+    ],
+    [
+     4.28,
+     4.44,
+     "Stadt."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 9.282,
+   "end": 13.05,
+   "dur": 3.767,
+   "sub": "Mütze. Geweih. Lichterkette. Hose? Zweimal kontrolliert.",
+   "gelb": [
+    "Mütze",
+    "Geweih",
+    "Lichterkette",
+    "Hose",
+    "Zweimal"
+   ],
+   "schilder": [
+    [
+     0,
+     "FLUPP",
+     "geraeusch"
+    ],
+    [
+     4,
+     "HOSE AN",
+     "haken"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.64,
+     "Mütze."
+    ],
+    [
+     0.8,
+     1.28,
+     "Geweih."
+    ],
+    [
+     1.46,
+     1.98,
+     "Lichterkette."
+    ],
+    [
+     2.3,
+     2.58,
+     "Hose?"
+    ],
+    [
+     2.58,
+     3.14,
+     "Zweimal"
+    ],
+    [
+     3.14,
+     3.74,
+     "kontrolliert."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 13.2,
+   "end": 17.935,
+   "dur": 4.735,
+   "sub": "Vor dem Kiosk verkauft der Kassierer jetzt Bäume. Er guckt sofort auf deine Hose. Alles da.",
+   "gelb": [
+    "Kassierer",
+    "Bäume",
+    "sofort",
+    "Hose",
+    "Alles",
+    "da"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Vor"
+    ],
+    [
+     0.22,
+     0.44,
+     "dem"
+    ],
+    [
+     0.44,
+     0.9,
+     "Kiosk"
+    ],
+    [
+     0.9,
+     1.18,
+     "verkauft"
+    ],
+    [
+     1.18,
+     1.38,
+     "der"
+    ],
+    [
+     1.38,
+     1.84,
+     "Kassierer"
+    ],
+    [
+     1.84,
+     2.14,
+     "jetzt"
+    ],
+    [
+     2.14,
+     2.46,
+     "Bäume."
+    ],
+    [
+     2.62,
+     2.72,
+     "Er"
+    ],
+    [
+     2.72,
+     2.94,
+     "guckt"
+    ],
+    [
+     2.94,
+     3.24,
+     "sofort"
+    ],
+    [
+     3.24,
+     3.42,
+     "auf"
+    ],
+    [
+     3.42,
+     3.6,
+     "deine"
+    ],
+    [
+     3.6,
+     3.98,
+     "Hose."
+    ],
+    [
+     4.24,
+     4.38,
+     "Alles"
+    ],
+    [
+     4.38,
+     4.64,
+     "da."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 18.005,
+   "end": 21.405,
+   "dur": 3.4,
+   "sub": "Du zeigst ganz nach oben. Auf den Riesen. Acht fucking Meter.",
+   "gelb": [
+    "oben",
+    "Riesen",
+    "Acht",
+    "fucking",
+    "Meter"
+   ],
+   "schilder": [
+    [
+     8,
+     "8 METER",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Du"
+    ],
+    [
+     0.2,
+     0.56,
+     "zeigst"
+    ],
+    [
+     0.56,
+     0.74,
+     "ganz"
+    ],
+    [
+     0.74,
+     0.98,
+     "nach"
+    ],
+    [
+     0.98,
+     1.28,
+     "oben."
+    ],
+    [
+     1.46,
+     1.56,
+     "Auf"
+    ],
+    [
+     1.56,
+     1.74,
+     "den"
+    ],
+    [
+     1.74,
+     2.2,
+     "Riesen."
+    ],
+    [
+     2.46,
+     2.62,
+     "Acht"
+    ],
+    [
+     2.62,
+     2.92,
+     "fucking"
+    ],
+    [
+     2.92,
+     3.26,
+     "Meter."
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "kassierer",
+   "kind": "zeile",
+   "start": 21.755,
+   "end": 24.691,
+   "dur": 2.937,
+   "sub": "Der? Moment… ich mach nur schnell das Netz drum.",
+   "gelb": [
+    "Moment",
+    "Netz"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.54,
+     "Der?"
+    ],
+    [
+     0.88,
+     1.14,
+     "Moment…"
+    ],
+    [
+     1.5,
+     1.62,
+     "ich"
+    ],
+    [
+     1.62,
+     1.8,
+     "mach"
+    ],
+    [
+     1.8,
+     2.0,
+     "nur"
+    ],
+    [
+     2.0,
+     2.16,
+     "schnell"
+    ],
+    [
+     2.16,
+     2.38,
+     "das"
+    ],
+    [
+     2.38,
+     2.66,
+     "Netz"
+    ],
+    [
+     2.66,
+     2.84,
+     "drum."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 24.841,
+   "end": 30.217,
+   "dur": 5.376,
+   "sub": "Du wartest. Zehn Sekunden. Viel zu lang. Du legst fünfzig Euro hin und nimmst ihn einfach mit.",
+   "gelb": [
+    "Zehn",
+    "Sekunden",
+    "lang",
+    "fünfzig",
+    "Euro",
+    "einfach",
+    "mit"
+   ],
+   "schilder": [
+    [
+     2,
+     "10 SEKUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Du"
+    ],
+    [
+     0.2,
+     0.78,
+     "wartest."
+    ],
+    [
+     0.94,
+     1.14,
+     "Zehn"
+    ],
+    [
+     1.14,
+     1.78,
+     "Sekunden."
+    ],
+    [
+     1.9,
+     2.06,
+     "Viel"
+    ],
+    [
+     2.06,
+     2.28,
+     "zu"
+    ],
+    [
+     2.28,
+     2.5,
+     "lang."
+    ],
+    [
+     2.82,
+     2.98,
+     "Du"
+    ],
+    [
+     2.98,
+     3.18,
+     "legst"
+    ],
+    [
+     3.18,
+     3.58,
+     "fünfzig"
+    ],
+    [
+     3.58,
+     3.86,
+     "Euro"
+    ],
+    [
+     3.86,
+     4.1,
+     "hin"
+    ],
+    [
+     4.1,
+     4.42,
+     "und"
+    ],
+    [
+     4.42,
+     4.68,
+     "nimmst"
+    ],
+    [
+     4.68,
+     4.82,
+     "ihn"
+    ],
+    [
+     4.82,
+     5.14,
+     "einfach"
+    ],
+    [
+     5.14,
+     5.34,
+     "mit."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 30.287,
+   "end": 33.45,
+   "dur": 3.163,
+   "sub": "Der Baum ist komisch schwer. Egal. Noch eine Dose.",
+   "gelb": [
+    "komisch",
+    "schwer",
+    "Egal",
+    "Dose"
+   ],
+   "schilder": [
+    [
+     6,
+     "ZISCH",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Der"
+    ],
+    [
+     0.2,
+     0.44,
+     "Baum"
+    ],
+    [
+     0.44,
+     0.72,
+     "ist"
+    ],
+    [
+     0.72,
+     1.18,
+     "komisch"
+    ],
+    [
+     1.18,
+     1.46,
+     "schwer."
+    ],
+    [
+     1.88,
+     2.14,
+     "Egal."
+    ],
+    [
+     2.3,
+     2.52,
+     "Noch"
+    ],
+    [
+     2.52,
+     2.78,
+     "eine"
+    ],
+    [
+     2.78,
+     3.1,
+     "Dose."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 33.52,
+   "end": 37.15,
+   "dur": 3.63,
+   "sub": "Die Oma bekreuzigt sich. Schon wieder. Ihr Dackel bellt den Baum an.",
+   "gelb": [
+    "Oma",
+    "bekreuzigt",
+    "Schon",
+    "wieder",
+    "Dackel",
+    "bellt"
+   ],
+   "schilder": [
+    [
+     8,
+     "WAU WAU",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Die"
+    ],
+    [
+     0.22,
+     0.5,
+     "Oma"
+    ],
+    [
+     0.5,
+     1.2,
+     "bekreuzigt"
+    ],
+    [
+     1.2,
+     1.44,
+     "sich."
+    ],
+    [
+     1.6,
+     1.78,
+     "Schon"
+    ],
+    [
+     1.78,
+     2.14,
+     "wieder."
+    ],
+    [
+     2.3,
+     2.52,
+     "Ihr"
+    ],
+    [
+     2.52,
+     2.84,
+     "Dackel"
+    ],
+    [
+     2.84,
+     3.08,
+     "bellt"
+    ],
+    [
+     3.08,
+     3.2,
+     "den"
+    ],
+    [
+     3.2,
+     3.38,
+     "Baum"
+    ],
+    [
+     3.38,
+     3.6,
+     "an."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 37.22,
+   "end": 41.84,
+   "dur": 4.62,
+   "sub": "Ein Kind winkt dem Baum. Der Baum winkt zurück. Okay. Du solltest echt mal schlafen.",
+   "gelb": [
+    "Kind",
+    "winkt",
+    "zurück",
+    "Okay",
+    "schlafen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Ein"
+    ],
+    [
+     0.28,
+     0.5,
+     "Kind"
+    ],
+    [
+     0.5,
+     0.82,
+     "winkt"
+    ],
+    [
+     0.82,
+     0.92,
+     "dem"
+    ],
+    [
+     0.92,
+     1.16,
+     "Baum."
+    ],
+    [
+     1.44,
+     1.58,
+     "Der"
+    ],
+    [
+     1.58,
+     1.78,
+     "Baum"
+    ],
+    [
+     1.78,
+     2.16,
+     "winkt"
+    ],
+    [
+     2.16,
+     2.36,
+     "zurück."
+    ],
+    [
+     2.84,
+     3.1,
+     "Okay."
+    ],
+    [
+     3.34,
+     3.44,
+     "Du"
+    ],
+    [
+     3.44,
+     3.78,
+     "solltest"
+    ],
+    [
+     3.78,
+     4.0,
+     "echt"
+    ],
+    [
+     4.0,
+     4.16,
+     "mal"
+    ],
+    [
+     4.16,
+     4.6,
+     "schlafen."
+    ]
+   ]
+  },
+  {
+   "id": "k02",
+   "who": "kassierer",
+   "kind": "zeile",
+   "start": 42.09,
+   "end": 43.26,
+   "dur": 1.17,
+   "sub": "Hilfe! Hilfe!",
+   "gelb": [
+    "Hilfe"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.44,
+     "Hilfe!"
+    ],
+    [
+     0.82,
+     1.02,
+     "Hilfe!"
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 43.36,
+   "end": 47.263,
+   "dur": 3.902,
+   "sub": "Der Baum ruft Hilfe. Du singst einfach lauter. Du bist so fucking high.",
+   "gelb": [
+    "Hilfe",
+    "singst",
+    "lauter",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     5,
+     "LA LA LAAA",
+     "geraeusch"
+    ]
+   ],
+   "refrain": 8,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Der"
+    ],
+    [
+     0.24,
+     0.48,
+     "Baum"
+    ],
+    [
+     0.48,
+     0.76,
+     "ruft"
+    ],
+    [
+     0.76,
+     1.08,
+     "Hilfe."
+    ],
+    [
+     1.32,
+     1.46,
+     "Du"
+    ],
+    [
+     1.46,
+     1.84,
+     "singst"
+    ],
+    [
+     1.84,
+     2.24,
+     "einfach"
+    ],
+    [
+     2.24,
+     2.6,
+     "lauter."
+    ],
+    [
+     2.86,
+     2.92,
+     "Du"
+    ],
+    [
+     2.92,
+     3.14,
+     "bist"
+    ],
+    [
+     3.14,
+     3.34,
+     "so"
+    ],
+    [
+     3.34,
+     3.58,
+     "fucking"
+    ],
+    [
+     3.58,
+     3.82,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 47.383,
+   "end": 50.912,
+   "dur": 3.53,
+   "sub": "Zu Hause passt er nicht durch die Tür. Du drückst. Der Baum flucht.",
+   "gelb": [
+    "passt",
+    "nicht",
+    "Tür",
+    "drückst",
+    "flucht"
+   ],
+   "schilder": [
+    [
+     12,
+     "#@!%!",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Zu"
+    ],
+    [
+     0.16,
+     0.56,
+     "Hause"
+    ],
+    [
+     0.56,
+     0.8,
+     "passt"
+    ],
+    [
+     0.8,
+     0.94,
+     "er"
+    ],
+    [
+     0.94,
+     1.1,
+     "nicht"
+    ],
+    [
+     1.1,
+     1.32,
+     "durch"
+    ],
+    [
+     1.32,
+     1.52,
+     "die"
+    ],
+    [
+     1.52,
+     1.68,
+     "Tür."
+    ],
+    [
+     1.88,
+     2.06,
+     "Du"
+    ],
+    [
+     2.06,
+     2.5,
+     "drückst."
+    ],
+    [
+     2.6,
+     2.82,
+     "Der"
+    ],
+    [
+     2.82,
+     3.078,
+     "Baum"
+    ],
+    [
+     3.078,
+     3.53,
+     "flucht."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 51.662,
+   "end": 57.251,
+   "dur": 5.589,
+   "sub": "Egal. Du biegst die Spitze unter die Decke. Und schmückst ihn: Dosen, Socken, Lametta vom Kaktus.",
+   "gelb": [
+    "biegst",
+    "Spitze",
+    "Decke",
+    "Dosen",
+    "Socken",
+    "Lametta",
+    "Kaktus"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.52,
+     "Egal."
+    ],
+    [
+     0.66,
+     0.8,
+     "Du"
+    ],
+    [
+     0.8,
+     1.04,
+     "biegst"
+    ],
+    [
+     1.04,
+     1.22,
+     "die"
+    ],
+    [
+     1.22,
+     1.5,
+     "Spitze"
+    ],
+    [
+     1.5,
+     1.74,
+     "unter"
+    ],
+    [
+     1.74,
+     1.92,
+     "die"
+    ],
+    [
+     1.92,
+     2.2,
+     "Decke."
+    ],
+    [
+     2.2,
+     2.46,
+     "Und"
+    ],
+    [
+     2.46,
+     2.86,
+     "schmückst"
+    ],
+    [
+     2.86,
+     3.12,
+     "ihn:"
+    ],
+    [
+     3.12,
+     3.68,
+     "Dosen,"
+    ],
+    [
+     4.0,
+     4.3,
+     "Socken,"
+    ],
+    [
+     4.58,
+     4.86,
+     "Lametta"
+    ],
+    [
+     4.86,
+     5.08,
+     "vom"
+    ],
+    [
+     5.08,
+     5.5,
+     "Kaktus."
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 57.321,
+   "end": 61.025,
+   "dur": 3.704,
+   "sub": "Perfekt. Dann klopft es. Nicht an der Tür. Im Baum.",
+   "gelb": [
+    "Perfekt",
+    "klopft",
+    "Nicht",
+    "Tür",
+    "Baum"
+   ],
+   "schilder": [
+    [
+     2,
+     "KLOPF KLOPF",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.66,
+     "Perfekt."
+    ],
+    [
+     0.98,
+     1.12,
+     "Dann"
+    ],
+    [
+     1.12,
+     1.52,
+     "klopft"
+    ],
+    [
+     1.52,
+     1.94,
+     "es."
+    ],
+    [
+     2.12,
+     2.3,
+     "Nicht"
+    ],
+    [
+     2.3,
+     2.5,
+     "an"
+    ],
+    [
+     2.5,
+     2.66,
+     "der"
+    ],
+    [
+     2.66,
+     2.88,
+     "Tür."
+    ],
+    [
+     3.3,
+     3.4,
+     "Im"
+    ],
+    [
+     3.4,
+     3.68,
+     "Baum."
+    ]
+   ]
+  },
+  {
+   "id": "k03",
+   "who": "kassierer",
+   "kind": "zeile",
+   "start": 61.475,
+   "end": 63.529,
+   "dur": 2.054,
+   "sub": "Junge… ich wollte nur das Netz drummachen.",
+   "gelb": [
+    "Netz",
+    "drummachen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Junge…"
+    ],
+    [
+     0.58,
+     0.62,
+     "ich"
+    ],
+    [
+     0.62,
+     0.86,
+     "wollte"
+    ],
+    [
+     0.86,
+     1.1,
+     "nur"
+    ],
+    [
+     1.1,
+     1.32,
+     "das"
+    ],
+    [
+     1.32,
+     1.58,
+     "Netz"
+    ],
+    [
+     1.58,
+     2.054,
+     "drummachen."
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 63.679,
+   "end": 69.156,
+   "dur": 5.477,
+   "sub": "Er hing den ganzen Weg in deinem Baum. Und will noch fünf Euro. Fürs Netz. Du bist so fucking high.",
+   "gelb": [
+    "ganzen",
+    "Weg",
+    "Baum",
+    "fünf",
+    "Euro",
+    "Netz",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     11,
+     "+5 €",
+     "rot"
+    ]
+   ],
+   "refrain": 15,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Er"
+    ],
+    [
+     0.2,
+     0.34,
+     "hing"
+    ],
+    [
+     0.34,
+     0.58,
+     "den"
+    ],
+    [
+     0.58,
+     0.88,
+     "ganzen"
+    ],
+    [
+     0.88,
+     1.12,
+     "Weg"
+    ],
+    [
+     1.12,
+     1.32,
+     "in"
+    ],
+    [
+     1.32,
+     1.64,
+     "deinem"
+    ],
+    [
+     1.64,
+     1.86,
+     "Baum."
+    ],
+    [
+     1.86,
+     2.26,
+     "Und"
+    ],
+    [
+     2.26,
+     2.42,
+     "will"
+    ],
+    [
+     2.42,
+     2.64,
+     "noch"
+    ],
+    [
+     2.64,
+     2.92,
+     "fünf"
+    ],
+    [
+     2.92,
+     3.36,
+     "Euro."
+    ],
+    [
+     3.36,
+     3.68,
+     "Fürs"
+    ],
+    [
+     3.68,
+     4.06,
+     "Netz."
+    ],
+    [
+     4.28,
+     4.36,
+     "Du"
+    ],
+    [
+     4.36,
+     4.6,
+     "bist"
+    ],
+    [
+     4.6,
+     4.86,
+     "so"
+    ],
+    [
+     4.86,
+     5.14,
+     "fucking"
+    ],
+    [
+     5.14,
+     5.38,
+     "high."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.02,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.62,
+   "text": "240 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 3.7,
+   "text": "0 BÄUME",
+   "art": "rot",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 9.282,
+   "text": "FLUPP",
+   "art": "geraeusch",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 11.862,
+   "text": "HOSE AN",
+   "art": "haken",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 20.465,
+   "text": "8 METER",
+   "art": "klein",
+   "id": "p05"
+  },
+  {
+   "kind": "schild",
+   "t": 25.781,
+   "text": "10 SEKUNDEN",
+   "art": "uhr",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 32.587,
+   "text": "ZISCH",
+   "art": "geraeusch",
+   "id": "p07"
+  },
+  {
+   "kind": "schild",
+   "t": 36.36,
+   "text": "WAU WAU",
+   "art": "geraeusch",
+   "id": "p08"
+  },
+  {
+   "kind": "refrain",
+   "t": 46.22,
+   "high": 46.94,
+   "id": "p10"
+  },
+  {
+   "kind": "schild",
+   "t": 44.82,
+   "text": "LA LA LAAA",
+   "art": "geraeusch",
+   "id": "p10"
+  },
+  {
+   "kind": "schild",
+   "t": 50.461,
+   "text": "#@!%!",
+   "art": "geraeusch",
+   "id": "p11"
+  },
+  {
+   "kind": "schild",
+   "t": 58.441,
+   "text": "KLOPF KLOPF",
+   "art": "geraeusch",
+   "id": "p13"
+  },
+  {
+   "kind": "refrain",
+   "t": 67.959,
+   "high": 68.819,
+   "id": "p14"
+  },
+  {
+   "kind": "schild",
+   "t": 66.319,
+   "text": "+5 €",
+   "art": "rot",
+   "id": "p14"
+  }
+ ],
+ "total": 70.556,
+ "sr": 24000,
+ "vorlaeufig": false
+}
