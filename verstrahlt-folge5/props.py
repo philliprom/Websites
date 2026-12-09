@@ -657,7 +657,8 @@ def zimmerbaum(name, loc=(0, 0, 0), deko=True):
     spitze.scale = (0.75, 1, 1)
     _kegel(f"{name}_spitze_k", spitze, 0.0, 0.3, 0.62, gr[0])
     if not deko:
-        return piv
+        return [piv]
+    dp = T.empty(f"{name}_deko", loc)     # Schmuck an eigenem Drehpunkt: in 12a noch ausgeblendet
     lm = T.mat("L_lametta", "#e4e8f0")
     n = 0
     for k, (zb, r) in enumerate(unten):   # Lametta an den unteren Etagen (hängt vom Rand herab)
@@ -666,7 +667,7 @@ def zimmerbaum(name, loc=(0, 0, 0), deko=True):
             rr = r * 0.93
             x, y = math.cos(a) * rr, math.sin(a) * rr
             l = 0.16 + 0.07 * ((j * 5 + k) % 3)
-            _stab(f"{name}_lametta_{n}", (x, y, zb + 0.03), (x * 1.01, y * 1.01, zb + 0.03 - l), 0.0045, lm, piv, 0)
+            _stab(f"{name}_lametta_{n}", (x, y, zb + 0.03), (x * 1.01, y * 1.01, zb + 0.03 - l), 0.0045, lm, dp, 0)
             n += 1
     for k, (s, r) in enumerate(oben):   # … und an der flachen Decken-Partie (hängt nach unten)
         for j in range(5):
@@ -674,7 +675,7 @@ def zimmerbaum(name, loc=(0, 0, 0), deko=True):
             x = -0.35 - s - 0.05
             zr = 2.3 - 0.4 * math.sqrt(max(0.0, r * r - y * y))
             l = 0.18 + 0.08 * ((j + k) % 3)
-            _stab(f"{name}_lametta_{n}", (x, y, zr + 0.02), (x, y, zr - l), 0.0045, lm, piv, 0)
+            _stab(f"{name}_lametta_{n}", (x, y, zr + 0.02), (x, y, zr - l), 0.0045, lm, dp, 0)
             n += 1
     # Dosen (stehen schräg auf den Zweigen) und Socken (hängen am Rand)
     for j, (k, a, kipp) in enumerate(((0, 200, 25), (1, 250, 20), (2, 300, 25), (3, 225, 18), (1, 160, 22),
@@ -682,20 +683,20 @@ def zimmerbaum(name, loc=(0, 0, 0), deko=True):
         zb, r = unten[k]
         aa = math.radians(a)
         x, y = math.cos(aa) * r * 0.82, math.sin(aa) * r * 0.82
-        dose(f"{name}_dose_{j}", piv, loc=(x, y, zb + 0.06),
+        dose(f"{name}_dose_{j}", dp, loc=(x, y, zb + 0.06),
              rot=(kipp * math.sin(aa), -kipp * math.cos(aa), 0)).scale = (1.6,) * 3
     for j, (k, a) in enumerate(((1, 235), (3, 285), (0, 265), (2, 205), (4, 315))):
         zb, r = unten[k]
         aa = math.radians(a)
         x, y = math.cos(aa) * r * 0.97, math.sin(aa) * r * 0.97
-        socke(f"{name}_socke_{j}", (x, y, zb + 0.04), rot=(0, 0, a - 90), parent=piv, s=1.25)
+        socke(f"{name}_socke_{j}", (x, y, zb + 0.04), rot=(0, 0, a - 90), parent=dp, s=1.25)
     for j, (k, yo) in enumerate(((0, -0.25), (2, 0.2), (4, -0.1))):
         s, r = oben[k]
         x = -0.35 - s - 0.1
         zr = 2.3 - 0.4 * math.sqrt(max(0.0, r * r - yo * yo))
-        socke(f"{name}_dsocke_{j}", (x, yo, zr + 0.03), rot=(0, 0, 90), parent=piv, s=1.25)
-        dose(f"{name}_ddose_{j}", piv, loc=(x - 0.18, -yo, zr + 0.02), rot=(180, 0, 0)).scale = (1.6,) * 3
-    return piv
+        socke(f"{name}_dsocke_{j}", (x, yo, zr + 0.03), rot=(0, 0, 90), parent=dp, s=1.25)
+        dose(f"{name}_ddose_{j}", dp, loc=(x - 0.18, -yo, zr + 0.02), rot=(180, 0, 0)).scale = (1.6,) * 3
+    return [piv, dp]
 
 
 def netzrolle(name, parent=None, loc=(0, 0, 0), rot=(0, 0, 0)):

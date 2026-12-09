@@ -391,11 +391,15 @@ def run(shot, t0, t1, base_dir, out_dir, test=False, only=None, out_path=None):
             else:
                 ob.location = Vector(val)
                 ob.keyframe_insert("location", frame=f)
+        gedreht = {(nm_, ax_) for kind_, nm_, ax_, *_ in c.props if kind_ == "rot"}
         for (name, achse), w in wackeln.items():
             ob = O.get(name)
-            base = ob.get("_ruhe")
-            if base is None:
-                ob["_ruhe"] = base = math.degrees(ob.rotation_euler[achse])
+            if (name, achse) in gedreht:      # Drehung dieser Achse ist animiert: um den aktuellen Wert wackeln
+                base = math.degrees(ob.rotation_euler[achse])
+            else:                             # Ruhelage je Achse merken (nicht je Objekt)
+                base = ob.get(f"_ruhe{achse}")
+                if base is None:
+                    ob[f"_ruhe{achse}"] = base = math.degrees(ob.rotation_euler[achse])
             ob.rotation_euler[achse] = math.radians(base + w)
             ob.keyframe_insert("rotation_euler", frame=f)
     for a in unused:

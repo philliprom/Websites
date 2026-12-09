@@ -1,19 +1,14 @@
-"""Ton für SO HIGH · Folge 4 „Heiligabend“: Erzähler nah und trocken, eigener Electro-Beat (6–9 dB unter der Stimme),
-Drop direkt nach jedem der drei „high“ (das Wort selbst steht frei).
+"""Ton für SO HIGH · Folge 5 „Der Baum“ – nur Stimme und Geräusche, keine Musik (den Sound legt der Kanal in TikTok
+darunter). Erzähler nah und trocken; Kassierer draußen am Riesen, dann dumpf aus der Krone („Hilfe! Hilfe!“), am Ende
+im Zimmer aus den Zweigen. Nach jedem „high“ nur Crash und Snap (kein Tiefbass-Boom: der machte ohne Musik „heil“).
 
-Ablauf der Musik: Beat ab dem Ende des ersten „high“; vor dem zweiten Refrain dumpf mit Rauschen, Drop danach. Beim
-Sprint zu den Eltern läuft der Beat, auf „Und singst …“ Plattenkratzer: er singt „Stille Nacht“ schief (Kazoo), bis
-Mama aufmacht. Dann peinliche Stille (Grillen), ab „Kein Baum.“ eine traurige Fläche, auf „ganz fest in den Arm“ ein
-Chor, vor Mamas Satz komplett still, danach Womp. Heimweg und Schlaf mit Spieluhr („Stille Nacht“), das Handy brummt,
-auf „am siebenundzwanzigsten Dezember“ setzt der Beat mit Schlag wieder ein, letzter Drop am Ende, danach singt der Elch.
+Geräusche synthetisch: Uhr, Tastatur, Pling, FLUPP, Boing, Lichterkette, Badelatschen, Chor-„Aaah“, Rascheln der Zweige
+(der Kassierer steckt im Baum), Schein auf den Klapptisch, Schleifen über den Gehweg, ZISCH, Schluck, Dackel-Beller,
+Kinderlachen, schiefes Kazoo-„O Tannenbaum“ (Volksweise, gemeinfrei), Rumms an der Türzarge, Knarzen, gedämpftes Fluchen
+mit Piep, Dosen, Glitzer, Klopfen, Kasse.
 
-Geräusche synthetisch (Uhr, Taschenrechner, Pling, Fanfare, Schlittenschellen, FLUPP, Boing, Lichterkette, Vögel,
-Badelatschen, Ladenklingel, Glitzer, singender Elch, Blech-Stich, Lotusflöte, Türchen, Chor, Türklingel, Kazoo,
-Knarzen, Grillen, Gurken-Plopp, Chips-Knistern, Womp, Schnarchen, Spieluhr, Handy-Vibration). Melodien gemeinfrei:
-„Stille Nacht“ (Gruber, 1818), „Jingle Bells“ (Pierpont, 1857).
-
-  <vx>/bin/python sound.py      liest timeline.json, build/shots.json; schreibt build/mix.wav (mit Musik),
-                                build/mix_ohne_musik.wav (Stimme + Geräusche, für einen TikTok-Sound), build/voice.wav
+  <vx>/bin/python sound.py      liest timeline.json, build/shots.json; schreibt build/mix_ohne_musik.wav (Stimme +
+                                Geräusche) und build/voice.wav
 """
 import json
 import os
@@ -50,6 +45,10 @@ def E(i):
 
 def W(i, k):
     return LN[i]["start"] + LN[i]["words"][k][0]
+
+
+def WE(i, k):
+    return LN[i]["start"] + LN[i]["words"][k][1]
 
 
 SCHILD = {(e["id"], e["text"]): e["t"] for e in TL["events"] if e["kind"] == "schild"}
@@ -142,18 +141,20 @@ for l in TL["lines"]:
     w[:fi] *= np.linspace(0, 1, fi)
     w[-fo:] *= np.linspace(1, 0, fo)
     w = np.concatenate([w, np.zeros(int(0.35 * SR))])
-    if l["who"] == "kassierer":     # im Kiosk: kleiner Raum
-        w = hall(w, "kiosk", 0.07)
-        w = w * 10 ** ((-18.0 - rms_db(w[np.abs(w) > 1e-4])) / 20)
-        put(voice, w, l["start"], 1.0, 0.05)
-    elif l["who"] == "mama":        # in der Haustür, ruhig
-        w = hall(w, "nah", 0.06)
-        w = w * 10 ** ((-18.2 - rms_db(w[np.abs(w) > 1e-4])) / 20)
-        put(voice, w, l["start"], 1.0, 0.0)
-    elif l["who"] == "muellmann":   # draußen, leise und ernst
+    if l["id"] == "k02":            # aus der Krone: dumpf, aber verständlich
+        w = 0.35 * w + bp(w, None, 1200, order=2) * 1.4
+        w = hall(w, "draussen", 0.04)
+        w = w * 10 ** ((-19.0 - rms_db(w[np.abs(w) > 1e-4])) / 20)
+        put(voice, w, l["start"], 1.0, 0.15)
+    elif l["id"] == "k03":          # im Zimmer, aus den Zweigen: etwas gedämpft
+        w = 0.6 * w + bp(w, None, 3000, order=2) * 0.6
+        w = hall(w, "nah", 0.05)
+        w = w * 10 ** ((-18.3 - rms_db(w[np.abs(w) > 1e-4])) / 20)
+        put(voice, w, l["start"], 1.0, 0.1)
+    elif l["who"] == "kassierer":   # draußen am Riesen
         w = hall(w, "draussen", 0.05)
-        w = w * 10 ** ((-18.8 - rms_db(w[np.abs(w) > 1e-4])) / 20)
-        put(voice, w, l["start"], 1.0, -0.05)
+        w = w * 10 ** ((-18.2 - rms_db(w[np.abs(w) > 1e-4])) / 20)
+        put(voice, w, l["start"], 1.0, 0.05)
     else:                           # Erzähler: nah, trocken, ein Hauch Raum
         w = hall(w, "nah", 0.035)
         w = w * 10 ** ((-17.5 - rms_db(w[np.abs(w) > 1e-4])) / 20)
@@ -311,67 +312,13 @@ def high_ende(e):
     return e["high"] + 0.25
 
 
-# Abschnitte (a, b, dumpf_ab, riser_ab), dumpf mit Rauschen vor dem nächsten Drop. Drop wie im Meme-Schnitt: Musik und
-# Rauschen enden auf „high“, das Wort steht frei, Drop und Schlag setzen am Wortende ein. (Lag der Drop auf dem Wort,
-# brummten Bass und Schlag nach dem „ai“ weiter, und Whisper hörte im fertigen Video „heil“.)
+# Folge 5: keine Musik. Schlag am Ende jedes „high“: nur Crash und Snap bei den Geräuschen.
 HIGHS = [e["high"] for e in REFR]
 HIGH_ENDE = [high_ende(e) for e in REFR]
-STARTS = [e["t"] for e in REFR]
-T_SING = W("p11", 6) - 0.04           # „Und singst …“: Plattenkratzer, Beat aus, er singt (Kazoo)
-T_AUF = S("p12") - 0.02               # Mama macht auf: Gesang bricht ab, peinliche Stille
-T_TRAUER = S("p13") - 0.02            # „Kein Baum.“: traurige Fläche
-T_STILL = E("p14") + 0.05             # Stille vor „Schatz… Heiligabend ist in zwei Wochen.“
-T_WOMP = E("m01") + 0.08              # danach: Womp
-T_WACH = W("p15", 6) - 0.02           # „Du wachst auf“: Handy brummt
-T_DATUM = W("p15", 10) - 0.02         # „siebenundzwanzigsten“: Schlag, Beat wieder da
-# (a, b, dumpf_ab, riser_ab, Ausblendung in s)
-segmente = [(HIGH_ENDE[0], HIGHS[1], STARTS[1], STARTS[1], 0.06),
-            (HIGH_ENDE[1], T_SING, None, None, 0.03),
-            (T_DATUM, HIGHS[2], STARTS[2], STARTS[2], 0.06),
-            (HIGH_ENDE[2], D + 0.5, None, None, 0.5)]
-PEGEL_MUSIK = -22.0          # dBFS (RMS) des Beats ohne Absenkung, Stimme liegt bei −17,5 (Vorbild: Musik 3–7 dB darunter)
-for k_, (a, b, dumpf_ab, riser_ab, aus) in enumerate(segmente):
-    if b - a < 0.1:
-        continue
-    y = beat(b - a + 0.02, ab_takt=k_ * 2)
-    y = y * 10 ** ((PEGEL_MUSIK - rms_db(y)) / 20)
-    if dumpf_ab is not None:     # Tiefpass und leiser ab dumpf_ab
-        i0 = int((dumpf_ab - a) * SR)
-        lp = bp(y, None, 450, order=2) * 0.55
-        mix_k = np.clip((np.arange(len(y)) - i0) / (0.12 * SR), 0, 1)[:, None]
-        y = y * (1 - mix_k) + lp * mix_k
-    if riser_ab is not None:     # Rauschen steigt bis zum Drop
-        put(mus, norm(riser(max(0.3, b - riser_ab), 1.0), -20), riser_ab, 1.0, 0.0)
-    fo = int(aus * SR)
-    y[-fo:] *= np.linspace(1, 0, fo)[:, None]
-    i = int(a * SR)
-    j = min(n, i + len(y))
-    mus[i:j] += y[:j - i]
-# Schlag am Ende jedes „high“: Crash und Snap liegen bei den Geräuschen (auch in der Fassung ohne Musik), der
-# Tiefbass-Boom gehört zum Drop und liegt bei der Musik. (Ohne Musik machte der Boom direkt nach dem Wort aus „high“
-# im fertigen Video „heil“; leiser oder weich eingeblendet half nicht.) Dazu ein Schlag auf das Datum (27. Dezember).
 for he in HIGH_ENDE:
     tief, hoch = impact_teile()
-    s = 10 ** (-6.5 / 20) / (np.abs(tief + hoch).max() + 1e-9)
-    put(mus, tief * s, he - 0.01, 1.0, 0.0)
-    put(fx, hoch * s, he - 0.01, 1.0, 0.0)
-put(fx, norm(impact(0.8), -9), T_DATUM, 1.0, 0.0)
-# vor dem ersten „high“: leises Rauschen steigt an
-put(mus, norm(riser(max(0.4, HIGHS[0] - 0.1), 1.0), -24), 0.1, 1.0, 0.0)
-
-# Musik unter der Stimme leicht absenken (3 dB, schnell)
-_v = np.convolve((voice ** 2).mean(1), np.ones(int(0.05 * SR)) / (0.05 * SR), mode="same")
-_akt = (10 * np.log10(_v + 1e-10) > -40).astype(float)
-_g = np.copy(_akt)
-_a, _r = np.exp(-1 / (0.02 * SR)), np.exp(-1 / (0.25 * SR))
-_cur = 0.0
-_blk = 64
-for i in range(0, n, _blk):        # blockweise Hüllkurve (schnell genug)
-    tgt = _akt[i]
-    c = _a if tgt > _cur else _r
-    _cur = tgt + (_cur - tgt) * c ** _blk
-    _g[i:i + _blk] = _cur
-mus *= (10 ** (-3.0 * _g / 20))[:, None]
+    s_ = 10 ** (-6.5 / 20) / (np.abs(tief + hoch).max() + 1e-9)
+    put(fx, hoch * s_, he - 0.01, 1.0, 0.0)
 
 
 # ---------------------------------------------------------------- Geräusche (synthetisch)
@@ -1026,6 +973,109 @@ def vibrieren(dur=0.38):
     return y * np.minimum(1, k / 0.01) * np.minimum(1, (dur - k) / 0.02)
 
 
+# ---------------------------------------------------------------- Geräusche Folge 5
+def rascheln(dur, rate=10.0):
+    """Zweige rascheln: kurze Rauschstöße (Nadeln), dichter je höher rate."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    env = np.zeros(m)
+    tt = 0.0
+    while tt < dur:
+        i = int(tt * SR)
+        L = int(rs.uniform(0.03, 0.09) * SR)
+        e = np.exp(-np.arange(L) / SR * rs.uniform(25, 60)) * rs.uniform(0.4, 1.0)
+        j = min(m, i + L)
+        env[i:j] += e[:j - i]
+        tt += rs.exponential(1 / rate)
+    y = bp(rs.randn(m), 1800, 9000) * env + bp(rs.randn(m), 500, 1800) * env * 0.4
+    return y * np.minimum(1, k / 0.04) * np.minimum(1, (dur - k) / 0.08)
+
+
+def schleifen(dur):
+    """Der Riese schleift über den Gehweg: Reiben und Kratzen der Zweige, im Schritt-Rhythmus ungleichmäßig."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    lfo = 0.55 + 0.45 * np.abs(np.sin(np.pi * 1.25 * k + rs.rand() * 3))
+    y = (bp(rs.randn(m), 250, 1200) * 0.8 + bp(rs.randn(m), 2000, 7000) * 0.35) * lfo + rascheln(dur, 6.0) * 0.6
+    return y * np.minimum(1, k / 0.15) * np.minimum(1, (dur - k) / 0.15)
+
+
+def klatsch():
+    """Hand knallt den Schein auf den Klapptisch."""
+    m = int(0.25 * SR)
+    k = np.arange(m) / SR
+    return (bp(rs.randn(m), 600, 5000) * np.exp(-k * 45) * 1.2 + np.sin(2 * np.pi * 110 * k) * np.exp(-k * 25) * 0.8
+            + bp(rs.randn(m), 150, 600) * np.exp(-k * 30) * 0.6)
+
+
+def bellen():
+    """Ein Dackel-Beller: kurz, rau, Tonhöhe fällt."""
+    m = int(0.16 * SR)
+    k = np.arange(m) / SR
+    ph = np.cumsum(720 - 260 * k / 0.16) / SR
+    y = sum(np.sin(2 * np.pi * h * ph) / h ** 0.7 for h in range(1, 9))
+    y = bp(np.tanh(y * 1.5) + bp(rs.randn(m), 1000, 4000) * 0.35, 350, 4200)
+    return y * np.minimum(1, k / 0.008) * np.exp(-k * 9) * np.minimum(1, (0.16 - k) / 0.03)
+
+
+def klopf():
+    """Knöchel klopft auf Holz: dumpf und kurz."""
+    m = int(0.18 * SR)
+    k = np.arange(m) / SR
+    y = (np.sin(2 * np.pi * 190 * k) * np.exp(-k * 38) + 0.6 * np.sin(2 * np.pi * 430 * k) * np.exp(-k * 55)
+         + 0.3 * np.sin(2 * np.pi * 870 * k) * np.exp(-k * 80))
+    y[:int(0.004 * SR)] += bp(rs.randn(int(0.004 * SR)), 1500, 6000)
+    return y
+
+
+def rumms():
+    """Der Riese knallt gegen die Türzarge."""
+    m = int(0.5 * SR)
+    k = np.arange(m) / SR
+    return (np.sin(2 * np.pi * np.cumsum(95 - 40 * k) / SR) * np.exp(-k * 9)
+            + bp(rs.randn(m), 200, 2500) * np.exp(-k * 30) * 0.8)
+
+
+def zensur(dur=0.32):
+    """Piep über dem Fluch."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    return np.sin(2 * np.pi * 1000 * k) * np.minimum(1, k / 0.005) * np.minimum(1, (dur - k) / 0.005)
+
+
+def grummeln(dur=0.9):
+    """Gedämpftes Fluchen aus dem Baum: Kassierer-Stimme rückwärts und dumpf (keine Wörter erkennbar)."""
+    w, sr = sf.read(os.path.join(HERE, "tts_cache", "trim", "k01.wav"), dtype="float64")
+    w = w.mean(1) if w.ndim > 1 else w
+    w = resample_poly(w, SR, sr)[::-1]
+    i0 = int(len(w) * 0.2)
+    w = w[i0:i0 + int(dur * SR)]
+    k = np.arange(len(w)) / SR
+    w = bp(w, 150, 900, order=2) * (1 + 0.3 * np.sin(2 * np.pi * 7 * k))
+    return w * np.minimum(1, k / 0.03) * np.minimum(1, (len(w) / SR - k) / 0.08)
+
+
+def gluck():
+    """Zwei Schlucke aus der Dose."""
+    out = np.zeros(int(0.45 * SR))
+    for j, f0 in enumerate((210.0, 180.0)):
+        m = int(0.12 * SR)
+        k = np.arange(m) / SR
+        i = int(j * 0.22 * SR)
+        out[i:i + m] += np.sin(2 * np.pi * np.cumsum(f0 - 70 * k / 0.12) / SR) * np.sin(np.pi * k / 0.12)
+    return out
+
+
+def kazoo_tannenbaum(dur, achtel=0.15):
+    """Er singt „O Tannenbaum“ (Volksweise, gemeinfrei) – schief und laut. Bricht nach dur ab."""
+    noten = [(62, 1), (67, 1.5), (67, 0.5), (67, 2), (69, 2), (71, 1.5), (71, 0.5), (71, 3),
+             (71, 1), (69, 1), (71, 1), (72, 2), (66, 2), (69, 2), (67, 2)]
+    y = ton_folge(noten, achtel, _kazoo)[:int(dur * SR)]
+    fo = int(0.06 * SR)
+    y[-fo:] *= np.linspace(1, 0, fo)
+    return y
+
+
 # ---------------------------------------------------------------- Atmosphären je Set
 for s in SHOTS:
     a, b = s["t0"], min(s["t1"], D + 0.5)
@@ -1043,6 +1093,8 @@ for s in SHOTS:
         put(amb, norm(kuehlschrank(L), -37), a, 1.0, 0.15)                    # Kühlregal im Kiosk
 
 # ---------------------------------------------------------------- Ereignisse
+KLOPF_T = [W("p13", 2) - 0.02, W("p13", 2) + 0.26, WE("p13", 8) + 0.03, WE("p13", 8) + 0.31]
+
 def schritte(t0, t1, abstand, db):
     tt, k_ = t0, 0
     while tt < t1:
@@ -1051,97 +1103,110 @@ def schritte(t0, t1, abstand, db):
         k_ += 1
 
 
-# p01: Uhr bei „216 STUNDEN“, Taschenrechner bei „nachgerechnet“, Erfolgs-Pling bei „HEUTE: 24.12.“
-t_uhr = SCHILD[("p01", "216 STUNDEN")]
+# p01: Uhr bei „240 STUNDEN“, trauriger Ton bei „0 BÄUME“
+t_uhr = SCHILD[("p01", "240 STUNDEN")]
 for d in (0.0, 0.33):
     put(fx, norm(tick(), -25), t_uhr + d, 1.0, 0.2)
-tt = W("p01", 9) + 0.12
-for k_ in range(6):
-    put(fx, norm(blip(1700 + 160 * (k_ % 3), 0.045), -29), tt, 1.0, -0.1)
-    tt += 0.12
-t_ht = SCHILD[("p01", "HEUTE: 24.12.")]
-put(fx, norm(pling(1568.0), -22), t_ht, 1.0, 0.0)
-put(fx, norm(pling(2093.0), -22), t_ht + 0.12, 1.0, 0.0)
-# p02: Panik (Hände an den Kopf), „Nicht mal für Oma“: Flöte runter
-put(fx, norm(impact(0.4), -17), W("p02", 6) - 0.02, 1.0, 0.0)
-put(fx, norm(floete_runter(0.5), -22), W("p02", 7) + 0.02, 1.0, 0.0)
-# p03: Fanfare und Schellen (Mission), FLUPP (Mütze), Boing (Geweih), Lichterkette an, Haken bei „mit Hose“
-put(fx, norm(fanfare(), -20), S("p03") + 0.03, 1.0, 0.0)
-put(fx, norm(schellen(1.3), -26), S("p03") + 0.05, 1.0, 0.2)
+put(fx, norm(floete_runter(0.5), -22), SCHILD[("p01", "0 BÄUME")] + 0.02, 1.0, 0.0)
+# p02: Glitzer am Kaktus-Lametta, Tippen (Suche), Pling auf „größte“
+put(fx, norm(glitzer(0.8), -27), W("p02", 5) - 0.05, 1.0, 0.1)
+a, b = shot("02b_suche")
+put(fx, norm(tasten(0.6, 11.0), -27), a + 0.02, 1.0, -0.1)
+put(fx, norm(pling(1568.0), -23), W("p02", 9), 1.0, 0.0)
+# p03: FLUPP (Mütze), Boing (Geweih), Lichterkette an, zweimal runtergucken, Ching bei „kontrolliert“
 put(fx, norm(flupp(), -16), SCHILD[("p03", "FLUPP")] - 0.2, 1.0, 0.0)
-put(fx, norm(boing(0.45), -19), W("p03", 3) - 0.02, 1.0, 0.1)
-put(fx, norm(powerup(), -21), W("p03", 4) - 0.02, 1.0, 0.0)
-put(fx, norm(glitzer(1.0), -25), W("p03", 4) + 0.1, 1.0, 0.0)
-put(fx, norm(ching(), -21), SCHILD[("p03", "MIT HOSE")], 1.0, 0.2)
-# p04: Badelatschen aus der Tür, bei „Fehlanzeige“ Vogelgezwitscher (alle entspannt)
-a, b = shot("04a_draussen")
-schritte(a + 0.05, a + 0.95, 0.31, -27)
-a, b = shot("04b_entspannt")
-put(amb, norm(voegel(b - a + 0.6), -29), a, 1.0, 0.3)
-# p06: Ladenklingel, Glitzer („alles, was blinkt“), der Elch singt, Ching (Duftbaum)
-put(fx, norm(hall(glocke(), "kiosk", 0.12), -18), SCHILD[("p06", "KLING!")] - 0.02, 1.0, 0.1)
-put(fx, norm(glitzer(1.0), -24), W("p06", 6) - 0.05, 1.0, -0.2)
-put(fx, norm(hall(elch_lied(1.35), "kiosk", 0.08), -22), shot("06b_elch")[0] + 0.06, 1.0, 0.2)
-put(fx, norm(ching(), -22), W("p06", 12), 1.0, 0.2)
-# p07: Stich („erkennt dich sofort“), Blick runter auf die Hose, erleichtert wieder hoch
-put(fx, norm(blech(0.9, 55.0), -18), W("p07", 2) - 0.02, 1.0, 0.0)
-put(fx, norm(floete_runter(0.4), -21), W("p07", 6) - 0.05, 1.0, 0.0)
-put(fx, norm(floete_hoch(0.45), -22), W("p07", 11) + 0.3, 1.0, 0.0)
-put(fx, norm(atem(0.35), -26), W("p07", 11) + 0.75, 1.0, 0.0)
-# k01: Kalender hoch
-put(fx, norm(glitzer(0.8), -25), S("k01") - 0.02, 1.0, 0.1)
-# p09: Türchen knarzt auf, Pling bei „TÜRCHEN 9“
-put(fx, norm(knarz(0.35), -26), W("p09", 5) - 0.1, 1.0, 0.0)
-put(fx, norm(pling(1318.5), -23), SCHILD[("p09", "TÜRCHEN 9")], 1.0, 0.0)
-# p10: Schokolade (Ching), „Aus Mitleid“ (Aaah)
-put(fx, norm(ching(), -22), W("p10", 4), 1.0, -0.1)
-put(fx, norm(chor(1.0), -27), W("p10", 5) - 0.05, 1.0, 0.0)
-# p11: Sprint in Badelatschen, DING DONG, Plattenkratzer, „Stille Nacht“ schief bis Mama aufmacht
-a, b = shot("12a_sprint")
-schritte(a + 0.03, b, 0.17, -25)
-put(fx, norm(dingdong(), -17), SCHILD[("p11", "DING DONG")] + 0.05, 1.0, 0.1)
-put(fx, norm(kratzer(), -14), T_SING, 1.0, 0.0)
-put(fx, norm(kazoo_stille_nacht(T_AUF - T_SING - 0.1), -19), T_SING + 0.1, 1.0, 0.0)
-# p12: Tür geht auf (Knarzen), peinliche Stille (Grillen), Gurken: zwei Plopps
-put(fx, norm(knarz(0.7), -20), T_AUF + 0.06, 1.0, 0.1)
-put(amb, norm(grillen(T_TRAUER - T_AUF - 0.3), -29), T_AUF + 0.3, 1.0, 0.0)
-for d_, f_ in ((0.0, 760.0), (0.14, 640.0)):
-    put(fx, norm(plopp(f_), -21), W("p12", 6) + d_, 1.0, -0.15 if d_ else 0.15)
-# p13/p14: traurige Fläche (a-Moll, F, C, G) bis zum Arm, dann Chor; Chips knistern; „Oh nein.“ Stich
-akk = [(220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (261.6, 329.6, 392.0), (196.0, 246.9, 293.7)]
-t_chor = W("p14", 6)
-st_ = (t_chor - T_TRAUER) / len(akk)
-for i_, fs in enumerate(akk):
-    pd = pad(fs, st_ + 0.45)
-    put(mus, pd / (np.abs(pd).max() + 1e-9) * 10 ** (-25 / 20), T_TRAUER + i_ * st_, 1.0, 0.0)
-put(fx, norm(knister(1.0), -20), SCHILD[("p13", "KNISTER")] - 0.05, 1.0, 0.25)
-put(fx, norm(blech(1.3, 41.2), -16), S("p14") - 0.02, 1.0, 0.0)
-cl = chor(T_STILL - t_chor + 0.1)
-cl[-int(0.08 * SR):] *= np.linspace(1, 0, int(0.08 * SR))
-put(mus, norm(cl, -23), t_chor, 1.0, 0.0)
-# m01 danach: Womp
-put(fx, norm(womp(), -18), T_WOMP, 1.0, 0.0)
-# p15: schlurfende Latschen, Schnarchen, Spieluhr, Handy brummt, „Verpennt.“ Stich
-a, b = shot("17a_heim")
-schritte(a + 0.1, b, 0.45, -28)
-put(fx, norm(schnarchen(1.25), -21), W("p15", 4) - 0.05, 1.0, 0.0)
-sp = spieluhr()[:int((T_WACH - W("p15", 3)) * SR)]
-sp[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))
-put(mus, norm(sp, -21), W("p15", 3) + 0.03, 1.0, 0.0)
-for d in (0.0, 0.55):
-    put(fx, norm(vibrieren(0.38), -19), T_WACH + 0.02 + d, 1.0, 0.1)
-put(fx, norm(blech(1.5, 41.2), -15), W("p15", 13) - 0.02, 1.0, 0.0)
-# Ende: der Elch in der Tüte singt nach dem letzten Drop
-put(fx, norm(elch_lied(), -21), HIGH_ENDE[2] + 0.12, 1.0, 0.25)
+put(fx, norm(boing(0.45), -19), W("p03", 1) - 0.02, 1.0, 0.1)
+put(fx, norm(powerup(), -21), W("p03", 2) - 0.02, 1.0, 0.0)
+put(fx, norm(glitzer(1.0), -25), W("p03", 2) + 0.1, 1.0, 0.0)
+for k_ in range(2):
+    put(fx, norm(wusch(0.2), -28), W("p03", 4) + 0.3 * k_, 1.0, 0.0)
+put(fx, norm(ching(), -21), W("p03", 4) + 0.7, 1.0, 0.2)
+# p04: Badelatschen zum Klapptisch, Blick runter auf die Hose, „Alles da.“
+a, b = shot("04a_verkauf")
+schritte(a + 0.05, a + 1.5, 0.31, -27)
+put(fx, norm(floete_runter(0.4), -22), W("p04", 10), 1.0, 0.0)
+put(fx, norm(ching(), -21), W("p04", 15), 1.0, 0.2)
+# p05: Zeigen (Flöte hoch), der Riese: Chor „Aaah“, nach „Meter“ Crash
+put(fx, norm(floete_hoch(0.5), -23), W("p05", 1), 1.0, 0.0)
+a, b = shot("05b_riese")
+put(fx, norm(chor(b - a + 0.2), -26), a + 0.05, 1.0, 0.0)
+_, hoch_ = impact_teile(0.8)
+put(fx, norm(hoch_, -13), WE("p05", 10), 1.0, 0.0)
+# k01: das Netz-Bündel raschelt
+put(fx, norm(rascheln(0.5, 12.0), -27), W("k01", 7), 1.0, 0.15)
+# p06: Uhr tickt beim Warten, der Riese raschelt (der Kassierer steckt drin), Schein knallt auf den Tisch,
+# der Baum kippt auf die Schulter
+a, b = shot("06a_warten")
+tt = SCHILD[("p06", "10 SEKUNDEN")]
+while tt < b - 0.1:
+    put(fx, norm(tick(), -26), tt, 1.0, 0.2)
+    tt += 0.5
+put(fx, norm(rascheln(b - a, 7.0), -30), a + 0.2, 1.0, 0.3)
+put(fx, norm(klatsch(), -15), WE("p06", 11) - 0.1, 1.0, 0.0)
+a, b = shot("06c_mitnehmen")
+put(fx, norm(wusch(0.45), -22), a + 0.05, 1.0, 0.2)
+put(fx, norm(rascheln(0.6, 14.0), -24), a + 0.45, 1.0, 0.25)
+# Schleifen und schwere Schritte, solange er zieht
+for sid, ab in (("06c_mitnehmen", 0.55), ("07a_schwer", 0.0), ("08a_oma", 0.0), ("08b_dackel", 0.0),
+                ("09a_kind", 0.0), ("10b_singen", 0.0)):
+    a, b = shot(sid)
+    if b - a - ab > 0.2:
+        put(fx, norm(schleifen(b - a - ab + 0.15), -29), a + ab, 1.0, 0.3)
+        schritte(a + ab + 0.05, b, 0.42, -29)
+# p07: Keuchen, ZISCH, Schluck
+put(fx, norm(atem(0.35), -25), W("p07", 3), 1.0, 0.0)
+put(fx, norm(zischen(0.7), -18), SCHILD[("p07", "ZISCH")] - 0.05, 1.0, 0.1)
+put(fx, norm(gluck(), -24), SCHILD[("p07", "ZISCH")] + 0.5, 1.0, 0.0)
+# p08: die Oma bekreuzigt sich (kurzes „Aaah“), der Dackel bellt (zwei auf „bellt“, zwei nach dem Satz)
+put(fx, norm(chor(0.9), -28), W("p08", 2), 1.0, -0.1)
+t_w = SCHILD[("p08", "WAU WAU")]
+for t_ in (t_w, t_w + 0.32, E("p08") + 0.05, E("p08") + 0.35):
+    put(fx, norm(bellen(), -20), t_, 1.0, 0.15)
+# p09: Kind lacht, die Krone raschelt, die Hand winkt
+put(fx, norm(kinderlachen(0.8), -27), S("p09") + 0.25, 1.0, -0.2)
+put(fx, norm(rascheln(0.9, 10.0), -24), W("p09", 5) - 0.05, 1.0, 0.2)
+# k02: Hilfe aus dem Baum, die Zweige zappeln
+a, b = shot("10a_hilfe")
+put(fx, norm(rascheln(b - a + 0.2, 16.0), -22), a, 1.0, 0.2)
+# p10: er singt „O Tannenbaum“ schief und laut, bis kurz vor dem Refrain
+t_s, t_e = W("p10", 5) - 0.05, W("p10", 8) - 0.06
+put(fx, norm(kazoo_tannenbaum(t_e - t_s), -21), t_s, 1.0, 0.0)
+# p11: der Riese knallt gegen die Zarge, Drücken (Knarzen, Rumms), der Baum flucht (dumpf, Piep), Zweige zucken
+a, b = shot("11a_tuer")
+put(fx, norm(rumms(), -17), a + 0.05, 1.0, 0.0)
+put(fx, norm(rascheln(0.6, 15.0), -24), a + 0.08, 1.0, 0.1)
+put(fx, norm(knarz(0.9), -21), W("p11", 9) - 0.05, 1.0, 0.0)
+put(fx, norm(rumms(), -19), W("p11", 9) + 0.25, 1.0, 0.0)
+t_f = WE("p11", 12) + 0.04
+put(fx, norm(grummeln(0.9), -20), t_f, 1.0, 0.1)
+put(fx, norm(zensur(0.3), -22), t_f + 0.25, 1.0, 0.0)
+put(fx, norm(rascheln(1.2, 18.0), -21), shot("11b_flucht")[0], 1.0, 0.1)
+# p12: Spitze biegen (Knarzen, Rascheln), Schmücken: Dosen, Socken, Lametta
+put(fx, norm(knarz(1.0), -21), W("p12", 2) - 0.05, 1.0, -0.1)
+put(fx, norm(rascheln(0.8, 12.0), -25), W("p12", 2), 1.0, -0.1)
+for k_, (f_, d_) in enumerate(((720, 0.0), (610, 0.13))):
+    put(fx, norm(tonk(f_), -22), W("p12", 11) + d_, 1.0, 0.15 if k_ else -0.15)
+put(fx, norm(wusch(0.25), -26), W("p12", 12), 1.0, 0.0)
+put(fx, norm(glitzer(0.9), -24), W("p12", 13), 1.0, 0.1)
+# p13: „Perfekt.“ Ching, KLOPF KLOPF, dann dumpf im Baum
+put(fx, norm(ching(), -21), W("p13", 0) + 0.1, 1.0, 0.0)
+for t_ in KLOPF_T[:2]:
+    put(fx, norm(klopf(), -18), t_, 1.0, 0.25)
+for t_ in KLOPF_T[2:]:
+    put(fx, norm(hall(bp(klopf(), None, 1500), "nah", 0.1), -18), t_, 1.0, 0.1)
+# k03: er schiebt den Kopf aus den Zweigen
+put(fx, norm(rascheln(0.7, 14.0), -23), S("k03") - 0.3, 1.0, 0.1)
+# p14: Stich auf „Er hing den ganzen Weg in deinem Baum“, Kasse bei „+5 €“
+put(fx, norm(blech(1.3, 41.2), -17), S("p14") - 0.02, 1.0, 0.0)
+put(fx, norm(kasse(), -18), SCHILD[("p14", "+5 €")], 1.0, 0.15)
+
 
 # ---------------------------------------------------------------- Ausgabe
 fx_amb = fx + amb
-mix = voice + mus + fx_amb
 mix_om = voice + fx_amb
-for nm, x in (("mix", mix), ("mix_ohne_musik", mix_om), ("voice", voice)):
+for nm, x in (("mix_ohne_musik", mix_om), ("voice", voice)):
     pk = np.abs(x).max()
     y = x / pk * 10 ** (-1.0 / 20) if pk > 10 ** (-1.0 / 20) else x
     sf.write(os.path.join(BUILD, f"{nm}.wav"), y.astype(np.float32), SR)
 sprech = np.abs(voice).mean(1) > 1e-3
-print(f"Stimme {rms_db(voice[sprech]):6.1f} dB  Musik {rms_db(mus[mus.any(1)]):6.1f} dB  "
-      f"Geräusche {rms_db(fx_amb[fx_amb.any(1)]):6.1f} dB  Dauer {D:.2f} s")
+print(f"Stimme {rms_db(voice[sprech]):6.1f} dB  Geräusche {rms_db(fx_amb[fx_amb.any(1)]):6.1f} dB  Dauer {D:.2f} s")

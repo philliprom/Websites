@@ -1,4 +1,4 @@
-"""Schnitt SO HIGH · Folge 4 „Heiligabend“: Farbstimmung je Set (Zimmer Monitorlila, Straße klarer Wintertag, Kiosk
+"""Schnitt SO HIGH · Folge 5 „Der Baum“ (Vorlage Folge 4 „Heiligabend“): Farbstimmung je Set (Zimmer Monitorlila, Straße klarer Wintertag, Kiosk
 warm, Elternwohnung warm gedämpft), Leuchten von Monitoren, Kühlschränken und Kerzen, Wort-für-Wort-Untertitel in der
 Bildmitte (Schlüsselwörter gelb, kleine Wörter kleiner), Schilder und Geräuschwörter (Uhr „216 STUNDEN“, Haken-Schilder
 „HEUTE: 24.12.“ und „MIT HOSE“, rotes „27.12.“ mit weißem Schlag), Refrain-Effekt (Ranzoom, wackelndes HIGH, Funkeln),
@@ -53,16 +53,14 @@ DUNKEL = (20, 16, 26)
 EIS = (214, 240, 255)
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"01c_rechnung": 430,      # Zettel mit der Rechnung frei
-              "04b_entspannt": 600,     # Totale: Wörter über den Köpfen, alle Figuren frei
-              "17c_aufwachen": 600}     # Handy mit Datum und verpassten Anrufen frei
+CAP_Y_SHOT = {"02b_suche": 1150}       # Folge 5: Suchergebnisse frei
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
 SCHILD_POS = {"216 STUNDEN": (0, 395), "HEUTE: 24.12.": (0, 420), "27.12.": (0, 385),
               "TÜRCHEN 9": (0, 330)}     # über dem Kopf des Kindes: Gesicht und Türchen 9 bleiben frei
-SCHILD_T = {"27.12.": WT("p15", 10) - 0.02}   # Schilder mit eigenem Einsatz: das Datum zusammen mit dem Schlag
-GER_FARBE = {"KLING!": (255, 214, 70), "DÜDELDÜ": (150, 236, 160), "DING DONG": (255, 214, 70),
-             "LA LA LAAA": (255, 255, 255), "KNISTER": (255, 150, 60)}
+SCHILD_T = {}   # Folge 5: alle Schilder zum Wort
+GER_FARBE = {"FLUPP": (255, 214, 70), "ZISCH": (150, 236, 160), "WAU WAU": (255, 150, 60),
+             "LA LA LAAA": (255, 255, 255), "#@!%!": (255, 90, 90), "KLOPF KLOPF": (255, 214, 70)}
 KLEIN = {"du", "so", "ist", "die", "der", "den", "am", "es", "er", "in", "im", "und", "da", "mit", "zu", "dir", "ein",
          "eine", "einen", "für", "das", "wie", "alle", "auf", "dein", "dich", "an", "was", "seit", "zum", "mal", "sind",
          "dann", "doch", "wenn", "sich"}
@@ -422,7 +420,7 @@ def frost(img, t):
 
 
 # ---------------------------------------------------------------- Blitze (Foto mit Blitz)
-BLITZE = [(WT("p15", 10) - 0.02, 0.7)]     # Folge 4: weißer Schlag auf „siebenundzwanzigsten“ (mit dem Impact im Ton)
+BLITZE = []     # Folge 5: keine Blitze
 
 
 def blitz(t):
@@ -689,7 +687,7 @@ def main():
                 print(f"{f}/{nf}", flush=True)
         enc.stdin.close()
         enc.wait()
-    varianten = [("so_high_folge4_tiktok.mp4", "mix.wav"), ("so_high_folge4_ohne_musik.mp4", "mix_ohne_musik.wav")]
+    varianten = [("so_high_folge5_ohne_musik.mp4", "mix_ohne_musik.wav")]   # Folge 5: nur ohne Musik (Sound kommt in TikTok)
     for name, mix in varianten:
         src = os.path.join(BUILD, mix)
         if not os.path.exists(src):

@@ -248,5 +248,5 @@ def beweglich():
         out += list(P.lichterkette("lichter", lichterkette_punkte(), 46, r=0.075))
     out.append(P.stiefel("stiefel", loc=SCHREIBTISCH_STIEFEL, rot=-25, voll=False))
     # Folge 5: der Riese im Zimmer (anfangs ausgeblendet: Skalierung 0)
-    out.append(P.zimmerbaum("zimmerbaum", loc=(ZBAUM[0], ZBAUM[1], 0.0)))
+    out += P.zimmerbaum("zimmerbaum", loc=(ZBAUM[0], ZBAUM[1], 0.0))   # Baum und Schmuck getrennt
     return out

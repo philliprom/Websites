@@ -1,0 +1,121 @@
+{
+ "p01": {
+  "take": "p01_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.982,
+  "tempo_kurz": 3.32,
+  "pause": 0.56
+ },
+ "p02": {
+  "take": "p02_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.98,
+  "tempo_kurz": 2.5,
+  "pause": 0.46
+ },
+ "p03": {
+  "take": "p03_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.98,
+  "tempo_kurz": 1.51,
+  "pause": 0.28
+ },
+ "p04": {
+  "take": "p04_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.979,
+  "tempo_kurz": 3.29,
+  "pause": 0.34
+ },
+ "p05": {
+  "take": "p05_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.985,
+  "tempo_kurz": 2.94,
+  "pause": 0.48
+ },
+ "k01": {
+  "take": "k01_kassierer_f3_2",
+  "wer": 0.0,
+  "pde": 0.996,
+  "tempo_kurz": 3.46,
+  "pause": 0.36
+ },
+ "p06": {
+  "take": "p06_erzaehler_11_1",
+  "wer": 0.059,
+  "pde": 0.975,
+  "tempo_kurz": 3.03,
+  "pause": 0.52
+ },
+ "p07": {
+  "take": "p07_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.975,
+  "tempo_kurz": 2.83,
+  "pause": 0.44
+ },
+ "p08": {
+  "take": "p08_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.985,
+  "tempo_kurz": 2.93,
+  "pause": 0.24
+ },
+ "p09": {
+  "take": "p09_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.986,
+  "tempo_kurz": 3.18,
+  "pause": 0.48
+ },
+ "k02": {
+  "take": "k02_kassierer_f3_2",
+  "wer": 0.0,
+  "pde": 0.613,
+  "tempo_kurz": 1.71,
+  "pause": 0.36
+ },
+ "p10": {
+  "take": "p10_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.971,
+  "tempo_kurz": 3.16,
+  "pause": 0.64
+ },
+ "p11": {
+  "take": "p11_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.971,
+  "tempo_kurz": 4.18,
+  "pause": 0.6
+ },
+ "p12": {
+  "take": "p12_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.985,
+  "tempo_kurz": 2.57,
+  "pause": 0.62
+ },
+ "p13": {
+  "take": "p13_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.987,
+  "tempo_kurz": 3.28,
+  "pause": 0.56
+ },
+ "k03": {
+  "take": "k03_kassierer_f3_1",
+  "wer": 0.0,
+  "pde": 0.994,
+  "tempo_kurz": 3.96,
+  "pause": 0.14
+ },
+ "p14": {
+  "take": "p14_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.955,
+  "tempo_kurz": 3.63,
+  "pause": 0.42
+ }
+}

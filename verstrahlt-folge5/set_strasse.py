@@ -332,7 +332,7 @@ def _bauen():
         laterne(f"s_laterne_{k}", x, y, sd)
     for k, (x, y, c) in enumerate(TONNEN):
         tonne(f"s_tonne_{k}", x, y, c)
-    for k, x in enumerate((-3.0, 1.6, 5.5)):
+    for k, x in enumerate((-3.0,)):   # Folge 5: Poller bei 1,6 und 5,5 standen im Bild
         T.cylinder(f"s_poller_{k}", 0.06, 0.9, T.mat("S_poller", "#2f3440"), loc=(x, -2.4, 0.45), line=0.005)
         T.cylinder(f"s_pollerschnee_{k}", 0.065, 0.05, schnee, loc=(x, -2.4, 0.92), line=0.003)
 
