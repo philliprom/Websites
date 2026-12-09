@@ -41,11 +41,20 @@ Schlafmangel und den Energydrinks.
 | Datei | Inhalt |
 |---|---|
 | `out/so_high_folge5_ohne_musik.mp4` | fertiges Video, Ton nur Stimmen und Geräusche (nicht im Repo) |
-| `out/titelbild.png` | Titelbild |
+| `out/titelbild.png` | Titelbild aus dem Refrain `10c` (rote Augen, Grinsen, Baum auf der Schulter) |
 | `out/beschreibung.txt` | Beschreibung mit „Markier jemanden“-Aufruf und Hashtags |
 | `out/kommentar.txt` | angepinnter Kommentar als Auswahlfrage |
 
-ERGEBNIS_ZAHLEN
+- 70,6 s, 1080×1920, 30 fps, H.264 und AAC. 36 Einstellungen, 2.117 Einzelbilder.
+- Lautheit −14,6 LUFS, Spitze −1,4 dBTP (wie Folge 3 und 4).
+- Nur eine Fassung, ohne Musik (der Sound kommt in TikTok dazu). Kazoo-„O Tannenbaum“ bleibt drin, es gehört zur
+  Handlung. Der Knall nach jedem Refrain bleibt als Geräusch.
+- Whisper-Endkontrolle (`aussprache_endmix.py`): 15 von 17 Zeilen exakt. Alle drei Refrains werden als „so fucking
+  high“ erkannt, alle drei Kassierer-Zeilen exakt. Die übrigen zwei unterscheiden sich nur in der Schreibweise:
+  - `p06`: „10 Sekunden“ und „50 Euro“ als Ziffern.
+  - `p11`: „Zuhause“ und „Der Baumflucht“ (klingt gleich wie „Der Baum flucht“).
+- Kontaktbogen alle 2 s geprüft: Untertitel und Schilder lassen Gesichter frei (eigene Höhe in 02b, 04b, 06a, 09c,
+  10b), alles im sicheren Bereich y 288–1248.
 
 ## Ablauf (Befehle aus diesem Ordner)
 
