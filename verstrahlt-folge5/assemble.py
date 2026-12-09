@@ -53,10 +53,12 @@ DUNKEL = (20, 16, 26)
 EIS = (214, 240, 255)
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"02b_suche": 1150}       # Folge 5: Suchergebnisse frei
+CAP_Y_SHOT = {"02b_suche": 520,         # Folge 5: über dem Monitor, alle Suchergebnisse frei
+              "04b_hosenblick": 1180,   # sein Gesicht (Blick runter auf die Hose) frei
+              "06a_warten": 1200}       # sein Kopf (klein, links) frei
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
-SCHILD_POS = {"216 STUNDEN": (0, 395), "HEUTE: 24.12.": (0, 420), "27.12.": (0, 385),
+SCHILD_POS = {"240 STUNDEN": (0, 520), "216 STUNDEN": (0, 395), "HEUTE: 24.12.": (0, 420), "27.12.": (0, 385),
               "TÜRCHEN 9": (0, 330)}     # über dem Kopf des Kindes: Gesicht und Türchen 9 bleiben frei
 SCHILD_T = {}   # Folge 5: alle Schilder zum Wort
 GER_FARBE = {"FLUPP": (255, 214, 70), "ZISCH": (150, 236, 160), "WAU WAU": (255, 150, 60),

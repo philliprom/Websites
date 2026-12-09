@@ -485,7 +485,7 @@ def s06c(c):
              ease="inout")
     c.schieb("riesenbaum", [(t_b, tuple(p_b)), (c.t1 + 0.6, tuple(p_e))], ease="inout")
     c.dreh("riesenbaum", 1, [(c.t0, 0.0), (t_a, 0.0), (t_b, KIPP)], ease="in")
-    c.skal("riesenbaum", [(c.t0, 1.0), (t_a, 1.0), (t_b, FLACH)])
+    c.skal("riesenbaum", [(c.t0, (1.0, 1.0, 1.0)), (t_a, (1.0, 1.0, 1.0)), (t_b, FLACH)])   # nur Tupel interpolieren
     c.pov.shake = 0.3
     c.pov.at(c.t0, (10.0, -8.6, 2.1), (11.4, -1.2, 2.5), 0.01, lens=16)
     c.pov.at(c.t0 + 0.05, (9.8, -8.4, 2.0), (11.0, -1.2, 2.2), max(0.8, c.t1 - c.t0))
