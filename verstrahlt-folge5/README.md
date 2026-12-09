@@ -63,7 +63,7 @@ EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py liste build build/test
 EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py <ids> build build/frames   # zwei Prozesse
 $S/vx/bin/python sound.py                                                 # build/mix_ohne_musik.wav
 python3 assemble.py build/frames                                          # out/so_high_folge5_ohne_musik.mp4
-python3 make_cover.py <bildnummer>                                        # out/titelbild.png
+HOCH=180 TEXT_Y=1135 python3 make_cover.py 1420                          # out/titelbild.png (Refrain-Augen)
 ```
 
 ## Dateien, die sich gegenüber Folge 4 geändert haben
