@@ -14,6 +14,7 @@ import math
 import os
 
 import props as P
+from mathutils import Vector
 import toon as T
 from nacht import Nacht
 
@@ -46,6 +47,13 @@ RIESE_H, RIESE_R = 8.0, 1.25
 NETZMASCHINE = (9.75, -1.95)  # Einnetz-Trichter (Auslauf nach +X, Richtung Riese)
 KASSE = (8.35, -1.5)         # Klapptisch mit Geldkassette (hier legt er die 50 € hin)
 KASSE_Z = 0.78
+MARKT = False                # Folge 6: Weihnachtsmarkt auf der Straße vor dem Kiosk statt Baumverkauf
+M = (8.0, -6.3)              # Mitte des Marktplatzes (Karussell)
+KAR_R = 1.4                  # Radius der Karussell-Plattform
+BUDEN = [("punsch", (8.0, -2.75), 0.0, "#2f6b46"), ("lebkuchen", (4.3, -7.9), 90.0, "#8a3b2a"),
+         ("waffeln", (11.7, -6.3), -90.0, "#2c4f8a"), ("kerzen", (8.0, -9.85), 180.0, "#6a2f6a")]
+TOPF = (8.55, -3.25)         # Kinderpunsch-Topf auf der Theke (Etikett zur Seite, +X)
+THEKE_Z = 1.06
 
 
 def fenster(name, x, y, z, w, h, front=-1, rahmen="#f4f2ec", licht=None):
@@ -217,6 +225,73 @@ def baumverkauf():
         o.rotation_euler[2] = math.radians(45 + 90 * k)
 
 
+def girlande_licht(name, punkte, n, r=0.05):
+    """Lichterkette mit warmweißen Birnen (fest im Set)."""
+    km = T.mat("Kabel", "#141418")
+    pts = [Vector(p) for p in punkte]
+    for k in range(len(pts) - 1):
+        P._stab(f"{name}_kabel_{k}", pts[k], pts[k + 1], 0.008, km)
+    laengen = [(pts[k + 1] - pts[k]).length for k in range(len(pts) - 1)]
+    total = sum(laengen)
+    bm = T.mat("L_birne_warm", "#ffd36a")
+    for i in range(n):
+        d = total * (i + 0.5) / n
+        k = 0
+        while k < len(laengen) - 1 and d > laengen[k]:
+            d -= laengen[k]
+            k += 1
+        q = pts[k].lerp(pts[k + 1], min(1.0, d / max(laengen[k], 1e-6))) + Vector((0, 0, -r * 0.9))
+        T.ellipsoid(f"{name}_birne_{i}", (r, r, r * 1.4), bm, loc=tuple(q), line=0.003, segs=10, rings=6)
+
+
+def durchhang(a, b, tief=0.35, n=8):
+    a, b = Vector(a), Vector(b)
+    return [tuple(a.lerp(b, k / n) + Vector((0, 0, -tief * math.sin(math.pi * k / n)))) for k in range(n + 1)]
+
+
+def markt():
+    """Folge 6: Weihnachtsmarkt mit vier Buden um ein Kinderkarussell, gepflastert über der Fahrbahn; Torbogen,
+    geschmückte Tanne, Lichterketten. Der Kinderpunsch-Topf steht auf der Punsch-Theke."""
+    T.box("s_pflaster", (12.4, 7.1, 0.12), T.mat("H_pflaster", "#c9c3b8"), loc=(8.0, -6.2, -0.06), line=0)
+    fm = T.mat("H_pflasterfuge", "#aaa398")
+    for k in range(13):
+        T.box(f"s_pflaster_fuge_x_{k}", (0.025, 7.1, 0.004), fm, loc=(1.8 + k * 1.03, -6.2, 0.001), line=0)
+    for k in range(7):
+        T.box(f"s_pflaster_fuge_y_{k}", (12.4, 0.025, 0.004), fm, loc=(8.0, -2.95 - k * 1.08, 0.001), line=0)
+    for nm, (x, y), rot, dach in BUDEN:
+        P.bude(f"s_bude_{nm}", loc=(x, y, 0.0), rot=rot, schild=os.path.join(A, f"bude_{nm}.png"), dach=dach)
+    # Punschstand: Topf, Becherstapel, Preistafel
+    # (der Kinderpunsch-Topf ist beweglich: er wird in 13a gedreht)
+    for k in range(4):
+        P.tasse(f"s_becher_{k}", loc=(7.35 + 0.14 * k, -3.35, THEKE_Z), s=0.75)
+    T.plane("s_preistafel", (0.5, 0.45), T.mat("S_preistafel", "#ffffff", tex=os.path.join(A, "preistafel.png")),
+            loc=(6.62, -3.58, 1.55))
+    # Torbogen am Eingang (Blick vom Haus nach +X)
+    holz = T.mat("S_latte", "#a87a4c")
+    for k, y in enumerate((-3.1, -9.4)):
+        T.box(f"s_bogen_pfosten_{k}", (0.18, 0.18, 3.6), holz, loc=(2.2, y, 1.8), line=0.006)
+    T.box("s_bogen_balken", (0.2, 6.6, 0.22), holz, loc=(2.2, -6.25, 3.5), line=0.006)
+    T.plane("s_bogen_schild", (4.2, 0.78), T.mat("S_bogen", "#ffffff", tex=os.path.join(A, "markt_bogen.png")),
+            loc=(2.08, -6.25, 3.05), rot=(90, 0, -90))
+    # geschmückte Tanne an der Ecke (Kinderchor steht davor)
+    P.tanne_klein("s_markttanne", loc=(12.9, -9.7, 0.0), h=3.4, r=1.05)
+    farben = ("#d8343f", "#f0c64a", "#4f7fd9", "#f6f2ea")
+    for k in range(18):
+        a = k * 2.4
+        z = 0.7 + 2.2 * (k / 18)
+        rr = 0.95 * (1 - (z - 0.35) / 3.05) + 0.08
+        T.ellipsoid(f"s_markttanne_kugel_{k}", (0.085, 0.085, 0.085), T.mat(f"Kugel_{k % 4}", farben[k % 4]),
+                    loc=(12.9 + rr * math.cos(a), -9.7 + rr * math.sin(a), z), line=0.003, segs=12, rings=6)
+    T.ellipsoid("s_markttanne_stern", (0.16, 0.06, 0.16), T.mat("Kar_gold", "#f0c64a"), loc=(12.9, -9.7, 3.55),
+                line=0.004)
+    # Lichterketten rund um den Platz (an den Dachecken der Buden)
+    ecken = [(6.7, -3.7, 2.95), (5.2, -4.9, 2.95), (5.2, -7.7, 2.95), (6.7, -8.9, 2.95), (9.3, -8.9, 2.95),
+             (10.8, -7.7, 2.95), (10.8, -4.9, 2.95), (9.3, -3.7, 2.95)]
+    for k in range(len(ecken)):
+        a, b = ecken[k], ecken[(k + 1) % len(ecken)]
+        girlande_licht(f"s_marktlicht_{k}", durchhang(a, b, 0.3 if k % 2 == 0 else 0.18), 9 if k % 2 == 0 else 5)
+
+
 def bauen():
     if TAG:
         _bauen()
@@ -316,7 +391,10 @@ def _bauen():
         fenster(f"s_rechts_f2_{k}", fx, 0.0, 7.4 * 0.68, 1.1, 1.3, licht="#ffd98a" if k == 1 else None)
         fenster(f"s_rechts_f1_{k}", fx, 0.0, 1.75, 1.1, 1.3)
     dach("s_rechts", 11.05, 19.0, 0.0, 8.0, 7.4)
-    baumverkauf()
+    if MARKT:
+        markt()
+    else:
+        baumverkauf()
     # gegenüber: fünf Häuser mit Türen; vor dreien steht schon ein Stiefel
     for k, (xa, xb, hh2, col, _d) in enumerate(GEGEN):
         haus_gegenueber(k, xa, xb, hh2, col)
@@ -372,6 +450,11 @@ def beweglich():
         out.append(P.stiefel("stiefel", loc=(MATTE[0] + 0.05, MATTE[1] + 0.05, 0.02), rot=-8))
         return out
     out.append(P.dackel("dackel", loc=(3.6, -1.75, 0.0), rot=200))
+    if MARKT:   # Folge 6: das Karussell dreht sich (Drehteil mit Autos und Elch)
+        out.append(P.karussell("karussell", loc=(M[0], M[1], 0.0), r=KAR_R))
+        out.append(P.punschtopf("s_topf", loc=(TOPF[0], TOPF[1], THEKE_Z), etikett=os.path.join(A, "topf_kinder.png"),
+                                rot=90.0))
+        return out
     # Folge 5: der Riese (Drehpunkt am Stammfuß), der Arm, der aus der Krone winkt, der Fünfziger auf dem Tisch
     out.append(P.riesenbaum("riesenbaum", loc=(RIESE[0], RIESE[1], 0.0), hoehe=RIESE_H, r=RIESE_R,
                             preis=os.path.join(A, "preis_riese.png")))

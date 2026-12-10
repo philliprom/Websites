@@ -154,7 +154,7 @@ def bauen():
         piv = T.empty(f"z_monitor_{k}", (x, y, 1.13))
         piv.rotation_euler[2] = math.radians(rz)
         T.box(f"z_monitor_{k}_rahmen", (0.64, 0.035, 0.40), gehaeuse, parent=piv, line=0.006, bevel=0.006)
-        tex = os.path.join(A, "bildschirm_stream.png" if k == 1 else "bildschirm_suche.png")   # Folge 5: Baumsuche
+        tex = os.path.join(A, "bildschirm_stream.png" if k == 1 else "bildschirm_markt.png")   # Folge 6: Marktsuche
         T.plane(f"z_monitor_{k}_bild", (0.6, 0.355), T.mat(f"Z_bild_{k}", "#7fd8ff", tex=tex), loc=(0, -0.019, 0),
                 parent=piv)
         T.box(f"z_monitor_{k}_fuss", (0.06, 0.05, 0.26), gehaeuse, loc=(0, 0.04, -0.27), parent=piv, line=0.005)
@@ -205,7 +205,7 @@ def bauen():
     o.rotation_euler[2] = math.radians(18)
     # Folge 5: Wandkalender DEZEMBER (1–9 durchgestrichen), Kaktus mit Lametta auf dem Tisch
     P.kaktus("z_kaktus", loc=KAKTUS, s=1.25)
-    T.plane("z_kalender", (0.30, 0.37), T.mat("Z_kalender", "#ffffff", tex=os.path.join(A, "kalender5.png")),
+    T.plane("z_kalender", (0.30, 0.37), T.mat("Z_kalender", "#ffffff", tex=os.path.join(A, "kalender6.png")),
             loc=(-1.05, D / 2 - 0.004, 1.5))
     T.plane("z_poster_1", (0.46, 0.64), T.mat("Z_poster_1", "#ffffff", tex=os.path.join(A, "poster_lvl.png")),
             loc=(1.2, D / 2 - 0.004, 1.55))

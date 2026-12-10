@@ -1,6 +1,6 @@
 """Baut die Grund-Szenen von SO HIGH einmal und speichert sie als .blend (schnelles Laden je Einstellung).
 
-  EGL_PLATFORM=surfaceless bl/bin/python build_base.py zimmer|strasse|kiosk <ausgabe.blend>
+  EGL_PLATFORM=surfaceless bl/bin/python build_base.py zimmer|strasse|markt|kiosk <ausgabe.blend>
 
 Unbewegtes wird zu einer Mesh verschmolzen (Flächen mit Textur bleiben einzeln), Bewegliches je Drehpunkt eine Mesh,
 Figuren je Gelenk. Daneben <ausgabe>.json mit den Namen der Gelenke je Figur.
@@ -53,6 +53,12 @@ def main():
         import set_strasse as S
         figs = [("Gamer", "gamer4", "stehen"), ("Kassierer", "kassierer4", "stehen"), ("Oma", "oma4", "stehen"),
                 ("Kind1", "kind1r", "stehen"), ("Kind2", "kind2r", "stehen")]
+    elif which == "markt":   # Folge 6: Weihnachtsmarkt (Straßen-Set mit Buden und Karussell)
+        import set_strasse as S
+        S.MARKT = True
+        figs = [("Gamer", "gamer4", "stehen"), ("Gamerk_s", "gamer4", "sitzen"), ("Kassierer", "kassierer4", "stehen"),
+                ("Oma", "oma4", "stehen"), ("Kind1", "kind1", "stehen"), ("Kind2", "kind2", "stehen"),
+                ("Kind3", "kind3", "stehen"), ("Kind4", "kind4", "stehen")]
     elif which == "kiosk":
         import set_kiosk as S
         figs = [("Gamer", "gamer4", "stehen"), ("Kassierer", "kassierer4", "stehen")]

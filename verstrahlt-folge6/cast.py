@@ -116,7 +116,8 @@ def baue(name, which, pose="stehen", loc=(0, 0, 0), rot=0.0, detail=True, line=0
             "kassierer3": KASSIERER3, "oma3": OMA3, "kind1": KIND1, "kind2": KIND2, "mutter": MUTTER, "typ": TYP,
             "polizist": POLIZIST, "polizistin": POLIZISTIN, "gamer4": GAMER4, "gamer4_s": GAMER4_S, "mama": MAMA,
             "papa": PAPA, "kind1r": KIND1R, "kind2r": KIND2R, "kassierer4": KASSIERER3, "oma4": OMA3,
-            "muellmann4": MUELLMANN3, "typ4": TYP4, "joggerin4": JOGGERIN4}.get(which)
+            "muellmann4": MUELLMANN3, "typ4": TYP4, "joggerin4": JOGGERIN4, "kind3": KIND3,
+            "kind4": KIND4}.get(which)
     if spec is None:
         spec = kid_spec(int(which.replace("kid", "")))
     return figur(name, spec, pose=pose, loc=loc, rot=rot, detail=detail, line=line)
@@ -197,3 +198,10 @@ KIND1R = dict(KIND1, ranzen="#3a7bd5")
 KIND2R = dict(KIND2, ranzen="#f0a020")
 TYP4 = dict(TYP)
 JOGGERIN4 = dict(JOGGERIN, laecheln=False, gesicht=True)
+
+
+# SO HIGH Folge 6: zwei weitere Kinder für Kinderchor und Karussell-Schlange (Größe wie Kind 1 und 2)
+KIND3 = dict(KIND1, skin="#8d5a3b", hair="#151212", hair_style="kurz", top="#4f7fd9", lashes=False, brow="#151212",
+             band=None, pants="#2d3443", shoes="#f0c64a")
+KIND4 = dict(KIND2, skin="#f6d9c4", hair="#d4a55a", hair_style="lang", top="#f0c64a", kritzel=False, lashes=True,
+             brow="#a8772f", band="#e07ab5", shoes="#4f7fd9", sole="#ffffff")

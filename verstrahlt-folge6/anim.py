@@ -155,6 +155,7 @@ class Actor:
         self.extra = []           # (fn) beliebige Zusatzfunktionen fn(self, t)
         self.base_pos = None
         self.follow = None        # fn(t) -> Vector: Versatz (z. B. fahrendes Auto)
+        self.drehen = None        # Folge 6: fn(t) -> Grad, zusätzliche Drehung um Z (Karussell)
         self.base_rot = 0.0
         self.blink_off = False
         self.mouth_closed = 0.3
@@ -242,6 +243,8 @@ class Actor:
                     walking = min(smooth(t0, t0 + 0.2, t), 1 - smooth(t1 - 0.2, t1, t))
         if self.follow is not None:
             pos = pos + self.follow(t)
+        if self.drehen is not None:
+            rot = rot + self.drehen(t)
         o["root"].location = pos
         kx, ky = self._blend_list(self.kipps, t, lambda e: e[1],
                                   lambda a, b, w: (a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w))

@@ -1,4 +1,4 @@
-"""Zeitleiste für SO HIGH · Folge 4 „Heiligabend“: Abschnitte hintereinander, kurze Pausen (Erzähler am Stück wie im Vorbild),
+"""Zeitleiste für SO HIGH · Folge 6 „Weihnachtsmarkt“: Abschnitte hintereinander, kurze Pausen (Erzähler am Stück wie im Vorbild),
 Wortzeiten per Whisper (für die Wort-für-Wort-Untertitel und Schnitte auf Wörter), Ereignisse (Refrain, Schilder).
 
   QA_WHISPER=<whisper-medium> vx/bin/python timeline.py        -> timeline.json, tts_cache/trim/<id>.wav
@@ -19,14 +19,12 @@ CACHE = os.path.join(HERE, "tts_cache")
 TRIM = os.path.join(CACHE, "trim")
 PROV = os.environ.get("PROV") == "1"
 START = 0.05
-GAP = {"p04": 0.15, "k01": 0.35, "p06": 0.15, "k02": 0.25, "p10": 0.1, "p11": 0.12, "p12": 0.75, "k03": 0.45,
-       "p14": 0.15}
-# (Pause VOR dem Abschnitt: Kassierer-Frage, vor Mamas Pointe „Schatz… Heiligabend ist in zwei Wochen.“ Stille,
-#  danach kurz wirken lassen)
+GAP = {"p04": 0.15, "k01": 0.35, "p06": 0.2, "k02": 0.45, "p12": 0.3}
+# (Pause VOR dem Abschnitt: Kassierer, vor der Pointe „Und Junge… das war Kinderpunsch.“ Stille, danach kurz wirken lassen)
 GAP_STD = 0.07
 MAX_PAUSE = {"erzaehler": 0.13}    # Pausen im Abschnitt kappen (flüssig wie im Vorbild)
 MAX_PAUSE_STD = 0.3
-MAX_PAUSE_ID = {"p06": 0.18, "p09": 0.22, "p13": 0.3, "p14": 0.2}   # Folge 5: kurze Satzanfänge nicht verschlucken
+MAX_PAUSE_ID = {"p03": 0.25, "p07": 0.2, "p09": 0.22, "p12": 0.25}   # kurze Sätze nicht verschlucken
 ENDE = 1.4                         # nach dem letzten Refrain kurz stehen lassen, dann läuft das Video in den Anfang
 
 

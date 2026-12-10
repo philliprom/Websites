@@ -2,6 +2,7 @@
 Folienpapierchen. Werden in den Sets und als Dinge in der Hand (render_shot.hand_props) gebaut.
 """
 import math
+import os
 import random
 
 from mathutils import Vector
@@ -708,4 +709,173 @@ def netzrolle(name, parent=None, loc=(0, 0, 0), rot=(0, 0, 0)):
     for k in range(4):
         T.torus(f"{name}_falte_{k}", 0.088 - 0.005 * k, 0.012, nm, loc=(0, 0, -0.13 + 0.085 * k), parent=piv, axis="Z",
                 segs=14, rsegs=4, line=0.003)
+    return piv
+
+
+# ---------------------------------------------------------------- Folge 6: Weihnachtsmarkt
+def bude(name, loc=(0, 0, 0), rot=0.0, schild=None, dach="#2f6b46", holz="#a8754a"):
+    """Marktbude (2,4 m breit, Theke nach −Y vor der Drehung): Theke, Rück- und Seitenwände, schräges Dach mit
+    Schneekante, Schild über der Öffnung, Tannengirlande mit warmen Birnen. Ursprung: Mitte der Bodenfläche."""
+    piv = T.empty(name, loc)
+    piv.rotation_euler[2] = math.radians(rot)
+    hm = T.mat(f"Bude_holz_{holz}", holz)
+    dunkel = T.mat("Bude_innen", "#4a3424")
+    T.box(f"{name}_theke", (2.4, 0.5, 1.0), hm, loc=(0, -0.55, 0.5), parent=piv, line=0.008)
+    T.box(f"{name}_platte", (2.56, 0.62, 0.06), T.mat("Bude_platte", "#7a5232"), loc=(0, -0.6, 1.03), parent=piv,
+          line=0.006)
+    for k in range(5):   # senkrechte Bretterfugen vorn
+        T.box(f"{name}_fuge_{k}", (0.025, 0.01, 0.9), dunkel, loc=(-0.96 + 0.48 * k, -0.805, 0.5), parent=piv, line=0)
+    T.box(f"{name}_rueck", (2.4, 0.1, 2.4), hm, loc=(0, 0.75, 1.2), parent=piv, line=0.008)
+    T.box(f"{name}_innenwand", (2.3, 0.02, 1.3), dunkel, loc=(0, 0.69, 1.7), parent=piv, line=0)
+    for sx in (-1, 1):
+        T.box(f"{name}_seite_{sx}", (0.1, 1.6, 2.4), hm, loc=(sx * 1.2, 0.0, 1.2), parent=piv, line=0.008)
+    d = T.box(f"{name}_dach", (2.9, 2.2, 0.1), T.mat(f"Bude_dach_{dach}", dach), loc=(0, -0.1, 2.62), parent=piv,
+              line=0.01)
+    d.rotation_euler[0] = math.radians(-14)
+    s = T.box(f"{name}_schnee", (2.86, 2.1, 0.07), T.mat("H_schnee", "#eef3fa"), loc=(0, -0.08, 2.7), parent=piv,
+              line=0.006, bevel=0.02)
+    s.rotation_euler[0] = math.radians(-14)
+    if schild:
+        T.plane(f"{name}_schild", (2.2, 0.635), T.mat(f"Schild_{os.path.basename(schild)}", "#ffffff", tex=schild),
+                loc=(0, -0.86, 2.06), parent=piv)
+    gm = T.mat("Girlande", "#2f6a3c")
+    for k in range(9):   # Tannengirlande als Bögen unter der Dachkante
+        x = -1.2 + 0.3 * k
+        T.ellipsoid(f"{name}_girlande_{k}", (0.2, 0.12, 0.1), gm, loc=(x, -0.92, 2.42 - 0.05 * math.sin(k * 1.7) ** 2),
+                    parent=piv, line=0.004, segs=10, rings=6)
+        T.ellipsoid(f"{name}_birne_{k}", (0.035, 0.035, 0.05), T.mat("L_birne_warm", "#ffd36a"),
+                    loc=(x + 0.12, -0.98, 2.34), parent=piv, line=0.002, segs=8, rings=5)
+    return piv
+
+
+def punschtopf(name, loc=(0, 0, 0), etikett=None, parent=None, rot=0.0):
+    """Großer Emaille-Topf mit dampfendem Punsch und Schöpfkelle; Etikett vorn (−Y). Ursprung: Topfboden."""
+    piv = T.empty(name, loc, parent)
+    piv.rotation_euler[2] = math.radians(rot)
+    T.cylinder(f"{name}_topf", 0.21, 0.34, T.mat("Topf_rot", "#b3262e"), loc=(0, 0, 0.17), parent=piv, line=0.006,
+               segs=24)
+    T.torus(f"{name}_rand", 0.21, 0.014, T.mat("Topf_rand", "#e8e4dc"), loc=(0, 0, 0.34), parent=piv, axis="Z",
+            segs=24, rsegs=6, line=0.003)
+    T.cylinder(f"{name}_punsch", 0.198, 0.01, T.mat("Punsch", "#8a1e2a"), loc=(0, 0, 0.315), parent=piv, line=0,
+               segs=24)
+    for k in range(3):   # Orangenscheiben
+        T.cylinder(f"{name}_orange_{k}", 0.04, 0.012, T.mat("Orange", "#f29a2e"),
+                   loc=(-0.08 + 0.08 * k, 0.03 * (k - 1), 0.322), parent=piv, line=0.002, segs=14)
+    for sx in (-1, 1):
+        T.torus(f"{name}_griff_{sx}", 0.04, 0.012, T.mat("Topf_rand", "#e8e4dc"), loc=(sx * 0.22, 0, 0.27),
+                parent=piv, axis="X", segs=12, rsegs=5, line=0.002)
+    _stab(f"{name}_kelle_stiel", (0.07, 0.04, 0.3), (0.16, 0.1, 0.62), 0.012, T.mat("Kelle", "#c9ced6"), piv, 0.002)
+    if etikett:
+        T.plane(f"{name}_etikett", (0.3, 0.1), T.mat(f"Etikett_{os.path.basename(etikett)}", "#ffffff", tex=etikett),
+                loc=(0, -0.215, 0.17), parent=piv)
+    dm = T.mat("Dampf", "#f4f6f8")
+    for k in range(4):
+        T.ellipsoid(f"{name}_dampf_{k}", (0.07 - 0.008 * k, 0.07 - 0.008 * k, 0.06), dm,
+                    loc=(0.04 * math.sin(k * 2.1), 0.03 * math.cos(k * 1.3), 0.42 + 0.1 * k), parent=piv, line=0,
+                    segs=10, rings=6)
+    return piv
+
+
+def tasse(name, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), s=1.0):
+    """Riesen-Punschtasse „mit allem“: weiß mit rotem Rand, Rentiergesicht vorn (−Y), Sahnehaube mit bunten Streuseln.
+    Ursprung: Tassenboden."""
+    piv = T.empty(name, loc, parent)
+    piv.rotation_euler = tuple(math.radians(a) for a in rot)
+    r, h = 0.06 * s, 0.14 * s
+    T.cylinder(f"{name}_koerper", r, h, T.mat("Tasse_weiss", "#f6f3ec"), loc=(0, 0, h / 2), parent=piv, line=0.004,
+               segs=20, r2=r * 1.08)
+    T.torus(f"{name}_rand", r * 1.08, 0.006 * s, T.mat("Tasse_rot", "#c4232e"), loc=(0, 0, h), parent=piv, axis="Z",
+            segs=20, rsegs=5, line=0.002)
+    T.torus(f"{name}_henkel", 0.032 * s, 0.009 * s, T.mat("Tasse_weiss", "#f6f3ec"), loc=(r * 1.05 + 0.018 * s, 0, h * 0.55),
+            parent=piv, axis="Y", segs=14, rsegs=5, line=0.003)
+    # Rentiergesicht vorn: Augen, rote Nase, Geweih
+    for sx in (-1, 1):
+        T.ellipsoid(f"{name}_auge_{sx}", (0.009 * s, 0.004 * s, 0.011 * s), T.mat("Tasse_auge", "#1a1412"),
+                    loc=(sx * 0.018 * s, -r * 1.02, h * 0.58), parent=piv, line=0, segs=8, rings=5)
+        _stab(f"{name}_geweih_{sx}", (sx * 0.02 * s, -r * 1.03, h * 0.74), (sx * 0.042 * s, -r * 1.03, h * 0.92),
+              0.004 * s, T.mat("Tasse_geweih", "#8a5a32"), piv, 0)
+    T.ellipsoid(f"{name}_nase", (0.013 * s, 0.008 * s, 0.012 * s), T.mat("L_elchnase", "#ff2b2b"),
+                loc=(0, -r * 1.05, h * 0.45), parent=piv, line=0.002, segs=10, rings=6)
+    # Sahne (drei Stufen) und Streusel
+    sm = T.mat("Sahne", "#fbfaf6")
+    for k, (rr, z) in enumerate(((r * 1.0, h + 0.012 * s), (r * 0.72, h + 0.04 * s), (r * 0.4, h + 0.065 * s))):
+        T.ellipsoid(f"{name}_sahne_{k}", (rr, rr, 0.026 * s), sm, loc=(0, 0, z), parent=piv, line=0.003, segs=16,
+                    rings=8)
+    T.cylinder(f"{name}_spitze", 0.018 * s, 0.03 * s, sm, loc=(0, 0, h + 0.09 * s), parent=piv, line=0.002, segs=10,
+               r2=0.002 * s)
+    farben = ("#e8483f", "#4f7fd9", "#f0c64a", "#5bbf72", "#e07ab5", "#ffffff")
+    rnd = random.Random(6)
+    for k in range(22):
+        a = rnd.uniform(0, 2 * math.pi)
+        rr = rnd.uniform(0.0, 0.85)
+        z = h + 0.075 * s - 0.05 * s * rr
+        o = T.box(f"{name}_streusel_{k}", (0.012 * s, 0.004 * s, 0.004 * s), T.mat(f"Streusel_{k % 6}", farben[k % 6]),
+                  loc=(math.cos(a) * rr * r, math.sin(a) * rr * r, z), parent=piv, line=0)
+        o.rotation_euler = (rnd.uniform(0, 3), rnd.uniform(0, 3), rnd.uniform(0, 3))
+    return piv
+
+
+def karussell(name, loc=(0, 0, 0), r=1.5):
+    """Kinderkarussell: fester Sockel; Drehteil name (um Z) mit Plattform, Mittelsäule, Dach mit Zacken und Birnen,
+    acht Stangen, drei kleinen Autos (Feuerwehr rot, blau, gelb) und einem Elch. Autos stehen auf dem Kreis r * 0,62,
+    Blickrichtung tangential (gegen den Uhrzeigersinn). Gibt den Drehteil zurück; Autos: name_auto_k."""
+    x0, y0, z0 = loc
+    T.cylinder(f"{name}_sockel", r + 0.12, 0.12, T.mat("Kar_sockel", "#5b5f68"), loc=(x0, y0, 0.06), line=0.006, segs=40)
+    piv = T.empty(name, (x0, y0, 0.12))
+    T.cylinder(f"{name}_platte", r, 0.14, T.mat("Kar_platte", "#d8343f"), loc=(0, 0, 0.07), parent=piv, line=0.008,
+               segs=40)
+    T.torus(f"{name}_platte_rand", r, 0.035, T.mat("Kar_gold", "#f0c64a"), loc=(0, 0, 0.14), parent=piv, axis="Z",
+            segs=40, rsegs=6, line=0.003)
+    for k in range(6):   # Mittelsäule mit Ringen
+        T.cylinder(f"{name}_saeule_{k}", 0.2, 0.42, T.mat("Kar_saeule_a" if k % 2 == 0 else "Kar_saeule_b",
+                                                          "#f6f2ea" if k % 2 == 0 else "#4f7fd9"),
+                   loc=(0, 0, 0.35 + 0.42 * k), parent=piv, line=0.005, segs=20)
+    zh = 2.62
+    T.cylinder(f"{name}_dach", r + 0.25, 0.85, T.mat("Kar_dach", "#d8343f"), loc=(0, 0, zh + 0.42), parent=piv,
+               line=0.01, segs=32, r2=0.12)
+    for k in range(16):   # weiße Streifen und Zacken am Dachrand
+        a = 2 * math.pi * k / 16
+        T.ellipsoid(f"{name}_zacke_{k}", (0.24, 0.07, 0.16), T.mat("Kar_zacke", "#f6f2ea"),
+                    loc=((r + 0.24) * math.cos(a), (r + 0.24) * math.sin(a), zh - 0.05), rot=("Z", math.degrees(a) + 90),
+                    parent=piv, line=0.003, segs=12, rings=6)
+        T.ellipsoid(f"{name}_birne_{k}", (0.045, 0.045, 0.045), T.mat("L_birne_warm", "#ffd36a"),
+                    loc=((r + 0.27) * math.cos(a + 0.2), (r + 0.27) * math.sin(a + 0.2), zh + 0.06), parent=piv,
+                    line=0.002, segs=8, rings=5)
+    T.ellipsoid(f"{name}_kugel", (0.16, 0.16, 0.16), T.mat("Kar_gold", "#f0c64a"), loc=(0, 0, zh + 0.92), parent=piv,
+                line=0.004)
+    for k in range(8):
+        a = 2 * math.pi * (k + 0.5) / 8
+        T.cylinder(f"{name}_stange_{k}", 0.025, zh - 0.14, T.mat("Kar_gold", "#f0c64a"),
+                   loc=((r - 0.1) * math.cos(a), (r - 0.1) * math.sin(a), 0.14 + (zh - 0.14) / 2), parent=piv,
+                   line=0.003, segs=8)
+    rr = r * 0.62
+    for k, farbe in enumerate(("#d8343f", "#2f6fd0", "#f0b62a")):
+        a = 2 * math.pi * k / 4
+        auto = T.empty(f"{name}_auto_{k}", (rr * math.cos(a), rr * math.sin(a), 0.14), piv)
+        auto.rotation_euler[2] = a + math.pi / 2   # Fahrtrichtung (+X lokal) tangential, gegen den Uhrzeigersinn
+        km = T.mat(f"Kar_auto_{k}", farbe)
+        T.box(f"{name}_auto_{k}_wanne", (0.78, 0.5, 0.26), km, loc=(0, 0, 0.17), parent=auto, line=0.006, bevel=0.05)
+        T.box(f"{name}_auto_{k}_haube", (0.26, 0.46, 0.16), km, loc=(0.3, 0, 0.36), parent=auto, line=0.005, bevel=0.04)
+        T.torus(f"{name}_auto_{k}_lenkrad", 0.06, 0.012, T.mat("Kar_lenkrad", "#1d1d22"), loc=(0.14, 0, 0.42),
+                parent=auto, axis="X", segs=14, rsegs=4, line=0.002)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                T.cylinder(f"{name}_auto_{k}_rad_{sx}_{sy}", 0.08, 0.06, T.mat("Kar_rad", "#1d1d22"),
+                           loc=(sx * 0.26, sy * 0.25, 0.08), parent=auto, line=0.003, axis="Y", segs=14)
+    elch(f"{name}_elch", parent=piv, loc=(rr * math.cos(1.5 * math.pi), rr * math.sin(1.5 * math.pi), 0.14), rot=90.0,
+         s=2.6)
+    return piv
+
+
+def nadeln(name, parent=None, loc=(0, 0, 0), n=14, seed=11):
+    """Tannennadeln im Vollbart (an den Kopf der Figur gehängt; Gesicht nach −Y)."""
+    piv = T.empty(name, loc, parent)
+    gm = T.mat("Nadel", "#3f7d4e")
+    rnd = random.Random(seed)
+    for k in range(n):
+        a = rnd.uniform(-1.1, 1.1)                       # um das Kinn herum
+        z = rnd.uniform(-0.03, 0.06)
+        p = Vector((math.sin(a) * 0.105, -math.cos(a) * 0.112, z))
+        d = Vector((rnd.uniform(-1, 1), rnd.uniform(-0.6, 0.2), rnd.uniform(-1, 1))).normalized() * 0.045
+        _stab(f"{name}_{k}", tuple(p - d * 0.5), tuple(p + d * 0.5), 0.0035, gm, piv, 0)
     return piv

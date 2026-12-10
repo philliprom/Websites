@@ -1,0 +1,1298 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 4.603,
+   "dur": 4.483,
+   "sub": "Du bist so fucking high. Tag elf ohne Schlaf. Heute: Weihnachtsmarkt. Unter Menschen.",
+   "gelb": [
+    "fucking",
+    "high",
+    "elf",
+    "Weihnachtsmarkt",
+    "Menschen"
+   ],
+   "schilder": [
+    [
+     5,
+     "264 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high."
+    ],
+    [
+     1.724,
+     2.069,
+     "Tag"
+    ],
+    [
+     2.069,
+     2.414,
+     "elf"
+    ],
+    [
+     2.414,
+     2.759,
+     "ohne"
+    ],
+    [
+     2.759,
+     3.103,
+     "Schlaf."
+    ],
+    [
+     3.103,
+     3.448,
+     "Heute:"
+    ],
+    [
+     3.448,
+     3.793,
+     "Weihnachtsmarkt."
+    ],
+    [
+     3.793,
+     4.138,
+     "Unter"
+    ],
+    [
+     4.138,
+     4.483,
+     "Menschen."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.673,
+   "end": 9.5,
+   "dur": 4.828,
+   "sub": "Der Baum von gestern steht noch im Zimmer. Er klopft nicht mehr. Gutes Zeichen.",
+   "gelb": [
+    "Baum",
+    "gestern",
+    "klopft",
+    "nicht",
+    "mehr",
+    "Gutes",
+    "Zeichen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Der"
+    ],
+    [
+     0.345,
+     0.69,
+     "Baum"
+    ],
+    [
+     0.69,
+     1.034,
+     "von"
+    ],
+    [
+     1.034,
+     1.379,
+     "gestern"
+    ],
+    [
+     1.379,
+     1.724,
+     "steht"
+    ],
+    [
+     1.724,
+     2.069,
+     "noch"
+    ],
+    [
+     2.069,
+     2.414,
+     "im"
+    ],
+    [
+     2.414,
+     2.759,
+     "Zimmer."
+    ],
+    [
+     2.759,
+     3.103,
+     "Er"
+    ],
+    [
+     3.103,
+     3.448,
+     "klopft"
+    ],
+    [
+     3.448,
+     3.793,
+     "nicht"
+    ],
+    [
+     3.793,
+     4.138,
+     "mehr."
+    ],
+    [
+     4.138,
+     4.483,
+     "Gutes"
+    ],
+    [
+     4.483,
+     4.828,
+     "Zeichen."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 9.57,
+   "end": 11.639,
+   "dur": 2.069,
+   "sub": "Mütze. Geweih. Lichterkette. Hose? Dreimal kontrolliert.",
+   "gelb": [
+    "Mütze",
+    "Geweih",
+    "Lichterkette",
+    "Hose",
+    "Dreimal"
+   ],
+   "schilder": [
+    [
+     0,
+     "FLUPP",
+     "geraeusch"
+    ],
+    [
+     4,
+     "HOSE AN",
+     "haken"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Mütze."
+    ],
+    [
+     0.345,
+     0.69,
+     "Geweih."
+    ],
+    [
+     0.69,
+     1.034,
+     "Lichterkette."
+    ],
+    [
+     1.034,
+     1.379,
+     "Hose?"
+    ],
+    [
+     1.379,
+     1.724,
+     "Dreimal"
+    ],
+    [
+     1.724,
+     2.069,
+     "kontrolliert."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 11.789,
+   "end": 16.962,
+   "dur": 5.172,
+   "sub": "Auf dem Markt steht der Kassierer jetzt am Punschstand. Er hat noch Nadeln im Bart.",
+   "gelb": [
+    "Kassierer",
+    "Punschstand",
+    "Nadeln",
+    "Bart"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Auf"
+    ],
+    [
+     0.345,
+     0.69,
+     "dem"
+    ],
+    [
+     0.69,
+     1.034,
+     "Markt"
+    ],
+    [
+     1.034,
+     1.379,
+     "steht"
+    ],
+    [
+     1.379,
+     1.724,
+     "der"
+    ],
+    [
+     1.724,
+     2.069,
+     "Kassierer"
+    ],
+    [
+     2.069,
+     2.414,
+     "jetzt"
+    ],
+    [
+     2.414,
+     2.759,
+     "am"
+    ],
+    [
+     2.759,
+     3.103,
+     "Punschstand."
+    ],
+    [
+     3.103,
+     3.448,
+     "Er"
+    ],
+    [
+     3.448,
+     3.793,
+     "hat"
+    ],
+    [
+     3.793,
+     4.138,
+     "noch"
+    ],
+    [
+     4.138,
+     4.483,
+     "Nadeln"
+    ],
+    [
+     4.483,
+     4.828,
+     "im"
+    ],
+    [
+     4.828,
+     5.172,
+     "Bart."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 17.032,
+   "end": 21.859,
+   "dur": 4.828,
+   "sub": "Er guckt sofort auf deine Hose. Alles da. Du bestellst einen Punsch. Den größten.",
+   "gelb": [
+    "Hose",
+    "Alles",
+    "da",
+    "Punsch",
+    "größten"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Er"
+    ],
+    [
+     0.345,
+     0.69,
+     "guckt"
+    ],
+    [
+     0.69,
+     1.034,
+     "sofort"
+    ],
+    [
+     1.034,
+     1.379,
+     "auf"
+    ],
+    [
+     1.379,
+     1.724,
+     "deine"
+    ],
+    [
+     1.724,
+     2.069,
+     "Hose."
+    ],
+    [
+     2.069,
+     2.414,
+     "Alles"
+    ],
+    [
+     2.414,
+     2.759,
+     "da."
+    ],
+    [
+     2.759,
+     3.103,
+     "Du"
+    ],
+    [
+     3.103,
+     3.448,
+     "bestellst"
+    ],
+    [
+     3.448,
+     3.793,
+     "einen"
+    ],
+    [
+     3.793,
+     4.138,
+     "Punsch."
+    ],
+    [
+     4.138,
+     4.483,
+     "Den"
+    ],
+    [
+     4.483,
+     4.828,
+     "größten."
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "kassierer",
+   "kind": "zeile",
+   "start": 22.209,
+   "end": 25.313,
+   "dur": 3.103,
+   "sub": "Den größten? Für dich… mach ich ihn mit allem.",
+   "gelb": [
+    "größten",
+    "allem"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Den"
+    ],
+    [
+     0.345,
+     0.69,
+     "größten?"
+    ],
+    [
+     0.69,
+     1.034,
+     "Für"
+    ],
+    [
+     1.034,
+     1.379,
+     "dich…"
+    ],
+    [
+     1.379,
+     1.724,
+     "mach"
+    ],
+    [
+     1.724,
+     2.069,
+     "ich"
+    ],
+    [
+     2.069,
+     2.414,
+     "ihn"
+    ],
+    [
+     2.414,
+     2.759,
+     "mit"
+    ],
+    [
+     2.759,
+     3.103,
+     "allem."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 25.513,
+   "end": 30.34,
+   "dur": 4.828,
+   "sub": "Drei Schlucke. Dir wird warm. Du bist dir sicher: Du bist so fucking drunk.",
+   "gelb": [
+    "Drei",
+    "Schlucke",
+    "warm",
+    "sicher",
+    "fucking",
+    "drunk"
+   ],
+   "schilder": [
+    [
+     2,
+     "HICKS",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Drei"
+    ],
+    [
+     0.345,
+     0.69,
+     "Schlucke."
+    ],
+    [
+     0.69,
+     1.034,
+     "Dir"
+    ],
+    [
+     1.034,
+     1.379,
+     "wird"
+    ],
+    [
+     1.379,
+     1.724,
+     "warm."
+    ],
+    [
+     1.724,
+     2.069,
+     "Du"
+    ],
+    [
+     2.069,
+     2.414,
+     "bist"
+    ],
+    [
+     2.414,
+     2.759,
+     "dir"
+    ],
+    [
+     2.759,
+     3.103,
+     "sicher:"
+    ],
+    [
+     3.103,
+     3.448,
+     "Du"
+    ],
+    [
+     3.448,
+     3.793,
+     "bist"
+    ],
+    [
+     3.793,
+     4.138,
+     "so"
+    ],
+    [
+     4.138,
+     4.483,
+     "fucking"
+    ],
+    [
+     4.483,
+     4.828,
+     "drunk."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 30.41,
+   "end": 35.583,
+   "dur": 5.172,
+   "sub": "Du umarmst die Oma. Sie bekreuzigt sich. Du tanzt mit ihrem Dackel. Der Dackel führt.",
+   "gelb": [
+    "umarmst",
+    "Oma",
+    "bekreuzigt",
+    "tanzt",
+    "Dackel",
+    "führt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "umarmst"
+    ],
+    [
+     0.69,
+     1.034,
+     "die"
+    ],
+    [
+     1.034,
+     1.379,
+     "Oma."
+    ],
+    [
+     1.379,
+     1.724,
+     "Sie"
+    ],
+    [
+     1.724,
+     2.069,
+     "bekreuzigt"
+    ],
+    [
+     2.069,
+     2.414,
+     "sich."
+    ],
+    [
+     2.414,
+     2.759,
+     "Du"
+    ],
+    [
+     2.759,
+     3.103,
+     "tanzt"
+    ],
+    [
+     3.103,
+     3.448,
+     "mit"
+    ],
+    [
+     3.448,
+     3.793,
+     "ihrem"
+    ],
+    [
+     3.793,
+     4.138,
+     "Dackel."
+    ],
+    [
+     4.138,
+     4.483,
+     "Der"
+    ],
+    [
+     4.483,
+     4.828,
+     "Dackel"
+    ],
+    [
+     4.828,
+     5.172,
+     "führt."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 35.653,
+   "end": 39.446,
+   "dur": 3.793,
+   "sub": "Du fährst Kinderkarussell. Elf Runden. Eine für jeden Tag ohne Schlaf.",
+   "gelb": [
+    "Kinderkarussell",
+    "Elf",
+    "Runden",
+    "Tag",
+    "Schlaf"
+   ],
+   "schilder": [
+    [
+     3,
+     "11 RUNDEN",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "fährst"
+    ],
+    [
+     0.69,
+     1.034,
+     "Kinderkarussell."
+    ],
+    [
+     1.034,
+     1.379,
+     "Elf"
+    ],
+    [
+     1.379,
+     1.724,
+     "Runden."
+    ],
+    [
+     1.724,
+     2.069,
+     "Eine"
+    ],
+    [
+     2.069,
+     2.414,
+     "für"
+    ],
+    [
+     2.414,
+     2.759,
+     "jeden"
+    ],
+    [
+     2.759,
+     3.103,
+     "Tag"
+    ],
+    [
+     3.103,
+     3.448,
+     "ohne"
+    ],
+    [
+     3.448,
+     3.793,
+     "Schlaf."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 39.516,
+   "end": 43.309,
+   "dur": 3.793,
+   "sub": "Du dirigierst den Kinderchor. Laut. Falsch. Du bist so fucking high.",
+   "gelb": [
+    "dirigierst",
+    "Kinderchor",
+    "Laut",
+    "Falsch",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     4,
+     "LA LA LAAA",
+     "geraeusch"
+    ]
+   ],
+   "refrain": 6,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "dirigierst"
+    ],
+    [
+     0.69,
+     1.034,
+     "den"
+    ],
+    [
+     1.034,
+     1.379,
+     "Kinderchor."
+    ],
+    [
+     1.379,
+     1.724,
+     "Laut."
+    ],
+    [
+     1.724,
+     2.069,
+     "Falsch."
+    ],
+    [
+     2.069,
+     2.414,
+     "Du"
+    ],
+    [
+     2.414,
+     2.759,
+     "bist"
+    ],
+    [
+     2.759,
+     3.103,
+     "so"
+    ],
+    [
+     3.103,
+     3.448,
+     "fucking"
+    ],
+    [
+     3.448,
+     3.793,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 43.379,
+   "end": 48.551,
+   "dur": 5.172,
+   "sub": "Du willst nach Hause. Aber du findest den Ausgang nicht. Der Markt hat vier Buden.",
+   "gelb": [
+    "Hause",
+    "Ausgang",
+    "nicht",
+    "vier",
+    "Buden"
+   ],
+   "schilder": [
+    [
+     13,
+     "4 BUDEN",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "willst"
+    ],
+    [
+     0.69,
+     1.034,
+     "nach"
+    ],
+    [
+     1.034,
+     1.379,
+     "Hause."
+    ],
+    [
+     1.379,
+     1.724,
+     "Aber"
+    ],
+    [
+     1.724,
+     2.069,
+     "du"
+    ],
+    [
+     2.069,
+     2.414,
+     "findest"
+    ],
+    [
+     2.414,
+     2.759,
+     "den"
+    ],
+    [
+     2.759,
+     3.103,
+     "Ausgang"
+    ],
+    [
+     3.103,
+     3.448,
+     "nicht."
+    ],
+    [
+     3.448,
+     3.793,
+     "Der"
+    ],
+    [
+     3.793,
+     4.138,
+     "Markt"
+    ],
+    [
+     4.138,
+     4.483,
+     "hat"
+    ],
+    [
+     4.483,
+     4.828,
+     "vier"
+    ],
+    [
+     4.828,
+     5.172,
+     "Buden."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 48.621,
+   "end": 53.794,
+   "dur": 5.172,
+   "sub": "Da hält dir der Kassierer sein Handy hin. Darauf: du. Mit dem Dackel. Hunderttausend Aufrufe.",
+   "gelb": [
+    "Handy",
+    "du",
+    "Dackel",
+    "Hunderttausend",
+    "Aufrufe"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Da"
+    ],
+    [
+     0.345,
+     0.69,
+     "hält"
+    ],
+    [
+     0.69,
+     1.034,
+     "dir"
+    ],
+    [
+     1.034,
+     1.379,
+     "der"
+    ],
+    [
+     1.379,
+     1.724,
+     "Kassierer"
+    ],
+    [
+     1.724,
+     2.069,
+     "sein"
+    ],
+    [
+     2.069,
+     2.414,
+     "Handy"
+    ],
+    [
+     2.414,
+     2.759,
+     "hin."
+    ],
+    [
+     2.759,
+     3.103,
+     "Darauf:"
+    ],
+    [
+     3.103,
+     3.448,
+     "du."
+    ],
+    [
+     3.448,
+     3.793,
+     "Mit"
+    ],
+    [
+     3.793,
+     4.138,
+     "dem"
+    ],
+    [
+     4.138,
+     4.483,
+     "Dackel."
+    ],
+    [
+     4.483,
+     4.828,
+     "Hunderttausend"
+    ],
+    [
+     4.828,
+     5.172,
+     "Aufrufe."
+    ]
+   ]
+  },
+  {
+   "id": "k02",
+   "who": "kassierer",
+   "kind": "zeile",
+   "start": 54.244,
+   "end": 55.968,
+   "dur": 1.724,
+   "sub": "Und Junge… das war Kinderpunsch.",
+   "gelb": [
+    "Kinderpunsch"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Und"
+    ],
+    [
+     0.345,
+     0.69,
+     "Junge…"
+    ],
+    [
+     0.69,
+     1.034,
+     "das"
+    ],
+    [
+     1.034,
+     1.379,
+     "war"
+    ],
+    [
+     1.379,
+     1.724,
+     "Kinderpunsch."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 56.268,
+   "end": 61.44,
+   "dur": 5.172,
+   "sub": "Null Prozent. Mit Sahne und Streuseln. Du bist nicht drunk. Du bist so fucking high.",
+   "gelb": [
+    "Null",
+    "Prozent",
+    "Sahne",
+    "Streuseln",
+    "nicht",
+    "drunk",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     0,
+     "0,0 %",
+     "rot"
+    ]
+   ],
+   "refrain": 10,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Null"
+    ],
+    [
+     0.345,
+     0.69,
+     "Prozent."
+    ],
+    [
+     0.69,
+     1.034,
+     "Mit"
+    ],
+    [
+     1.034,
+     1.379,
+     "Sahne"
+    ],
+    [
+     1.379,
+     1.724,
+     "und"
+    ],
+    [
+     1.724,
+     2.069,
+     "Streuseln."
+    ],
+    [
+     2.069,
+     2.414,
+     "Du"
+    ],
+    [
+     2.414,
+     2.759,
+     "bist"
+    ],
+    [
+     2.759,
+     3.103,
+     "nicht"
+    ],
+    [
+     3.103,
+     3.448,
+     "drunk."
+    ],
+    [
+     3.448,
+     3.793,
+     "Du"
+    ],
+    [
+     3.793,
+     4.138,
+     "bist"
+    ],
+    [
+     4.138,
+     4.483,
+     "so"
+    ],
+    [
+     4.483,
+     4.828,
+     "fucking"
+    ],
+    [
+     4.828,
+     5.172,
+     "high."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.499,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.844,
+   "text": "264 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 9.57,
+   "text": "FLUPP",
+   "art": "geraeusch",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 10.949,
+   "text": "HOSE AN",
+   "art": "haken",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 26.203,
+   "text": "HICKS",
+   "art": "geraeusch",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 36.687,
+   "text": "11 RUNDEN",
+   "art": "klein",
+   "id": "p08"
+  },
+  {
+   "kind": "refrain",
+   "t": 41.585,
+   "high": 42.964,
+   "id": "p09"
+  },
+  {
+   "kind": "schild",
+   "t": 40.895,
+   "text": "LA LA LAAA",
+   "art": "geraeusch",
+   "id": "p09"
+  },
+  {
+   "kind": "schild",
+   "t": 47.862,
+   "text": "4 BUDEN",
+   "art": "klein",
+   "id": "p10"
+  },
+  {
+   "kind": "refrain",
+   "t": 59.716,
+   "high": 61.096,
+   "id": "p12"
+  },
+  {
+   "kind": "schild",
+   "t": 56.268,
+   "text": "0,0 %",
+   "art": "rot",
+   "id": "p12"
+  }
+ ],
+ "total": 62.84,
+ "sr": 24000,
+ "vorlaeufig": true
+}

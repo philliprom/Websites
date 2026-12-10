@@ -1,8 +1,8 @@
-"""Einstellungen für SO HIGH · Folge 5 „Der Baum“ (schnelle Schnitte, etwa ein Bild je Satz, viele Gesichter nah).
+"""Einstellungen für SO HIGH · Folge 6 „Weihnachtsmarkt“ (schnelle Schnitte, etwa ein Bild je Satz, viele Gesichter nah).
 
-Regel dieser Folge: Nach seinem Satz am Riesen ist der Kassierer nie mehr ganz im Bild, bis er im Zimmer aus dem Baum
-schaut. Faire Hinweise: der Baum wackelt beim Warten, ist komisch schwer, die Hand winkt aus der Krone, er ruft Hilfe
-und flucht an der Tür, und es klopft im Baum.
+Faire Hinweise auf die Pointe (Kinderpunsch): Preistafel „Kinderpunsch 3 €“ neben dem Stand, die Tasse mit Rentiergesicht,
+Sahne und Streuseln, und der Kassierer filmt den Tanz schon beim Umarmen. Das Etikett am Topf zeigt zur Seitenwand; erst
+in 13a dreht er den Topf: KINDERPUNSCH 0,0 %.
 Kopfmitten: Gamer 1,65 (sitzend 1,29), Oma 1,58, Kassierer 1,71, Kinder 1,27.
 """
 import math
@@ -33,31 +33,47 @@ def heading(frm, to):
     return math.degrees(math.atan2(dx, -dy))
 
 
-KZ = {"Gamer": 1.65, "Gamer_s": 1.29, "Oma": 1.58, "Kassierer": 1.71, "Kind1": 1.27, "Kind2": 1.27}
+def richtung(rot):
+    """Blickrichtung einer Figur mit Drehung rot (rot 0 schaut nach −Y)."""
+    a = math.radians(rot)
+    return V((math.sin(a), -math.cos(a), 0.0))
 
 
-def kopf(nm, pos):
-    return V((pos[0], pos[1], KZ[nm]))
+KZ = {"Gamer": 1.65, "Gamer_s": 1.29, "Gamerk_s": 1.29, "Oma": 1.58, "Kassierer": 1.71, "Kind1": 1.27, "Kind2": 1.27,
+      "Kind3": 1.27, "Kind4": 1.27}
 
 
-# ------------------------------------------------------------------ Positionen
+def kopf(nm, pos, z=0.0):
+    return V((pos[0], pos[1], KZ[nm] + z))
+
+
+# ------------------------------------------------------------------ Positionen: Zimmer
 SITZ = Z.SITZ                                   # Gamer_s, rot 180 (Blick zum Schreibtisch)
-G_RAUM = (0.0, -0.35)                           # stehend im Zimmer (Blick −Y)
-ZB = Z.ZBAUM                                    # Stammfuß des Riesen im Zimmer
-KAKTUS = V(Z.KAKTUS)
+ZB = Z.ZBAUM                                    # Stammfuß des Riesen aus Folge 5 (steht noch im Zimmer)
 KALENDER = V((-1.05, 1.99, 1.5))
 MONI0 = V((-0.36, 1.80, 1.13))                  # linker Monitor (Suche), um 12° gedreht
-RIESE = ST.RIESE
-KASSE = ST.KASSE
-KASS = (8.5, -0.95)                             # Kassierer hinter dem Klapptisch (Blick −Y)
-G_LOT = (8.3, -2.15)                            # Gamer vor dem Tisch (Blick +Y: rot 180)
-G_RIESE = (10.7, -2.05)                         # Gamer vor dem Riesen
-K_RIESE = (10.95, -1.0)                         # Kassierer am Riesen
 G_BAUM = (-0.35, -0.55)                         # Gamer im Zimmer vor dem Baum
-K_BAUM = (ZB[0] - 0.6, ZB[1] - 0.07)            # Kassierer schaut aus dem Baum (Blick −X)
-TRAG = V((0.05, -0.2, 1.45))                    # Stammende auf seiner linken Schulter (Blick −X), relativ zur Wurzel
-KIPP = 100.0                                    # Riese liegt: Spitze nach +X, leicht abwärts
-FLACH = (0.72, 1.0, 1.0)                        # beim Schleifen platt gedrückt (lokal X ≈ senkrecht)
+
+# ------------------------------------------------------------------ Positionen: Markt
+M = V((ST.M[0], ST.M[1], 0.0))                  # Mitte des Karussells
+KP = (8.0, -2.62)                               # Kassierer im Punschstand (Blick −Y)
+GP = (8.0, -4.12)                               # Gamer vor der Theke (rot 180)
+TOPF = V((ST.TOPF[0], ST.TOPF[1], ST.THEKE_Z))
+OMA_P = (6.5, -4.25)                            # Oma an der Ecke zwischen Punsch- und Lebkuchenbude
+G_OMA = (6.05, -4.3)                            # Gamer bei der Umarmung
+OMA_WEG = (5.55, -3.9)                          # Oma schaut beim Tanz zu
+OMA_HINTEN = (10.3, -4.55)                      # Oma mit Dackel hinten am Waffelstand (10a)
+D_TANZ = (6.5, -4.3)                            # Dackel tanzt (aufrecht, Blick −X)
+G_TANZ = (5.95, -4.3)                           # Gamer tanzt (Blick +X)
+KINDER = [(9.7, -8.85), (10.2, -8.9), (10.7, -8.9), (11.2, -8.85)]   # Kinderchor vor der Tanne
+G_CHOR = (11.75, -7.95)                         # er dirigiert von der Seite
+CHOR_MITTE = (10.45, -8.9)
+NADEL_LOC = (0.0, -0.02, 0.05)                  # Tannennadeln im Vollbart (am Kopf des Kassierers)
+KAR_RR = ST.KAR_R * 0.62                        # Radius der Autos
+KAR_Z = 0.12                                    # Wurzel des Sitzenden im Auto (Hüfte ≈ 0,62: Knie über dem Rand)
+SITZ_AUTO = (KAR_RR, -0.15)                     # im Drehteil bei Winkel 0 (Auto 0 fährt nach +Y)
+TASSE = dict(loc=(0.0, -0.06, -0.08), rot=(180, 0, 0), s=1.8)      # Riesentasse in der Hand
+HANDY_ZEIGEN = dict(loc=(0.0, -0.03, -0.09), rot=(90, 0, 0))        # Handy hochkant, Bildschirm nach vorn
 
 
 # ------------------------------------------------------------------ Helfer
@@ -97,10 +113,10 @@ def outfit(c, nm="Gamer", muetze=True, geweih=True, lichter=True):
         blinken(c, f"{nm}_lichter", c.t0, c.t1)
 
 
-def zimmer(c, baum=False, deko=None):
-    """Riese im Zimmer ein/aus; der Schmuck hängt an eigenem Drehpunkt (in 12a noch ungeschmückt)."""
-    c.skal("zimmerbaum", [(c.t0, 1.0 if baum else 0.0)])
-    c.skal("zimmerbaum_deko", [(c.t0, 1.0 if (baum if deko is None else deko) else 0.0)])
+def zimmer(c):
+    """Der Riese aus Folge 5 steht geschmückt im Zimmer (knickt unter der Decke ab)."""
+    c.skal("zimmerbaum", [(c.t0, 1.0)])
+    c.skal("zimmerbaum_deko", [(c.t0, 1.0)])
 
 
 def gamer_s(c, look="cam", schwank=1.5):
@@ -135,48 +151,10 @@ def figur(c, nm, pos, rot, look="cam", mund=None, augen=None, braue=None):
     return f
 
 
-def strasse(c, dackel=False):
-    set_blinken(c, "lichter_rot", "lichter_gruen")
-    if not dackel:
-        c.schieb("dackel", [(c.t0, WEG)])
-
-
-def schlepp(c, x0, x1=None, t0=None, t1=None, y=-1.3, look=None, **kw):
-    """Er zieht den Riesen über der linken Schulter nach −X; der Baum folgt der Schulter (gleiche Glättung)."""
-    g = gamer(c, (x0, y), -90.0, look=look, **kw)
-    g.arm(c.t0, "l", "sack", 0.01)
-    g.bend(c.t0, (16.0, 0.0), 0.01)
-    p0 = V((x0, y, 0.0)) + TRAG
-    keys = [(c.t0, tuple(p0))]
-    if x1 is not None:
-        g.move(t0, t1, (x1, y, 0.0), walk=True)
-        keys = [(c.t0, tuple(p0)), (t0, tuple(p0)), (t1, tuple(V((x1, y, 0.0)) + TRAG))]
-    c.schieb("riesenbaum", keys)
-    c.dreh("riesenbaum", 1, [(c.t0, KIPP)])
-    c.skal("riesenbaum", [(c.t0, FLACH)])
-    return g
-
-
-def krone(x_g, s=4.5, y=-1.3):
-    """Punkt auf der Achse des geschleppten Riesen, s Meter vom Stammende (Gamer bei x_g)."""
-    p = V((x_g, y, 0.0)) + TRAG
-    a = math.radians(KIPP)
-    return p + V((math.sin(a), 0.0, math.cos(a))) * s
-
-
-def arm_aus_krone(c, x_g, t_raus, s=4.5):
-    """Kassierer-Arm kommt bei t_raus auf der Straßenseite aus der Krone (Hand oben, Richtung Kamera)."""
-    k = krone(x_g, s)
-    drin, draussen = k + V((0.0, -0.15, 0.05)), k + V((0.0, -0.55, 0.15))
-    c.schieb("karm", [(c.t0, tuple(drin)), (t_raus, tuple(drin)), (t_raus + 0.25, tuple(draussen))], ease="out")
-    c.dreh("karm", 0, [(c.t0, 30.0)])
-    return draussen
-
-
-def singt(f, t0, t1, silbe=0.27):
+def singt(f, t0, t1, silbe=0.27, tief=0.55):
     n = int((t1 - t0) * AN.FPS) + 2
     t = np.arange(n) / AN.FPS
-    f.say(t0, 0.55 + 0.45 * np.abs(np.sin(np.pi * t / silbe)))
+    f.say(t0, tief + (1 - tief) * np.abs(np.sin(np.pi * t / silbe)))
 
 
 def zuckt(f, t0, t1, amp=4.0, takt=0.3):
@@ -200,21 +178,91 @@ def refrain_schlag(c, g, t_h):
     c.pov.stoss(t_h, 0.012, 0.5)
 
 
-def kassierer_im_baum(c, raus=None, look=None):
-    """Kassierer steht im Zimmerbaum (Socke und Lametta auf dem Kopf, Netz um die Schultern); raus: ab wann er den
-    Kopf aus den Zweigen schiebt (vorher 0,3 m tiefer im Baum)."""
-    k = figur(c, "Kassierer", K_BAUM, -90.0, look=look or kopf("Gamer", G_BAUM), augen="halb", braue="sorge")
-    if raus is not None:
-        k.place((K_BAUM[0] + 0.3, K_BAUM[1], 0.0), -90.0)
-        k.move(raus, raus + 0.35, (K_BAUM[0], K_BAUM[1], 0.0), walk=False)
-    k.bend(c.t0, (10.0, 0.0), 0.01)
-    k.idle = 0.3
-    c.halte("Kassierer", "kopf", "kopfdeko", loc=(0, 0, 0), rot=(0, 0, 0))
-    c.halte("Kassierer", "hals", "netzumhang", loc=(0, 0, -0.2), r=0.27, h=0.5)
+# ------------------------------------------------------------------ Markt
+def phi(t, schnell=False, t0=0.0, a0=0.0):
+    """Drehwinkel des Karussells (Grad, gegen den Uhrzeigersinn)."""
+    return a0 + (90.0 if schnell else 34.0) * (t - t0)
+
+
+def im_kreis(p, a_deg):
+    """Punkt p (relativ zur Karussellmitte, Drehteil bei 0°) nach Drehung um a_deg in Weltkoordinaten (z = 0)."""
+    a = math.radians(a_deg)
+    return V((M.x + p[0] * math.cos(a) - p[1] * math.sin(a), M.y + p[0] * math.sin(a) + p[1] * math.cos(a), 0.0))
+
+
+def markt(c, dackel=False, karussell=None):
+    """Lichter blinken, das Karussell dreht sich langsam (oder nach karussell(t)), der Dackel ist weg."""
+    set_blinken(c, "lichter_rot", "lichter_gruen")
+    f = karussell or phi
+    c.dreh("karussell", 2, [(c.t0 - 0.1, f(c.t0 - 0.1)), (c.t1 + 0.2, f(c.t1 + 0.2))], ease="linear")
+    if not dackel:
+        c.schieb("dackel", [(c.t0, WEG)])
+    c.wackel("s_topf_kelle_stiel", 2, c.t0, c.t1 + 0.3, 6.0, 0.7)
+
+
+def kassierer(c, look="cam", augen="wach", braue=None, mund=None, rot=0.0, pos=KP):
+    """Der Kassierer im Punschstand, noch Tannennadeln im Vollbart."""
+    k = figur(c, "Kassierer", pos, rot, look=look, augen=augen, braue=braue, mund=mund)
+    k.idle = 0.5
+    c.halte("Kassierer", "kopf", "nadeln", loc=NADEL_LOC)
     return k
 
 
-# ================================================================== ZIMMER: Tag zehn
+def oma(c, pos=OMA_P, rot=None, look="cam", **kw):
+    o = figur(c, "Oma", pos, heading(pos, G_OMA) if rot is None else rot, look=look, **kw)
+    o.idle = 0.4
+    return o
+
+
+def dackel(c, pos, rot, aufrecht=False):
+    z = 0.1 if aufrecht else 0.0
+    c.schieb("dackel", [(c.t0, (pos[0], pos[1], z))])
+    c.dreh("dackel", 2, [(c.t0, rot)])
+    c.dreh("dackel", 0, [(c.t0, -60.0 if aufrecht else 0.0)])
+    c.wackel("dackel_schwanz", 2, c.t0, c.t1 + 0.3, 30.0, 5.0)
+
+
+def fahrer(c, f, look=None, schwank=0.6):
+    """Der Gamer (sitzend gebaut) eingequetscht im Feuerwehrauto des Karussells; fährt mit dem Drehteil mit."""
+    g = c.a["Gamerk_s"]
+    b = im_kreis(SITZ_AUTO, 0.0)
+    g.place((b.x, b.y, KAR_Z), 180.0)
+    g.follow = lambda t: im_kreis(SITZ_AUTO, f(t)) - V((b.x, b.y, 0.0))
+    g.drehen = lambda t: f(t)
+    g.schwank = schwank
+    g.look(c.t0, look, 0.01)
+    g.arm(c.t0, "beide", "tisch", 0.01)
+    outfit(c, nm="Gamerk_s")
+    return g
+
+
+def mitfahren(c, f, cam, ziel, lens):
+    """Kamera fährt auf dem Drehteil mit (Punkte relativ zur Karussellmitte bei 0°, (x, y, z)); Bild für Bild genau."""
+    c.pov.linear = True
+    k0 = int(math.floor(c.t0 * AN.FPS)) - 1
+    k1 = int(math.ceil(c.t1 * AN.FPS)) + 2
+    for k in range(k0, k1 + 1):
+        t = k / AN.FPS
+        a = f(t)
+        p = im_kreis(cam[:2], a) + V((0, 0, cam[2]))
+        g = im_kreis(ziel[:2], a) + V((0, 0, ziel[2]))
+        c.pov.at(t - 0.0005, p, g, 0.0004, lens=lens if k == k0 else None)
+
+
+def kreis_lauf(c, g, r, a0, w, t0, t1):
+    """Er läuft im Kreis um das Karussell (Winkel a0 in Grad, w Grad/s gegen den Uhrzeigersinn)."""
+    b = im_kreis((r, 0.0), a0)
+    g.place((b.x, b.y, 0.0), a0 - 180.0)
+    g.move(t0, t1, (b.x, b.y, 0.0), walk=True)          # nur für die Schritte; die Bahn kommt aus follow
+    g.follow = lambda t: im_kreis((r, 0.0), a0 + w * (min(max(t, t0), t1) - t0)) - V((b.x, b.y, 0.0))
+    g.drehen = lambda t: w * (min(max(t, t0), t1) - t0)
+
+
+def tasse(c, nm="Gamer", seite="r", **kw):
+    c.halte(nm, seite, "tasse", **dict(TASSE, **kw))
+
+
+# ================================================================== ZIMMER: Tag elf
 @shot("01a_refrain", "zimmer", lambda T: 0.0)
 def s01a(c):
     """„Du bist so fucking high.“ – Gesicht nah im Monitorlicht, leerer Blick; auf „high“ reißt er die Augen auf."""
@@ -230,9 +278,9 @@ def s01a(c):
     c.pov.at(c.t0 + 0.05, (0.08, 1.45, 1.34), None, max(0.5, t_h - c.t0), lens=30)
 
 
-@shot("01b_tag10", "zimmer", lambda T: T.W("p01", 5))
+@shot("01b_tag11", "zimmer", lambda T: T.W("p01", 5))
 def s01b(c):
-    """„Tag zehn ohne Schlaf.“ – nah auf den Wandkalender: DEZEMBER, 1–9 durchgestrichen (von links, am Monitor vorbei)."""
+    """„Tag elf ohne Schlaf.“ – nah auf den Wandkalender: DEZEMBER, 1–10 durchgestrichen."""
     g = gamer_s(c, look=KALENDER, schwank=2.2)
     g.arm(c.t0, "beide", "tisch", 0.01)
     g.eyes(c.t0, "halb", 0.01)
@@ -241,39 +289,9 @@ def s01b(c):
     c.pov.at(c.t0 + 0.05, (-0.84, 1.3, 1.48), KALENDER + V((0.0, 0, -0.01)), max(0.8, c.t1 - c.t0), lens=30)
 
 
-@shot("01c_keinbaum", "zimmer", lambda T: T.W("p01", 9))
+@shot("01c_suche", "zimmer", lambda T: T.W("p01", 9))
 def s01c(c):
-    """„Und du hast immer noch keinen Weihnachtsbaum.“ – er schaut sich um, dann Hundeblick, Unterlippe zittert."""
-    g = gamer_s(c, look="cam", schwank=0.4)
-    g.arm(c.t0, "beide", "tisch", 0.01)
-    g.eyes(c.t0, "wach", 0.01)
-    g.look(c.t0 + 0.05, (-0.95, SITZ[1] + 0.35, 1.2), 0.25)
-    g.look(c.t0 + 0.5, (0.95, SITZ[1] + 0.35, 1.2), 0.3)
-    t_k = c.W("p01", 14)
-    g.look(t_k - 0.2, "cam", 0.2)
-    g.eyes(t_k - 0.15, "hundeblick", 0.15)
-    g.brow(t_k - 0.15, "sorge", 0.15)
-    c.wackel("Gamer_s_mund", 0, t_k, c.t1, 6.0, 9.0)
-    c.pov.shake = 0.2
-    k = kopf("Gamer_s", SITZ)
-    c.pov.at(c.t0, (0.03, 1.55, 1.3), k + V((0, 0, -0.02)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, (0.02, 1.42, 1.29), None, max(0.6, c.t1 - c.t0), lens=33)
-
-
-@shot("02a_kaktus", "zimmer", lambda T: T.S("p02"))
-def s02a(c):
-    """„Letztes Jahr: ein Kaktus mit Lametta.“ – nah: der Kaktus mit Lametta und Stern auf dem Tisch."""
-    gamer_s(c, look=KAKTUS, schwank=0.8)
-    z = KAKTUS + V((0, 0, 0.18))
-    c.pov.shake = 0.2
-    c.pov.at(c.t0, z + V((0.2, -0.5, 0.12)), z, 0.01, lens=32)
-    c.pov.at(c.t0 + 0.05, z + V((0.14, -0.36, 0.08)), z + V((0, 0, -0.01)), max(0.8, c.t1 - c.t0), lens=34)
-
-
-@shot("02b_suche", "zimmer", lambda T: T.W("p02", 6))
-def s02b(c):
-    """„Dieses Jahr: der größte Baum der Stadt.“ – Monitor: Suche „größter weihnachtsbaum der stadt“, Treffer
-    „Baumverkauf am Kiosk: XXL, 8 Meter“; Schlag auf „größte“."""
+    """„Heute: Weihnachtsmarkt.“ – Monitor: Suche „weihnachtsmarkt in der nähe“, Treffer „vor dem Kiosk, 4 Buden“."""
     zimmer(c)
     a = math.radians(12.0)
     n = V((math.sin(a), -math.cos(a), 0.0))
@@ -282,15 +300,71 @@ def s02b(c):
     c.pov.shake = 0.2
     c.pov.at(c.t0, m + n * 0.88 + V((0, 0, 0.02)), m, 0.01, lens=32)
     c.pov.at(c.t0 + 0.05, m + n * 0.77 + V((0, 0, 0.01)), m + V((0, 0, 0.005)), max(0.8, c.t1 - c.t0), lens=32)
-    c.pov.stoss(c.W("p02", 9), 0.008, 0.3)
+    c.pov.stoss(c.W("p01", 10), 0.008, 0.3)
 
 
-# ------------------------------------------------------------------ Outfit (stehend im Zimmer)
+@shot("01d_menschen", "zimmer", lambda T: T.W("p01", 11))
+def s01d(c):
+    """„Unter Menschen.“ – sein Gesicht: Augen riesig, Mund auf, er weicht zurück."""
+    g = gamer_s(c, look="cam", schwank=0.5)
+    g.arm(c.t0, "beide", "tisch", 0.01)
+    g.eyes(c.t0, "halb", 0.01)
+    t_m = c.W("p01", 12)
+    g.eyes(t_m - 0.1, "riesig", 0.1)
+    g.brow(t_m - 0.1, "schreck", 0.1)
+    g.mund(t_m - 0.1, "schock", 0.1)
+    g.bend(t_m - 0.1, (-10.0, 0.0), 0.35)
+    c.wackel("Gamer_s_mund", 0, t_m, c.t1 + 0.3, 6.0, 9.0)
+    c.pov.shake = 0.3
+    k = kopf("Gamer_s", SITZ)
+    c.pov.at(c.t0, (0.04, 1.5, 1.3), k + V((0, 0, -0.01)), 0.01, lens=30)
+    c.pov.at(t_m - 0.1, (0.03, 1.36, 1.3), None, 0.4, lens=36)
+    c.pov.stoss(t_m, 0.008, 0.3)
+
+
+@shot("02a_baum", "zimmer", lambda T: T.S("p02"))
+def s02a(c):
+    """„Der Baum von gestern steht noch im Zimmer.“ – Totale: der geschmückte Riese knickt unter der Decke ab; er
+    beäugt ihn misstrauisch."""
+    zimmer(c)
+    g = gamer(c, G_BAUM, 10.0, look=(ZB[0], ZB[1], 1.7), schwank=0.3)
+    g.eyes(c.t0, "schmal", 0.01)
+    g.brow(c.t0, "skeptisch", 0.01)
+    g.arm(c.t0, "beide", "verschraenkt", 0.01)
+    c.pov.shake = 0.25
+    c.pov.at(c.t0, (-1.55, -1.85, 1.35), (0.3, -0.6, 1.5), 0.01, lens=17)
+    c.pov.at(c.t0 + 0.05, (-1.5, -1.8, 1.38), None, max(0.5, c.t1 - c.t0))
+
+
+@shot("02b_ohr", "zimmer", lambda T: T.W("p02", 8))
+def s02b(c):
+    """„Er klopft nicht mehr. Gutes Zeichen.“ – seitlich ans Baum gelehnt, lauscht; dann zu dir: Grinsen, Siegerfaust."""
+    zimmer(c)
+    rot = -20.0
+    g = gamer(c, G_BAUM, rot, look=tuple(kopf("Gamer", G_BAUM) + richtung(rot) * 2.0 + V((0.9, 0, -0.3))), schwank=0.2)
+    g.eyes(c.t0, "schmal", 0.01)
+    g.brow(c.t0, "skeptisch", 0.01)
+    g.bend(c.t0, (6.0, 14.0), 0.01)
+    t_g = c.W("p02", 12)
+    g.bend(t_g - 0.15, (0.0, 0.0), 0.3)
+    g.look(t_g - 0.15, "cam", 0.25)
+    g.eyes(t_g - 0.1, "wach", 0.12)
+    g.brow(t_g - 0.1, "neutral", 0.12)
+    g.mund(t_g, "grinsen", 0.12)
+    g.arm(t_g, "r", "faust", 0.25)
+    c.pov.shake = 0.2
+    k = kopf("Gamer", G_BAUM)
+    d = richtung(rot)
+    c.pov.at(c.t0, k + d * 1.15 + V((0.15, 0, -0.03)), k + V((0.12, 0, -0.06)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, k + d * 1.0 + V((0.15, 0, -0.03)), None, max(0.6, c.t1 - c.t0), lens=30)
+    c.pov.stoss(t_g + 0.1, 0.006, 0.25)
+
+
 @shot("03a_outfit", "zimmer", lambda T: T.S("p03"))
 def s03a(c):
     """„Mütze. Geweih. Lichterkette.“ – Untersicht, entschlossen; die Teile ploppen nacheinander auf."""
     zimmer(c)
-    g = gamer(c, G_RAUM, 0.0, look="cam", schwank=0.3, muetze=False, geweih=False, lichter=False)
+    g = gamer(c, G_BAUM, -40.0, look="cam", schwank=0.3, muetze=False, geweih=False, lichter=False)
     g.brow(c.t0, "boese", 0.01)
     g.eyes(c.t0, "wach", 0.01)
     g.arm(c.t0, "beide", "posen", 0.01)
@@ -305,543 +379,500 @@ def s03a(c):
     blinken(c, "Gamer_lichter", t_l + 0.15, c.t1)
     g.mund(t_l + 0.1, "grinsen", 0.12)
     c.pov.shake = 0.3
-    k = kopf("Gamer", G_RAUM)
-    c.pov.at(c.t0, (0.12, -1.55, 1.25), k + V((0, 0, -0.14)), 0.01, lens=30)
-    c.pov.at(c.t0 + 0.05, (0.1, -1.3, 1.3), None, max(0.8, c.t1 - c.t0))
+    k = kopf("Gamer", G_BAUM)
+    d = richtung(-40.0)
+    c.pov.at(c.t0, k + d * 1.25 + V((0, 0, -0.4)), k + V((0, 0, -0.14)), 0.01, lens=30)
+    c.pov.at(c.t0 + 0.05, k + d * 1.05 + V((0, 0, -0.35)), None, max(0.8, c.t1 - c.t0))
     for t in (t_m, t_g, t_l):
         c.pov.stoss(t + 0.05, 0.008, 0.25)
 
 
 @shot("03b_hose", "zimmer", lambda T: T.W("p03", 3))
 def s03b(c):
-    """„Hose? Zweimal kontrolliert.“ – Kamera kippt runter auf die Jeans; er guckt zweimal nach und nickt."""
+    """„Hose? Dreimal kontrolliert.“ – Kamera kippt runter auf die Jeans; er guckt dreimal nach und nickt."""
     zimmer(c)
-    g = gamer(c, G_RAUM, 0.0, look="cam", schwank=0.2)
+    g = gamer(c, G_BAUM, -40.0, look="cam", schwank=0.2)
     g.arm(c.t0, "beide", "posen", 0.01)
     g.brow(c.t0, "skeptisch", 0.01)
     t_z = c.W("p03", 4)
-    hose = (G_RAUM[0], G_RAUM[1] - 0.1, 0.6)
-    g.look(c.t0 + 0.05, hose, 0.2)
-    for k in range(2):
-        g.bend(t_z + 0.3 * k, (12.0, 0.0), 0.12)
-        g.bend(t_z + 0.15 + 0.3 * k, (2.0, 0.0), 0.12)
-    g.look(t_z + 0.7, "cam", 0.2)
-    g.mund(t_z + 0.7, "grinsen", 0.12)
+    d = richtung(-40.0)
+    b = V((G_BAUM[0], G_BAUM[1], 0.0))
+    hose = b + d * 0.1 + V((0, 0, 0.6))
+    g.look(c.t0 + 0.05, tuple(hose), 0.2)
+    for k in range(3):
+        g.bend(t_z + 0.24 * k, (12.0, 0.0), 0.1)
+        g.bend(t_z + 0.12 + 0.24 * k, (2.0, 0.0), 0.1)
+    g.look(t_z + 0.75, "cam", 0.2)
+    g.mund(t_z + 0.75, "grinsen", 0.12)
     c.pov.shake = 0.25
-    c.pov.at(c.t0, (0.1, -1.55, 1.45), (0.0, -0.35, 1.45), 0.01, lens=30)
-    c.pov.at(c.t0 + 0.12, (0.08, -1.75, 1.0), (0.0, -0.35, 0.6), 0.35, lens=26)
+    c.pov.at(c.t0, b + d * 1.2 + V((0, 0, 1.45)), b + V((0, 0, 1.45)), 0.01, lens=30)
+    c.pov.at(c.t0 + 0.12, b + d * 1.4 + V((0, 0, 1.0)), b + V((0, 0, 0.6)), 0.35, lens=26)
     c.pov.stoss(t_z + 0.05, 0.006, 0.3)
 
 
-# ================================================================== STRASSE: Baumverkauf
-@shot("04a_verkauf", "strasse", lambda T: T.S("p04"))
+# ================================================================== MARKT
+@shot("04a_markt", "markt", lambda T: T.S("p04"))
 def s04a(c):
-    """„Vor dem Kiosk verkauft der Kassierer jetzt Bäume.“ – Totale: Banner, Bäume, Netzmaschine, der Riese;
-    er schlurft von links zum Klapptisch."""
-    strasse(c)
-    k = figur(c, "Kassierer", KASS, 0.0, look=(6.0, -2.0, 1.4), augen="wach")
-    k.idle = 0.5
-    t_an = c.t0 + 1.5
-    g = gamer(c, (6.1, -2.15), 90.0, look=kopf("Kassierer", KASS), schwank=0.6)
-    g.move(c.t0, t_an, (G_LOT[0], G_LOT[1], 0.0), walk=True)
-    g.move(t_an, t_an + 0.35, (G_LOT[0], G_LOT[1], 0.0), walk=False, rot=180.0)
-    k.look(c.t0 + 0.6, kopf("Gamer", G_LOT), 0.3)
+    """„Auf dem Markt …“ – von hoch hinter dem Torbogen: vier Buden, Karussell, Lichterketten; er schlurft rein."""
+    markt(c, dackel=True)
+    kassierer(c, look=(6.0, -5.0, 1.4))
+    oma(c, OMA_WEG, rot=heading(OMA_WEG, M), look=(M.x, M.y, 1.2))
+    dackel(c, (OMA_WEG[0] + 0.35, OMA_WEG[1] - 0.25), 120.0)
+    for k, nm in enumerate(("Kind1", "Kind4")):
+        p = ((5.75, -8.4), (6.9, -8.75))[k]
+        figur(c, nm, p, heading(p, M), look=(M.x, M.y, 1.2), mund="grinsen")
+    g = gamer(c, (-0.2, -5.75), 90.0, look=None, schwank=0.8)
+    g.move(c.t0, c.t1 + 0.5, (2.9, -5.75, 0.0), walk=True)
+    g.eyes(c.t0, "riesig", 0.01)
     c.pov.shake = 0.3
-    c.pov.at(c.t0, (7.9, -7.6, 1.8), (8.6, -0.8, 2.3), 0.01, lens=17)
-    c.pov.at(c.t0 + 0.05, (7.9, -7.2, 1.78), None, max(0.8, c.t1 - c.t0))
+    c.pov.at(c.t0, (-2.5, -6.0, 2.3), (7.0, -6.2, 1.5), 0.01, lens=18)
+    c.pov.at(c.t0 + 0.05, (-2.1, -6.0, 2.25), None, max(0.8, c.t1 - c.t0))
 
 
-@shot("04b_hosenblick", "strasse", lambda T: T.W("p04", 8))
+@shot("04b_stand", "markt", lambda T: T.W("p04", 4))
 def s04b(c):
-    """„Er guckt sofort auf deine Hose.“ – aus deinen Augen: er beugt sich über den Klapptisch, Blick runter, Augen schmal."""
-    strasse(c)
-    k = figur(c, "Kassierer", KASS, 0.0, look="cam", augen="wach", braue="sorge")
+    """„… steht der Kassierer jetzt am Punschstand.“ – der Stand schräg von vorn: Schild PUNSCH, Preistafel, er
+    rührt im dampfenden Topf."""
+    markt(c)
+    k = kassierer(c, look=(TOPF.x, TOPF.y, TOPF.z), augen="halb")
+    k.bend(c.t0, (14.0, 0.0), 0.01)
+    k.arm(c.t0, "l", "greifen", 0.01)
+    c.wackel("Kassierer_schulter_l", 2, c.t0, c.t1 + 0.3, 14.0, 1.4)
+    c.pov.shake = 0.25
+    c.pov.at(c.t0, (6.35, -4.75, 1.55), (8.0, -2.85, 1.55), 0.01, lens=22)
+    c.pov.at(c.t0 + 0.05, (6.5, -4.6, 1.55), None, max(0.8, c.t1 - c.t0), lens=23)
+
+
+@shot("04c_nadeln", "markt", lambda T: T.W("p04", 9))
+def s04c(c):
+    """„Er hat noch Nadeln im Bart.“ – nah: Tannennadeln im Vollbart; er guckt hoch, Augen halb."""
+    markt(c)
+    k = kassierer(c, look="cam", augen="halb", braue="sorge")
+    k.idle = 0.25
+    c.pov.shake = 0.2
+    kk = kopf("Kassierer", KP)
+    c.pov.at(c.t0, (KP[0] + 0.06, KP[1] - 0.8, 1.58), kk + V((0, 0, -0.1)), 0.01, lens=32)
+    c.pov.at(c.t0 + 0.05, (KP[0] + 0.05, KP[1] - 0.66, 1.56), kk + V((0, 0, -0.12)), max(0.6, c.t1 - c.t0), lens=36)
+
+
+@shot("05a_hosenblick", "markt", lambda T: T.S("p05"))
+def s05a(c):
+    """„Er guckt sofort auf deine Hose.“ – aus deinen Augen: er beugt sich über die Theke, Blick runter, Augen schmal."""
+    markt(c)
+    k = kassierer(c, look="cam", augen="wach", braue="sorge")
     t_g = c.t0 + 0.15
-    k.bend(t_g, (16.0, 0.0), 0.3)
-    k.look(t_g, (G_LOT[0], G_LOT[1] + 0.1, 0.6), 0.25)
+    k.bend(t_g, (20.0, 0.0), 0.3)
+    k.look(t_g, (GP[0], GP[1] + 0.1, 0.6), 0.25)
     k.eyes(t_g, "schmal", 0.15)
     c.pov.shake = 0.3
-    kk = kopf("Kassierer", KASS)
-    c.pov.at(c.t0, (G_LOT[0] + 0.02, G_LOT[1] + 0.02, 1.66), kk + V((0, -0.1, -0.24)), 0.01, lens=30)
-    c.pov.at(c.t0 + 0.05, (G_LOT[0] + 0.03, G_LOT[1] + 0.16, 1.63), None, max(0.6, c.t1 - c.t0), lens=31)
+    kk = kopf("Kassierer", KP)
+    c.pov.at(c.t0, (GP[0] + 0.02, GP[1] + 0.05, 1.64), kk + V((0, -0.12, -0.26)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, (GP[0] + 0.03, GP[1] + 0.2, 1.62), None, max(0.6, c.t1 - c.t0), lens=30)
 
 
-@shot("04c_allesda", "strasse", lambda T: T.W("p04", 14))
-def s04c(c):
-    """„Alles da.“ – flach auf die Beine: Jeans in den Tennissocken, Badelatschen; Ruck auf „da“."""
-    strasse(c)
-    figur(c, "Kassierer", KASS, 0.0, look=(G_LOT[0], G_LOT[1], 0.6), augen="schmal")
-    g = gamer(c, G_LOT, 180.0, look=kopf("Kassierer", KASS), schwank=0.2)
-    g.arm(c.t0, "beide", "posen", 0.01)
-    c.pov.shake = 0.2
-    c.pov.at(c.t0, (G_LOT[0] - 0.85, G_LOT[1] - 0.45, 0.72), (G_LOT[0], G_LOT[1], 0.42), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, (G_LOT[0] - 0.72, G_LOT[1] - 0.4, 0.68), None, max(0.5, c.t1 - c.t0), lens=30)
-    c.pov.stoss(c.W("p04", 15), 0.008, 0.3)
-
-
-@shot("05a_zeigen", "strasse", lambda T: T.S("p05"))
-def s05a(c):
-    """„Du zeigst ganz nach oben.“ – Untersicht: er streckt den Arm zur Spitze des Riesen, Augen leuchten."""
-    strasse(c)
-    rot = heading(G_RIESE, RIESE)
-    g = gamer(c, G_RIESE, rot, look=(RIESE[0], RIESE[1], 8.0), schwank=0.5)
-    g.arm(c.t0 + 0.1, "r", "hand_hoch", 0.3)
-    g.eyes(c.t0, "riesig", 0.01)
-    g.mund(c.t0 + 0.2, "grinsen", 0.12)
-    c.pov.shake = 0.3
-    c.pov.at(c.t0, (9.35, -3.75, 0.55), (11.3, -1.5, 3.3), 0.01, lens=16)
-    c.pov.at(c.t0 + 0.05, (9.45, -3.6, 0.5), (11.4, -1.45, 3.6), max(0.8, c.t1 - c.t0))
-
-
-@shot("05b_riese", "strasse", lambda T: T.W("p05", 5))
+@shot("05b_allesda", "markt", lambda T: T.W("p05", 6))
 def s05b(c):
-    """„Auf den Riesen. Acht fucking Meter.“ – Kamera fährt am Riesen hoch bis zur Spitze; Schlag auf „Meter“."""
-    strasse(c)
-    t_a = c.W("p05", 8)
-    c.pov.shake = 0.25
-    c.pov.at(c.t0, (10.0, -5.8, 1.3), (12.2, -1.35, 1.2), 0.01, lens=18)
-    c.pov.at(c.t0 + 0.05, (10.0, -5.8, 1.5), (12.2, -1.35, 7.2), max(0.5, t_a - c.t0 - 0.05), lens=18)
-    c.pov.stoss(c.W("p05", 10), 0.012, 0.4)
-
-
-@shot("06k_netz", "strasse", lambda T: T.S("k01"))
-def s06k(c):
-    """Kassierer: „Der? Moment… ich mach nur schnell das Netz drum.“ – guckt hoch, hebt das Netzbündel, dreht sich
-    zum Riesen. Danach ist er nie mehr ganz im Bild."""
-    strasse(c)
-    rot = heading(K_RIESE, G_RIESE)
-    k = figur(c, "Kassierer", K_RIESE, rot, look=kopf("Gamer", G_RIESE), augen="wach")
-    k.say(c.S("k01"), c.env("k01"))
-    t_der, t_mom, t_netz = c.W("k01", 0), c.W("k01", 1), c.W("k01", 7)
-    k.look(t_der, (RIESE[0], RIESE[1], 7.0), 0.2)
-    k.eyes(t_der, "riesig", 0.1)
-    k.look(t_mom, kopf("Gamer", G_RIESE), 0.2)
-    k.eyes(t_mom, "wach", 0.1)
-    k.arm(t_mom, "l", "hochhalten", 0.3)             # linke Hand: das Bündel verdeckt sonst sein Gesicht
-    c.halte("Kassierer", "l", "netzrolle", loc=(0.0, -0.06, -0.1), rot=(0, 0, 0))
-    k.mund(t_netz, "grinsen", 0.12)
-    gamer(c, G_RIESE, heading(G_RIESE, K_RIESE), look=kopf("Kassierer", K_RIESE), schwank=0.4)
-    c.pov.shake = 0.3
-    kk = kopf("Kassierer", K_RIESE)
-    c.pov.at(c.t0, (10.22, -2.12, 1.6), kk + V((0.05, 0, -0.1)), 0.01, lens=30)
-    c.pov.at(c.t0 + 0.05, (10.3, -2.0, 1.6), None, max(0.8, c.t1 - c.t0), lens=32)
-
-
-@shot("06a_warten", "strasse", lambda T: T.S("p06"))
-def s06a(c):
-    """„Du wartest. Zehn Sekunden. Viel zu lang.“ – er starrt aufs leere Handgelenk, hinter ihm wackelt der Riese."""
-    strasse(c)
-    g = gamer(c, G_RIESE, 200.0, look=None, schwank=0.6)
-    g.arm(c.t0, "l", "handy_schauen", 0.01)
-    g.look(c.t0, (G_RIESE[0] + 0.1, G_RIESE[1] - 0.3, 1.1), 0.01)
-    g.eyes(c.t0, "schmal", 0.01)
-    g.brow(c.t0, "boese", 0.01)
-    t_v = c.W("p06", 4)
-    g.look(t_v, "cam", 0.2)
-    g.eyes(t_v, "halb", 0.12)
-    g.bend(t_v, (-4.0, 0.0), 0.3)
-    c.wackel("riesenbaum", 0, c.t0 + 0.2, c.t1 + 0.5, 1.3, 2.6)
-    c.wackel("riesenbaum", 1, c.t0 + 0.6, c.t1 + 0.5, 1.0, 3.3)
-    c.pov.shake = 0.3
-    c.pov.at(c.t0, (9.7, -4.2, 1.5), (11.0, -1.6, 2.1), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, (9.75, -4.0, 1.5), None, max(0.8, c.t1 - c.t0))
-
-
-@shot("06b_fuenfzig", "strasse", lambda T: T.W("p06", 7))
-def s06b(c):
-    """„Du legst fünfzig Euro hin“ – nah am Klapptisch: seine Hand knallt den Fünfziger hin."""
-    strasse(c)
-    g = gamer(c, G_LOT, 180.0, look=(KASSE[0], KASSE[1], 0.8), schwank=0.2)
-    t_hin = c.WE("p06", 11) - 0.1
-    g.arm(c.t0, "r", "geben", 0.01)
-    g.bend(c.t0, (10.0, 0.0), 0.01)
-    g.bend(t_hin - 0.25, (24.0, 0.0), 0.25)
-    c.halte("Gamer", "r", "schein", loc=(0.0, -0.05, -0.1), rot=(0, 0, 0))
-    tisch = (KASSE[0] - 0.05, KASSE[1] - 0.05, ST.KASSE_Z + 0.004)
-    c.schieb("schein_tisch", [(c.t0, WEG), (t_hin, WEG), (t_hin + 0.01, tisch)], ease="linear")
-    c.dreh("schein_tisch", 2, [(c.t0, 8.0)])
-    c.skal("handschein_Gamer_r", [(c.t0, 1.0), (t_hin, 1.0), (t_hin + 0.01, 0.0)], ease="linear")
-    g.arm(t_hin + 0.1, "r", "stehen", 0.3)
-    g.bend(t_hin + 0.1, (4.0, 0.0), 0.3)
-    c.pov.shake = 0.25
-    c.pov.at(c.t0, (8.72, -0.98, 1.4), (8.32, -1.85, 1.1), 0.01, lens=24)
-    c.pov.at(c.t0 + 0.05, (8.7, -1.04, 1.38), None, max(0.6, c.t1 - c.t0), lens=25)
-    c.pov.stoss(t_hin, 0.008, 0.3)
-
-
-@shot("06c_mitnehmen", "strasse", lambda T: T.W("p06", 12))
-def s06c(c):
-    """„und nimmst ihn einfach mit.“ – Totale: er kippt den Riesen auf die Schulter und schleift ihn davon."""
-    strasse(c)
-    x0, y = RIESE[0] - 0.25, RIESE[1]
-    t_a, t_b = c.t0 + 0.05, c.t0 + 0.55
-    g = gamer(c, (x0, y), -90.0, look=None, schwank=0.3)
-    g.arm(c.t0, "l", "sack", 0.15)
-    g.bend(t_a, (16.0, 0.0), 0.4)
-    g.move(t_b, c.t1 + 0.6, (x0 - 3.0, y, 0.0), walk=True)
-    p_b = V((x0, y, 0.0)) + TRAG
-    p_e = V((x0 - 3.0, y, 0.0)) + TRAG
-    c.schieb("riesenbaum", [(c.t0, (RIESE[0], RIESE[1], 0.0)), (t_a, (RIESE[0], RIESE[1], 0.0)), (t_b, tuple(p_b))],
-             ease="inout")
-    c.schieb("riesenbaum", [(t_b, tuple(p_b)), (c.t1 + 0.6, tuple(p_e))], ease="inout")
-    c.dreh("riesenbaum", 1, [(c.t0, 0.0), (t_a, 0.0), (t_b, KIPP)], ease="in")
-    c.skal("riesenbaum", [(c.t0, (1.0, 1.0, 1.0)), (t_a, (1.0, 1.0, 1.0)), (t_b, FLACH)])   # nur Tupel interpolieren
-    c.pov.shake = 0.3
-    c.pov.at(c.t0, (10.0, -8.6, 2.1), (11.4, -1.2, 2.5), 0.01, lens=16)
-    c.pov.at(c.t0 + 0.05, (9.8, -8.4, 2.0), (11.0, -1.2, 2.2), max(0.8, c.t1 - c.t0))
-
-
-# ------------------------------------------------------------------ der schwere Heimweg
-@shot("07a_schwer", "strasse", lambda T: T.S("p07"))
-def s07a(c):
-    """„Der Baum ist komisch schwer.“ – vorn mitfahrend: er keucht, vorgebeugt, der Riese schleift hinterher."""
-    strasse(c)
-    x0, x1 = 6.6, 5.6
-    g = schlepp(c, x0, x1, c.t0, c.t1 + 0.3, look=None, schwank=0.4)
-    g.bend(c.t0, (24.0, 0.0), 0.01)
-    g.eyes(c.t0, "zu", 0.01)
-    g.brow(c.t0, "boese", 0.01)
-    g.mund(c.t0, "schock", 0.01)
-    g.gang = 0.6
-    t_k = c.W("p07", 3)
-    g.eyes(t_k, "schmal", 0.15)
-    g.look(t_k, (x0 + 4.0, -1.3, 0.8), 0.3)
-    c.pov.shake = 0.35
-    c.pov.at(c.t0, (x0 - 2.5, -3.5, 1.25), (x0 + 1.3, -1.3, 1.05), 0.01, lens=20)
-    c.pov.at(c.t0 + 0.05, (x1 - 2.4, -3.45, 1.25), (x1 + 1.3, -1.3, 1.05), max(0.8, c.t1 + 0.3 - c.t0), lens=20)
-
-
-@shot("07b_dose", "strasse", lambda T: T.W("p07", 5))
-def s07b(c):
-    """„Egal. Noch eine Dose.“ – er bleibt stehen, Dose aus der Tasche, ZISCH, Kopf in den Nacken."""
-    strasse(c)
-    xg = 5.4
-    g = schlepp(c, xg, look="cam", schwank=0.6)
-    g.eyes(c.t0, "halb", 0.01)
-    g.arm(c.t0 + 0.05, "r", "dose", 0.25)
-    c.halte("Gamer", "r", "dose")
-    t_z = c.W("p07", 6)
-    g.bend(t_z + 0.2, (-12.0, 0.0), 0.3)
-    g.eyes(t_z + 0.2, "zu", 0.1)
-    c.pov.shake = 0.3
-    k = kopf("Gamer", (xg, -1.3))
-    c.pov.at(c.t0, (xg - 1.35, -2.4, 1.6), k + V((0, 0, -0.15)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, (xg - 1.2, -2.25, 1.6), None, max(0.6, c.t1 - c.t0), lens=30)
-    c.pov.stoss(t_z, 0.006, 0.25)
-
-
-@shot("08a_oma", "strasse", lambda T: T.S("p08"))
-def s08a(c):
-    """„Die Oma bekreuzigt sich. Schon wieder.“ – aus deinen Augen beim Schleifen: die Oma vorn auf dem Gehweg."""
-    strasse(c)
-    c.schieb("riesenbaum", [(c.t0, WEG)])
-    oma = (3.0, -1.95)
-    o = figur(c, "Oma", oma, heading(oma, (4.2, -1.35)), look="cam", augen="riesig", braue="schreck")
-    o.idle = 0.4
-    bekreuzigen(o, c.W("p08", 2))
-    t_s = c.W("p08", 4)
-    o.look(t_s, (oma[0] + 0.3, oma[1] + 0.3, 3.0), 0.3)
-    o.eyes(t_s, "halb", 0.15)
-    zuckt(o, t_s + 0.1, c.t1 - 0.1)
-    c.pov.shake = 0.45
-    ko = kopf("Oma", oma)
-    c.pov.at(c.t0, (4.25, -1.3, 1.62), ko + V((0, 0, -0.14)), 0.01, lens=30)
-    c.pov.at(c.t0 + 0.05, (3.9, -1.36, 1.6), None, c.t1 - c.t0 + 0.3, lens=30)
-
-
-@shot("08b_dackel", "strasse", lambda T: T.W("p08", 6))
-def s08b(c):
-    """„Ihr Dackel bellt den Baum an.“ – auf Dackelhöhe: er kläfft die vorbeischleifende Krone an."""
-    strasse(c, dackel=True)
-    schlepp(c, 2.8, 2.2, c.t0, c.t1 + 0.4, schwank=0.4)
-    d = (6.0, -2.3)
-    c.schieb("dackel", [(c.t0, (d[0], d[1], 0.0))])
-    c.dreh("dackel", 2, [(c.t0, 180.0)])
-    c.huepf("dackel", c.t0 + 0.1, c.t1, 0.035, 3.6)
-    c.wackel("dackel_kopf", 0, c.t0 + 0.1, c.t1, 14.0, 3.6)
-    c.wackel("dackel_schwanz", 2, c.t0, c.t1, 30.0, 5.0)
-    c.pov.shake = 0.35
-    c.pov.at(c.t0, (6.8, -2.55, 0.38), (5.95, -2.1, 0.45), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, (6.74, -2.52, 0.37), None, max(0.6, c.t1 - c.t0))
-
-
-@shot("09a_kind", "strasse", lambda T: T.S("p09"))
-def s09a(c):
-    """„Ein Kind winkt dem Baum.“ – der Kleine (Kritzel aus Folge 3) am Bordstein winkt der vorbeischleifenden Krone."""
-    strasse(c)
-    schlepp(c, 1.6, 1.0, c.t0, c.t1 + 0.4, y=-0.6, schwank=0.4)     # Krone weiter weg vom Bordstein
-    kp = (5.6, -2.5)
-    k = figur(c, "Kind2", kp, 180.0, look="cam", mund="grinsen", augen="wach")
-    c.skal("Kind2_kritzel", [(c.t0, 1.0)])
-    k.arm(c.t0, "r", "winken", 0.01)
-    c.wackel("Kind2_hand_r", 1, c.t0, c.t1 + 0.3, 20.0, 1.8)
-    c.pov.shake = 0.3
-    c.pov.at(c.t0, (5.95, -1.6, 1.12), (5.6, -2.5, 0.92), 0.01, lens=26)     # die Krone zieht an ihr vorbei
-    c.pov.at(c.t0 + 0.05, (5.4, -1.6, 1.12), None, c.t1 - c.t0 + 0.4)
-
-
-@shot("09b_winkt", "strasse", lambda T: T.W("p09", 5))
-def s09b(c):
-    """„Der Baum winkt zurück.“ – nah an der Krone: eine Hand im roten Ärmel schiebt sich raus und winkt."""
-    strasse(c)
-    xg = 1.0
-    schlepp(c, xg, schwank=0.4)
-    hand = arm_aus_krone(c, xg, c.t0 + 0.1)
-    c.wackel("karm", 1, c.t0 + 0.35, c.t1 + 0.5, 26.0, 2.0)
-    c.pov.shake = 0.25
-    c.pov.at(c.t0, hand + V((-0.45, -1.85, 0.15)), hand + V((0.0, 0.25, -0.1)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, hand + V((-0.4, -1.65, 0.12)), None, max(0.6, c.t1 - c.t0), lens=30)
-
-
-@shot("09c_schlafen", "strasse", lambda T: T.W("p09", 9))
-def s09c(c):
-    """„Okay. Du solltest echt mal schlafen.“ – er guckt zurück zum Baum, dann zu dir: Schlafaugen, langer Blinzler."""
-    strasse(c)
-    xg = 1.0
-    g = schlepp(c, xg, look=(xg + 4.0, -1.5, 1.0), schwank=1.2)
-    g.eyes(c.t0, "wach", 0.01)
-    g.brow(c.t0, "skeptisch", 0.01)
-    t_d = c.W("p09", 10)
-    g.look(t_d, "cam", 0.25)
-    g.eyes(t_d, "halb", 0.15)
-    t_s = c.W("p09", 14)
-    g.eyes(t_s, "zu", 0.2)
-    g.eyes(t_s + 0.45, "halb", 0.2)
-    c.pov.shake = 0.3
-    k = kopf("Gamer", (xg, -1.3))
-    c.pov.at(c.t0, (xg - 1.05, -1.95, 1.62), k + V((0.05, 0, -0.06)), 0.01, lens=30)
-    c.pov.at(c.t0 + 0.05, (xg - 0.9, -1.85, 1.62), None, max(0.6, c.t1 - c.t0), lens=33)
-
-
-@shot("10a_hilfe", "strasse", lambda T: T.S("k02"))
-def s10a(c):
-    """„Hilfe! Hilfe!“ (gedämpft aus dem Baum) – die Krone zappelt, die Hand fuchtelt."""
-    strasse(c)
-    xg = 1.0
-    schlepp(c, xg, schwank=0.4)
-    hand = arm_aus_krone(c, xg, c.t0 - 1.0)
-    c.wackel("karm", 1, c.t0, c.t1 + 0.5, 34.0, 4.2)
-    c.wackel("riesenbaum", 0, c.t0, c.t1 + 0.5, 1.6, 5.0)
-    c.pov.shake = 0.45
-    c.pov.at(c.t0, hand + V((-0.5, -1.75, 0.0)), hand + V((0.1, 0.3, -0.25)), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, hand + V((-0.45, -1.6, 0.0)), None, max(0.5, c.t1 - c.t0))
-
-
-@shot("10b_singen", "strasse", lambda T: T.S("p10"))
-def s10b(c):
-    """„Der Baum ruft Hilfe. Du singst einfach lauter.“ – vorn mitfahrend: Arm auf, Augen zu, er schmettert."""
-    strasse(c)
-    x0, x1 = 0.9, 0.45
-    g = schlepp(c, x0, x1, c.t0, c.t1 + 0.3, look=None, schwank=0.6)
-    g.bend(c.t0, (6.0, 0.0), 0.01)
-    t_s = c.W("p10", 5)
-    g.arm(t_s - 0.1, "r", "singen", 0.25)
-    g.eyes(t_s - 0.1, "zu", 0.12)
-    g.look(t_s - 0.1, (x0 - 3.0, -1.3, 3.0), 0.3)
-    singt(g, t_s, c.t1 + 0.2)
-    c.pov.shake = 0.35
-    c.pov.at(c.t0, (x0 - 1.9, -2.05, 1.55), (x0, -1.3, 1.55), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, (x1 - 1.85, -2.0, 1.55), (x1, -1.3, 1.55), max(0.6, c.t1 - c.t0), lens=26)
-
-
-@shot("10c_refrain", "strasse", lambda T: T.W("p10", 8))
-def s10c(c):
-    """„Du bist so fucking high.“ – Gesicht nah, er singt mit geschlossenen Augen; Schlag auf „high“."""
-    strasse(c)
-    xg = 0.45
-    g = schlepp(c, xg, look="cam", schwank=0.8)
-    g.bend(c.t0, (4.0, 0.0), 0.01)
-    g.eyes(c.t0, "zu", 0.01)
-    g.arm(c.t0, "r", "singen", 0.01)
-    t_h = c.W("p10", 12)
-    singt(g, c.t0, t_h - 0.1)
-    refrain_schlag(c, g, t_h)
-    c.pov.shake = 0.4
-    k = kopf("Gamer", (xg, -1.3))
-    c.pov.at(c.t0, (xg - 0.95, -1.75, 1.66), k + V((0, 0, -0.03)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, (xg - 0.8, -1.68, 1.66), None, max(0.5, t_h - c.t0), lens=32)
-
-
-# ------------------------------------------------------------------ die Haustür
-def tuerbaum(c):
-    """Der Riese steckt in seiner Haustür: Stammende im Flur, die erste Etage klemmt in der Zarge."""
-    c.dreh("haustuer", 2, [(c.t0, 85.0)])
-    c.schieb("riesenbaum", [(c.t0, (0.0, 1.0, 1.05))])
-    c.dreh("riesenbaum", 0, [(c.t0, 95.0)])
-    c.dreh("riesenbaum", 1, [(c.t0, 0.0)])
-    c.skal("riesenbaum", [(c.t0, (1.0, 0.8, 1.0))])
-
-
-@shot("11a_tuer", "strasse", lambda T: T.S("p11"))
-def s11a(c):
-    """„Zu Hause passt er nicht durch die Tür. Du drückst.“ – schräg von oben: der Riese klemmt in der Haustür, die
-    Zweige drücken gegen die Fassade; er stemmt sich seitlich gegen den Baum."""
-    strasse(c)
-    tuerbaum(c)
-    gp = (-1.35, -1.9)
-    g = gamer(c, gp, heading(gp, (-0.6, -1.3)), look=(-0.5, -1.0, 1.1), schwank=0.3)
-    t_d = c.W("p11", 8)
-    g.arm(c.t0, "beide", "schieben", 0.01)
-    g.bend(c.t0, (10.0, 0.0), 0.01)
-    g.bend(t_d, (28.0, 0.0), 0.2)
-    g.eyes(t_d, "zu", 0.12)
-    g.mund(t_d, "schock", 0.12)
-    g.brow(t_d, "boese", 0.12)
-    c.wackel("riesenbaum", 2, t_d, c.t1 + 0.3, 1.2, 3.0)
-    c.pov.shake = 0.35
-    c.pov.at(c.t0, (1.7, -4.5, 2.6), (-0.45, -1.0, 1.0), 0.01, lens=18)
-    c.pov.at(c.t0 + 0.05, (1.55, -4.25, 2.5), None, max(0.8, c.t1 - c.t0))
-    c.pov.stoss(t_d, 0.008, 0.3)
-
-
-@shot("11b_flucht", "strasse", lambda T: T.W("p11", 10))
-def s11b(c):
-    """„Der Baum flucht.“ – über seine Schulter: die Zweige in der Tür zucken wild, er weicht zurück."""
-    strasse(c)
-    tuerbaum(c)
-    gp = (-1.35, -1.9)
-    g = gamer(c, gp, heading(gp, (-0.6, -1.3)), look=(-0.4, -0.9, 1.3), schwank=0.3)
-    g.move(c.t0 + 0.1, c.t0 + 0.4, (gp[0] - 0.3, gp[1] - 0.25, 0.0), walk=False)
-    g.eyes(c.t0, "riesig", 0.01)
-    g.brow(c.t0, "skeptisch", 0.01)
-    g.eyes(c.t0 + 0.6, "schmal", 0.15)
-    g.bend(c.t0 + 0.45, (-6.0, 6.0), 0.3)
-    c.wackel("riesenbaum", 2, c.t0, c.t1 + 0.3, 2.6, 6.0)
-    c.wackel("riesenbaum", 0, c.t0 + 0.1, c.t1 + 0.3, 1.5, 7.0)
-    c.pov.shake = 0.5
-    c.pov.at(c.t0, (-2.65, -3.15, 1.75), (-0.5, -0.9, 1.15), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, (-2.55, -3.0, 1.73), None, max(0.5, c.t1 - c.t0))
-
-
-# ================================================================== ZIMMER: der Baum ist drin
-@shot("12a_decke", "zimmer", lambda T: T.S("p12"))
-def s12a(c):
-    """„Egal. Du biegst die Spitze unter die Decke.“ – Kamera fährt am Stamm hoch: der Riese knickt unter der Decke
-    ab; er stemmt die Arme gegen den umgebogenen Teil. Noch ungeschmückt."""
-    zimmer(c, baum=True, deko=False)
-    gp = (0.1, -0.3)
-    g = gamer(c, gp, 120.0, look=(0.2, -0.6, 2.4), schwank=0.3)
-    g.arm(c.t0, "beide", "kopf_schutz", 0.01)
-    g.eyes(c.t0, "wach", 0.01)
-    g.brow(c.t0, "boese", 0.01)
-    g.mund(c.t0, "schock", 0.01)
-    t_b = c.W("p12", 2)
-    g.bend(t_b, (-10.0, 0.0), 0.3)
-    c.pov.shake = 0.3
-    c.pov.at(c.t0, (-1.7, -1.8, 0.85), (0.6, -0.7, 1.0), 0.01, lens=16)
-    c.pov.at(c.t0 + 0.05, (-1.7, -1.8, 0.9), (0.1, -0.6, 2.15), max(0.8, c.t1 - c.t0 - 0.1), lens=16)
-
-
-@shot("12b_schmuecken", "zimmer", lambda T: T.W("p12", 8))
-def s12b(c):
-    """„Und schmückst ihn: Dosen, Socken, Lametta vom Kaktus.“ – er hängt eine Socke auf, dann Lametta."""
-    zimmer(c, baum=True)
-    gp = (0.1, -1.05)
-    g = gamer(c, gp, 70.0, look=(ZB[0], ZB[1] - 0.2, 1.4), schwank=0.3)
-    g.mund(c.t0, "grinsen", 0.01)
-    t_s, t_l = c.W("p12", 12), c.W("p12", 13)
-    g.arm(c.t0, "r", "hochhalten", 0.25)
-    c.halte("Gamer", "r", "socke5", loc=(0.0, -0.04, -0.06), rot=(0, 0, 0))
-    c.skal("handsocke5_Gamer_r", [(c.t0, 1.0), (t_l - 0.05, 1.0), (t_l, 0.0)], ease="linear")
-    c.halte("Gamer", "l", "lametta", loc=(0.0, -0.04, -0.06), rot=(0, 0, 0))
-    c.skal("handlametta_Gamer_l", [(c.t0, 0.0), (t_l - 0.05, 0.0), (t_l, 1.0)], ease="linear")
-    g.arm(t_l - 0.1, "r", "stehen", 0.3)
-    g.arm(t_l - 0.1, "l", "hochhalten", 0.3)
-    c.pov.shake = 0.25
-    c.pov.at(c.t0, (-1.05, -1.85, 1.5), (0.55, -0.85, 1.4), 0.01, lens=24)
-    c.pov.at(c.t0 + 0.05, (-0.95, -1.75, 1.5), None, max(0.8, c.t1 - c.t0), lens=26)
-
-
-@shot("13a_perfekt", "zimmer", lambda T: T.S("p13"))
-def s13a(c):
-    """„Perfekt.“ – Totale: er steht stolz vor dem geschmückten Riesen, Hände in den Hüften."""
-    zimmer(c, baum=True)
-    g = gamer(c, G_BAUM, -40.0, look="cam", schwank=0.3)
+    """„Alles da.“ – flach auf die Beine: Jeans in den Tennissocken, Badelatschen auf dem Pflaster; Ruck auf „da“."""
+    markt(c)
+    kassierer(c, look=(GP[0], GP[1], 0.6), augen="schmal")
+    g = gamer(c, GP, 180.0, look=kopf("Kassierer", KP), schwank=0.2)
     g.arm(c.t0, "beide", "posen", 0.01)
-    g.mund(c.t0, "grinsen", 0.01)
-    g.eyes(c.t0, "wach", 0.01)
+    c.pov.shake = 0.2
+    c.pov.at(c.t0, (GP[0] - 0.85, GP[1] - 0.5, 0.72), (GP[0], GP[1], 0.42), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, (GP[0] - 0.72, GP[1] - 0.44, 0.68), None, max(0.5, c.t1 - c.t0), lens=30)
+    c.pov.stoss(c.W("p05", 7), 0.008, 0.3)
+
+
+@shot("05c_bestellen", "markt", lambda T: T.W("p05", 8))
+def s05c(c):
+    """„Du bestellst einen Punsch. Den größten.“ – über die Schulter des Kassierers: er reckt die Hand ganz hoch."""
+    markt(c)
+    kassierer(c, look=kopf("Gamer", GP), augen="wach")
+    g = gamer(c, GP, 180.0, look=kopf("Kassierer", KP), schwank=0.4)
+    g.arm(c.t0, "r", "zeigen", 0.2)
+    t_g = c.W("p05", 12)
+    g.arm(t_g - 0.1, "r", "hand_hoch", 0.2)
+    g.eyes(t_g - 0.1, "riesig", 0.1)
+    g.mund(t_g, "grinsen", 0.1)
     c.pov.shake = 0.25
-    c.pov.at(c.t0, (-1.55, -1.85, 1.35), (0.3, -0.6, 1.5), 0.01, lens=17)
-    c.pov.at(c.t0 + 0.05, (-1.5, -1.8, 1.38), None, max(0.5, c.t1 - c.t0))
+    kg = kopf("Gamer", GP)
+    c.pov.at(c.t0, (KP[0] + 0.38, KP[1] + 0.3, 1.78), kg + V((0, 0, 0.05)), 0.01, lens=24)
+    c.pov.at(c.t0 + 0.05, (KP[0] + 0.34, KP[1] + 0.2, 1.76), None, max(0.6, c.t1 - c.t0), lens=26)
+    c.pov.stoss(t_g, 0.008, 0.3)
 
 
-@shot("13b_klopf", "zimmer", lambda T: T.W("p13", 1))
-def s13b(c):
-    """„Dann klopft es. Nicht an der Tür. Im Baum.“ – er guckt zur Tür, dann langsam zum Baum; Kamera schiebt sich
-    an die Zweige, die bei jedem Klopfen zucken."""
-    zimmer(c, baum=True)
-    g = gamer(c, G_BAUM, 60.0, look=(Z.TUER[0], Z.TUER[1], 1.4), schwank=0.2)
-    g.eyes(c.t0, "wach", 0.01)
-    t_n, t_i = c.W("p13", 4), c.W("p13", 8)
-    g.look(t_n, (ZB[0], ZB[1], 1.6), 0.5)
-    g.eyes(t_n, "riesig", 0.2)
-    g.brow(t_n, "schreck", 0.2)
-    for t in (c.W("p13", 2) - 0.02, c.W("p13", 2) + 0.26, c.WE("p13", 8) + 0.03, c.WE("p13", 8) + 0.31):   # = Klopfen im Ton
-        for nm in ("zimmerbaum", "zimmerbaum_deko"):
-            c.wackel(nm, 0, t, t + 0.22, 1.2, 9.0)
-    c.pov.shake = 0.2
-    k = kopf("Gamer", G_BAUM)
-    c.pov.at(c.t0, (-1.15, -1.3, 1.62), k + V((0.1, 0, -0.05)), 0.01, lens=28)
-    c.pov.at(t_i - 0.25, (-0.2, -0.95, 1.6), (ZB[0], ZB[1], 1.55), 0.6, lens=30)
+@shot("06k_allem", "markt", lambda T: T.S("k01"))
+def s06k(c):
+    """Kassierer: „Den größten? Für dich… mach ich ihn mit allem.“ – zwinkert, hebt die Riesentasse mit Sahnehaube."""
+    markt(c)
+    k = kassierer(c, look="cam", augen="wach")
+    k.say(c.S("k01"), c.env("k01"))
+    t_d, t_m = c.W("k01", 2), c.W("k01", 7)
+    k.eyes(c.t0, "riesig", 0.1)
+    k.eyes(t_d, "schmal", 0.15)
+    k.brow(t_d, "skeptisch", 0.15)
+    k.mund(t_d + 0.3, "grinsen", 0.12)
+    k.arm(t_m - 0.25, "r", "hochhalten", 0.3)
+    tasse(c, "Kassierer")
+    c.skal("handtasse_Kassierer_r", [(c.t0, 0.0), (t_m - 0.1, 0.0), (t_m + 0.05, 1.15), (t_m + 0.15, 1.0)], ease="out")
+    c.pov.shake = 0.3
+    kk = kopf("Kassierer", KP)
+    c.pov.at(c.t0, (KP[0] - 0.18, KP[1] - 1.25, 1.62), kk + V((0, 0, -0.04)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, (KP[0] - 0.14, KP[1] - 1.1, 1.64), kk + V((0, 0, 0.04)), max(0.8, c.t1 - c.t0), lens=28)
 
 
-# ================================================================== die Wendung
-@shot("14a_kassierer", "zimmer", lambda T: T.S("k03"))
-def s14a(c):
-    """Kassierer: „Junge… ich wollte nur das Netz drummachen.“ – sein Kopf schiebt sich aus den Zweigen: Socke auf
-    dem Kopf, Lametta im Haar, ins Netz gewickelt. Müde."""
-    zimmer(c, baum=True)
-    k = kassierer_im_baum(c, raus=c.t0 + 0.05)
-    k.say(c.S("k03"), c.env("k03"))
-    k.eyes(c.W("k03", 5), "schmal", 0.15)
-    gamer(c, G_BAUM, heading(G_BAUM, K_BAUM), look=kopf("Kassierer", K_BAUM), schwank=0.2)
-    c.pov.shake = 0.2
-    kk = kopf("Kassierer", K_BAUM)
-    c.pov.at(c.t0, (-0.45, -1.05, 1.68), kk + V((0.0, 0, -0.04)), 0.01, lens=30)
-    c.pov.at(c.t0 + 0.05, (-0.38, -1.0, 1.68), None, max(0.8, c.t1 - c.t0), lens=33)
+@shot("06a_schlucke", "markt", lambda T: T.S("p06"))
+def s06a(c):
+    """„Drei Schlucke. Dir wird warm.“ – von der Seite: drei große Schlucke aus der Riesentasse, dann HICKS."""
+    markt(c)
+    kassierer(c, look=kopf("Gamer", GP), augen="schmal", mund="grinsen")
+    g = gamer(c, GP, 180.0, look=None, schwank=0.4)
+    g.arm(c.t0, "r", "dose", 0.01)
+    tasse(c)
+    t_a, t_d = c.W("p06", 0), c.W("p06", 2)
+    for k in range(3):
+        t = t_a + 0.05 + 0.3 * k
+        g.bend(t, (-14.0, 0.0), 0.12)
+        g.bend(t + 0.15, (-6.0, 0.0), 0.12)
+    g.eyes(c.t0, "zu", 0.01)
+    g.eyes(t_d - 0.05, "riesig", 0.06)
+    g.mund(t_d - 0.05, "schock", 0.06)
+    g.bend(t_d - 0.05, (8.0, 0.0), 0.08)
+    g.bend(t_d + 0.15, (0.0, 0.0), 0.3)
+    g.eyes(t_d + 0.5, "halb", 0.3)
+    g.mund(t_d + 0.5, "grinsen", 0.2)
+    g.look(t_d + 0.4, "cam", 0.3)
+    c.pov.shake = 0.3
+    k = kopf("Gamer", GP)
+    c.pov.at(c.t0, (GP[0] + 0.95, GP[1] - 0.35, 1.62), k + V((-0.05, 0.12, -0.08)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, (GP[0] + 0.85, GP[1] - 0.32, 1.62), None, max(0.8, c.t1 - c.t0), lens=30)
+    c.pov.stoss(t_d, 0.012, 0.35)
 
 
-@shot("14b_weg", "zimmer", lambda T: T.S("p14"))
-def s14b(c):
-    """„Er hing den ganzen Weg in deinem Baum.“ – zwei im Bild: er erstarrt (Augen riesig), Lichterkette blinkt."""
-    zimmer(c, baum=True)
-    kassierer_im_baum(c)
-    g = gamer(c, G_BAUM, heading(G_BAUM, K_BAUM), look=kopf("Kassierer", K_BAUM), schwank=0.1)
-    g.blink_off = True
+@shot("06b_drunk", "markt", lambda T: T.W("p06", 5))
+def s06b(c):
+    """„Du bist dir sicher: Du bist so fucking drunk.“ – Gesicht nah, er schwankt stark, Bild kippt; Schlag auf
+    „drunk“."""
+    markt(c)
+    g = gamer(c, GP, 180.0, look="cam", schwank=3.2)
+    g.arm(c.t0, "r", "dose", 0.01)
+    tasse(c)
+    g.eyes(c.t0, "halb", 0.01)
+    g.mund(c.t0, "grinsen", 0.01)
+    t_d = c.W("p06", 13)
+    zuckt(g, c.t0 + 0.1, t_d - 0.2, amp=5.0, takt=0.55)
+    refrain_schlag(c, g, t_d)
+    c.pov.shake = 0.6
+    c.pov.tilt(c.t0, -6.0, 0.01)
+    c.pov.tilt(c.t0 + 0.05, 7.0, 0.9)
+    c.pov.tilt(c.t0 + 0.95, -5.0, 0.9)
+    c.pov.tilt(t_d - 0.1, 0.0, 0.2)
+    k = kopf("Gamer", GP)
+    c.pov.at(c.t0, (GP[0] + 0.08, GP[1] + 0.95, 1.66), k + V((0, 0, -0.02)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, (GP[0] + 0.06, GP[1] + 0.82, 1.66), None, max(0.5, t_d - c.t0), lens=32)
+
+
+@shot("07a_oma", "markt", lambda T: T.S("p07"))
+def s07a(c):
+    """„Du umarmst die Oma. Sie bekreuzigt sich.“ – er drückt die steife Oma; hinten filmt der Kassierer schon mit."""
+    markt(c, dackel=True)
+    k = kassierer(c, look=(6.3, -4.3, 1.4), rot=heading(KP, (6.3, -4.3)), augen="wach", mund="grinsen")
+    k.arm(c.t0, "r", "foto", 0.01)
+    c.halte("Kassierer", "r", "handy")
+    cam = (6.6, -5.65, 1.45)
+    o = oma(c, rot=heading(OMA_P, cam), look="cam", augen="riesig", braue="schreck", mund="schock")
+    dackel(c, (OMA_P[0] - 0.45, OMA_P[1] - 0.35), 30.0)
+    gp = (OMA_P[0] + 0.4, OMA_P[1] - 0.02)
+    g = gamer(c, (gp[0] + 0.35, gp[1] - 0.2), heading(gp, OMA_P), look=kopf("Oma", OMA_P), schwank=0.4)
+    g.move(c.t0, c.t0 + 0.35, (gp[0], gp[1], 0.0), walk=True)
+    g.arm(c.t0, "beide", "umarmen", 0.3)
+    g.eyes(c.t0 + 0.3, "zu", 0.15)
+    g.mund(c.t0 + 0.3, "grinsen", 0.1)
+    g.bend(c.t0 + 0.3, (8.0, 0.0), 0.2)
+    t_s = c.W("p07", 4)
+    g.move(t_s - 0.1, t_s + 0.3, (gp[0] + 0.3, gp[1] - 0.15, 0.0), walk=False)
+    g.arm(t_s - 0.1, "beide", "stehen", 0.3)
+    g.bend(t_s - 0.1, (0.0, 0.0), 0.3)
+    g.eyes(t_s, "halb", 0.15)
+    bekreuzigen(o, c.W("p07", 5))
+    c.pov.shake = 0.3
+    c.pov.at(c.t0, cam, (6.85, -4.2, 1.4), 0.01, lens=20)
+    c.pov.at(c.t0 + 0.05, (cam[0], cam[1] + 0.12, cam[2]), None, max(0.8, c.t1 - c.t0), lens=21)
+
+
+@shot("07b_tanz", "markt", lambda T: T.W("p07", 7))
+def s07b(c):
+    """„Du tanzt mit ihrem Dackel. Der Dackel führt.“ – Seite an Seite zur Kamera: der Dackel macht Männchen und hüpft,
+    er reißt die Arme hoch und hüpft mit; dann hüpft der Dackel zur Seite und dreht sich, er macht es nach."""
+    markt(c, dackel=True)
+    k = kassierer(c, look=(6.3, -4.4, 0.8), rot=heading(KP, (6.3, -4.4)), augen="wach", mund="grinsen")
+    k.arm(c.t0, "r", "foto", 0.01)
+    c.halte("Kassierer", "r", "handy")
+    oma(c, OMA_WEG, rot=heading(OMA_WEG, D_TANZ), look=(D_TANZ[0], D_TANZ[1], 0.5), augen="riesig", braue="schreck")
+    t_f = c.W("p07", 12)
+    d0 = (6.6, -4.45)
+    z = 0.1
+    c.schieb("dackel", [(c.t0, (d0[0], d0[1], z)), (t_f, (d0[0], d0[1], z)), (t_f + 0.45, (d0[0] + 0.5, d0[1], z))])
+    c.huepf("dackel", c.t0, c.t1 + 0.3, 0.05, 2.3)
+    c.dreh("dackel", 0, [(c.t0, -60.0)])
+    c.dreh("dackel", 2, [(c.t0, 0.0), (t_f + 0.4, 0.0), (t_f + 0.9, 360.0)])
+    c.wackel("dackel_schwanz", 2, c.t0, c.t1 + 0.3, 30.0, 5.0)
+    g0 = (6.0, -4.35)
+    g = gamer(c, g0, 0.0, look="cam", schwank=0.6)
+    g.arm(c.t0, "beide", "jubel", 0.01)
+    c.wackel("Gamer_schulter_r", 0, c.t0, c.t1 + 0.3, 22.0, 2.3)
+    c.wackel("Gamer_schulter_l", 0, c.t0, c.t1 + 0.3, 22.0, 2.3)
+    g.eyes(c.t0, "zu", 0.01)
+    g.mund(c.t0, "grinsen", 0.01)
+    c.huepf("Gamer_root", c.t0, c.t1 + 0.3, 0.07, 2.3)
+    zuckt(g, c.t0 + 0.05, t_f - 0.1, amp=8.0, takt=0.43)
+    t_n = t_f + 0.25                                      # er macht es dem Dackel nach
+    g.look(t_n, (d0[0] + 0.5, d0[1], 0.5), 0.2)
+    g.eyes(t_n, "riesig", 0.1)
+    g.move(t_n, t_n + 0.45, (g0[0] + 0.5, g0[1], 0.0), walk=True)
+    g.move(t_n + 0.45, t_n + 0.95, (g0[0] + 0.5, g0[1], 0.0), walk=False, rot=360.0)
+    g.look(t_n + 1.0, "cam", 0.2)
+    c.pov.shake = 0.35
+    c.pov.at(c.t0, (6.3, -6.35, 1.25), (6.35, -4.4, 0.95), 0.01, lens=20)
+    c.pov.at(c.t0 + 0.05, (6.45, -6.25, 1.25), (6.55, -4.4, 0.95), max(0.8, c.t1 - c.t0), lens=20)
+
+
+@shot("08a_karussell", "markt", lambda T: T.S("p08"))
+def s08a(c):
+    """„Du fährst Kinderkarussell. Elf Runden.“ – er eingequetscht im kleinen Feuerwehrauto, Knie über dem Rand; zwei
+    Kinder starren."""
+    t0 = c.S("p08")
+
+    def f(t):
+        return phi(t, True, t0, 120.0)
+    markt(c, karussell=f)
+    g = fahrer(c, f, look="cam", schwank=0.4)
     g.eyes(c.t0, "riesig", 0.01)
-    g.mund(c.t0, "schock", 0.01)
-    g.brow(c.t0, "schreck", 0.01)
-    c.pov.shake = 0.2
-    c.pov.at(c.t0, (-0.75, -2.1, 1.55), (0.05, -0.68, 1.62), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, (-0.7, -2.0, 1.56), None, max(0.8, c.t1 - c.t0))
+    g.mund(c.t0, "grinsen", 0.01)
+    g.arm(c.W("p08", 3), "r", "jubel", 0.25)
+    for k, nm in enumerate(("Kind1", "Kind4")):
+        p = ((5.75, -8.4), (6.9, -8.75))[k]
+        kd = figur(c, nm, p, heading(p, M), look=(M.x, M.y, 0.9), mund="schock", augen="riesig")
+        if k == 1:
+            kd.arm(c.t0 + 0.4, "r", "zeigen", 0.3)
+    kassierer(c, look=(M.x, M.y, 1.0), rot=heading(KP, M), augen="schmal")
+    c.pov.shake = 0.3
+    c.pov.at(c.t0, (5.6, -9.35, 1.5), (8.0, -6.3, 1.05), 0.01, lens=18)
+    c.pov.at(c.t0 + 0.05, (5.7, -9.2, 1.5), None, max(0.8, c.t1 - c.t0))
 
 
-@shot("14c_fuenf", "zimmer", lambda T: T.W("p14", 8))
-def s14c(c):
-    """„Und will noch fünf Euro. Fürs Netz.“ – er streckt aus dem Baum die Hand hin, Handfläche nach oben."""
-    zimmer(c, baum=True)
-    k = kassierer_im_baum(c)
-    k.arm(c.t0 + 0.1, "r", "geben", 0.3)
-    k.eyes(c.t0, "halb", 0.01)
-    k.brow(c.t0, "neutral", 0.01)
-    gamer(c, G_BAUM, heading(G_BAUM, K_BAUM), look=kopf("Kassierer", K_BAUM), schwank=0.1)
-    c.pov.shake = 0.2
-    kk = kopf("Kassierer", K_BAUM)
-    c.pov.at(c.t0, (-0.55, -1.1, 1.5), (0.14, -0.7, 1.38), 0.01, lens=24)     # Gesicht (3/4) und hingehaltene Hand
-    c.pov.at(c.t0 + 0.05, (-0.5, -1.06, 1.5), None, max(0.6, c.t1 - c.t0), lens=24)
-    c.pov.stoss(c.W("p14", 11), 0.008, 0.3)
+@shot("08b_runde", "markt", lambda T: T.W("p08", 5))
+def s08b(c):
+    """„Eine für jeden Tag ohne Schlaf.“ – die Kamera fährt mit: er steht still im Bild, der Markt wirbelt vorbei;
+    ihm wird schlecht."""
+    t0 = c.S("p08")
+
+    def f(t):
+        return phi(t, True, t0, 120.0)
+    markt(c, karussell=f)
+    g = fahrer(c, f, look="cam", schwank=1.6)
+    g.eyes(c.t0, "riesig", 0.01)
+    g.mund(c.t0, "grinsen", 0.01)
+    t_s = c.W("p08", 9)
+    g.eyes(t_s - 0.3, "leer", 0.3)
+    g.mund(t_s - 0.3, "schock", 0.2)
+    g.brow(t_s - 0.3, "sorge", 0.3)
+    c.pov.shake = 0.4
+    mitfahren(c, f, (SITZ_AUTO[0] + 0.08, SITZ_AUTO[1] + 0.95, 1.32), (SITZ_AUTO[0], SITZ_AUTO[1], 1.38), 24)
 
 
-@shot("14d_refrain", "zimmer", lambda T: T.W("p14", 15))
-def s14d(c):
-    """„Du bist so fucking high.“ – sein Gesicht nah, Lichterkette blinkt; Schlag auf „high“."""
-    zimmer(c, baum=True)
-    kassierer_im_baum(c)
-    g = gamer(c, G_BAUM, heading(G_BAUM, K_BAUM) - 35.0, look="cam", schwank=0.6)
-    g.eyes(c.t0, "leer", 0.01)
-    t_h = c.W("p14", 19)
+@shot("09a_chor", "markt", lambda T: T.S("p09"))
+def s09a(c):
+    """„Du dirigierst den Kinderchor. Laut. Falsch.“ – vier Kinder vor der Tanne singen, er dirigiert wild; bei
+    „Falsch“ halten sich zwei die Ohren zu."""
+    markt(c)
+    t_l, t_f = c.W("p09", 4), c.W("p09", 5)
+    for k, nm in enumerate(("Kind1", "Kind2", "Kind3", "Kind4")):
+        p = KINDER[k]
+        kd = figur(c, nm, p, 180.0, look=kopf("Gamer", G_CHOR, -0.2), mund="grinsen", augen="wach")
+        kd.idle = 0.6
+        singt(kd, c.t0 + 0.05 * k, t_f, silbe=0.3, tief=0.35)
+        if k in (1, 3):
+            kd.arm(t_f, "beide", "headset", 0.2)
+            kd.brow(t_f, "boese", 0.12)
+            kd.eyes(t_f, "zu", 0.12)
+    c.skal("Kind2_kritzel", [(c.t0, 1.0)])
+    g = gamer(c, G_CHOR, heading(G_CHOR, CHOR_MITTE), look=(CHOR_MITTE[0], CHOR_MITTE[1], 1.2), schwank=0.8)
+    g.arm(c.t0, "beide", "singen", 0.15)
+    c.wackel("Gamer_ellbogen_r", 0, c.t0, c.t1 + 0.3, 34.0, 2.6)
+    c.wackel("Gamer_ellbogen_l", 0, c.t0, c.t1 + 0.3, 30.0, 2.1)
+    g.eyes(c.t0, "zu", 0.01)
+    singt(g, t_l - 0.1, c.t1 + 0.3, silbe=0.35)
+    c.pov.shake = 0.3
+    c.pov.at(c.t0, (9.3, -7.2, 1.5), (10.85, -8.45, 1.15), 0.01, lens=18)
+    c.pov.at(c.t0 + 0.05, (9.4, -7.3, 1.48), None, max(0.8, c.t1 - c.t0))
+    c.pov.stoss(t_l, 0.008, 0.25)
+    c.pov.stoss(t_f, 0.01, 0.3)
+
+
+@shot("09b_refrain", "markt", lambda T: T.W("p09", 6))
+def s09b(c):
+    """„Du bist so fucking high.“ – sein Gesicht nah, Augen zu, er schmettert; Schlag auf „high“."""
+    markt(c)
+    for k, nm in enumerate(("Kind1", "Kind2", "Kind3", "Kind4")):
+        figur(c, nm, KINDER[k], 180.0, look=kopf("Gamer", G_CHOR, -0.2), mund="schock", augen="riesig")
+    c.skal("Kind2_kritzel", [(c.t0, 1.0)])
+    rot = heading(G_CHOR, CHOR_MITTE)
+    g = gamer(c, G_CHOR, rot, look="cam", schwank=0.8)
+    g.arm(c.t0, "beide", "singen", 0.01)
+    c.wackel("Gamer_ellbogen_r", 0, c.t0, c.t1 + 0.3, 34.0, 2.6)
+    g.eyes(c.t0, "zu", 0.01)
+    t_h = c.W("p09", 10)
+    singt(g, c.t0, t_h - 0.1, silbe=0.3)
     refrain_schlag(c, g, t_h)
     c.pov.shake = 0.4
-    k = kopf("Gamer", G_BAUM)
-    c.pov.at(c.t0, (-1.05, -1.3, 1.68), k + V((0, 0, -0.02)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, (-0.95, -1.2, 1.67), None, max(0.5, t_h - c.t0), lens=32)
+    d = richtung(rot)
+    k = kopf("Gamer", G_CHOR)
+    c.pov.at(c.t0, k + d * 0.95, k + V((0, 0, -0.03)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, k + d * 0.82, None, max(0.5, t_h - c.t0), lens=32)
+
+
+@shot("10a_ausgang", "markt", lambda T: T.S("p10"))
+def s10a(c):
+    """„Du willst nach Hause. Aber du findest den Ausgang nicht.“ – er kommt den Gang entlang, guckt links und
+    rechts, bleibt ratlos stehen."""
+    markt(c, dackel=True)
+    oma(c, OMA_HINTEN, rot=heading(OMA_HINTEN, (6.0, -6.0)), look=kopf("Gamer", (6.0, -5.6)), augen="schmal",
+        braue="skeptisch")
+    dackel(c, (OMA_HINTEN[0] - 0.35, OMA_HINTEN[1] - 0.2), -120.0)
+    g = gamer(c, (6.0, -8.45), 180.0, look=None, schwank=0.8)
+    t_n = c.W("p10", 9)
+    g.move(c.t0, t_n, (6.0, -5.35, 0.0), walk=True)
+    g.eyes(c.t0, "wach", 0.01)
+    g.look(c.t0 + 0.3, (4.0, -6.6, 1.5), 0.3)
+    g.look(c.t0 + 1.2, (8.5, -6.3, 1.5), 0.3)
+    g.look(c.W("p10", 4), (4.0, -5.0, 1.6), 0.3)
+    g.look(t_n - 0.3, "cam", 0.3)
+    g.eyes(t_n - 0.2, "hundeblick", 0.2)
+    g.brow(t_n - 0.2, "sorge", 0.2)
+    c.pov.shake = 0.3
+    c.pov.at(c.t0, (5.75, -3.85, 1.62), (6.0, -7.4, 1.35), 0.01, lens=24)
+    c.pov.at(c.t0 + 0.05, (5.8, -3.9, 1.62), (6.0, -5.6, 1.55), max(0.8, c.t1 - c.t0), lens=26)
+
+
+@shot("10b_buden", "markt", lambda T: T.W("p10", 10))
+def s10b(c):
+    """„Der Markt hat vier Buden.“ – von oben: vier Buden um ein Karussell; er läuft im Kreis."""
+    markt(c, dackel=True)
+    kassierer(c, look=(M.x, M.y, 1.0), augen="schmal")
+    oma(c, OMA_WEG, rot=heading(OMA_WEG, M), look=(M.x, M.y, 1.0))
+    dackel(c, (OMA_WEG[0] + 0.35, OMA_WEG[1] - 0.25), 150.0)
+    for k, nm in enumerate(("Kind1", "Kind2", "Kind3", "Kind4")):
+        figur(c, nm, KINDER[k], 180.0, look=(M.x, M.y, 1.0), mund="grinsen")
+    c.skal("Kind2_kritzel", [(c.t0, 1.0)])
+    g = gamer(c, (0, 0), 0.0, look=None, schwank=0.6)
+    kreis_lauf(c, g, 2.15, 195.0, 46.0, c.t0, c.t1 + 0.4)
+    g.gang = 1.3
+    c.pov.shake = 0.2
+    c.pov.at(c.t0, (M.x, M.y - 1.6, 12.4), (M.x, M.y + 0.15, 0.0), 0.01, lens=24)
+    c.pov.at(c.t0 + 0.05, (M.x, M.y - 1.5, 11.6), None, max(0.8, c.t1 - c.t0))
+    c.pov.stoss(c.W("p10", 13), 0.01, 0.3)
+
+
+@shot("11a_handy", "markt", lambda T: T.S("p11"))
+def s11a(c):
+    """„Da hält dir der Kassierer sein Handy hin.“ – aus deinen Augen: wieder am Punschstand; er streckt dir das Handy
+    über die Theke hin und grinst."""
+    markt(c)
+    k = kassierer(c, look="cam", augen="wach", mund="grinsen", rot=18.0)
+    k.bend(c.t0, (12.0, 0.0), 0.01)
+    k.arm(c.t0, "r", "zeigen", 0.01)
+    k.move(c.t0, c.t0 + 0.3, (KP[0], KP[1] - 0.12, 0.0), walk=False)
+    c.halte("Kassierer", "r", "handy", loc=HANDY_ZEIGEN["loc"], rot=HANDY_ZEIGEN["rot"], bild="handy_tanz.png")
+    c.pov.shake = 0.3
+    kk = kopf("Kassierer", KP)
+    c.pov.at(c.t0, (GP[0] + 0.0, GP[1] + 0.05, 1.5), kk + V((-0.03, -0.6, -0.36)), 0.01, lens=24)
+    c.pov.at(c.t0 + 0.05, (GP[0] + 0.0, GP[1] + 0.15, 1.5), None, max(0.6, c.t1 - c.t0), lens=26)
+
+
+@shot("11b_viral", "markt", lambda T: T.W("p11", 8), fx=["viral"])
+def s11b(c):
+    """„Darauf: du. Mit dem Dackel. Hunderttausend Aufrufe.“ – sein Gesicht links, rechts schiebt sich das Handy ins
+    Bild (Tanz-Video, Zähler rast auf 100.000)."""
+    markt(c)
+    kassierer(c, look=kopf("Gamer", GP), augen="wach", mund="grinsen")
+    g = gamer(c, GP, 180.0, look=(GP[0] - 0.35, GP[1] + 0.45, 1.4), schwank=0.4)
+    g.eyes(c.t0, "halb", 0.01)
+    t_h = c.W("p11", 13)
+    g.eyes(t_h - 0.1, "riesig", 0.1)
+    g.mund(t_h - 0.1, "schock", 0.1)
+    g.brow(t_h - 0.1, "schreck", 0.1)
+    c.pov.shake = 0.25
+    k = kopf("Gamer", GP)
+    c.pov.at(c.t0, (GP[0] + 0.05, GP[1] + 1.15, 1.62), k + V((-0.13, 0, -0.1)), 0.01, lens=26)
+    c.pov.at(c.t0 + 0.05, (GP[0] + 0.05, GP[1] + 1.05, 1.62), None, max(0.8, c.t1 - c.t0), lens=27)
+    c.pov.stoss(t_h, 0.01, 0.35)
+
+
+@shot("12k_kinderpunsch", "markt", lambda T: T.S("k02"))
+def s12k(c):
+    """Kassierer: „Und Junge… das war Kinderpunsch.“ – trocken, Augen halb; bei „Kinderpunsch“ zeigt er auf den Topf."""
+    markt(c)
+    k = kassierer(c, look="cam", augen="halb", braue="skeptisch")
+    k.say(c.S("k02"), c.env("k02"))
+    k.bend(c.t0, (8.0, 0.0), 0.01)
+    t_k = c.W("k02", 4)
+    k.arm(t_k - 0.2, "l", "runter_zeigen", 0.25)
+    k.look(t_k - 0.2, (TOPF.x, TOPF.y, TOPF.z + 0.3), 0.25)
+    k.look(t_k + 0.45, "cam", 0.25)
+    c.pov.shake = 0.25
+    kk = kopf("Kassierer", KP)
+    c.pov.at(c.t0, (KP[0] + 0.05, KP[1] - 1.15, 1.63), kk + V((0.12, 0, -0.12)), 0.01, lens=26)
+    c.pov.at(c.t0 + 0.05, (KP[0] + 0.08, KP[1] - 1.05, 1.62), None, max(0.8, c.t1 - c.t0), lens=27)
+
+
+@shot("13a_null", "markt", lambda T: T.S("p12"))
+def s13a(c):
+    """„Null Prozent.“ – nah am Topf: er dreht ihn, das Etikett kommt rum: KINDERPUNSCH 0,0 %."""
+    markt(c)
+    k = kassierer(c, look=(TOPF.x, TOPF.y, TOPF.z + 0.2), augen="halb")
+    k.arm(c.t0, "l", "greifen", 0.01)
+    k.bend(c.t0, (12.0, 0.0), 0.01)
+    c.dreh("s_topf", 2, [(c.t0, 90.0), (c.t0 + 0.1, 90.0), (c.t0 + 0.45, 0.0)])
+    c.pov.shake = 0.2
+    lab = TOPF + V((0.0, -0.215, 0.17))
+    c.pov.at(c.t0, lab + V((-0.02, -0.62, 0.1)), lab, 0.01, lens=32)
+    c.pov.at(c.t0 + 0.05, lab + V((-0.02, -0.55, 0.08)), None, max(0.6, c.t1 - c.t0), lens=33)
+    c.pov.stoss(c.t0 + 0.45, 0.008, 0.3)
+
+
+@shot("13b_sahne", "markt", lambda T: T.W("p12", 2))
+def s13b(c):
+    """„Mit Sahne und Streuseln.“ – er hält die Riesentasse vor sich hin; von oben: Sahnehaube, bunte Streusel,
+    Rentiergesicht; dahinter sein Sahnebart."""
+    markt(c)
+    g = gamer(c, GP, 180.0, look=(GP[0] + 0.18, GP[1] + 0.5, 1.2), schwank=0.3)
+    g.arm(c.t0, "r", "geben", 0.01)
+    tasse(c, rot=(90, 0, 0))
+    c.halte("Gamer", "kopf", "sahne")
+    g.eyes(c.t0, "halb", 0.01)
+    g.mund(c.t0, "grinsen", 0.01)
+    c.pov.shake = 0.2
+    ziel = V((GP[0] + 0.18, GP[1] + 0.5, 1.25))
+    c.pov.at(c.t0, (GP[0] + 0.05, GP[1] + 1.1, 1.66), ziel, 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, (GP[0] + 0.06, GP[1] + 1.0, 1.64), None, max(0.6, c.t1 - c.t0), lens=30)
+
+
+@shot("13c_refrain", "markt", lambda T: T.W("p12", 6))
+def s13c(c):
+    """„Du bist nicht drunk. Du bist so fucking high.“ – sein Gesicht mit Sahnebart: erst enttäuscht, dann der
+    leere Blick; Schlag auf „high“."""
+    markt(c)
+    g = gamer(c, GP, 180.0, look="cam", schwank=1.2)
+    c.halte("Gamer", "kopf", "sahne")
+    g.eyes(c.t0, "hundeblick", 0.01)
+    g.brow(c.t0, "sorge", 0.01)
+    t_b, t_h = c.W("p12", 10), c.W("p12", 14)
+    c.wackel("Gamer_mund", 0, c.t0 + 0.2, t_b, 6.0, 9.0)
+    g.eyes(t_b, "leer", 0.2)
+    g.brow(t_b, "neutral", 0.2)
+    refrain_schlag(c, g, t_h)
+    c.pov.shake = 0.4
+    k = kopf("Gamer", GP)
+    c.pov.at(c.t0, (GP[0] + 0.06, GP[1] + 0.9, 1.66), k + V((0, 0, -0.03)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, (GP[0] + 0.05, GP[1] + 0.75, 1.66), None, max(0.5, t_h - c.t0), lens=33)

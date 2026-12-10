@@ -1,4 +1,4 @@
-"""Schnitt SO HIGH · Folge 5 „Der Baum“ (Vorlage Folge 4 „Heiligabend“): Farbstimmung je Set (Zimmer Monitorlila, Straße klarer Wintertag, Kiosk
+"""Schnitt SO HIGH · Folge 6 „Weihnachtsmarkt“ (Vorlage Folge 5): Farbstimmung je Set (Zimmer Monitorlila, Markt/Straße klarer Wintertag, Kiosk
 warm, Elternwohnung warm gedämpft), Leuchten von Monitoren, Kühlschränken und Kerzen, Wort-für-Wort-Untertitel in der
 Bildmitte (Schlüsselwörter gelb, kleine Wörter kleiner), Schilder und Geräuschwörter (Uhr „216 STUNDEN“, Haken-Schilder
 „HEUTE: 24.12.“ und „MIT HOSE“, rotes „27.12.“ mit weißem Schlag), Refrain-Effekt (Ranzoom, wackelndes HIGH, Funkeln),
@@ -53,17 +53,12 @@ DUNKEL = (20, 16, 26)
 EIS = (214, 240, 255)
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"02b_suche": 520,         # Folge 5: über dem Monitor, alle Suchergebnisse frei
-              "04b_hosenblick": 1180,   # sein Gesicht (Blick runter auf die Hose) frei
-              "06a_warten": 1200,       # sein Kopf (klein, links) frei
-              "09c_schlafen": 1200,     # halb geschlossene Augen frei
-              "10b_singen": 1200}       # singender Mund frei
+CAP_Y_SHOT = {"01c_suche": 520}        # Folge 6: über dem Monitor, alle Suchergebnisse frei
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
-SCHILD_POS = {"240 STUNDEN": (0, 520), "+5 €": (-260, 430), "216 STUNDEN": (0, 395), "HEUTE: 24.12.": (0, 420), "27.12.": (0, 385),
-              "TÜRCHEN 9": (0, 330)}     # über dem Kopf des Kindes: Gesicht und Türchen 9 bleiben frei
+SCHILD_POS = {"264 STUNDEN": (0, 520), "0,0 %": (0, 400)}   # Folge 6: Kalender frei; „0,0 %“ über dem Etikett
 SCHILD_T = {}   # Folge 5: alle Schilder zum Wort
-GER_FARBE = {"FLUPP": (255, 214, 70), "ZISCH": (150, 236, 160), "WAU WAU": (255, 150, 60),
+GER_FARBE = {"FLUPP": (255, 214, 70), "HICKS": (255, 150, 200), "ZISCH": (150, 236, 160), "WAU WAU": (255, 150, 60),
              "LA LA LAAA": (255, 255, 255), "#@!%!": (255, 90, 90), "KLOPF KLOPF": (255, 214, 70)}
 KLEIN = {"du", "so", "ist", "die", "der", "den", "am", "es", "er", "in", "im", "und", "da", "mit", "zu", "dir", "ein",
          "eine", "einen", "für", "das", "wie", "alle", "auf", "dein", "dich", "an", "was", "seit", "zum", "mal", "sind",
@@ -339,7 +334,7 @@ def grade(a, shot):
     if st == "zimmer":
         a = a * np.array([0.96, 0.93, 1.08], dtype=np.float32) + np.array([3, 0, 10], dtype=np.float32)
         return a * vignette(0.55)
-    if st == "strasse":
+    if st in ("strasse", "markt"):
         grau = a.mean(axis=2, keepdims=True)
         a = grau + (a - grau) * 1.1
         a = a * np.array([0.98, 1.0, 1.04], dtype=np.float32) + np.array([0, 1, 4], dtype=np.float32)
@@ -497,15 +492,22 @@ def zahl_text(n):
     return f"{n:,}".replace(",", ".")
 
 
+VIRAL_ZIEL = 100_000          # Folge 6: „Hunderttausend Aufrufe“
+
+
+def viral_ende():
+    return WT("p11", 13) + 0.35
+
+
 def zaehler(t, shot):
-    """Aufrufe: von 7 (seine 7 Zuschauer) exponentiell auf 2.000.000 bis „Aufrufe“."""
-    a, b = shot["t0"] + 0.3, WT("p18", 6)
+    """Aufrufe: von 7 exponentiell auf 100.000 bis „Hunderttausend“."""
+    a, b = shot["t0"] + 0.3, viral_ende()
     if t <= a:
         return 7
     if t >= b:
-        return 2_000_000
+        return VIRAL_ZIEL
     u = (t - a) / (b - a)
-    return int(round(10 ** (math.log10(7) + (math.log10(2e6) - math.log10(7)) * u ** 1.25)))
+    return int(round(10 ** (math.log10(7) + (math.log10(VIRAL_ZIEL) - math.log10(7)) * u ** 1.25)))
 
 
 def icon_auge(d, cx, cy, s, col):
@@ -551,8 +553,8 @@ def viral(img, t, shot, fdir):
     k = ease(u / 0.3)
     ov = handy_bild(fdir, zaehler(t, shot))
     rot = -4.0 + 1.2 * math.sin(u * 3.0)
-    if t >= WT("p18", 6):                                 # 2 Millionen erreicht: kurzer Hüpfer
-        rot += 3.0 * math.sin((t - WT("p18", 6)) * 26) * math.exp(-(t - WT("p18", 6)) * 5)
+    if t >= viral_ende():                                 # Ziel erreicht: kurzer Hüpfer
+        rot += 3.0 * math.sin((t - viral_ende()) * 26) * math.exp(-(t - viral_ende()) * 5)
     ov = ov.rotate(rot, resample=Image.BICUBIC, expand=True)
     x = VIRAL_POS[0] - ov.width // 2
     y = int(VIRAL_POS[1] + (1 - k) * (H - VIRAL_POS[1]))
@@ -598,6 +600,8 @@ def compose(frame, t, fdir):
         a = bloom(a, 205, 0.45)
     elif shot["set"] == "eltern":         # Kerzen am Adventskranz
         a = bloom(a, 215, 0.35)
+    elif shot["set"] == "markt":          # Folge 6: warme Birnen an Buden, Karussell und Lichterketten
+        a = bloom(a, 215, 0.4)
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
     z = refrain_zoom(t)
     if z > 1.0005:
@@ -691,7 +695,7 @@ def main():
                 print(f"{f}/{nf}", flush=True)
         enc.stdin.close()
         enc.wait()
-    varianten = [("so_high_folge5_ohne_musik.mp4", "mix_ohne_musik.wav")]   # Folge 5: nur ohne Musik (Sound kommt in TikTok)
+    varianten = [("so_high_folge6_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
     for name, mix in varianten:
         src = os.path.join(BUILD, mix)
         if not os.path.exists(src):

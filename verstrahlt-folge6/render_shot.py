@@ -31,6 +31,7 @@ SETLOOK = {
     "kiosk": dict(bg="#f4ead2", light=(0.25, -0.5, 0.8), shadow=0.28),
     "flur": dict(bg="#1a1410", light=(0.25, -0.5, 0.8), shadow=0.35),
     "eltern": dict(bg="#b9d3ea", light=(0.3, -0.45, 0.8), shadow=0.3),    # Folge 4: Vormittag, Wintertag
+    "markt": dict(bg="#b9d3ea", light=(0.3, -0.45, 0.8), shadow=0.3),     # Folge 6: Weihnachtsmarkt, Wintertag
 }
 
 
@@ -257,6 +258,27 @@ def hand_props(c):
                             (sx * 0.17, 0.03 * k - 0.02, 0.12), 0.0035, lm, piv, 0)
             else:   # netzumhang: Baumnetz um Schultern und Brust
                 P.netz(f"hand{art}_{nm}_{seite}_s", (0, 0, 0), r=kw.get("r", 0.27), h=kw.get("h", 0.5), parent=piv)
+        elif art == "sahne":   # Folge 6: Sahnebart unter der Nase und ein Klecks auf der Nasenspitze (an „kopf“)
+            piv = T.empty(f"handsahne_{nm}", kw.get("loc", (0.0, 0.0, 0.0)), hand)
+            sm = T.mat("Sahne", "#fbfaf6")
+            T.ellipsoid(f"handsahne_{nm}_bart", (0.1, 0.035, 0.03), sm, loc=(0, -0.15, 0.108), parent=piv, line=0.002,
+                        segs=14, rings=7)
+            for k, (x, z) in enumerate(((-0.035, 0.1), (0.03, 0.098), (0.0, 0.095))):
+                T.ellipsoid(f"handsahne_{nm}_tupf_{k}", (0.032, 0.028, 0.026), sm, loc=(x, -0.158, z), parent=piv,
+                            line=0.002, segs=10, rings=6)
+            T.ellipsoid(f"handsahne_{nm}_nase", (0.03, 0.022, 0.022), sm, loc=(0.005, -0.178, 0.145), parent=piv,
+                        line=0.002, segs=10, rings=6)
+            for k, f in enumerate(("#e8483f", "#4f7fd9", "#f0c64a", "#5bbf72")):
+                T.box(f"handsahne_{nm}_streusel_{k}", (0.012, 0.004, 0.004), T.mat(f"Streusel_{k}", f),
+                      loc=(-0.03 + 0.02 * k, -0.17, 0.112 + 0.006 * (k % 2)), parent=piv, line=0)
+        elif art in ("tasse", "nadeln"):   # Folge 6: Riesentasse „mit allem“, Tannennadeln im Bart (an „kopf“)
+            import props as P
+            piv = T.empty(f"hand{art}_{nm}_{seite}", kw.get("loc", (0.0, -0.05, -0.1)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            if art == "tasse":
+                P.tasse(f"hand{art}_{nm}_{seite}_s", piv, s=kw.get("s", 1.4))
+            else:
+                P.nadeln(f"hand{art}_{nm}_{seite}_s", piv)
         elif art == "tuete":
             piv = T.empty(f"handtuete_{nm}_{seite}", (0.0, -0.02, -0.2), hand)
             T.box(f"handtuete_{nm}_{seite}_k", (0.3, 0.16, 0.34), T.mat("Tuete", "#f3efe4"), parent=piv, line=0.004,
