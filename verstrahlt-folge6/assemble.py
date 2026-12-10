@@ -464,8 +464,8 @@ def glitzer(img, t, shot):
 
 
 # ---------------------------------------------------------------- Handy: Blitzfoto geht viral
-VIRAL_FOTO = (70.3, (0.0, 0.13, 1.0, 0.87))   # Zeitpunkt (Ganzkörper in Shorts) und Ausschnitt (x0, y0, x1, y1 relativ)
-VIRAL_POS = (760, 330)       # Mitte x, Oberkante y des Handys (rechts neben dem lachenden Typen)
+VIRAL_FOTO = (33.8, (0.0, 0.16, 0.81, 0.75))  # Folge 6: Tanz mit dem Dackel (07b), Ausschnitt (x0, y0, x1, y1 relativ)
+VIRAL_POS = (790, 330)       # Mitte x, Oberkante y des Handys (rechts neben seinem Gesicht)
 SW, SH = 340, 600            # Bildschirm
 _VIRAL = {}
 

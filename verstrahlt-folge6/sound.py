@@ -305,10 +305,26 @@ def high_ende(e):
 # Folge 5/6: keine Musik. Schlag am Ende jedes „high“: nur Crash und Snap bei den Geräuschen.
 HIGHS = [e["high"] for e in REFR]
 HIGH_ENDE = [high_ende(e) for e in REFR]
+WORT_STARTS = sorted(l["start"] + a for l in TL["lines"] for a, _b, _w in l["words"])
+
+
+def crash_ducken(sig, at):
+    """Folge 6: Setzt gleich danach die nächste Zeile ein, klingt der Crash dort schnell ab (Stimme bleibt frei)."""
+    nxt = [t for t in WORT_STARTS if t > at + 0.1]
+    if not nxt or nxt[0] - at > 1.2:
+        return sig
+    i = max(0, int((nxt[0] - at - 0.04) * SR))
+    g = np.ones(len(sig))
+    r = int(0.06 * SR)
+    g[i:i + r] = np.linspace(1, 0.3, len(g[i:i + r]))
+    g[i + r:] = 0.3
+    return sig * g
+
+
 for he in HIGH_ENDE:
     tief, hoch = impact_teile()
     s_ = 10 ** (-6.5 / 20) / (np.abs(tief + hoch).max() + 1e-9)
-    put(fx, hoch * s_, he - 0.01, 1.0, 0.0)
+    put(fx, crash_ducken(hoch * s_, he - 0.01), he - 0.01, 1.0, 0.0)
 
 
 # ---------------------------------------------------------------- Geräusche (synthetisch)
@@ -1183,7 +1199,7 @@ def drehorgel(dur, viertel=0.19):
     y = np.tile(y, reps)[:int(dur * SR)]
     y = np.tanh(bp(y, 150, 6000) * 1.4)
     k = np.arange(len(y)) / SR
-    return y * np.minimum(1, k / 0.05) * np.minimum(1, (dur - k) / 0.2)
+    return y * np.minimum(1, k / 0.45) ** 2 * np.minimum(1, (dur - k) / 0.2)
 
 
 # ---------------------------------------------------------------- Atmosphären je Set
@@ -1216,16 +1232,16 @@ for d in (0.0, 0.33):
 a, b = shot("01c_suche")
 put(fx, norm(tasten(min(0.55, b - a), 11.0), -27), a + 0.02, 1.0, -0.1)
 put(fx, norm(pling(1568.0), -23), W("p01", 10) + 0.1, 1.0, 0.0)
-put(fx, norm(floete_runter(0.42), -22), W("p01", 12), 1.0, 0.0)
+put(fx, norm(floete_runter(0.36), -25), W("p01", 12) + 0.12, 1.0, 0.0)
 # p02: der Baum raschelt; „Er klopft nicht mehr.“: er lauscht, nur Grillen; Ching bei „Gutes Zeichen“
 put(fx, norm(rascheln(0.7, 8.0), -30), S("p02") + 0.3, 1.0, 0.2)
 t_g0, t_g1 = W("p02", 9), W("p02", 12) + 0.1
 put(fx, norm(grillen(t_g1 - t_g0), -31), t_g0, 1.0, 0.0)
 put(fx, norm(ching(), -22), W("p02", 13), 1.0, 0.2)
 # p03: FLUPP (Mütze), Boing (Geweih), Lichterkette an, dreimal runtergucken, Ching nach „kontrolliert“
-put(fx, norm(flupp(), -16), SCHILD[("p03", "FLUPP")] - 0.2, 1.0, 0.0)
-put(fx, norm(boing(0.45), -19), W("p03", 1) - 0.02, 1.0, 0.1)
-put(fx, norm(powerup(), -21), W("p03", 2) - 0.02, 1.0, 0.0)
+put(fx, norm(flupp(), -18), SCHILD[("p03", "FLUPP")] - 0.2, 1.0, 0.0)
+put(fx, norm(boing(0.45), -21), W("p03", 1) - 0.02, 1.0, 0.1)
+put(fx, norm(powerup(), -23), W("p03", 2) - 0.02, 1.0, 0.0)
 put(fx, norm(glitzer(1.0), -25), W("p03", 2) + 0.1, 1.0, 0.0)
 t_z = W("p03", 4)
 for k_ in range(3):
@@ -1237,7 +1253,7 @@ put(fx, norm(schellen(1.3, 0.13), -27), a + 0.05, 1.0, 0.25)
 schritte(a + 0.1, b, 0.31, -27)
 put(fx, norm(rascheln(0.45, 12.0), -28), W("p04", 13), 1.0, 0.15)
 # p05: Blick runter auf die Hose, „Alles da.“, Pling auf „Den größten.“
-put(fx, norm(floete_runter(0.4), -22), W("p05", 5), 1.0, 0.0)
+put(fx, norm(floete_runter(0.35), -23), WE("p05", 5) - 0.05, 1.0, 0.0)            # nach „Hose.“
 put(fx, norm(ching(), -21), W("p05", 7), 1.0, 0.2)
 put(fx, norm(pling(1568.0), -23), W("p05", 13), 1.0, 0.0)
 # k01: die Riesentasse ploppt hoch (Plopp, Glitzer)
@@ -1247,13 +1263,13 @@ put(fx, norm(glitzer(0.9), -24), t_m, 1.0, 0.1)
 # p06: drei Schlucke, HICKS, Flöte hoch bei „warm“; nach „drunk“ Crash wie nach jedem „high“
 t_a = W("p06", 0)
 for k_ in range(3):
-    put(fx, norm(schluck(205.0 - 15 * k_), -23), t_a + 0.1 + 0.3 * k_, 1.0, 0.0)
+    put(fx, norm(schluck(205.0 - 15 * k_), -25), t_a + 0.1 + 0.3 * k_, 1.0, 0.0)
 T_HICKS = min(W("p06", 2) - 0.16, WE("p06", 1) + 0.08)          # in der Pause nach „Schlucke.“ (wie shots.py)
 put(fx, norm(hicks(), -14), T_HICKS, 1.0, 0.0)
 put(fx, norm(floete_hoch(0.5), -26), W("p06", 4), 1.0, 0.0)
 t_dr = WE("p06", 13)
 _, hoch_ = impact_teile(0.8)
-put(fx, norm(hoch_, -13), t_dr - 0.01, 1.0, 0.0)
+put(fx, crash_ducken(norm(hoch_, -13), t_dr - 0.01), t_dr - 0.01, 1.0, 0.0)
 # p07: Umarmung (Quietschen), die Oma japst und bekreuzigt sich (kurzes „Aaah“); Tanz: der Dackel bellt,
 # bei „führt“ dreht er sich (Wusch), er macht es nach (Wusch), Beller
 put(fx, norm(quietsch(0.22), -25), W("p07", 1) + 0.15, 1.0, -0.1)
@@ -1265,10 +1281,10 @@ t_f = W("p07", 12)
 put(fx, norm(wusch(0.4), -23), t_f + 0.4, 1.0, 0.2)
 put(fx, norm(wusch(0.4), -23), t_f + 0.7, 1.0, -0.2)
 put(fx, norm(bellen(), -20), WE("p07", 14), 1.0, 0.2)                    # nach „führt.“
-# p08: Karussell: Bimmel zum Start, Drehorgel leise, im Mitfahren Wusch für Wusch; am Ende wird ihm schlecht
+# p08: Karussell: Drehorgel leise (blendet langsam ein, „Du fährst“ bleibt frei), im Mitfahren Wusch für Wusch;
+# am Ende wird ihm schlecht
 a, _ = shot("08a_karussell")
 a2, b = shot("08b_runde")
-put(fx, norm(glocke(), -25), a + 0.02, 1.0, 0.2)
 put(fx, norm(drehorgel(b - a + 0.25), -29), a + 0.05, 1.0, 0.1)
 put(fx, norm(pling(1760.0), -24), SCHILD[("p08", "11 RUNDEN")], 1.0, 0.0)
 tt, k_ = a2 + 0.1, 0
@@ -1276,7 +1292,7 @@ while tt < b - 0.2:
     put(fx, norm(wusch(0.32), -29), tt, 1.0, -0.4 if k_ % 2 else 0.4)
     tt += 0.62
     k_ += 1
-put(fx, norm(floete_runter(0.5), -24), W("p08", 9) - 0.3, 1.0, 0.0)
+put(fx, norm(floete_runter(0.5), -26), W("p08", 9) - 0.3, 1.0, 0.0)
 # p09: Kinderchor „Stille Nacht“ auf „la“ (gemeinfrei), leise; ab „Laut“ singt er falsch und laut bis zum Refrain
 a, _ = shot("09a_chor")
 t_l, t_f = W("p09", 4), W("p09", 5)
@@ -1330,7 +1346,7 @@ put(fx, norm(wusch(0.35), -24), a + 0.08, 1.0, 0.0)
 put(fx, norm(tonk(660, 1.0), -26), a + 0.45, 1.0, 0.0)
 put(fx, norm(zischen(0.45), -25), W("p12", 2), 1.0, 0.1)                # Sprühsahne vor „Sahne“
 put(fx, norm(glitzer(0.8), -24), W("p12", 5), 1.0, 0.1)
-put(fx, norm(floete_runter(0.45), -23), W("p12", 9), 1.0, 0.0)
+put(fx, norm(floete_runter(0.4), -25), W("p12", 9) + 0.05, 1.0, 0.0)
 
 
 # ---------------------------------------------------------------- Ausgabe
