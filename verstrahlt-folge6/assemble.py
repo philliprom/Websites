@@ -53,7 +53,10 @@ DUNKEL = (20, 16, 26)
 EIS = (214, 240, 255)
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"01c_suche": 520}        # Folge 6: über dem Monitor, alle Suchergebnisse frei
+CAP_Y_SHOT = {"01c_suche": 520,        # Folge 6: über dem Monitor, alle Suchergebnisse frei
+              "02b_ohr": 1190, "04b_stand": 1180, "13a_null": 1180,       # unter Gesicht / Kopf / Etikett
+              "05c_bestellen": 560, "08a_karussell": 620, "10a_ausgang": 520,  # über ihm
+              "11a_handy": 360}                                             # über dem Kopf, das Handy bleibt frei
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
 SCHILD_POS = {"264 STUNDEN": (0, 520), "0,0 %": (0, 400)}   # Folge 6: Kalender frei; „0,0 %“ über dem Etikett

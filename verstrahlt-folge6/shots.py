@@ -73,7 +73,7 @@ KAR_RR = ST.KAR_R * 0.62                        # Radius der Autos
 KAR_Z = 0.12                                    # Wurzel des Sitzenden im Auto (Hüfte ≈ 0,62: Knie über dem Rand)
 SITZ_AUTO = (KAR_RR, -0.15)                     # im Drehteil bei Winkel 0 (Auto 0 fährt nach +Y)
 TASSE = dict(loc=(0.0, -0.06, -0.08), rot=(180, 0, 0), s=1.8)      # Riesentasse in der Hand
-HANDY_ZEIGEN = dict(loc=(0.0, -0.03, -0.09), rot=(90, 0, 0))        # Handy hochkant, Bildschirm nach vorn
+HANDY_HIN = dict(loc=(0.0, -0.03, -0.09), rot=(90, 0, 0))          # mit Pose „hinhalten“: hochkant, Bildschirm zu dir
 
 
 # ------------------------------------------------------------------ Helfer
@@ -777,17 +777,17 @@ def s10b(c):
 
 @shot("11a_handy", "markt", lambda T: T.S("p11"))
 def s11a(c):
-    """„Da hält dir der Kassierer sein Handy hin.“ – aus deinen Augen: wieder am Punschstand; er streckt dir das Handy
-    über die Theke hin und grinst."""
+    """„Da hält dir der Kassierer sein Handy hin.“ – aus deinen Augen: wieder am Punschstand; er hält dir das Handy auf
+    Brusthöhe hin (darauf: du mit dem Dackel) und guckt mit großen Augen."""
     markt(c)
     k = kassierer(c, look="cam", augen="wach", mund="grinsen", rot=18.0)
     k.bend(c.t0, (12.0, 0.0), 0.01)
-    k.arm(c.t0, "r", "zeigen", 0.01)
+    k.arm(c.t0, "r", "hinhalten", 0.01)
     k.move(c.t0, c.t0 + 0.3, (KP[0], KP[1] - 0.12, 0.0), walk=False)
-    c.halte("Kassierer", "r", "handy", loc=HANDY_ZEIGEN["loc"], rot=HANDY_ZEIGEN["rot"], bild="handy_tanz.png")
+    c.halte("Kassierer", "r", "handy", loc=HANDY_HIN["loc"], rot=HANDY_HIN["rot"], bild="handy_tanz.png")
     c.pov.shake = 0.3
     kk = kopf("Kassierer", KP)
-    c.pov.at(c.t0, (GP[0] + 0.0, GP[1] + 0.05, 1.5), kk + V((-0.03, -0.6, -0.36)), 0.01, lens=24)
+    c.pov.at(c.t0, (GP[0] + 0.0, GP[1] + 0.05, 1.5), kk + V((-0.03, -0.6, -0.22)), 0.01, lens=24)
     c.pov.at(c.t0 + 0.05, (GP[0] + 0.0, GP[1] + 0.15, 1.5), None, max(0.6, c.t1 - c.t0), lens=26)
 
 

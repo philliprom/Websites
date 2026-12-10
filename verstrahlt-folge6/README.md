@@ -43,7 +43,19 @@ Energydrinks. So bleibt die Folge auch für die TikTok-Empfehlungen sauber (kein
 | `out/beschreibung.txt` | Beschreibung mit „Markier jemanden“-Aufruf und Hashtags |
 | `out/kommentar.txt` | angepinnter Kommentar als Auswahlfrage |
 
-ERGEBNIS_ZAHLEN
+- 62,3 s, 1080×1920, 30 fps, H.264 und AAC. 31 Einstellungen, 1.869 Einzelbilder.
+- Lautheit −14,7 LUFS, Spitze −1,7 dBTP (wie Folge 3 bis 5).
+- Nur eine Fassung, ohne Musik (der Sound kommt in TikTok dazu). Karussell-Orgel, Kinderchor und sein falsches
+  Kazoo bleiben leise drin, sie gehören zur Handlung. Der Knall nach jedem Refrain (und nach „drunk“) bleibt als
+  Geräusch; setzt gleich danach die nächste Zeile ein, klingt er schnell ab.
+- Whisper-Endkontrolle (`aussprache_endmix.py`): 12 von 14 Zeilen exakt. Alle drei Refrains werden als „so fucking
+  high“ erkannt, beide Kassierer-Zeilen exakt. Die übrigen zwei unterscheiden sich nur in der Schreibweise:
+  - `p04`: „Bad“ statt „Bart“ (klingt im Deutschen fast gleich; im Bild die Nadeln im Bart, im Untertitel „Bart“).
+    „Punschstand“ wurde zweimal als „Puntstand“ gehört, deshalb heißt der Satz jetzt „… verkauft der Kassierer
+    jetzt Punsch.“
+  - `p11`: „Hunderttausend“ als Ziffern „100.000“.
+- Kontaktbogen alle 2 s geprüft: Untertitel lassen Gesichter, das Handy und das Etikett frei (eigene Höhe in 01c, 02b,
+  04b, 05c, 08a, 10a, 11a, 13a), alles im sicheren Bereich y 288–1248.
 
 ## Ablauf (Befehle aus diesem Ordner)
 
