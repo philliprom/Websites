@@ -25,6 +25,7 @@ GAP_STD = 0.07
 MAX_PAUSE = {"erzaehler": 0.13}    # Pausen im Abschnitt kappen (flüssig wie im Vorbild)
 MAX_PAUSE_STD = 0.3
 MAX_PAUSE_ID = {"p03": 0.25, "p07": 0.2, "p09": 0.22, "p12": 0.25}   # kurze Sätze nicht verschlucken
+PAUSE_NACH = {"p06": (1, 0.24)}   # nach Wort k Stille einfügen: Platz für den HICKS nach „Drei Schlucke.“
 ENDE = 1.4                         # nach dem letzten Refrain kurz stehen lassen, dann läuft das Video in den Anfang
 
 
@@ -105,6 +106,28 @@ def ausrichten(sub, hyp_words, dur):
     return [[round(a, 3), round(b, 3), w] for (a, b), w in zip(times, disp)]
 
 
+def pause_einfuegen(w, sr, words, k, extra):
+    """Stille nach Wort k einfügen: Schnitt an der leisesten Stelle zwischen Wort k und k+1, kurze Blenden."""
+    a0, b0 = words[k][1] - 0.04, words[k + 1][0] + 0.04
+    i0, i1 = int(a0 * sr), int(b0 * sr)
+    hop = max(1, int(0.005 * sr))
+    win = int(0.02 * sr)
+    best, cut = None, (i0 + i1) // 2
+    for i in range(i0, max(i0 + 1, i1 - win), hop):
+        e = float(np.mean(w[i:i + win] ** 2))
+        if best is None or e < best:
+            best, cut = e, i + win // 2
+    f = int(0.006 * sr)
+    w = w.copy()
+    w[cut - f:cut] *= np.linspace(1, 0, f)
+    w[cut:cut + f] *= np.linspace(0, 1, f)
+    w = np.concatenate([w[:cut], np.zeros(int(extra * sr), dtype=w.dtype), w[cut:]])
+    t_cut = cut / sr
+    words = [[round(x + (extra if x >= t_cut else 0), 3), round(y + (extra if y > t_cut else 0), 3), z]
+             for x, y, z in words]
+    return w, len(w) / sr, words
+
+
 def main():
     import soundfile as sf
     os.makedirs(TRIM, exist_ok=True)
@@ -128,6 +151,9 @@ def main():
             import asr
             hw, _ = asr.words(w, sr)
             words = ausrichten(l["sub"], hw, d)
+            if l["id"] in PAUSE_NACH:
+                w, d, words = pause_einfuegen(w, sr, words, *PAUSE_NACH[l["id"]])
+                sf.write(os.path.join(TRIM, f'{l["id"]}.wav'), w, sr)
         t += GAP.get(l["id"], GAP_STD)
         out.append(dict(id=l["id"], who=l["who"], kind=l["kind"], start=round(t, 3), end=round(t + d, 3), dur=round(d, 3),
                         sub=l["sub"], gelb=l["gelb"], schilder=l["schilder"], refrain=l.get("refrain"),

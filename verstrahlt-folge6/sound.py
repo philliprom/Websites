@@ -1235,7 +1235,7 @@ put(fx, norm(ching(), -21), t_z + 0.75, 1.0, 0.2)
 a, b = shot("04a_markt")
 put(fx, norm(schellen(1.3, 0.13), -27), a + 0.05, 1.0, 0.25)
 schritte(a + 0.1, b, 0.31, -27)
-put(fx, norm(rascheln(0.45, 12.0), -28), W("p04", 12), 1.0, 0.15)
+put(fx, norm(rascheln(0.45, 12.0), -28), W("p04", 13), 1.0, 0.15)
 # p05: Blick runter auf die Hose, „Alles da.“, Pling auf „Den größten.“
 put(fx, norm(floete_runter(0.4), -22), W("p05", 5), 1.0, 0.0)
 put(fx, norm(ching(), -21), W("p05", 7), 1.0, 0.2)
@@ -1244,29 +1244,27 @@ put(fx, norm(pling(1568.0), -23), W("p05", 13), 1.0, 0.0)
 t_m = W("k01", 7)
 put(fx, norm(plopp(520.0), -19), t_m - 0.08, 1.0, 0.0)
 put(fx, norm(glitzer(0.9), -24), t_m, 1.0, 0.1)
-# p06: drei Schlucke, HICKS, Flöte hoch bei „warm“; nach „drunk“ Crash wie nach jedem „high“, noch ein Hicks
+# p06: drei Schlucke, HICKS, Flöte hoch bei „warm“; nach „drunk“ Crash wie nach jedem „high“
 t_a = W("p06", 0)
 for k_ in range(3):
     put(fx, norm(schluck(205.0 - 15 * k_), -23), t_a + 0.1 + 0.3 * k_, 1.0, 0.0)
-T_HICKS = SCHILD[("p06", "HICKS")] - 0.05
+T_HICKS = min(W("p06", 2) - 0.16, WE("p06", 1) + 0.08)          # in der Pause nach „Schlucke.“ (wie shots.py)
 put(fx, norm(hicks(), -14), T_HICKS, 1.0, 0.0)
 put(fx, norm(floete_hoch(0.5), -26), W("p06", 4), 1.0, 0.0)
 t_dr = WE("p06", 13)
 _, hoch_ = impact_teile(0.8)
 put(fx, norm(hoch_, -13), t_dr - 0.01, 1.0, 0.0)
-put(fx, norm(hicks(), -16), t_dr + 0.5, 1.0, 0.1)
 # p07: Umarmung (Quietschen), die Oma japst und bekreuzigt sich (kurzes „Aaah“); Tanz: der Dackel bellt,
 # bei „führt“ dreht er sich (Wusch), er macht es nach (Wusch), Beller
 put(fx, norm(quietsch(0.22), -25), W("p07", 1) + 0.15, 1.0, -0.1)
 put(fx, norm(atem(0.28), -26), W("p07", 3), 1.0, 0.1)
 put(fx, norm(chor(0.9), -28), W("p07", 5), 1.0, -0.1)
 a, b = shot("07b_tanz")
-for t_ in (a + 0.08, a + 0.4):
-    put(fx, norm(bellen(), -22), t_, 1.0, 0.2)
+put(fx, norm(bellen(), -21), WE("p07", 11) + 0.01, 1.0, 0.2)          # in der Pause nach „Dackel.“
 t_f = W("p07", 12)
 put(fx, norm(wusch(0.4), -23), t_f + 0.4, 1.0, 0.2)
 put(fx, norm(wusch(0.4), -23), t_f + 0.7, 1.0, -0.2)
-put(fx, norm(bellen(), -20), min(b - 0.2, t_f + 1.0), 1.0, 0.2)
+put(fx, norm(bellen(), -20), WE("p07", 14), 1.0, 0.2)                    # nach „führt.“
 # p08: Karussell: Bimmel zum Start, Drehorgel leise, im Mitfahren Wusch für Wusch; am Ende wird ihm schlecht
 a, _ = shot("08a_karussell")
 a2, b = shot("08b_runde")
@@ -1284,7 +1282,13 @@ a, _ = shot("09a_chor")
 t_l, t_f = W("p09", 4), W("p09", 5)
 put(fx, norm(kinderchor(t_f - a + 0.3), -29), a + 0.03, 1.0, 0.3)
 t_r = W("p09", 6) - 0.06
-put(fx, norm(kazoo_falsch(t_r - (t_l - 0.1)), -22), t_l - 0.1, 1.0, -0.1)
+kz = norm(kazoo_falsch(t_r - (t_l - 0.1)), -22)
+kk = (t_l - 0.1) + np.arange(len(kz)) / SR                 # unter „Laut.“ und „Falsch.“ leiser, dazwischen voll
+g_kz = np.ones(len(kz))
+for wi in (4, 5):
+    g_kz[(kk > W("p09", wi) - 0.03) & (kk < WE("p09", wi) + 0.02)] = 0.4
+g_kz = np.convolve(g_kz, np.ones(int(0.03 * SR)) / int(0.03 * SR), mode="same")
+put(fx, kz * g_kz, t_l - 0.1, 1.0, -0.1)
 # p10: Badelatschen den Gang entlang; von oben läuft er im Kreis; „4 BUDEN“: vier Blips zum Abzählen
 a, b = shot("10a_ausgang")
 schritte(a + 0.05, W("p10", 9), 0.33, -27)
@@ -1292,20 +1296,20 @@ a, b = shot("10b_buden")
 schritte(a + 0.02, b, 0.26, -29)
 t_4 = SCHILD[("p10", "4 BUDEN")]
 for k_ in range(4):
-    put(fx, norm(blip(880.0 * 1.12 ** k_, 0.08), -25), t_4 + 0.11 * k_, 1.0, 0.0)
+    put(fx, norm(blip(880.0 * 1.12 ** k_, 0.08), -28), t_4 + 0.11 * k_, 1.0, 0.0)
 # p11: das Handy kommt über die Theke (Wusch); darauf bellt der Dackel blechern; der Zähler rast (Plings werden
 # schneller), bei 100.000 Ching und Glitzer
 a, b = shot("11a_handy")
 put(fx, norm(wusch(0.35), -24), a + 0.02, 1.0, 0.0)
 a, b = shot("11b_viral")
-put(fx, norm(bp(bellen(), 900, 3500), -27), W("p11", 12) + 0.1, 1.0, 0.25)
+put(fx, norm(bp(bellen(), 900, 3500), -29), W("p11", 12) + 0.1, 1.0, 0.25)
 t_ende = W("p11", 13) + 0.35                                 # wie viral_ende() in assemble.py
 tt, dt_ = a + 0.3, 0.2
 while tt < t_ende:
     put(fx, norm(pling(1568.0 * (1.0 + 0.06 * rs.randn())), -26), tt, 1.0, rs.uniform(-0.3, 0.6))
     tt += dt_
     dt_ = max(0.06, dt_ * 0.84)
-put(fx, norm(ching(), -20), t_ende, 1.0, 0.25)
+put(fx, norm(ching(), -22), t_ende, 1.0, 0.25)
 put(fx, norm(glitzer(1.0), -23), t_ende + 0.05, 1.0, 0.2)
 # k02: nach „Kinderpunsch.“ Plattenkratzer, das Marktgemurmel bricht weg (Stille bis „Mit Sahne“)
 t_k = WE("k02", 4)
@@ -1323,8 +1327,8 @@ if t_s1 > t_s0 + 0.2:
 # (Glitzer); „nicht drunk“: Flöte runter
 a, b = shot("13a_null")
 put(fx, norm(wusch(0.35), -24), a + 0.08, 1.0, 0.0)
-put(fx, norm(tonk(660, 1.0), -22), a + 0.45, 1.0, 0.0)
-put(fx, norm(zischen(0.5), -25), W("p12", 3), 1.0, 0.1)
+put(fx, norm(tonk(660, 1.0), -26), a + 0.45, 1.0, 0.0)
+put(fx, norm(zischen(0.45), -25), W("p12", 2), 1.0, 0.1)                # Sprühsahne vor „Sahne“
 put(fx, norm(glitzer(0.8), -24), W("p12", 5), 1.0, 0.1)
 put(fx, norm(floete_runter(0.45), -23), W("p12", 9), 1.0, 0.0)
 

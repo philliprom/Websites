@@ -1,4 +1,4 @@
-"""Eine Einstellung von SO HIGH · Folge 5 rendern (Blender Workbench, Toon-Look).
+"""Eine Einstellung von SO HIGH · Folge 6 rendern (Blender Workbench, Toon-Look).
 
   EGL_PLATFORM=surfaceless bl/bin/python render_shot.py <shot-id[,id…]|alle|liste> <base-ordner> <frames-ordner> [test]
   EGL_PLATFORM=surfaceless bl/bin/python render_shot.py standbild <shot:t> <base-ordner> <bild.png>

@@ -429,9 +429,9 @@ def s04a(c):
     c.pov.at(c.t0 + 0.05, (-2.1, -6.0, 2.25), None, max(0.8, c.t1 - c.t0))
 
 
-@shot("04b_stand", "markt", lambda T: T.W("p04", 4))
+@shot("04b_stand", "markt", lambda T: T.W("p04", 5))
 def s04b(c):
-    """„… steht der Kassierer jetzt am Punschstand.“ – der Stand schräg von vorn: Schild PUNSCH, Preistafel, er
+    """„… verkauft der Kassierer jetzt Punsch.“ – der Stand schräg von vorn: Schild PUNSCH, Preistafel, er
     rührt im dampfenden Topf."""
     markt(c)
     k = kassierer(c, look=(TOPF.x, TOPF.y, TOPF.z), augen="halb")
@@ -443,9 +443,9 @@ def s04b(c):
     c.pov.at(c.t0 + 0.05, (6.5, -4.6, 1.55), None, max(0.8, c.t1 - c.t0), lens=23)
 
 
-@shot("04c_nadeln", "markt", lambda T: T.W("p04", 9))
+@shot("04c_nadeln", "markt", lambda T: T.W("p04", 8))
 def s04c(c):
-    """„Er hat noch Nadeln im Bart.“ – nah: Tannennadeln im Vollbart; er guckt hoch, Augen halb."""
+    """„In seinem Bart hängen noch Nadeln.“ – nah: Tannennadeln im Vollbart; er guckt hoch, Augen halb."""
     markt(c)
     k = kassierer(c, look="cam", augen="halb", braue="sorge")
     k.idle = 0.25
@@ -529,7 +529,8 @@ def s06a(c):
     g = gamer(c, GP, 180.0, look=None, schwank=0.4)
     g.arm(c.t0, "r", "dose", 0.01)
     tasse(c)
-    t_a, t_d = c.W("p06", 0), c.W("p06", 2)
+    t_a = c.W("p06", 0)
+    t_d = min(c.W("p06", 2) - 0.16, c.WE("p06", 1) + 0.08) + 0.05    # HICKS in der Pause nach „Schlucke.“ (wie sound.py)
     for k in range(3):
         t = t_a + 0.05 + 0.3 * k
         g.bend(t, (-14.0, 0.0), 0.12)
@@ -541,11 +542,11 @@ def s06a(c):
     g.bend(t_d + 0.15, (0.0, 0.0), 0.3)
     g.eyes(t_d + 0.5, "halb", 0.3)
     g.mund(t_d + 0.5, "grinsen", 0.2)
-    g.look(t_d + 0.4, "cam", 0.3)
+    g.look(t_d - 0.1, "cam", 0.12)                         # HICKS: Gesicht zur Kamera
     c.pov.shake = 0.3
     k = kopf("Gamer", GP)
-    c.pov.at(c.t0, (GP[0] + 0.95, GP[1] - 0.35, 1.62), k + V((-0.05, 0.12, -0.08)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, (GP[0] + 0.85, GP[1] - 0.32, 1.62), None, max(0.8, c.t1 - c.t0), lens=30)
+    c.pov.at(c.t0, (GP[0] + 0.9, GP[1] + 0.5, 1.6), k + V((-0.02, 0.06, -0.1)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, (GP[0] + 0.82, GP[1] + 0.46, 1.6), None, max(0.8, c.t1 - c.t0), lens=30)
     c.pov.stoss(t_d, 0.012, 0.35)
 
 
@@ -796,7 +797,7 @@ def s11b(c):
     Bild (Tanz-Video, Zähler rast auf 100.000)."""
     markt(c)
     kassierer(c, look=kopf("Gamer", GP), augen="wach", mund="grinsen")
-    g = gamer(c, GP, 180.0, look=(GP[0] - 0.35, GP[1] + 0.45, 1.4), schwank=0.4)
+    g = gamer(c, GP, 180.0, look=(GP[0] - 0.25, GP[1] + 0.6, 1.45), schwank=0.4)
     g.eyes(c.t0, "halb", 0.01)
     t_h = c.W("p11", 13)
     g.eyes(t_h - 0.1, "riesig", 0.1)
@@ -804,8 +805,8 @@ def s11b(c):
     g.brow(t_h - 0.1, "schreck", 0.1)
     c.pov.shake = 0.25
     k = kopf("Gamer", GP)
-    c.pov.at(c.t0, (GP[0] + 0.05, GP[1] + 1.15, 1.62), k + V((-0.13, 0, -0.1)), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, (GP[0] + 0.05, GP[1] + 1.05, 1.62), None, max(0.8, c.t1 - c.t0), lens=27)
+    c.pov.at(c.t0, (GP[0] - 0.15, GP[1] + 1.35, 1.6), k + V((-0.24, 0, -0.14)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, (GP[0] - 0.15, GP[1] + 1.25, 1.6), None, max(0.8, c.t1 - c.t0), lens=29)
     c.pov.stoss(t_h, 0.01, 0.35)
 
 
