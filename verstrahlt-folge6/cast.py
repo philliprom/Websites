@@ -1,0 +1,199 @@
+"""Besetzung: Aussehen aller Figuren, POV-Hände mit Handy."""
+import math
+import os
+
+import toon as T
+from figur import figur, _hash
+
+BEN = dict(skin="#f3cfb1", hair="#8a5426", hair_style="stachel", head=1.12, top="#ec8a2f", top_style="hoodie", pants="#34415e",
+           brow="#5e3818", shoes="#f4f4f4")
+LINA = dict(skin="#a8704c", hair="#1c1716", hair_style="lang", head=1.12, shoulder=0.44, width=0.94, top="#2a9d8f", top_style="jacke", shirt="#f6f1e7",
+            pants="#2b2d42", lashes=True, brow="#1c1716", band="#f2c230", shoes="#fafafa")
+SANDER = dict(skin="#f2d7c6", hair="#3b1a14", hair_style="bob", head=1.04, top="#34373e", top_style="blazer", pants="#2a2c31",
+              shoes="#151515", sole="#151515", h=1.1, glasses="#141414", lips="#a3434a", lashes=True, brow="#4a1f15",
+              head_w=0.93, width=0.92, shoulder=0.44)
+POHL = dict(skin="#e8b998", hair="#b9b5ad", hair_style="grau", head=1.06, top="#35618f", top_style="arbeit", pants="#2e4058",
+            shoes="#4a3424", sole="#2a1e14", h=1.08, brow="#9c978e", brow_h=1.5, beard="#aaa59c", cap="#24344d",
+            width=1.12, mouth="#5d2a24")
+
+FAHRER = dict(skin="#e9c2a0", hair="#2a211c", hair_style="kurz", top="#2b2f36", top_style="jacke", shirt="#1f2226",
+              pants="#23262c", shoes="#151515", sole="#151515", h=1.12, width=1.18, shoulder=0.56, head=1.05,
+              brow="#2a211c", cap="#1c1d22", glasses="#111111", lenses="#14171c", vollbart="#3a2c22", mouth="#4a2422")
+
+KIDS_SKIN = ["#f3d2b6", "#e8b48f", "#c68a62", "#8d5a3b", "#f6d9c4", "#d7a27c", "#5e3a28"]
+KIDS_HAIR = ["#2a1d16", "#6b4423", "#d4a55a", "#151212", "#8c3b1f", "#3d2b20", "#b78a4c"]
+KIDS_TOP = ["#d94f4f", "#4f7fd9", "#5bbf72", "#9b6bd1", "#f0c64a", "#e07ab5", "#4ab3c4", "#e8e8e8", "#545b66",
+            "#c96a3a"]
+KIDS_STYLE = ["kurz", "stachel", "lang", "zopf", "locken", "kurz", "lang"]
+
+
+def kid_spec(i):
+    def pick(lst, k):
+        return lst[int(_hash(f"kid{i}", k) * len(lst)) % len(lst)]
+    st = pick(KIDS_STYLE, 3)
+    return dict(skin=pick(KIDS_SKIN, 1), hair=pick(KIDS_HAIR, 2), hair_style=st, top=pick(KIDS_TOP, 4),
+                top_style="hoodie" if _hash(f"kid{i}", 5) < 0.5 else "jacke", pants=pick(["#2d3443", "#3b4a6b", "#2f2f2f",
+                                                                                         "#5a5040"], 6),
+                lashes=st in ("lang", "zopf"), brow=pick(KIDS_HAIR, 2), band=pick(KIDS_TOP, 7), head=1.1)
+
+
+def _glied(name, p0, p1, r, mat, parent, line, r2=None):
+    """Kapsel von p0 nach p1 (im Raum des Elternteils)."""
+    from mathutils import Vector
+    p0, p1 = Vector(p0), Vector(p1)
+    d = p1 - p0
+    e = T.empty(f"{name}_achse", tuple(p0), parent)
+    e.rotation_mode = "QUATERNION"
+    e.rotation_quaternion = d.normalized().to_track_quat("-Z", "Y")
+    T.capsule(name, r, d.length, mat, parent=e, line=line, r2=r2, segs=16)
+    return e
+
+
+def pov_haende(cam, phone_tex=None, line=0.0022, sleeve="#27365c", skin="#efc4a2"):
+    """Noahs rechte Hand hält das Handy (wie im Vorbild): Handfläche hinter dem Gerät, Daumen am rechten Rand,
+    Fingerspitzen links um die Kante, Ärmel kommt von unten rechts ins Bild. Bildschirm bleibt frei.
+    Kamera-Raum: -Z nach vorn, Y nach oben, X nach rechts."""
+    R = {}
+    rig = T.empty("pov_rig", (0, 0, 0), cam)
+    sl = T.mat("Noah_aermel", sleeve)
+    sk = T.mat("Noah_haut", skin)
+    hp = T.empty("pov_handy", (0.0, -0.058, -0.25), rig, rot=(-6, 0, 0))
+    R["handy"] = hp
+    body = T.mat("Handy", "#17181c")
+    T.box("handy_koerper", (0.074, 0.152, 0.009), body, parent=hp, line=line, bevel=0.006)
+    scr = T.mat("Handy_bild", "#0d1117", tex=phone_tex)
+    T.plane("handy_bild", (0.067, 0.145), scr, loc=(0, 0, 0.0047), rot=(0, 0, 0), parent=hp)
+    R["bild"] = scr
+    hd = T.empty("pov_hand_r", (0.0, 0.0, 0.0), hp)
+    # Handfläche hinter dem Gerät (unten rechts), Ballen schaut rechts hervor
+    T.ellipsoid("pov_handfl", (0.078, 0.10, 0.032), sk, loc=(0.016, -0.04, -0.021), parent=hd, line=line)
+    T.ellipsoid("pov_ballen", (0.03, 0.05, 0.028), sk, loc=(0.042, -0.052, -0.006), parent=hd, line=line)
+    # Daumen vorn am rechten Rand, nach oben-innen
+    _glied("pov_daumen_grund", (0.046, -0.062, -0.002), (0.043, -0.03, 0.006), 0.0115, sk, hd, line)
+    _glied("pov_daumen_spitze", (0.043, -0.03, 0.006), (0.034, -0.006, 0.008), 0.0105, sk, hd, line, r2=0.0095)
+    # Fingerspitzen links um die Kante
+    for k, y in enumerate((-0.058, -0.037, -0.016, 0.004)):
+        ln = 0.011 if k in (1, 2) else 0.008
+        _glied(f"pov_finger_{k}", (-0.045, y, -0.006), (-0.045 + ln, y + 0.002, 0.002), 0.0074, sk, hd, line,
+               r2=0.0068)
+        _glied(f"pov_fingerruecken_{k}", (-0.02, y - 0.003, -0.012), (-0.047, y, -0.006), 0.0085, sk, hd, line)
+    # Handgelenk und Ärmel nach unten rechts aus dem Bild
+    _glied("pov_gelenk", (0.028, -0.085, -0.024), (0.07, -0.16, -0.05), 0.026, sk, hd, line, r2=0.028)
+    _glied("pov_aermel", (0.06, -0.14, -0.045), (0.16, -0.36, -0.1), 0.036, sl, hd, line, r2=0.042)
+    R["hand_r"] = hd
+    return R
+
+
+# Teil 3: Gestalt hinter der Turnhalle (nur von hinten zu sehen, Kapuze auf)
+GESTALT = dict(skin="#e2b893", hair="#2a2622", hair_style="kurz", top="#3a4135", top_style="hoodie", pants="#24272d",
+               shoes="#141414", sole="#141414", h=1.13, width=1.15, shoulder=0.56, head=1.04, brow="#2a2622",
+               kapuze_auf=True, vollbart="#3b3029", brow_h=1.4, mouth="#4a2422")   # Teil 4: Papa, Bart = erwachsener
+
+
+# DER STROMAUSFALL (neue Serie): Mo (bester Freund), Sophie (sitzt vor ihnen), Herr Kramer (Lehrer),
+# „Schatten“ (der 25. auf Jonas' Platz: Kapuze, schwarzes Gesicht, nur weiße Augen)
+MO = dict(skin="#b97b55", hair="#171310", hair_style="locken", head=1.12, top="#3f8f57", top_style="hoodie",
+          pants="#2b3140", brow="#171310", shoes="#f2f2f2")
+SOPHIE = dict(skin="#f4d4bb", hair="#d6a95c", hair_style="zopf", head=1.12, shoulder=0.44, width=0.94, top="#b8477f",
+              top_style="jacke", shirt="#f5efe4", pants="#2f3346", lashes=True, brow="#9c7442", band="#f2f2f2",
+              shoes="#fafafa")
+KRAMER = dict(skin="#e9c2a0", hair="#5b4330", hair_style="kurz", top="#5f6f52", top_style="jacke", shirt="#f2f2ee",
+              pants="#3a3e47", shoes="#3a2a20", sole="#22180f", h=1.1, width=1.08, shoulder=0.52, head=1.04,
+              brow="#5b4330", glasses="#2a2a2a", mouth="#5a2a24")
+SCHATTEN = dict(skin="#101012", hair="#101012", hair_style="kurz", top="#1b1d22", top_style="hoodie", pants="#15171b",
+                shoes="#111111", sole="#111111", head=1.1, brow="#101012", eyes="#f4f4f4", mouth="#101012",
+                kapuze_auf=True)
+EMIL = dict(BEN, hair="#3a2a1e", top="#d9822b")            # Vorahnung: Finns bester Freund (orange Hoodie)
+LARA = dict(SOPHIE, hair="#5a3320", top="#2c7a7b")         # Vorahnung: Lara (petrol)
+WOLFF = dict(KRAMER, hair="#9a9a9a", top="#3b4a6b")        # Vorahnung: Klassenlehrer Herr Wolff (grau, blaue Jacke)
+
+
+def baue(name, which, pose="stehen", loc=(0, 0, 0), rot=0.0, detail=True, line=0.0065):
+    spec = {"ben": BEN, "lina": LINA, "sander": SANDER, "pohl": POHL, "fahrer": FAHRER, "gestalt": GESTALT,
+            "mo": MO, "sophie": SOPHIE, "kramer": KRAMER, "schatten": SCHATTEN, "emil": EMIL, "lara": LARA, "wolff": WOLFF,
+            "gamer": GAMER, "muellmann": MUELLMANN, "kassierer": KASSIERER, "oma": OMA, "joggerin": JOGGERIN,
+            "nikolaus": NIKOLAUS, "gamer3": GAMER3, "gamer3_s": GAMER3_S, "muellmann3": MUELLMANN3,
+            "kassierer3": KASSIERER3, "oma3": OMA3, "kind1": KIND1, "kind2": KIND2, "mutter": MUTTER, "typ": TYP,
+            "polizist": POLIZIST, "polizistin": POLIZISTIN, "gamer4": GAMER4, "gamer4_s": GAMER4_S, "mama": MAMA,
+            "papa": PAPA, "kind1r": KIND1R, "kind2r": KIND2R, "kassierer4": KASSIERER3, "oma4": OMA3,
+            "muellmann4": MUELLMANN3, "typ4": TYP4, "joggerin4": JOGGERIN4}.get(which)
+    if spec is None:
+        spec = kid_spec(int(which.replace("kid", "")))
+    return figur(name, spec, pose=pose, loc=loc, rot=rot, detail=detail, line=line)
+
+
+# SO HIGH (neue Serie): der Gamer (Hauptfigur, nie mit Namen), Müllmann, Kiosk-Kassierer, zwei Kundinnen
+GAMER = dict(skin="#f0c6a6", hair="#3b2a20", hair_style="stachel", head=1.14, top="#6a45c2", top_style="hoodie",
+             pants="#8d919b", shoes="#f6f6f2", socken=True, brow="#3b2a20", augenweiss="#f4b2aa", lider=True,
+             augen_tex=os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "augen_rot.png"),
+             augenringe="#a8788c", headset="#1c1e24", headset_akzent="#39f08a", mouth="#6b2a2a")
+MUELLMANN = dict(skin="#e3b08c", hair="#7a6f66", hair_style="kurz", head=1.08, top="#2f4b6e", top_style="jacke",
+                 shirt="#2f4b6e", pants="#2c3d58", shoes="#2a2420", sole="#1a1512", h=1.08, width=1.12, shoulder=0.54,
+                 brow="#5a4a3e", beard="#5a4a3e", cap="#ff7a1a", weste="#ff7a1a", laecheln=True, mouth="#7a2a2a")
+KASSIERER = dict(skin="#c98b62", hair="#1a1412", hair_style="kurz", head=1.08, top="#d23f3f", top_style="jacke",
+                 shirt="#f4efe6", pants="#2b2f3a", shoes="#1d1d1d", sole="#111111", h=1.05, width=1.06,
+                 brow="#1a1412", vollbart="#1f1714", laecheln=True, mouth="#7a2a2a")
+OMA = dict(skin="#f2d3bd", hair="#d4d0ca", hair_style="dutt", head=1.06, shoulder=0.45, width=0.98, top="#7fb5a0",
+           top_style="jacke", shirt="#f6efe2", pants="#5b5f6e", lashes=True, brow="#a9a49c", glasses="#7a4a2a",
+           h=0.96, laecheln=True, shoes="#6b4a32", sole="#3a2a1e")
+JOGGERIN = dict(skin="#8d5a3b", hair="#151212", hair_style="zopf", head=1.1, shoulder=0.44, width=0.94, top="#f0c64a",
+                top_style="hoodie", pants="#2b2d42", lashes=True, brow="#151212", band="#e04848", laecheln=True,
+                shoes="#fafafa")
+
+# SO HIGH Folge 2: der Müllmann als Nikolaus (roter Mantel über der Warnweste, Zipfelmütze statt orangener Kappe,
+# weißer Kostümbart über Schnurrbart und Grinsen, weiße Handschuhe, Jutesack). Arbeitshose und Stiefel bleiben.
+NIKOLAUS = dict(MUELLMANN, top="#c4232e", top_style="nikolaus", cap=None, weste=None, mantel="#c4232e",
+                warnweste="#ff7a1a", muetze="#c4232e", fakebart="#f6f4ef", sack="#9a7448", hand="#f4f1ea",
+                shoes="#1d1b1e", sole="#111111")
+
+
+# SO HIGH Folge 3: „Die Hose“. Der Gamer im Straßen-Outfit: Hoodie, Kapuze (klappt hoch), Sonnenbrille (rutscht), aber
+# KEINE Hose: Herzchen-Boxershorts, nackte Beine, weiße Tennissocken mit Ringeln, dunkelblaue Badelatschen. Kein Headset.
+# Am Schreibtisch (sitzend) mit Headset, ebenfalls in Boxershorts (Beine bleiben unter dem Tisch).
+_F3 = dict(boxer="boxer_herzen.png", tennissocken="#f7f7f2", gesicht=True)
+GAMER3_S = dict(GAMER, socken=False, **_F3)
+GAMER3 = dict(GAMER, socken=False, headset=None, latschen="#22407a", kapuze_piv=True, sonnenbrille="#16191f", **_F3)
+# Müllmann und Kassierer: Grinsen jetzt umschaltbar (lächeln sonst immer; diesmal einmal nicht)
+MUELLMANN3 = dict(MUELLMANN, laecheln=False, gesicht=True)
+KASSIERER3 = dict(KASSIERER, laecheln=False, gesicht=True)
+OMA3 = dict(OMA, laecheln=False, gesicht=True, top="#a5394a", shirt="#f2e6d6", pants="#4a4e5c")   # Wintermantel weinrot
+KIND1 = dict(skin="#f3d2b6", hair="#d4a55a", hair_style="zopf", head=1.22, h=0.72, width=0.84, shoulder=0.40,
+             top="#e8483f", top_style="jacke", shirt="#f6f1e7", pants="#33405e", shoes="#f2f2f2", lashes=True,
+             brow="#a8772f", band="#f0c64a", gesicht=True)
+KIND2 = dict(skin="#c68a62", hair="#151212", hair_style="locken", head=1.22, h=0.72, width=0.84, shoulder=0.40,
+             top="#2fa36b", top_style="jacke", shirt="#f6f1e7", pants="#3a3f4b", shoes="#e04848", sole="#ffffff",
+             brow="#151212", gesicht=True, kritzel=True, stirn=38)
+MUTTER = dict(skin="#f1cdb2", hair="#5a3320", hair_style="bob", head=1.06, shoulder=0.45, width=0.98, top="#c9a86a",
+              top_style="jacke", shirt="#f4efe6", pants="#2b2f3a", lashes=True, brow="#4a2a1a", shoes="#3a2a20",
+              sole="#22180f", lips="#b04a4a", gesicht=True)
+TYP = dict(skin="#e2b893", hair="#2a2622", hair_style="kurz", head=1.08, top="#3f7d4e", top_style="jacke",
+           shirt="#f2f2ee", pants="#2a2c31", shoes="#f2f2f2", cap="#262a33", brow="#2a2622", beard="#2a2622",
+           gesicht=True)
+POLIZIST = dict(skin="#e9c2a0", hair="#3a2a20", hair_style="kurz", head=1.08, top="#26314a", top_style="jacke",
+                shirt="#26314a", pants="#1e2436", shoes="#131313", sole="#0b0b0b", h=1.06, width=1.1, shoulder=0.53,
+                brow="#3a2a20", beard="#3a2a20", polizei=True, gesicht=True)
+POLIZISTIN = dict(skin="#c98b62", hair="#1c1716", hair_style="zopf", head=1.08, shoulder=0.45, width=0.98,
+                  top="#26314a", top_style="jacke", shirt="#26314a", pants="#1e2436", shoes="#131313", sole="#0b0b0b",
+                  lashes=True, brow="#1c1716", band="#1c1716", polizei=True, gesicht=True)
+
+
+# SO HIGH Folge 4: „Heiligabend“. Der Gamer im Weihnachts-Outfit: Hoodie, Weihnachtsmütze, Rentiergeweih, blinkende
+# Lichterkette um den Hals und diesmal MIT Hose (Jeans, in die Tennissocken gesteckt, dazu wieder Badelatschen).
+# Mütze, Geweih und Lichterkette hängen an eigenen Drehpunkten (werden im Zimmer nacheinander aufgesetzt).
+GAMER4 = dict(GAMER, socken=False, headset=None, latschen="#22407a", tennissocken="#f7f7f2", gesicht=True,
+              pants="#3f5f93", muetze="#c4232e", muetze_piv=True, geweih="#8a5a32", lichterkette=True)
+GAMER4_S = dict(GAMER, gesicht=True)                     # am Schreibtisch (Headset, Jogginghose, Socken)
+# Mama: Wellness-Abend. Rosa Bademantel, weißer Handtuch-Turban, grüne Gesichtsmaske, Gurkenscheiben auf den Augen,
+# nackte Waden, flauschige Hausschuhe.
+MAMA = dict(MUTTER, hair_style="glatze", top="#f2a2c0", top_style="bademantel", bademantel="#f2a2c0",
+            turban="#fbfbf6", maske="#9fd07e", gurken=True, pants="#f1cdb2", shoes="#f7c9d9", sole="#eab0c4",
+            lips=None)
+# Papa: grauer Jogginganzug, Bauch, Schnurrbart, liegt mit Chips auf dem Sofa (sitzend gebaut, Beine auf dem Sofa)
+PAPA = dict(skin="#e9c2a0", hair="#8a8178", hair_style="grau", head=1.08, top="#9a9ea6", top_style="jacke",
+            shirt="#e8e4dc", pants="#8d919b", shoes="#6b5444", sole="#4a3a2e", h=1.08, width=1.22, shoulder=0.56,
+            brow="#6e665e", beard="#7a7068", bauch=0.07, gesicht=True, mouth="#5d2a24")
+# Kinder auf dem Schulweg (Folge-3-Kinder mit Schulranzen); Kind 2 trägt noch das Autogramm auf der Stirn
+KIND1R = dict(KIND1, ranzen="#3a7bd5")
+KIND2R = dict(KIND2, ranzen="#f0a020")
+TYP4 = dict(TYP)
+JOGGERIN4 = dict(JOGGERIN, laecheln=False, gesicht=True)

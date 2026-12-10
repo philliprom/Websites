@@ -1,0 +1,457 @@
+"""Eine Einstellung von SO HIGH · Folge 5 rendern (Blender Workbench, Toon-Look).
+
+  EGL_PLATFORM=surfaceless bl/bin/python render_shot.py <shot-id[,id…]|alle|liste> <base-ordner> <frames-ordner> [test]
+  EGL_PLATFORM=surfaceless bl/bin/python render_shot.py standbild <shot:t> <base-ordner> <bild.png>
+
+test: drei Bilder (Anfang, Mitte, Ende) in halber Auflösung -> <frames-ordner>/test_<shot>_<bild>.png
+Je Einstellung entsteht zusätzlich punkte_<shot>.json: Bildposition der Sonne (für Glanz und Strahlen im Schnitt).
+"""
+import json
+import math
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import bpy  # noqa: E402
+import soundfile as sf  # noqa: E402
+from mathutils import Vector  # noqa: E402
+
+import anim as AN  # noqa: E402
+import shots as SH  # noqa: E402
+import toon as T  # noqa: E402
+
+FPS = AN.FPS
+TL = json.load(open(os.path.join(HERE, "timeline.json"), encoding="utf-8"))
+LINE = {l["id"]: l for l in TL["lines"]}
+SETLOOK = {
+    "zimmer": dict(bg="#0c0b16", light=(0.35, -0.55, 0.75), shadow=0.45),
+    "strasse": dict(bg="#b9d3ea", light=(0.3, -0.45, 0.8), shadow=0.3),    # Folge 3: Wintertag, heller Himmel
+    "kiosk": dict(bg="#f4ead2", light=(0.25, -0.5, 0.8), shadow=0.28),
+    "flur": dict(bg="#1a1410", light=(0.25, -0.5, 0.8), shadow=0.35),
+    "eltern": dict(bg="#b9d3ea", light=(0.3, -0.45, 0.8), shadow=0.3),    # Folge 4: Vormittag, Wintertag
+}
+
+
+class Times:
+    def S(self, i):
+        return LINE[i]["start"]
+
+    def E(self, i):
+        return LINE[i]["end"]
+
+    def W(self, i, k):
+        """Beginn des k-ten Worts (0-basiert) eines Abschnitts; ohne Wortzeiten anteilig geschätzt."""
+        l = LINE[i]
+        ws = l.get("words") or []
+        if k < len(ws):
+            return l["start"] + ws[k][0]
+        n = max(1, len(l["sub"].split()))
+        return l["start"] + l["dur"] * k / n
+
+    def WE(self, i, k):
+        """Ende des k-ten Worts."""
+        l = LINE[i]
+        ws = l.get("words") or []
+        if k < len(ws):
+            return l["start"] + ws[k][1]
+        n = max(1, len(l["sub"].split()))
+        return l["start"] + l["dur"] * (k + 1) / n
+
+    def ev(self, kind):
+        return [e["t"] for e in TL["events"] if e["kind"] == kind][0]
+
+
+def shot_times():
+    tm = Times()
+    st = sorted(((max(0.0, s["start"](tm)), k, s) for k, s in enumerate(SH.SHOTS)), key=lambda x: (x[0], x[1]))
+    out = []
+    for k, (a, _, s) in enumerate(st):
+        t1 = st[k + 1][0] if k + 1 < len(st) else TL["total"]
+        out.append((s, a, t1))
+    return out
+
+
+def prop_wert(keys, t, ease):
+    if len(keys) == 1 or t <= keys[0][0]:
+        return keys[0][1]
+    if t >= keys[-1][0]:
+        return keys[-1][1]
+    for (ta, va), (tb, vb) in zip(keys, keys[1:]):
+        if ta <= t <= tb:
+            u = (t - ta) / max(tb - ta, 1e-4)
+            if ease == "in":
+                u = u * u
+            elif ease == "out":
+                u = 1 - (1 - u) ** 2
+            elif ease == "inout":
+                u = u * u * (3 - 2 * u)
+            if isinstance(va, (int, float)):
+                return va + (vb - va) * u
+            return tuple(a + (b - a) * u for a, b in zip(va, vb))
+    return keys[-1][1]
+
+
+class Ctx(Times):
+    def __init__(self, shot, t0, t1):
+        self.id = shot["id"]
+        self.set = shot["set"]
+        self.t0, self.t1 = t0, t1
+        self.a = {}
+        self.pov = None
+        self.props = []          # (art, name, achse, keys, ease)
+        self.haende = []         # (figur, seite, art, extra): Dose/Handy/Tüte in der Hand
+        self.punkte = {}         # {"sonne": Objektname}: Bildposition je Bild für den Schnitt
+        self._env = {}
+
+    def env(self, i):
+        """Lautstärke-Hüllkurve eines Abschnitts (Lippen); fehlt der Ton, bleibt der Mund zu."""
+        if i not in self._env:
+            import numpy as np
+            p = os.path.join(HERE, "tts_cache", "trim", f"{i}.wav")
+            if not os.path.exists(p):
+                self._env[i] = np.zeros(int(LINE[i]["dur"] * FPS) + 2 if i in LINE else 2)
+            else:
+                w, sr = sf.read(p, dtype="float32")
+                self._env[i] = AN.envelope(w, sr)
+        return self._env[i]
+
+    def env_teil(self, i, k0, k1):
+        """Hüllkurve nur für die Wörter k0…k1 eines Abschnitts (Figur spricht ein Zitat des Erzählers mit)."""
+        import numpy as np
+        e = self.env(i).copy()
+        a = int((self.W(i, k0) - self.S(i)) * FPS) - 1
+        b = int((self.WE(i, k1) - self.S(i)) * FPS) + 2
+        m = np.zeros_like(e)
+        m[max(0, a):max(0, b)] = 1.0
+        return e * m
+
+    def schieb(self, name, keys, ease="inout"):
+        self.props.append(("loc", name, None, sorted(keys, key=lambda k: k[0]), ease))
+
+    def schieb_rel(self, name, keys, ease="inout"):
+        """Verschiebung relativ zur gebauten Lage (Bart rutscht)."""
+        self.props.append(("rel", name, None, sorted(keys, key=lambda k: k[0]), ease))
+
+    def dreh(self, name, achse, keys, ease="inout"):
+        self.props.append(("rot", name, achse, sorted(keys), ease))
+
+    def wackel(self, name, achse, t0, t1, amp, freq=11.0):
+        self.props.append(("wackel", name, achse, (t0, t1, amp, freq), None))
+
+    def skal(self, name, keys, ease="inout"):
+        """Folge 3: Skalierung über die Zeit (Kapuze klappt hoch, Kritzel erscheint, Blitz). Werte: Zahl oder (x, y, z)."""
+        self.props.append(("skal", name, None, sorted(keys, key=lambda k: k[0]), ease))
+
+    def huepf(self, name, t0, t1, amp, freq=6.0):
+        """Gruppe hüpft auf und ab (Vögel schreien)."""
+        self.props.append(("huepf", name, None, (t0, t1, amp, freq), None))
+
+    def halte(self, figur, seite, art, **kw):
+        self.haende.append((figur, seite, art, kw))
+
+
+def _tex_mat(name, datei):
+    m = T.mat(name, "#ffffff", tex=os.path.join(HERE, "assets", datei))
+    return m
+
+
+def hand_props(c):
+    """Dinge in der Hand (an die Hand der Figur gehängt; Hand zeigt mit −Z vom Ellbogen weg, Handfläche −Y)."""
+    for nm, seite, art, kw in c.haende:
+        if nm not in c.a:
+            continue
+        hand = c.a[nm].o[seite if seite in ("kopf", "hals", "torso") else f"hand_{seite}"]
+        if art == "dose":
+            piv = T.empty(f"handdose_{nm}_{seite}", (0.0, -0.045, -0.07), hand)
+            piv.rotation_euler = (math.radians(kw.get("kipp", 0)), 0, 0)
+            T.cylinder(f"handdose_{nm}_{seite}_k", 0.036, 0.13, T.mat("Dose_gruen", "#4fe04a"), parent=piv, line=0.004,
+                       segs=16)
+            T.cylinder(f"handdose_{nm}_{seite}_b", 0.0365, 0.032, T.mat("Dose_band", "#f4f4f0"), loc=(0, 0, 0.013),
+                       parent=piv, line=0, segs=16)
+            T.cylinder(f"handdose_{nm}_{seite}_d", 0.03, 0.01, T.mat("Dose_deckel", "#b9bec6"), loc=(0, 0, 0.068),
+                       parent=piv, line=0.003, segs=16)
+        elif art == "handy":
+            piv = T.empty(f"handhandy_{nm}_{seite}", kw.get("loc", (0.0, -0.035, -0.075)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            T.box(f"handhandy_{nm}_{seite}_k", (0.075, 0.011, 0.155), T.mat("HandySchwarz", "#151518"), parent=piv,
+                  line=0.003, bevel=0.005)
+            if kw.get("bild"):
+                T.plane(f"handhandy_{nm}_{seite}_bild", (0.066, 0.138), _tex_mat(f"Handybild_{kw['bild']}", kw["bild"]),
+                        loc=(0, -0.0062, 0), parent=piv)
+            if kw.get("blitz"):   # Folge 3: Blitz auf der Rückseite (oben), im Schnitt per skal aufblitzen
+                import props as P
+                P.blitzlicht(kw["blitz"], piv, (0.022, 0.008, 0.058))
+        elif art == "stiefel":   # Nikolausstiefel (Schaft in der Hand, Spitze nach vorn/unten)
+            import props as P
+            piv = T.empty(f"handstiefel_{nm}_{seite}", kw.get("loc", (0.0, -0.02, -0.12)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            P.stiefel(f"handstiefel_{nm}_{seite}_s", piv, (0, 0, -0.17), voll=kw.get("voll", True), s=kw.get("s", 0.9))
+        elif art == "schoko":    # Schoko-Nikolaus (angebissen: ohne Kopf, wenn kopflos=True)
+            import props as P
+            piv = T.empty(f"handschoko_{nm}_{seite}", kw.get("loc", (0.0, -0.045, -0.09)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            P.schoko_nikolaus(f"handschoko_{nm}_{seite}_s", piv, (0, 0, -0.06), s=1.15)
+        elif art == "stift":     # Folge 3: dicker schwarzer Edding (Spitze nach vorn/unten)
+            piv = T.empty(f"handstift_{nm}_{seite}", kw.get("loc", (0.0, -0.03, -0.08)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (70, 0, 0)))
+            T.cylinder(f"handstift_{nm}_{seite}_k", 0.014, 0.14, T.mat("Edding_koerper", "#1a1a1e"), parent=piv,
+                       line=0.003, segs=12)
+            T.cylinder(f"handstift_{nm}_{seite}_s", 0.006, 0.02, T.mat("Edding_spitze", "#0a0a0a"), loc=(0, 0, -0.078),
+                       parent=piv, line=0, segs=8)
+            T.cylinder(f"handstift_{nm}_{seite}_r", 0.0145, 0.02, T.mat("Edding_ring", "#f4f4f0"), loc=(0, 0, 0.04),
+                       parent=piv, line=0, segs=12)
+        elif art == "dosen12":   # Folge 3: Zwölferpack vor dem Bauch (an der rechten Hand, ruht auf beiden Unterarmen)
+            import props as P
+            P.dosen12(f"handdosen_{nm}_{seite}", kw.get("loc", (0.12, -0.12, -0.06)), hand)
+        elif art == "kaffee":   # Folge 4: Kaffeebecher zum Mitnehmen (Deckel oben)
+            piv = T.empty(f"handkaffee_{nm}_{seite}", (0.0, -0.045, -0.075), hand)
+            piv.rotation_euler = (math.radians(kw.get("kipp", 0)), 0, 0)
+            T.cylinder(f"handkaffee_{nm}_{seite}_k", 0.04, 0.13, T.mat("Becher_weiss", "#f4f1ea"), parent=piv,
+                       line=0.004, segs=16, r2=0.032)
+            T.cylinder(f"handkaffee_{nm}_{seite}_b", 0.039, 0.05, T.mat("Becher_band", "#8a5a36"), loc=(0, 0, 0.0),
+                       parent=piv, line=0, segs=16, r2=0.036)
+            T.cylinder(f"handkaffee_{nm}_{seite}_d", 0.043, 0.018, T.mat("Becher_deckel", "#2a2a2e"), loc=(0, 0, 0.072),
+                       parent=piv, line=0.003, segs=16)
+        elif art in ("duftbaum", "schokostueck", "tuete4", "chips", "kalender"):   # Folge 4
+            import props as P
+            piv = T.empty(f"hand{art}_{nm}_{seite}", kw.get("loc", (0.0, -0.04, -0.09)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            if art == "duftbaum":
+                P.duftbaum(f"hand{art}_{nm}_{seite}_s", piv, s=kw.get("s", 1.3))
+            elif art == "schokostueck":
+                P.schokostueck(f"hand{art}_{nm}_{seite}_s", piv, s=kw.get("s", 1.3))
+            elif art == "tuete4":
+                P.tuete4(f"hand{art}_{nm}_{seite}_s", piv, loc=(0, 0, -0.18))
+            elif art == "chips":
+                P.chipstuete(f"hand{art}_{nm}_{seite}_s", piv, s=kw.get("s", 1.0))
+            else:
+                P.adventskalender(f"hand{art}_{nm}_{seite}_s", piv, s=kw.get("s", 0.9), tex=kw.get("tex",
+                                                                                                  "adventskalender.png"))
+        elif art in ("schein", "netzrolle", "socke5", "lametta", "kopfdeko", "netzumhang"):   # Folge 5
+            import props as P
+            piv = T.empty(f"hand{art}_{nm}_{seite}", kw.get("loc", (0.0, -0.04, -0.09)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            lm = T.mat("L_lametta", "#e4e8f0")
+            if art == "schein":
+                P.schein(f"hand{art}_{nm}_{seite}_s", rot=(90, 0, 0), tex=os.path.join(HERE, "assets", "schein50.png"),
+                         parent=piv)
+            elif art == "netzrolle":
+                P.netzrolle(f"hand{art}_{nm}_{seite}_s", piv)
+            elif art == "socke5":
+                P.socke(f"hand{art}_{nm}_{seite}_s", parent=piv, s=kw.get("s", 1.0))
+            elif art == "lametta":   # ein Büschel Lametta (hängt aus der Hand)
+                for k in range(8):
+                    P._stab(f"hand{art}_{nm}_{seite}_{k}", (-0.035 + 0.01 * k, 0, 0),
+                            (-0.06 + 0.017 * k, 0.012 * (k % 3 - 1), -0.32 + 0.03 * (k % 2)), 0.004, lm, piv, 0)
+            elif art == "kopfdeko":   # Kassierer: Socke quer über dem Kopf, Lametta im Haar und über der Stirn
+                P.socke(f"hand{art}_{nm}_{seite}_s", (0.03, 0.01, 0.335), rot=(0, -78, 0), parent=piv, s=0.85)
+                for k in range(9):
+                    a = -0.1 + 0.025 * k
+                    P._stab(f"hand{art}_{nm}_{seite}_{k}", (a, -0.02, 0.34), (a * 1.6, -0.15, 0.2 - 0.02 * (k % 3)),
+                            0.0035, lm, piv, 0)
+                for k in range(4):
+                    sx = 1 if k % 2 == 0 else -1
+                    P._stab(f"hand{art}_{nm}_{seite}_seite_{k}", (sx * 0.1, 0.02 * k, 0.32),
+                            (sx * 0.17, 0.03 * k - 0.02, 0.12), 0.0035, lm, piv, 0)
+            else:   # netzumhang: Baumnetz um Schultern und Brust
+                P.netz(f"hand{art}_{nm}_{seite}_s", (0, 0, 0), r=kw.get("r", 0.27), h=kw.get("h", 0.5), parent=piv)
+        elif art == "tuete":
+            piv = T.empty(f"handtuete_{nm}_{seite}", (0.0, -0.02, -0.2), hand)
+            T.box(f"handtuete_{nm}_{seite}_k", (0.3, 0.16, 0.34), T.mat("Tuete", "#f3efe4"), parent=piv, line=0.004,
+                  bevel=0.02)
+            for k in range(3):
+                T.cylinder(f"handtuete_{nm}_{seite}_d{k}", 0.036, 0.13, T.mat("Dose_gruen", "#4fe04a"),
+                           loc=(-0.09 + 0.09 * k, 0, 0.2), parent=piv, line=0.004, segs=12)
+
+
+def projektion(c, sc, cam, frames, zeit):
+    """Bildposition (0..1, y nach unten) und Größe der markierten Punkte je Bild, mit Sichtprüfung."""
+    from bpy_extras.object_utils import world_to_camera_view
+    out = {}
+    if not c.punkte:
+        return out
+    O = bpy.data.objects
+    for f in frames:
+        sc.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        cp = cam.matrix_world.translation.copy()
+        rec = {}
+        for key, nm in c.punkte.items():
+            ob = O.get(nm)
+            if ob is None:
+                continue
+            p = ob.matrix_world.translation.copy()
+            co = world_to_camera_view(sc, cam, p)
+            if co.z <= 0:
+                continue
+            d = p - cp
+            hit, loc, _n, _i, hob, _m = sc.ray_cast(dg, cp, d.normalized(), distance=d.length - 20.0)
+            frei = not hit
+            # Größe: Radius der Scheibe in Bildbreiten (Brennweite, Abstand)
+            r = 16.0 / d.length * cam.data.lens / cam.data.sensor_width
+            rec[key] = [round(co.x, 4), round(1 - co.y, 4), round(r, 4), 1 if frei else 0]
+        if rec:
+            out[str(f)] = rec
+    return out
+
+
+def run(shot, t0, t1, base_dir, out_dir, test=False, only=None, out_path=None):
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(base_dir, f'{shot["set"]}.blend'))
+    names = json.load(open(os.path.join(base_dir, f'{shot["set"]}.json')))
+    sc = bpy.context.scene
+    look = SETLOOK[shot["set"]]
+    hq = shot["id"].startswith("00") or shot.get("hq", False)
+    T.setup(res=(1080, 1920) if hq else (720, 1280), aa="8" if hq else "FXAA", bg=look["bg"], shadow=look["shadow"],
+            light=look["light"])
+    if test and only is None:
+        sc.render.resolution_percentage = 50
+    if only is not None:
+        sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
+        sc.display.render_aa = "8"
+    c = Ctx(shot, int(round(t0 * FPS)) / FPS - 0.02, t1)
+    seeds = {"Gamer": 3, "Gamer_s": 3, "Nikolaus": 5, "Muellmann": 5, "Kassierer": 7, "Oma": 2, "Kind1": 4,
+             "Kind2": 6, "Mutter": 8, "Typ": 9, "Polizist": 11, "Polizistin": 12, "Mama": 13, "Papa": 14,
+             "Joggerin": 15}
+    for nm, rn in names.items():
+        c.a[nm] = AN.Actor(rn, seated=nm.endswith("_s") or nm == "Papa", seed=seeds.get(nm, 1))
+    cam = sc.camera
+    cam.data.clip_end = 4000.0
+    cam.data.clip_start = 0.03
+    c.pov = AN.POV(cam, seed=hash(shot["id"]) % 97)
+    shot["fn"](c)
+    hand_props(c)
+    O = bpy.data.objects
+    mond = O.get("mond")
+    if mond is not None:   # Scheibe dreht sich immer zur Kamera
+        con = mond.constraints.new("TRACK_TO")
+        con.target = cam
+        con.track_axis = "TRACK_NEGATIVE_Y"
+        con.up_axis = "UP_Z"
+    unused = [a for a in c.a.values() if a.base_pos is None]
+    for a in unused:
+        a.o["root"].location = (0, -80, -40)
+    f0 = int(round(t0 * FPS)) + 1
+    f1 = max(f0, int(round(t1 * FPS)))
+    frames = list(range(f0, f1 + 1))
+    if test:
+        frames = sorted(set([f0, (f0 + f1) // 2, f1]))
+    if only is not None:
+        frames = [int(round(only * FPS)) + 1]
+    zeit = getattr(c, "zeit", None) or (lambda x: x)
+    for f in frames:
+        t = zeit((f - 1) / FPS)
+        c.pov.pose_at(t)
+        c.pov.keys(f)
+        cp = cam.location.copy()
+        for a in c.a.values():
+            if a.base_pos is not None:
+                a.pose_at(t, cp)
+                a.keys(f)
+        wackeln = {}
+        for kind, name, achse, keys, ease in c.props:
+            ob = O.get(name)
+            if ob is None:
+                continue
+            if kind == "wackel":   # mehrere Wackler am selben Objekt addieren sich
+                a_, b_, amp, fq = keys
+                w = 0.0
+                if a_ <= t <= b_:
+                    w = amp * math.sin(2 * math.pi * fq * (t - a_)) * math.sin(math.pi * (t - a_) / max(b_ - a_, 1e-3))
+                wackeln[(name, achse)] = wackeln.get((name, achse), 0.0) + w
+                continue
+            if kind == "huepf":
+                a_, b_, amp, fq = keys
+                base = ob.get("_ruhe_z")
+                if base is None:
+                    ob["_ruhe_z"] = base = ob.location.z
+                w = 0.0
+                if a_ <= t <= b_:
+                    w = amp * abs(math.sin(2 * math.pi * fq * (t - a_)))
+                ob.location.z = base + w
+                ob.keyframe_insert("location", frame=f)
+                continue
+            val = prop_wert(keys, t, ease)
+            if kind == "rel":
+                base = ob.get("_ruhe_loc")
+                if base is None:
+                    ob["_ruhe_loc"] = base = tuple(ob.location)
+                ob.location = Vector(base) + Vector(val)
+                ob.keyframe_insert("location", frame=f)
+                continue
+            if kind == "skal":
+                v = (val, val, val) if isinstance(val, (int, float)) else val
+                ob.scale = tuple(max(0.001, x) for x in v)
+                ob.keyframe_insert("scale", frame=f)
+                continue
+            if kind == "rot":
+                ob.rotation_euler[achse] = math.radians(val)
+                ob.keyframe_insert("rotation_euler", frame=f)
+            else:
+                ob.location = Vector(val)
+                ob.keyframe_insert("location", frame=f)
+        gedreht = {(nm_, ax_) for kind_, nm_, ax_, *_ in c.props if kind_ == "rot"}
+        for (name, achse), w in wackeln.items():
+            ob = O.get(name)
+            if (name, achse) in gedreht:      # Drehung dieser Achse ist animiert: um den aktuellen Wert wackeln
+                base = math.degrees(ob.rotation_euler[achse])
+            else:                             # Ruhelage je Achse merken (nicht je Objekt)
+                base = ob.get(f"_ruhe{achse}")
+                if base is None:
+                    ob[f"_ruhe{achse}"] = base = math.degrees(ob.rotation_euler[achse])
+            ob.rotation_euler[achse] = math.radians(base + w)
+            ob.keyframe_insert("rotation_euler", frame=f)
+    for a in unused:
+        a.o["root"].keyframe_insert("location", frame=f0)
+    os.makedirs(out_dir, exist_ok=True)
+    if test:
+        sc.render.image_settings.file_format = "PNG"
+    else:
+        sc.render.image_settings.file_format = "JPEG"
+        sc.render.image_settings.quality = 95
+    sc.render.image_settings.color_mode = "RGB"
+    t_start = time.time()
+    pkt = projektion(c, sc, cam, frames, zeit)
+    if out_path is None:
+        json.dump(pkt, open(os.path.join(out_dir, f'punkte_{shot["id"]}.json'), "w"))
+    else:
+        json.dump(pkt, open(os.path.join(out_dir, "punkte_standbild.json"), "w"))
+    if test or only is not None:
+        for f in frames:
+            sc.frame_set(f)
+            sc.render.filepath = out_path or os.path.join(out_dir, f'test_{shot["id"]}_{f:05d}.png')
+            bpy.ops.render.render(write_still=True)
+    else:
+        sc.frame_start, sc.frame_end = f0, f1
+        sc.render.filepath = os.path.join(out_dir, "f_#####")
+        bpy.ops.render.render(animation=True)
+    print(f'{shot["id"]}: {len(frames)} Bilder ({t0:.2f}-{t1:.2f}s) in {time.time() - t_start:.0f}s', flush=True)
+
+
+def main():
+    if sys.argv[-4] == "standbild":
+        sid, t = sys.argv[-3].split(":")
+        for s, a, b in shot_times():
+            if s["id"] == sid:
+                run(s, a, b, sys.argv[-2], os.path.dirname(sys.argv[-1]), test=True, only=float(t),
+                    out_path=sys.argv[-1])
+        return
+    which, base_dir, out_dir = sys.argv[-4:-1] if sys.argv[-1] == "test" else sys.argv[-3:]
+    test = sys.argv[-1] == "test"
+    allt = shot_times()
+    if which == "liste":
+        os.makedirs(os.path.join(HERE, "build"), exist_ok=True)
+        json.dump([dict(id=s["id"], set=s["set"], t0=round(a, 3), t1=round(b, 3), fx=s.get("fx", [])) for s, a, b in allt],
+                  open(os.path.join(HERE, "build", "shots.json"), "w"), indent=1)
+        for s, a, b in allt:
+            print(f'{s["id"]:22} {s["set"]:8} {a:7.2f} {b:7.2f} {b - a:5.2f}s')
+        return
+    ids = [s["id"] for s, _, _ in allt] if which == "alle" else which.split(",")
+    for s, a, b in allt:
+        if s["id"] in ids:
+            run(s, a, b, base_dir, out_dir, test)
+
+
+if __name__ == "__main__":
+    main()
