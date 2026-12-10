@@ -19,7 +19,7 @@ CACHE = os.path.join(HERE, "tts_cache")
 TRIM = os.path.join(CACHE, "trim")
 PROV = os.environ.get("PROV") == "1"
 START = 0.05
-GAP = {"p04": 0.15, "k01": 0.35, "p06": 0.2, "k02": 0.45, "p12": 0.3}
+GAP = {"p04": 0.15, "k01": 0.35, "p06": 0.2, "k02": 0.45, "p12": 0.45}
 # (Pause VOR dem Abschnitt: Kassierer, vor der Pointe „Und Junge… das war Kinderpunsch.“ Stille, danach kurz wirken lassen)
 GAP_STD = 0.07
 MAX_PAUSE = {"erzaehler": 0.13}    # Pausen im Abschnitt kappen (flüssig wie im Vorbild)

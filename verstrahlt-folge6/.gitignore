@@ -4,3 +4,4 @@ out/*.wav
 *.log
 __pycache__/
 tts_cache/takes/
+tts_cache/takes_alt/

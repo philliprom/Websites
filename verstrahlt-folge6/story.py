@@ -4,7 +4,7 @@ versteckte Wendung, faire Hinweise, Pointe zuletzt, Gag in jedem Satz). Tag = Da
 Geschichte: Tag elf ohne Schlaf. Heute geht er unter Menschen, auf den Weihnachtsmarkt. Der Baum von gestern steht noch
 im Zimmer und klopft nicht mehr (Rückgriff auf Folge 5). Mütze, Geweih, Lichterkette, Hose dreimal kontrolliert. Auf dem
 Markt vor dem Kiosk steht der Kassierer jetzt am Punschstand, mit Tannennadeln im Bart (er hing ja eine Nacht im Baum).
-Er guckt sofort auf die Hose: alles da. Er bestellt den größten Punsch. Kassierer: „Den größten? Für dich… mach ich ihn
+Er guckt sofort auf die Hose: alles da. Er bestellt den größten Punsch. Kassierer: „Den größten? Für dich… mache ich ihn
 mit allem.“ Drei Schlucke, ihm wird warm, er ist sich sicher: so fucking drunk. Er umarmt die Oma (sie bekreuzigt sich),
 tanzt mit ihrem Dackel (der Dackel führt), fährt elf Runden Kinderkarussell, dirigiert den Kinderchor (Refrain). Nach
 Hause will er, findet aber den Ausgang nicht: Der Markt hat vier Buden. Dann hält ihm der Kassierer sein Handy hin: er
@@ -37,11 +37,12 @@ ALLE = [
          schilder=[(0, "FLUPP", "geraeusch"), (4, "HOSE AN", "haken")]),
     dict(id="p04", who="erzaehler",
          sub="Auf dem Markt steht der Kassierer jetzt am Punschstand. Er hat noch Nadeln im Bart.",
+         say="Auf dem Markt steht der Kassierer jetzt am Punsch-Stand. Er hat noch Nadeln im Bart.",
          gelb=["Kassierer", "Punschstand", "Nadeln", "Bart"]),
     dict(id="p05", who="erzaehler",
          sub="Er guckt sofort auf deine Hose. Alles da. Du bestellst einen Punsch. Den größten.",
          gelb=["Hose", "Alles", "da", "Punsch", "größten"]),
-    dict(id="k01", who="kassierer", sub="Den größten? Für dich… mach ich ihn mit allem.",
+    dict(id="k01", who="kassierer", sub="Den größten? Für dich… mache ich ihn mit allem.",
          gelb=["größten", "allem"], sprechblase=True),
     dict(id="p06", who="erzaehler",
          sub="Drei Schlucke. Dir wird warm. Du bist dir sicher: Du bist so fucking drunk.",
