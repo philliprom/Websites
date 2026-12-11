@@ -54,6 +54,18 @@ BUDEN = [("punsch", (8.0, -2.75), 0.0, "#2f6b46"), ("lebkuchen", (4.3, -7.9), 90
          ("waffeln", (11.7, -6.3), -90.0, "#2c4f8a"), ("kerzen", (8.0, -9.85), 180.0, "#6a2f6a")]
 TOPF = (8.55, -3.25)         # Kinderpunsch-Topf auf der Theke (Etikett zur Seite, +X)
 THEKE_Z = 1.06
+# Folge 7: Weihnachtsmann-Hütte mit Vorhang statt Waffelbude, Schlange mit Absperrung, kein Karussell
+SCHLANGE = False
+QY = -6.1                    # Achse der Schlange (sie läuft von der Hütte nach −X)
+VX = 10.15                   # Vorderwand der Hütte mit dem Vorhang (Blick −X, zur Schlange)
+HX1 = 12.6                   # Rückwand der Hütte
+HB = 0.9                     # halbe Breite der Hütte (y = QY ± HB)
+VB = 0.74                    # halbe Breite der Vorhang-Öffnung
+VH = 2.3                     # Höhe der Öffnung
+THRON = (11.78, QY)          # Thron (Mitte der Sitzfläche ≈ 0,1 m davor), Blick −X
+SEIL_Y = 0.6                 # Absperrseile bei QY ± SEIL_Y
+SEIL_X = (5.45, 9.95)        # von … bis (Pfosten alle 1,125 m)
+STATIV = (10.62, QY - 0.62)  # Fotokamera auf dem Stativ (in der Hütte, links vom Eingang)
 
 
 def fenster(name, x, y, z, w, h, front=-1, rahmen="#f4f2ec", licht=None):
@@ -259,6 +271,8 @@ def markt():
     for k in range(7):
         T.box(f"s_pflaster_fuge_y_{k}", (12.4, 0.025, 0.004), fm, loc=(8.0, -2.95 - k * 1.08, 0.001), line=0)
     for nm, (x, y), rot, dach in BUDEN:
+        if SCHLANGE and nm == "waffeln":
+            continue
         P.bude(f"s_bude_{nm}", loc=(x, y, 0.0), rot=rot, schild=os.path.join(A, f"bude_{nm}.png"), dach=dach)
     # Punschstand: Topf, Becherstapel, Preistafel
     # (der Kinderpunsch-Topf ist beweglich: er wird in 13a gedreht)
@@ -290,6 +304,126 @@ def markt():
     for k in range(len(ecken)):
         a, b = ecken[k], ecken[(k + 1) % len(ecken)]
         girlande_licht(f"s_marktlicht_{k}", durchhang(a, b, 0.3 if k % 2 == 0 else 0.18), 9 if k % 2 == 0 else 5)
+    if SCHLANGE:
+        huette()
+        absperrung()
+
+
+def huette():
+    """Folge 7: Weihnachtsmann-Hütte. Holzwände, rotes Satteldach mit Schnee und Lichterkette, vorn (Blick −X) eine
+    Öffnung mit rotem Samtvorhang (beweglich, siehe beweglich()) und dem Giebelschild NUR HEUTE!. Innen: roter Teppich,
+    Thron (rot mit Gold), Geschenke, kleine Tanne, Fotokamera auf Stativ, Schild WEIHNACHTSMANN an der Rückwand."""
+    holz = T.mat("Huette_holz", "#9a6a40")
+    fuge = T.mat("Huette_fuge", "#6e4a2c")
+    gold = T.mat("Thron_gold", "#e3b341")
+    y0, y1 = QY - HB, QY + HB
+    L = HX1 - VX
+    xm = (VX + HX1) / 2
+    for k, y in enumerate((y0, y1)):   # Seitenwände mit Bretterfugen
+        T.box(f"s_huette_seite_{k}", (L, 0.1, 2.5), holz, loc=(xm, y, 1.25), line=0.008)
+        for j in range(9):
+            T.box(f"s_huette_seite_{k}_fuge_{j}", (0.02, 0.112, 2.4), fuge, loc=(VX + 0.25 + 0.27 * j, y, 1.22), line=0)
+    T.box("s_huette_rueck", (0.1, 2 * HB, 2.5), holz, loc=(HX1, QY, 1.25), line=0.008)
+    # Vorderwand: Pfosten links und rechts der Öffnung, Balken darüber, Giebel
+    for k, sy in enumerate((-1, 1)):
+        yy = QY + sy * (VB + (HB - VB) / 2)
+        T.box(f"s_huette_pfosten_{k}", (0.12, HB - VB, 2.5), holz, loc=(VX, yy, 1.25), line=0.008)
+        T.box(f"s_huette_zier_{k}", (0.14, 0.05, 2.36), gold, loc=(VX - 0.01, QY + sy * (VB + 0.03), 1.18), line=0.004)
+    T.box("s_huette_balken", (0.12, 2 * HB, 0.22), holz, loc=(VX, QY, VH + 0.11), line=0.008)
+    T.box("s_huette_stange", (0.05, 2 * VB + 0.1, 0.05), gold, loc=(VX - 0.09, QY, VH - 0.02), line=0.003)
+    # Satteldach (First längs X über QY) mit Schnee, Giebeldreieck vorn und hinten
+    dm = T.mat("Huette_dach", "#b8282f")
+    for k, sy in enumerate((-1, 1)):
+        o = T.box(f"s_huette_dach_{k}", (L + 0.6, 1.25, 0.1), dm, loc=(xm, QY + sy * 0.52, 2.92), line=0.01)
+        o.rotation_euler[0] = math.radians(-34 * sy)
+        o = T.box(f"s_huette_dachschnee_{k}", (L + 0.56, 1.2, 0.07), T.mat("H_schnee", "#eef3fa"),
+                  loc=(xm, QY + sy * 0.5, 2.99), line=0.006, bevel=0.02)
+        o.rotation_euler[0] = math.radians(-34 * sy)
+    for k, x in enumerate((VX, HX1)):
+        g = T.box(f"s_huette_giebel_{k}", (0.1, 1.3, 1.3), holz, loc=(x, QY, 2.48), line=0.008)
+        g.rotation_euler[0] = math.radians(45)
+    T.plane("s_huette_schild", (1.5, 0.5), T.mat("S_nurheute", "#ffffff", tex=os.path.join(A, "nur_heute.png")),
+            loc=(VX - 0.08, QY, 2.78), rot=(90, 0, -90))
+    # warme Lichterkette unter der Dachkante vorn und an den Seiten
+    girlande_licht("s_huette_licht_v", durchhang((VX - 0.1, y0 - 0.1, 2.58), (VX - 0.1, y1 + 0.1, 2.58), 0.12), 9)
+    for k, y in enumerate((y0 - 0.12, y1 + 0.12)):
+        girlande_licht(f"s_huette_licht_s{k}", durchhang((VX, y, 2.55), (HX1, y, 2.55), 0.1), 7)
+    # Kranz neben dem Eingang
+    kd = T.empty("s_huette_kranz_dreh", (VX - 0.08, QY + VB + 0.09, 1.78), rot=(0, 0, -90))
+    P.tuerkranz("s_huette_kranz", loc=(0, 0, 0), s=0.62, parent=kd)
+    # innen: Teppich, Rückwand-Schild, Sterne, Thron, Geschenke, Tanne, Stativ mit Kamera
+    T.box("s_huette_boden", (L, 2 * HB, 0.04), T.mat("Huette_boden", "#7a5232"), loc=(xm, QY, 0.02), line=0)
+    T.box("s_teppich", (L + 0.3, 0.9, 0.012), T.mat("Teppich_rot", "#a01e2a"), loc=(xm - 0.15, QY, 0.045), line=0.003)
+    T.plane("s_huette_innenschild", (1.5, 0.42), T.mat("S_wm", "#ffffff", tex=os.path.join(A, "schild_wm.png")),
+            loc=(HX1 - 0.06, QY, 2.18), rot=(90, 0, -90))
+    for k, (dy, dz, r) in enumerate(((-0.62, 1.95, 0.16), (0.62, 1.95, 0.16), (-0.45, 2.35, 0.1), (0.45, 2.35, 0.1))):
+        T.ellipsoid(f"s_huette_stern_{k}", (0.04, r * 2, r * 2), gold, loc=(HX1 - 0.07, QY + dy, dz), line=0.003)
+    thron()
+    farben = (("#2f7d4e", "#e3b341"), ("#c9343e", "#f6f2ea"), ("#3a62b0", "#e3b341"), ("#e3b341", "#c9343e"),
+              ("#7a3fa0", "#f6f2ea"))
+    for k, (dx, dy, w, h) in enumerate(((0.35, -0.68, 0.34, 0.3), (0.1, -0.72, 0.26, 0.22), (0.38, 0.66, 0.38, 0.34),
+                                        (0.08, 0.72, 0.24, 0.2), (0.32, 0.66, 0.22, 0.2))):
+        fa, fb = farben[k]
+        z0 = 0.04 + (0.34 if k == 4 else 0.0)
+        c = (THRON[0] + dx, THRON[1] + dy, z0 + h / 2)
+        T.box(f"s_geschenk_{k}", (w, w, h), T.mat(f"Geschenk_{k}", fa), loc=c, line=0.004)
+        T.box(f"s_geschenk_{k}_band_a", (w + 0.01, 0.04, h + 0.01), T.mat(f"Band_{k}", fb), loc=c, line=0)
+        T.box(f"s_geschenk_{k}_band_b", (0.04, w + 0.01, h + 0.01), T.mat(f"Band_{k}", fb), loc=c, line=0)
+    P.tanne_klein("s_huette_tanne", loc=(HX1 - 0.45, QY + 0.55, 0.04), h=1.7, r=0.42)
+    stativ()
+
+
+def thron():
+    """Großer roter Samtsessel mit Goldrand (Blick −X). Sitzhöhe 0,52 m."""
+    rot = T.mat("Thron_samt", "#b3202c")
+    gold = T.mat("Thron_gold", "#e3b341")
+    x, y = THRON
+    T.box("s_thron_sockel", (0.78, 0.86, 0.4), rot, loc=(x + 0.02, y, 0.24), line=0.008, bevel=0.03)
+    T.box("s_thron_kissen", (0.76, 0.8, 0.12), rot, loc=(x, y, 0.47), line=0.006, bevel=0.05)
+    T.box("s_thron_saum", (0.8, 0.9, 0.05), gold, loc=(x + 0.02, y, 0.06), line=0.004)
+    for k, sy in enumerate((-1, 1)):
+        T.box(f"s_thron_lehne_{k}", (0.78, 0.14, 0.32), rot, loc=(x + 0.02, y + sy * 0.5, 0.66), line=0.006, bevel=0.04)
+        T.cylinder(f"s_thron_lehnengold_{k}", 0.055, 0.8, gold, loc=(x + 0.02, y + sy * 0.5, 0.84), line=0.003,
+                   axis="X", segs=14)
+        T.ellipsoid(f"s_thron_knauf_{k}", (0.12, 0.12, 0.12), gold, loc=(x - 0.39, y + sy * 0.5, 0.84), line=0.003)
+    T.box("s_thron_ruecken", (0.16, 0.98, 1.3), rot, loc=(x + 0.46, y, 1.1), line=0.008, bevel=0.04)
+    T.ellipsoid("s_thron_krone", (0.18, 1.02, 0.42), rot, loc=(x + 0.46, y, 1.74), line=0.008)
+    T.ellipsoid("s_thron_kronengold", (0.2, 1.06, 0.46), gold, loc=(x + 0.48, y, 1.74), line=0.005, cut=None)
+    T.ellipsoid("s_thron_stern", (0.06, 0.26, 0.26), gold, loc=(x + 0.36, y, 1.86), line=0.003)
+
+
+def stativ():
+    """Fotokamera auf Stativ (Objektiv zum Thron, +X); der Blitz ist ein eigenes Teil in beweglich()."""
+    x, y = STATIV
+    schwarz = T.mat("Stativ_schwarz", "#1c1d22")
+    for k in range(3):
+        a = math.radians(90 + 120 * k)
+        P._stab(f"s_stativ_bein_{k}", (x + 0.32 * math.cos(a), y + 0.32 * math.sin(a), 0.03), (x, y, 1.18), 0.014,
+                schwarz, None, 0.003)
+    T.box("s_kamera_koerper", (0.16, 0.22, 0.15), schwarz, loc=(x, y, 1.27), line=0.004, bevel=0.01)
+    T.cylinder("s_kamera_objektiv", 0.055, 0.14, T.mat("Objektiv", "#2a2c33"), loc=(x + 0.14, y, 1.27), line=0.003,
+               axis="X", segs=18)
+    T.cylinder("s_kamera_linse", 0.042, 0.01, T.mat("Linse_blau", "#3a5a8a"), loc=(x + 0.215, y, 1.27), line=0,
+               axis="X", segs=18)
+
+
+def absperrung():
+    """Folge 7: Absperrpfosten (Messing) mit roten Samtseilen links und rechts der Schlange."""
+    messing = T.mat("Pfosten_messing", "#d9b44a")
+    seil = T.mat("Seil_samt", "#a01e2a")
+    n = 5
+    for sy in (-1, 1):
+        y = QY + sy * SEIL_Y
+        xs = [SEIL_X[0] + (SEIL_X[1] - SEIL_X[0]) * k / n for k in range(n + 1)]
+        for k, x in enumerate(xs):
+            T.cylinder(f"s_pfosten_{sy}_{k}_fuss", 0.13, 0.04, messing, loc=(x, y, 0.02), line=0.003, segs=18)
+            T.cylinder(f"s_pfosten_{sy}_{k}", 0.025, 0.9, messing, loc=(x, y, 0.47), line=0.003, segs=12)
+            T.ellipsoid(f"s_pfosten_{sy}_{k}_kopf", (0.07, 0.07, 0.07), messing, loc=(x, y, 0.94), line=0.003, segs=12,
+                        rings=7)
+        for k in range(n):
+            pts = durchhang((xs[k], y, 0.9), (xs[k + 1], y, 0.9), 0.14, 8)
+            for j in range(len(pts) - 1):
+                P._stab(f"s_seil_{sy}_{k}_{j}", pts[j], pts[j + 1], 0.018, seil)
 
 
 def bauen():
@@ -450,6 +584,24 @@ def beweglich():
         out.append(P.stiefel("stiefel", loc=(MATTE[0] + 0.05, MATTE[1] + 0.05, 0.02), rot=-8))
         return out
     out.append(P.dackel("dackel", loc=(3.6, -1.75, 0.0), rot=200))
+    if MARKT and SCHLANGE:   # Folge 7: Vorhanghälften (Drehpunkt am Pfosten, Skalierung y öffnet) und Kamerablitz
+        samt = T.mat("Vorhang_samt", "#9e1b28")
+        falte = T.mat("Vorhang_falte", "#7a1220")
+        gold = T.mat("Thron_gold", "#e3b341")
+        for nm, sy in (("vorhang_n", 1), ("vorhang_s", -1)):
+            piv = T.empty(nm, (VX - 0.05, QY + sy * VB, VH))
+            T.box(f"{nm}_tuch", (0.05, VB, VH - 0.02), samt, loc=(0, -sy * VB / 2, -VH / 2), parent=piv, line=0.006)
+            for j in range(5):
+                T.box(f"{nm}_falte_{j}", (0.062, 0.02, VH - 0.06), falte, loc=(-0.002, -sy * (0.08 + 0.14 * j), -VH / 2),
+                      parent=piv, line=0)
+            T.box(f"{nm}_saum", (0.064, VB, 0.06), gold, loc=(-0.003, -sy * VB / 2, -VH + 0.05), parent=piv, line=0.003)
+            out.append(piv)
+        bl = T.empty("blitz", (STATIV[0] + 0.02, STATIV[1], 1.4))
+        T.box("blitz_lampe", (0.08, 0.12, 0.07), T.mat("L_blitz", "#ffffff"), parent=bl, line=0.003)
+        out.append(bl)
+        out.append(P.punschtopf("s_topf", loc=(TOPF[0], TOPF[1], THEKE_Z), etikett=os.path.join(A, "topf_kinder.png"),
+                                rot=90.0))
+        return out
     if MARKT:   # Folge 6: das Karussell dreht sich (Drehteil mit Autos und Elch)
         out.append(P.karussell("karussell", loc=(M[0], M[1], 0.0), r=KAR_R))
         out.append(P.punschtopf("s_topf", loc=(TOPF[0], TOPF[1], THEKE_Z), etikett=os.path.join(A, "topf_kinder.png"),

@@ -168,6 +168,7 @@ class Actor:
         self.schwank = 0.0        # Grad: träges Schwanken des Oberkörpers (müde/high)
         self.mundformen = [(-1e9, "normal", 0.0)]   # Folge 3: (t, Form, dauer)
         self.kipps = [(-1e9, (0.0, 0.0), 0.0)]      # Folge 4: Neigung der ganzen Figur (x, y) in Grad (liegen)
+        self.zwinker = []         # Folge 7: (t0, t1, Auge 0|1) ein Auge zu (Zwinkern)
         rest = "sitzen" if seated else "stehen"
         for s in ("l", "r"):
             self.arms[s].append((-1e9, rest, 0.0))
@@ -315,13 +316,18 @@ class Actor:
                 blink = 0.1 + 0.9 * abs(ph - 0.065) / 0.065
         es, ez, lid, pup = self._blend_list(self.augen, t, lambda e: AUGEN[e[1]],
                                             lambda a, b, w: tuple(x + (y - x) * w for x, y in zip(a, b)))
-        for e in o["augen"]:
-            e.scale = (es, 1, es * ez * blink)
+        wz = [1.0] * max(len(o["augen"]), len(o["pupillen"]))
+        for z0, z1, kk in self.zwinker:
+            if z0 <= t <= z1 and kk < len(wz):
+                w = max(0.0, min(1.0, (t - z0) / 0.07, (z1 - t) / 0.07))
+                wz[kk] = min(wz[kk], 1.0 - 0.9 * w)
+        for k, e in enumerate(o["augen"]):
+            e.scale = (es, 1, es * ez * blink * wz[k])
         for lp in o["lider"]:
             k = max(0.001, lid)
             lp.scale = (k, k, k)
-        for pp in o["pupillen"]:
-            pp.scale = (pup, 1, pup)
+        for k, pp in enumerate(o["pupillen"]):
+            pp.scale = (pup, 1, pup * wz[k])
         # Brauen
         bt, bz = self._blend_list(self.brows, t, lambda e: BRAUE[e[1]],
                                   lambda a, b, w: (a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w))

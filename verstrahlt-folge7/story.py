@@ -59,7 +59,7 @@ ALLE = [
     dict(id="p09", who="erzaehler",
          sub="Dann bist du dran. Der Verkäufer: roter Mantel. Weißer Bart. Er klopft auf sein Knie.",
          gelb=["dran", "roter", "Mantel", "Weißer", "Bart", "Knie"],
-         schilder=[(13, "KLOPF KLOPF", "geraeusch")]),
+         schilder=[(11, "KLOPF KLOPF", "geraeusch")]),
     dict(id="p10", who="erzaehler", sub="Komische Kasse. Egal. Du setzt dich drauf. Wie alle.",
          gelb=["Komische", "Kasse", "setzt", "drauf", "alle"]),
     dict(id="k02", who="kassierer", sub="Junge… was wünschst du dir denn?", gelb=["Junge", "wünschst"],

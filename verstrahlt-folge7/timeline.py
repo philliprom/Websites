@@ -19,13 +19,13 @@ CACHE = os.path.join(HERE, "tts_cache")
 TRIM = os.path.join(CACHE, "trim")
 PROV = os.environ.get("PROV") == "1"
 START = 0.05
-GAP = {"p04": 0.15, "k01": 0.35, "p06": 0.2, "k02": 0.45, "p12": 0.45}
+GAP = {"k01": 0.35, "p08": 0.25, "p09": 0.3, "k02": 0.4, "p11": 0.25, "p12": 0.35}
 # (Pause VOR dem Abschnitt: Kassierer, vor der Pointe „Und Junge… das war Kinderpunsch.“ Stille, danach kurz wirken lassen)
 GAP_STD = 0.07
 MAX_PAUSE = {"erzaehler": 0.13}    # Pausen im Abschnitt kappen (flüssig wie im Vorbild)
 MAX_PAUSE_STD = 0.3
-MAX_PAUSE_ID = {"p03": 0.25, "p07": 0.2, "p09": 0.22, "p12": 0.25}   # kurze Sätze nicht verschlucken
-PAUSE_NACH = {"p06": (1, 0.24)}   # nach Wort k Stille einfügen: Platz für den HICKS nach „Drei Schlucke.“
+MAX_PAUSE_ID = {}   # kurze Sätze nicht verschlucken
+PAUSE_NACH = {}   # nach Wort k Stille einfügen: Platz für den HICKS nach „Drei Schlucke.“
 ENDE = 1.4                         # nach dem letzten Refrain kurz stehen lassen, dann läuft das Video in den Anfang
 
 

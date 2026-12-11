@@ -32,6 +32,7 @@ SETLOOK = {
     "flur": dict(bg="#1a1410", light=(0.25, -0.5, 0.8), shadow=0.35),
     "eltern": dict(bg="#b9d3ea", light=(0.3, -0.45, 0.8), shadow=0.3),    # Folge 4: Vormittag, Wintertag
     "markt": dict(bg="#b9d3ea", light=(0.3, -0.45, 0.8), shadow=0.3),     # Folge 6: Weihnachtsmarkt, Wintertag
+    "schlange": dict(bg="#b9d3ea", light=(0.3, -0.45, 0.8), shadow=0.3),  # Folge 7: Markt mit Weihnachtsmann-Hütte
 }
 
 
@@ -163,7 +164,7 @@ def hand_props(c):
     for nm, seite, art, kw in c.haende:
         if nm not in c.a:
             continue
-        hand = c.a[nm].o[seite if seite in ("kopf", "hals", "torso") else f"hand_{seite}"]
+        hand = None if seite == "welt" else c.a[nm].o[seite if seite in ("kopf", "hals", "torso") else f"hand_{seite}"]
         if art == "dose":
             piv = T.empty(f"handdose_{nm}_{seite}", (0.0, -0.045, -0.07), hand)
             piv.rotation_euler = (math.radians(kw.get("kipp", 0)), 0, 0)
@@ -279,6 +280,32 @@ def hand_props(c):
                 P.tasse(f"hand{art}_{nm}_{seite}_s", piv, s=kw.get("s", 1.4))
             else:
                 P.nadeln(f"hand{art}_{nm}_{seite}_s", piv)
+        elif art == "zettel":   # Folge 7: Wunschzettel / sein Kassenbon (Bild zur Kamera, kw tex, groesse)
+            piv = T.empty(f"handzettel_{nm}_{seite}", kw.get("loc", (0.0, -0.05, -0.1)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            w, h = kw.get("groesse", (0.15, 0.2))
+            T.box(f"handzettel_{nm}_{seite}_papier", (w + 0.006, 0.002, h + 0.006), T.mat("Papier_rand", "#e8e4d8"),
+                  parent=piv, line=0.002)
+            T.plane(f"handzettel_{nm}_{seite}_bild", (w, h), _tex_mat(f"Zettel_{kw['tex']}", kw["tex"]),
+                    loc=(0, -0.0016, 0), parent=piv)
+            if kw.get("hinten"):   # Rückseite ebenfalls bedruckt (wenn er ihn umdreht)
+                T.plane(f"handzettel_{nm}_{seite}_hinten", (w, h), _tex_mat(f"Zettel_{kw['tex']}", kw["tex"]),
+                        loc=(0, 0.0016, 0), rot=(90, 0, 180), parent=piv)
+        elif art == "lolli":    # Folge 7: Riesenlolli (Scheibe rot mit weißen Ringen, Stiel nach unten)
+            piv = T.empty(f"handlolli_{nm}_{seite}", kw.get("loc", (0.0, -0.04, -0.08)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            sk = kw.get("s", 1.0)
+            T.cylinder(f"handlolli_{nm}_{seite}_stiel", 0.007 * sk, 0.2 * sk, T.mat("Lolli_stiel", "#f6f4ee"),
+                       loc=(0, 0, -0.02 * sk), parent=piv, line=0.002, segs=8)
+            kopf = T.empty(f"handlolli_{nm}_{seite}_kopf", (0, 0, 0.13 * sk), piv)
+            farbe = kw.get("farbe", "#e23a48")
+            T.cylinder(f"handlolli_{nm}_{seite}_scheibe", 0.075 * sk, 0.024 * sk, T.mat(f"Lolli_{farbe}", farbe),
+                       parent=kopf, line=0.003, axis="Y", segs=28)
+            for j, r in enumerate((0.058, 0.038, 0.018)):
+                for sd in (-1, 1):   # Ringe auf beiden Seiten der Scheibe (halb eingesenkt)
+                    T.torus(f"handlolli_{nm}_{seite}_ring_{j}_{'ab'[sd > 0]}", r * sk, 0.0062 * sk,
+                            T.mat("Lolli_weiss", "#fbfaf6"), loc=(0, sd * 0.0125 * sk, 0), parent=kopf, line=0,
+                            segs=28, rsegs=6, axis="Y")
         elif art == "tuete":
             piv = T.empty(f"handtuete_{nm}_{seite}", (0.0, -0.02, -0.2), hand)
             T.box(f"handtuete_{nm}_{seite}_k", (0.3, 0.16, 0.34), T.mat("Tuete", "#f3efe4"), parent=piv, line=0.004,

@@ -59,6 +59,13 @@ def main():
         figs = [("Gamer", "gamer4", "stehen"), ("Gamerk_s", "gamer4", "sitzen"), ("Kassierer", "kassierer4", "stehen"),
                 ("Oma", "oma4", "stehen"), ("Kind1", "kind1", "stehen"), ("Kind2", "kind2", "stehen"),
                 ("Kind3", "kind3", "stehen"), ("Kind4", "kind4", "stehen")]
+    elif which == "schlange":   # Folge 7: Weihnachtsmarkt mit Weihnachtsmann-Hütte und Schlange
+        import set_strasse as S
+        S.MARKT = True
+        S.SCHLANGE = True
+        figs = [("Gamer", "gamer4", "stehen"), ("Gamerk_s", "gamer4", "sitzen"), ("WM_s", "weihnachtsmann", "sitzen"),
+                ("Oma", "oma4", "stehen"), ("Mutter1", "mutter", "stehen"), ("Mutter2", "mutter2", "stehen")] + \
+               [(f"Kind{k}", f"kind{k}", "stehen") for k in range(1, 8)]
     elif which == "kiosk":
         import set_kiosk as S
         figs = [("Gamer", "gamer4", "stehen"), ("Kassierer", "kassierer4", "stehen")]

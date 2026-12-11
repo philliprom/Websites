@@ -117,7 +117,8 @@ def baue(name, which, pose="stehen", loc=(0, 0, 0), rot=0.0, detail=True, line=0
             "polizist": POLIZIST, "polizistin": POLIZISTIN, "gamer4": GAMER4, "gamer4_s": GAMER4_S, "mama": MAMA,
             "papa": PAPA, "kind1r": KIND1R, "kind2r": KIND2R, "kassierer4": KASSIERER3, "oma4": OMA3,
             "muellmann4": MUELLMANN3, "typ4": TYP4, "joggerin4": JOGGERIN4, "kind3": KIND3,
-            "kind4": KIND4}.get(which)
+            "kind4": KIND4, "weihnachtsmann": WEIHNACHTSMANN, "mutter2": MUTTER2, "kind5": KIND5, "kind6": KIND6,
+            "kind7": KIND7}.get(which)
     if spec is None:
         spec = kid_spec(int(which.replace("kid", "")))
     return figur(name, spec, pose=pose, loc=loc, rot=rot, detail=detail, line=line)
@@ -205,3 +206,17 @@ KIND3 = dict(KIND1, skin="#8d5a3b", hair="#151212", hair_style="kurz", top="#4f7
              band=None, pants="#2d3443", shoes="#f0c64a")
 KIND4 = dict(KIND2, skin="#f6d9c4", hair="#d4a55a", hair_style="lang", top="#f0c64a", kritzel=False, lashes=True,
              brow="#a8772f", band="#e07ab5", shoes="#4f7fd9", sole="#ffffff")
+
+
+# SO HIGH Folge 7: der Kassierer als Weihnachtsmann (roter Mantel mit Pelz, Zipfelmütze, weißer Kostümbart über
+# seinem schwarzen Vollbart, weiße Handschuhe, rote Hose, schwarze Stiefel), eine zweite Mutter, drei weitere Kinder.
+WEIHNACHTSMANN = dict(KASSIERER3, top="#c4232e", top_style="nikolaus", mantel="#c4232e", muetze="#c4232e",
+                      fakebart="#f6f4ef", hand="#f4f1ea", pants="#b3202c", shoes="#1d1b1e", sole="#111111")
+MUTTER2 = dict(MUTTER, skin="#c68a62", hair="#1c1716", hair_style="lang", top="#3f7d8c", shirt="#f2efe8",
+               pants="#33363f", brow="#1c1716", lips="#9a3a40", shoes="#2a2a2e", sole="#151515")
+KIND5 = dict(KIND1, skin="#e8b48f", hair="#8c3b1f", hair_style="locken", top="#9b6bd1", band=None, lashes=False,
+             brow="#8c3b1f", shoes="#e8e8e8")
+KIND6 = dict(KIND2, skin="#f3d2b6", hair="#3d2b20", hair_style="zopf", top="#e07ab5", kritzel=False, lashes=True,
+             brow="#3d2b20", band="#4ab3c4", shoes="#5bbf72", sole="#ffffff")
+KIND7 = dict(KIND1, skin="#5e3a28", hair="#151212", hair_style="stachel", top="#5bbf72", band=None, lashes=False,
+             brow="#151212", pants="#3b4a6b", shoes="#d94f4f")
