@@ -1,11 +1,11 @@
-"""Ton für SO HIGH · Folge 6 „Weihnachtsmarkt“ – nur Stimme und Geräusche, keine Musik (den Sound legt der Kanal in
-TikTok darunter). Erzähler nah und trocken; Kassierer draußen am Punschstand. Nach jedem „high“ (und nach „drunk“) nur
-Crash und Snap.
+"""Ton für SO HIGH · Folge 7 „Die Schlange“ – nur Stimme und Geräusche, keine Musik (den Sound legt der Kanal in
+TikTok darunter). Erzähler nah und trocken; der Weihnachtsmann (Stimme des Kassierers) erst dumpf hinter dem Vorhang
+(„Ho! Ho! Ho!“), dann nah in der Hütte. Nach jedem „high“ nur Crash und Snap.
 
-Geräusche synthetisch: Uhr, Tastatur, Pling, Grillen (der Baum klopft nicht mehr), FLUPP, Boing, Lichterkette,
-Badelatschen auf dem Pflaster, Schlittenschellen, Marktgemurmel, Schlucke, HICKS, Umarmungs-Quietschen, Chor-„Aaah“,
-Dackel-Beller, Karussell-Glocke und Drehorgel („Jingle Bells“, gemeinfrei), Kinderchor auf „la“ und sein falsches
-Kazoo („Stille Nacht“, gemeinfrei), Zähler-Plings, Plattenkratzer vor der Pointe, Sprühsahne, Streusel-Glitzer.
+Geräusche synthetisch: Uhr, Marktgemurmel mit Kinderkichern, Schlittenschellen, Powerup und Pling („neue Konsole“),
+Glanz in den Augen, Zettel-Rascheln, Herzschlag, Edding-Quietschen, Zwinker-Ching, Luftschnappen, Chor-„Aaah“
+(Oma bekreuzigt sich, Vorhang geht auf), Trippeln der Kinder, Lolli-Plopp, Plattenkratzer („roter Mantel“),
+Klopfen aufs Knie, Thron knarzt, Kamera-Auslöser mit Blitz, Fehler-Piep („LIEFERZEIT“), Grummeln.
 
   <vx>/bin/python sound.py      liest timeline.json, build/shots.json; schreibt build/mix_ohne_musik.wav (Stimme +
                                 Geräusche) und build/voice.wav
@@ -141,9 +141,14 @@ for l in TL["lines"]:
     w[:fi] *= np.linspace(0, 1, fi)
     w[-fo:] *= np.linspace(1, 0, fo)
     w = np.concatenate([w, np.zeros(int(0.35 * SR))])
-    if l["who"] == "kassierer":     # draußen am Punschstand
-        w = hall(w, "draussen", 0.05)
-        w = w * 10 ** ((-18.2 - rms_db(w[np.abs(w) > 1e-4])) / 20)
+    if l["id"] == "k01":            # hinter dem geschlossenen Vorhang: dumpf, mit etwas Raum
+        w = bp(w, 110, 1700) * 1.4
+        w = hall(w, "kiosk", 0.14)
+        w = w * 10 ** ((-19.5 - rms_db(w[np.abs(w) > 1e-4])) / 20)
+        put(voice, w, l["start"], 1.0, 0.0)
+    elif l["who"] == "kassierer":   # in der Hütte, nah
+        w = hall(w, "kiosk", 0.05)
+        w = w * 10 ** ((-18.0 - rms_db(w[np.abs(w) > 1e-4])) / 20)
         put(voice, w, l["start"], 1.0, 0.05)
     else:                           # Erzähler: nah, trocken, ein Hauch Raum
         w = hall(w, "nah", 0.035)
@@ -1203,10 +1208,22 @@ def drehorgel(dur, viertel=0.19):
 
 
 # ---------------------------------------------------------------- Atmosphären je Set
-MARKT = [s for s in SHOTS if s["set"] == "markt"]
+def schuh(hell=1.0):
+    """Turnschuh-Schritt auf dem Pflaster: kurzer, gedämpfter Tritt (hell > 1: Kinderschritt)."""
+    m = int(0.07 * SR)
+    k = np.arange(m) / SR
+    return (bp(rs.randn(m), 300 * hell, 2200 * hell) * np.exp(-k * 60) * 0.7
+            + bp(rs.randn(m), 80, 300) * np.exp(-k * 45) * 0.5)
+
+
+def kichern(buf, t, db=-31.0, pan=0.0, dur=0.7):
+    put(buf, norm(kinderlachen(dur, 420.0 + 90.0 * rs.rand(), 5.2 + 1.2 * rs.rand()), db), t, 1.0, pan)
+
+
+MARKT = [s for s in SHOTS if s["set"] in ("markt", "schlange")]
 for s in SHOTS:
     a, b = s["t0"], min(s["t1"], D + 0.5)
-    if b - a < 0.05 or s["set"] == "markt":
+    if b - a < 0.05 or s in MARKT:
         continue
     L = b - a + 0.1
     put(amb, norm(brummen(L, 50.0), -37), a, 1.0, 0.0)                        # Zimmer: PC-Lüfter, Netzbrummen
@@ -1215,138 +1232,92 @@ if MARKT:                                                                     # 
     L = b - a + 0.3
     put(amb, norm(gemurmel(L), -31), a, 1.0, 0.1)                            # Leute an den Buden
     put(amb, norm(wind(L), -37), a, 1.0, -0.25)                               # kalte Luft
+    tt = a + 2.2                                                              # Kinder in der Schlange kichern
+    while tt < S("p09") - 1.0:
+        kichern(amb, tt, -35.0, rs.uniform(-0.5, 0.5), 0.55 + 0.3 * rs.rand())
+        tt += 3.2 + 2.6 * rs.rand()
+    i0, i1 = int(SH["09b_reveal"]["t0"] * SR), int(SH["12a_lieferzeit"]["t1"] * SR)   # in der Hütte: gedämpft
+    r = int(0.08 * SR)
+    g = np.ones(n)
+    g[i0:i1] = 0.5
+    g[max(0, i0 - r):i0] = np.linspace(1, 0.5, i0 - max(0, i0 - r))
+    g[i1:i1 + r] = np.linspace(0.5, 1, len(g[i1:i1 + r]))
+    amb *= g[:, None]
+
 
 # ---------------------------------------------------------------- Ereignisse
-def schritte(t0, t1, abstand, db):
+def schritte(t0, t1, abstand, db, hell=1.0):
     tt, k_ = t0, 0
     while tt < t1:
-        put(fx, norm(latsch(), db), tt, 1.0, -0.15 if k_ % 2 else 0.15)
+        put(fx, norm(schuh(hell), db), tt, 1.0, -0.15 if k_ % 2 else 0.15)
         tt += abstand
         k_ += 1
 
 
-# p01: Uhr bei „264 STUNDEN“, Tippen bei der Suche, Pling auf „Weihnachtsmarkt“, Schreck-Flöte bei „Menschen“
-t_uhr = SCHILD[("p01", "264 STUNDEN")]
+# p01: Uhr bei „288 STUNDEN“; Aufzug in die Vogelperspektive (Wusch), Schlittenschellen in der Ferne
+t_uhr = SCHILD[("p01", "288 STUNDEN")]
 for d in (0.0, 0.33):
     put(fx, norm(tick(), -25), t_uhr + d, 1.0, 0.2)
-a, b = shot("01c_suche")
-put(fx, norm(tasten(min(0.55, b - a), 11.0), -27), a + 0.02, 1.0, -0.1)
-put(fx, norm(pling(1568.0), -23), W("p01", 10) + 0.1, 1.0, 0.0)
-put(fx, norm(floete_runter(0.36), -25), W("p01", 12) + 0.12, 1.0, 0.0)
-# p02: der Baum raschelt; „Er klopft nicht mehr.“: er lauscht, nur Grillen; Ching bei „Gutes Zeichen“
-put(fx, norm(rascheln(0.7, 8.0), -30), S("p02") + 0.3, 1.0, 0.2)
-t_g0, t_g1 = W("p02", 9), W("p02", 12) + 0.1
-put(fx, norm(grillen(t_g1 - t_g0), -31), t_g0, 1.0, 0.0)
-put(fx, norm(ching(), -22), W("p02", 13), 1.0, 0.2)
-# p03: FLUPP (Mütze), Boing (Geweih), Lichterkette an, dreimal runtergucken, Ching nach „kontrolliert“
-put(fx, norm(flupp(), -18), SCHILD[("p03", "FLUPP")] - 0.2, 1.0, 0.0)
-put(fx, norm(boing(0.45), -21), W("p03", 1) - 0.02, 1.0, 0.1)
-put(fx, norm(powerup(), -23), W("p03", 2) - 0.02, 1.0, 0.0)
-put(fx, norm(glitzer(1.0), -25), W("p03", 2) + 0.1, 1.0, 0.0)
-t_z = W("p03", 4)
-for k_ in range(3):
-    put(fx, norm(wusch(0.16), -28), t_z + 0.24 * k_ - 0.08, 1.0, 0.0)
-put(fx, norm(ching(), -21), t_z + 0.75, 1.0, 0.2)
-# p04: Schellen am Markttor, Badelatschen auf dem Pflaster, die Nadeln im Bart knistern
-a, b = shot("04a_markt")
-put(fx, norm(schellen(1.3, 0.13), -27), a + 0.05, 1.0, 0.25)
-schritte(a + 0.1, b, 0.31, -27)
-put(fx, norm(rascheln(0.45, 12.0), -28), W("p04", 13), 1.0, 0.15)
-# p05: Blick runter auf die Hose, „Alles da.“, Pling auf „Den größten.“
-put(fx, norm(floete_runter(0.35), -23), WE("p05", 5) - 0.05, 1.0, 0.0)            # nach „Hose.“
-put(fx, norm(ching(), -21), W("p05", 7), 1.0, 0.2)
-put(fx, norm(pling(1568.0), -23), W("p05", 13), 1.0, 0.0)
-# k01: die Riesentasse ploppt hoch (Plopp, Glitzer)
-t_m = W("k01", 7)
-put(fx, norm(plopp(520.0), -19), t_m - 0.08, 1.0, 0.0)
-put(fx, norm(glitzer(0.9), -24), t_m, 1.0, 0.1)
-# p06: drei Schlucke, HICKS, Flöte hoch bei „warm“; nach „drunk“ Crash wie nach jedem „high“
-t_a = W("p06", 0)
-for k_ in range(3):
-    put(fx, norm(schluck(205.0 - 15 * k_), -25), t_a + 0.1 + 0.3 * k_, 1.0, 0.0)
-T_HICKS = min(W("p06", 2) - 0.16, WE("p06", 1) + 0.08)          # in der Pause nach „Schlucke.“ (wie shots.py)
-put(fx, norm(hicks(), -14), T_HICKS, 1.0, 0.0)
-put(fx, norm(floete_hoch(0.5), -26), W("p06", 4), 1.0, 0.0)
-t_dr = WE("p06", 13)
-_, hoch_ = impact_teile(0.8)
-put(fx, crash_ducken(norm(hoch_, -13), t_dr - 0.01), t_dr - 0.01, 1.0, 0.0)
-# p07: Umarmung (Quietschen), die Oma japst und bekreuzigt sich (kurzes „Aaah“); Tanz: der Dackel bellt,
-# bei „führt“ dreht er sich (Wusch), er macht es nach (Wusch), Beller
-put(fx, norm(quietsch(0.22), -25), W("p07", 1) + 0.15, 1.0, -0.1)
-put(fx, norm(atem(0.28), -26), W("p07", 3), 1.0, 0.1)
-put(fx, norm(chor(0.9), -28), W("p07", 5), 1.0, -0.1)
-a, b = shot("07b_tanz")
-put(fx, norm(bellen(), -21), WE("p07", 11) + 0.01, 1.0, 0.2)          # in der Pause nach „Dackel.“
-t_f = W("p07", 12)
-put(fx, norm(wusch(0.4), -23), t_f + 0.4, 1.0, 0.2)
-put(fx, norm(wusch(0.4), -23), t_f + 0.7, 1.0, -0.2)
-put(fx, norm(bellen(), -20), WE("p07", 14), 1.0, 0.2)                    # nach „führt.“
-# p08: Karussell: Drehorgel leise (blendet langsam ein, „Du fährst“ bleibt frei), im Mitfahren Wusch für Wusch;
-# am Ende wird ihm schlecht
-a, _ = shot("08a_karussell")
-a2, b = shot("08b_runde")
-put(fx, norm(drehorgel(b - a + 0.25), -29), a + 0.05, 1.0, 0.1)
-put(fx, norm(pling(1760.0), -24), SCHILD[("p08", "11 RUNDEN")], 1.0, 0.0)
-tt, k_ = a2 + 0.1, 0
-while tt < b - 0.2:
-    put(fx, norm(wusch(0.32), -29), tt, 1.0, -0.4 if k_ % 2 else 0.4)
-    tt += 0.62
-    k_ += 1
-put(fx, norm(floete_runter(0.5), -26), W("p08", 9) - 0.3, 1.0, 0.0)
-# p09: Kinderchor „Stille Nacht“ auf „la“ (gemeinfrei), leise; ab „Laut“ singt er falsch und laut bis zum Refrain
-a, _ = shot("09a_chor")
-t_l, t_f = W("p09", 4), W("p09", 5)
-put(fx, norm(kinderchor(t_f - a + 0.3), -29), a + 0.03, 1.0, 0.3)
-t_r = W("p09", 6) - 0.06
-kz = norm(kazoo_falsch(t_r - (t_l - 0.1)), -22)
-kk = (t_l - 0.1) + np.arange(len(kz)) / SR                 # unter „Laut.“ und „Falsch.“ leiser, dazwischen voll
-g_kz = np.ones(len(kz))
-for wi in (4, 5):
-    g_kz[(kk > W("p09", wi) - 0.03) & (kk < WE("p09", wi) + 0.02)] = 0.4
-g_kz = np.convolve(g_kz, np.ones(int(0.03 * SR)) / int(0.03 * SR), mode="same")
-put(fx, kz * g_kz, t_l - 0.1, 1.0, -0.1)
-# p10: Badelatschen den Gang entlang; von oben läuft er im Kreis; „4 BUDEN“: vier Blips zum Abzählen
-a, b = shot("10a_ausgang")
-schritte(a + 0.05, W("p10", 9), 0.33, -27)
-a, b = shot("10b_buden")
-schritte(a + 0.02, b, 0.26, -29)
-t_4 = SCHILD[("p10", "4 BUDEN")]
-for k_ in range(4):
-    put(fx, norm(blip(880.0 * 1.12 ** k_, 0.08), -28), t_4 + 0.11 * k_, 1.0, 0.0)
-# p11: das Handy kommt über die Theke (Wusch); darauf bellt der Dackel blechern; der Zähler rast (Plings werden
-# schneller), bei 100.000 Ching und Glitzer
-a, b = shot("11a_handy")
-put(fx, norm(wusch(0.35), -24), a + 0.02, 1.0, 0.0)
-a, b = shot("11b_viral")
-put(fx, norm(bp(bellen(), 900, 3500), -29), W("p11", 12) + 0.1, 1.0, 0.25)
-t_ende = W("p11", 13) + 0.35                                 # wie viral_ende() in assemble.py
-tt, dt_ = a + 0.3, 0.2
-while tt < t_ende:
-    put(fx, norm(pling(1568.0 * (1.0 + 0.06 * rs.randn())), -26), tt, 1.0, rs.uniform(-0.3, 0.6))
-    tt += dt_
-    dt_ = max(0.06, dt_ * 0.84)
-put(fx, norm(ching(), -22), t_ende, 1.0, 0.25)
-put(fx, norm(glitzer(1.0), -23), t_ende + 0.05, 1.0, 0.2)
-# k02: nach „Kinderpunsch.“ Plattenkratzer, das Marktgemurmel bricht weg (Stille bis „Mit Sahne“)
-t_k = WE("k02", 4)
-put(fx, norm(kratzer(), -19), t_k - 0.05, 1.0, 0.0)
-t_s0, t_s1 = t_k + 0.05, W("p12", 2)
-if t_s1 > t_s0 + 0.2:
-    i0, i1 = int(t_s0 * SR), int(t_s1 * SR)
-    r = int(0.08 * SR)
-    g = np.ones(n)
-    g[i0:i1] = 0.12
-    g[i0 - r:i0] = np.linspace(1, 0.12, r)
-    g[i1:i1 + r] = np.linspace(0.12, 1, r)
-    amb *= g[:, None]
-# p12: „Null Prozent.“ Der Topf dreht sich (Wusch) und zeigt das Etikett (Tonk); Sprühsahne (Zisch), Streusel
-# (Glitzer); „nicht drunk“: Flöte runter
-a, b = shot("13a_null")
-put(fx, norm(wusch(0.35), -24), a + 0.08, 1.0, 0.0)
-put(fx, norm(tonk(660, 1.0), -26), a + 0.45, 1.0, 0.0)
-put(fx, norm(zischen(0.45), -25), W("p12", 2), 1.0, 0.1)                # Sprühsahne vor „Sahne“
-put(fx, norm(glitzer(0.8), -24), W("p12", 5), 1.0, 0.1)
-put(fx, norm(floete_runter(0.4), -25), W("p12", 9) + 0.05, 1.0, 0.0)
+a, b = shot("01c_schlange")
+put(fx, norm(wusch(0.5), -26), a - 0.05, 1.0, 0.0)
+put(fx, norm(schellen(1.1, 0.13), -31), a + 0.3, 1.0, 0.3)
+# p02: „Wofür?“ – fragende Flöte; „neue Konsole“: Powerup, Pling auf dem Schild
+put(fx, norm(floete_hoch(0.32), -27), WE("p02", 0) + 0.02, 1.0, 0.0)
+put(fx, norm(powerup(), -25), W("p02", 13) - 0.05, 1.0, 0.0)
+put(fx, norm(pling(1568.0), -23), SCHILD[("p02", "NEUE KONSOLE")] + 0.05, 1.0, 0.0)
+# p03: die Kinder vorn kichern; „Konkurrenz“: Duell der Blicke (zweimal Glanz)
+kichern(fx, S("p03") + 0.15, -31.0, 0.3)
+put(fx, norm(ching(), -24), W("p03", 5), 1.0, -0.2)
+put(fx, norm(ching(), -25), W("p03", 5) + 0.3, 1.0, 0.25)
+# p04: Zettel rascheln (hochgehalten); „fucking vorbereitet“: Herzschlag
+put(fx, norm(rascheln(0.6, 12.0), -28), S("p04") + 0.2, 1.0, 0.1)
+put(fx, norm(herzschlag(), -22), W("p04", 11) - 0.05, 1.0, 0.0)
+# p05: Bon aus der Tasche (Rascheln), dann quietscht der Edding nach jedem Wunsch
+put(fx, norm(rascheln(0.4, 14.0), -28), S("p05") + 0.1, 1.0, 0.1)
+for wi in (4, 6, 8):
+    put(fx, norm(quietsch(0.2), -27), WE("p05", wi) - 0.12, 1.0, 0.1)
+# p06: Zwinkern (Ching); die Mütter ziehen ihre Kinder weg (Wusch, Luftschnappen)
+put(fx, norm(ching(), -21), W("p06", 6) + 0.05, 1.0, 0.15)
+put(fx, norm(wusch(0.35), -25), W("p06", 8), 1.0, -0.2)
+put(fx, norm(wusch(0.35), -26), W("p06", 8) + 0.08, 1.0, 0.25)
+put(fx, norm(atem(0.28), -27), W("p06", 8) + 0.05, 1.0, 0.0)
+# p07: die Oma bekreuzigt sich bei „nie zu alt“ (kurzes Chor-„Aaah“)
+put(fx, norm(chor(0.9), -28), W("p07", 17), 1.0, -0.1)
+# k01: der Vorhang wackelt (Stoff), danach Schlittenschellen hinter dem Vorhang
+put(fx, norm(rascheln(0.6, 9.0), -30), S("k01"), 1.0, 0.0)
+put(fx, norm(bp(schellen(1.0, 0.12), 300, 3500), -28), E("k01") + 0.05, 1.0, 0.0)
+# p08: Kinder mit Lollis trippeln vorbei und kichern; Plopp bei „Lolli“, Ching bei „GRATIS“
+a, b = shot("08b_lolli")
+schritte(a + 0.05, b, 0.21, -31, 1.3)
+kichern(fx, a + 0.3, -29.0, -0.3, 0.8)
+put(fx, norm(plopp(900.0), -24), W("p08", 11), 1.0, 0.2)
+put(fx, norm(ching(), -22), SCHILD[("p08", "GRATIS")], 1.0, 0.1)
+# p09: Schritte nach vorn; der Vorhang geht auf (Wusch, Chor-„Aaah“); „roter Mantel“: Plattenkratzer;
+# „KLOPF KLOPF“: zweimal aufs Knie
+a, b = shot("09a_dran")
+schritte(a + 0.05, b - 0.2, 0.34, -29)
+t_v = b - 0.3                                                # wie vorhang_auf() in shots.py 09a
+put(fx, norm(wusch(0.5), -24), t_v, 1.0, 0.0)
+put(fx, norm(chor(1.3), -26), t_v + 0.15, 1.0, 0.0)
+put(fx, norm(kratzer(), -20), W("p09", 6) - 0.04, 1.0, 0.0)
+t_k = W("p09", 11)
+for k_ in range(2):                                          # wie 09c in shots.py
+    put(fx, norm(klatsch(), -20), t_k + 0.12 + 0.28 * k_, 1.0, 0.1)
+# p10: „Egal.“ – Flöte runter; er setzt sich: Rumms, der Thron knarzt; Blitz: Auslöser und Pfeifen
+put(fx, norm(floete_runter(0.35), -27), W("p10", 2), 1.0, 0.0)
+a, b = shot("10b_drauf")
+put(fx, norm(rumms(), -21), a + 0.02, 1.0, 0.0)
+put(fx, norm(knarz(0.7), -24), a + 0.08, 1.0, 0.1)
+t_b = W("p10", 6) + 0.1                                      # wie blitz() in shots.py 10b
+put(fx, norm(ausloeser(), -20), t_b - 0.03, 1.0, 0.2)
+put(fx, norm(blitz_pfeifen(0.38), -27), t_b + 0.02, 1.0, 0.2)
+# p11: der Bon raschelt; Zwinkern auf „Heiligabend“ (Ching), der Lolli wechselt die Hand (Plopp)
+put(fx, norm(rascheln(0.45, 13.0), -28), S("p11") + 0.1, 1.0, 0.1)
+put(fx, norm(ching(), -21), W("p11", 11) - 0.05, 1.0, 0.15)
+put(fx, norm(plopp(760.0), -24), W("p11", 11) + 0.45, 1.0, 0.0)
+# p12: „LIEFERZEIT: 12 TAGE“: zweimal Fehler-Piep; „Frechheit.“: Grummeln
+put(fx, norm(piep(2, 1500), -26), SCHILD[("p12", "LIEFERZEIT: 12 TAGE")] + 0.05, 1.0, 0.0)
+put(fx, norm(grummeln(0.6), -26), W("p12", 3), 1.0, 0.0)
 
 
 # ---------------------------------------------------------------- Ausgabe

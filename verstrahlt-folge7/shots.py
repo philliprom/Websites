@@ -81,6 +81,7 @@ ZETTEL = {"Kind1": "wunschzettel_3.png", "Kind2": "wunschzettel_2.png", "Kind3":
           "Kind4": "wunschzettel_2.png", "Kind5": "wunschzettel_3.png", "Kind6": "wunschzettel_1.png"}
 LOLLI_FARBE = ("#e23a48", "#3a7be2", "#2fae5e", "#f0a020")
 LOLLI_ROT = (0, -90, 0)                          # Stiel-Ausrichtung in der Hand: Scheibe über der Faust
+LOLLI_ROT_L = (0, 90, 0)                         # … in der linken (gespiegelten) Hand
 
 
 # ------------------------------------------------------------------ Helfer
@@ -217,8 +218,8 @@ def auf_schoss(c, look="cam", schwank=0.3):
 
 
 def lolli(c, nm, seite="r", k=0, s=1.0, loc=(0.0, -0.04, -0.06), rot=LOLLI_ROT):
-    if os.environ.get("LOLLI_ROT"):   # nur zum Ausprobieren
-        rot = tuple(float(v) for v in os.environ["LOLLI_ROT"].split(","))
+    if os.environ.get("LOLLI_ROT_" + seite.upper()):   # nur zum Ausprobieren
+        rot = tuple(float(v) for v in os.environ["LOLLI_ROT_" + seite.upper()].split(","))
     c.halte(nm, seite, "lolli", loc=loc, rot=rot, s=s, farbe=LOLLI_FARBE[k % len(LOLLI_FARBE)])
 
 
@@ -270,8 +271,8 @@ def s01c(c):
     schlange(c)
     gamer(c, look=(VX, QY, 1.6), schwank=0.6)
     flach(c)
-    c.pov.at(c.t0, (3.5, QY - 0.25, 6.0), (8.5, QY + 0.05, 0.0), 0.01, lens=20)
-    c.pov.at(c.t0 + 0.05, (3.1, QY - 0.3, 6.8), (8.6, QY + 0.05, 0.0), max(0.8, c.t1 - c.t0), lens=20)
+    c.pov.at(c.t0, (3.5, QY + 0.2, 6.0), (8.5, QY + 0.3, 0.0), 0.01, lens=20)
+    c.pov.at(c.t0 + 0.05, (3.1, QY + 0.2, 6.8), (8.6, QY + 0.3, 0.0), max(0.8, c.t1 - c.t0), lens=20)
 
 
 @shot("02a_wofuer", "schlange", lambda T: T.S("p02"))
@@ -314,13 +315,13 @@ def s03a(c):
     t_k = c.W("p03", 3)
     k3 = fs["Kind3"]
     k3.move(t_k - 0.3, t_k + 0.1, (POS["Kind3"][0], POS["Kind3"][1], 0.0), walk=False, rot=-90.0)
-    k3.look(t_k - 0.25, (GQ[0] + 0.26, GQ[1] + 0.05, 1.85), 0.3)
+    k3.look(t_k - 0.25, (GQ[0] + 0.14, GQ[1] + 0.3, 1.8), 0.3)
     k3.eyes(t_k - 0.2, "auf", 0.1)
     k3.mund(t_k - 0.2, "schock", 0.1)
-    gamer(c, look=(9.0, QY, 0.6), schwank=0.2)
+    gamer(c, look=(9.2, QY, 1.1), schwank=0.2)
     c.pov.shake = 0.3
-    c.pov.at(c.t0, (GQ[0] + 0.26, GQ[1] + 0.05, 1.82), (GQ[0] + 0.95, QY, 0.7), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, (GQ[0] + 0.27, GQ[1] + 0.05, 1.8), (GQ[0] + 0.92, QY, 0.66), max(0.6, c.t1 - c.t0))
+    c.pov.at(c.t0, (GQ[0] + 0.12, GQ[1] + 0.34, 1.8), (GQ[0] + 1.0, QY + 0.04, 0.6), 0.01, lens=22)
+    c.pov.at(c.t0 + 0.05, (GQ[0] + 0.16, GQ[1] + 0.32, 1.78), None, max(0.6, c.t1 - c.t0))
 
 
 @shot("03b_konkurrenz", "schlange", lambda T: T.W("p03", 4))
@@ -395,8 +396,8 @@ def s05a(c):
     g.arm(c.t0, "l", "kalender", 0.01)
     g.arm(c.t0, "r", "liste", 0.01)
     c.halte("Gamer", "r", "stift", loc=(0.0, -0.03, -0.08), rot=(70, 0, 0))
-    zettel_welt(c, "Gamer", V((GQ[0] + 0.42, GQ[1] + 0.02, 1.06)), V((GQ[0] + 0.42, GQ[1] + 0.02, 3.0)),
-                "zettel_gamer.png", groesse=(0.09, 0.225), kipp=-80.0)
+    zettel_welt(c, "Gamer", V((GQ[0] + 0.36, GQ[1] + 0.02, 1.15)), V((GQ[0] + 0.0, GQ[1] + 0.02, 1.6)),
+                "zettel_gamer.png", groesse=(0.09, 0.225), kipp=-50.0)
     c.wackel("Gamer_schulter_r", 0, c.t0 + 0.2, c.t1, 4.0, 6.0)
     c.pov.shake = 0.3
     k = kopf("Gamer", GQ)
@@ -485,7 +486,7 @@ def s07a(c):
     o = fs["Oma"]
     o.place((POS["Oma"][0], POS["Oma"][1], 0.0), -120.0)
     o.look(c.t0, kopf("Mutter2", POS["Mutter2"], -0.05), 0.01)
-    o.arm(c.t0, "r", "essen", 0.2)
+    o.arm(c.t0, "l", "fluestern", 0.2)
     o.eyes(c.t0, "schmal", 0.01)
     o.brow(c.t0, "skeptisch", 0.01)
     o.say(c.W("p07", 3), c.env_teil("p07", 3, 9)[int((c.W("p07", 3) - c.S("p07")) * 30):])
@@ -511,9 +512,10 @@ def s07b(c):
     o.brow(c.t0, "schreck", 0.01)
     t_n = c.W("p07", 17)
     bekreuzigen(o, t_n - 0.1)
-    gp = (7.64, QY + 0.0)
-    g = gamer(c, gp, -160.0, look="cam", schwank=0.2)
-    g.kipp(c.t0, (0.0, 8.0), 0.01)
+    gp = (7.72, QY - 0.04)
+    g = gamer(c, gp, -140.0, look=(7.27, QY + 0.1, 1.6), schwank=0.2)
+    g.kipp(c.t0, (6.0, 9.0), 0.01)
+    g.arm(c.t0, "l", "fluestern", 0.2)
     g.eyes(c.t0, "riesig", 0.01)
     g.mund(c.t0, "grinsen", 0.01)
     g.say(c.W("p07", 13), c.env_teil("p07", 13, 19)[int((c.W("p07", 13) - c.S("p07")) * 30):])
@@ -638,7 +640,7 @@ def s09c(c):
     w = wm(c, look="cam", mund="grinsen")
     t_k = c.W("p09", 11)
     w.arm(c.t0, "r", "kalender", 0.01)
-    for k in range(3):
+    for k in range(2):
         w.arm(t_k + 0.28 * k, "r", "tisch", 0.12)
         w.arm(t_k + 0.28 * k + 0.14, "r", "kalender", 0.12)
     flach(c)
@@ -699,8 +701,8 @@ def s11a(c):
     kw_ = kopf("WM_s", WM)
     kg = kopf("Gamerk_s", SCHOSS, SCHOSS_Z)
     mid = (kw_ + kg) / 2
-    c.pov.at(c.t0, kw_ + V((-1.0, -0.12, 0.1)), mid, 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, kw_ + V((-0.9, -0.1, 0.1)), None, max(0.6, c.t1 - c.t0))
+    c.pov.at(c.t0, kw_ + V((-0.92, -0.52, 0.14)), kw_ + V((-0.06, 0.06, 0.08)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, kw_ + V((-0.82, -0.47, 0.14)), None, max(0.6, c.t1 - c.t0))
 
 
 @shot("11b_bon_hoch", "schlange", lambda T: T.S("p11"))
@@ -708,16 +710,16 @@ def s11b(c):
     """„Du sagst: eine Konsole.“ – du hältst ihm den Kassenbon unter die Nase, Grinsen."""
     markt(c, vorhang=0.13)
     kw_ = kopf("WM_s", WM)
-    cam = kw_ + V((-1.05, 0.02, 0.09))
-    p = kw_ + V((-0.45, -0.08, -0.12))
+    cam = kw_ + V((-1.1, -0.32, 0.1))
+    p = kw_ + V((-0.5, -0.1, -0.15))
     w = wm(c, look=p, augen="halb")
     w.brow(c.t0, "skeptisch", 0.01)
-    g = auf_schoss(c, look=p)
+    g = auf_schoss(c, look="cam")
     g.mund(c.t0, "grinsen", 0.01)
-    g.arm(c.t0, "l", "hochhalten", 0.2)
-    zettel_welt(c, "Gamerk_s", p, cam, "zettel_gamer.png", groesse=(0.09, 0.225), kipp=-6.0)
+    g.arm(c.t0, "l", "geben", 0.2)
+    zettel_welt(c, "Gamerk_s", p, cam, "zettel_gamer.png", groesse=(0.12, 0.3), kipp=-6.0)
     flach(c)
-    c.pov.at(c.t0, cam, kw_ + V((-0.2, 0.08, 0.0)), 0.01, lens=26)
+    c.pov.at(c.t0, cam, kw_ + V((-0.24, 0.02, -0.06)), 0.01, lens=26)
     c.pov.at(c.t0 + 0.05, cam + V((0.08, 0.0, 0)), None, max(0.6, c.t1 - c.t0))
 
 
@@ -728,8 +730,8 @@ def s11c(c):
     w = wm(c, look="cam", augen="wach", mund="grinsen")
     t_h = c.W("p11", 11)
     w.zwinker.append((t_h - 0.1, t_h + 0.45, 1))
-    w.arm(c.t0, "r", "geben", 0.25)
-    lolli(c, "WM_s", "r", 0, s=1.3, loc=(0.0, -0.04, -0.07), rot=LOLLI_ROT)
+    w.arm(c.t0, "l", "hochhalten", 0.25)
+    lolli(c, "WM_s", "l", 0, s=1.3, loc=(0.0, -0.04, -0.07), rot=LOLLI_ROT_L)
     kw_ = kopf("WM_s", WM)
     g = auf_schoss(c, look=kw_ + V((-0.45, 0.12, -0.2)))
     g.eyes(c.t0, "riesig", 0.01)
@@ -737,8 +739,8 @@ def s11c(c):
     flach(c)
     kg = kopf("Gamerk_s", SCHOSS, SCHOSS_Z)
     mid = (kw_ + kg) / 2
-    c.pov.at(c.t0, kw_ + V((-1.0, -0.1, 0.08)), mid + V((0, 0, -0.06)), 0.01, lens=27)
-    c.pov.at(c.t0 + 0.05, kw_ + V((-0.9, -0.08, 0.08)), None, max(0.6, c.t1 - c.t0))
+    c.pov.at(c.t0, kw_ + V((-1.04, -0.18, 0.1)), kw_ + V((-0.2, -0.01, -0.01)), 0.01, lens=24)
+    c.pov.at(c.t0 + 0.05, kw_ + V((-0.94, -0.16, 0.1)), None, max(0.6, c.t1 - c.t0))
 
 
 @shot("12a_lieferzeit", "schlange", lambda T: T.S("p12"))
@@ -751,7 +753,6 @@ def s12a(c):
     g.brow(c.t0, "boese", 0.01)
     g.mund(c.t0, "schock", 0.01)
     g.arm(c.t0, "r", "faust", 0.2)
-    lolli(c, "Gamerk_s", "r", 0, s=1.3, loc=(0.0, -0.04, -0.06), rot=LOLLI_ROT)
     t_f = c.W("p12", 3)
     c.wackel("Gamerk_s_kopf", 2, t_f, c.t1 + 0.3, 4.0, 7.0)
     flach(c)
@@ -772,11 +773,11 @@ def s12b(c):
     g = gamer(c, p, R, look="cam", schwank=1.4)
     g.eyes(c.t0, "halb", 0.01)
     g.mund(c.t0, "grinsen", 0.01)
-    g.arm(c.t0, "r", "essen", 0.01)
-    lolli(c, "Gamer", "r", 0, s=1.3, loc=(0.0, -0.04, -0.06), rot=LOLLI_ROT)
+    g.arm(c.t0, "r", "liste", 0.01)
+    lolli(c, "Gamer", "r", 0, s=1.2, loc=(0.0, -0.04, -0.06), rot=(90, 0, 0))   # in „liste“: Stiel nach oben
     t_h = c.W("p12", 8)
     refrain_schlag(c, g, t_h)
     c.pov.shake = 0.55
     k = kopf("Gamer", p)
-    c.pov.at(c.t0, k + V((0.85, -0.22, -0.05)), k + V((0, 0, -0.08)), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, k + V((0.7, -0.18, -0.05)), None, max(0.5, t_h - c.t0), lens=28)
+    c.pov.at(c.t0, k + V((0.85, 0.32, -0.05)), k + V((0, -0.1, -0.1)), 0.01, lens=26)
+    c.pov.at(c.t0 + 0.05, k + V((0.7, 0.27, -0.05)), None, max(0.5, t_h - c.t0), lens=28)

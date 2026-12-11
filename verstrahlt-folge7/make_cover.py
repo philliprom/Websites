@@ -1,6 +1,6 @@
-"""Titelbild SO HIGH · Folge 6 (1080×1920): er mit Mütze, Geweih und Lichterkette am Punschstand, die Riesentasse in
-der Hand, halbe Augen und Grinsen („so fucking drunk“) (Bild aus build/frames mit derselben Farbstimmung wie im Schnitt,
-ohne Untertitel) + Schlagzeile. Verrät die Wendung nicht (dass es Kinderpunsch war, kommt erst am Ende).
+"""Titelbild SO HIGH · Folge 7 (1080×1920): er mit roten Augen, Mütze, Geweih und Lichterkette mitten in der
+Kinderschlange (Bild aus build/frames mit derselben Farbstimmung wie im Schnitt, ohne Untertitel) + Schlagzeile.
+Verrät die Wendung nicht (wofür die Schlange ist, sieht man erst am Ende).
 
   python3 make_cover.py <bildnummer> [ausgabe.png]   ->  out/titelbild.png
 
@@ -56,7 +56,7 @@ def bild(f_nr):
         a = A.bloom(a, 205, 0.45)
     elif shot["set"] == "eltern":
         a = A.bloom(a, 215, 0.35)
-    elif shot["set"] == "markt":
+    elif shot["set"] in ("markt", "schlange"):
         a = A.bloom(a, 215, 0.4)
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
     if "glitzer" in (shot.get("fx") or []):
@@ -81,17 +81,17 @@ def main():
         sd.line((0, y, W, y), fill=int(200 * min(1.0, (y - ty + 110) / 380) ** 1.2))
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade).convert("RGBA")
     d = ImageDraw.Draw(img)
-    t = "SO HIGH · FOLGE 6"
+    t = "SO HIGH · FOLGE 7"
     f = font(54)
     tw = d.textlength(t, font=f)
     d.rounded_rectangle(((W - tw) / 2 - 34, 300, (W + tw) / 2 + 34, 384), radius=42, fill=(255, 255, 255),
                         outline=DUNKEL, width=6)
     d.text(((W - tw) / 2, 312), t, font=f, fill=DUNKEL)
     y = ty
-    y = zeile(img, y, "TAG 11 OHNE SCHLAF.", 62, (255, 255, 255), 9) - 12
-    y = zeile(img, y, "DREI SCHLUCKE PUNSCH.", 84, (255, 255, 255), 12) - 26
-    y = zeile(img, y, "SO FUCKING", 124, GELB, 15, winkel=-3.0, maxb=900) - 46
-    zeile(img, y, "DRUNK?", 150, GELB, 15, winkel=-3.0, maxb=900)
+    y = zeile(img, y, "TAG 12 OHNE SCHLAF.", 62, (255, 255, 255), 9) - 12
+    y = zeile(img, y, "ER STEHT AN.", 92, (255, 255, 255), 12) - 26
+    y = zeile(img, y, "ER WEISS NICHT,", 118, GELB, 15, winkel=-3.0, maxb=900) - 46
+    zeile(img, y, "WOFÜR.", 150, GELB, 15, winkel=-3.0, maxb=900)
     ziel = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "out", "titelbild.png")
     os.makedirs(os.path.dirname(os.path.abspath(ziel)), exist_ok=True)
     img.convert("RGB").save(ziel)

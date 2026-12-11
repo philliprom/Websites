@@ -111,6 +111,8 @@ ARM = {  # Schulter: Euler ZXY (erst Drehen um den Oberarm, dann heben, dann abs
     "pokal": (-145, 4, 0, -30),            # etwas wie einen Pokal über die Schulter hochstemmen (Hand neben dem Kopf)
     # Folge 6
     "hinhalten": (-98, 25, 0, -15),        # Arm gestreckt nach vorn, Hand auf Schulterhöhe, etwas zur Seite (Handy zeigen)
+    # Folge 7
+    "fluestern": (-96, 2, -46, -136),      # Hand neben dem Mund (Flüstern hinter vorgehaltener Hand)
 }
 # SO HIGH: Augen-Zustände (Augengröße, Höhe für Zukneifen, Lider sichtbar, Pupillengröße)
 AUGEN = {

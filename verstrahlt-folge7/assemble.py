@@ -53,13 +53,10 @@ DUNKEL = (20, 16, 26)
 EIS = (214, 240, 255)
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"01c_suche": 520,        # Folge 6: über dem Monitor, alle Suchergebnisse frei
-              "02b_ohr": 1190, "04b_stand": 1180, "13a_null": 1180,       # unter Gesicht / Kopf / Etikett
-              "05c_bestellen": 560, "08a_karussell": 620, "10a_ausgang": 520,  # über ihm
-              "11a_handy": 360}                                             # über dem Kopf, das Handy bleibt frei
+CAP_Y_SHOT = {}               # Folge 7: je Einstellung nach den Kontrollbildern (Gesichter und Bon frei)
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
-SCHILD_POS = {"264 STUNDEN": (0, 520), "0,0 %": (0, 400)}   # Folge 6: Kalender frei; „0,0 %“ über dem Etikett
+SCHILD_POS = {}               # Folge 7: alle Schilder auf der Standardposition
 SCHILD_T = {}   # Folge 5: alle Schilder zum Wort
 GER_FARBE = {"FLUPP": (255, 214, 70), "HICKS": (255, 150, 200), "ZISCH": (150, 236, 160), "WAU WAU": (255, 150, 60),
              "LA LA LAAA": (255, 255, 255), "#@!%!": (255, 90, 90), "KLOPF KLOPF": (255, 214, 70)}
@@ -230,7 +227,7 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
     elif art == "geraeusch":
         img = geraeusch_bild(text, GER_FARBE.get(text, (255, 176, 0)))
     elif art == "rot":
-        img = text_bild(text, 124, ROT, stroke=11)
+        img = text_bild(text, 124, ROT, stroke=11, maxb=900)
     elif art == "haken":
         img = pille(text, 74, (255, 255, 255), DUNKEL, icon=icon_haken)
     elif art == "klein":
@@ -322,6 +319,10 @@ def vignette(stark):
     return _VIG[stark]
 
 
+HUETTE = {"09b_reveal", "09c_knie", "10a_kasse", "10b_drauf", "11a_junge", "11b_bon_hoch", "11c_heiligabend",
+          "12a_lieferzeit"}
+
+
 def set_at(t):
     cur = SHOTS[0]
     for s in SHOTS:
@@ -337,7 +338,10 @@ def grade(a, shot):
     if st == "zimmer":
         a = a * np.array([0.96, 0.93, 1.08], dtype=np.float32) + np.array([3, 0, 10], dtype=np.float32)
         return a * vignette(0.55)
-    if st in ("strasse", "markt"):
+    if shot["id"] in HUETTE:   # Folge 7: in der Hütte warmes Licht
+        a = a * np.array([1.05, 1.0, 0.93], dtype=np.float32) + np.array([4, 2, 0], dtype=np.float32)
+        return a * vignette(0.4)
+    if st in ("strasse", "markt", "schlange"):
         grau = a.mean(axis=2, keepdims=True)
         a = grau + (a - grau) * 1.1
         a = a * np.array([0.98, 1.0, 1.04], dtype=np.float32) + np.array([0, 1, 4], dtype=np.float32)
@@ -422,7 +426,7 @@ def frost(img, t):
 
 
 # ---------------------------------------------------------------- Blitze (Foto mit Blitz)
-BLITZE = []     # Folge 5: keine Blitze
+BLITZE = [(WT("p10", 6) + 0.1, 0.85)]     # Folge 7: Foto auf dem Schoß (wie blitz() in shots.py 10b)
 
 
 def blitz(t):
@@ -466,104 +470,6 @@ def glitzer(img, t, shot):
     img.alpha_composite(lay)
 
 
-# ---------------------------------------------------------------- Handy: Blitzfoto geht viral
-VIRAL_FOTO = (33.8, (0.0, 0.16, 0.81, 0.75))  # Folge 6: Tanz mit dem Dackel (07b), Ausschnitt (x0, y0, x1, y1 relativ)
-VIRAL_POS = (790, 330)       # Mitte x, Oberkante y des Handys (rechts neben seinem Gesicht)
-SW, SH = 340, 600            # Bildschirm
-_VIRAL = {}
-
-
-def viral_foto(fdir):
-    if "foto" not in _VIRAL:
-        im = Image.open(frame_path(fdir, int(VIRAL_FOTO[0] * FPS) + 1)).convert("RGB")
-        x0, y0, x1, y1 = VIRAL_FOTO[1]
-        im = im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
-        fh = int(SH * 0.70)
-        sc = max(SW / im.width, fh / im.height)
-        im = im.resize((int(im.width * sc + 1), int(im.height * sc + 1)), Image.LANCZOS)
-        im = im.crop(((im.width - SW) // 2, (im.height - fh) // 2, (im.width - SW) // 2 + SW, (im.height - fh) // 2 + fh))
-        a = np.asarray(im, dtype=np.float32)                 # Blitz-Look: hell, flach, heller Kern
-        y, x = np.mgrid[0:fh, 0:SW].astype(np.float32)
-        r = np.sqrt(((x - SW / 2) / (SW / 2)) ** 2 + ((y - fh * 0.45) / (fh / 2)) ** 2)
-        a = a * 1.22 + 22 + 40 * np.clip(1 - r, 0, 1)[..., None]
-        a = a * (1 - 0.35 * np.clip(r - 0.75, 0, 1))[..., None]
-        _VIRAL["foto"] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-    return _VIRAL["foto"]
-
-
-def zahl_text(n):
-    return f"{n:,}".replace(",", ".")
-
-
-VIRAL_ZIEL = 100_000          # Folge 6: „Hunderttausend Aufrufe“
-
-
-def viral_ende():
-    return WT("p11", 13) + 0.35
-
-
-def zaehler(t, shot):
-    """Aufrufe: von 7 exponentiell auf 100.000 bis „Hunderttausend“."""
-    a, b = shot["t0"] + 0.3, viral_ende()
-    if t <= a:
-        return 7
-    if t >= b:
-        return VIRAL_ZIEL
-    u = (t - a) / (b - a)
-    return int(round(10 ** (math.log10(7) + (math.log10(VIRAL_ZIEL) - math.log10(7)) * u ** 1.25)))
-
-
-def icon_auge(d, cx, cy, s, col):
-    d.ellipse((cx - s, cy - s * 0.58, cx + s, cy + s * 0.58), outline=col, width=max(4, int(s / 5)))
-    d.ellipse((cx - s * 0.32, cy - s * 0.32, cx + s * 0.32, cy + s * 0.32), fill=col)
-
-
-def icon_herz(d, cx, cy, s, col):
-    d.ellipse((cx - s, cy - s * 0.75, cx, cy + s * 0.2), fill=col)
-    d.ellipse((cx, cy - s * 0.75, cx + s, cy + s * 0.2), fill=col)
-    d.polygon([(cx - s * 0.97, cy - s * 0.12), (cx + s * 0.97, cy - s * 0.12), (cx, cy + s * 0.95)], fill=col)
-
-
-def handy_bild(fdir, n):
-    scr = Image.new("RGBA", (SW, SH), (24, 20, 32, 255))
-    scr.paste(viral_foto(fdir), (0, 0))
-    d = ImageDraw.Draw(scr)
-    fh = int(SH * 0.70)
-    d.rounded_rectangle((SW // 2 - 50, 12, SW // 2 + 50, 34), radius=11, fill=(14, 12, 18))     # Kamera-Aussparung
-    y = fh + 12
-    icon_auge(d, 34, y + 20, 18, GELB)
-    d.text((62, y + 2), "AUFRUFE", font=font(32), fill=GELB)
-    zt = zahl_text(n)
-    sz = 64
-    while d.textlength(zt, font=font(sz)) > SW - 36 and sz > 30:
-        sz -= 2
-    d.text(((SW - d.textlength(zt, font=font(sz))) / 2, y + 44), zt, font=font(sz), fill=WEISS)
-    icon_herz(d, 40, y + 146, 15, (255, 59, 92))
-    d.text((64, y + 128), zahl_text(int(n * 0.21)) if n > 50 else "1", font=font(30), fill=WEISS)
-    m = Image.new("L", (SW, SH), 0)
-    ImageDraw.Draw(m).rounded_rectangle((0, 0, SW - 1, SH - 1), radius=46, fill=255)
-    scr.putalpha(m)
-    rb = 18
-    img = Image.new("RGBA", (SW + 2 * rb + 20, SH + 2 * rb + 20), (0, 0, 0, 0))
-    ImageDraw.Draw(img).rounded_rectangle((10, 10, 10 + SW + 2 * rb, 10 + SH + 2 * rb), radius=64, fill=(22, 18, 28),
-                                          outline=DUNKEL, width=6)
-    img.alpha_composite(scr, (10 + rb, 10 + rb))
-    return mit_schatten(img, blur=12, dy=12, alpha=0.6)
-
-
-def viral(img, t, shot, fdir):
-    u = t - shot["t0"]
-    k = ease(u / 0.3)
-    ov = handy_bild(fdir, zaehler(t, shot))
-    rot = -4.0 + 1.2 * math.sin(u * 3.0)
-    if t >= viral_ende():                                 # Ziel erreicht: kurzer Hüpfer
-        rot += 3.0 * math.sin((t - viral_ende()) * 26) * math.exp(-(t - viral_ende()) * 5)
-    ov = ov.rotate(rot, resample=Image.BICUBIC, expand=True)
-    x = VIRAL_POS[0] - ov.width // 2
-    y = int(VIRAL_POS[1] + (1 - k) * (H - VIRAL_POS[1]))
-    img.alpha_composite(ov, (x, y))
-
-
 # ---------------------------------------------------------------- Refrain
 def refrain_zoom(t):
     """Ranzoom beim Wort „high“: 1,0 -> 1,08 schnell, dann auf 1,04 zurück, nach dem Wort aus."""
@@ -603,7 +509,7 @@ def compose(frame, t, fdir):
         a = bloom(a, 205, 0.45)
     elif shot["set"] == "eltern":         # Kerzen am Adventskranz
         a = bloom(a, 215, 0.35)
-    elif shot["set"] == "markt":          # Folge 6: warme Birnen an Buden, Karussell und Lichterketten
+    elif shot["set"] in ("markt", "schlange"):   # Folge 6/7: warme Birnen an Buden und Lichterketten
         a = bloom(a, 215, 0.4)
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
     z = refrain_zoom(t)
@@ -614,8 +520,6 @@ def compose(frame, t, fdir):
     frost(img, t)
     if "glitzer" in fx:
         glitzer(img, t, shot)
-    if "viral" in fx:
-        viral(img, t, shot, fdir)
     col, al = blitz(t)
     if al > 0.005:
         img.alpha_composite(Image.new("RGBA", (W, H), col + (int(255 * min(1.0, al)),)))
@@ -698,7 +602,7 @@ def main():
                 print(f"{f}/{nf}", flush=True)
         enc.stdin.close()
         enc.wait()
-    varianten = [("so_high_folge6_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
+    varianten = [("so_high_folge7_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
     for name, mix in varianten:
         src = os.path.join(BUILD, mix)
         if not os.path.exists(src):
