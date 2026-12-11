@@ -53,7 +53,10 @@ DUNKEL = (20, 16, 26)
 EIS = (214, 240, 255)
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {}               # Folge 7: je Einstellung nach den Kontrollbildern (Gesichter und Bon frei)
+CAP_Y_SHOT = {"01b_tag12": 1190, "08a_laune": 1200, "12a_lieferzeit": 1200,   # Folge 7: unter Mund und Kinn
+              "11c_heiligabend": 1200,                                          # unter seinem Zwinkern
+              "04a_zettel": 1215,                                               # Kopf der Wunschzettel frei
+              "04b_vorbereitet": 560, "05b_bon": 335, "11b_bon_hoch": 335}      # über den Augen / über dem Bon
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
 SCHILD_POS = {}               # Folge 7: alle Schilder auf der Standardposition
@@ -277,6 +280,10 @@ def blase(text, gelb_w=(), schwanz="links"):
     bg = (255, 255, 255)
     if schwanz == "links":
         aussen, innen = [(70, bh), (150, bh), (60, bh + 90)], [(76, bh + 10), (144, bh + 10), (66, bh + 78)]
+    elif schwanz == "mitte":      # Folge 7: Spitze mittig nach unten (Sprecher unter der Blase)
+        cx = 20 + bw // 2
+        aussen = [(cx - 42, bh), (cx + 42, bh), (cx, bh + 92)]
+        innen = [(cx - 36, bh + 10), (cx + 36, bh + 10), (cx, bh + 80)]
     else:
         xr = bw + 40
         aussen = [(xr - 70, bh), (xr - 150, bh), (xr - 60, bh + 90)]
@@ -295,7 +302,7 @@ def blase(text, gelb_w=(), schwanz="links"):
     return mit_schatten(img)
 
 
-BLASE_POS = {"kassierer": (0, 290, "links"), "mama": (0, 290, "links")}   # wer -> (dx, y oben, Schwanzseite)
+BLASE_POS = {"kassierer": (0, 290, "mitte"), "mama": (0, 290, "links")}   # wer -> (dx, y oben, Schwanzseite)
 BLASEN = []
 for l in TL["lines"]:
     if l.get("sprechblase"):

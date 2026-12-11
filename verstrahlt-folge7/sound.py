@@ -1272,10 +1272,11 @@ put(fx, norm(ching(), -25), W("p03", 5) + 0.3, 1.0, 0.25)
 # p04: Zettel rascheln (hochgehalten); „fucking vorbereitet“: Herzschlag
 put(fx, norm(rascheln(0.6, 12.0), -28), S("p04") + 0.2, 1.0, 0.1)
 put(fx, norm(herzschlag(), -22), W("p04", 11) - 0.05, 1.0, 0.0)
-# p05: Bon aus der Tasche (Rascheln), dann quietscht der Edding nach jedem Wunsch
+# p05: Bon aus der Tasche (Rascheln), dann quietscht der Edding nach jedem Wunsch (erst nach dem Wort, sonst wird
+# aus „Schlaf“ ein „Schlag“)
 put(fx, norm(rascheln(0.4, 14.0), -28), S("p05") + 0.1, 1.0, 0.1)
 for wi in (4, 6, 8):
-    put(fx, norm(quietsch(0.2), -27), WE("p05", wi) - 0.12, 1.0, 0.1)
+    put(fx, norm(quietsch(0.12), -28), WE("p05", wi) + 0.03, 1.0, 0.1)
 # p06: Zwinkern (Ching); die Mütter ziehen ihre Kinder weg (Wusch, Luftschnappen)
 put(fx, norm(ching(), -21), W("p06", 6) + 0.05, 1.0, 0.15)
 put(fx, norm(wusch(0.35), -25), W("p06", 8), 1.0, -0.2)
@@ -1299,7 +1300,7 @@ schritte(a + 0.05, b - 0.2, 0.34, -29)
 t_v = b - 0.3                                                # wie vorhang_auf() in shots.py 09a
 put(fx, norm(wusch(0.5), -24), t_v, 1.0, 0.0)
 put(fx, norm(chor(1.3), -26), t_v + 0.15, 1.0, 0.0)
-put(fx, norm(kratzer(), -20), W("p09", 6) - 0.04, 1.0, 0.0)
+put(fx, norm(kratzer(), -24), W("p09", 6) - 0.14, 1.0, 0.0)       # vor „Mantel“ vorbei (Maskierungsprüfung)
 t_k = W("p09", 11)
 for k_ in range(2):                                          # wie 09c in shots.py
     put(fx, norm(klatsch(), -20), t_k + 0.12 + 0.28 * k_, 1.0, 0.1)

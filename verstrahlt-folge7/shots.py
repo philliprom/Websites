@@ -691,18 +691,18 @@ def s11a(c):
     """Weihnachtsmann: „Junge… was wünschst du dir denn?“ – nah, er schaut dich müde an (unter dem weißen Bart der
     schwarze Vollbart: der Kassierer)."""
     markt(c, vorhang=0.13)
-    w = wm(c, look=kopf("Gamerk_s", SCHOSS, SCHOSS_Z), augen="halb")
+    kw_ = kopf("WM_s", WM)
+    kg = kopf("Gamerk_s", SCHOSS, SCHOSS_Z)
+    cam = kw_ + V((-0.85, -0.55, -0.02))
+    w = wm(c, look=kg * 0.6 + cam * 0.4, augen="halb")
     w.say(c.S("k02"), c.env("k02"))
     w.brow(c.t0, "sorge", 0.01)
     g = auf_schoss(c, look="cam")
     g.mund(c.t0, "grinsen", 0.01)
     g.eyes(c.t0, "wach", 0.01)
     flach(c)
-    kw_ = kopf("WM_s", WM)
-    kg = kopf("Gamerk_s", SCHOSS, SCHOSS_Z)
-    mid = (kw_ + kg) / 2
-    c.pov.at(c.t0, kw_ + V((-0.92, -0.52, 0.14)), kw_ + V((-0.06, 0.06, 0.08)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, kw_ + V((-0.82, -0.47, 0.14)), None, max(0.6, c.t1 - c.t0))
+    c.pov.at(c.t0, cam, kw_ + V((-0.08, 0.06, 0.1)), 0.01, lens=30)
+    c.pov.at(c.t0 + 0.05, cam + V((0.08, 0.05, 0.0)), None, max(0.6, c.t1 - c.t0))
 
 
 @shot("11b_bon_hoch", "schlange", lambda T: T.S("p11"))
