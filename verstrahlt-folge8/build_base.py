@@ -1,6 +1,6 @@
 """Baut die Grund-Szenen von SO HIGH einmal und speichert sie als .blend (schnelles Laden je Einstellung).
 
-  EGL_PLATFORM=surfaceless bl/bin/python build_base.py zimmer|strasse|markt|kiosk <ausgabe.blend>
+  EGL_PLATFORM=surfaceless bl/bin/python build_base.py zimmer|strasse|markt|schlange|kiosk|eltern|nachbarn <ausgabe.blend>
 
 Unbewegtes wird zu einer Mesh verschmolzen (Flächen mit Textur bleiben einzeln), Bewegliches je Drehpunkt eine Mesh,
 Figuren je Gelenk. Daneben <ausgabe>.json mit den Namen der Gelenke je Figur.
@@ -72,6 +72,12 @@ def main():
     elif which == "eltern":
         import set_eltern as S
         figs = [("Gamer", "gamer4", "stehen"), ("Mama", "mama", "stehen"), ("Papa", "papa", "sitzen")]
+    elif which == "nachbarn":   # Folge 8: Nachbarhaus Nr. 13 (Elternhaus-Grundriss), Kaffeetafel am dritten Advent
+        import set_eltern as S
+        S.NACHBARN = True
+        figs = [("Gamer", "gamer4", "stehen"), ("Gamer_s", "gamer4", "sitzen"), ("Gabi", "gabi", "stehen"),
+                ("Bernd_s", "bernd", "sitzen"), ("Oma", "oma8", "stehen"), ("Kind1_s", "kind1", "sitzen"),
+                ("Kind2_s", "kind3", "sitzen"), ("Kind3_s", "kind5", "sitzen")]
     elif which == "flur":
         import set_flur as S
         figs = [("Gamer", "gamer", "stehen")]

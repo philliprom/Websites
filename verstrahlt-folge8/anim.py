@@ -113,6 +113,8 @@ ARM = {  # Schulter: Euler ZXY (erst Drehen um den Oberarm, dann heben, dann abs
     "hinhalten": (-98, 25, 0, -15),        # Arm gestreckt nach vorn, Hand auf Schulterhöhe, etwas zur Seite (Handy zeigen)
     # Folge 7
     "fluestern": (-96, 2, -46, -136),      # Hand neben dem Mund (Flüstern hinter vorgehaltener Hand)
+    "steif": (-8, 34, 0, -4),              # Folge 8: Arme steif vom Körper weg (umarmt werden, erstarrt)
+    "zeigen_hinten": (-62, 48, 0, -8),     # Folge 8: Daumen/Arm seitlich nach hinten zeigen (zur Küche)
 }
 # SO HIGH: Augen-Zustände (Augengröße, Höhe für Zukneifen, Lider sichtbar, Pupillengröße)
 AUGEN = {

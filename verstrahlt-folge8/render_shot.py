@@ -33,6 +33,7 @@ SETLOOK = {
     "eltern": dict(bg="#b9d3ea", light=(0.3, -0.45, 0.8), shadow=0.3),    # Folge 4: Vormittag, Wintertag
     "markt": dict(bg="#b9d3ea", light=(0.3, -0.45, 0.8), shadow=0.3),     # Folge 6: Weihnachtsmarkt, Wintertag
     "schlange": dict(bg="#b9d3ea", light=(0.3, -0.45, 0.8), shadow=0.3),  # Folge 7: Markt mit Weihnachtsmann-Hütte
+    "nachbarn": dict(bg="#c6d8ea", light=(0.3, -0.45, 0.8), shadow=0.3),  # Folge 8: Nachbarhaus, Adventsnachmittag
 }
 
 
@@ -185,6 +186,16 @@ def hand_props(c):
             if kw.get("blitz"):   # Folge 3: Blitz auf der Rückseite (oben), im Schnitt per skal aufblitzen
                 import props as P
                 P.blitzlicht(kw["blitz"], piv, (0.022, 0.008, 0.058))
+        elif art == "kuchen":    # Folge 8: Stück Kirschtorte in der Hand
+            import props as P
+            piv = T.empty(f"handkuchen_{nm}_{seite}", kw.get("loc", (0.0, -0.04, -0.06)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            P.kuchenstueck(f"handkuchen_{nm}_{seite}_s", piv, (-0.057, 0, -0.04), s=kw.get("s", 1.0))
+        elif art == "kanne":     # Folge 8: Kaffeekanne am Henkel
+            import props as P
+            piv = T.empty(f"handkanne_{nm}_{seite}", kw.get("loc", (0.0, -0.03, -0.05)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            P.kaffeekanne(f"handkanne_{nm}_{seite}_k", piv, (0, 0, 0), s=kw.get("s", 1.0))
         elif art == "stiefel":   # Nikolausstiefel (Schaft in der Hand, Spitze nach vorn/unten)
             import props as P
             piv = T.empty(f"handstiefel_{nm}_{seite}", kw.get("loc", (0.0, -0.02, -0.12)), hand)

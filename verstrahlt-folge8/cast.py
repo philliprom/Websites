@@ -118,7 +118,7 @@ def baue(name, which, pose="stehen", loc=(0, 0, 0), rot=0.0, detail=True, line=0
             "papa": PAPA, "kind1r": KIND1R, "kind2r": KIND2R, "kassierer4": KASSIERER3, "oma4": OMA3,
             "muellmann4": MUELLMANN3, "typ4": TYP4, "joggerin4": JOGGERIN4, "kind3": KIND3,
             "kind4": KIND4, "weihnachtsmann": WEIHNACHTSMANN, "mutter2": MUTTER2, "kind5": KIND5, "kind6": KIND6,
-            "kind7": KIND7}.get(which)
+            "kind7": KIND7, "gabi": GABI, "bernd": BERND, "oma8": OMA8}.get(which)
     if spec is None:
         spec = kid_spec(int(which.replace("kid", "")))
     return figur(name, spec, pose=pose, loc=loc, rot=rot, detail=detail, line=line)
@@ -220,3 +220,10 @@ KIND6 = dict(KIND2, skin="#f3d2b6", hair="#3d2b20", hair_style="zopf", top="#e07
              brow="#3d2b20", band="#4ab3c4", shoes="#5bbf72", sole="#ffffff")
 KIND7 = dict(KIND1, skin="#5e3a28", hair="#151212", hair_style="stachel", top="#5bbf72", band=None, lashes=False,
              brow="#151212", pants="#3b4a6b", shoes="#d94f4f")
+# SO HIGH Folge 8: die Nachbarsfamilie aus Nummer 13. „Tante Gabi“ (roter Pulli), „Onkel Bernd“ (grüner Pulli,
+# Schnurrbart, kleiner Bauch), dazu die Oma mit dem Dackel – die, die sich immer bekreuzigt.
+GABI = dict(MUTTER, hair="#a8642e", hair_style="bob", top="#b8323a", top_style="pulli", shirt="#f4efe6",
+            pants="#2b2f3a", brow="#7a4420", lips="#b04a4a")
+BERND = dict(PAPA, hair="#3a2a20", hair_style="kurz", top="#2f5d4a", top_style="pulli", beard="#3a2a20",
+             brow="#3a2a20", bauch=0.05, pants="#3a3f4b", shoes="#3a2a20")
+OMA8 = dict(OMA3)   # weinrote Strickjacke wie auf dem Markt: Wer die Serie kennt, erkennt sie sofort

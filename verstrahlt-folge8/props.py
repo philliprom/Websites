@@ -879,3 +879,112 @@ def nadeln(name, parent=None, loc=(0, 0, 0), n=14, seed=11):
         d = Vector((rnd.uniform(-1, 1), rnd.uniform(-0.6, 0.2), rnd.uniform(-1, 1))).normalized() * 0.045
         _stab(f"{name}_{k}", tuple(p - d * 0.5), tuple(p + d * 0.5), 0.0035, gm, piv, 0)
     return piv
+
+
+# ------------------------------------------------------------------ Folge 8: Kaffeetafel am dritten Advent
+def _keil(name, r, h, winkel, mat, parent=None, loc=(0, 0, 0), line=0.002, n=6):
+    """Tortenstück-Form: Kreissektor (Spitze im Ursprung, Bogen nach +X, Öffnungswinkel `winkel`) von z 0 bis h."""
+    import bmesh
+    bm = bmesh.new()
+    pts = [(0.0, 0.0)] + [(r * math.cos(math.radians(-winkel / 2 + winkel * k / n)),
+                           r * math.sin(math.radians(-winkel / 2 + winkel * k / n))) for k in range(n + 1)]
+    unten = [bm.verts.new((x, y, 0.0)) for x, y in pts]
+    oben = [bm.verts.new((x, y, h)) for x, y in pts]
+    bm.faces.new(list(reversed(unten)))
+    bm.faces.new(oben)
+    m = len(pts)
+    for k in range(m):
+        bm.faces.new((unten[k], unten[(k + 1) % m], oben[(k + 1) % m], oben[k]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return T._obj(name, bm, mat, parent, False, line, loc)
+
+
+def kuchenstueck(name, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), s=1.0):
+    """Stück Schwarzwälder Kirschtorte: zwei Schokoböden, zwei Sahneschichten, Sahnetuff mit Kirsche am Rand.
+    Ursprung: Unterseite an der Spitze; Bogen nach +X (lokal), Höhe ≈ 0,085·s."""
+    piv = T.empty(name, loc, parent)
+    piv.rotation_euler = tuple(math.radians(a) for a in rot)
+    schoko = T.mat("Torte_schoko", "#4a2618")
+    sahne = T.mat("Sahne", "#fbfaf6")
+    z = 0.0
+    for k, (mat, h) in enumerate(((schoko, 0.026), (sahne, 0.012), (schoko, 0.024), (sahne, 0.014))):
+        _keil(f"{name}_schicht_{k}", 0.115 * s, h * s, 38, mat, piv, (0, 0, z * s))
+        z += h
+    T.ellipsoid(f"{name}_tuff", (0.032 * s, 0.032 * s, 0.026 * s), sahne, loc=(0.092 * s, 0, (z + 0.01) * s), parent=piv,
+                line=0.0015, segs=10, rings=6)
+    T.ellipsoid(f"{name}_kirsche", (0.02 * s,) * 3, T.mat("Kirsche", "#c4122a"), loc=(0.092 * s, 0, (z + 0.03) * s),
+                parent=piv, line=0.001, segs=10, rings=6)
+    return piv
+
+
+def torte(name, loc=(0, 0, 0), s=1.0, parent=None):
+    """Kirschtorte auf einer Etagere (Fuß, Stiel, Platte); Sahnetuffs mit Kirschen im Kreis. Ursprung: Fuß unten."""
+    piv = T.empty(name, loc, parent)
+    glas = T.mat("Etagere", "#f2f2ee")
+    T.cylinder(f"{name}_fuss", 0.075 * s, 0.012 * s, glas, loc=(0, 0, 0.006 * s), parent=piv, line=0.002, segs=24)
+    T.cylinder(f"{name}_stiel", 0.018 * s, 0.08 * s, glas, loc=(0, 0, 0.05 * s), parent=piv, line=0.002, segs=12)
+    T.cylinder(f"{name}_platte", 0.155 * s, 0.012 * s, glas, loc=(0, 0, 0.096 * s), parent=piv, line=0.002, segs=28)
+    z0 = 0.102 * s
+    sahne = T.mat("Sahne", "#fbfaf6")
+    T.cylinder(f"{name}_boden", 0.125 * s, 0.07 * s, T.mat("Torte_schoko", "#4a2618"), loc=(0, 0, z0 + 0.035 * s),
+               parent=piv, line=0.003, segs=28)
+    T.cylinder(f"{name}_creme", 0.127 * s, 0.02 * s, sahne, loc=(0, 0, z0 + 0.08 * s), parent=piv, line=0.003, segs=28)
+    for k in range(10):
+        a = 2 * math.pi * k / 10
+        x, y = math.cos(a) * 0.098 * s, math.sin(a) * 0.098 * s
+        T.ellipsoid(f"{name}_tuff_{k}", (0.03 * s, 0.03 * s, 0.026 * s), sahne, loc=(x, y, z0 + 0.1 * s), parent=piv,
+                    line=0.0015, segs=10, rings=6)
+        T.ellipsoid(f"{name}_kirsche_{k}", (0.019 * s,) * 3, T.mat("Kirsche", "#c4122a"), loc=(x, y, z0 + 0.12 * s),
+                    parent=piv, line=0.001, segs=10, rings=6)
+    T.cylinder(f"{name}_raspel", 0.04 * s, 0.006 * s, T.mat("Torte_raspel", "#3a1c12"), loc=(0, 0, z0 + 0.093 * s),
+               parent=piv, line=0, segs=16)
+    return piv
+
+
+def kaffeetasse(name, loc=(0, 0, 0), rot=0.0, parent=None, voll=False):
+    """Weiße Tasse mit Goldrand auf Untertasse (Henkel nach +X lokal). Ursprung: Unterseite der Untertasse."""
+    piv = T.empty(name, loc, parent, rot=(0, 0, rot))
+    porz = T.mat("E_porzellan", "#fbfbf7")
+    gold = T.mat("E_porzellan_rand", "#c8a046")
+    T.cylinder(f"{name}_untertasse", 0.062, 0.008, porz, loc=(0, 0, 0.004), parent=piv, line=0.002, segs=22, r2=0.05)
+    T.cylinder(f"{name}_tasse", 0.037, 0.062, porz, loc=(0, 0, 0.039), parent=piv, line=0.002, segs=18, r2=0.029)
+    T.torus(f"{name}_goldrand", 0.037, 0.0025, gold, loc=(0, 0, 0.07), parent=piv, axis="Z", segs=18, rsegs=4, line=0)
+    T.cylinder(f"{name}_innen", 0.033, 0.002, T.mat("Kaffee", "#3a2216") if voll else T.mat("E_porzellan_innen",
+                                                                                          "#e6e4de"),
+               loc=(0, 0, 0.0705), parent=piv, line=0, segs=16)
+    T.torus(f"{name}_henkel", 0.019, 0.0055, porz, loc=(0.044, 0, 0.042), parent=piv, axis="Y", segs=12, rsegs=4,
+            line=0.002)
+    return piv
+
+
+def kaffeekanne(name, parent=None, loc=(0, 0, 0), rot=(0, 0, 0), s=1.0):
+    """Weiße Kaffeekanne mit Goldrand, Deckel mit Knauf, Tülle nach +X, Henkel nach −X. Ursprung: Henkelmitte
+    (zum Halten in der Hand); der Kannenboden liegt 0,13·s darunter."""
+    piv = T.empty(name, loc, parent)
+    piv.rotation_euler = tuple(math.radians(a) for a in rot)
+    porz = T.mat("E_porzellan", "#fbfbf7")
+    gold = T.mat("E_porzellan_rand", "#c8a046")
+    k = T.empty(f"{name}_koerper", (0.085 * s, 0, -0.13 * s), piv)
+    T.cylinder(f"{name}_bauch", 0.075 * s, 0.2 * s, porz, loc=(0, 0, 0.1 * s), parent=k, line=0.003, segs=24, r2=0.055 * s)
+    T.torus(f"{name}_rand", 0.056 * s, 0.004 * s, gold, loc=(0, 0, 0.2 * s), parent=k, axis="Z", segs=20, rsegs=4, line=0)
+    T.cylinder(f"{name}_deckel", 0.05 * s, 0.025 * s, porz, loc=(0, 0, 0.212 * s), parent=k, line=0.002, segs=20,
+               r2=0.02 * s)
+    T.ellipsoid(f"{name}_knauf", (0.026 * s,) * 3, gold, loc=(0, 0, 0.232 * s), parent=k, line=0.001, segs=10, rings=6)
+    _stab(f"{name}_tuelle", (0.06 * s, 0, 0.07 * s), (0.125 * s, 0, 0.17 * s), 0.014 * s, porz, k, 0.002)
+    T.torus(f"{name}_henkel", 0.05 * s, 0.009 * s, porz, loc=(-0.075 * s, 0, 0.11 * s), parent=k, axis="Y", segs=16,
+            rsegs=5, line=0.002)
+    return piv
+
+
+def plaetzchenteller(name, loc=(0, 0, 0), parent=None):
+    """Teller mit Weihnachtsplätzchen (Sterne als flache Zylinder, Vanillekipferl als kleine Ellipsoide)."""
+    piv = T.empty(name, loc, parent)
+    T.cylinder(f"{name}_teller", 0.12, 0.012, T.mat("E_porzellan", "#fbfbf7"), loc=(0, 0, 0.006), parent=piv,
+               line=0.002, segs=24, r2=0.1)
+    farben = ("#d9a35a", "#7a4a2a", "#f0d9a8", "#c4122a")
+    for j in range(9):
+        a = 2 * math.pi * j / 9 + 0.3
+        rr = 0.06 if j % 3 else 0.02
+        T.cylinder(f"{name}_keks_{j}", 0.022, 0.01, T.mat(f"Keks_{j % 4}", farben[j % 4]),
+                   loc=(math.cos(a) * rr, math.sin(a) * rr, 0.017 + 0.006 * (j % 2)), parent=piv, line=0.001, segs=10)
+    return piv

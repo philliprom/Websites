@@ -1,0 +1,1272 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 5.637,
+   "dur": 5.517,
+   "sub": "Du bist so fucking high. Tag dreizehn ohne Schlaf. Dritter Advent: Kaffee und Kuchen bei Oma.",
+   "gelb": [
+    "fucking",
+    "high",
+    "dreizehn",
+    "Dritter",
+    "Advent",
+    "Oma"
+   ],
+   "schilder": [
+    [
+     5,
+     "312 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high."
+    ],
+    [
+     1.724,
+     2.069,
+     "Tag"
+    ],
+    [
+     2.069,
+     2.414,
+     "dreizehn"
+    ],
+    [
+     2.414,
+     2.759,
+     "ohne"
+    ],
+    [
+     2.759,
+     3.103,
+     "Schlaf."
+    ],
+    [
+     3.103,
+     3.448,
+     "Dritter"
+    ],
+    [
+     3.448,
+     3.793,
+     "Advent:"
+    ],
+    [
+     3.793,
+     4.138,
+     "Kaffee"
+    ],
+    [
+     4.138,
+     4.483,
+     "und"
+    ],
+    [
+     4.483,
+     4.828,
+     "Kuchen"
+    ],
+    [
+     4.828,
+     5.172,
+     "bei"
+    ],
+    [
+     5.172,
+     5.517,
+     "Oma."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 5.837,
+   "end": 10.32,
+   "dur": 4.483,
+   "sub": "Mama hat geschrieben: 15 Uhr, Hausnummer 31. Du bist pünktlich. Zum ersten Mal.",
+   "gelb": [
+    "Mama",
+    "31",
+    "pünktlich",
+    "ersten"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Mama"
+    ],
+    [
+     0.345,
+     0.69,
+     "hat"
+    ],
+    [
+     0.69,
+     1.034,
+     "geschrieben:"
+    ],
+    [
+     1.034,
+     1.379,
+     "15"
+    ],
+    [
+     1.379,
+     1.724,
+     "Uhr,"
+    ],
+    [
+     1.724,
+     2.069,
+     "Hausnummer"
+    ],
+    [
+     2.069,
+     2.414,
+     "31."
+    ],
+    [
+     2.414,
+     2.759,
+     "Du"
+    ],
+    [
+     2.759,
+     3.103,
+     "bist"
+    ],
+    [
+     3.103,
+     3.448,
+     "pünktlich."
+    ],
+    [
+     3.448,
+     3.793,
+     "Zum"
+    ],
+    [
+     3.793,
+     4.138,
+     "ersten"
+    ],
+    [
+     4.138,
+     4.483,
+     "Mal."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 10.57,
+   "end": 15.742,
+   "dur": 5.172,
+   "sub": "Eine Frau macht auf. Tante Gabi. Sie freut sich so, sie kriegt kein Wort raus.",
+   "gelb": [
+    "Tante",
+    "Gabi",
+    "freut",
+    "Wort"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Eine"
+    ],
+    [
+     0.345,
+     0.69,
+     "Frau"
+    ],
+    [
+     0.69,
+     1.034,
+     "macht"
+    ],
+    [
+     1.034,
+     1.379,
+     "auf."
+    ],
+    [
+     1.379,
+     1.724,
+     "Tante"
+    ],
+    [
+     1.724,
+     2.069,
+     "Gabi."
+    ],
+    [
+     2.069,
+     2.414,
+     "Sie"
+    ],
+    [
+     2.414,
+     2.759,
+     "freut"
+    ],
+    [
+     2.759,
+     3.103,
+     "sich"
+    ],
+    [
+     3.103,
+     3.448,
+     "so,"
+    ],
+    [
+     3.448,
+     3.793,
+     "sie"
+    ],
+    [
+     3.793,
+     4.138,
+     "kriegt"
+    ],
+    [
+     4.138,
+     4.483,
+     "kein"
+    ],
+    [
+     4.483,
+     4.828,
+     "Wort"
+    ],
+    [
+     4.828,
+     5.172,
+     "raus."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 15.942,
+   "end": 19.391,
+   "dur": 3.448,
+   "sub": "Du drückst sie ganz fest. Sie wird ganz steif. Gerührt.",
+   "gelb": [
+    "drückst",
+    "fest",
+    "steif",
+    "Gerührt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "drückst"
+    ],
+    [
+     0.69,
+     1.034,
+     "sie"
+    ],
+    [
+     1.034,
+     1.379,
+     "ganz"
+    ],
+    [
+     1.379,
+     1.724,
+     "fest."
+    ],
+    [
+     1.724,
+     2.069,
+     "Sie"
+    ],
+    [
+     2.069,
+     2.414,
+     "wird"
+    ],
+    [
+     2.414,
+     2.759,
+     "ganz"
+    ],
+    [
+     2.759,
+     3.103,
+     "steif."
+    ],
+    [
+     3.103,
+     3.448,
+     "Gerührt."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 19.591,
+   "end": 23.039,
+   "dur": 3.448,
+   "sub": "Am Tisch: die Kleinen. Echt gewachsen. Und irgendwie neue Gesichter.",
+   "gelb": [
+    "Kleinen",
+    "gewachsen",
+    "neue",
+    "Gesichter"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Am"
+    ],
+    [
+     0.345,
+     0.69,
+     "Tisch:"
+    ],
+    [
+     0.69,
+     1.034,
+     "die"
+    ],
+    [
+     1.034,
+     1.379,
+     "Kleinen."
+    ],
+    [
+     1.379,
+     1.724,
+     "Echt"
+    ],
+    [
+     1.724,
+     2.069,
+     "gewachsen."
+    ],
+    [
+     2.069,
+     2.414,
+     "Und"
+    ],
+    [
+     2.414,
+     2.759,
+     "irgendwie"
+    ],
+    [
+     2.759,
+     3.103,
+     "neue"
+    ],
+    [
+     3.103,
+     3.448,
+     "Gesichter."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 23.239,
+   "end": 28.411,
+   "dur": 5.172,
+   "sub": "Onkel Bernd fragt: Wer sind Sie denn? Jedes Jahr derselbe Witz. Du lachst. Er nicht.",
+   "gelb": [
+    "Onkel",
+    "Bernd",
+    "Wer",
+    "Witz",
+    "lachst",
+    "nicht"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Onkel"
+    ],
+    [
+     0.345,
+     0.69,
+     "Bernd"
+    ],
+    [
+     0.69,
+     1.034,
+     "fragt:"
+    ],
+    [
+     1.034,
+     1.379,
+     "Wer"
+    ],
+    [
+     1.379,
+     1.724,
+     "sind"
+    ],
+    [
+     1.724,
+     2.069,
+     "Sie"
+    ],
+    [
+     2.069,
+     2.414,
+     "denn?"
+    ],
+    [
+     2.414,
+     2.759,
+     "Jedes"
+    ],
+    [
+     2.759,
+     3.103,
+     "Jahr"
+    ],
+    [
+     3.103,
+     3.448,
+     "derselbe"
+    ],
+    [
+     3.448,
+     3.793,
+     "Witz."
+    ],
+    [
+     3.793,
+     4.138,
+     "Du"
+    ],
+    [
+     4.138,
+     4.483,
+     "lachst."
+    ],
+    [
+     4.483,
+     4.828,
+     "Er"
+    ],
+    [
+     4.828,
+     5.172,
+     "nicht."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 28.661,
+   "end": 34.179,
+   "dur": 5.517,
+   "sub": "An der Wand: Familienfotos. Du bist auf keinem mehr drauf. Enterbt. Du bist so fucking high.",
+   "gelb": [
+    "Familienfotos",
+    "keinem",
+    "Enterbt",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 11,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "An"
+    ],
+    [
+     0.345,
+     0.69,
+     "der"
+    ],
+    [
+     0.69,
+     1.034,
+     "Wand:"
+    ],
+    [
+     1.034,
+     1.379,
+     "Familienfotos."
+    ],
+    [
+     1.379,
+     1.724,
+     "Du"
+    ],
+    [
+     1.724,
+     2.069,
+     "bist"
+    ],
+    [
+     2.069,
+     2.414,
+     "auf"
+    ],
+    [
+     2.414,
+     2.759,
+     "keinem"
+    ],
+    [
+     2.759,
+     3.103,
+     "mehr"
+    ],
+    [
+     3.103,
+     3.448,
+     "drauf."
+    ],
+    [
+     3.448,
+     3.793,
+     "Enterbt."
+    ],
+    [
+     3.793,
+     4.138,
+     "Du"
+    ],
+    [
+     4.138,
+     4.483,
+     "bist"
+    ],
+    [
+     4.483,
+     4.828,
+     "so"
+    ],
+    [
+     4.828,
+     5.172,
+     "fucking"
+    ],
+    [
+     5.172,
+     5.517,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 34.479,
+   "end": 37.927,
+   "dur": 3.448,
+   "sub": "Oma hat sich einen Dackel geholt. Der knurrt dich an.",
+   "gelb": [
+    "Dackel",
+    "knurrt"
+   ],
+   "schilder": [
+    [
+     7,
+     "GRRR",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Oma"
+    ],
+    [
+     0.345,
+     0.69,
+     "hat"
+    ],
+    [
+     0.69,
+     1.034,
+     "sich"
+    ],
+    [
+     1.034,
+     1.379,
+     "einen"
+    ],
+    [
+     1.379,
+     1.724,
+     "Dackel"
+    ],
+    [
+     1.724,
+     2.069,
+     "geholt."
+    ],
+    [
+     2.069,
+     2.414,
+     "Der"
+    ],
+    [
+     2.414,
+     2.759,
+     "knurrt"
+    ],
+    [
+     2.759,
+     3.103,
+     "dich"
+    ],
+    [
+     3.103,
+     3.448,
+     "an."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 38.227,
+   "end": 44.089,
+   "dur": 5.862,
+   "sub": "Tante Gabi telefoniert ganz leise und guckt dich an. Bestimmt mit Mama. Dann klingelt dein Handy: Mama.",
+   "gelb": [
+    "telefoniert",
+    "leise",
+    "Mama",
+    "Handy"
+   ],
+   "schilder": [
+    [
+     13,
+     "MAMA",
+     "handy"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Tante"
+    ],
+    [
+     0.345,
+     0.69,
+     "Gabi"
+    ],
+    [
+     0.69,
+     1.034,
+     "telefoniert"
+    ],
+    [
+     1.034,
+     1.379,
+     "ganz"
+    ],
+    [
+     1.379,
+     1.724,
+     "leise"
+    ],
+    [
+     1.724,
+     2.069,
+     "und"
+    ],
+    [
+     2.069,
+     2.414,
+     "guckt"
+    ],
+    [
+     2.414,
+     2.759,
+     "dich"
+    ],
+    [
+     2.759,
+     3.103,
+     "an."
+    ],
+    [
+     3.103,
+     3.448,
+     "Bestimmt"
+    ],
+    [
+     3.448,
+     3.793,
+     "mit"
+    ],
+    [
+     3.793,
+     4.138,
+     "Mama."
+    ],
+    [
+     4.138,
+     4.483,
+     "Dann"
+    ],
+    [
+     4.483,
+     4.828,
+     "klingelt"
+    ],
+    [
+     4.828,
+     5.172,
+     "dein"
+    ],
+    [
+     5.172,
+     5.517,
+     "Handy:"
+    ],
+    [
+     5.517,
+     5.862,
+     "Mama."
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "mama",
+   "kind": "zeile",
+   "start": 44.539,
+   "end": 47.987,
+   "dur": 3.448,
+   "sub": "Schatz… wo bleibst du denn? Wir sitzen alle bei Oma.",
+   "gelb": [
+    "Schatz",
+    "alle",
+    "Oma"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Schatz…"
+    ],
+    [
+     0.345,
+     0.69,
+     "wo"
+    ],
+    [
+     0.69,
+     1.034,
+     "bleibst"
+    ],
+    [
+     1.034,
+     1.379,
+     "du"
+    ],
+    [
+     1.379,
+     1.724,
+     "denn?"
+    ],
+    [
+     1.724,
+     2.069,
+     "Wir"
+    ],
+    [
+     2.069,
+     2.414,
+     "sitzen"
+    ],
+    [
+     2.414,
+     2.759,
+     "alle"
+    ],
+    [
+     2.759,
+     3.103,
+     "bei"
+    ],
+    [
+     3.103,
+     3.448,
+     "Oma."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 48.387,
+   "end": 52.525,
+   "dur": 4.138,
+   "sub": "Du sagst: Ich sitz doch bei Oma. Sie bringt gerade den Kaffee.",
+   "gelb": [
+    "doch",
+    "Oma",
+    "Kaffee"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "sagst:"
+    ],
+    [
+     0.69,
+     1.034,
+     "Ich"
+    ],
+    [
+     1.034,
+     1.379,
+     "sitz"
+    ],
+    [
+     1.379,
+     1.724,
+     "doch"
+    ],
+    [
+     1.724,
+     2.069,
+     "bei"
+    ],
+    [
+     2.069,
+     2.414,
+     "Oma."
+    ],
+    [
+     2.414,
+     2.759,
+     "Sie"
+    ],
+    [
+     2.759,
+     3.103,
+     "bringt"
+    ],
+    [
+     3.103,
+     3.448,
+     "gerade"
+    ],
+    [
+     3.448,
+     3.793,
+     "den"
+    ],
+    [
+     3.793,
+     4.138,
+     "Kaffee."
+    ]
+   ]
+  },
+  {
+   "id": "k02",
+   "who": "mama",
+   "kind": "zeile",
+   "start": 52.925,
+   "end": 54.649,
+   "dur": 1.724,
+   "sub": "Schatz… Oma sitzt neben mir.",
+   "gelb": [
+    "neben",
+    "mir"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Schatz…"
+    ],
+    [
+     0.345,
+     0.69,
+     "Oma"
+    ],
+    [
+     0.69,
+     1.034,
+     "sitzt"
+    ],
+    [
+     1.034,
+     1.379,
+     "neben"
+    ],
+    [
+     1.379,
+     1.724,
+     "mir."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 54.949,
+   "end": 61.156,
+   "dur": 6.207,
+   "sub": "Oma wohnt in der 31. Du bist in der 13. Und Tante Gabi hat nicht mit Mama telefoniert.",
+   "gelb": [
+    "31",
+    "13",
+    "nicht",
+    "Mama"
+   ],
+   "schilder": [
+    [
+     10,
+     "TATÜTATA",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Oma"
+    ],
+    [
+     0.345,
+     0.69,
+     "wohnt"
+    ],
+    [
+     0.69,
+     1.034,
+     "in"
+    ],
+    [
+     1.034,
+     1.379,
+     "der"
+    ],
+    [
+     1.379,
+     1.724,
+     "31."
+    ],
+    [
+     1.724,
+     2.069,
+     "Du"
+    ],
+    [
+     2.069,
+     2.414,
+     "bist"
+    ],
+    [
+     2.414,
+     2.759,
+     "in"
+    ],
+    [
+     2.759,
+     3.103,
+     "der"
+    ],
+    [
+     3.103,
+     3.448,
+     "13."
+    ],
+    [
+     3.448,
+     3.793,
+     "Und"
+    ],
+    [
+     3.793,
+     4.138,
+     "Tante"
+    ],
+    [
+     4.138,
+     4.483,
+     "Gabi"
+    ],
+    [
+     4.483,
+     4.828,
+     "hat"
+    ],
+    [
+     4.828,
+     5.172,
+     "nicht"
+    ],
+    [
+     5.172,
+     5.517,
+     "mit"
+    ],
+    [
+     5.517,
+     5.862,
+     "Mama"
+    ],
+    [
+     5.862,
+     6.207,
+     "telefoniert."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 61.506,
+   "end": 65.989,
+   "dur": 4.483,
+   "sub": "Du nimmst noch ein Stück. Für den Weg. Du bist so fucking high.",
+   "gelb": [
+    "Stück",
+    "Weg",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 8,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "nimmst"
+    ],
+    [
+     0.69,
+     1.034,
+     "noch"
+    ],
+    [
+     1.034,
+     1.379,
+     "ein"
+    ],
+    [
+     1.379,
+     1.724,
+     "Stück."
+    ],
+    [
+     1.724,
+     2.069,
+     "Für"
+    ],
+    [
+     2.069,
+     2.414,
+     "den"
+    ],
+    [
+     2.414,
+     2.759,
+     "Weg."
+    ],
+    [
+     2.759,
+     3.103,
+     "Du"
+    ],
+    [
+     3.103,
+     3.448,
+     "bist"
+    ],
+    [
+     3.448,
+     3.793,
+     "so"
+    ],
+    [
+     3.793,
+     4.138,
+     "fucking"
+    ],
+    [
+     4.138,
+     4.483,
+     "high."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.499,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.844,
+   "text": "312 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "refrain",
+   "t": 32.454,
+   "high": 33.833,
+   "id": "p07"
+  },
+  {
+   "kind": "schild",
+   "t": 36.893,
+   "text": "GRRR",
+   "art": "geraeusch",
+   "id": "p08"
+  },
+  {
+   "kind": "schild",
+   "t": 42.71,
+   "text": "MAMA",
+   "art": "handy",
+   "id": "p09"
+  },
+  {
+   "kind": "schild",
+   "t": 58.397,
+   "text": "TATÜTATA",
+   "art": "geraeusch",
+   "id": "p11"
+  },
+  {
+   "kind": "refrain",
+   "t": 64.265,
+   "high": 65.644,
+   "id": "p12"
+  }
+ ],
+ "total": 67.789,
+ "sr": 24000,
+ "vorlaeufig": true
+}

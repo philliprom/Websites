@@ -33,6 +33,27 @@ MAMA = (0.0, 0.55)                      # in der Tür (Blick −Y)
 G_TUER = (0.0, -0.78)                   # er vor der Tür (Blick +Y: rot 180)
 G_KLINGEL = (0.55, -0.7)
 
+# Folge 8: das Nachbarhaus Nr. 13 (gleicher Grundriss wie das Elternhaus), dritter Advent, Kaffeetafel am Esstisch.
+NACHBARN = False
+TAFEL_Z = 0.78                          # Oberkante der Tischplatte
+KRANZ8 = (ESSTISCH[0] - 0.12, ESSTISCH[1], TAFEL_Z + 0.008)   # Adventskranz mitten auf der Tafel (drei Kerzen brennen)
+TORTE = (ESSTISCH[0] + 0.32, ESSTISCH[1] + 0.02)              # Kirschtorte auf der Etagere
+# Plätze: (Stuhlmitte = Wurzel der sitzend gebauten Figur, Blick rot); rot 0 schaut nach −Y
+PLATZ = {"west": ((ESSTISCH[0] - 0.95, ESSTISCH[1]), 90.0),    # Kopfende: du
+         "ost": ((ESSTISCH[0] + 0.95, ESSTISCH[1]), -90.0),    # Kopfende gegenüber: Omas Platz
+         "sw": ((ESSTISCH[0] - 0.4, ESSTISCH[1] - 0.7), 180.0),
+         "so": ((ESSTISCH[0] + 0.4, ESSTISCH[1] - 0.7), 180.0),
+         "nw": ((ESSTISCH[0] - 0.4, ESSTISCH[1] + 0.7), 0.0),
+         "no": ((ESSTISCH[0] + 0.4, ESSTISCH[1] + 0.7), 0.0)}
+TELLER = {"west": (-0.6, 0.0), "ost": (0.6, 0.0), "sw": (-0.4, -0.3), "so": (0.4, -0.3), "nw": (-0.4, 0.3),
+          "no": (0.4, 0.3)}             # Teller relativ zur Tischmitte
+KUECHE_Y = (1.75, 2.65)                 # Küchentür in der Ostwand (Öffnung y, Höhe 2,1)
+KUECHE = (RAUM[1] - 0.35, sum(KUECHE_Y) / 2)   # da steht man in der Küchentür
+FOTOWAND_X = RAUM[0] + 0.012            # Familienfotos an der Westwand (südlich vom Fenster)
+FOTOS = [(1.25, 1.86, 0.44, 0.33), (1.86, 1.93, 0.34, 0.45), (2.47, 1.84, 0.44, 0.33), (1.5, 1.36, 0.38, 0.29),
+         (2.2, 1.34, 0.44, 0.3)]        # (y, z, Breite, Höhe) je Foto foto_1..5.png
+BAUM8 = (-2.95, 5.85)                   # geschmückter Baum in der Nordwestecke (statt Regal und leerem Ständer)
+
 
 def _aussen():
     schnee = T.mat("H_schnee", "#eef3fa")
@@ -82,7 +103,13 @@ def _fassade():
     T.cylinder("e_klingelknopf", 0.022, 0.02, T.mat("L_klingel", "#ffb347"), loc=(kx, ky - 0.03, kz + 0.02), line=0.002,
                axis="Y", segs=14)
     T.box("e_namensschild", (0.08, 0.01, 0.026), T.mat("S_schild", "#f4f2ec"), loc=(kx, ky - 0.022, kz - 0.05), line=0)
-    T.box("e_hausnummer", (0.22, 0.02, 0.16), T.mat("S_nummer", "#2b2d33"), loc=(0.95, -0.02, 2.0), line=0.003)
+    if NACHBARN:   # Folge 8: blaues Emailschild „13“ neben der Tür (beim Klingeln groß im Bild)
+        T.box("e_hausnummer_rand", (0.34, 0.02, 0.255), T.mat("S_nummer_rand", "#f0f4fa"), loc=(0.99, -0.02, 1.84),
+              line=0.003)
+        T.plane("e_hausnummer", (0.31, 0.227), T.mat("S_nummer13", "#ffffff", tex=os.path.join(A, "hausnummer_13.png")),
+                loc=(0.99, -0.031, 1.84))
+    else:
+        T.box("e_hausnummer", (0.22, 0.02, 0.16), T.mat("S_nummer", "#2b2d33"), loc=(0.95, -0.02, 2.0), line=0.003)
     for k, fx in enumerate((-3.4, -1.9, 1.9, 3.4)):
         fenster(f"e_fenster_{k}", fx, 0.0, 1.55, 1.0, 1.2)
 
@@ -97,7 +124,13 @@ def _wohnzimmer():
     T.box("e_decke", (x1 - x0, y1 - y0, 0.1), T.mat("E_decke", "#f6efe2"), loc=(0, (y0 + y1) / 2, RH + 0.05), line=0)
     T.box("e_wand_n", (x1 - x0, 0.1, RH), wand, loc=(0, y1 + 0.05, RH / 2), line=0)
     T.box("e_wand_w", (0.1, y1 - y0, RH), wand, loc=(x0 - 0.05, (y0 + y1) / 2, RH / 2), line=0)
-    T.box("e_wand_o", (0.1, y1 - y0, RH), wand, loc=(x1 + 0.05, (y0 + y1) / 2, RH / 2), line=0)
+    if NACHBARN:   # Ostwand mit Küchentür
+        ka, kb = KUECHE_Y
+        T.box("e_wand_o_s", (0.1, ka - y0, RH), wand, loc=(x1 + 0.05, (y0 + ka) / 2, RH / 2), line=0)
+        T.box("e_wand_o_n", (0.1, y1 - kb, RH), wand, loc=(x1 + 0.05, (kb + y1) / 2, RH / 2), line=0)
+        T.box("e_wand_o_o", (0.1, kb - ka, RH - 2.1), wand, loc=(x1 + 0.05, (ka + kb) / 2, (RH + 2.1) / 2), line=0)
+    else:
+        T.box("e_wand_o", (0.1, y1 - y0, RH), wand, loc=(x1 + 0.05, (y0 + y1) / 2, RH / 2), line=0)
     T.box("e_fussleiste_n", (x1 - x0, 0.03, 0.08), T.mat("E_leiste", "#f6f2ea"), loc=(0, y1 - 0.015, 0.04), line=0.003)
     T.plane("e_fenster_innen", (1.3, 1.2), T.mat("L_tageslicht", "#dff0ff"), loc=(x0 + 0.004, 3.8, 1.5), rot=(90, 0, -90))
     for nm, sz, lc in (("u", (0.08, 1.4, 0.07), (x0 + 0.03, 3.8, 0.9)), ("o", (0.08, 1.4, 0.07), (x0 + 0.03, 3.8, 2.1)),
@@ -144,36 +177,145 @@ def _wohnzimmer():
         T.box(f"e_bild_{k}", (w + 0.08, 0.03, h + 0.08), T.mat("E_bilderrahmen", "#4a3422"), loc=(x, y1 - 0.02, z),
               line=0.004)
         T.box(f"e_bildflaeche_{k}", (w, 0.034, h), T.mat(f"E_bild_{k}", c), loc=(x, y1 - 0.024, z), line=0)
-    T.box("e_regal", (0.35, 1.2, 1.9), T.mat("E_regal", "#8a6040"), loc=(x0 + 0.2, 5.6, 0.95), line=0.006)
-    farben = ["#c8463e", "#3f7ac8", "#e8c04a", "#4a9a5a", "#8a5ac8", "#e07a3a"]
-    for r, z in enumerate((0.45, 0.95, 1.45)):
-        for k in range(7):
-            T.box(f"e_buch_{r}_{k}", (0.24, 0.1, 0.3 - 0.03 * (k % 3)), T.mat(f"E_buch_{farben[(r + k) % 6]}",
-                                                                              farben[(r + k) % 6]),
-                  loc=(x0 + 0.22, 5.15 + 0.13 * k, z + 0.15 - 0.015 * (k % 3)), line=0.003)
+    if not NACHBARN:
+        T.box("e_regal", (0.35, 1.2, 1.9), T.mat("E_regal", "#8a6040"), loc=(x0 + 0.2, 5.6, 0.95), line=0.006)
+        farben = ["#c8463e", "#3f7ac8", "#e8c04a", "#4a9a5a", "#8a5ac8", "#e07a3a"]
+        for r, z in enumerate((0.45, 0.95, 1.45)):
+            for k in range(7):
+                T.box(f"e_buch_{r}_{k}", (0.24, 0.1, 0.3 - 0.03 * (k % 3)), T.mat(f"E_buch_{farben[(r + k) % 6]}",
+                                                                                  farben[(r + k) % 6]),
+                      loc=(x0 + 0.22, 5.15 + 0.13 * k, z + 0.15 - 0.015 * (k % 3)), line=0.003)
     # Esstisch (leer: nur Obstschale und Zeitung), Stühle
     ex, ey = ESSTISCH
     holz = T.mat("E_esstisch", "#9a6a42")
     T.box("e_esstisch", (1.5, 0.95, 0.06), holz, loc=(ex, ey, 0.75), line=0.006, bevel=0.01)
     for k, (dx, dy) in enumerate(((-0.65, -0.4), (0.65, -0.4), (-0.65, 0.4), (0.65, 0.4))):
         T.box(f"e_esstischbein_{k}", (0.06, 0.06, 0.72), holz, loc=(ex + dx, ey + dy, 0.36), line=0.004)
-    for k, (dx, dy, rz) in enumerate(((-0.4, -0.7, 0), (0.4, -0.7, 0), (-0.4, 0.7, 180), (0.4, 0.7, 180))):
+    stuehle = ((-0.4, -0.7, 0), (0.4, -0.7, 0), (-0.4, 0.7, 180), (0.4, 0.7, 180))
+    if NACHBARN:   # Kaffeetafel für sechs: zwei Stühle an den Kopfenden
+        stuehle += ((-0.95, 0.0, -90), (0.95, 0.0, 90))
+    for k, (dx, dy, rz) in enumerate(stuehle):
         st = T.empty(f"e_stuhl_{k}", (ex + dx, ey + dy, 0))
         st.rotation_euler[2] = math.radians(rz)
         T.box(f"e_stuhlsitz_{k}", (0.44, 0.42, 0.05), holz, loc=(0, 0, 0.46), parent=st, line=0.004)
         T.box(f"e_stuhllehne_{k}", (0.44, 0.05, 0.45), holz, loc=(0, -0.19, 0.72), parent=st, line=0.004)
         for j, (a, b) in enumerate(((-0.19, -0.18), (0.19, -0.18), (-0.19, 0.18), (0.19, 0.18))):
             T.box(f"e_stuhlbein_{k}_{j}", (0.04, 0.04, 0.44), holz, loc=(a, b, 0.22), parent=st, line=0.003)
-    T.cylinder("e_obstschale", 0.17, 0.07, T.mat("E_schale", "#e8e4dc"), loc=(ex + 0.2, ey, 0.815), line=0.004, segs=20,
-               r2=0.1)
-    for k, (dx, dy, c) in enumerate(((0.15, 0.04, "#d8343f"), (0.25, -0.04, "#e8c04a"), (0.2, 0.08, "#7ac04a"))):
-        T.ellipsoid(f"e_apfel_{k}", (0.08, 0.08, 0.075), T.mat(f"E_obst_{c}", c), loc=(ex + dx, ey + dy, 0.87), line=0.003)
-    T.box("e_zeitung", (0.32, 0.42, 0.012), T.mat("E_zeitung", "#ecebe6"), loc=(ex - 0.35, ey + 0.05, 0.786), line=0.002)
-    # Die leere Ecke: kein Baum, nur der leere Ständer
-    P.baumstaender("e_staender", loc=(STAENDER[0], STAENDER[1], 0.0))
+    if NACHBARN:
+        _kaffeetafel()
+        _nachbarn_deko()
+    else:
+        T.cylinder("e_obstschale", 0.17, 0.07, T.mat("E_schale", "#e8e4dc"), loc=(ex + 0.2, ey, 0.815), line=0.004,
+                   segs=20, r2=0.1)
+        for k, (dx, dy, c) in enumerate(((0.15, 0.04, "#d8343f"), (0.25, -0.04, "#e8c04a"), (0.2, 0.08, "#7ac04a"))):
+            T.ellipsoid(f"e_apfel_{k}", (0.08, 0.08, 0.075), T.mat(f"E_obst_{c}", c), loc=(ex + dx, ey + dy, 0.87),
+                        line=0.003)
+        T.box("e_zeitung", (0.32, 0.42, 0.012), T.mat("E_zeitung", "#ecebe6"), loc=(ex - 0.35, ey + 0.05, 0.786),
+              line=0.002)
+        # Die leere Ecke: kein Baum, nur der leere Ständer
+        P.baumstaender("e_staender", loc=(STAENDER[0], STAENDER[1], 0.0))
     # Deckenlampe
     T.cylinder("e_deckenlampe", 0.3, 0.12, T.mat("L_deckenlampe", "#fff6dc"), loc=(0.5, 4.2, RH - 0.08), line=0.004,
                r2=0.22)
+
+
+def _rechts(rot):
+    """Rechte Hand eines Sitzenden mit Blick rot (rot 0 schaut nach −Y)."""
+    a = math.radians(rot)
+    return -math.cos(a), -math.sin(a)
+
+
+def _kaffeetafel():
+    """Folge 8: weiße Tischdecke mit rotem Läufer, sechs Gedecke (Teller mit Kuchenstück, Tasse rechts daneben),
+    Kirschtorte auf der Etagere, Plätzchenteller. Dein Teller (West) mit drei Stück übereinander, Omas Platz leer."""
+    ex, ey = ESSTISCH
+    z = TAFEL_Z
+    decke = T.mat("E_tischdecke", "#fbf8f2")
+    T.box("e_tischdecke", (1.64, 1.09, 0.012), decke, loc=(ex, ey, z + 0.002), line=0.003)
+    for sy in (-1, 1):
+        T.box(f"e_tischdecke_saum_{sy}", (1.64, 0.012, 0.16), decke, loc=(ex, ey + sy * 0.545, z - 0.074), line=0.003)
+    for sx in (-1, 1):
+        T.box(f"e_tischdecke_kopf_{sx}", (0.012, 1.09, 0.16), decke, loc=(ex + sx * 0.82, ey, z - 0.074), line=0.003)
+    T.box("e_laeufer", (1.66, 0.3, 0.004), T.mat("E_laeufer", "#b8262f"), loc=(ex, ey, z + 0.01), line=0.002)
+    porz = T.mat("E_porzellan", "#fbfbf7")
+    gold = T.mat("E_porzellan_rand", "#c8a046")
+    for nm, (dx, dy) in TELLER.items():
+        x, y = ex + dx, ey + dy
+        rot = PLATZ[nm][1]
+        T.cylinder(f"e_teller_{nm}", 0.1, 0.012, porz, loc=(x, y, z + 0.015), line=0.002, segs=24, r2=0.085)
+        T.torus(f"e_tellerrand_{nm}", 0.093, 0.0035, gold, loc=(x, y, z + 0.0215), axis="Z", segs=24, rsegs=4, line=0)
+        n = 3 if nm == "west" else (0 if nm == "ost" else 1)
+        for j in range(n):   # Bogen zur Tischmitte (Blickrichtung des Sitzenden), Stück mittig auf dem Teller
+            sa, ca = math.sin(math.radians(rot)), math.cos(math.radians(rot))
+            P.kuchenstueck(f"e_stueck_{nm}_{j}", loc=(x - 0.057 * sa, y + 0.057 * ca, z + 0.022 + j * 0.077),
+                           rot=(0, 0, rot - 90 + (12 if j == 1 else -8 if j == 2 else 0)))
+        rx, ry = _rechts(rot)
+        P.kaffeetasse(f"e_tasse_{nm}", loc=(x + 0.17 * rx, y + 0.17 * ry, z + 0.009), rot=rot + 90)
+        # Kuchengabel links vom Teller
+        lx, ly = -rx, -ry
+        o = T.box(f"e_gabel_{nm}", (0.012, 0.16, 0.004), T.mat("E_silber", "#c9ccd2"),
+                  loc=(x + 0.125 * lx, y + 0.125 * ly, z + 0.012), line=0.001)
+        o.rotation_euler[2] = math.radians(rot)
+    P.torte("e_torte", loc=(TORTE[0], TORTE[1], z + 0.008))
+    P.plaetzchenteller("e_plaetzchen", loc=(ex - 0.12, ey - 0.33, z + 0.008))
+
+
+def _nachbarn_deko():
+    """Folge 8: Familienfotos (Westwand), geschmückter Baum (Nordwestecke), Küche hinter der Ostwand, Plätzchen auf
+    dem Couchtisch."""
+    x0, x1, y0, y1 = RAUM
+    rahmen = T.mat("E_fotorahmen", "#3a2a1e")
+    for k, (y, z, w, h) in enumerate(FOTOS, 1):
+        T.box(f"e_fotorahmen_{k}", (0.025, w + 0.05, h + 0.05), rahmen, loc=(x0 + 0.012, y, z), line=0.003)
+        T.plane(f"e_foto_{k}", (w, h), T.mat(f"E_foto_{k}", "#ffffff", tex=os.path.join(A, f"foto_{k}.png")),
+                loc=(FOTOWAND_X + 0.014, y, z), rot=(90, 0, -90))
+    # Baum mit Kugeln, Stern und Lichtern
+    bx, by = BAUM8
+    P.baumstaender("e_baum8_staender", loc=(bx, by, 0.0))
+    P.tanne_klein("e_baum8", loc=(bx, by, 0.12), h=2.15, r=0.62)
+    farben = ("#d8232e", "#e3b341", "#d9dde4", "#2e64c8")
+    for k in range(22):
+        f = (k % 11) / 11.0
+        zk = 0.55 + f * 1.45
+        rk = 0.62 * (1.0 - (zk - 0.45) / 1.85) * 0.9 + 0.03
+        a = 2.399 * k
+        T.ellipsoid(f"e_baumkugel_{k}", (0.07, 0.07, 0.07), T.mat(f"E_kugel_{k % 4}", farben[k % 4]),
+                    loc=(bx + rk * math.cos(a), by + rk * math.sin(a), 0.12 + zk), line=0.002, segs=10, rings=6)
+    for k in range(30):
+        f = k / 30.0
+        zk = 0.5 + f * 1.55
+        rk = 0.62 * (1.0 - (zk - 0.45) / 1.85) * 0.95 + 0.02
+        a = 0.9 * k
+        T.ellipsoid(f"e_baumlicht_{k}", (0.028, 0.028, 0.034), T.mat("L_baumlicht", "#ffe28a"),
+                    loc=(bx + rk * math.cos(a), by + rk * math.sin(a), 0.12 + zk), line=0, segs=8, rings=5)
+    stern = []
+    for k in range(10):
+        r = 0.11 if k % 2 == 0 else 0.045
+        a = math.radians(90 + 36 * k)
+        stern.append((r * math.cos(a), r * math.sin(a)))
+    P._prisma("e_baumstern", stern, 0.03, T.mat("L_stern", "#ffd23a"), loc=(bx, by, 2.42))
+    # Küche hinter der Küchentür (Fliesen, Zeile mit Arbeitsplatte, Oberschränke, Kaffeemaschine)
+    ka, kb = KUECHE_Y
+    zarge = T.mat("S_zarge", "#f4f2ec")
+    T.box("e_kuechenzarge_o", (0.14, kb - ka + 0.2, 0.1), zarge, loc=(x1 + 0.04, (ka + kb) / 2, 2.15), line=0.004)
+    for yy in (ka - 0.05, kb + 0.05):
+        T.box(f"e_kuechenzarge_{yy:.2f}", (0.14, 0.1, 2.1), zarge, loc=(x1 + 0.04, yy, 1.05), line=0.004)
+    fliese = T.mat("E_kuechenwand", "#e3ece6")
+    T.box("e_kuechenboden", (2.2, 3.2, 0.06), T.mat("E_kuechenboden", "#cfc6b6"), loc=(x1 + 1.2, 2.2, -0.02), line=0)
+    T.box("e_kuechenwand_o", (0.1, 3.2, RH), fliese, loc=(x1 + 2.0, 2.2, RH / 2), line=0)
+    for yy in (0.6, 3.8):
+        T.box(f"e_kuechenwand_{yy}", (2.2, 0.1, RH), fliese, loc=(x1 + 1.0, yy, RH / 2), line=0)
+    T.box("e_kuechendecke", (2.2, 3.2, 0.1), T.mat("E_decke", "#f6efe2"), loc=(x1 + 1.0, 2.2, RH + 0.05), line=0)
+    T.box("e_kuechenzeile", (0.62, 2.6, 0.88), T.mat("E_kuechenfront", "#f2efe8"), loc=(x1 + 1.64, 2.2, 0.44),
+          line=0.006)
+    T.box("e_arbeitsplatte", (0.66, 2.64, 0.04), T.mat("E_arbeitsplatte", "#5a4a3c"), loc=(x1 + 1.63, 2.2, 0.9),
+          line=0.004)
+    T.box("e_oberschrank", (0.36, 2.6, 0.7), T.mat("E_kuechenfront", "#f2efe8"), loc=(x1 + 1.77, 2.2, 1.85), line=0.006)
+    T.box("e_kaffeemaschine", (0.22, 0.2, 0.3), T.mat("E_maschine", "#2a2a30"), loc=(x1 + 1.7, 1.9, 1.07), line=0.004)
+    T.cylinder("e_kuechenlampe", 0.18, 0.08, T.mat("L_deckenlampe", "#fff6dc"), loc=(x1 + 1.0, 2.2, RH - 0.06),
+               line=0.003)
+    tx, ty = TISCH
+    P.plaetzchenteller("e_plaetzchen_couch", loc=(tx - 0.2, ty, 0.42))
 
 
 def bauen():
@@ -183,23 +325,35 @@ def bauen():
 
 
 def beweglich():
-    """Haustür (Scharnier links innen, öffnet nach innen) mit Türkranz; Adventskranz mit zwei Flammen (flackern)."""
+    """Haustür (Scharnier links innen, öffnet nach innen) mit Türkranz; Adventskranz mit zwei Flammen (flackern).
+    Folge 8 (NACHBARN): grüne Tür, Adventskranz mit drei Flammen auf der Kaffeetafel, Dackel (Kopf und Schwanz
+    beweglich), Blaulicht vor dem Westfenster (im Schnitt per skal 0 = aus, 1 = an)."""
     out = []
     tuer = T.empty("elterntuer", (-TUER_B / 2 + 0.02, 0.06, 0.0))
-    T.box("elterntuer_blatt", (TUER_B - 0.04, 0.07, TUER_H - 0.02), T.mat("E_haustuer", "#7a2e2e"),
+    blatt, kass = ("#2f5a46", "#264a3a") if NACHBARN else ("#7a2e2e", "#692626")
+    T.box("elterntuer_blatt", (TUER_B - 0.04, 0.07, TUER_H - 0.02), T.mat("E_haustuer", blatt),
           loc=(TUER_B / 2 - 0.02, 0, TUER_H / 2), parent=tuer, line=0.008, bevel=0.01)
     for k, z in enumerate((0.55, 1.45)):
-        T.box(f"elterntuer_kassette_{k}", (0.7, 0.02, 0.62), T.mat("E_haustuer_k", "#692626"),
+        T.box(f"elterntuer_kassette_{k}", (0.7, 0.02, 0.62), T.mat("E_haustuer_k", kass),
               loc=(TUER_B / 2 - 0.02, -0.04, z), parent=tuer, line=0.004)
     T.ellipsoid("elterntuer_knauf", (0.08, 0.06, 0.08), T.mat("S_knauf", "#d9b44a"), loc=(TUER_B - 0.18, -0.07, 1.05),
                 parent=tuer, line=0.004)
     P.tuerkranz("elterntuer_kranz", loc=(TUER_B / 2 - 0.02, -0.07, 1.58), s=0.9, parent=tuer)
     out.append(tuer)
-    kranz = P.adventskranz("adventskranz", loc=KRANZ, brennend=2)
+    n = 3 if NACHBARN else 2
+    kranz = P.adventskranz("adventskranz", loc=KRANZ8 if NACHBARN else KRANZ, brennend=n)
     out.append(kranz)
-    for k in range(2):
+    for k in range(n):
         out.append(bpy_obj(f"adventskranz_flamme_{k}"))
-    out.append(P.chipstuete("chips", loc=(0.35, 5.92, 0.86), rot=(-20, 0, 90), s=0.9))
+    if NACHBARN:
+        out.append(P.dackel("dackel", loc=(ESSTISCH[0] + 1.3, ESSTISCH[1] - 0.25, 0.0), rot=90))
+        out.append(bpy_obj("dackel_kopf"))
+        out.append(bpy_obj("dackel_schwanz"))
+        bl = T.empty("blaulicht", (RAUM[0] + 0.01, 3.8, 1.5))
+        T.plane("blaulicht_flaeche", (1.3, 1.2), T.mat("L_blaulicht", "#3f7dff"), parent=bl, rot=(90, 0, -90))
+        out.append(bl)
+    else:
+        out.append(P.chipstuete("chips", loc=(0.35, 5.92, 0.86), rot=(-20, 0, 90), s=0.9))
     return out
 
 
