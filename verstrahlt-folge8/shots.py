@@ -706,3 +706,70 @@ def s13b(c):
     k = kopf("Gamer", (0.15, -1.15))
     c.pov.at(c.t0, k + V((0.35, -1.0, 0.0)), k + V((0, 0, -0.1)), 0.01, lens=26)
     c.pov.at(c.t0 + 0.05, k + V((0.3, -0.85, 0.0)), None, max(0.5, t_h - c.t0), lens=27)
+
+
+# ================================================================== Familienfotos für die Fotowand (nur mit FOTOS=1)
+# EGL_PLATFORM=surfaceless FOTOS=1 bl/bin/python render_shot.py standbild foto_1:0.5 build build/foto_1.png
+# (danach mitte zuschneiden: python3 fotos_schneiden.py); die Fotos zeigen nur die Familie aus Nummer 13, nie dich.
+SOFA_Y = EL.SOFA[1] - 0.12
+if os.environ.get("FOTOS"):
+    def _foto_licht(c):
+        raum(c, dackel=None)
+        flach(c)
+        c.pov.shake = 0.0
+
+    def _sofa(c, wer, augen="wach"):
+        out = {}
+        for nm, x in wer:
+            f = figur(c, nm, (x, SOFA_Y), 0.0, look="cam", mund="grinsen", augen=augen)
+            f.idle = 0.0
+            f.arm(c.t0, "beide", "sitzen", 0.01)
+            out[nm] = f
+        return out
+
+    @shot("foto_1", "nachbarn", lambda T: 100.0)
+    def f1(c):
+        """Familienfoto auf dem Sofa: Bernd mit den drei Kindern, Gabi und Oma stehen dahinter."""
+        _foto_licht(c)
+        _sofa(c, (("Kind1_s", 0.05), ("Bernd_s", 0.62), ("Kind2_s", 1.18), ("Kind3_s", 1.62)))
+        for nm, p in (("Gabi", (0.35, 6.42)), ("Oma", (1.35, 6.42))):
+            f = figur(c, nm, p, 0.0, look="cam", mund="grinsen", augen="wach")
+            f.idle = 0.0
+        c.pov.at(c.t0, (0.82, 3.55, 1.25), (0.82, 6.0, 1.05), 0.01, lens=30)
+
+    @shot("foto_2", "nachbarn", lambda T: 101.0)
+    def f2(c):
+        """Oma mit Dackel (hochkant)."""
+        raum(c, dackel=((0.75, 5.35), 0.0))
+        flach(c)
+        c.pov.shake = 0.0
+        f = figur(c, "Oma", (0.45, 5.55), 0.0, look="cam", mund="grinsen", augen="wach")
+        f.idle = 0.0
+        c.pov.at(c.t0, (0.6, 3.4, 1.05), (0.6, 5.5, 0.95), 0.01, lens=34)
+
+    @shot("foto_3", "nachbarn", lambda T: 102.0)
+    def f3(c):
+        """Gabi und Bernd (sie steht neben ihm, er sitzt)."""
+        _foto_licht(c)
+        _sofa(c, (("Bernd_s", 0.95),))
+        f = figur(c, "Gabi", (0.42, 6.38), 0.0, look="cam", mund="grinsen", augen="wach")
+        f.idle = 0.0
+        c.pov.at(c.t0, (0.75, 4.25, 1.35), (0.75, 6.1, 1.3), 0.01, lens=32)
+
+    @shot("foto_4", "nachbarn", lambda T: 103.0)
+    def f4(c):
+        """Die drei Kinder auf dem Sofa."""
+        _foto_licht(c)
+        _sofa(c, (("Kind1_s", 0.3), ("Kind2_s", 0.82), ("Kind3_s", 1.34)))
+        c.pov.at(c.t0, (0.82, 4.4, 0.98), (0.82, 6.0, 0.92), 0.01, lens=30)
+
+    @shot("foto_5", "nachbarn", lambda T: 104.0)
+    def f5(c):
+        """Alle vor der Haustür mit der 13 (Winter)."""
+        raum(c, dackel=((0.75, -0.75), 0.0))
+        flach(c)
+        c.pov.shake = 0.0
+        for nm, p in (("Gabi", (-0.55, -0.5)), ("Oma", (0.4, -0.55))):
+            f = figur(c, nm, p, 0.0, look="cam", mund="grinsen", augen="wach")
+            f.idle = 0.0
+        c.pov.at(c.t0, (0.15, -4.2, 1.4), (0.15, -0.3, 1.35), 0.01, lens=34)

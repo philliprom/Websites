@@ -130,6 +130,11 @@ def messen():
         json.dump(rows, open(p_json, "w"), indent=1, ensure_ascii=False)
 
 
+# Von Hand festgelegte Aufnahmen: Die Wahl nimmt sonst die schnellste. Bei k02 braucht es die Pause nach „Schatz…“,
+# sonst hört man „Schatzoma“ und die Pointe geht unter.
+FEST = {"k02": "k02_mama_f4_2"}
+
+
 def wahl():
     import asr
     rows = json.load(open(os.path.join(TAKES, "mess.json")))
@@ -154,6 +159,9 @@ def wahl():
             fremd = 1 if klon_tag and klon_tag not in k else 0
             return (0 if ok else 1, fremd, r["wer"], -r["pde"] if r["pde"] < min_de else 0.0, -r["tempo_kurz"])
         k, r = sorted(cand, key=note)[0]
+        if l["id"] in FEST and FEST[l["id"]] in dict(cand):     # von Hand festgelegt (z. B. hörbare Pause)
+            k = FEST[l["id"]]
+            r = dict(cand)[k]
         shutil.copy(os.path.join(TAKES, f"{k}.wav"), os.path.join(CACHE, f'{l["id"]}.wav'))
         out[l["id"]] = dict(take=k, **{x: r[x] for x in ("wer", "pde", "tempo_kurz", "pause")})
         warn = "" if r["wer"] == 0 and r["pde"] >= min_de else "  <-- PRÜFEN"
