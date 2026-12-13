@@ -1,0 +1,156 @@
+{
+ "o01": {
+  "take": "o01_oma_3",
+  "wer": 0.0,
+  "pde": 0.935,
+  "tempo_kurz": 2.27,
+  "pause": 0.0
+ },
+ "p01": {
+  "take": "p01_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.984,
+  "tempo_kurz": 3.83,
+  "pause": 0.8
+ },
+ "p02": {
+  "take": "p02_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.98,
+  "tempo_kurz": 3.05,
+  "pause": 0.46
+ },
+ "p03": {
+  "take": "p03_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.957,
+  "tempo_kurz": 2.87,
+  "pause": 0.0
+ },
+ "p04": {
+  "take": "p04_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.963,
+  "tempo_kurz": 3.67,
+  "pause": 0.0
+ },
+ "p05": {
+  "take": "p05_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.985,
+  "tempo_kurz": 2.1,
+  "pause": 0.36
+ },
+ "b01": {
+  "take": "b01_papa_2",
+  "wer": 0.0,
+  "pde": 0.992,
+  "tempo_kurz": 2.37,
+  "pause": 0.6
+ },
+ "p06": {
+  "take": "p06_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.919,
+  "tempo_kurz": 2.12,
+  "pause": 0.34
+ },
+ "g01": {
+  "take": "g01_mama_f4_4",
+  "wer": 0.0,
+  "pde": 0.985,
+  "tempo_kurz": 3.47,
+  "pause": 0.34
+ },
+ "p07": {
+  "take": "p07_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.968,
+  "tempo_kurz": 2.56,
+  "pause": 0.48
+ },
+ "l01": {
+  "take": "l01_lina_1",
+  "wer": 0.0,
+  "pde": 0.907,
+  "tempo_kurz": 3.17,
+  "pause": 0.0
+ },
+ "p08": {
+  "take": "p08_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.99,
+  "tempo_kurz": 3.14,
+  "pause": 0.36
+ },
+ "n01": {
+  "take": "n01_noah_2",
+  "wer": 0.0,
+  "pde": 0.975,
+  "tempo_kurz": 2.89,
+  "pause": 0.24
+ },
+ "p09": {
+  "take": "p09_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.968,
+  "tempo_kurz": 2.43,
+  "pause": 0.58
+ },
+ "p10": {
+  "take": "p10_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.93,
+  "tempo_kurz": 2.88,
+  "pause": 0.0
+ },
+ "p11": {
+  "take": "p11_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.989,
+  "tempo_kurz": 2.93,
+  "pause": 0.14
+ },
+ "p12": {
+  "take": "p12_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.996,
+  "tempo_kurz": 3.54,
+  "pause": 0.0
+ },
+ "b02": {
+  "take": "b02_papa_3",
+  "wer": 0.0,
+  "pde": 0.997,
+  "tempo_kurz": 3.09,
+  "pause": 0.0
+ },
+ "p13": {
+  "take": "p13_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.985,
+  "tempo_kurz": 3.89,
+  "pause": 0.6
+ },
+ "p13b": {
+  "take": "p13b_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.995,
+  "tempo_kurz": 2.7,
+  "pause": 0.0
+ },
+ "p14": {
+  "take": "p14_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.994,
+  "tempo_kurz": 3.19,
+  "pause": 0.4
+ },
+ "p15": {
+  "take": "p15_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.988,
+  "tempo_kurz": 2.33,
+  "pause": 0.22
+ }
+}

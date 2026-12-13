@@ -1,0 +1,1284 @@
+{
+ "lines": [
+  {
+   "id": "o01",
+   "who": "oma",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 1.066,
+   "dur": 0.946,
+   "sub": "Meine Plätzchen!",
+   "gelb": [
+    "Plätzchen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Meine"
+    ],
+    [
+     0.34,
+     0.86,
+     "Plätzchen!"
+    ]
+   ]
+  },
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 1.316,
+   "end": 3.912,
+   "dur": 2.596,
+   "sub": "Alle weg. Und einer von diesen vier hat sie gegessen.",
+   "gelb": [
+    "weg",
+    "vier",
+    "gegessen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Alle"
+    ],
+    [
+     0.28,
+     0.56,
+     "weg."
+    ],
+    [
+     0.88,
+     1.06,
+     "Und"
+    ],
+    [
+     1.06,
+     1.22,
+     "einer"
+    ],
+    [
+     1.22,
+     1.44,
+     "von"
+    ],
+    [
+     1.44,
+     1.64,
+     "diesen"
+    ],
+    [
+     1.64,
+     1.84,
+     "vier"
+    ],
+    [
+     1.84,
+     2.04,
+     "hat"
+    ],
+    [
+     2.04,
+     2.22,
+     "sie"
+    ],
+    [
+     2.22,
+     2.56,
+     "gegessen."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.112,
+   "end": 6.739,
+   "dur": 2.628,
+   "sub": "Pass genau auf. Die Lösung ist im Bild versteckt.",
+   "gelb": [
+    "genau",
+    "Lösung",
+    "versteckt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Pass"
+    ],
+    [
+     0.3,
+     0.62,
+     "genau"
+    ],
+    [
+     0.62,
+     0.9,
+     "auf."
+    ],
+    [
+     1.1,
+     1.22,
+     "Die"
+    ],
+    [
+     1.22,
+     1.5,
+     "Lösung"
+    ],
+    [
+     1.5,
+     1.76,
+     "ist"
+    ],
+    [
+     1.76,
+     1.92,
+     "im"
+    ],
+    [
+     1.92,
+     2.1,
+     "Bild"
+    ],
+    [
+     2.1,
+     2.6,
+     "versteckt."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 7.089,
+   "end": 8.692,
+   "dur": 1.603,
+   "sub": "Draußen schneit es seit Stunden.",
+   "gelb": [
+    "schneit",
+    "Stunden"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.54,
+     "Draußen"
+    ],
+    [
+     0.54,
+     0.88,
+     "schneit"
+    ],
+    [
+     0.88,
+     1.0,
+     "es"
+    ],
+    [
+     1.0,
+     1.2,
+     "seit"
+    ],
+    [
+     1.2,
+     1.5,
+     "Stunden."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 8.892,
+   "end": 11.082,
+   "dur": 2.19,
+   "sub": "Vor zehn Minuten war die Dose noch voll.",
+   "gelb": [
+    "zehn",
+    "voll"
+   ],
+   "schilder": [
+    [
+     0,
+     "10 MINUTEN VORHER",
+     "zeit"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.32,
+     "Vor"
+    ],
+    [
+     0.32,
+     0.62,
+     "zehn"
+    ],
+    [
+     0.62,
+     1.02,
+     "Minuten"
+    ],
+    [
+     1.02,
+     1.22,
+     "war"
+    ],
+    [
+     1.22,
+     1.4,
+     "die"
+    ],
+    [
+     1.4,
+     1.62,
+     "Dose"
+    ],
+    [
+     1.62,
+     1.88,
+     "noch"
+    ],
+    [
+     1.88,
+     2.1,
+     "voll."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 11.432,
+   "end": 14.109,
+   "dur": 2.677,
+   "sub": "Verdächtiger Nummer eins: Bernd, Omas Schwiegersohn.",
+   "gelb": [
+    "eins",
+    "Bernd"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.62,
+     "Verdächtiger"
+    ],
+    [
+     0.62,
+     0.78,
+     "Nummer"
+    ],
+    [
+     0.78,
+     1.16,
+     "eins:"
+    ],
+    [
+     1.44,
+     1.72,
+     "Bernd,"
+    ],
+    [
+     1.9,
+     2.04,
+     "Omas"
+    ],
+    [
+     2.04,
+     2.64,
+     "Schwiegersohn."
+    ]
+   ]
+  },
+  {
+   "id": "b01",
+   "who": "bernd",
+   "kind": "zeile",
+   "start": 14.259,
+   "end": 17.118,
+   "dur": 2.859,
+   "sub": "Ich war die ganze Zeit draußen. Lichterkette aufhängen.",
+   "gelb": [
+    "draußen",
+    "Lichterkette"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Ich"
+    ],
+    [
+     0.16,
+     0.34,
+     "war"
+    ],
+    [
+     0.34,
+     0.5,
+     "die"
+    ],
+    [
+     0.5,
+     0.72,
+     "ganze"
+    ],
+    [
+     0.72,
+     0.98,
+     "Zeit"
+    ],
+    [
+     0.98,
+     1.58,
+     "draußen."
+    ],
+    [
+     2.0,
+     2.44,
+     "Lichterkette"
+    ],
+    [
+     2.44,
+     2.82,
+     "aufhängen."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 17.418,
+   "end": 19.505,
+   "dur": 2.087,
+   "sub": "Nummer zwei: Gabi, ihre Tochter.",
+   "gelb": [
+    "zwei",
+    "Gabi"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Nummer"
+    ],
+    [
+     0.3,
+     0.76,
+     "zwei:"
+    ],
+    [
+     1.02,
+     1.38,
+     "Gabi,"
+    ],
+    [
+     1.54,
+     1.6,
+     "ihre"
+    ],
+    [
+     1.6,
+     1.98,
+     "Tochter."
+    ]
+   ]
+  },
+  {
+   "id": "g01",
+   "who": "gabi",
+   "kind": "zeile",
+   "start": 19.655,
+   "end": 22.091,
+   "dur": 2.436,
+   "sub": "Ich hab in der Küche telefoniert. Mit Tante Inge.",
+   "gelb": [
+    "Küche",
+    "telefoniert"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.14,
+     "Ich"
+    ],
+    [
+     0.14,
+     0.28,
+     "hab"
+    ],
+    [
+     0.28,
+     0.38,
+     "in"
+    ],
+    [
+     0.38,
+     0.52,
+     "der"
+    ],
+    [
+     0.52,
+     0.8,
+     "Küche"
+    ],
+    [
+     0.8,
+     1.46,
+     "telefoniert."
+    ],
+    [
+     1.78,
+     1.88,
+     "Mit"
+    ],
+    [
+     1.88,
+     2.16,
+     "Tante"
+    ],
+    [
+     2.16,
+     2.4,
+     "Inge."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 22.391,
+   "end": 25.516,
+   "dur": 3.126,
+   "sub": "Nummer drei: Lena, acht Jahre. Schokolade im Gesicht.",
+   "gelb": [
+    "drei",
+    "Lena",
+    "Schokolade"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Nummer"
+    ],
+    [
+     0.28,
+     0.68,
+     "drei:"
+    ],
+    [
+     0.96,
+     1.18,
+     "Lena,"
+    ],
+    [
+     1.48,
+     1.56,
+     "acht"
+    ],
+    [
+     1.56,
+     1.9,
+     "Jahre."
+    ],
+    [
+     2.16,
+     2.66,
+     "Schokolade"
+    ],
+    [
+     2.66,
+     2.86,
+     "im"
+    ],
+    [
+     2.86,
+     3.1,
+     "Gesicht."
+    ]
+   ]
+  },
+  {
+   "id": "l01",
+   "who": "lena",
+   "kind": "zeile",
+   "start": 25.636,
+   "end": 26.922,
+   "dur": 1.286,
+   "sub": "Ich hab nur gemalt!",
+   "gelb": [
+    "gemalt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Ich"
+    ],
+    [
+     0.18,
+     0.38,
+     "hab"
+    ],
+    [
+     0.38,
+     0.66,
+     "nur"
+    ],
+    [
+     0.66,
+     1.2,
+     "gemalt!"
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 27.222,
+   "end": 29.227,
+   "dur": 2.004,
+   "sub": "Und Nummer vier: der Nachbar von oben.",
+   "gelb": [
+    "vier",
+    "Nachbar"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Und"
+    ],
+    [
+     0.24,
+     0.44,
+     "Nummer"
+    ],
+    [
+     0.44,
+     0.78,
+     "vier:"
+    ],
+    [
+     1.04,
+     1.08,
+     "der"
+    ],
+    [
+     1.08,
+     1.44,
+     "Nachbar"
+    ],
+    [
+     1.44,
+     1.66,
+     "von"
+    ],
+    [
+     1.66,
+     1.9,
+     "oben."
+    ]
+   ]
+  },
+  {
+   "id": "n01",
+   "who": "nachbar",
+   "kind": "zeile",
+   "start": 29.377,
+   "end": 31.035,
+   "dur": 1.659,
+   "sub": "Ich hab geschlafen. Ganz tief.",
+   "gelb": [
+    "geschlafen",
+    "tief"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.14,
+     "Ich"
+    ],
+    [
+     0.14,
+     0.32,
+     "hab"
+    ],
+    [
+     0.32,
+     0.98,
+     "geschlafen."
+    ],
+    [
+     1.22,
+     1.42,
+     "Ganz"
+    ],
+    [
+     1.42,
+     1.62,
+     "tief."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 31.485,
+   "end": 37.489,
+   "dur": 6.003,
+   "sub": "Na? Wer war's? Schreib's in die Kommentare. Drei. Zwei. Eins.",
+   "gelb": [
+    "Wer",
+    "Kommentare",
+    "Drei",
+    "Zwei",
+    "Eins"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Na?"
+    ],
+    [
+     0.58,
+     0.7,
+     "Wer"
+    ],
+    [
+     0.7,
+     1.35,
+     "war's?"
+    ],
+    [
+     1.59,
+     1.95,
+     "Schreib's"
+    ],
+    [
+     1.95,
+     2.05,
+     "in"
+    ],
+    [
+     2.05,
+     2.29,
+     "die"
+    ],
+    [
+     2.29,
+     2.77,
+     "Kommentare."
+    ],
+    [
+     3.49,
+     4.4,
+     "Drei."
+    ],
+    [
+     4.5,
+     4.88,
+     "Zwei."
+    ],
+    [
+     5.69,
+     5.89,
+     "Eins."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 37.939,
+   "end": 38.845,
+   "dur": 0.906,
+   "sub": "Es war Bernd.",
+   "gelb": [
+    "Bernd"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Es"
+    ],
+    [
+     0.24,
+     0.48,
+     "war"
+    ],
+    [
+     0.48,
+     0.88,
+     "Bernd."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 39.595,
+   "end": 42.953,
+   "dur": 3.359,
+   "sub": "Die ganze Zeit im Schnee? Auf seiner Mütze liegt keine einzige Flocke.",
+   "gelb": [
+    "Schnee",
+    "keine",
+    "Flocke"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Die"
+    ],
+    [
+     0.24,
+     0.48,
+     "ganze"
+    ],
+    [
+     0.48,
+     0.7,
+     "Zeit"
+    ],
+    [
+     0.7,
+     0.88,
+     "im"
+    ],
+    [
+     0.88,
+     1.3,
+     "Schnee?"
+    ],
+    [
+     1.32,
+     1.46,
+     "Auf"
+    ],
+    [
+     1.46,
+     1.68,
+     "seiner"
+    ],
+    [
+     1.68,
+     2.0,
+     "Mütze"
+    ],
+    [
+     2.0,
+     2.22,
+     "liegt"
+    ],
+    [
+     2.22,
+     2.6,
+     "keine"
+    ],
+    [
+     2.6,
+     3.02,
+     "einzige"
+    ],
+    [
+     3.02,
+     3.32,
+     "Flocke."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 43.153,
+   "end": 44.899,
+   "dur": 1.745,
+   "sub": "Und die Lichterkette liegt noch im Karton.",
+   "gelb": [
+    "Lichterkette",
+    "Karton"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Und"
+    ],
+    [
+     0.22,
+     0.38,
+     "die"
+    ],
+    [
+     0.38,
+     0.86,
+     "Lichterkette"
+    ],
+    [
+     0.86,
+     1.04,
+     "liegt"
+    ],
+    [
+     1.04,
+     1.22,
+     "noch"
+    ],
+    [
+     1.22,
+     1.38,
+     "im"
+    ],
+    [
+     1.38,
+     1.72,
+     "Karton."
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "who": "bernd",
+   "kind": "zeile",
+   "start": 45.249,
+   "end": 46.494,
+   "dur": 1.245,
+   "sub": "Die waren halt so lecker.",
+   "gelb": [
+    "lecker"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Die"
+    ],
+    [
+     0.18,
+     0.42,
+     "waren"
+    ],
+    [
+     0.42,
+     0.68,
+     "halt"
+    ],
+    [
+     0.68,
+     0.92,
+     "so"
+    ],
+    [
+     0.92,
+     1.22,
+     "lecker."
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 46.944,
+   "end": 50.785,
+   "dur": 3.842,
+   "sub": "Und Lena? Die Schokolade ist vom Nikolaus. Das Papier hat sie noch in der Hand.",
+   "gelb": [
+    "Nikolaus",
+    "Papier",
+    "Hand"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Und"
+    ],
+    [
+     0.3,
+     0.56,
+     "Lena?"
+    ],
+    [
+     0.82,
+     0.88,
+     "Die"
+    ],
+    [
+     0.88,
+     1.36,
+     "Schokolade"
+    ],
+    [
+     1.36,
+     1.5,
+     "ist"
+    ],
+    [
+     1.5,
+     1.7,
+     "vom"
+    ],
+    [
+     1.7,
+     2.24,
+     "Nikolaus."
+    ],
+    [
+     2.44,
+     2.56,
+     "Das"
+    ],
+    [
+     2.56,
+     2.9,
+     "Papier"
+    ],
+    [
+     2.9,
+     3.04,
+     "hat"
+    ],
+    [
+     3.04,
+     3.2,
+     "sie"
+    ],
+    [
+     3.2,
+     3.34,
+     "noch"
+    ],
+    [
+     3.34,
+     3.48,
+     "in"
+    ],
+    [
+     3.48,
+     3.6,
+     "der"
+    ],
+    [
+     3.6,
+     3.76,
+     "Hand."
+    ]
+   ]
+  },
+  {
+   "id": "p13b",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 51.185,
+   "end": 53.703,
+   "dur": 2.517,
+   "sub": "Und Gabi? Telefoniert immer noch mit Tante Inge.",
+   "gelb": [
+    "Gabi",
+    "immer",
+    "noch",
+    "Inge"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.32,
+     "Und"
+    ],
+    [
+     0.32,
+     0.78,
+     "Gabi?"
+    ],
+    [
+     0.78,
+     1.38,
+     "Telefoniert"
+    ],
+    [
+     1.38,
+     1.62,
+     "immer"
+    ],
+    [
+     1.62,
+     1.78,
+     "noch"
+    ],
+    [
+     1.78,
+     1.98,
+     "mit"
+    ],
+    [
+     1.98,
+     2.22,
+     "Tante"
+    ],
+    [
+     2.22,
+     2.48,
+     "Inge."
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 54.103,
+   "end": 57.792,
+   "dur": 3.69,
+   "sub": "Und der Nachbar? Hat auch gelogen. Der hat seit drei Tagen nicht geschlafen.",
+   "gelb": [
+    "gelogen",
+    "drei",
+    "Tagen",
+    "geschlafen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Und"
+    ],
+    [
+     0.22,
+     0.4,
+     "der"
+    ],
+    [
+     0.4,
+     0.88,
+     "Nachbar?"
+    ],
+    [
+     0.88,
+     1.12,
+     "Hat"
+    ],
+    [
+     1.12,
+     1.38,
+     "auch"
+    ],
+    [
+     1.38,
+     1.8,
+     "gelogen."
+    ],
+    [
+     1.98,
+     2.04,
+     "Der"
+    ],
+    [
+     2.04,
+     2.2,
+     "hat"
+    ],
+    [
+     2.2,
+     2.4,
+     "seit"
+    ],
+    [
+     2.4,
+     2.68,
+     "drei"
+    ],
+    [
+     2.68,
+     2.9,
+     "Tagen"
+    ],
+    [
+     2.9,
+     3.16,
+     "nicht"
+    ],
+    [
+     3.16,
+     3.66,
+     "geschlafen."
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 58.292,
+   "end": 60.983,
+   "dur": 2.691,
+   "sub": "Und das allerletzte Plätzchen? Das hat der Dackel.",
+   "gelb": [
+    "allerletzte",
+    "Plätzchen",
+    "Dackel"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Und"
+    ],
+    [
+     0.34,
+     0.6,
+     "das"
+    ],
+    [
+     0.6,
+     1.12,
+     "allerletzte"
+    ],
+    [
+     1.12,
+     1.64,
+     "Plätzchen?"
+    ],
+    [
+     1.74,
+     1.96,
+     "Das"
+    ],
+    [
+     1.96,
+     2.1,
+     "hat"
+    ],
+    [
+     2.1,
+     2.36,
+     "der"
+    ],
+    [
+     2.36,
+     2.66,
+     "Dackel."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "schild",
+   "t": 8.892,
+   "text": "10 MINUTEN VORHER",
+   "art": "zeit",
+   "id": "p04"
+  }
+ ],
+ "total": 62.983,
+ "sr": 24000,
+ "vorlaeufig": false
+}
