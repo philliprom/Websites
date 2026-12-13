@@ -56,11 +56,11 @@ G_TUER = (0.0, -0.78)                    # vor der Haustür (Blick +Y: rot 180)
 G_KL = (0.62, -0.62)                     # an der Klingel (rechte Hand)
 G_WEG = (0.55, -2.6)                     # auf dem Gartenweg
 GABI_TUER = (0.0, 0.55)                  # in der Tür (Blick −Y)
-G_HUG, GABI_HUG = (0.0, 0.2), (0.0, 0.6)  # Umarmung in der Tür
+G_HUG, GABI_HUG = (-0.06, 0.2), (0.16, 0.58)  # Umarmung in der Tür (Köpfe versetzt: ihr Gesicht neben deinem)
 KUECHE = EL.KUECHE                       # in der Küchentür (Ostwand)
 OMA_STOP = (2.3, 2.3)                    # da bleibt Oma mit der Kanne stehen
 DACKEL_RUHE = ((EX + 1.25, EY - 0.42), 120.0)
-_DK = (G_SITZ[0] + 0.2, G_SITZ[1] - 0.75)
+_DK = (G_SITZ[0] - 0.05, G_SITZ[1] - 0.68)    # rechts neben deinem Stuhl (nicht unter der Tischdecke)
 DACKEL_KNURR = (_DK, math.degrees(math.atan2(G_SITZ[0] + 0.1 - _DK[0], -(G_SITZ[1] - _DK[1]))))   # schaut zu dir hoch
 
 
@@ -149,7 +149,8 @@ def raum(c, tuer=0.0, blau=None, dackel=DACKEL_RUHE, knurr=None):
         if knurr is None:
             c.wackel("dackel_schwanz", 2, c.t0, c.t1 + 0.3, 30.0, 5.0)
         else:   # knurren: Kopf runter, zittert
-            c.dreh("dackel_kopf", 0, [(c.t0, 0.0), (knurr, 0.0), (knurr + 0.15, -14.0)])
+            # negativ = Schnauze hoch: er schaut zu dir hoch, beim Knurren senkt er den Kopf etwas (drohend)
+            c.dreh("dackel_kopf", 0, [(c.t0, -34.0), (knurr, -34.0), (knurr + 0.15, -22.0)])
             c.wackel("dackel_kopf", 2, knurr, c.t1 + 0.3, 3.0, 13.0)
 
 
@@ -279,15 +280,18 @@ def s01c(c):
 def s02a(c):
     """„Mama hat geschrieben: 15 Uhr, Hausnummer 31.“ – draußen im Schnee, über die Schulter aufs Handy."""
     raum(c, dackel=None)
-    g = gamer(c, G_WEG, 180.0, look=None, schwank=0.4)
+    g = gamer(c, G_WEG, 180.0, look=None, schwank=0.4, lichter=False)   # Lichterkette hinge sonst groß im Bild
     g.eyes(c.t0, "halb", 0.01)
     g.arm(c.t0, "r", "handy_schauen", 0.01)
-    c.halte("Gamer", "r", "handy", bild="handy_sms.png", loc=(0.0, -0.05, -0.08), rot=(-75, 0, 180))
+    # Display zur Kamera über der Schulter (aus der gemessenen Handlage berechnet; die Standardhaltung zeigt nach unten)
+    c.halte("Gamer", "r", "handy", bild="handy_sms.png", loc=(0.0, -0.05, -0.08), rot=(-161.6, 3.4, 152.1))
     k = kopf("Gamer", G_WEG)
     g.look(c.t0, k + V((0.12, 0.38, -0.5)), 0.01)
     flach(c)
-    c.pov.at(c.t0, k + V((0.3, -0.22, 0.12)), k + V((0.1, 0.36, -0.52)), 0.01, lens=30)
-    c.pov.at(c.t0 + 0.05, k + V((0.26, -0.15, 0.1)), None, max(0.8, c.t1 - c.t0), lens=34)
+    hy = V((G_WEG[0] + 0.05, G_WEG[1] + 0.28, 1.29))      # Handy (gemessen: 0.6, -2.32, 1.30)
+    # seitlich über die rechte Schulter (vor dem Gesicht ist kein Platz: großer Kopf)
+    c.pov.at(c.t0, k + V((0.253, 0.132, -0.125)), hy + V((0, 0.01, -0.01)), 0.01, lens=34)
+    c.pov.at(c.t0 + 0.05, k + V((0.24, 0.14, -0.135)), None, max(0.8, c.t1 - c.t0), lens=41)
 
 
 @shot("02b_klingel", "nachbarn", lambda T: T.W("p02", 7))
@@ -355,8 +359,9 @@ def s04a(c):
         g.bend(t_a + 0.4 + 0.3 * k, (8.0, 4.0 if k % 2 == 0 else -4.0), 0.15)
     c.pov.shake = 0.3
     k = kopf("Gabi", GABI_HUG)
-    c.pov.at(c.t0, k + V((0.42, -1.05, 0.02)), k + V((0.0, 0.0, -0.12)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, k + V((0.36, -0.9, 0.02)), None, max(0.8, c.t1 - c.t0))
+    # weit genug seitlich, damit ihr Gesicht neben deinem Kopf zu sehen ist
+    c.pov.at(c.t0, k + V((0.3, -1.18, 0.07)), k + V((0.02, 0.0, -0.12)), 0.01, lens=30)
+    c.pov.at(c.t0 + 0.05, k + V((0.27, -1.06, 0.06)), None, max(0.8, c.t1 - c.t0))
 
 
 @shot("05a_kleinen", "nachbarn", lambda T: T.S("p05"))
@@ -367,9 +372,14 @@ def s05a(c):
     fs = tafel(c, look="cam")
     fs["Bernd_s"].look(c.t0, "cam", 0.01)
     c.pov.shake = 0.35
-    k = kopf("Gamer_s")
-    c.pov.at(c.t0, k + V((0.12, 0.0, 0.08)), V((EX + 0.35, EY, 0.92)), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, k + V((0.2, 0.0, 0.06)), V((EX + 0.3, EY, 0.92)), max(0.8, c.t1 - c.t0), lens=22)
+    # Schwenk aus deiner Sicht: erst die zwei Kinder links (Nordseite), bei „Echt gewachsen“ rüber zum Kind rechts
+    nord = V(((PL["nw"][0][0] + PL["no"][0][0]) / 2, PL["nw"][0][1], 0.95))
+    sued = V((PL["sw"][0][0] + 0.15, PL["sw"][0][1], 0.95))
+    auge = V((G_SITZ[0] + 0.15, G_SITZ[1], 1.36))
+    t_s = c.W("p05", 4)
+    c.pov.at(c.t0, auge, nord, 0.01, lens=18)
+    c.pov.at(c.t0 + 0.05, auge + V((0.04, 0.0, 0.0)), nord + V((0.1, -0.1, 0)), max(0.3, t_s - c.t0 - 0.1), lens=18)
+    c.pov.at(t_s - 0.05, auge + V((0.06, 0.0, 0.0)), sued, 0.7, lens=18)
 
 
 @shot("05b_gesichter", "nachbarn", lambda T: T.W("p05", 6))
@@ -426,9 +436,12 @@ def s06b(c):
     for k in range(5):
         g.bend(t_l + 0.25 * k, (-12.0 if k % 2 == 0 else -4.0, 0.0), 0.12)
     c.pov.shake = 0.3
-    m = (kopf("Gamer_s") + kopf("Bernd_s")) * 0.5
-    c.pov.at(c.t0, m + V((0.25, -1.45, 0.1)), m + V((-0.05, 0, -0.06)), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, m + V((0.22, -1.3, 0.1)), None, max(0.8, c.t1 - c.t0))
+    # Kamera über der Tafel: erst du (lachend), bei „Er nicht.“ Reißschwenk auf Bernds versteinerte Miene
+    kam = V((EX + 0.02, EY - 0.12, 1.14))
+    t_e = c.W("p06", 13)
+    c.pov.at(c.t0, kam, kopf("Gamer_s") + V((0, 0, -0.05)), 0.01, lens=26)
+    c.pov.at(c.t0 + 0.05, kam + V((-0.06, 0.0, 0.0)), None, max(0.3, t_e - c.t0 - 0.2), lens=28)
+    c.pov.at(t_e - 0.16, None, kopf("Bernd_s") + V((0, 0, -0.06)), 0.3, lens=30)
 
 
 @shot("07a_fotos", "nachbarn", lambda T: T.S("p07"))
@@ -482,8 +495,8 @@ def s08a(c):
     c.pov.shake = 0.35
     (dx, dy), _r = DACKEL_KNURR
     k = kopf("Gamer_s")
-    c.pov.at(c.t0, k + V((0.18, -0.12, -0.05)), V((dx, dy, 0.28)), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, k + V((0.2, -0.16, -0.12)), V((dx, dy, 0.3)), max(0.8, c.t1 - c.t0), lens=30)
+    c.pov.at(c.t0, k + V((0.1, -0.1, 0.0)), V((dx, dy + 0.16, 0.26)), 0.01, lens=30)
+    c.pov.at(c.t0 + 0.05, k + V((0.1, -0.16, -0.08)), V((dx, dy + 0.2, 0.28)), max(0.8, c.t1 - c.t0), lens=34)
 
 
 @shot("09a_gabi_telefon", "nachbarn", lambda T: T.S("p09"))
@@ -527,13 +540,14 @@ def s09c(c):
     """„Dann klingelt dein Handy: Mama.“ – dein Handy neben dem Teller vibriert: Mama ruft an …"""
     raum(c)
     tafel(c)
-    gamer_sitz(c, look=V((G_SITZ[0] + 0.42, G_SITZ[1] - 0.22, TZ)))
+    # rechte Hand isst Kuchen (lag sonst genau auf dem Handy)
+    gamer_sitz(c, look=V((G_SITZ[0] + 0.42, G_SITZ[1] - 0.22, TZ)), kuchen=True)
     p = V((G_SITZ[0] + 0.42, G_SITZ[1] - 0.22, TZ + 0.008))
     c.halte("Gamer_s", "welt", "handy", bild="handy_anruf.png", loc=tuple(p), rot=(-90, 0, 90))
     c.wackel("handhandy_Gamer_s_welt", 2, c.W("p09", 13) - 0.05, c.t1 + 0.3, 4.0, 17.0)
     flach(c)
-    c.pov.at(c.t0, p + V((0.3, -0.06, 0.38)), p, 0.01, lens=30)
-    c.pov.at(c.t0 + 0.05, p + V((0.24, -0.05, 0.3)), None, max(0.8, c.t1 - c.t0))
+    c.pov.at(c.t0, p + V((0.2, -0.05, 0.42)), p + V((0.01, 0, 0)), 0.01, lens=30)
+    c.pov.at(c.t0 + 0.05, p + V((0.16, -0.04, 0.35)), None, max(0.8, c.t1 - c.t0))
 
 
 # ================================================================== Mama ruft an
@@ -735,17 +749,17 @@ if os.environ.get("FOTOS"):
         for nm, p in (("Gabi", (0.35, 6.42)), ("Oma", (1.35, 6.42))):
             f = figur(c, nm, p, 0.0, look="cam", mund="grinsen", augen="wach")
             f.idle = 0.0
-        c.pov.at(c.t0, (0.82, 3.55, 1.25), (0.82, 6.0, 1.05), 0.01, lens=30)
+        c.pov.at(c.t0, (0.82, 3.55, 1.25), (0.82, 6.0, 1.05), 0.01, lens=21)
 
     @shot("foto_2", "nachbarn", lambda T: 101.0)
     def f2(c):
         """Oma mit Dackel (hochkant)."""
-        raum(c, dackel=((0.75, 5.35), 0.0))
+        raum(c, dackel=((-0.95, 5.45), -25.0))      # neben dem Sofa, ohne Couchtisch davor
         flach(c)
         c.pov.shake = 0.0
-        f = figur(c, "Oma", (0.45, 5.55), 0.0, look="cam", mund="grinsen", augen="wach")
+        f = figur(c, "Oma", (-1.3, 5.7), 0.0, look="cam", mund="grinsen", augen="wach")
         f.idle = 0.0
-        c.pov.at(c.t0, (0.6, 3.4, 1.05), (0.6, 5.5, 0.95), 0.01, lens=34)
+        c.pov.at(c.t0, (-1.15, 3.5, 1.0), (-1.15, 5.6, 0.92), 0.01, lens=25)
 
     @shot("foto_3", "nachbarn", lambda T: 102.0)
     def f3(c):
@@ -761,7 +775,7 @@ if os.environ.get("FOTOS"):
         """Die drei Kinder auf dem Sofa."""
         _foto_licht(c)
         _sofa(c, (("Kind1_s", 0.3), ("Kind2_s", 0.82), ("Kind3_s", 1.34)))
-        c.pov.at(c.t0, (0.82, 4.4, 0.98), (0.82, 6.0, 0.92), 0.01, lens=30)
+        c.pov.at(c.t0, (0.82, 4.4, 0.98), (0.82, 6.0, 0.92), 0.01, lens=22)
 
     @shot("foto_5", "nachbarn", lambda T: 104.0)
     def f5(c):
@@ -772,4 +786,4 @@ if os.environ.get("FOTOS"):
         for nm, p in (("Gabi", (-0.55, -0.5)), ("Oma", (0.4, -0.55))):
             f = figur(c, nm, p, 0.0, look="cam", mund="grinsen", augen="wach")
             f.idle = 0.0
-        c.pov.at(c.t0, (0.15, -4.2, 1.4), (0.15, -0.3, 1.35), 0.01, lens=34)
+        c.pov.at(c.t0, (0.15, -4.2, 1.2), (0.15, -0.3, 1.05), 0.01, lens=24)

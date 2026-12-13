@@ -132,7 +132,7 @@ def _wohnzimmer():
     else:
         T.box("e_wand_o", (0.1, y1 - y0, RH), wand, loc=(x1 + 0.05, (y0 + y1) / 2, RH / 2), line=0)
     T.box("e_fussleiste_n", (x1 - x0, 0.03, 0.08), T.mat("E_leiste", "#f6f2ea"), loc=(0, y1 - 0.015, 0.04), line=0.003)
-    T.plane("e_fenster_innen", (1.3, 1.2), T.mat("L_tageslicht", "#dff0ff"), loc=(x0 + 0.004, 3.8, 1.5), rot=(90, 0, -90))
+    T.plane("e_fenster_innen", (1.3, 1.2), T.mat("L_tageslicht", "#dff0ff"), loc=(x0 + 0.004, 3.8, 1.5), rot=(90, 0, 90))
     for nm, sz, lc in (("u", (0.08, 1.4, 0.07), (x0 + 0.03, 3.8, 0.9)), ("o", (0.08, 1.4, 0.07), (x0 + 0.03, 3.8, 2.1)),
                        ("m", (0.06, 0.06, 1.2), (x0 + 0.03, 3.8, 1.5))):
         T.box(f"e_fensterrahmen_{nm}", sz, T.mat("Z_rahmen", "#e9e6df"), loc=lc, line=0.004)
@@ -268,7 +268,7 @@ def _nachbarn_deko():
     for k, (y, z, w, h) in enumerate(FOTOS, 1):
         T.box(f"e_fotorahmen_{k}", (0.025, w + 0.05, h + 0.05), rahmen, loc=(x0 + 0.012, y, z), line=0.003)
         T.plane(f"e_foto_{k}", (w, h), T.mat(f"E_foto_{k}", "#ffffff", tex=os.path.join(A, f"foto_{k}.png")),
-                loc=(FOTOWAND_X + 0.014, y, z), rot=(90, 0, -90))
+                loc=(FOTOWAND_X + 0.014, y, z), rot=(90, 0, 90))   # Vorderseite in den Raum (Rückseiten werden ausgeblendet)
     # Baum mit Kugeln, Stern und Lichtern
     bx, by = BAUM8
     P.baumstaender("e_baum8_staender", loc=(bx, by, 0.0))
@@ -350,7 +350,7 @@ def beweglich():
         out.append(bpy_obj("dackel_kopf"))
         out.append(bpy_obj("dackel_schwanz"))
         bl = T.empty("blaulicht", (RAUM[0] + 0.01, 3.8, 1.5))
-        T.plane("blaulicht_flaeche", (1.3, 1.2), T.mat("L_blaulicht", "#3f7dff"), parent=bl, rot=(90, 0, -90))
+        T.plane("blaulicht_flaeche", (1.3, 1.2), T.mat("L_blaulicht", "#3f7dff"), parent=bl, rot=(90, 0, 90))
         out.append(bl)
     else:
         out.append(P.chipstuete("chips", loc=(0.35, 5.92, 0.86), rot=(-20, 0, 90), s=0.9))

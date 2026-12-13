@@ -480,6 +480,15 @@ def run(shot, t0, t1, base_dir, out_dir, test=False, only=None, out_path=None):
     if test or only is not None:
         for f in frames:
             sc.frame_set(f)
+            if os.environ.get("ORTE"):     # nur zum Einrichten: Weltpositionen ausgeben
+                print("KAMERA", tuple(round(v, 3) for v in cam.matrix_world.translation))
+                for ob in O:
+                    if any(ob.name.startswith(p_) for p_ in os.environ["ORTE"].split(",")):
+                        m3 = ob.matrix_world.to_3x3()
+                        print("ORT", ob.name, tuple(round(v, 3) for v in ob.matrix_world.translation), "skal", tuple(round(v, 3) for v in ob.matrix_world.to_scale()),
+                              "z-achse", tuple(round(v, 2) for v in m3.col[2].normalized()))
+                        if os.environ.get("MATRIX"):
+                            print("MAT", ob.name, [[round(m3.normalized()[i][j], 4) for j in range(3)] for i in range(3)])
             sc.render.filepath = out_path or os.path.join(out_dir, f'test_{shot["id"]}_{f:05d}.png')
             bpy.ops.render.render(write_still=True)
     else:
