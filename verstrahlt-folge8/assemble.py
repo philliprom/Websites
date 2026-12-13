@@ -54,14 +54,14 @@ EIS = (214, 240, 255)
 ROSA = (255, 178, 214)     # Folge 8: Mama am Telefon
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"01b_tag13": 1200, "06a_bernd": 1180, "09b_winken": 1200, "10a_schatz": 1200,   # unter Mund und Kinn
+CAP_Y_SHOT = {"01b_tag13": 1200, "02b_klingel": 1180, "06a_bernd": 1180, "09b_winken": 1200, "10a_schatz": 1200,   # unter Mund und Kinn
               "10b_sitz_doch": 1200, "11a_oma_kreuz": 1200, "02a_sms": 1215, "09c_handy": 1180,
               "03b_kein_wort": 1210, "04a_umarmung": 1200, "06b_lachen": 1200,
-              "07a_fotos": 1110,                                                                  # zwischen den Fotoreihen
-              "05a_kleinen": 440, "05b_gesichter": 400, "07b_enterbt": 400, "11b_erkenntnis": 380}  # über den Köpfen
+              "07a_fotos": 1110, "08a_dackel": 700,                                                                  # zwischen den Fotoreihen
+              "05a_kleinen": 440, "05b_gesichter": 400, "12a_nummer": 440, "07b_enterbt": 400, "11b_erkenntnis": 380}  # über den Köpfen
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
-SCHILD_POS = {"TATÜTATA": (175, 520)}   # Folge 8: Sirene über dem blauen Fenster (rechts, über den TikTok-Knöpfen)
+SCHILD_POS = {"TATÜTATA": (175, 520), "GRRR": (190, 1010)}   # Folge 8: Sirene über dem blauen Fenster (rechts, über den TikTok-Knöpfen)
 SCHILD_T = {}   # Folge 5: alle Schilder zum Wort
 GER_FARBE = {"FLUPP": (255, 214, 70), "HICKS": (255, 150, 200), "ZISCH": (150, 236, 160), "WAU WAU": (255, 150, 60),
              "LA LA LAAA": (255, 255, 255), "#@!%!": (255, 90, 90), "KLOPF KLOPF": (255, 214, 70),

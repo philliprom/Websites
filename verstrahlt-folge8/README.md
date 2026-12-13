@@ -46,7 +46,14 @@ Keine Drogen, kein Alkohol: „high“ kommt nur vom Schlafmangel und den Energy
 | `out/beschreibung.txt` | Beschreibung mit „Markier jemanden“-Aufruf und Hashtags |
 | `out/kommentar.txt` | angepinnter Kommentar als Auswahlfrage |
 
-ERGEBNIS_ZAHLEN
+- 63,9 s, 1080×1920, 30 fps, H.264 und AAC. 29 Einstellungen, 1.916 Einzelbilder.
+- Lautheit −14,7 LUFS, Spitze −1,7 dBTP (wie Folge 3 bis 7).
+- Whisper-Endkontrolle (`aussprache_endmix.py`): **14 von 14 Zeilen exakt**.
+- Maskierungsprüfung: kein Geräusch näher als 10 dB an der Stimme. Gemeldet wird nur „Und“ in p11: Whisper lässt das
+  Wort schon in der eingefügten Pause nach „13.“ beginnen, dort liegt der kurze Tusch. Gesprochen wird „Und“ erst
+  danach (Pegel der Stimme gemessen); die Sirene setzt nach dem Wort ein.
+- Kontaktbogen alle 2 s geprüft: Untertitel lassen Gesichter, Handy, Hausnummer und Dackel frei (eigene Höhe je
+  Einstellung), „GRRR“ am Dackelkopf, „TATÜTATA“ über dem blauen Fenster, alles im sicheren Bereich y 288–1248.
 
 ## Ablauf (Befehle aus diesem Ordner)
 
@@ -65,7 +72,7 @@ python3 fotos_schneiden.py                                                # asse
 EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py <ids> build build/frames   # zwei Prozesse
 $S/vx/bin/python sound.py                                                 # build/mix_ohne_musik.wav
 python3 assemble.py build/frames                                          # out/so_high_folge8_ohne_musik.mp4
-TITELBILD_BEFEHL
+HOCH=150 TEXT_Y=1090 python3 make_cover.py 1210                           # out/titelbild.png
 ```
 
 ## Dateien, die sich gegenüber Folge 7 geändert haben
