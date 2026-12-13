@@ -1364,17 +1364,19 @@ put(fx, norm(bp(chor(0.9), 700, 3000), -37), SH["11a_oma_kreuz"]["t0"] + 0.15, 1
 put(fx, norm(kratzer(), -23), E("k02") + 0.03, 1.0, 0.0)
 put(fx, norm(herzschlag(), -26), E("k02") + 0.3, 1.0, 0.0)
 # p11: Tusch auf die 13 („Du bist in der 13.“), Sirene draußen ab „Und …“ (fern, unter der Stimme), Blaulicht
-put(fx, norm(blech(1.0, 55.0), -24), WE("p11", 9) + 0.02, 1.0, 0.0)
+bl_ = blech(0.3, 55.0)                                    # kurz: in der Pause nach „13.“, vor „Und“ verklungen
+bl_ *= np.linspace(1, 0, len(bl_)) ** 1.5
+put(fx, norm(bl_, -24), WE("p11", 9) + 0.02, 1.0, 0.0)
 sr_ = probe("sirene", -3)
 if sr_ is not None:
-    t_s = W("p11", 10) - 0.15
+    t_s = WE("p11", 10) + 0.02                            # nach „Und“ (sonst verdeckt der Einsatz das Wort)
     L = int((D + 0.5 - t_s) * SR)
     x = sr_[int(2.0 * SR):int(2.0 * SR) + L]
     x = bp(x, 250, 3200)
     k = np.arange(len(x)) / SR
-    hull = np.minimum(1, k / 0.6)
+    hull = np.minimum(1, k / 0.9)
     a13, b13 = shot("13b_refrain")                       # draußen lauter
-    g = np.where(k + t_s >= a13, 1.0, 0.55)
+    g = np.where(k + t_s >= a13, 1.0, 0.42)
     put(fx, norm(x * hull, -26) * g, t_s, 1.0, 0.35)
 # p12: noch ein Stück (Teller-Klirren), in die Hoodie-Tasche (Rascheln); draußen: Tür fällt hinter dir zu
 put(fx, norm(tasse_klirr(), -31), S("p12") + 0.2, 1.0, 0.1)
