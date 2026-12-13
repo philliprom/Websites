@@ -33,13 +33,14 @@
    "who": "erzaehler",
    "kind": "zeile",
    "start": 1.316,
-   "end": 3.912,
-   "dur": 2.596,
-   "sub": "Alle weg. Und einer von diesen vier hat sie gegessen.",
+   "end": 5.098,
+   "dur": 3.782,
+   "sub": "Alle weg. Einer von diesen vier hat sie gegessen. Und einer davon bist du.",
    "gelb": [
     "weg",
     "vier",
-    "gegessen"
+    "gegessen",
+    "du"
    ],
    "schilder": [],
    "refrain": null,
@@ -57,44 +58,64 @@
      "weg."
     ],
     [
-     0.88,
-     1.06,
-     "Und"
+     0.82,
+     1.0,
+     "Einer"
     ],
     [
-     1.06,
-     1.22,
-     "einer"
-    ],
-    [
-     1.22,
-     1.44,
+     1.0,
+     1.2,
      "von"
     ],
     [
-     1.44,
-     1.64,
+     1.2,
+     1.4,
      "diesen"
     ],
     [
-     1.64,
-     1.84,
+     1.4,
+     1.6,
      "vier"
     ],
     [
-     1.84,
-     2.04,
+     1.6,
+     1.78,
      "hat"
     ],
     [
-     2.04,
-     2.22,
+     1.78,
+     1.98,
      "sie"
     ],
     [
-     2.22,
-     2.56,
+     1.98,
+     2.36,
      "gegessen."
+    ],
+    [
+     2.68,
+     2.8,
+     "Und"
+    ],
+    [
+     2.8,
+     3.04,
+     "einer"
+    ],
+    [
+     3.04,
+     3.32,
+     "davon"
+    ],
+    [
+     3.32,
+     3.6,
+     "bist"
+    ],
+    [
+     3.6,
+     3.72,
+     "du."
     ]
    ]
   },
@@ -102,8 +123,8 @@
    "id": "p02",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 4.112,
-   "end": 6.739,
+   "start": 5.298,
+   "end": 7.926,
    "dur": 2.628,
    "sub": "Pass genau auf. Die Lösung ist im Bild versteckt.",
    "gelb": [
@@ -167,8 +188,8 @@
    "id": "p03",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 7.089,
-   "end": 8.692,
+   "start": 8.276,
+   "end": 9.879,
    "dur": 1.603,
    "sub": "Draußen schneit es seit Stunden.",
    "gelb": [
@@ -208,76 +229,11 @@
    ]
   },
   {
-   "id": "p04",
-   "who": "erzaehler",
-   "kind": "zeile",
-   "start": 8.892,
-   "end": 11.082,
-   "dur": 2.19,
-   "sub": "Vor zehn Minuten war die Dose noch voll.",
-   "gelb": [
-    "zehn",
-    "voll"
-   ],
-   "schilder": [
-    [
-     0,
-     "10 MINUTEN VORHER",
-     "zeit"
-    ]
-   ],
-   "refrain": null,
-   "sprechblase": false,
-   "farbe": {},
-   "words": [
-    [
-     0.0,
-     0.32,
-     "Vor"
-    ],
-    [
-     0.32,
-     0.62,
-     "zehn"
-    ],
-    [
-     0.62,
-     1.02,
-     "Minuten"
-    ],
-    [
-     1.02,
-     1.22,
-     "war"
-    ],
-    [
-     1.22,
-     1.4,
-     "die"
-    ],
-    [
-     1.4,
-     1.62,
-     "Dose"
-    ],
-    [
-     1.62,
-     1.88,
-     "noch"
-    ],
-    [
-     1.88,
-     2.1,
-     "voll."
-    ]
-   ]
-  },
-  {
    "id": "p05",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 11.432,
-   "end": 14.109,
+   "start": 10.229,
+   "end": 12.906,
    "dur": 2.677,
    "sub": "Verdächtiger Nummer eins: Bernd, Omas Schwiegersohn.",
    "gelb": [
@@ -325,8 +281,8 @@
    "id": "b01",
    "who": "bernd",
    "kind": "zeile",
-   "start": 14.259,
-   "end": 17.118,
+   "start": 13.056,
+   "end": 15.915,
    "dur": 2.859,
    "sub": "Ich war die ganze Zeit draußen. Lichterkette aufhängen.",
    "gelb": [
@@ -384,8 +340,8 @@
    "id": "p06",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 17.418,
-   "end": 19.505,
+   "start": 16.215,
+   "end": 18.302,
    "dur": 2.087,
    "sub": "Nummer zwei: Gabi, ihre Tochter.",
    "gelb": [
@@ -428,8 +384,8 @@
    "id": "g01",
    "who": "gabi",
    "kind": "zeile",
-   "start": 19.655,
-   "end": 22.091,
+   "start": 18.452,
+   "end": 20.888,
    "dur": 2.436,
    "sub": "Ich hab in der Küche telefoniert. Mit Tante Inge.",
    "gelb": [
@@ -492,8 +448,8 @@
    "id": "p07",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 22.391,
-   "end": 25.516,
+   "start": 21.188,
+   "end": 24.313,
    "dur": 3.126,
    "sub": "Nummer drei: Lena, acht Jahre. Schokolade im Gesicht.",
    "gelb": [
@@ -552,8 +508,8 @@
    "id": "l01",
    "who": "lena",
    "kind": "zeile",
-   "start": 25.636,
-   "end": 26.922,
+   "start": 24.433,
+   "end": 25.719,
    "dur": 1.286,
    "sub": "Ich hab nur gemalt!",
    "gelb": [
@@ -590,13 +546,13 @@
    "id": "p08",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 27.222,
-   "end": 29.227,
-   "dur": 2.004,
-   "sub": "Und Nummer vier: der Nachbar von oben.",
+   "start": 26.019,
+   "end": 27.068,
+   "dur": 1.049,
+   "sub": "Und Nummer vier: du.",
    "gelb": [
     "vier",
-    "Nachbar"
+    "du"
    ],
    "schilder": [],
    "refrain": null,
@@ -605,49 +561,34 @@
    "words": [
     [
      0.0,
-     0.24,
+     0.2,
      "Und"
     ],
     [
-     0.24,
-     0.44,
+     0.2,
+     0.42,
      "Nummer"
     ],
     [
-     0.44,
-     0.78,
+     0.42,
+     0.74,
      "vier:"
     ],
     [
-     1.04,
-     1.08,
-     "der"
-    ],
-    [
-     1.08,
-     1.44,
-     "Nachbar"
-    ],
-    [
-     1.44,
-     1.66,
-     "von"
-    ],
-    [
-     1.66,
-     1.9,
-     "oben."
+     0.9,
+     0.96,
+     "du."
     ]
    ]
   },
   {
-   "id": "n01",
-   "who": "nachbar",
+   "id": "p08b",
+   "who": "erzaehler",
    "kind": "zeile",
-   "start": 29.377,
-   "end": 31.035,
-   "dur": 1.659,
-   "sub": "Ich hab geschlafen. Ganz tief.",
+   "start": 27.268,
+   "end": 29.488,
+   "dur": 2.22,
+   "sub": "Du sagst: Ich hab geschlafen. Ganz tief.",
    "gelb": [
     "geschlafen",
     "tief"
@@ -659,28 +600,110 @@
    "words": [
     [
      0.0,
-     0.14,
+     0.26,
+     "Du"
+    ],
+    [
+     0.26,
+     0.6,
+     "sagst:"
+    ],
+    [
+     0.68,
+     0.84,
      "Ich"
     ],
     [
-     0.14,
-     0.32,
+     0.84,
+     0.98,
      "hab"
     ],
     [
-     0.32,
      0.98,
+     1.54,
      "geschlafen."
     ],
     [
-     1.22,
-     1.42,
+     1.74,
+     1.92,
      "Ganz"
     ],
     [
-     1.42,
-     1.62,
+     1.92,
+     2.18,
      "tief."
+    ]
+   ]
+  },
+  {
+   "id": "p08c",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 29.788,
+   "end": 33.652,
+   "dur": 3.864,
+   "sub": "Drei Tage durchgezockt. Null Schlaf. Du bist so fucking high.",
+   "gelb": [
+    "durchgezockt",
+    "Null",
+    "Schlaf",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 5,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.38,
+     "Drei"
+    ],
+    [
+     0.38,
+     0.64,
+     "Tage"
+    ],
+    [
+     0.64,
+     1.5,
+     "durchgezockt."
+    ],
+    [
+     1.64,
+     1.92,
+     "Null"
+    ],
+    [
+     1.92,
+     2.2,
+     "Schlaf."
+    ],
+    [
+     2.66,
+     2.74,
+     "Du"
+    ],
+    [
+     2.74,
+     2.94,
+     "bist"
+    ],
+    [
+     2.94,
+     3.18,
+     "so"
+    ],
+    [
+     3.18,
+     3.46,
+     "fucking"
+    ],
+    [
+     3.46,
+     3.74,
+     "high."
     ]
    ]
   },
@@ -688,8 +711,8 @@
    "id": "p09",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 31.485,
-   "end": 37.489,
+   "start": 34.102,
+   "end": 40.106,
    "dur": 6.003,
    "sub": "Na? Wer war's? Schreib's in die Kommentare. Drei. Zwei. Eins.",
    "gelb": [
@@ -760,8 +783,8 @@
    "id": "p10",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 37.939,
-   "end": 38.845,
+   "start": 40.556,
+   "end": 41.462,
    "dur": 0.906,
    "sub": "Es war Bernd.",
    "gelb": [
@@ -793,8 +816,8 @@
    "id": "p11",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 39.595,
-   "end": 42.953,
+   "start": 42.212,
+   "end": 45.57,
    "dur": 3.359,
    "sub": "Die ganze Zeit im Schnee? Auf seiner Mütze liegt keine einzige Flocke.",
    "gelb": [
@@ -873,8 +896,8 @@
    "id": "p12",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 43.153,
-   "end": 44.899,
+   "start": 45.77,
+   "end": 47.516,
    "dur": 1.745,
    "sub": "Und die Lichterkette liegt noch im Karton.",
    "gelb": [
@@ -927,8 +950,8 @@
    "id": "b02",
    "who": "bernd",
    "kind": "zeile",
-   "start": 45.249,
-   "end": 46.494,
+   "start": 47.866,
+   "end": 49.111,
    "dur": 1.245,
    "sub": "Die waren halt so lecker.",
    "gelb": [
@@ -970,8 +993,8 @@
    "id": "p13",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 46.944,
-   "end": 50.785,
+   "start": 49.561,
+   "end": 53.402,
    "dur": 3.842,
    "sub": "Und Lena? Die Schokolade ist vom Nikolaus. Das Papier hat sie noch in der Hand.",
    "gelb": [
@@ -1065,8 +1088,8 @@
    "id": "p13b",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 51.185,
-   "end": 53.703,
+   "start": 53.802,
+   "end": 56.32,
    "dur": 2.517,
    "sub": "Und Gabi? Telefoniert immer noch mit Tante Inge.",
    "gelb": [
@@ -1123,97 +1146,11 @@
    ]
   },
   {
-   "id": "p14",
-   "who": "erzaehler",
-   "kind": "zeile",
-   "start": 54.103,
-   "end": 57.792,
-   "dur": 3.69,
-   "sub": "Und der Nachbar? Hat auch gelogen. Der hat seit drei Tagen nicht geschlafen.",
-   "gelb": [
-    "gelogen",
-    "drei",
-    "Tagen",
-    "geschlafen"
-   ],
-   "schilder": [],
-   "refrain": null,
-   "sprechblase": false,
-   "farbe": {},
-   "words": [
-    [
-     0.0,
-     0.22,
-     "Und"
-    ],
-    [
-     0.22,
-     0.4,
-     "der"
-    ],
-    [
-     0.4,
-     0.88,
-     "Nachbar?"
-    ],
-    [
-     0.88,
-     1.12,
-     "Hat"
-    ],
-    [
-     1.12,
-     1.38,
-     "auch"
-    ],
-    [
-     1.38,
-     1.8,
-     "gelogen."
-    ],
-    [
-     1.98,
-     2.04,
-     "Der"
-    ],
-    [
-     2.04,
-     2.2,
-     "hat"
-    ],
-    [
-     2.2,
-     2.4,
-     "seit"
-    ],
-    [
-     2.4,
-     2.68,
-     "drei"
-    ],
-    [
-     2.68,
-     2.9,
-     "Tagen"
-    ],
-    [
-     2.9,
-     3.16,
-     "nicht"
-    ],
-    [
-     3.16,
-     3.66,
-     "geschlafen."
-    ]
-   ]
-  },
-  {
    "id": "p15",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 58.292,
-   "end": 60.983,
+   "start": 56.82,
+   "end": 59.51,
    "dur": 2.691,
    "sub": "Und das allerletzte Plätzchen? Das hat der Dackel.",
    "gelb": [
@@ -1267,18 +1204,86 @@
      "Dackel."
     ]
    ]
+  },
+  {
+   "id": "p16",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 59.81,
+   "end": 62.087,
+   "dur": 2.276,
+   "sub": "Hatte. Du bist so fucking high.",
+   "gelb": [
+    "Hatte",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     0,
+     "GRRR",
+     "geraeusch"
+    ]
+   ],
+   "refrain": 1,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.48,
+     "Hatte."
+    ],
+    [
+     1.0,
+     1.08,
+     "Du"
+    ],
+    [
+     1.08,
+     1.3,
+     "bist"
+    ],
+    [
+     1.3,
+     1.6,
+     "so"
+    ],
+    [
+     1.6,
+     1.9,
+     "fucking"
+    ],
+    [
+     1.9,
+     2.2,
+     "high."
+    ]
+   ]
   }
  ],
  "events": [
   {
+   "kind": "refrain",
+   "t": 32.448,
+   "high": 33.248,
+   "id": "p08c"
+  },
+  {
+   "kind": "refrain",
+   "t": 60.81,
+   "high": 61.71,
+   "id": "p16"
+  },
+  {
    "kind": "schild",
-   "t": 8.892,
-   "text": "10 MINUTEN VORHER",
-   "art": "zeit",
-   "id": "p04"
+   "t": 59.81,
+   "text": "GRRR",
+   "art": "geraeusch",
+   "id": "p16"
   }
  ],
- "total": 62.983,
+ "total": 64.087,
  "sr": 24000,
  "vorlaeufig": false
 }

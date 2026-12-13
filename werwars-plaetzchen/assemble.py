@@ -56,8 +56,8 @@ EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
 CAP_Y_SHOT = {"01a_dose": 760,                                   # zwischen Omas Kinn und der Dose
               "04a_vorher": 640, "12a_karton": 560, "11a_muetze": 520, "16a_dackel": 560,   # über Dose, Karton, Mütze, Dackel
-              "15a_nachbar": 820,                                 # über dem Kreis um die Dosen
-              "09b_drei": 1180, "09c_zwei": 1180, "09d_eins": 1180, "10a_bernd": 1150}      # unter Mund und Kinn
+              "09b_drei": 1180, "09c_zwei": 1180, "09d_eins": 1180, "10a_bernd": 1150,
+              "08c_refrain": 1150, "16b_hatte": 1080}                    # Refrain: HIGH unter Grinsen bzw. Kinn      # unter Mund und Kinn
 # Sprecherfarben der Aussagen (Erzähler weiß; Schlüsselwörter gelb)
 FARBE_WER = {"oma": (255, 206, 160), "bernd": (172, 236, 182), "gabi": (255, 178, 214), "lena": (160, 220, 255),
              "nachbar": (212, 194, 255)}
@@ -581,15 +581,16 @@ def namensschild(text, size=74):
     return img
 
 
-NAMEN_FOTO = {"05a_bernd": "#1  BERND", "06a_gabi": "#2  GABI", "07a_lena": "#3  LENA", "08a_nachbar": "#4  NACHBAR"}
+NAMEN_FOTO = {"05a_bernd": "#1  BERND", "06a_gabi": "#2  GABI", "07a_lena": "#3  LENA", "08a_nachbar": "#4  DU"}
 NAMEN_IMG = {sid: namensschild(t) for sid, t in NAMEN_FOTO.items()}
-TAG_IMG = {nm: pille(nm.upper(), 46, (255, 255, 255), DUNKEL) for nm in ("Bernd", "Gabi", "Lena", "Nachbar")}
+TAG_TEXT = {"Nachbar": "DU"}                     # der vierte Verdächtige bist du (SO-HIGH-Typ)
+TAG_IMG = {nm: pille(TAG_TEXT.get(nm, nm.upper()), 46, (255, 255, 255), DUNKEL) for nm in ("Bernd", "Gabi", "Lena", "Nachbar")}
 TAG_SHOTS = {"09a_na"}
 # Rote Kreise: Einstellung -> (Zeit, Radius in m am Objekt, Mindestradius px)
 KREISE = {"11a_muetze": (WT("p11", 7), 0.23, 120), "12a_karton": (WT("p12", 2), 0.27, 140),
-          "14a_lena_folie": (WT("p13", 8), 0.08, 85), "15a_nachbar": (WT("p14", 10) + 0.2, 0.2, 100)}
+          "14a_lena_folie": (WT("p13", 8), 0.08, 85)}
 RUECKSPUL = {"11a_muetze": 0.55}
-ENDE_TEXT = (LINE["p15"]["end"] + 0.35, "RICHTIG GERATEN?")
+ENDE_TEXT = (LINE["p16"]["end"] + 0.3, "RICHTIG GERATEN?")
 ENDE_IMG = pille(ENDE_TEXT[1], 74, GELB, DUNKEL)
 
 

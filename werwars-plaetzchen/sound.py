@@ -1317,18 +1317,14 @@ put(fx, norm(klappern(0.5), -30), S("o01") + 0.05, 1.0, 0.1)
 # 01b: Wusch in die Gegenüberstellung; 02a: „Lösung … versteckt“: Glitzern
 put(fx, norm(wusch(0.4), -29), SH["01b_reihe"]["t0"] - 0.08, 1.0, 0.0)
 put(fx, norm(glitzer(0.8, 18.0), -33), W("p02", 5), 1.0, 0.2)
-# 04a: Rückblende rein (Wusch rückwärts, Glitzern) und raus
-a, b = shot("04a_vorher")
-put(fx, norm(wusch(0.55)[::-1], -28), a - 0.2, 1.0, 0.0)
-put(fx, norm(glitzer(0.7, 22.0), -32), a + 0.05, 1.0, -0.2)
-put(fx, norm(wusch(0.4), -30), b - 0.1, 1.0, 0.0)
 # Fahndungsfotos: Auslöser
 for sid in ("05a_bernd", "06a_gabi", "07a_lena", "08a_nachbar"):
     put(fx, norm(ausloeser(), -24), SH[sid]["t0"] + 0.06, 1.0, 0.0)
-# 05b: Bernd zeigt nach draußen (Stoff); 07a: Stanniol knistert bei „Schokolade“; 08b: Schluck aus der Dose
+# 05b: Bernd zeigt nach draußen (Stoff); 07a: Stanniol knistert bei „Schokolade“; 08c: Schluck aus der Dose
+# (in der Pause nach „Null Schlaf.“)
 put(fx, norm(rascheln(0.35, 12.0), -31), SH["05b_bernd_aussage"]["t0"] + 0.1, 1.0, -0.1)
 put(fx, norm(rascheln(0.4, 18.0), -29), W("p07", 6), 1.0, 0.2)
-put(fx, norm(schluck(180.0), -30), SH["08b_nachbar_aussage"]["t0"] + 0.05, 1.0, 0.1)
+put(fx, norm(schluck(180.0), -30), WE("p08c", 4) + 0.03, 1.0, 0.1)
 # 09a: „Schreib's in die Kommentare“: Tippen; Countdown: drei Schläge, steigend, Herzschlag
 put(fx, norm(tasten(0.9, 11.0), -31), W("p09", 3), 1.0, 0.15)
 for k_, f_ in ((7, 392.0), (8, 466.0), (9, 554.0)):
@@ -1349,14 +1345,12 @@ put(fx, norm(pling(1760.0), -27), W("p13", 8), 1.0, -0.1)
 a, b = shot("14b_gabi")
 inge = bp(gemurmel(b - a, stimmen=1), 350, 3200, order=3)
 put(fx, norm(np.tanh(inge * 3.0), -36), a + 0.05, 1.0, 0.35)
-# 15a: Dosen klappern beim Schwenk, Kreis
-put(fx, norm(klappern(0.4), -30), W("p14", 9), 1.0, 0.2)
-put(fx, norm(pling(1318.0), -27), W("p14", 10) + 0.2, 1.0, 0.2)
-# 16a: der Dackel kaut; zum Schluss ein Wuff
+# 16a: der Dackel kaut; 16b: du hast ihm das Plätzchen abgenommen, er knurrt (tief, verdeckt die Stimme nicht)
 a, b = shot("16a_dackel")
 t_d = W("p15", 4)
-put(fx, norm(kauen(b - t_d + 0.2), -27), t_d - 0.1, 1.0, 0.1)
-put(fx, norm(bellen(), -24), E("p15") + 0.55, 1.0, 0.1)
+put(fx, norm(kauen(b - t_d + 0.05), -27), t_d - 0.1, 1.0, 0.1)
+a, b = shot("16b_hatte")
+put(fx, norm(knurren(min(1.4, b - a)), -29), a + 0.05, 1.0, -0.2)
 
 
 # ---------------------------------------------------------------- Ausgabe

@@ -10,7 +10,10 @@ Ein Krimi zum Mitraten, ohne Vorwissen verständlich:
   ihm schneit es, auf seiner Mütze keine Flocke), Gabi in der Küchentür, Lena am Tisch mit ihrem Bild (darauf: PAPA
   mit der blauen Dose), der Nachbar auf dem Sofa (zuckendes Auge, Dosen am Boden).
 - Countdown, Auflösung (alle drehen sich zu Bernd), Rückspulen zu Mütze und Karton (roter Kreis im Schnitt),
-  Bernds Geständnis, Lenas Stanniol, der Nachbar, zum Schluss der Dackel mit dem letzten Plätzchen.
+  Bernds Geständnis, Lenas Stanniol, Gabi am Telefon, der Dackel mit dem letzten Plätzchen.
+- Umbau mit SO-HIGH-Refrain: Der vierte Verdächtige ist DU (die Figur heißt intern weiter „Nachbar“): „Und einer
+  davon bist du.“ (01b fährt auf dich), deine Aussage auf dem Sofa (08b), Refrain ganz nah (08c), zum Schluss hältst
+  du den Zimtstern hoch, den du dem Dackel abgenommen hast, und der Dackel knurrt (16b, Refrain).
 Kopfmitten werden im Test gemessen (ORTE=…): stehend Bernd ≈ 1,74, Gabi 1,64, Oma 1,58, Nachbar 1,65, Lena 1,2;
 sitzend Nachbar 1,29, Lena 1,0.
 """
@@ -56,6 +59,7 @@ OMA_DOSE = (1.0, 4.35)                           # Oma vor dem Couchtisch mit de
 OMA_REIHE = (2.05, 2.55)                         # Oma vor der Gegenüberstellung (von hinten)
 DACKEL_ENDE = ((EL.TISCH[0] + 0.1, EL.TISCH[1] - 0.02), 20.0)    # unter dem Couchtisch, Blick zur Kamera (−Y)
 OMA_13 = (3.4, 0.95)                             # Oma neben Bernd (Profil, Blick zu ihm)
+DACKEL_16B = (N_SOFA[0] - 0.6, N_SOFA[1] + 0.04, EL.SITZ_Z)   # 16b: neben dir auf dem Sofa, Blick zu dir hoch
 SCHILD_PUNKTE = {"Bernd": ("Bernd_kopf", (0.0, 0.0, 0.55)), "Gabi": ("Gabi_kopf", (0.0, 0.0, 0.45)),
                  "Lena": ("Lena_kopf", (0.0, 0.0, 0.48)), "Nachbar": ("Nachbar_kopf", (0.0, 0.0, 0.47))}
 SCHNEE_V = 0.55                                  # Fallgeschwindigkeit m/s
@@ -112,12 +116,14 @@ def raum(c, dackel=None, dose=False, dackel_vor=None):
     if dackel is None:
         c.schieb("dackel", [(c.t0, WEG)])
     else:
-        (x, y), rot = dackel
+        pos, rot = dackel                          # pos: (x, y) am Boden oder (x, y, z), z. B. auf dem Sofa
+        x, y = pos[0], pos[1]
+        z = pos[2] if len(pos) > 2 else 0.0
         if dackel_vor is None:
-            c.schieb("dackel", [(c.t0, (x, y, 0.0))])
+            c.schieb("dackel", [(c.t0, (x, y, z))])
         else:
             tv, dy = dackel_vor
-            c.schieb("dackel", [(c.t0, (x, y + dy, 0.0)), (tv, (x, y + dy, 0.0)), (tv + 0.45, (x, y, 0.0))])
+            c.schieb("dackel", [(c.t0, (x, y + dy, z)), (tv, (x, y + dy, z)), (tv + 0.45, (x, y, z))])
         c.dreh("dackel", 2, [(c.t0, rot)])
         c.wackel("dackel_schwanz", 2, c.t0, c.t1 + 0.3, 30.0, 5.0)
 
@@ -208,12 +214,20 @@ def s01a(c):
 
 @shot("01b_reihe", "krimi", lambda T: T.S("p01"))
 def s01b(c):
-    """„Alle weg. Und einer von diesen vier hat sie gegessen.“ – die Gegenüberstellung vor der Messlatte, langsam ran."""
+    """„Alle weg. Einer von diesen vier hat sie gegessen. Und einer davon bist du.“ – die Gegenüberstellung vor der
+    Messlatte, langsam ran; auf „Und einer davon“ schnell rüber zu dir (ganz rechts), auf „du“ ein Stoß, dein Auge
+    zuckt."""
     raum(c)
-    reihe(c)
+    r = reihe(c)
     flach(c)
+    t_u, t_du = c.W("p01", 9), c.W("p01", 13)
     c.pov.at(c.t0, (2.05, 3.85, 1.42), (2.05, REIHE_Y, 1.12), 0.01, lens=21)
-    c.pov.at(c.t0 + 0.05, (2.05, 3.45, 1.4), None, max(0.8, c.t1 - c.t0), lens=21)
+    c.pov.at(c.t0 + 0.05, (2.05, 3.5, 1.4), None, max(0.8, t_u - c.t0 - 0.1), lens=21)
+    k = kopf("Nachbar")
+    c.pov.at(t_u - 0.05, k + V((0.0, 1.2, -0.06)), k + V((0.0, 0.0, -0.1)), max(0.3, t_du - t_u - 0.05), lens=30)
+    c.pov.stoss(t_du, 0.02, 0.35)
+    r["Nachbar"].eyes(t_du, "riesig", 0.08)
+    zucken(r["Nachbar"], t_du + 0.45, c.t1, 0.45)
 
 
 @shot("02a_pass_auf", "krimi", lambda T: T.S("p02"))
@@ -243,17 +257,6 @@ def s03a(c):
     fz = EL.FENSTER_Z
     c.pov.at(c.t0, (X0 + 2.05, EL.FENSTER_Y + 0.35, fz - 0.05), (X0, EL.FENSTER_Y - 0.05, fz - 0.12), 0.01, lens=26)
     c.pov.at(c.t0 + 0.05, (X0 + 1.8, EL.FENSTER_Y + 0.3, fz - 0.06), None, max(0.8, c.t1 - c.t0), lens=26)
-
-
-@shot("04a_vorher", "krimi", lambda T: T.S("p04"))
-def s04a(c):
-    """„Vor zehn Minuten war die Dose noch voll.“ – Rückblende (im Schnitt sepia): volle Dose auf dem Couchtisch,
-    niemand im Zimmer."""
-    raum(c, dose=True)
-    c.pov.shake = 0.1
-    dx, dy = EL.DOSE_TISCH
-    c.pov.at(c.t0, (dx + 0.05, dy - 0.62, 0.92), (dx, dy, 0.47), 0.01, lens=30)
-    c.pov.at(c.t0 + 0.05, (dx + 0.04, dy - 0.5, 0.86), None, max(0.8, c.t1 - c.t0), lens=30)
 
 
 # ================================================================== Die vier Verdächtigen
@@ -341,14 +344,15 @@ def s07b(c):
 
 @shot("08a_nachbar", "krimi", lambda T: T.S("p08"))
 def s08a(c):
-    """„Und Nummer vier: der Nachbar von oben.“ – Fahndungsfoto: rote Augen, Augenringe, Energydose."""
+    """„Und Nummer vier: du.“ – Fahndungsfoto: rote Augen, Augenringe, Headset, Energydose."""
     r = fahndungsfoto(c, "Nachbar", lens=32, weit=1.35)
     zucken(r["Nachbar"], c.t0 + 0.3, c.t1, 0.7)
 
 
-@shot("08b_nachbar_aussage", "krimi", lambda T: T.S("n01"))
+@shot("08b_nachbar_aussage", "krimi", lambda T: T.S("p08b"))
 def s08b(c):
-    """Der Nachbar auf dem Sofa, Dose in der Hand, ein Auge zuckt: „Ich hab geschlafen. Ganz tief.“"""
+    """„Du sagst: Ich hab geschlafen. Ganz tief.“ – du auf dem Sofa, Dose in der Hand, ein Auge zuckt; der Mund geht
+    beim Zitat mit (Hüllkurve des Erzählers ab „Ich“)."""
     raum(c)
     f = figur(c, "Nachbar_s", N_SOFA, 0.0, look="cam", augen="halb")
     f.idle = 0.2
@@ -356,12 +360,38 @@ def s08b(c):
     f.arm(c.t0, "l", "sitzen", 0.01)
     f.arm(c.t0, "r", "dose", 0.01)
     c.halte("Nachbar_s", "r", "energy")
-    f.say(c.S("n01"), c.env("n01"))
+    t_z = c.W("p08b", 2)
+    f.say(t_z, c.env_teil("p08b", 2, 6)[int((t_z - c.S("p08b")) * 30):])
     zucken(f, c.t0 + 0.25, c.t1, 0.5)
     c.pov.shake = 0.3
     k = V((N_SOFA[0], N_SOFA[1], KZ["Nachbar_s"]))
     c.pov.at(c.t0, k + V((0.25, -1.35, -0.12)), k + V((0.05, 0.0, -0.2)), 0.01, lens=28)
     c.pov.at(c.t0 + 0.05, k + V((0.22, -1.2, -0.12)), None, max(0.6, c.t1 - c.t0), lens=28)
+
+
+@shot("08c_refrain", "krimi", lambda T: T.S("p08c") - 0.05)
+def s08c(c):
+    """„Drei Tage durchgezockt. Null Schlaf. Du bist so fucking high.“ – ganz nah auf dem Sofa: rote Augen, Augenringe,
+    Headset; auf „Null Schlaf“ ein Schluck aus der Dose, auf „Du bist“ Dose runter, Augen auf, Grinsen (Refrain:
+    Ranzoom und großes HIGH im Schnitt)."""
+    raum(c)
+    f = figur(c, "Nachbar_s", N_SOFA, 0.0, look="cam", augen="halb")
+    f.idle = 0.2
+    f.schwank = 1.3
+    f.arm(c.t0, "l", "sitzen", 0.01)
+    f.arm(c.t0, "r", "sitzen", 0.01)
+    c.halte("Nachbar_s", "r", "energy")
+    t_n, t_du = c.W("p08c", 3), c.W("p08c", 5)
+    f.arm(t_n - 0.1, "r", "dose", 0.3)
+    f.arm(t_du - 0.25, "r", "sitzen", 0.25)
+    zucken(f, c.t0 + 0.15, t_n - 0.1, 0.4)
+    f.eyes(t_du, "riesig", 0.08)
+    f.mund(t_du + 0.05, "grinsen", 0.12)
+    c.pov.shake = 0.4
+    k = V((N_SOFA[0], N_SOFA[1], KZ["Nachbar_s"]))
+    c.pov.at(c.t0, k + V((0.12, -0.86, -0.06)), k + V((0.0, 0.0, -0.2)), 0.01, lens=30)
+    c.pov.at(c.t0 + 0.05, k + V((0.1, -0.74, -0.06)), None, max(0.6, t_du - c.t0), lens=30)
+    c.pov.stoss(t_n, 0.015, 0.3)
 
 
 # ================================================================== Countdown und Auflösung
@@ -515,27 +545,6 @@ def s14b(c):
     c.pov.at(c.t0 + 0.05, cam + V((0.18, 0.06, 0.0)), None, max(0.8, c.t1 - c.t0), lens=32)
 
 
-@shot("15a_nachbar", "krimi", lambda T: T.S("p14"))
-def s15a(c):
-    """„Und der Nachbar? Hat auch gelogen. Der hat seit drei Tagen nicht geschlafen.“ – auf dem Sofa, Auge zuckt,
-    Schwenk runter auf die leeren Dosen neben dem Sofa (auf „drei Tagen“)."""
-    raum(c)
-    f = figur(c, "Nachbar_s", N_SOFA, 0.0, look="cam", augen="halb")
-    f.idle = 0.2
-    f.schwank = 1.4
-    f.arm(c.t0, "l", "sitzen", 0.01)
-    f.arm(c.t0, "r", "dose", 0.01)
-    c.halte("Nachbar_s", "r", "energy")
-    zucken(f, c.t0 + 0.2, c.t1, 0.45)
-    c.punkte["kreis"] = ("welt", (EL.DOSEN_SOFA[0], EL.DOSEN_SOFA[1], 0.07))
-    c.pov.shake = 0.35
-    k = V((N_SOFA[0], N_SOFA[1], KZ["Nachbar_s"]))
-    c.pov.at(c.t0, k + V((0.3, -1.3, -0.1)), k + V((0.05, 0.0, -0.18)), 0.01, lens=28)
-    t_d = c.W("p14", 9)
-    dx, dy = EL.DOSEN_SOFA
-    c.pov.at(t_d - 0.2, k + V((0.75, -1.25, -0.3)), V((dx + 0.02, dy, 0.25)), 0.45, lens=28)
-
-
 @shot("16a_dackel", "krimi", lambda T: T.S("p15") - 0.1)
 def s16a(c):
     """„Und das allerletzte Plätzchen? Das hat der Dackel.“ – erst der leere Couchtisch, auf „Das hat“ runter auf
@@ -548,3 +557,29 @@ def s16a(c):
     c.pov.at(c.t0, (x + 0.1, y - 0.78, 1.25), (x - 0.05, y - 0.05, 0.42), 0.01, lens=28)   # steil auf die leere Platte
     c.pov.at(t_d - 0.15, (x + 0.12, y - 1.25, 0.3), (x - 0.05, y - 0.28, 0.27), 0.5, lens=28)
     c.pov.at(t_d + 0.4, (x + 0.1, y - 1.05, 0.29), None, max(0.6, c.t1 - t_d - 0.4), lens=30)
+
+
+@shot("16b_hatte", "krimi", lambda T: T.S("p16") - 0.08)
+def s16b(c):
+    """„Hatte. Du bist so fucking high.“ – du sitzt auf dem Sofa und hältst den Zimtstern hoch, den du dem Dackel
+    abgenommen hast; der Dackel (ohne Plätzchen) steht vor dir, guckt hoch und knurrt (GRRR). Auf „Du bist“ guckst du
+    in die Kamera und grinst (Refrain: Ranzoom und großes HIGH im Schnitt)."""
+    raum(c, dackel=(DACKEL_16B, heading(DACKEL_16B, N_SOFA)))
+    c.dreh("dackel_kopf", 0, [(c.t0, float(os.environ.get("DK_KIPP", "-40")))])     # Kopf hoch zum Plätzchen
+    c.skal("dackel_keks", [(c.t0, 0.0)])
+    c.skal("dackel_keks_guss", [(c.t0, 0.0)])
+    f = figur(c, "Nachbar_s", N_SOFA, 0.0, look=kopf("Nachbar_s", N_SOFA) + V((-0.3, -0.3, 0.22)), augen="halb",
+              mund="grinsen")
+    f.idle = 0.2
+    f.schwank = 1.2
+    f.arm(c.t0, "l", "sitzen", 0.01)
+    f.arm(c.t0, "r", os.environ.get("KEKS_ARM", "pokal"), 0.01)      # wie einen Pokal neben dem Kopf hochstemmen
+    c.halte("Nachbar_s", "r", "keks", s=2.0, loc=(0.0, -0.03, -0.14),
+            rot=tuple(float(v) for v in os.environ.get("KEKS_ROT", "0,0,0").split(",")))
+    t_du = c.W("p16", 1)
+    f.look(t_du - 0.1, "cam", 0.15)
+    f.eyes(t_du, "riesig", 0.08)
+    c.pov.shake = 0.3
+    k = V((N_SOFA[0], N_SOFA[1], KZ["Nachbar_s"]))
+    c.pov.at(c.t0, k + V((-0.08, -1.6, -0.08)), k + V((-0.16, 0.0, -0.3)), 0.01, lens=24)
+    c.pov.at(c.t0 + 0.05, k + V((-0.09, -1.45, -0.09)), None, max(0.6, c.t1 - c.t0), lens=24)

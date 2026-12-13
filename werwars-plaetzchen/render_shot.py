@@ -201,6 +201,16 @@ def hand_props(c):
             import props as P
             piv = T.empty(f"handfolie_{nm}_{seite}", kw.get("loc", (0.0, -0.035, -0.06)), hand)
             P.folie(f"handfolie_{nm}_{seite}_f", piv, (0, 0, 0), s=kw.get("s", 1.0))
+        elif art == "keks":      # WER WAR'S?: der Zimtstern, den du dem Dackel abgenommen hast (Guss zur Handfläche, −Y)
+            import props as P
+            piv = T.empty(f"handkeks_{nm}_{seite}", kw.get("loc", (0.0, -0.03, -0.1)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            piv.scale = (kw.get("s", 1.0),) * 3
+            P._prisma(f"handkeks_{nm}_{seite}_k", P._stern5(0.04, 0.019), 0.014, T.mat("Keks_braun", "#9a5a2c"),
+                      parent=piv)
+            for i, dy in enumerate((-0.0085, 0.0085)):          # Zuckerguss auf beiden Seiten
+                P._prisma(f"handkeks_{nm}_{seite}_g{i}", P._stern5(0.033, 0.015), 0.004, T.mat("Keks_guss", "#fbf6ec"),
+                          parent=piv, loc=(0.0, dy, 0.0), line=0)
         elif art == "energy":    # WER WAR'S?: Energydose in der Hand des Nachbarn (stehend in der Faust)
             import props as P
             piv = T.empty(f"handenergy_{nm}_{seite}", kw.get("loc", (0.0, -0.04, -0.06)), hand)

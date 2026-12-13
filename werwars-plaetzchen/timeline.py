@@ -20,14 +20,16 @@ TRIM = os.path.join(CACHE, "trim")
 PROV = os.environ.get("PROV") == "1"
 START = 0.05
 GAP = {"p01": 0.25, "p02": 0.2, "p03": 0.35, "p04": 0.2, "p05": 0.35, "b01": 0.15, "p06": 0.3, "g01": 0.15,
-       "p07": 0.3, "l01": 0.12, "p08": 0.3, "n01": 0.15, "p09": 0.45, "p10": 0.45, "p11": 0.75, "p12": 0.2,
-       "b02": 0.35, "p13": 0.45, "p13b": 0.4, "p14": 0.4, "p15": 0.5}
+       "p07": 0.3, "l01": 0.12, "p08": 0.3, "p08b": 0.2, "p08c": 0.3, "p09": 0.45, "p10": 0.45, "p11": 0.75, "p12": 0.2,
+       "b02": 0.35, "p13": 0.45, "p13b": 0.4, "p15": 0.5, "p16": 0.3}
 # Pause VOR dem Abschnitt: vor dem Countdown, vor „Es war Bernd.“ (Spannung), vor p11 Platz fürs Rückspulen.
 GAP_STD = 0.07
 MAX_PAUSE = {"erzaehler": 0.13}    # Pausen im Abschnitt kappen (flüssig wie im Vorbild)
 MAX_PAUSE_STD = 0.3
 MAX_PAUSE_ID = {}   # kurze Sätze nicht verschlucken
-PAUSE_NACH = {"p09": [(2, 0.25), (6, 0.4), (7, 0.45), (8, 0.45)]}   # nach Wort k Stille einfügen: Countdown „Drei. Zwei. Eins.“
+PAUSE_NACH = {"p09": [(2, 0.25), (6, 0.4), (7, 0.45), (8, 0.45)],
+              "p08c": [(4, 0.3)],               # nach „Null Schlaf.“: Schluck aus der Dose, dann der Refrain
+              "p16": [(0, 0.4)]}                # „Hatte.“ – Pause – „Du bist so fucking high.“   # nach Wort k Stille einfügen: Countdown „Drei. Zwei. Eins.“
 ENDE = 2.0                         # zum Schluss der Dackel mit dem letzten Plätzchen
 
 
