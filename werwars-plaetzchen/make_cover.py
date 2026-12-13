@@ -1,6 +1,5 @@
-"""Titelbild SO HIGH · Folge 8 (1080×1920): er mit roten Augen, Mütze, Geweih und Lichterkette an der Kaffeetafel,
-ein Stück Torte in der Hand (Bild aus build/frames mit derselben Farbstimmung wie im Schnitt, ohne Untertitel)
-+ Schlagzeile. Verrät die Wendung nicht (dass er im falschen Haus sitzt, sieht man erst am Ende).
+"""Titelbild WER WAR'S? (1080×1920): die vier Verdächtigen vor der Messlatte (Bild aus build/frames mit derselben
+Farbstimmung wie im Schnitt, ohne Untertitel) + Schlagzeile „Wer hat Omas Plätzchen gegessen?“. Verrät die Lösung nicht.
 
   python3 make_cover.py <bildnummer> [ausgabe.png]   ->  out/titelbild.png
 
@@ -54,7 +53,7 @@ def bild(f_nr):
         a = A.bloom(a, 185, 0.7)
     elif shot["set"] == "kiosk":
         a = A.bloom(a, 205, 0.45)
-    elif shot["set"] in ("eltern", "nachbarn"):
+    elif shot["set"] in ("eltern", "nachbarn", "krimi"):
         a = A.bloom(a, 215, 0.35)
     elif shot["set"] in ("markt", "schlange"):
         a = A.bloom(a, 215, 0.4)
@@ -81,18 +80,23 @@ def main():
     for y in range(ty - 110, H):
         sd.line((0, y, W, y), fill=int(200 * min(1.0, (y - ty + 110) / 380) ** 1.2))
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade).convert("RGBA")
-    d = ImageDraw.Draw(img)
-    t = "SO HIGH · FOLGE 8"
-    f = font(54)
-    tw = d.textlength(t, font=f)
-    d.rounded_rectangle(((W - tw) / 2 - 34, 300, (W + tw) / 2 + 34, 384), radius=42, fill=(255, 255, 255),
-                        outline=DUNKEL, width=6)
-    d.text(((W - tw) / 2, 312), t, font=f, fill=DUNKEL)
+    # Formatname als schräger Aufkleber rechts neben Omas Kopf (oben mittig läge er auf ihren Haaren)
+    t = "WER WAR'S?"
+    f = font(50)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    tw = int(d0.textlength(t, font=f))
+    pill = Image.new("RGBA", (tw + 2 * 32 + 20, 80 + 20), (0, 0, 0, 0))
+    dp = ImageDraw.Draw(pill)
+    dp.rounded_rectangle((10, 10, 10 + tw + 64, 90), radius=40, fill=(255, 255, 255), outline=DUNKEL, width=6)
+    dp.text((10 + 32, 20), t, font=f, fill=DUNKEL)
+    pill = pill.rotate(-7, resample=Image.BICUBIC, expand=True)
+    px, py = int(os.environ.get("PILL_X", "1050")) - pill.width, int(os.environ.get("PILL_Y", "560"))
+    img.alpha_composite(pill, (px, py))
     y = ty
-    y = zeile(img, y, "TAG 13 OHNE SCHLAF.", 62, (255, 255, 255), 9) - 12
-    y = zeile(img, y, "KAFFEE BEI OMA.", 92, (255, 255, 255), 12) - 26
-    y = zeile(img, y, "KEINER", 132, GELB, 15, winkel=-3.0, maxb=900) - 46
-    zeile(img, y, "ERKENNT IHN.", 140, GELB, 15, winkel=-3.0, maxb=900)
+    y = zeile(img, y, "WER HAT OMAS", 92, (255, 255, 255), 12) - 26
+    y = zeile(img, y, "PLÄTZCHEN", 150, GELB, 15, winkel=-3.0, maxb=940) - 50
+    y = zeile(img, y, "GEGESSEN?", 150, GELB, 15, winkel=-3.0, maxb=940) - 14
+    zeile(img, y, "Die Lösung ist im Bild versteckt.", 52, (255, 255, 255), 8)
     ziel = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "out", "titelbild.png")
     os.makedirs(os.path.dirname(os.path.abspath(ziel)), exist_ok=True)
     img.convert("RGB").save(ziel)

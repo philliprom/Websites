@@ -54,11 +54,14 @@ EIS = (214, 240, 255)
 ROSA = (255, 178, 214)     # Folge 8: Mama am Telefon
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"01b_tag13": 1200, "02b_klingel": 1180, "06a_bernd": 1180, "09b_winken": 1200, "10a_schatz": 1200,   # unter Mund und Kinn
-              "10b_sitz_doch": 1200, "11a_oma_kreuz": 1200, "02a_sms": 1215, "09c_handy": 1180,
-              "03b_kein_wort": 1210, "04a_umarmung": 1200, "06b_lachen": 1200,
-              "07a_fotos": 1110, "08a_dackel": 700,                                                                  # zwischen den Fotoreihen
-              "05a_kleinen": 440, "05b_gesichter": 400, "12a_nummer": 440, "07b_enterbt": 400, "11b_erkenntnis": 380}  # über den Köpfen
+CAP_Y_SHOT = {"01a_dose": 760,                                   # zwischen Omas Kinn und der Dose
+              "04a_vorher": 640, "12a_karton": 560, "11a_muetze": 520, "16a_dackel": 560,   # über Dose, Karton, Mütze, Dackel
+              "15a_nachbar": 820,                                 # über dem Kreis um die Dosen
+              "09b_drei": 1180, "09c_zwei": 1180, "09d_eins": 1180, "10a_bernd": 1150}      # unter Mund und Kinn
+# Sprecherfarben der Aussagen (Erzähler weiß; Schlüsselwörter gelb)
+FARBE_WER = {"oma": (255, 206, 160), "bernd": (172, 236, 182), "gabi": (255, 178, 214), "lena": (160, 220, 255),
+             "nachbar": (212, 194, 255)}
+COUNTDOWN = {"drei", "zwei", "eins"}
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
 SCHILD_POS = {"TATÜTATA": (175, 520), "GRRR": (190, 1010)}   # Folge 8: Sirene über dem blauen Fenster (rechts, über den TikTok-Knöpfen)
@@ -131,14 +134,15 @@ for l in TL["lines"]:
         t1 = l["start"] + (ws[i + 1][0] if i + 1 < len(ws) else b + 0.18)
         key = norm(w).replace("hai", "high")
         high = rk is not None and i == rk + 4
-        if high:
-            img = text_bild(anzeige(w), 176, GELB, stroke=13, maxb=WORT_MAX)
+        farbe = FARBE_WER.get(l["who"], WEISS)
+        if high or (l["id"] == "p09" and key.strip("-") in COUNTDOWN):
+            img = text_bild(anzeige(w), 190, GELB, stroke=13, maxb=WORT_MAX)
         elif key in gelb or key.strip("-") in gelb:
             img = text_bild(anzeige(w), 128, GELB, maxb=WORT_MAX)
         elif key in KLEIN:
-            img = text_bild(anzeige(w), 88, ROSA if l["who"] == "mama" else WEISS, maxb=WORT_MAX)
+            img = text_bild(anzeige(w), 88, farbe, maxb=WORT_MAX)
         else:
-            img = text_bild(anzeige(w), 118, ROSA if l["who"] == "mama" else WEISS, maxb=WORT_MAX)
+            img = text_bild(anzeige(w), 118, farbe, maxb=WORT_MAX)
         WORTE.append(dict(t0=t0 - 0.03, t1=t1, img=img, high=high))
 WORTE.sort(key=lambda x: x["t0"])
 for cur, nxt in zip(WORTE, WORTE[1:]):
@@ -226,6 +230,8 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
     art, text = e["art"], e["text"]
     if art == "uhr":
         img = pille(text, 70, (255, 255, 255), DUNKEL, icon=icon_uhr)
+    elif art == "zeit":
+        img = pille(text, 62, (255, 236, 200), DUNKEL, icon=icon_uhr)
     elif art == "handy":
         img = pille(text, 78, (255, 255, 255), DUNKEL, icon=icon_handy)
     elif art == "kalt":
@@ -243,15 +249,15 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
     else:
         img = text_bild(text, 96, WEISS)
     _seite = -_seite
-    winkel = {"uhr": 0.0, "kalt": -4.0, "haken": -3.0}.get(art, (-7.0 if _seite > 0 else 6.0))
+    winkel = {"uhr": 0.0, "kalt": -4.0, "haken": -3.0, "zeit": 0.0}.get(art, (-7.0 if _seite > 0 else 6.0))
     if winkel:
         img = img.rotate(winkel, resample=Image.BICUBIC, expand=True)
-    dx = {"uhr": 0, "kalt": 0}.get(art, 170 * _seite)
-    y = {"uhr": 640, "kalt": 470, "handy": 430}.get(art, 600)
+    dx = {"uhr": 0, "kalt": 0, "zeit": 0}.get(art, 170 * _seite)
+    y = {"uhr": 640, "kalt": 470, "handy": 430, "zeit": 400}.get(art, 600)
     if text in SCHILD_POS:
         dx, y = SCHILD_POS[text]
     t_s = SCHILD_T.get(text, e["t"])
-    dauer = 1.15
+    dauer = 1.15 if art != "zeit" else 9.0
     rest = set_ende(t_s) - 0.02 - t_s            # Folge 4: jedes Schild endet am Schnitt (gehört zu seinem Bild),
     if rest >= 0.35:                             # außer es stünde dann kürzer als 0,35 s
         dauer = min(dauer, rest)
@@ -330,6 +336,8 @@ def vignette(stark):
 
 
 HUETTE = set()
+RUECKBLENDE = {"04a_vorher"}
+SEPIA = np.array([[0.393, 0.349, 0.272], [0.769, 0.686, 0.534], [0.189, 0.168, 0.131]], dtype=np.float32)
 DRAUSSEN = {"02a_sms", "02b_klingel", "03a_frau", "13b_refrain"}       # Folge 8: kalter Wintertag vor der Tür
 # Blaulicht: Beginn je Einstellung relativ zum Einstellungsbeginn (wie raum(blau=…) in shots.py), Takt 0,25 s
 BLAU_AB = {"12b_blaulicht": 0.05, "12c_gabi": -0.3, "13a_stueck": -0.2, "13b_refrain": -0.1}
@@ -364,7 +372,11 @@ def grade(a, shot):
         a = grau + (a - grau) * 1.08
         a = a * np.array([0.97, 1.0, 1.05], dtype=np.float32) + np.array([0, 1, 5], dtype=np.float32)
         return a * vignette(0.3)
-    if st in ("eltern", "nachbarn"):     # warmes Wohnzimmerlicht, etwas gedämpft
+    if shot["id"] in RUECKBLENDE:        # Krimi: Rückblende in Sepia, starke Vignette (Körnung in compose)
+        g = a @ SEPIA
+        a = 0.82 * g + 0.18 * a
+        return a * vignette(0.75)
+    if st in ("eltern", "nachbarn", "krimi"):     # warmes Wohnzimmerlicht, etwas gedämpft
         a = a * np.array([1.03, 0.98, 0.93], dtype=np.float32) + np.array([3, 1, 0], dtype=np.float32)
         return a * vignette(0.45)
     a = a * np.array([1.05, 1.0, 0.92], dtype=np.float32) + np.array([4, 2, 0], dtype=np.float32)
@@ -534,6 +546,150 @@ def blaulicht(a, t, shot):
     return a * (1 - k) + np.array([40, 105, 255], dtype=np.float32) * k
 
 
+
+# ---------------------------------------------------------------- Krimi: Namen, Kreise, Rückspulen, Körnung
+PUNKTE = {}
+
+
+def punkte_laden(pdir):
+    for sh in SHOTS:
+        p = os.path.join(pdir, f'punkte_{sh["id"]}.json')
+        if os.path.exists(p):
+            d = json.load(open(p))
+            PUNKTE[sh["id"]] = {int(k): v for k, v in d.items()}
+
+
+def punkt(sid, key, t):
+    """Bildposition (px) und Größe eines markierten Punkts zur Zeit t (nächstes gerendertes Bild)."""
+    d = PUNKTE.get(sid)
+    if not d:
+        return None
+    f = int(round(t * FPS)) + 1
+    ks = sorted(d)
+    f = min(max(f, ks[0]), ks[-1])
+    while f not in d and f > ks[0]:
+        f -= 1
+    v = d.get(f, {}).get(key)
+    if v is None:
+        return None
+    return v[0] * W, v[1] * H, v[2]
+
+
+def namensschild(text, size=74):
+    """Fahndungsfoto-Tafel: schwarz mit weißer Schrift."""
+    img = pille(text, size, (24, 22, 30), (255, 255, 255))
+    return img
+
+
+NAMEN_FOTO = {"05a_bernd": "#1  BERND", "06a_gabi": "#2  GABI", "07a_lena": "#3  LENA", "08a_nachbar": "#4  NACHBAR"}
+NAMEN_IMG = {sid: namensschild(t) for sid, t in NAMEN_FOTO.items()}
+TAG_IMG = {nm: pille(nm.upper(), 46, (255, 255, 255), DUNKEL) for nm in ("Bernd", "Gabi", "Lena", "Nachbar")}
+TAG_SHOTS = {"09a_na"}
+# Rote Kreise: Einstellung -> (Zeit, Radius in m am Objekt, Mindestradius px)
+KREISE = {"11a_muetze": (WT("p11", 7), 0.23, 120), "12a_karton": (WT("p12", 2), 0.27, 140),
+          "14a_lena_folie": (WT("p13", 8), 0.08, 85), "15a_nachbar": (WT("p14", 10) + 0.2, 0.2, 100)}
+RUECKSPUL = {"11a_muetze": 0.55}
+ENDE_TEXT = (LINE["p15"]["end"] + 0.35, "RICHTIG GERATEN?")
+ENDE_IMG = pille(ENDE_TEXT[1], 74, GELB, DUNKEL)
+
+
+def kreis(img, t, shot):
+    k = KREISE.get(shot["id"])
+    if not k or t < k[0]:
+        return
+    pt = punkt(shot["id"], "kreis", t)
+    if pt is None:
+        return
+    x, y, r = pt
+    rad = max(k[2], r * k[1] / 16.0 * W)
+    u = min(1.0, (t - k[0]) / 0.3)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    box = (x - rad * 1.15, y - rad, x + rad * 1.15, y + rad)
+    end = -80 + 380 * ease(u)
+    d.arc(box, -80, end, fill=(255, 255, 255, 235), width=22)
+    d.arc(box, -80, end, fill=ROT + (255,), width=13)
+    img.alpha_composite(lay)
+
+
+def rueckspulen(a, t, shot):
+    """VHS-Rückspulen am Anfang der Einstellung: Zeilen verschoben, Farbsäume, Rauschband."""
+    dur = RUECKSPUL.get(shot["id"])
+    if dur is None:
+        return a
+    u = t - shot["t0"]
+    if not 0 <= u < dur:
+        return a
+    st = 1.0 - u / dur
+    rg = np.random.RandomState(int(t * 1000) % 100000)
+    out = a.copy()
+    rows = np.arange(H)
+    shift = (np.sin(rows / 37.0 + t * 40) * 26 * st + rg.randn(H) * 7 * st).astype(int)
+    for y0 in range(0, H, 8):
+        out[y0:y0 + 8] = np.roll(a[y0:y0 + 8], shift[y0], axis=1)
+    out[..., 0] = np.roll(out[..., 0], int(14 * st), axis=1)
+    out[..., 2] = np.roll(out[..., 2], -int(14 * st), axis=1)
+    by = int((u / dur) * H * 1.3) % H
+    band = slice(max(0, by - 40), min(H, by + 40))
+    out[band] = out[band] * 0.4 + rg.uniform(120, 255, out[band].shape).astype(np.float32) * 0.6
+    return out * (1 - 0.15 * st) + 18 * st
+
+
+def spul_icon(img, t, shot):
+    dur = RUECKSPUL.get(shot["id"])
+    if dur is None:
+        return
+    u = t - shot["t0"]
+    if not 0 <= u < dur + 0.35:
+        return
+    al = int(255 * min(1.0, (dur + 0.35 - u) / 0.35))
+    d = ImageDraw.Draw(img)
+    x0, y0, s_ = 90, 330, 64
+    for k in range(2):
+        xx = x0 + k * s_ * 0.85
+        d.polygon([(xx + s_, y0), (xx + s_, y0 + s_), (xx, y0 + s_ / 2)], fill=(255, 255, 255, al),
+                  outline=(20, 16, 26, al))
+    f = font(54)
+    d.text((x0 + 2 * s_ * 0.85 + 26, y0 + 2), "ZURÜCK", font=f, fill=(255, 255, 255, al), stroke_width=5,
+           stroke_fill=(20, 16, 26, al))
+
+
+def koernung(a, t, shot):
+    if shot["id"] not in RUECKBLENDE:
+        return a
+    rg = np.random.RandomState(int(t * FPS) + 11)
+    n_ = rg.randn(H // 2, W // 2).astype(np.float32)
+    n_ = np.repeat(np.repeat(n_, 2, axis=0), 2, axis=1)[..., None] * 9.0
+    flick = 1.0 + 0.04 * math.sin(t * 47.0)
+    return a * flick + n_
+
+
+def namen(img, t, shot):
+    if shot["id"] in NAMEN_IMG:
+        ov = NAMEN_IMG[shot["id"]]
+        u = t - shot["t0"]
+        sc = 1.0 + 0.25 * max(0.0, 1 - u / 0.12)
+        if sc > 1.001:
+            ov = ov.resize((int(ov.width * sc), int(ov.height * sc)), Image.BILINEAR)
+        img.alpha_composite(ov, ((W - ov.width) // 2, 330 - ov.height // 2))
+    if shot["id"] in TAG_SHOTS:
+        u = t - shot["t0"]
+        for k_, nm in enumerate(("Bernd", "Gabi", "Lena", "Nachbar")):
+            pt = punkt(shot["id"], nm, t)
+            if pt is None or u < 0.15 * k_:
+                continue
+            ov = TAG_IMG[nm]
+            x = int(min(max(pt[0] - ov.width / 2, 8), W - ov.width - 8))
+            img.alpha_composite(ov, (x, int(pt[1] - ov.height)))
+    if t >= ENDE_TEXT[0]:
+        ov = ENDE_IMG
+        u = t - ENDE_TEXT[0]
+        sc = 1.0 + 0.3 * max(0.0, 1 - u / 0.12)
+        if sc > 1.001:
+            ov = ov.resize((int(ov.width * sc), int(ov.height * sc)), Image.BILINEAR)
+        img.alpha_composite(ov, ((W - ov.width) // 2, 400 - ov.height // 2))
+
+
 def compose(frame, t, fdir):
     shot = set_at(t)
     fx = shot.get("fx") or []
@@ -543,11 +699,13 @@ def compose(frame, t, fdir):
         a = bloom(a, 185, 0.7)
     elif shot["set"] == "kiosk":
         a = bloom(a, 205, 0.45)
-    elif shot["set"] in ("eltern", "nachbarn"):         # Kerzen am Adventskranz, Lichterkette
+    elif shot["set"] in ("eltern", "nachbarn", "krimi"):         # Kerzen am Adventskranz, Lichterkette
         a = bloom(a, 215, 0.35)
     elif shot["set"] in ("markt", "schlange"):   # Folge 6/7: warme Birnen an Buden und Lichterketten
         a = bloom(a, 215, 0.4)
     a = blaulicht(a, t, shot)
+    a = koernung(a, t, shot)
+    a = rueckspulen(a, t, shot)
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
     z = refrain_zoom(t)
     if z > 1.0005:
@@ -555,6 +713,9 @@ def compose(frame, t, fdir):
         img = img.resize((zw, zh), Image.BILINEAR).crop(((zw - W) // 2, (zh - H) // 2, (zw - W) // 2 + W,
                                                           (zh - H) // 2 + H))
     frost(img, t)
+    kreis(img, t, shot)
+    namen(img, t, shot)
+    spul_icon(img, t, shot)
     if "glitzer" in fx:
         glitzer(img, t, shot)
     col, al = blitz(t)
@@ -613,6 +774,7 @@ def frame_path(fdir, f):
 
 def main():
     fdir = sys.argv[1]
+    punkte_laden(os.path.join(BUILD, "punkte"))
     nf = int(round(TOTAL * FPS))
     if len(sys.argv) > 2 and sys.argv[2] == "vorschau":
         for tt in [float(x) for x in sys.argv[3].split(",")]:
@@ -639,7 +801,7 @@ def main():
                 print(f"{f}/{nf}", flush=True)
         enc.stdin.close()
         enc.wait()
-    varianten = [("so_high_folge8_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
+    varianten = [("wer_wars_omas_plaetzchen.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
     for name, mix in varianten:
         src = os.path.join(BUILD, mix)
         if not os.path.exists(src):

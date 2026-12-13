@@ -56,6 +56,8 @@ OMA_DOSE = (1.0, 4.35)                           # Oma vor dem Couchtisch mit de
 OMA_REIHE = (2.05, 2.55)                         # Oma vor der Gegenüberstellung (von hinten)
 DACKEL_ENDE = ((EL.TISCH[0] + 0.1, EL.TISCH[1] - 0.02), 20.0)    # unter dem Couchtisch, Blick zur Kamera (−Y)
 OMA_13 = (3.4, 0.95)                             # Oma neben Bernd (Profil, Blick zu ihm)
+SCHILD_PUNKTE = {"Bernd": ("Bernd_kopf", (0.0, 0.0, 0.55)), "Gabi": ("Gabi_kopf", (0.0, 0.0, 0.45)),
+                 "Lena": ("Lena_kopf", (0.0, 0.0, 0.48)), "Nachbar": ("Nachbar_kopf", (0.0, 0.0, 0.47))}
 SCHNEE_V = 0.55                                  # Fallgeschwindigkeit m/s
 
 
@@ -96,9 +98,10 @@ def schnee(c):
     c.schieb("schneefall", keys, ease="linear")
 
 
-def raum(c, dackel=None, dose=False):
+def raum(c, dackel=None, dose=False, dackel_vor=None):
     """Kerzen flackern, Schnee fällt, Blaulicht aus; Dackel ((x, y), rot) oder versteckt; volle Dose nur in der
-    Rückblende auf dem Couchtisch."""
+    Rückblende auf dem Couchtisch. dackel_vor=(t, dy): Dackel steht erst dy weiter hinten (unterm Tisch versteckt)
+    und kommt ab t nach vorn."""
     c.dreh("elterntuer", 2, [(c.t0, 0.0)])
     for k in range(3):
         c.wackel(f"adventskranz_flamme_{k}", 1, c.t0, c.t1 + 1.0, 7.0, 3.1 + k)
@@ -110,7 +113,11 @@ def raum(c, dackel=None, dose=False):
         c.schieb("dackel", [(c.t0, WEG)])
     else:
         (x, y), rot = dackel
-        c.schieb("dackel", [(c.t0, (x, y, 0.0))])
+        if dackel_vor is None:
+            c.schieb("dackel", [(c.t0, (x, y, 0.0))])
+        else:
+            tv, dy = dackel_vor
+            c.schieb("dackel", [(c.t0, (x, y + dy, 0.0)), (tv, (x, y + dy, 0.0)), (tv + 0.45, (x, y, 0.0))])
         c.dreh("dackel", 2, [(c.t0, rot)])
         c.wackel("dackel_schwanz", 2, c.t0, c.t1 + 0.3, 30.0, 5.0)
 
@@ -194,7 +201,7 @@ def s01a(c):
     o.say(c.S("o01"), c.env("o01"))
     c.pov.shake = 0.5
     k = V((OMA_DOSE[0], OMA_DOSE[1], KZ["Oma"]))
-    c.pov.at(c.t0, k + V((0.0, -1.6, -0.08)), k + V((0.0, 0.0, -0.26)), 0.01, lens=35)
+    c.pov.at(c.t0, k + V((0.0, -1.6, -0.08)), k + V((0.0, 0.0, -0.4)), 0.01, lens=35)
     c.pov.at(c.t0 + 0.05, k + V((0.0, -1.45, -0.08)), None, max(0.6, c.t1 - c.t0), lens=35)
     c.pov.stoss(c.W("o01", 1), 0.02, 0.4)
 
@@ -364,9 +371,10 @@ def s09a(c):
     (Zeit zum Mitraten)."""
     raum(c)
     reihe(c)
+    c.punkte.update(SCHILD_PUNKTE)
     c.pov.shake = 0.5
-    c.pov.at(c.t0, (2.05, 3.35, 1.4), (2.05, REIHE_Y, 1.15), 0.01, lens=21)
-    c.pov.at(c.t0 + 0.05, (2.05, 2.85, 1.36), None, max(0.6, c.t1 - c.t0), lens=21)
+    c.pov.at(c.t0, (1.95, 3.42, 1.42), (1.95, REIHE_Y, 1.15), 0.01, lens=18)
+    c.pov.at(c.t0 + 0.05, (1.95, 3.3, 1.4), None, max(0.6, c.t1 - c.t0), lens=18)
 
 
 def zoom_auf(c, wer, augen=None, mund=None):
@@ -429,6 +437,7 @@ def s11a(c):
     cam0 = V((X0 + 2.5, EL.FENSTER_Y + 0.12, 1.5))
     b = bernd(c, B_FENSTER, heading(B_FENSTER, cam0), look="cam", augen="wach")
     b.arm(c.t0, "r", "stehen", 0.01)
+    c.punkte["kreis"] = ("Bernd_kopf", (0.0, 0.0, 0.32))      # Mitte der Wollmütze
     c.pov.shake = 0.15
     k = V((B_FENSTER[0], B_FENSTER[1], KZ["Bernd"]))
     c.pov.at(c.t0, k + V((1.25, -0.28, 0.05)), k + V((0.0, -0.12, 0.08)), 0.01, lens=30)
@@ -442,6 +451,7 @@ def s12a(c):
     c.pov.shake = 0.15
     kx, ky = EL.KARTON
     p = V((kx + 0.02, ky, EL.FENSTERBANK_Z + 0.1))
+    c.punkte["kreis"] = ("welt", tuple(p))
     c.pov.at(c.t0, p + V((0.95, 0.42, 0.2)), p + V((0, 0.03, 0.0)), 0.01, lens=30)
     c.pov.at(c.t0 + 0.05, p + V((0.8, 0.35, 0.16)), None, max(0.8, c.t1 - c.t0), lens=30)
 
@@ -476,12 +486,13 @@ def s14a(c):
     f.arm(c.t0, "l", "tisch", 0.01)
     f.arm(c.t0, "r", "handy_schauen", 0.01)     # Hand mit dem Stanniol über der Tischkante
     c.halte("Lena_s", "r", "folie")
+    c.punkte["kreis"] = "handfolie_Lena_s_r"
     c.pov.shake = 0.15
     k = V((x, y, KZ["Lena_s"] + L_HOCH))
     c.pov.at(c.t0, k + V((-0.42, 0.85, 0.22)), k + V((0.0, 0.12, -0.05)), 0.01, lens=30)
     t_h = c.W("p13", 7)
-    hand = k + V((0.12, 0.22, -0.32))
-    c.pov.at(t_h - 0.15, hand + V((-0.3, 0.5, 0.26)), hand, 0.45, lens=34)
+    ziel = V((-2.565, 2.6, 0.86)) + V((0.0, -0.06, 0.12))   # Stanniol (gemessen) und darüber ihr Gesicht
+    c.pov.at(t_h - 0.15, ziel + V((-0.32, 0.55, 0.22)), ziel, 0.45, lens=30)
 
 
 @shot("14b_gabi", "krimi", lambda T: T.S("p13b") - 0.1)
@@ -516,6 +527,7 @@ def s15a(c):
     f.arm(c.t0, "r", "dose", 0.01)
     c.halte("Nachbar_s", "r", "energy")
     zucken(f, c.t0 + 0.2, c.t1, 0.45)
+    c.punkte["kreis"] = ("welt", (EL.DOSEN_SOFA[0], EL.DOSEN_SOFA[1], 0.07))
     c.pov.shake = 0.35
     k = V((N_SOFA[0], N_SOFA[1], KZ["Nachbar_s"]))
     c.pov.at(c.t0, k + V((0.3, -1.3, -0.1)), k + V((0.05, 0.0, -0.18)), 0.01, lens=28)
@@ -528,11 +540,11 @@ def s15a(c):
 def s16a(c):
     """„Und das allerletzte Plätzchen? Das hat der Dackel.“ – erst der leere Couchtisch, auf „Das hat“ runter auf
     Augenhöhe des Dackels: Er schaut mit dem Zimtstern im Maul unter dem Tisch hervor (Schwanz wedelt)."""
-    raum(c, dackel=DACKEL_ENDE)
+    t_d = c.W("p15", 4)
+    raum(c, dackel=DACKEL_ENDE, dackel_vor=(t_d - 0.2, 0.24))
     c.wackel("dackel_kopf", 0, c.t0, c.t1 + 0.5, 6.0, 4.0)
     c.pov.shake = 0.2
     (x, y), _ = DACKEL_ENDE
-    c.pov.at(c.t0, (x + 0.1, y - 1.3, 0.9), (x - 0.05, y - 0.05, 0.44), 0.01, lens=28)
-    t_d = c.W("p15", 4)
+    c.pov.at(c.t0, (x + 0.1, y - 0.78, 1.25), (x - 0.05, y - 0.05, 0.42), 0.01, lens=28)   # steil auf die leere Platte
     c.pov.at(t_d - 0.15, (x + 0.12, y - 1.25, 0.3), (x - 0.05, y - 0.28, 0.27), 0.5, lens=28)
     c.pov.at(t_d + 0.4, (x + 0.1, y - 1.05, 0.29), None, max(0.6, c.t1 - t_d - 0.4), lens=30)

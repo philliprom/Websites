@@ -354,10 +354,15 @@ def projektion(c, sc, cam, frames, zeit):
         cp = cam.matrix_world.translation.copy()
         rec = {}
         for key, nm in c.punkte.items():
-            ob = O.get(nm)
-            if ob is None:
-                continue
-            p = ob.matrix_world.translation.copy()
+            # nm: Objektname, (Objektname, lokaler Versatz) oder ("welt", Weltpunkt)
+            if isinstance(nm, (tuple, list)) and nm[0] == "welt":
+                p = Vector(nm[1])
+            else:
+                name, off = (nm[0], nm[1]) if isinstance(nm, (tuple, list)) else (nm, (0.0, 0.0, 0.0))
+                ob = O.get(name)
+                if ob is None:
+                    continue
+                p = ob.matrix_world @ Vector(off)
             co = world_to_camera_view(sc, cam, p)
             if co.z <= 0:
                 continue
@@ -492,6 +497,8 @@ def run(shot, t0, t1, base_dir, out_dir, test=False, only=None, out_path=None):
         json.dump(pkt, open(os.path.join(out_dir, f'punkte_{shot["id"]}.json'), "w"))
     else:
         json.dump(pkt, open(os.path.join(out_dir, "punkte_standbild.json"), "w"))
+    if os.environ.get("NUR_PUNKTE"):     # nur Bildpositionen für den Schnitt (Kreise, Namensschilder), kein Rendern
+        return
     if test or only is not None:
         for f in frames:
             sc.frame_set(f)
