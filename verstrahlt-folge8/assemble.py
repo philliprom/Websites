@@ -1,8 +1,8 @@
-"""Schnitt SO HIGH · Folge 6 „Weihnachtsmarkt“ (Vorlage Folge 5): Farbstimmung je Set (Zimmer Monitorlila, Markt/Straße klarer Wintertag, Kiosk
-warm, Elternwohnung warm gedämpft), Leuchten von Monitoren, Kühlschränken und Kerzen, Wort-für-Wort-Untertitel in der
-Bildmitte (Schlüsselwörter gelb, kleine Wörter kleiner), Schilder und Geräuschwörter (Uhr „216 STUNDEN“, Haken-Schilder
-„HEUTE: 24.12.“ und „MIT HOSE“, rotes „27.12.“ mit weißem Schlag), Refrain-Effekt (Ranzoom, wackelndes HIGH, Funkeln),
-Sprechblasen (Kassierer, Mama). Das Ende läuft in den Anfang („Du bist so fucking high.“).
+"""Schnitt SO HIGH · Folge 8 „Der dritte Advent“ (Vorlage Folge 7): Farbstimmung je Einstellung (Nachbarwohnzimmer
+warm, draußen kalter Wintertag), Leuchten von Kerzen und Lichterkette, Wort-für-Wort-Untertitel (Schlüsselwörter gelb,
+kleine Wörter kleiner, Mama am Telefon rosa), Schilder und Geräuschwörter (Uhr „312 STUNDEN“, „GRRR“, Handy „MAMA“,
+„TATÜTATA“), Blaulicht-Flackern ab der Sirene (im Takt des Fensters im Bild), Refrain-Effekt (Ranzoom, wackelndes HIGH,
+Funkeln). Das Ende läuft in den Anfang („Du bist so fucking high.“).
 
   python3 assemble.py <frames-ordner> [vorschau t1,t2,…]     vorschau: Standbilder nach build/check_<t>.png
   python3 assemble.py <frames-ordner> ohne_musik              zweite Fassung mit Ton ohne Musik (für einen TikTok-Sound)
@@ -51,18 +51,21 @@ WEISS = (255, 255, 255)
 ROT = (255, 59, 48)
 DUNKEL = (20, 16, 26)
 EIS = (214, 240, 255)
+ROSA = (255, 178, 214)     # Folge 8: Mama am Telefon
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"01b_tag12": 1190, "08a_laune": 1200, "12a_lieferzeit": 1200,   # Folge 7: unter Mund und Kinn
-              "11c_heiligabend": 1200,                                          # unter seinem Zwinkern
-              "04a_zettel": 1215,                                               # Kopf der Wunschzettel frei
-              "04b_vorbereitet": 560, "05b_bon": 335, "11b_bon_hoch": 335}      # über den Augen / über dem Bon
+CAP_Y_SHOT = {"01b_tag13": 1200, "06a_bernd": 1180, "09b_winken": 1200, "10a_schatz": 1200,   # unter Mund und Kinn
+              "10b_sitz_doch": 1200, "11a_oma_kreuz": 1200, "02a_sms": 1215, "09c_handy": 1180,
+              "03b_kein_wort": 1210, "04a_umarmung": 1200, "06b_lachen": 1200,
+              "07a_fotos": 1110,                                                                  # zwischen den Fotoreihen
+              "05a_kleinen": 440, "05b_gesichter": 400, "07b_enterbt": 400, "11b_erkenntnis": 380}  # über den Köpfen
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
-SCHILD_POS = {}               # Folge 7: alle Schilder auf der Standardposition
+SCHILD_POS = {"TATÜTATA": (175, 520)}   # Folge 8: Sirene über dem blauen Fenster (rechts, über den TikTok-Knöpfen)
 SCHILD_T = {}   # Folge 5: alle Schilder zum Wort
 GER_FARBE = {"FLUPP": (255, 214, 70), "HICKS": (255, 150, 200), "ZISCH": (150, 236, 160), "WAU WAU": (255, 150, 60),
-             "LA LA LAAA": (255, 255, 255), "#@!%!": (255, 90, 90), "KLOPF KLOPF": (255, 214, 70)}
+             "LA LA LAAA": (255, 255, 255), "#@!%!": (255, 90, 90), "KLOPF KLOPF": (255, 214, 70),
+             "GRRR": (255, 140, 60), "TATÜTATA": (110, 175, 255)}
 KLEIN = {"du", "so", "ist", "die", "der", "den", "am", "es", "er", "in", "im", "und", "da", "mit", "zu", "dir", "ein",
          "eine", "einen", "für", "das", "wie", "alle", "auf", "dein", "dich", "an", "was", "seit", "zum", "mal", "sind",
          "dann", "doch", "wenn", "sich"}
@@ -133,9 +136,9 @@ for l in TL["lines"]:
         elif key in gelb or key.strip("-") in gelb:
             img = text_bild(anzeige(w), 128, GELB, maxb=WORT_MAX)
         elif key in KLEIN:
-            img = text_bild(anzeige(w), 88, WEISS, maxb=WORT_MAX)
+            img = text_bild(anzeige(w), 88, ROSA if l["who"] == "mama" else WEISS, maxb=WORT_MAX)
         else:
-            img = text_bild(anzeige(w), 118, WEISS, maxb=WORT_MAX)
+            img = text_bild(anzeige(w), 118, ROSA if l["who"] == "mama" else WEISS, maxb=WORT_MAX)
         WORTE.append(dict(t0=t0 - 0.03, t1=t1, img=img, high=high))
 WORTE.sort(key=lambda x: x["t0"])
 for cur, nxt in zip(WORTE, WORTE[1:]):
@@ -326,8 +329,11 @@ def vignette(stark):
     return _VIG[stark]
 
 
-HUETTE = {"09b_reveal", "09c_knie", "10a_kasse", "10b_drauf", "11a_junge", "11b_bon_hoch", "11c_heiligabend",
-          "12a_lieferzeit"}
+HUETTE = set()
+DRAUSSEN = {"02a_sms", "02b_klingel", "03a_frau", "13b_refrain"}       # Folge 8: kalter Wintertag vor der Tür
+# Blaulicht: Beginn je Einstellung relativ zum Einstellungsbeginn (wie raum(blau=…) in shots.py), Takt 0,25 s
+BLAU_AB = {"12b_blaulicht": 0.05, "12c_gabi": -0.3, "13a_stueck": -0.2, "13b_refrain": -0.1}
+BLAU_TAKT = 0.25
 
 
 def set_at(t):
@@ -353,7 +359,12 @@ def grade(a, shot):
         a = grau + (a - grau) * 1.1
         a = a * np.array([0.98, 1.0, 1.04], dtype=np.float32) + np.array([0, 1, 4], dtype=np.float32)
         return a * vignette(0.3)
-    if st == "eltern":     # warmes Wohnzimmerlicht, etwas gedämpft
+    if shot["id"] in DRAUSSEN:   # Folge 8: draußen klarer, kalter Wintertag
+        grau = a.mean(axis=2, keepdims=True)
+        a = grau + (a - grau) * 1.08
+        a = a * np.array([0.97, 1.0, 1.05], dtype=np.float32) + np.array([0, 1, 5], dtype=np.float32)
+        return a * vignette(0.3)
+    if st in ("eltern", "nachbarn"):     # warmes Wohnzimmerlicht, etwas gedämpft
         a = a * np.array([1.03, 0.98, 0.93], dtype=np.float32) + np.array([3, 1, 0], dtype=np.float32)
         return a * vignette(0.45)
     a = a * np.array([1.05, 1.0, 0.92], dtype=np.float32) + np.array([4, 2, 0], dtype=np.float32)
@@ -433,7 +444,7 @@ def frost(img, t):
 
 
 # ---------------------------------------------------------------- Blitze (Foto mit Blitz)
-BLITZE = [(WT("p10", 6) + 0.1, 0.85)]     # Folge 7: Foto auf dem Schoß (wie blitz() in shots.py 10b)
+BLITZE = []     # Folge 8: kein Blitz
 
 
 def blitz(t):
@@ -505,6 +516,24 @@ def funkeln(img, t, cap_y):
                 stern(d, x, y, s, col)
 
 
+def blaulicht(a, t, shot):
+    """Folge 8: Blaulicht von draußen, im selben Takt wie das Fenster im Bild (an: kräftig, aus: Nachglühen)."""
+    if shot["id"] not in BLAU_AB:
+        return a
+    t_b = round(shot["t0"] * FPS) / FPS - 0.02 + BLAU_AB[shot["id"]]
+    if t < t_b:
+        return a
+    an = int((t - t_b) / BLAU_TAKT) % 2 == 0
+    u = (t - t_b) % BLAU_TAKT
+    st = (0.2 + 0.06 * math.exp(-u * 20)) if an else 0.05
+    if "glow" not in _VIG:
+        y, x = np.mgrid[0:H, 0:W]
+        r = np.sqrt(((x - W / 2) / (W / 2)) ** 2 + ((y - H / 2) / (H / 2)) ** 2)
+        _VIG["glow"] = (0.45 + 0.55 * np.clip(r - 0.2, 0, 1))[..., None].astype(np.float32)
+    k = st * _VIG["glow"]
+    return a * (1 - k) + np.array([40, 105, 255], dtype=np.float32) * k
+
+
 def compose(frame, t, fdir):
     shot = set_at(t)
     fx = shot.get("fx") or []
@@ -514,10 +543,11 @@ def compose(frame, t, fdir):
         a = bloom(a, 185, 0.7)
     elif shot["set"] == "kiosk":
         a = bloom(a, 205, 0.45)
-    elif shot["set"] == "eltern":         # Kerzen am Adventskranz
+    elif shot["set"] in ("eltern", "nachbarn"):         # Kerzen am Adventskranz, Lichterkette
         a = bloom(a, 215, 0.35)
     elif shot["set"] in ("markt", "schlange"):   # Folge 6/7: warme Birnen an Buden und Lichterketten
         a = bloom(a, 215, 0.4)
+    a = blaulicht(a, t, shot)
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
     z = refrain_zoom(t)
     if z > 1.0005:
@@ -609,7 +639,7 @@ def main():
                 print(f"{f}/{nf}", flush=True)
         enc.stdin.close()
         enc.wait()
-    varianten = [("so_high_folge7_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
+    varianten = [("so_high_folge8_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
     for name, mix in varianten:
         src = os.path.join(BUILD, mix)
         if not os.path.exists(src):

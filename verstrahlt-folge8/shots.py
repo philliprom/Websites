@@ -384,22 +384,22 @@ def s05a(c):
 
 @shot("05b_gesichter", "nachbarn", lambda T: T.W("p05", 6))
 def s05b(c):
-    """„Und irgendwie neue Gesichter.“ – du beugst dich ganz nah zum Kind neben dir und kneifst die Augen zusammen,
-    das Kind lehnt sich weg."""
+    """„Und irgendwie neue Gesichter.“ – aus deiner Sicht: du beugst dich ganz nah zum Kind neben dir und musterst
+    es, das Kind lehnt sich erschrocken weg."""
     raum(c)
-    fs = tafel(c)
+    fs = tafel(c, look="cam")
     k2 = fs["Kind2_s"]
-    k2.bend(c.t0, (-10.0, 0.0), 0.01)
-    k2.mund(c.t0, "schock", 0.01)
-    g = gamer_sitz(c, look=kopf("Kind2_s"), schwank=0.4)
-    g.eyes(c.t0, "schmal", 0.01)
-    g.brow(c.t0, "skeptisch", 0.01)
-    g.bend(c.t0, (0.0, 0.0), 0.01)
-    g.bend(c.t0 + 0.1, (24.0, -26.0), 0.5)
+    k2.bend(c.t0, (0.0, 0.0), 0.01)
+    k2.bend(c.t0 + 0.25, (-12.0, 0.0), 0.4)
+    k2.mund(c.t0 + 0.2, "schock", 0.12)
+    k2.eyes(c.t0 + 0.2, "riesig", 0.12)
     c.pov.shake = 0.3
-    m = (kopf("Gamer_s") + kopf("Kind2_s")) * 0.5
-    c.pov.at(c.t0, m + V((0.55, -0.95, 0.12)), m + V((0, 0, -0.08)), 0.01, lens=28)
-    c.pov.at(c.t0 + 0.05, m + V((0.48, -0.82, 0.1)), None, max(0.8, c.t1 - c.t0))
+    g = kopf("Gamer_s")
+    k = kopf("Kind2_s")
+    d = (k - g).normalized()
+    c.pov.at(c.t0, g + V((0.12, 0.0, 0.02)), k + V((0, 0, 0.02)), 0.01, lens=26)
+    c.pov.at(c.t0 + 0.05, k - d * 0.42 + V((0, 0, 0.04)), None, max(0.6, c.t1 - c.t0 - 0.1), lens=28)
+    c.pov.tilt(c.t0 + 0.1, -8.0, 0.8)
 
 
 @shot("06a_bernd", "nachbarn", lambda T: T.S("p06"))
