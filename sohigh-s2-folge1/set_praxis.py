@@ -29,8 +29,9 @@ TYP_PLATZ = (STUHL_X[0], STUHL_Y)
 HUND_STUHL = (STUHL_X[1], STUHL_Y + 0.08, SITZ_Z + 0.025)    # Dackel steht auf dem Stuhl neben dir
 GAMER_PLATZ = (STUHL_X[2], STUHL_Y)
 OMA_PLATZ = (STUHL_X[3], STUHL_Y)
-BOX_SCHOSS = (STUHL_X[3], STUHL_Y - 0.2, 0.66)               # Katzenbox auf Omas Schoß (Mitte der Unterseite)
+BOX_SCHOSS = (STUHL_X[3], STUHL_Y - 0.2, 0.56)               # Katzenbox auf Omas Schoß (Mitte der Unterseite)
 THEKE = (2.35, 0.3)                                           # Mitte der Theke (lang in Y)
+MON_DY = -0.62          # Monitor seitlich (−Y), damit ihr Gesicht frei bleibt
 THEKE_Z = 1.08
 EMPFANG_POS = (2.98, 0.3)                                     # hinter der Theke, Blick −X (rot −90)
 KUNDE_POS = (1.72, 0.3)                                       # vor der Theke, Blick +X (rot 90)
@@ -55,7 +56,7 @@ SCHILD = (AUSSEN[0] - 1.05, FASSADE_Y - 0.035, 2.45)          # Mitte des Praxis
 SCHILD_GR = (1.4, 0.62)
 TUER_A = (AUSSEN[0] + 0.75, FASSADE_Y)                        # Haustür (Mitte unten)
 # Schnee auf „TIER“: Bereich im Schild (Anteil der Breite 0,16…0,53, untere Zeile)
-SCHNEE_TIER = (SCHILD[0] - 0.7 + 0.345 * 1.4, SCHILD[1] - 0.05, SCHILD[2] - 0.15)
+SCHNEE_TIER = (SCHILD[0] - 0.7 + 0.335 * 1.4, SCHILD[1] - 0.05, SCHILD[2] - 0.15)
 
 
 def _wandbild(name, datei, size, loc, rot=(90, 0, 0), rahmen=None, tiefe=0.012):
@@ -190,18 +191,19 @@ def wartezimmer():
     T.cylinder("w_halsstaender_fuss", 0.18, 0.02, st, loc=(0.9, STUHL_Y + 0.15, 0.01), line=0.002, segs=16)
     # Theke „Anmeldung“ (lang in Y), Computer, Klingel, Schale mit Leckerli, Ablage hinten
     tx_, ty_ = THEKE
+    md_ = ty_ + MON_DY
     T.box("w_theke", (0.62, 2.0, THEKE_Z), T.mat("W_theke", "#2f8f86"), loc=(tx_, ty_, THEKE_Z / 2), line=0.008)
     T.box("w_theke_front", (0.02, 1.9, 0.5), T.mat("W_theke_holz", "#d9b07a"), loc=(tx_ - 0.32, ty_, 0.62), line=0.003)
     T.box("w_thekenplatte", (0.72, 2.1, 0.05), T.mat("W_platte", "#f4efe6"), loc=(tx_, ty_, THEKE_Z + 0.025),
           line=0.006)
     T.box("w_schreibtisch", (0.6, 2.0, 0.04), T.mat("W_platte", "#f4efe6"), loc=(tx_ + 0.6, ty_, 0.76), line=0.004)
     mon = T.mat("W_monitor", "#23262c")
-    o = T.box("w_monitor", (0.06, 0.52, 0.34), mon, loc=(tx_ + 0.05, ty_ - 0.35, THEKE_Z + 0.27), line=0.004,
+    o = T.box("w_monitor", (0.06, 0.52, 0.34), mon, loc=(tx_ + 0.05, md_, THEKE_Z + 0.27), line=0.004,
               bevel=0.01)
-    T.box("w_monitor_bild", (0.01, 0.46, 0.28), T.mat("W_monitor_bild", "#bfe0ff"), loc=(tx_ + 0.085, ty_ - 0.35,
+    T.box("w_monitor_bild", (0.01, 0.46, 0.28), T.mat("W_monitor_bild", "#bfe0ff"), loc=(tx_ + 0.085, md_,
                                                                                          THEKE_Z + 0.27), line=0)
-    T.cylinder("w_monitor_fuss", 0.02, 0.12, mon, loc=(tx_ + 0.07, ty_ - 0.35, THEKE_Z + 0.08), line=0.002, segs=8)
-    T.box("w_tastatur", (0.16, 0.42, 0.02), T.mat("W_tastatur", "#e8e8e8"), loc=(tx_ + 0.22, ty_ - 0.3, THEKE_Z + 0.06),
+    T.cylinder("w_monitor_fuss", 0.02, 0.12, mon, loc=(tx_ + 0.07, md_, THEKE_Z + 0.08), line=0.002, segs=8)
+    T.box("w_tastatur", (0.16, 0.42, 0.02), T.mat("W_tastatur", "#e8e8e8"), loc=(tx_ + 0.22, ty_ - 0.12, THEKE_Z + 0.06),
           line=0.002)
     T.cylinder("w_klingel", 0.045, 0.04, T.mat("W_gold", "#d9b43a"), loc=(tx_ - 0.22, ty_ + 0.55, THEKE_Z + 0.07),
                line=0.003, segs=16, r2=0.02)
@@ -433,9 +435,9 @@ def beweglich():
     sn = T.empty("schnee_tier", (sx, sy, sz))
     sm = T.mat("A_schnee", "#f6f9fc")
     ss = T.mat("A_schnee_schatten", "#dde7f2")
-    for k, (dx, dz, rx, rz, m) in enumerate(((-0.17, 0.0, 0.36, 0.3, sm), (0.12, 0.02, 0.4, 0.28, sm),
-                                             (-0.02, 0.09, 0.44, 0.2, sm), (0.24, -0.04, 0.2, 0.2, ss),
-                                             (-0.3, -0.05, 0.16, 0.18, ss))):
+    for k, (dx, dz, rx, rz, m) in enumerate(((-0.12, 0.0, 0.3, 0.3, sm), (0.1, 0.02, 0.26, 0.28, sm),
+                                             (-0.02, 0.09, 0.42, 0.2, sm), (0.17, -0.06, 0.14, 0.18, ss),
+                                             (-0.24, -0.05, 0.16, 0.18, ss))):
         T.ellipsoid(f"schnee_tier_{k}", (rx, 0.12, rz), m, loc=(dx, -0.02, dz), parent=sn, line=0.004)
     out.append(sn)
     return out
@@ -470,10 +472,10 @@ def katzenbox(name, loc):
     for sy in (-1, 1):
         T.box(f"{name}_griffbein_{sy}", (0.04, 0.03, 0.05), schale, loc=(0, sy * 0.085, Hh + 0.01), parent=root,
               line=0.002)
-    au = T.empty(f"{name}_augen", (0, -L / 2 + 0.03, Hh * 0.55), root)
+    au = T.empty(f"{name}_augen", (0, -L / 2 - 0.004, Hh * 0.55), root)   # vor der dunklen Innenfläche
     gelb = T.mat("Katzenauge", "#f2d23a")
     for sx in (-1, 1):
-        T.ellipsoid(f"{name}_auge_{sx}", (0.05, 0.02, 0.036), gelb, loc=(sx * 0.045, -0.02, 0), parent=au, line=0)
-        T.ellipsoid(f"{name}_pupille_{sx}", (0.012, 0.022, 0.032), dunkel, loc=(sx * 0.045, -0.027, 0), parent=au,
+        T.ellipsoid(f"{name}_auge_{sx}", (0.05, 0.012, 0.036), gelb, loc=(sx * 0.045, 0.0, 0), parent=au, line=0)
+        T.ellipsoid(f"{name}_pupille_{sx}", (0.012, 0.012, 0.032), dunkel, loc=(sx * 0.045, -0.004, 0), parent=au,
                     line=0)
     return root

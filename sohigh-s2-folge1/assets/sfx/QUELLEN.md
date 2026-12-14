@@ -48,3 +48,13 @@ Keine Namensnennung nötig; hier trotzdem die Quellen.
 | `auto_innen.wav` | https://freesound.org/s/179121/ | Car Interior Driving Down Road.aiff by jc144940 | 0–12 s |
 
 Alle als Mono-WAV (44,1 kHz) aus der HQ-Vorschau umgewandelt (ffmpeg).
+
+## Neu in SO HIGH Staffel 2, Folge 1 (Tierarzt), ebenfalls CC0, Lizenz auf jeder Seite geprüft
+
+| Datei | Freesound | Titel | Ausschnitt |
+|---|---|---|---|
+| `miau.wav` | https://freesound.org/s/66518/ | meow9.wav by freemaster2 | 0,2–1,15 s |
+| `miau2.wav` | https://freesound.org/s/455493/ | Cat Meow.aif by Wrenasmir | 0,04–1,2 s |
+| `wuff.wav` | https://freesound.org/s/361544/ | Small Dog Barking by Jofae | 0,22–0,62 s |
+| `wuff2.wav` | https://freesound.org/s/361544/ | Small Dog Barking by Jofae | 1,5–1,86 s |
+| `kauen.wav` | https://freesound.org/s/241951/ | Chewing Cookies by DSPena | 0,1–3,1 s |

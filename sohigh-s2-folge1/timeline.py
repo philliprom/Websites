@@ -1,4 +1,4 @@
-"""Zeitleiste für SO HIGH · Folge 6 „Weihnachtsmarkt“: Abschnitte hintereinander, kurze Pausen (Erzähler am Stück wie im Vorbild),
+"""Zeitleiste für SO HIGH: Abschnitte hintereinander, kurze Pausen (Erzähler am Stück wie im Vorbild),
 Wortzeiten per Whisper (für die Wort-für-Wort-Untertitel und Schnitte auf Wörter), Ereignisse (Refrain, Schilder).
 
   QA_WHISPER=<whisper-medium> vx/bin/python timeline.py        -> timeline.json, tts_cache/trim/<id>.wav
@@ -19,15 +19,16 @@ CACHE = os.path.join(HERE, "tts_cache")
 TRIM = os.path.join(CACHE, "trim")
 PROV = os.environ.get("PROV") == "1"
 START = 0.05
-GAP = {"p02": 0.2, "p03": 0.25, "p04": 0.2, "p05": 0.2, "p06": 0.2, "p07": 0.25, "p08": 0.3, "p09": 0.4,
-       "k01": 0.45, "p10": 0.4, "k02": 0.6, "p11": 0.45, "p12": 0.35}
-# Folge 8: Pause VOR dem Abschnitt. Vor Mamas „Schatz… Oma sitzt neben mir.“ Stille (die Pointe), danach kurz wirken
-# lassen; vor p09 Platz für das Knurren.
+GAP = {"p02": 0.2, "p03": 0.25, "p04": 0.2, "s00": 0.35, "p05": 0.15, "p06": 0.25, "s01": 0.15, "p07": 0.22,
+       "s02": 0.15, "p08": 0.22, "s03": 0.15, "p09": 0.25, "p10": 0.4, "p11": 0.25, "t01": 0.35, "p12": 0.2,
+       "t02": 0.25, "p13": 0.2, "t03": 0.4, "p14": 0.25, "t04": 0.45, "p15": 0.5}
+# Staffel 2, Folge 1: Pause VOR dem Abschnitt. Frage-Antwort am Empfang mit kurzem Schlag vor jeder Antwort; vor der
+# Pointe „Junge… ich bin Tierarzt.“ Stille, danach wirken lassen.
 GAP_STD = 0.07
 MAX_PAUSE = {"erzaehler": 0.13}    # Pausen im Abschnitt kappen (flüssig wie im Vorbild)
 MAX_PAUSE_STD = 0.3
 MAX_PAUSE_ID = {}   # kurze Sätze nicht verschlucken
-PAUSE_NACH = {"p11": (9, 0.3)}   # nach Wort k Stille einfügen: nach „Du bist in der 13.“ kommt die Sirene
+PAUSE_NACH = {"p09": (0, 0.3), "p13": (7, 0.25), "t04": (0, 0.35), "p15": (9, 0.3)}   # nach Wort k Stille einfügen
 ENDE = 1.8                         # nach dem letzten Refrain kurz stehen lassen, dann läuft das Video in den Anfang
 
 

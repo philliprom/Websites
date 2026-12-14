@@ -318,6 +318,20 @@ def hand_props(c):
                     T.torus(f"handlolli_{nm}_{seite}_ring_{j}_{'ab'[sd > 0]}", r * sk, 0.0062 * sk,
                             T.mat("Lolli_weiss", "#fbfaf6"), loc=(0, sd * 0.0125 * sk, 0), parent=kopf, line=0,
                             segs=28, rsegs=6, axis="Y")
+        elif art == "leckerli":   # Staffel 2, Folge 1: Leckerli-Knochen quer in der Hand
+            import set_praxis as PX
+            piv = T.empty(f"handleckerli_{nm}_{seite}", kw.get("loc", (0.0, -0.035, -0.1)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
+            PX._knochen(f"handleckerli_{nm}_{seite}_k", (0, 0, 0), s=kw.get("s", 1.5), parent=piv)
+        elif art == "halsband":   # Staffel 2, Folge 1: rotes Zeckenhalsband mit goldener Marke (an „hals“)
+            piv = T.empty(f"handhalsband_{nm}", kw.get("loc", (0.0, -0.004, 0.035)), hand)
+            piv.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (-8, 0, 0)))
+            T.torus(f"handhalsband_{nm}_ring", kw.get("r", 0.083), 0.019, T.mat("Halsband_rot", "#d8343f"), parent=piv,
+                    line=0.003, axis="Z", segs=28, rsegs=8)
+            T.cylinder(f"handhalsband_{nm}_marke", 0.024, 0.006, T.mat("Halsband_marke", "#e3b53c"),
+                       loc=(0, -0.1, -0.035), parent=piv, line=0.002, axis="Y", segs=14)
+            T.torus(f"handhalsband_{nm}_oese", 0.012, 0.004, T.mat("Halsband_marke", "#e3b53c"), loc=(0, -0.1, -0.008),
+                    parent=piv, line=0, axis="X", segs=10, rsegs=4)
         elif art == "tuete":
             piv = T.empty(f"handtuete_{nm}_{seite}", (0.0, -0.02, -0.2), hand)
             T.box(f"handtuete_{nm}_{seite}_k", (0.3, 0.16, 0.34), T.mat("Tuete", "#f3efe4"), parent=piv, line=0.004,

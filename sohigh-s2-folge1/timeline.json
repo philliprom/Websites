@@ -1,0 +1,1383 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 7.017,
+   "dur": 6.897,
+   "sub": "Du bist so fucking high. Tag fünfzehn ohne Schlaf. Deine Augen sind so rot, Mama hat dir einen Arzttermin gemacht.",
+   "gelb": [
+    "fucking",
+    "high",
+    "fünfzehn",
+    "rot",
+    "Arzttermin"
+   ],
+   "schilder": [
+    [
+     5,
+     "360 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high."
+    ],
+    [
+     1.724,
+     2.069,
+     "Tag"
+    ],
+    [
+     2.069,
+     2.414,
+     "fünfzehn"
+    ],
+    [
+     2.414,
+     2.759,
+     "ohne"
+    ],
+    [
+     2.759,
+     3.103,
+     "Schlaf."
+    ],
+    [
+     3.103,
+     3.448,
+     "Deine"
+    ],
+    [
+     3.448,
+     3.793,
+     "Augen"
+    ],
+    [
+     3.793,
+     4.138,
+     "sind"
+    ],
+    [
+     4.138,
+     4.483,
+     "so"
+    ],
+    [
+     4.483,
+     4.828,
+     "rot,"
+    ],
+    [
+     4.828,
+     5.172,
+     "Mama"
+    ],
+    [
+     5.172,
+     5.517,
+     "hat"
+    ],
+    [
+     5.517,
+     5.862,
+     "dir"
+    ],
+    [
+     5.862,
+     6.207,
+     "einen"
+    ],
+    [
+     6.207,
+     6.552,
+     "Arzttermin"
+    ],
+    [
+     6.552,
+     6.897,
+     "gemacht."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 7.217,
+   "end": 11.01,
+   "dur": 3.793,
+   "sub": "Doktor Krause. Das Schild war halb zugeschneit. Egal. Arzt ist Arzt.",
+   "gelb": [
+    "Krause",
+    "zugeschneit",
+    "Arzt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Doktor"
+    ],
+    [
+     0.345,
+     0.69,
+     "Krause."
+    ],
+    [
+     0.69,
+     1.034,
+     "Das"
+    ],
+    [
+     1.034,
+     1.379,
+     "Schild"
+    ],
+    [
+     1.379,
+     1.724,
+     "war"
+    ],
+    [
+     1.724,
+     2.069,
+     "halb"
+    ],
+    [
+     2.069,
+     2.414,
+     "zugeschneit."
+    ],
+    [
+     2.414,
+     2.759,
+     "Egal."
+    ],
+    [
+     2.759,
+     3.103,
+     "Arzt"
+    ],
+    [
+     3.103,
+     3.448,
+     "ist"
+    ],
+    [
+     3.448,
+     3.793,
+     "Arzt."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 11.26,
+   "end": 16.087,
+   "dur": 4.828,
+   "sub": "Im Wartezimmer riecht es nach nassem Hund. Du riechst an deinem Hoodie. Könnte hinkommen.",
+   "gelb": [
+    "nassem",
+    "Hund",
+    "Hoodie",
+    "hinkommen"
+   ],
+   "schilder": [
+    [
+     8,
+     "SNIFF",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Im"
+    ],
+    [
+     0.345,
+     0.69,
+     "Wartezimmer"
+    ],
+    [
+     0.69,
+     1.034,
+     "riecht"
+    ],
+    [
+     1.034,
+     1.379,
+     "es"
+    ],
+    [
+     1.379,
+     1.724,
+     "nach"
+    ],
+    [
+     1.724,
+     2.069,
+     "nassem"
+    ],
+    [
+     2.069,
+     2.414,
+     "Hund."
+    ],
+    [
+     2.414,
+     2.759,
+     "Du"
+    ],
+    [
+     2.759,
+     3.103,
+     "riechst"
+    ],
+    [
+     3.103,
+     3.448,
+     "an"
+    ],
+    [
+     3.448,
+     3.793,
+     "deinem"
+    ],
+    [
+     3.793,
+     4.138,
+     "Hoodie."
+    ],
+    [
+     4.138,
+     4.483,
+     "Könnte"
+    ],
+    [
+     4.483,
+     4.828,
+     "hinkommen."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 16.287,
+   "end": 22.149,
+   "dur": 5.862,
+   "sub": "Eine Oma hat eine Box mit Luftlöchern dabei. Die Box miaut. Du miaust zurück. Sie bekreuzigt sich.",
+   "gelb": [
+    "Luftlöchern",
+    "miaut",
+    "zurück",
+    "bekreuzigt"
+   ],
+   "schilder": [
+    [
+     10,
+     "MIAU",
+     "geraeusch"
+    ],
+    [
+     12,
+     "MIAU!",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Eine"
+    ],
+    [
+     0.345,
+     0.69,
+     "Oma"
+    ],
+    [
+     0.69,
+     1.034,
+     "hat"
+    ],
+    [
+     1.034,
+     1.379,
+     "eine"
+    ],
+    [
+     1.379,
+     1.724,
+     "Box"
+    ],
+    [
+     1.724,
+     2.069,
+     "mit"
+    ],
+    [
+     2.069,
+     2.414,
+     "Luftlöchern"
+    ],
+    [
+     2.414,
+     2.759,
+     "dabei."
+    ],
+    [
+     2.759,
+     3.103,
+     "Die"
+    ],
+    [
+     3.103,
+     3.448,
+     "Box"
+    ],
+    [
+     3.448,
+     3.793,
+     "miaut."
+    ],
+    [
+     3.793,
+     4.138,
+     "Du"
+    ],
+    [
+     4.138,
+     4.483,
+     "miaust"
+    ],
+    [
+     4.483,
+     4.828,
+     "zurück."
+    ],
+    [
+     4.828,
+     5.172,
+     "Sie"
+    ],
+    [
+     5.172,
+     5.517,
+     "bekreuzigt"
+    ],
+    [
+     5.517,
+     5.862,
+     "sich."
+    ]
+   ]
+  },
+  {
+   "id": "s00",
+   "who": "empfang",
+   "kind": "zeile",
+   "start": 22.499,
+   "end": 23.199,
+   "dur": 0.7,
+   "sub": "Bello, bitte!",
+   "gelb": [
+    "Bello"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.35,
+     "Bello,"
+    ],
+    [
+     0.35,
+     0.7,
+     "bitte!"
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 23.349,
+   "end": 26.798,
+   "dur": 3.448,
+   "sub": "Ein Typ steht auf. Der heißt Bello. Krasse fucking Eltern.",
+   "gelb": [
+    "Typ",
+    "Bello",
+    "fucking",
+    "Eltern"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Ein"
+    ],
+    [
+     0.345,
+     0.69,
+     "Typ"
+    ],
+    [
+     0.69,
+     1.034,
+     "steht"
+    ],
+    [
+     1.034,
+     1.379,
+     "auf."
+    ],
+    [
+     1.379,
+     1.724,
+     "Der"
+    ],
+    [
+     1.724,
+     2.069,
+     "heißt"
+    ],
+    [
+     2.069,
+     2.414,
+     "Bello."
+    ],
+    [
+     2.414,
+     2.759,
+     "Krasse"
+    ],
+    [
+     2.759,
+     3.103,
+     "fucking"
+    ],
+    [
+     3.103,
+     3.448,
+     "Eltern."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 27.048,
+   "end": 29.461,
+   "dur": 2.414,
+   "sub": "Dann du. Sie guckt nicht mal hoch.",
+   "gelb": [
+    "du",
+    "hoch"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Dann"
+    ],
+    [
+     0.345,
+     0.69,
+     "du."
+    ],
+    [
+     0.69,
+     1.034,
+     "Sie"
+    ],
+    [
+     1.034,
+     1.379,
+     "guckt"
+    ],
+    [
+     1.379,
+     1.724,
+     "nicht"
+    ],
+    [
+     1.724,
+     2.069,
+     "mal"
+    ],
+    [
+     2.069,
+     2.414,
+     "hoch."
+    ]
+   ]
+  },
+  {
+   "id": "s01",
+   "who": "empfang",
+   "kind": "zeile",
+   "start": 29.611,
+   "end": 31.336,
+   "dur": 1.724,
+   "sub": "Wie alt ist er denn?",
+   "gelb": [
+    "alt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Wie"
+    ],
+    [
+     0.345,
+     0.69,
+     "alt"
+    ],
+    [
+     0.69,
+     1.034,
+     "ist"
+    ],
+    [
+     1.034,
+     1.379,
+     "er"
+    ],
+    [
+     1.379,
+     1.724,
+     "denn?"
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 31.556,
+   "end": 32.256,
+   "dur": 0.7,
+   "sub": "Sechsundzwanzig.",
+   "gelb": [
+    "Sechsundzwanzig"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.7,
+     "Sechsundzwanzig."
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "who": "empfang",
+   "kind": "zeile",
+   "start": 32.406,
+   "end": 33.44,
+   "dur": 1.034,
+   "sub": "Ist er geimpft?",
+   "gelb": [
+    "geimpft"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Ist"
+    ],
+    [
+     0.345,
+     0.69,
+     "er"
+    ],
+    [
+     0.69,
+     1.034,
+     "geimpft?"
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 33.66,
+   "end": 34.36,
+   "dur": 0.7,
+   "sub": "Gegen alles.",
+   "gelb": [
+    "alles"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.35,
+     "Gegen"
+    ],
+    [
+     0.35,
+     0.7,
+     "alles."
+    ]
+   ]
+  },
+  {
+   "id": "s03",
+   "who": "empfang",
+   "kind": "zeile",
+   "start": 34.51,
+   "end": 35.544,
+   "dur": 1.034,
+   "sub": "Ist er stubenrein?",
+   "gelb": [
+    "stubenrein"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Ist"
+    ],
+    [
+     0.345,
+     0.69,
+     "er"
+    ],
+    [
+     0.69,
+     1.034,
+     "stubenrein?"
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 35.794,
+   "end": 37.863,
+   "dur": 2.069,
+   "sub": "Meistens. Du bist so fucking high.",
+   "gelb": [
+    "Meistens",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 1,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Meistens."
+    ],
+    [
+     0.345,
+     0.69,
+     "Du"
+    ],
+    [
+     0.69,
+     1.034,
+     "bist"
+    ],
+    [
+     1.034,
+     1.379,
+     "so"
+    ],
+    [
+     1.379,
+     1.724,
+     "fucking"
+    ],
+    [
+     1.724,
+     2.069,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 38.263,
+   "end": 41.712,
+   "dur": 3.448,
+   "sub": "Im Behandlungszimmer hängen Poster. Zecken. Flöhe. Würmer. Krasse scheiß Praxis.",
+   "gelb": [
+    "Zecken",
+    "Flöhe",
+    "Würmer",
+    "scheiß"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Im"
+    ],
+    [
+     0.345,
+     0.69,
+     "Behandlungszimmer"
+    ],
+    [
+     0.69,
+     1.034,
+     "hängen"
+    ],
+    [
+     1.034,
+     1.379,
+     "Poster."
+    ],
+    [
+     1.379,
+     1.724,
+     "Zecken."
+    ],
+    [
+     1.724,
+     2.069,
+     "Flöhe."
+    ],
+    [
+     2.069,
+     2.414,
+     "Würmer."
+    ],
+    [
+     2.414,
+     2.759,
+     "Krasse"
+    ],
+    [
+     2.759,
+     3.103,
+     "scheiß"
+    ],
+    [
+     3.103,
+     3.448,
+     "Praxis."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 41.962,
+   "end": 45.41,
+   "dur": 3.448,
+   "sub": "Der Doktor guckt dich an. Sehr lange. Dann sagt er:",
+   "gelb": [
+    "Doktor",
+    "lange"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Der"
+    ],
+    [
+     0.345,
+     0.69,
+     "Doktor"
+    ],
+    [
+     0.69,
+     1.034,
+     "guckt"
+    ],
+    [
+     1.034,
+     1.379,
+     "dich"
+    ],
+    [
+     1.379,
+     1.724,
+     "an."
+    ],
+    [
+     1.724,
+     2.069,
+     "Sehr"
+    ],
+    [
+     2.069,
+     2.414,
+     "lange."
+    ],
+    [
+     2.414,
+     2.759,
+     "Dann"
+    ],
+    [
+     2.759,
+     3.103,
+     "sagt"
+    ],
+    [
+     3.103,
+     3.448,
+     "er:"
+    ]
+   ]
+  },
+  {
+   "id": "t01",
+   "who": "tierarzt",
+   "kind": "zeile",
+   "start": 45.76,
+   "end": 46.46,
+   "dur": 0.7,
+   "sub": "Sitz.",
+   "gelb": [
+    "Sitz"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.7,
+     "Sitz."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 46.66,
+   "end": 47.36,
+   "dur": 0.7,
+   "sub": "Du sitzt.",
+   "gelb": [
+    "sitzt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.35,
+     "Du"
+    ],
+    [
+     0.35,
+     0.7,
+     "sitzt."
+    ]
+   ]
+  },
+  {
+   "id": "t02",
+   "who": "tierarzt",
+   "kind": "zeile",
+   "start": 47.61,
+   "end": 48.31,
+   "dur": 0.7,
+   "sub": "Braver Junge.",
+   "gelb": [
+    "Braver",
+    "Junge"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.35,
+     "Braver"
+    ],
+    [
+     0.35,
+     0.7,
+     "Junge."
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 48.51,
+   "end": 52.993,
+   "dur": 4.483,
+   "sub": "Er gibt dir ein Leckerli. Schmeckt nach Rind. Du bist so fucking high.",
+   "gelb": [
+    "Leckerli",
+    "Rind",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     5,
+     "MAMPF",
+     "geraeusch"
+    ]
+   ],
+   "refrain": 8,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Er"
+    ],
+    [
+     0.345,
+     0.69,
+     "gibt"
+    ],
+    [
+     0.69,
+     1.034,
+     "dir"
+    ],
+    [
+     1.034,
+     1.379,
+     "ein"
+    ],
+    [
+     1.379,
+     1.724,
+     "Leckerli."
+    ],
+    [
+     1.724,
+     2.069,
+     "Schmeckt"
+    ],
+    [
+     2.069,
+     2.414,
+     "nach"
+    ],
+    [
+     2.414,
+     2.759,
+     "Rind."
+    ],
+    [
+     2.759,
+     3.103,
+     "Du"
+    ],
+    [
+     3.103,
+     3.448,
+     "bist"
+    ],
+    [
+     3.448,
+     3.793,
+     "so"
+    ],
+    [
+     3.793,
+     4.138,
+     "fucking"
+    ],
+    [
+     4.138,
+     4.483,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "t03",
+   "who": "tierarzt",
+   "kind": "zeile",
+   "start": 53.393,
+   "end": 55.462,
+   "dur": 2.069,
+   "sub": "Und… wo ist denn der Hund?",
+   "gelb": [
+    "Hund"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Und…"
+    ],
+    [
+     0.345,
+     0.69,
+     "wo"
+    ],
+    [
+     0.69,
+     1.034,
+     "ist"
+    ],
+    [
+     1.034,
+     1.379,
+     "denn"
+    ],
+    [
+     1.379,
+     1.724,
+     "der"
+    ],
+    [
+     1.724,
+     2.069,
+     "Hund?"
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 55.712,
+   "end": 57.091,
+   "dur": 1.379,
+   "sub": "Du hast keinen Hund.",
+   "gelb": [
+    "keinen",
+    "Hund"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "hast"
+    ],
+    [
+     0.69,
+     1.034,
+     "keinen"
+    ],
+    [
+     1.034,
+     1.379,
+     "Hund."
+    ]
+   ]
+  },
+  {
+   "id": "t04",
+   "who": "tierarzt",
+   "kind": "zeile",
+   "start": 57.541,
+   "end": 58.92,
+   "dur": 1.379,
+   "sub": "Junge… ich bin Tierarzt.",
+   "gelb": [
+    "Tierarzt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Junge…"
+    ],
+    [
+     0.345,
+     0.69,
+     "ich"
+    ],
+    [
+     0.69,
+     1.034,
+     "bin"
+    ],
+    [
+     1.034,
+     1.379,
+     "Tierarzt."
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 59.42,
+   "end": 64.593,
+   "dur": 5.172,
+   "sub": "Du gehst heim. Mit Halsband. Gegen Zecken. Hält sechs Monate. Du bist so fucking high.",
+   "gelb": [
+    "Halsband",
+    "Zecken",
+    "sechs",
+    "Monate",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 10,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "gehst"
+    ],
+    [
+     0.69,
+     1.034,
+     "heim."
+    ],
+    [
+     1.034,
+     1.379,
+     "Mit"
+    ],
+    [
+     1.379,
+     1.724,
+     "Halsband."
+    ],
+    [
+     1.724,
+     2.069,
+     "Gegen"
+    ],
+    [
+     2.069,
+     2.414,
+     "Zecken."
+    ],
+    [
+     2.414,
+     2.759,
+     "Hält"
+    ],
+    [
+     2.759,
+     3.103,
+     "sechs"
+    ],
+    [
+     3.103,
+     3.448,
+     "Monate."
+    ],
+    [
+     3.448,
+     3.793,
+     "Du"
+    ],
+    [
+     3.793,
+     4.138,
+     "bist"
+    ],
+    [
+     4.138,
+     4.483,
+     "so"
+    ],
+    [
+     4.483,
+     4.828,
+     "fucking"
+    ],
+    [
+     4.828,
+     5.172,
+     "high."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.499,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.844,
+   "text": "360 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 14.019,
+   "text": "SNIFF",
+   "art": "geraeusch",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 19.735,
+   "text": "MIAU",
+   "art": "geraeusch",
+   "id": "p04"
+  },
+  {
+   "kind": "schild",
+   "t": 20.425,
+   "text": "MIAU!",
+   "art": "geraeusch",
+   "id": "p04"
+  },
+  {
+   "kind": "refrain",
+   "t": 36.139,
+   "high": 37.518,
+   "id": "p09"
+  },
+  {
+   "kind": "refrain",
+   "t": 51.269,
+   "high": 52.648,
+   "id": "p13"
+  },
+  {
+   "kind": "schild",
+   "t": 50.234,
+   "text": "MAMPF",
+   "art": "geraeusch",
+   "id": "p13"
+  },
+  {
+   "kind": "refrain",
+   "t": 62.868,
+   "high": 64.248,
+   "id": "p15"
+  }
+ ],
+ "total": 66.393,
+ "sr": 24000,
+ "vorlaeufig": true
+}
