@@ -133,7 +133,7 @@ def messen():
 
 
 # Von Hand festgelegte Aufnahmen: Die Wahl nimmt sonst die schnellste (z. B. wenn eine hörbare Pause fehlt).
-FEST = {}
+FEST = {"s01": "s01_radio_3", "t04": "t04_kramer_4", "s03": "s03_radio_3"}   # Tonhöhe wie die übrigen Zeilen der Figur; s03 mit Frage-Melodie
 
 
 def wahl():

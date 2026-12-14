@@ -342,9 +342,11 @@ BLAU_TAKT = 0.25
 
 
 def set_at(t):
+    """Einstellung, deren gerenderte Bilder zur Zeit t laufen (gleiche Rundung wie render_shot.py: erstes Bild
+    round(t0·FPS)+1), sonst bekäme das erste Bild nach manchen Schnitten Untertitelhöhe und Farbe der vorigen."""
     cur = SHOTS[0]
     for s in SHOTS:
-        if s["t0"] <= t + 1e-6:
+        if round(s["t0"] * FPS) / FPS <= t + 1e-6:
             cur = s
     return cur
 

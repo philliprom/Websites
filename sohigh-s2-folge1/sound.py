@@ -1394,7 +1394,7 @@ put(fx, norm(schnueffeln(4, 1.35, 0.08), -31), SCHILD[("p03", "SNIFF")] + 0.35, 
 # p04: die Box miaut (echte Katze, CC0); du miaust zurück; Oma bekreuzigt sich (leises Chor-„Aaah“)
 mi = probe("miau", -3)
 if mi is not None:
-    put(fx, norm(mi, -21), WE("p04", 10) + 0.02, 1.0, 0.25)
+    put(fx, ducken(norm(mi, -21), WE("p04", 10) + 0.02), WE("p04", 10) + 0.02, 1.0, 0.25)
 mi2 = probe("miau2", -3)
 if mi2 is not None:
     x = resample_poly(mi2, 4, 3)                                # tiefer und länger: dein Miau klingt nach Mensch
@@ -1419,9 +1419,14 @@ put(fx, ducken(norm(womp(), -25), WE("p05", 9) + 0.03, 0.35), WE("p05", 9) + 0.0
 # danach hört sie auf zu tippen
 t_tip0 = SH["06a_dran"]["t0"] + 0.1
 t_tip1 = WE("p09", 0) + 0.02
-put(fx, norm(tasten(t_tip1 - t_tip0, 8.0), -34), t_tip0, 1.0, 0.25)
-put(fx, norm(pling(1760.0), -30), E("p07") + 0.05, 1.0, 0.2)
-put(fx, norm(pling(1760.0), -30), E("p08") + 0.05, 1.0, 0.2)
+tip = norm(tasten(t_tip1 - t_tip0, 8.0), -34)
+kk = np.arange(len(tip)) / SR + t_tip0
+g_tip = np.ones(len(tip))
+for sid in ("s01", "s02", "s03"):                        # beim Fragen tippt sie nicht (Klicks klingen sonst wie „d“)
+    g_tip *= 1 - np.clip(np.minimum((kk - (S(sid) - 0.12)) / 0.04, ((E(sid) + 0.08) - kk) / 0.04), 0, 1)
+put(fx, tip * g_tip, t_tip0, 1.0, 0.25)
+put(fx, ducken(norm(pling(1760.0), -31), E("p07") + 0.05, 0.15), E("p07") + 0.05, 1.0, 0.2)
+put(fx, ducken(norm(pling(1760.0), -31), E("p08") + 0.05, 0.15), E("p08") + 0.05, 1.0, 0.2)
 put(fx, norm(fehler_summer(), -29), WE("p09", 0) + 0.04, 1.0, 0.2)
 # p10: die Kamera springt von Poster zu Poster (kurze Wuschs)
 for k_ in (4, 5, 6):
@@ -1467,7 +1472,7 @@ put(fx, norm(marke_klimpern(2), -32), W("p15", 4), 1.0, 0.0)
 a, b = shot("15b_halsband")
 put(fx, norm(marke_klimpern(3), -30), a + 0.12, 1.0, 0.0)
 t_s = W("p15", 7)
-put(fx, norm(rutsch(0.35), -31), t_s, 1.0, -0.4)
+put(fx, norm(rutsch(0.35), -35), t_s + 0.05, 1.0, -0.4)
 put(fx, norm(plumps(), -27), t_s + 0.6, 1.0, -0.4)
 tz = probe("tuer_zu", -26)
 if tz is not None:

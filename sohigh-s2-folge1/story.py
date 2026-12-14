@@ -45,7 +45,7 @@ ALLE = [
     dict(id="p07", who="erzaehler", sub="Sechsundzwanzig.", gelb=["Sechsundzwanzig"]),
     dict(id="s02", who="empfang", sub="Ist er geimpft?", gelb=["geimpft"]),
     dict(id="p08", who="erzaehler", sub="Gegen alles.", gelb=["alles"]),
-    dict(id="s03", who="empfang", sub="Ist er stubenrein?", gelb=["stubenrein"]),
+    dict(id="s03", who="empfang", sub="Und stubenrein?", gelb=["stubenrein"]),
     dict(id="p09", who="erzaehler", sub="Meistens. Du bist so fucking high.",
          gelb=["Meistens", "fucking", "high"], refrain=1),
     dict(id="p10", who="erzaehler",

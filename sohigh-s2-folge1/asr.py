@@ -10,7 +10,7 @@ import numpy as np
 
 _ASR = None
 ZAHL = {"0": "null", "1": "eins", "2": "zwei", "3": "drei", "4": "vier", "5": "fünf", "6": "sechs", "7": "sieben",
-        "8": "acht", "9": "neun", "10": "zehn", "11": "elf", "12": "zwölf", "13": "dreizehn", "15": "fünfzehn", "31": "einunddreissig", "204": "zwei null vier", "k3": "ka drei", "k": "ka", "high": "hai", "hei": "hai", "100": "hundert", "72": "zweiundsiebzig"}
+        "8": "acht", "9": "neun", "10": "zehn", "11": "elf", "12": "zwölf", "13": "dreizehn", "15": "fünfzehn", "31": "einunddreissig", "204": "zwei null vier", "k3": "ka drei", "k": "ka", "high": "hai", "hei": "hai", "100": "hundert", "72": "zweiundsiebzig", "26": "sechsundzwanzig", "360": "dreihundertsechzig", "dr": "doktor"}
 
 
 def model():

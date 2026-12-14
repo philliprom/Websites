@@ -37,7 +37,8 @@ bad = 0
 for l in tl["lines"]:
     seg = w[int(max(0, l["start"] - 0.1) * sr):int((l["end"] + 0.15) * sr)]
     hyp = asr.asr(seg, sr)
-    if asr.norm(hyp) != asr.norm(say[l["id"]]):
+    # Zusammensetzungen getrennt geschrieben („Stuben rein“) sind nur Schreibweise, kein Aussprachefehler
+    if asr.norm(hyp) != asr.norm(say[l["id"]]) and "".join(asr.norm(hyp)) != "".join(asr.norm(say[l["id"]])):
         bad += 1
         print(f'Abweichung {l["id"]:5} {l["who"]:9} | gehört: {hyp} | soll: {say[l["id"]]}')
 print(f'{len(tl["lines"]) - bad} von {len(tl["lines"])} Zeilen exakt erkannt')
