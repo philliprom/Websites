@@ -1,12 +1,13 @@
-"""Ton für SO HIGH · Folge 8 „Der dritte Advent“ – nur Stimme und Geräusche, keine Musik (den Sound legt der Kanal
-in TikTok darunter). Erzähler nah und trocken; Mama nur am Telefon (Bandpass wie aus dem Handy). Nach jedem „high“ nur
-Crash und Snap.
+"""Ton für SO HIGH · Staffel 2, Folge 1 „Der Tierarzt“ – nur Stimme und Geräusche, keine Musik (den Sound legt der
+Kanal in TikTok darunter). Erzähler nah und trocken; Empfangsfrau und Tierarzt mit etwas Zimmerhall. Nach jedem „high“
+nur Crash und Snap.
 
-Geräusche synthetisch und aus assets/sfx: Uhr (312 STUNDEN), Wusch in die Vogelperspektive, Glöckchen zum Advent,
-Nachricht-Pling, Türklingel, Türklinke und Tür, Luftschnappen, Stoffrascheln bei der Umarmung, Holzknarzen („steif“),
-Grillen in der Stille, Reißschwenk, „Womp“ bei „Enterbt“, Knurren und Wuff vom Dackel, Handyvibration und Klingelton,
-Pantoffelschritte und Kaffee-Gluckern, Plattenkratzer („Oma sitzt neben mir“), Tusch-Schlag auf die 13, Sirene von
-draußen. Drinnen tickt leise eine Wanduhr und die Adventskerzen knistern, draußen Wind.
+Geräusche synthetisch und aus assets/sfx (CC0, siehe QUELLEN.md): Uhr (360 STUNDEN), Wusch-Schnitte, Wind und
+Schnee-Schritte draußen, Ching zum Daumen hoch, Schnuppern (du und der Dackel), echtes Miauen aus der Katzenbox und dein
+Miau zurück, Chor-„Aaah“ beim Bekreuzigen, Aufruf-Gong, Stuhl, Dackel springt (Plumps, Hundemarke) und kläfft, Womp
+(„Eltern“), Tastatur mit Pling nach jeder Antwort und Fehler-Summer bei „Meistens.“, Poster-Wuschs, Türknarzen und
+Grillen, Rumms beim Sitzen, Tätscheln, Knuspern, Plattenkratzer und Blech nach „Tierarzt.“, Türglocke, Halsband-Marke,
+Schnee rutscht vom Schild. Drinnen Raumton und Wanduhr, im Behandlungszimmer Neonröhre, draußen Wind.
 
   <vx>/bin/python sound.py      liest timeline.json, build/shots.json; schreibt build/mix_ohne_musik.wav (Stimme +
                                 Geräusche) und build/voice.wav
@@ -146,6 +147,10 @@ for l in TL["lines"]:
         w = bp(w, 300, 3400, order=3) * 1.6
         w = np.tanh(w * 2.2) / 2.2
         w = w * 10 ** ((-18.5 - rms_db(w[np.abs(w) > 1e-4])) / 20)
+        put(voice, w, l["start"], 1.0, 0.0)
+    elif l["who"] in ("empfang", "tierarzt"):   # im Raum: etwas mehr Zimmerhall
+        w = hall(w, "zimmer", 0.07)
+        w = w * 10 ** ((-17.8 - rms_db(w[np.abs(w) > 1e-4])) / 20)
         put(voice, w, l["start"], 1.0, 0.0)
     else:                           # Erzähler: nah, trocken, ein Hauch Raum
         w = hall(w, "nah", 0.035)
@@ -1267,123 +1272,206 @@ def tasse_klirr():
     return tonk(2350.0, 1.0) + 0.6 * tonk(3100.0, 1.0)
 
 
-# ---------------------------------------------------------------- Atmosphären: drinnen Uhr und Kerzen, draußen Wind
-DRAUSSEN = {"02a_sms", "02b_klingel", "03a_frau", "03b_kein_wort", "04a_umarmung", "13b_refrain"}
+# ---------------------------------------------------------------- Geräusche S2F1 (Tierarzt)
+def schnueffeln(n_=3, hoch=1.0, abstand=0.11):
+    """Kurzes Schnuppern: n kleine Einatmer durch die Nase (hoch > 1: Dackelnase)."""
+    L = int(0.075 * SR)
+    k = np.arange(L) / SR
+    eins = bp(rs.randn(L), 1100 * hoch, 5200 * hoch) * np.sin(np.pi * k / 0.075) ** 2
+    out = np.zeros(int((abstand * n_ + 0.1) * SR))
+    for j in range(n_):
+        i = int(j * abstand * (1 + 0.1 * rs.randn()) * SR)
+        out[i:i + L] += eins[:len(out) - i] * (0.7 + 0.3 * rs.rand())
+    return out
+
+
+def knirsch():
+    """Schritt im Schnee: viele winzige Knackser plus dumpfer Tritt."""
+    m = int(0.16 * SR)
+    k = np.arange(m) / SR
+    y = np.zeros(m)
+    for _ in range(14):
+        i = rs.randint(0, int(0.11 * SR))
+        L = rs.randint(40, 200)
+        y[i:i + L] += rs.randn(L)[:m - i] * np.exp(-np.arange(L)[:m - i] / SR * 900)
+    return bp(y, 700, 5000) * 0.8 + bp(rs.randn(m), 70, 320) * np.exp(-k * 40) * 0.6
+
+
+def fehler_summer():
+    """Computer lehnt ab: zweimal kurzes, tiefes „Bzzt“."""
+    out = np.zeros(int(0.34 * SR))
+    for t_ in (0.0, 0.17):
+        L = int(0.12 * SR)
+        k = np.arange(L) / SR
+        y = np.sign(np.sin(2 * np.pi * 116 * k)) * np.minimum(1, k / 0.004) * np.minimum(1, (0.12 - k) / 0.01)
+        i = int(t_ * SR)
+        out[i:i + L] += bp(y, 90, 2400)[:len(out) - i]
+    return out
+
+
+def plumps(dur=0.45):
+    """Schnee fällt vom Schild und klatscht auf den Gehweg."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    return bp(rs.randn(m), 60, 700) * np.exp(-k * 13) + bp(rs.randn(m), 900, 3200) * np.exp(-k * 28) * 0.35
+
+
+def rutsch(dur=0.4):
+    """Schnee rutscht vom Schild."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    return bp(rs.randn(m), 400, 2600) * np.sin(np.pi * k / dur) ** 1.5
+
+
+def marke_klimpern(n_=2):
+    """Metallmarke am Halsband (Hund oder du): zwei, drei helle Ticks."""
+    return schellen(0.12 * n_ + 0.12, 0.1)
+
+
+def ducken(sig, at, rest=0.3):
+    """Setzt kurz danach Sprache ein, wird das Geräusch dort leiser (Stimme bleibt frei)."""
+    nxt = [t for t in WORT_STARTS if t > at + 0.08]
+    if not nxt or nxt[0] - at > len(sig) / SR:
+        return sig
+    i = max(0, int((nxt[0] - at - 0.04) * SR))
+    g = np.ones(len(sig))
+    r = int(0.06 * SR)
+    g[i:i + r] = np.linspace(1, rest, len(g[i:i + r]))
+    g[i + r:] = rest
+    return sig * g
+
+
+# ---------------------------------------------------------------- Atmosphären: Wartezimmer (Uhr), Behandlungszimmer, draußen Wind
+DRAUSSEN = {"02a_schild", "02b_egal", "15a_heim", "15b_halsband", "15c_refrain"}
+BEHANDLUNG = {"10a_poster", "10b_praxis", "11a_doktor", "12a_sitz", "12b_sitzt", "13a_brav", "13b_leckerli",
+              "13c_refrain", "14a_hund", "14b_keinen", "14c_tierarzt"}
 for s in SHOTS:
     a, b = s["t0"], min(s["t1"], D + 0.5)
-    if b - a < 0.05 or s["id"].startswith("foto"):
+    if b - a < 0.05:
         continue
     L = b - a + 0.1
     if s["id"] in DRAUSSEN:
-        put(amb, norm(wind(L), -34), a, 1.0, -0.2)                               # kalte Luft vor der Tür
-        if s["id"] in ("03a_frau", "03b_kein_wort", "04a_umarmung"):              # durch die offene Tür: Wohnzimmer
-            put(amb, norm(brummen(L, 50.0), -42), a, 1.0, 0.0)
+        put(amb, norm(wind(L), -34), a, 1.0, -0.2)                               # kalter Wind, Schnee
+    elif s["id"] in BEHANDLUNG:
+        put(amb, norm(brummen(L, 50.0), -42), a, 1.0, 0.0)                       # Raumton
+        put(amb, norm(bp(brummen(L, 100.0), 90, 2400), -47), a, 1.0, 0.3)       # Neonröhre über dem Tisch
     else:
-        put(amb, norm(brummen(L, 50.0), -41), a, 1.0, 0.0)                       # Raumton
-        put(amb, norm(knister(L), -40), a, 1.0, 0.25)                            # drei Adventskerzen
-tt = SH["05a_kleinen"]["t0"] + 0.1                                               # Wanduhr tickt (peinliche Stille)
-while tt < SH["13a_stueck"]["t1"]:
+        put(amb, norm(brummen(L, 50.0), -41), a, 1.0, 0.0)                       # Raumton Wartezimmer
+tt = SH["01a_refrain"]["t0"] + 0.4                                               # Wanduhr im Wartezimmer
+while tt < SH["07f_meistens"]["t1"]:
     sid = next((x["id"] for x in SHOTS if x["t0"] <= tt < x["t1"]), None)
-    if sid and sid not in DRAUSSEN:
-        put(amb, norm(tick(), -37), tt, 1.0, -0.35)
+    if sid and sid not in DRAUSSEN and sid not in BEHANDLUNG:
+        put(amb, norm(tick(), -38), tt, 1.0, -0.35)
     tt += 1.0
 
 
 # ---------------------------------------------------------------- Ereignisse
-def schritte(t0, t1, abstand, db, hell=1.0):
+def schritte(t0, t1, abstand, db, art=None):
     tt, k_ = t0, 0
     while tt < t1:
-        put(fx, norm(schuh(hell), db), tt, 1.0, -0.15 if k_ % 2 else 0.15)
+        put(fx, norm((art or schuh)(), db), tt, 1.0, -0.15 if k_ % 2 else 0.15)
         tt += abstand
         k_ += 1
 
 
-# p01: Uhr bei „312 STUNDEN“; Wusch in die Vogelperspektive, Glöckchen zum Advent; Tassenklirren bei „Kaffee“
-t_uhr = SCHILD[("p01", "312 STUNDEN")]
+# p01: Uhr bei „360 STUNDEN“; Schwenk auf die Reihe (Wusch)
+t_uhr = SCHILD[("p01", "360 STUNDEN")]
 for d in (0.0, 0.33):
     put(fx, norm(tick(), -25), t_uhr + d, 1.0, 0.2)
-a, b = shot("01c_advent")
-put(fx, norm(wusch(0.5), -27), a - 0.05, 1.0, 0.0)
-put(fx, norm(glocke(), -31), a + 0.25, 1.0, 0.3)
-put(fx, norm(tasse_klirr(), -30), W("p01", 11) + 0.05, 1.0, -0.2)
-# p02: Nachricht-Pling auf dem Handy; draußen: Klingel („Du bist pünktlich“), „Zum ersten Mal“: Ching
-a, b = shot("02a_sms")
-put(fx, norm(pling(1760.0), -26), a + 0.08, 1.0, 0.1)
-a, b = shot("02b_klingel")
-put(fx, norm(click(0.01, 1500, 6000, 500), -28), a + 0.18, 1.0, 0.2)
-put(fx, norm(dingdong(), -25), a + 0.22, 1.0, 0.0)
-put(fx, norm(ching(), -25), W("p02", 9) + 0.05, 1.0, 0.15)
-# p03: Tür geht auf (Klinke, Knarzen); Gabi schnappt nach Luft; „kein Wort raus“: Grillen
-a, b = shot("03a_frau")
-kl = probe("klinke", -26)
-if kl is not None:
-    put(fx, kl[:int(0.9 * SR)] * np.linspace(1, 0, int(0.9 * SR)) ** 0.5, a - 0.05, 1.0, 0.0)
-put(fx, norm(knarz(0.55), -30), a + 0.1, 1.0, 0.1)
-put(fx, norm(atem(0.28), -26), W("p03", 3) - 0.12, 1.0, 0.0)
-put(fx, norm(grillen(1.2), -33), WE("p03", 14) + 0.02, 1.0, 0.3)
-# p04: Umarmung (Stoffrascheln); „steif“: Holzknarzen; „Gerührt.“: kleines Glitzern
-put(fx, norm(rascheln(0.55, 11.0), -28), S("p04") + 0.05, 1.0, 0.0)
-put(fx, norm(knarz(0.4), -27), W("p04", 5) - 0.05, 1.0, 0.0)
-put(fx, norm(glitzer(0.6, 20.0), -32), W("p04", 8), 1.0, 0.2)
-# p05: Schwenk zu den Kindern (Wusch); „neue Gesichter“: das Kind rückt mit dem Stuhl weg
-put(fx, norm(wusch(0.4), -30), W("p05", 4) - 0.1, 1.0, 0.2)
+a, b = shot("01c_termin")
+put(fx, norm(wusch(0.4), -31), a - 0.08, 1.0, 0.0)
+# p02: Schnitt nach draußen (Wusch); „Arzt ist Arzt.“: Ching zum Daumen hoch; Schritte im Schnee zur Tür
+a, b = shot("02a_schild")
+put(fx, norm(wusch(0.45), -29), a - 0.12, 1.0, 0.0)
+put(fx, norm(ching(), -29), WE("p02", 10) + 0.03, 1.0, 0.15)
+a, b = shot("02b_egal")
+schritte(WE("p02", 10) + 0.25, b - 0.05, 0.42, -31, knirsch)
+# p03: du und der Dackel schnuppern; bei SNIFF du an der Achsel (der Dackel auch)
+put(fx, norm(schnueffeln(3, 1.35, 0.09), -30), W("p03", 2), 1.0, -0.3)
+put(fx, norm(schnueffeln(2), -28), W("p03", 4) + 0.05, 1.0, 0.1)
+put(fx, norm(schnueffeln(3), -26), SCHILD[("p03", "SNIFF")], 1.0, 0.0)
+put(fx, norm(schnueffeln(4, 1.35, 0.08), -31), SCHILD[("p03", "SNIFF")] + 0.35, 1.0, -0.35)
+# p04: die Box miaut (echte Katze, CC0); du miaust zurück; Oma bekreuzigt sich (leises Chor-„Aaah“)
+mi = probe("miau", -3)
+if mi is not None:
+    put(fx, norm(mi, -21), WE("p04", 10) + 0.02, 1.0, 0.25)
+mi2 = probe("miau2", -3)
+if mi2 is not None:
+    x = resample_poly(mi2, 4, 3)                                # tiefer und länger: dein Miau klingt nach Mensch
+    put(fx, ducken(norm(x, -26), WE("p04", 12) + 0.02, 0.15), WE("p04", 12) + 0.02, 1.0, -0.1)
+put(fx, norm(bp(chor(1.0), 700, 3000), -36), SH["04c_kreuz"]["t0"] + 0.15, 1.0, 0.3)
+# s00: Aufruf-Gong im Wartezimmer vor „Bello, bitte!“
+put(fx, norm(dingdong(), -31), S("s00") - 0.33, 1.0, 0.3)
+# p05: der Typ steht auf (Stuhl), der Dackel springt runter (Plumps, Marke klimpert) und kläfft;
+# „Krasse fucking Eltern“: Womp
+a, b = shot("05b_typ")
 st = probe("stuhl", -28)
 if st is not None:
-    put(fx, st[:int(0.45 * SR)] * np.linspace(1, 0, int(0.45 * SR)), WE("p05", 9) + 0.05, 1.0, -0.2)
-# p06: „Er nicht.“: Reißschwenk auf Bernd, danach Grillen
-t_e = W("p06", 13)
-put(fx, norm(wusch(0.3), -25), t_e - 0.18, 1.0, -0.2)
-put(fx, norm(grillen(0.9), -34), WE("p06", 14) + 0.03, 1.0, -0.3)
-# p07: Fahrt an der Fotowand (leiser Wusch); „Enterbt.“: Womp
-put(fx, norm(wusch(0.6), -32), S("p07") + 0.05, 1.0, 0.0)
-put(fx, norm(womp(), -24), WE("p07", 10) + 0.02, 1.0, 0.0)
-# p08: der Dackel knurrt (GRRR), am Ende ein kurzes Wuff
-t_k = W("p08", 6)
-put(fx, norm(knurren(2.2), -23), t_k, 1.0, -0.2)
-put(fx, norm(bellen(), -24), E("p08") + 0.02, 1.0, -0.2)
-# p09: Gabi flüstert in der Küchentür (ganz leise Zischlaute); dein Handy vibriert, dann der Klingelton
-a, b = shot("09a_gabi_telefon")
-put(fx, norm(bp(rs.randn(int((b - a) * SR)), 2500, 7000) * (0.5 + 0.5 * np.sin(np.arange(int((b - a) * SR)) / SR
-                                                                                    * 2 * np.pi * 4.3)) ** 2,
-             -40), a + 0.05, 1.0, 0.45)
-vb = probe("vibration", -22)
-if vb is not None:
-    put(fx, vb, W("p09", 13) - 0.05, 1.0, -0.1)
-    put(fx, vb * 0.8, E("p09") + 0.02, 1.0, -0.1)
-put(fx, norm(klingelton(0.45), -25), E("p09") + 0.02, 1.0, -0.1)
-# p10: Oma kommt mit der Kanne (Pantoffeln), schenkt ein: Gluckern, Kanne auf den Tisch
-a, b = shot("10c_oma_kommt")
-tt, k_ = a + 0.05, 0
-while tt < a + 1.6:
-    put(fx, norm(schritt_socke(), -31), tt, 1.0, 0.25 if k_ % 2 else 0.35)
-    tt += 0.4
-    k_ += 1
-put(fx, norm(gluckern(0.75), -30), E("p10") - 0.05, 1.0, 0.2)
-# k02: Oma bekreuzigt sich (ganz leises Chor-„Aaah“, Running Gag); danach Plattenkratzer
-put(fx, norm(bp(chor(0.9), 700, 3000), -37), SH["11a_oma_kreuz"]["t0"] + 0.15, 1.0, 0.3)
-put(fx, norm(kratzer(), -23), E("k02") + 0.03, 1.0, 0.0)
-put(fx, norm(herzschlag(), -26), E("k02") + 0.3, 1.0, 0.0)
-# p11: Tusch auf die 13 („Du bist in der 13.“), Sirene draußen ab „Und …“ (fern, unter der Stimme), Blaulicht
-bl_ = blech(0.3, 55.0)                                    # kurz: in der Pause nach „13.“, vor „Und“ verklungen
+    put(fx, st[:int(0.45 * SR)] * np.linspace(1, 0, int(0.45 * SR)), a + 0.28, 1.0, -0.3)
+put(fx, norm(plopp(260.0), -28), a + 0.62, 1.0, -0.2)
+put(fx, norm(marke_klimpern(3), -33), a + 0.6, 1.0, -0.2)
+schritte(a + 0.95, b, 0.36, -36)
+wf = probe("wuff", -3)
+if wf is not None:
+    put(fx, ducken(norm(wf, -25), WE("p05", 6) + 0.03), WE("p05", 6) + 0.03, 1.0, -0.25)
+put(fx, ducken(norm(womp(), -25), WE("p05", 9) + 0.03, 0.35), WE("p05", 9) + 0.03, 1.0, 0.0)
+# Anmeldung: sie tippt die ganze Zeit; nach jeder Antwort plingt der Computer, bei „Meistens.“ Fehler-Summer,
+# danach hört sie auf zu tippen
+t_tip0 = SH["06a_dran"]["t0"] + 0.1
+t_tip1 = WE("p09", 0) + 0.02
+put(fx, norm(tasten(t_tip1 - t_tip0, 8.0), -34), t_tip0, 1.0, 0.25)
+put(fx, norm(pling(1760.0), -30), E("p07") + 0.05, 1.0, 0.2)
+put(fx, norm(pling(1760.0), -30), E("p08") + 0.05, 1.0, 0.2)
+put(fx, norm(fehler_summer(), -29), WE("p09", 0) + 0.04, 1.0, 0.2)
+# p10: die Kamera springt von Poster zu Poster (kurze Wuschs)
+for k_ in (4, 5, 6):
+    put(fx, norm(wusch(0.22), -31), W("p10", k_) - 0.12, 1.0, 0.0)
+# p11: die Tür knarzt, er steht drin; „Sehr lange.“: Grillen
+a, b = shot("11a_doktor")
+put(fx, norm(knarz(0.6), -31), a + 0.05, 1.0, -0.3)
+put(fx, ducken(norm(grillen(1.2), -33), WE("p11", 6) + 0.03), WE("p11", 6) + 0.03, 1.0, 0.3)
+# p12: zack, du sitzt (Wusch und Rumms)
+put(fx, norm(wusch(0.25), -28), S("p12") - 0.22, 1.0, 0.0)
+put(fx, norm(rumms(), -27), S("p12") + 0.02, 1.0, 0.0)
+# t02: er tätschelt dir den Kopf (Takt aus 13a)
+a, b = shot("13a_brav")
+tt = a + 0.18
+while tt < b - 0.05:
+    put(fx, norm(tipp(), -31), tt, 1.0, -0.1)
+    tt += 1 / 3.0
+# p13: zuschnappen (Plopp), Kauen (echtes Knuspern, CC0) bis in den Refrain
+t_n = W("p13", 4) + 0.1
+put(fx, norm(plopp(520.0), -29), t_n, 1.0, 0.0)
+kn = probe("kauen", -3)
+if kn is not None:
+    t_k = W("p13", 5) - 0.1
+    L = int((SH["13c_refrain"]["t1"] - t_k) * SR)
+    x = np.tile(kn, int(L / len(kn)) + 1)[:L]
+    k = np.arange(L) / SR
+    x = x * np.minimum(1, (L / SR - k) / 0.3).clip(0)
+    put(fx, norm(x, -28), t_k, 1.0, 0.0)
+# t03/p14: nach „Du hast keinen Hund.“ Grillen; nach „ich bin Tierarzt.“ Plattenkratzer und Blech-Schlag
+put(fx, ducken(norm(grillen(1.0), -33), E("p14") + 0.03), E("p14") + 0.03, 1.0, 0.3)
+put(fx, norm(kratzer(), -26), E("t04") + 0.02, 1.0, 0.0)
+bl_ = blech(0.45, 55.0)
 bl_ *= np.linspace(1, 0, len(bl_)) ** 1.5
-put(fx, norm(bl_, -24), WE("p11", 9) + 0.02, 1.0, 0.0)
-sr_ = probe("sirene", -3)
-if sr_ is not None:
-    t_s = WE("p11", 10) + 0.02                            # nach „Und“ (sonst verdeckt der Einsatz das Wort)
-    L = int((D + 0.5 - t_s) * SR)
-    x = sr_[int(2.0 * SR):int(2.0 * SR) + L]
-    x = bp(x, 250, 3200)
-    k = np.arange(len(x)) / SR
-    hull = np.minimum(1, k / 0.9)
-    a13, b13 = shot("13b_refrain")                       # draußen lauter
-    g = np.where(k + t_s >= a13, 1.0, 0.42)
-    put(fx, norm(x * hull, -26) * g, t_s, 1.0, 0.35)
-# p12: noch ein Stück (Teller-Klirren), in die Hoodie-Tasche (Rascheln); draußen: Tür fällt hinter dir zu
-put(fx, norm(tasse_klirr(), -31), S("p12") + 0.2, 1.0, 0.1)
-put(fx, norm(rascheln(0.45, 13.0), -28), W("p12", 5) - 0.1, 1.0, 0.1)
-tz = probe("tuer_zu", -24)
+put(fx, ducken(norm(bl_, -25), E("t04") + 0.4), E("t04") + 0.4, 1.0, 0.0)
+# p15: Glastür mit Türglocke, Schritte im Schnee, die Marke am Halsband klimpert; Schnee rutscht vom Schild
+a, b = shot("15a_heim")
+kl = probe("klinke", -28)
+if kl is not None:
+    put(fx, kl[:int(0.6 * SR)] * np.linspace(1, 0, int(0.6 * SR)) ** 0.5, a - 0.08, 1.0, 0.1)
+put(fx, norm(glocke(), -31), a + 0.08, 1.0, 0.2)
+schritte(a + 0.25, b, 0.42, -30, knirsch)
+put(fx, norm(marke_klimpern(2), -32), W("p15", 4), 1.0, 0.0)
+a, b = shot("15b_halsband")
+put(fx, norm(marke_klimpern(3), -30), a + 0.12, 1.0, 0.0)
+t_s = W("p15", 7)
+put(fx, norm(rutsch(0.35), -31), t_s, 1.0, -0.4)
+put(fx, norm(plumps(), -27), t_s + 0.6, 1.0, -0.4)
+tz = probe("tuer_zu", -26)
 if tz is not None:
-    put(fx, tz, SH["13b_refrain"]["t0"] - 0.02, 1.0, 0.0)
+    put(fx, tz, SH["15b_halsband"]["t0"] - 0.05, 1.0, 0.3)
 
 
 # ---------------------------------------------------------------- Ausgabe

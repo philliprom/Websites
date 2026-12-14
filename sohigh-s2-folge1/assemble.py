@@ -1,8 +1,8 @@
-"""Schnitt SO HIGH · Folge 8 „Der dritte Advent“ (Vorlage Folge 7): Farbstimmung je Einstellung (Nachbarwohnzimmer
-warm, draußen kalter Wintertag), Leuchten von Kerzen und Lichterkette, Wort-für-Wort-Untertitel (Schlüsselwörter gelb,
-kleine Wörter kleiner, Mama am Telefon rosa), Schilder und Geräuschwörter (Uhr „312 STUNDEN“, „GRRR“, Handy „MAMA“,
-„TATÜTATA“), Blaulicht-Flackern ab der Sirene (im Takt des Fensters im Bild), Refrain-Effekt (Ranzoom, wackelndes HIGH,
-Funkeln). Das Ende läuft in den Anfang („Du bist so fucking high.“).
+"""Schnitt SO HIGH · Staffel 2, Folge 1 „Der Tierarzt“ (Vorlage Folge 8): Farbstimmung je Einstellung (Praxis klar
+und leicht kühl, Behandlungszimmer mit Neonlicht, draußen kalter Wintertag), Wort-für-Wort-Untertitel (Schlüsselwörter
+gelb, kleine Wörter kleiner, Empfangsfrau türkis, Tierarzt hellblau), Schilder und Geräuschwörter (Uhr „360 STUNDEN“,
+„SNIFF“, „MIAU“, „MIAU!“, „MAMPF“), Refrain-Effekt (Ranzoom, wackelndes HIGH, Funkeln). Das Ende läuft in den Anfang
+(„Du bist so fucking high.“).
 
   python3 assemble.py <frames-ordner> [vorschau t1,t2,…]     vorschau: Standbilder nach build/check_<t>.png
   python3 assemble.py <frames-ordner> ohne_musik              zweite Fassung mit Ton ohne Musik (für einen TikTok-Sound)
@@ -52,20 +52,24 @@ ROT = (255, 59, 48)
 DUNKEL = (20, 16, 26)
 EIS = (214, 240, 255)
 ROSA = (255, 178, 214)     # Folge 8: Mama am Telefon
+FARBE_WER = {"empfang": (130, 236, 222), "tierarzt": (170, 212, 255), "mama": ROSA}   # S2F1: wer spricht
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"01b_tag13": 1200, "02b_klingel": 1180, "06a_bernd": 1180, "09b_winken": 1200, "10a_schatz": 1200,   # unter Mund und Kinn
-              "10b_sitz_doch": 1200, "11a_oma_kreuz": 1200, "02a_sms": 1215, "09c_handy": 1180,
-              "03b_kein_wort": 1210, "04a_umarmung": 1200, "06b_lachen": 1200,
-              "07a_fotos": 1110, "08a_dackel": 700,                                                                  # zwischen den Fotoreihen
-              "05a_kleinen": 440, "05b_gesichter": 400, "12a_nummer": 440, "07b_enterbt": 400, "11b_erkenntnis": 380}  # über den Köpfen
+CAP_Y_SHOT = {"01a_refrain": 1180, "02a_schild": 1150, "02b_egal": 1180, "03a_hund": 1180, "04b_miau": 1180,
+              "04c_kreuz": 1180, "05a_bello": 1180, "06a_dran": 1180, "07b_26": 1180, "07e_stubenrein": 1180,
+              "10a_poster": 1180, "12b_sitzt": 1180, "13b_leckerli": 1180, "14a_hund": 1180, "15a_heim": 1180,  # unter Mund und Kinn
+              "01b_augen": 400, "05c_eltern": 400, "07a_alt": 420, "07c_geimpft": 420, "07d_alles": 400,
+              "07f_meistens": 400, "10b_praxis": 400, "11a_doktor": 420, "13c_refrain": 400, "14b_keinen": 400,
+              "14c_tierarzt": 400, "15b_halsband": 450, "15c_refrain": 450,                                  # über den Köpfen
+              "13a_brav": 760}                                                                               # zwischen den Köpfen
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
-SCHILD_POS = {"TATÜTATA": (175, 520), "GRRR": (190, 1010)}   # Folge 8: Sirene über dem blauen Fenster (rechts, über den TikTok-Knöpfen)
+SCHILD_POS = {"SNIFF": (-200, 560), "MIAU": (180, 470), "MIAU!": (-180, 470)}   # nicht auf Gesichtern
 SCHILD_T = {}   # Folge 5: alle Schilder zum Wort
 GER_FARBE = {"FLUPP": (255, 214, 70), "HICKS": (255, 150, 200), "ZISCH": (150, 236, 160), "WAU WAU": (255, 150, 60),
              "LA LA LAAA": (255, 255, 255), "#@!%!": (255, 90, 90), "KLOPF KLOPF": (255, 214, 70),
-             "GRRR": (255, 140, 60), "TATÜTATA": (110, 175, 255)}
+             "GRRR": (255, 140, 60), "TATÜTATA": (110, 175, 255),
+             "SNIFF": (150, 236, 160), "MIAU": (255, 150, 200), "MIAU!": (200, 160, 255), "MAMPF": (255, 176, 0)}
 KLEIN = {"du", "so", "ist", "die", "der", "den", "am", "es", "er", "in", "im", "und", "da", "mit", "zu", "dir", "ein",
          "eine", "einen", "für", "das", "wie", "alle", "auf", "dein", "dich", "an", "was", "seit", "zum", "mal", "sind",
          "dann", "doch", "wenn", "sich"}
@@ -136,9 +140,9 @@ for l in TL["lines"]:
         elif key in gelb or key.strip("-") in gelb:
             img = text_bild(anzeige(w), 128, GELB, maxb=WORT_MAX)
         elif key in KLEIN:
-            img = text_bild(anzeige(w), 88, ROSA if l["who"] == "mama" else WEISS, maxb=WORT_MAX)
+            img = text_bild(anzeige(w), 88, FARBE_WER.get(l["who"], WEISS), maxb=WORT_MAX)
         else:
-            img = text_bild(anzeige(w), 118, ROSA if l["who"] == "mama" else WEISS, maxb=WORT_MAX)
+            img = text_bild(anzeige(w), 118, FARBE_WER.get(l["who"], WEISS), maxb=WORT_MAX)
         WORTE.append(dict(t0=t0 - 0.03, t1=t1, img=img, high=high))
 WORTE.sort(key=lambda x: x["t0"])
 for cur, nxt in zip(WORTE, WORTE[1:]):
@@ -330,9 +334,10 @@ def vignette(stark):
 
 
 HUETTE = set()
-DRAUSSEN = {"02a_sms", "02b_klingel", "03a_frau", "13b_refrain"}       # Folge 8: kalter Wintertag vor der Tür
-# Blaulicht: Beginn je Einstellung relativ zum Einstellungsbeginn (wie raum(blau=…) in shots.py), Takt 0,25 s
-BLAU_AB = {"12b_blaulicht": 0.05, "12c_gabi": -0.3, "13a_stueck": -0.2, "13b_refrain": -0.1}
+DRAUSSEN = {"02a_schild", "02b_egal", "15a_heim", "15b_halsband", "15c_refrain"}   # kalter Wintertag vor der Praxis
+BEHANDLUNG = {"10a_poster", "10b_praxis", "11a_doktor", "12a_sitz", "12b_sitzt", "13a_brav", "13b_leckerli",
+              "13c_refrain", "14a_hund", "14b_keinen", "14c_tierarzt"}
+BLAU_AB = {}
 BLAU_TAKT = 0.25
 
 
@@ -364,6 +369,12 @@ def grade(a, shot):
         a = grau + (a - grau) * 1.08
         a = a * np.array([0.97, 1.0, 1.05], dtype=np.float32) + np.array([0, 1, 5], dtype=np.float32)
         return a * vignette(0.3)
+    if st == "praxis":                   # S2F1: Praxis klar und leicht kühl, Behandlungszimmer mit Neonlicht
+        if shot["id"] in BEHANDLUNG:
+            a = a * np.array([0.98, 1.01, 1.02], dtype=np.float32) + np.array([0, 2, 3], dtype=np.float32)
+            return a * vignette(0.42)
+        a = a * np.array([1.01, 1.0, 0.99], dtype=np.float32) + np.array([2, 1, 1], dtype=np.float32)
+        return a * vignette(0.36)
     if st in ("eltern", "nachbarn"):     # warmes Wohnzimmerlicht, etwas gedämpft
         a = a * np.array([1.03, 0.98, 0.93], dtype=np.float32) + np.array([3, 1, 0], dtype=np.float32)
         return a * vignette(0.45)
@@ -639,7 +650,7 @@ def main():
                 print(f"{f}/{nf}", flush=True)
         enc.stdin.close()
         enc.wait()
-    varianten = [("so_high_folge8_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
+    varianten = [("so_high_s2_folge1_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
     for name, mix in varianten:
         src = os.path.join(BUILD, mix)
         if not os.path.exists(src):

@@ -56,7 +56,7 @@ SCHILD = (AUSSEN[0] - 1.05, FASSADE_Y - 0.035, 2.45)          # Mitte des Praxis
 SCHILD_GR = (1.4, 0.62)
 TUER_A = (AUSSEN[0] + 0.75, FASSADE_Y)                        # Haustür (Mitte unten)
 # Schnee auf „TIER“: Bereich im Schild (Anteil der Breite 0,16…0,53, untere Zeile)
-SCHNEE_TIER = (SCHILD[0] - 0.7 + 0.335 * 1.4, SCHILD[1] - 0.05, SCHILD[2] - 0.15)
+SCHNEE_TIER = (SCHILD[0] - 0.7 + 0.385 * 1.4, SCHILD[1] - 0.05, SCHILD[2] - 0.15)   # deckt Pfote+TIER, „ARZT“ frei
 
 
 def _wandbild(name, datei, size, loc, rot=(90, 0, 0), rahmen=None, tiefe=0.012):

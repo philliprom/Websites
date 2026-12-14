@@ -90,6 +90,7 @@ ARM = {  # Schulter: Euler ZXY (erst Drehen um den Oberarm, dann heben, dann abs
     "kreuz_brust": (-46, 6, -58, -122),    # … an die Brust
     "kreuz_gegen": (-50, 0, -90, -115),    # … an die andere Schulter
     "kreuz_selbst": (-82, 26, -18, -148),  # … an die eigene Schulter
+    "kreuz_gegen2": (-56, 2, -74, -118),   # S2F1: andere Schulter, weniger weit (breite Oma: Hand sonst im Pulli)
     "queen": (-20, 40, 90, -135),          # königliches Winken: Hand auf Kopfhöhe, Handgelenk dreht
     "foto": (-95, -10, -40, -70),          # Handy aufrecht vor dem rechten Auge (Foto machen; Handy-Drehung FOTO_HANDY)
     "tippen": (-78, 34, -6, -18),          # Arm ausgestreckt zur Schulter des Nachbarn

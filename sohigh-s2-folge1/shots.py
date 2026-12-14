@@ -69,7 +69,7 @@ def figur(c, nm, pos, rot, look="cam", mund=None, augen=None, braue=None, z=0.0)
 
 
 def bekreuzigen(f, t0, seite_="r", dt=0.24, ende="sitzen"):
-    for k, pose in enumerate(("kreuz_stirn", "kreuz_brust", "kreuz_gegen", "kreuz_selbst")):
+    for k, pose in enumerate(("kreuz_stirn", "kreuz_brust", "kreuz_gegen2", "kreuz_selbst")):
         f.arm(t0 + k * dt, seite_, pose, dt * 0.8)
     f.arm(t0 + 4 * dt + 0.1, seite_, ende, 0.35)
 
@@ -537,9 +537,9 @@ def s12a(c):
     g = figur(c, "Gamer", G_BZ, heading(G_BZ, T_BZ), look=kopf("Tierarzt", T_BZ))
     g.eyes(c.t0, "halb", 0.01)
     c.pov.shake = 0.25
-    k = kopf("Tierarzt", T_BZ)
-    c.pov.at(c.t0, k + V((0.62, -0.95, -0.25)), k + V((0, 0, -0.25)), 0.01, lens=24)
-    c.pov.at(c.t0 + 0.05, k + V((0.55, -0.85, -0.25)), None, max(0.6, c.t1 - c.t0), lens=25)
+    mx = (T_BZ[0] + G_BZ[0]) / 2 + 0.04
+    c.pov.at(c.t0, (mx, -2.25, 1.38), (mx, -0.35, 1.12), 0.01, lens=20)
+    c.pov.at(c.t0 + 0.05, (mx, -2.2, 1.37), None, max(0.6, c.t1 - c.t0), lens=20)
 
 
 @shot("12b_sitzt", "praxis", lambda T: T.S("p12"))
@@ -554,8 +554,9 @@ def s12b(c):
     c.pov.stoss(c.t0 + 0.02, 0.02, 0.4)
     c.pov.shake = 0.25
     k = kopf("Gamer_s", G_BZ, -0.46)
-    c.pov.at(c.t0, k + V((0.25, -1.25, 0.25)), k + V((-0.35, 0, 0.25)), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, k + V((0.22, -1.15, 0.22)), None, max(0.6, c.t1 - c.t0), lens=23)
+    kt = kopf("Tierarzt", T_BZ)
+    c.pov.at(c.t0, kt + V((0.12, -0.42, 0.12)), k + V((0, 0, -0.12)), 0.01, lens=28)
+    c.pov.at(c.t0 + 0.05, kt + V((0.2, -0.42, 0.08)), None, max(0.6, c.t1 - c.t0), lens=29)
 
 
 @shot("13a_brav", "praxis", lambda T: T.S("t02"))
@@ -634,10 +635,11 @@ def s14a(c):
     """„Und… wo ist denn der Hund?“ – er schaut sich im Zimmer um, dann zu dir runter."""
     bz(c, tuer=92.0)
     pos_t = (G_BZ[0] - 0.62, G_BZ[1] + 0.05)
-    tz = figur(c, "Tierarzt", pos_t, heading(pos_t, G_BZ), look=V((BX - 1.5, 1.5, 0.4)), augen="wach",
+    tz = figur(c, "Tierarzt", pos_t, heading(pos_t, G_BZ), look=V((pos_t[0] + 0.6, -2.2, 0.5)), augen="wach",
                braue="sorge")
     tz.say(c.S("t03"), c.env("t03"))
-    tz.look(c.t0 + 0.5, V((BX + 1.0, 2.0, 0.4)), 0.35)
+    tz.look(c.t0, V((pos_t[0] + 0.6, -2.2, 0.5)), 0.01)
+    tz.look(c.t0 + 0.55, V((pos_t[0] - 0.4, -2.0, 0.5)), 0.35)
     tz.look(c.W("t03", 4), kopf("Gamer_s", G_BZ, -0.46), 0.3)
     g = figur(c, "Gamer_s", G_BZ, heading(G_BZ, pos_t), look=kopf("Tierarzt", pos_t), z=-0.46)
     g.eyes(c.t0, "halb", 0.01)
@@ -653,16 +655,16 @@ def s14b(c):
     """„Du hast keinen Hund.“ – du auf dem Boden, schaust dich auch um, leerer Blick."""
     bz(c, tuer=92.0)
     pos_t = (G_BZ[0] - 0.62, G_BZ[1] + 0.05)
-    figur(c, "Tierarzt", pos_t, heading(pos_t, G_BZ), look=kopf("Gamer_s", G_BZ, -0.46), augen="schmal")
-    g = figur(c, "Gamer_s", G_BZ, heading(G_BZ, pos_t), look=V((BX + 2.0, -1.5, 0.5)), z=-0.46)
+    # der Doktor steht hinter der Kamera (nicht im Bild)
+    g = figur(c, "Gamer_s", G_BZ, heading(G_BZ, pos_t), look=V((G_BZ[0] - 0.3, 1.8, 0.6)), z=-0.46)
     g.eyes(c.t0, "leer", 0.01)
     g.arm(c.t0, "beide", "sitzen", 0.01)
-    g.look(c.t0 + 0.45, V((BX - 0.5, 1.5, 0.5)), 0.35)
+    g.look(c.t0 + 0.5, "cam", 0.3)        # leerer Blick in die Kamera
     g.look(c.t1 - 0.35, kopf("Tierarzt", pos_t), 0.25)
     c.pov.shake = 0.3
-    k = kopf("Gamer_s", G_BZ, -0.46)
-    c.pov.at(c.t0, k + V((-0.25, -0.85, 0.35)), k + V((0, 0, -0.05)), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, k + V((-0.22, -0.76, 0.32)), None, max(0.6, c.t1 - c.t0), lens=27)
+    k = kopf("Gamer_s", G_BZ, -0.46)      # von vorn, leicht von oben (aus Sicht des Doktors)
+    c.pov.at(c.t0, k + V((-0.82, 0.12, 0.3)), k + V((0, 0, -0.1)), 0.01, lens=27)
+    c.pov.at(c.t0 + 0.05, k + V((-0.74, 0.1, 0.27)), None, max(0.6, c.t1 - c.t0), lens=28)
 
 
 @shot("14c_tierarzt", "praxis", lambda T: T.S("t04"))
