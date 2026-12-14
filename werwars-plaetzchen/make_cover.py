@@ -47,7 +47,7 @@ def bild(f_nr):
     """Bild wie im Schnitt (Farbe, Leuchten, Glitzer), ohne Schrift."""
     t = (f_nr - 1) / A.FPS
     shot = A.set_at(t)
-    src = Image.open(A.frame_path(os.path.join(HERE, "build", "frames"), f_nr)).convert("RGB")
+    src = Image.open(A.frame_path(os.path.join(HERE, "build", os.environ.get("FRAMES", "frames_refrain")), f_nr)).convert("RGB")
     a = A.grade(np.asarray(src.resize((W, H), Image.LANCZOS), dtype=np.float32), shot)
     if shot["set"] == "zimmer":
         a = A.bloom(a, 185, 0.7)
@@ -96,7 +96,7 @@ def main():
     y = zeile(img, y, "WER HAT OMAS", 92, (255, 255, 255), 12) - 26
     y = zeile(img, y, "PLÄTZCHEN", 150, GELB, 15, winkel=-3.0, maxb=940) - 50
     y = zeile(img, y, "GEGESSEN?", 150, GELB, 15, winkel=-3.0, maxb=940) - 14
-    zeile(img, y, "Die Lösung ist im Bild versteckt.", 52, (255, 255, 255), 8)
+    zeile(img, y, os.environ.get("UNTERZEILE", "Und einer davon bist du."), 52, (255, 255, 255), 8)
     ziel = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "out", "titelbild.png")
     os.makedirs(os.path.dirname(os.path.abspath(ziel)), exist_ok=True)
     img.convert("RGB").save(ziel)

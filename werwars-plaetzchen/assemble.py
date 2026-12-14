@@ -64,7 +64,7 @@ FARBE_WER = {"oma": (255, 206, 160), "bernd": (172, 236, 182), "gabi": (255, 178
 COUNTDOWN = {"drei", "zwei", "eins"}
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
-SCHILD_POS = {"TATÜTATA": (175, 520), "GRRR": (190, 1010)}   # Folge 8: Sirene über dem blauen Fenster (rechts, über den TikTok-Knöpfen)
+SCHILD_POS = {"TATÜTATA": (175, 520), "GRRR": (-290, 950)}   # Krimi 16b: GRRR links über dem Dackel (über „HATTE“)   # Folge 8: Sirene über dem blauen Fenster (rechts, über den TikTok-Knöpfen)
 SCHILD_T = {}   # Folge 5: alle Schilder zum Wort
 GER_FARBE = {"FLUPP": (255, 214, 70), "HICKS": (255, 150, 200), "ZISCH": (150, 236, 160), "WAU WAU": (255, 150, 60),
              "LA LA LAAA": (255, 255, 255), "#@!%!": (255, 90, 90), "KLOPF KLOPF": (255, 214, 70),
@@ -591,6 +591,7 @@ KREISE = {"11a_muetze": (WT("p11", 7), 0.23, 120), "12a_karton": (WT("p12", 2), 
           "14a_lena_folie": (WT("p13", 8), 0.08, 85)}
 RUECKSPUL = {"11a_muetze": 0.55}
 ENDE_TEXT = (LINE["p16"]["end"] + 0.3, "RICHTIG GERATEN?")
+ENDE_Y = 1000                                   # Mitte der Endpille: auf dem Hoodie (oben hältst du den Zimtstern hoch)
 ENDE_IMG = pille(ENDE_TEXT[1], 74, GELB, DUNKEL)
 
 
@@ -688,7 +689,7 @@ def namen(img, t, shot):
         sc = 1.0 + 0.3 * max(0.0, 1 - u / 0.12)
         if sc > 1.001:
             ov = ov.resize((int(ov.width * sc), int(ov.height * sc)), Image.BILINEAR)
-        img.alpha_composite(ov, ((W - ov.width) // 2, 400 - ov.height // 2))
+        img.alpha_composite(ov, ((W - ov.width) // 2, ENDE_Y - ov.height // 2))
 
 
 def compose(frame, t, fdir):
