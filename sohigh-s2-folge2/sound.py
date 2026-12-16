@@ -1328,6 +1328,45 @@ def marke_klimpern(n_=2):
     return schellen(0.12 * n_ + 0.12, 0.1)
 
 
+# ---------------------------------------------------------------- Geräusche S2F2 (Kontrolleur)
+def busmotor(dur, g=1.0):
+    """Stadtbus innen: tiefes Dieselbrummen (leicht schwankend) und Abrollgeräusch."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    f = 31.0 + 1.5 * np.sin(2 * np.pi * 0.23 * k)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)) * 0.6
+    y = y + bp(rs.randn(m), 60, 500) * 0.9
+    y = y * (1 + 0.08 * np.sin(2 * np.pi * 1.7 * k))
+    return y * g * np.minimum(1, k / 0.05) * np.minimum(1, (dur - k) / 0.05)
+
+
+def bus_vorbei(dur=3.4):
+    """Bus fährt vorbei: Motor schwillt an und ab, die Tonhöhe fällt (Doppler), Reifen rauschen."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    mitte = dur * 0.45
+    f = 42.0 * (1 + 0.12 * np.tanh((mitte - k) * 2.5))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    mot = np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph) + 0.2 * np.sin(5 * ph)
+    env = 1 / (1 + ((k - mitte) / 0.55) ** 2)
+    y = (mot * 0.5 + bp(rs.randn(m), 150, 2500) * 1.2) * env
+    return y * np.minimum(1, k / 0.1) * np.minimum(1, (dur - k) / 0.2)
+
+
+def geraet_tippen(dur, rate=7.0):
+    """Tasten am Prüfgerät: kurze, leise Pieptöne in wechselnder Höhe."""
+    m = int(dur * SR)
+    y = np.zeros(m)
+    tt = 0.03
+    while tt < dur - 0.08:
+        b = blip(rs.choice([1760.0, 1976.0, 2217.0, 2349.0]), 0.035)
+        i = int(tt * SR)
+        y[i:i + len(b)] += b[:max(0, min(len(b), m - i))]
+        tt += rs.uniform(0.7, 1.3) / rate
+    return y
+
+
 def ducken(sig, at, rest=0.3):
     """Setzt kurz danach Sprache ein, wird das Geräusch dort leiser (Stimme bleibt frei)."""
     nxt = [t for t in WORT_STARTS if t > at + 0.08]
@@ -1341,142 +1380,85 @@ def ducken(sig, at, rest=0.3):
     return sig * g
 
 
-# ---------------------------------------------------------------- Atmosphären: Wartezimmer (Uhr), Behandlungszimmer, draußen Wind
-DRAUSSEN = {"02a_schild", "02b_egal", "15a_heim", "15b_halsband", "15c_refrain"}
-BEHANDLUNG = {"10a_poster", "10b_praxis", "11a_doktor", "12a_sitz", "12b_sitzt", "13a_brav", "13b_leckerli",
-              "13c_refrain", "14a_hund", "14b_keinen", "14c_tierarzt"}
-for s in SHOTS:
-    a, b = s["t0"], min(s["t1"], D + 0.5)
-    if b - a < 0.05:
-        continue
-    L = b - a + 0.1
-    if s["id"] in DRAUSSEN:
-        put(amb, norm(wind(L), -34), a, 1.0, -0.2)                               # kalter Wind, Schnee
-    elif s["id"] in BEHANDLUNG:
-        put(amb, norm(brummen(L, 50.0), -42), a, 1.0, 0.0)                       # Raumton
-        put(amb, norm(bp(brummen(L, 100.0), 90, 2400), -47), a, 1.0, 0.3)       # Neonröhre über dem Tisch
-    else:
-        put(amb, norm(brummen(L, 50.0), -41), a, 1.0, 0.0)                       # Raumton Wartezimmer
-tt = SH["01a_refrain"]["t0"] + 0.4                                               # Wanduhr im Wartezimmer
-while tt < SH["07f_meistens"]["t1"]:
-    sid = next((x["id"] for x in SHOTS if x["t0"] <= tt < x["t1"]), None)
-    if sid and sid not in DRAUSSEN and sid not in BEHANDLUNG:
-        put(amb, norm(tick(), -38), tt, 1.0, -0.35)
-    tt += 1.0
+# ---------------------------------------------------------------- Atmosphären: Bus innen, Haltestelle, Zimmer abends
+t_innen = SH["06a_aussteigen"]["t1"]
+t_draussen = SH["13b_bus"]["t1"]
+put(amb, norm(busmotor(t_innen + 0.05), -35), 0.0, 1.0, 0.0)
+put(amb, norm(stadt(t_draussen - t_innen + 0.05), -37), t_innen, 1.0, -0.1)
+put(amb, norm(wind(t_draussen - t_innen + 0.05), -42), t_innen, 1.0, 0.25)
+L = D + 0.5 - t_draussen
+put(amb, norm(brummen(L, 50.0), -42), t_draussen, 1.0, 0.0)                    # Raumton
+put(amb, norm(bp(rauschen(L, 200, 2000), 200, 2000), -47), t_draussen, 1.0, 0.35)   # PC-Lüfter
 
 
 # ---------------------------------------------------------------- Ereignisse
-def schritte(t0, t1, abstand, db, art=None):
+def schritte(t0, t1, abstand, db, art=None, pan=0.15):
     tt, k_ = t0, 0
     while tt < t1:
-        put(fx, norm((art or schuh)(), db), tt, 1.0, -0.15 if k_ % 2 else 0.15)
+        put(fx, norm((art or schuh)(), db), tt, 1.0, -pan if k_ % 2 else pan)
         tt += abstand
         k_ += 1
 
 
-# p01: Uhr bei „360 STUNDEN“; Schwenk auf die Reihe (Wusch)
-t_uhr = SCHILD[("p01", "360 STUNDEN")]
+# p01: Uhr bei „384 STUNDEN“, Pling bei „7 ZUSCHAUER“
+t_uhr = SCHILD[("p01", "384 STUNDEN")]
 for d in (0.0, 0.33):
     put(fx, norm(tick(), -25), t_uhr + d, 1.0, 0.2)
-a, b = shot("01c_termin")
-put(fx, norm(wusch(0.4), -31), a - 0.08, 1.0, 0.0)
-# p02: Schnitt nach draußen (Wusch); „Arzt ist Arzt.“: Ching zum Daumen hoch; Schritte im Schnee zur Tür
-a, b = shot("02a_schild")
-put(fx, norm(wusch(0.45), -29), a - 0.12, 1.0, 0.0)
-put(fx, norm(ching(), -29), WE("p02", 10) + 0.03, 1.0, 0.15)
-a, b = shot("02b_egal")
-schritte(WE("p02", 10) + 0.25, b - 0.05, 0.42, -31, knirsch)
-# p03: du und der Dackel schnuppern; bei SNIFF du an der Achsel (der Dackel auch)
-put(fx, norm(schnueffeln(3, 1.35, 0.09), -30), W("p03", 2), 1.0, -0.3)
-put(fx, norm(schnueffeln(2), -28), W("p03", 4) + 0.05, 1.0, 0.1)
-put(fx, norm(schnueffeln(3), -26), SCHILD[("p03", "SNIFF")], 1.0, 0.0)
-put(fx, norm(schnueffeln(4, 1.35, 0.08), -31), SCHILD[("p03", "SNIFF")] + 0.35, 1.0, -0.35)
-# p04: die Box miaut (echte Katze, CC0); du miaust zurück; Oma bekreuzigt sich (leises Chor-„Aaah“)
-mi = probe("miau", -3)
-if mi is not None:
-    put(fx, ducken(norm(mi, -21), WE("p04", 10) + 0.02), WE("p04", 10) + 0.02, 1.0, 0.25)
-mi2 = probe("miau2", -3)
-if mi2 is not None:
-    x = resample_poly(mi2, 4, 3)                                # tiefer und länger: dein Miau klingt nach Mensch
-    put(fx, ducken(norm(x, -26), WE("p04", 12) + 0.02, 0.15), WE("p04", 12) + 0.02, 1.0, -0.1)
-put(fx, norm(bp(chor(1.0), 700, 3000), -36), SH["04c_kreuz"]["t0"] + 0.15, 1.0, 0.3)
-# s00: Aufruf-Gong im Wartezimmer vor „Bello, bitte!“
-put(fx, norm(dingdong(), -31), S("s00") - 0.33, 1.0, 0.3)
-# p05: der Typ steht auf (Stuhl), der Dackel springt runter (Plumps, Marke klimpert) und kläfft;
-# „Krasse fucking Eltern“: Womp
-a, b = shot("05b_typ")
-st = probe("stuhl", -28)
-if st is not None:
-    put(fx, st[:int(0.45 * SR)] * np.linspace(1, 0, int(0.45 * SR)), a + 0.28, 1.0, -0.3)
-put(fx, norm(plopp(260.0), -28), a + 0.62, 1.0, -0.2)
-put(fx, norm(marke_klimpern(3), -33), a + 0.6, 1.0, -0.2)
-schritte(a + 0.95, b, 0.36, -36)
-wf = probe("wuff", -3)
-if wf is not None:
-    put(fx, ducken(norm(wf, -25), WE("p05", 6) + 0.03), WE("p05", 6) + 0.03, 1.0, -0.25)
-put(fx, ducken(norm(womp(), -25), WE("p05", 9) + 0.03, 0.35), WE("p05", 9) + 0.03, 1.0, 0.0)
-# Anmeldung: sie tippt die ganze Zeit; nach jeder Antwort plingt der Computer, bei „Meistens.“ Fehler-Summer,
-# danach hört sie auf zu tippen
-t_tip0 = SH["06a_dran"]["t0"] + 0.1
-t_tip1 = WE("p09", 0) + 0.02
-tip = norm(tasten(t_tip1 - t_tip0, 8.0), -34)
-kk = np.arange(len(tip)) / SR + t_tip0
-g_tip = np.ones(len(tip))
-for sid in ("s01", "s02", "s03"):                        # beim Fragen tippt sie nicht (Klicks klingen sonst wie „d“)
-    g_tip *= 1 - np.clip(np.minimum((kk - (S(sid) - 0.12)) / 0.04, ((E(sid) + 0.08) - kk) / 0.04), 0, 1)
-put(fx, tip * g_tip, t_tip0, 1.0, 0.25)
-put(fx, ducken(norm(pling(1760.0), -31), E("p07") + 0.05, 0.15), E("p07") + 0.05, 1.0, 0.2)
-put(fx, ducken(norm(pling(1760.0), -31), E("p08") + 0.05, 0.15), E("p08") + 0.05, 1.0, 0.2)
-put(fx, norm(fehler_summer(), -29), WE("p09", 0) + 0.04, 1.0, 0.2)
-# p10: die Kamera springt von Poster zu Poster (kurze Wuschs)
-for k_ in (4, 5, 6):
-    put(fx, norm(wusch(0.22), -31), W("p10", k_) - 0.12, 1.0, 0.0)
-# p11: die Tür knarzt, er steht drin; „Sehr lange.“: Grillen
-a, b = shot("11a_doktor")
-put(fx, norm(knarz(0.6), -31), a + 0.05, 1.0, -0.3)
-put(fx, ducken(norm(grillen(1.2), -33), WE("p11", 6) + 0.03), WE("p11", 6) + 0.03, 1.0, 0.3)
-# p12: zack, du sitzt (Wusch und Rumms)
-put(fx, norm(wusch(0.25), -28), S("p12") - 0.22, 1.0, 0.0)
-put(fx, norm(rumms(), -27), S("p12") + 0.02, 1.0, 0.0)
-# t02: er tätschelt dir den Kopf (Takt aus 13a)
-a, b = shot("13a_brav")
-tt = a + 0.18
-while tt < b - 0.05:
-    put(fx, norm(tipp(), -31), tt, 1.0, -0.1)
-    tt += 1 / 3.0
-# p13: zuschnappen (Plopp), Kauen (echtes Knuspern, CC0) bis in den Refrain
-t_n = W("p13", 4) + 0.1
-put(fx, norm(plopp(520.0), -29), t_n, 1.0, 0.0)
-kn = probe("kauen", -3)
-if kn is not None:
-    t_k = W("p13", 5) - 0.1
-    L = int((SH["13c_refrain"]["t1"] - t_k) * SR)
-    x = np.tile(kn, int(L / len(kn)) + 1)[:L]
-    k = np.arange(L) / SR
-    x = x * np.minimum(1, (L / SR - k) / 0.3).clip(0)
-    put(fx, norm(x, -28), t_k, 1.0, 0.0)
-# t03/p14: nach „Du hast keinen Hund.“ Grillen; nach „ich bin Tierarzt.“ Plattenkratzer und Blech-Schlag
-put(fx, ducken(norm(grillen(1.0), -33), E("p14") + 0.03), E("p14") + 0.03, 1.0, 0.3)
-put(fx, norm(kratzer(), -26), E("t04") + 0.02, 1.0, 0.0)
+put(fx, ducken(norm(pling(1568.0), -31), SCHILD[("p01", "7 ZUSCHAUER")]), SCHILD[("p01", "7 ZUSCHAUER")], 1.0, 0.2)
+# p02: er steht auf und kommt durch den Gang (Schritte im Bus)
+a, b = shot("02a_mann")
+schritte(a + 0.15, b - 0.1, 0.5, -33, pan=0.1)
+# p03: Wusch, als er den Ausweis zeigt; p04: die Oma raschelt mit dem Fahrschein
+put(fx, norm(wusch(0.3), -30), S("p03") - 0.05, 1.0, 0.0)
+put(fx, norm(rascheln(0.5), -31), W("p04", 4), 1.0, -0.3)
+# k01: das Gerät piept zweimal; p05: Grillen nach „sprachlos“
+put(fx, norm(piep(2, 2600), -31), S("k01") - 0.32, 1.0, 0.2)
+put(fx, ducken(norm(grillen(1.0), -33), E("p05") + 0.03), E("p05") + 0.03, 1.0, 0.3)
+# k02: STOP-Knopf (Ding), p06: Tür zischt auf, draußen
+put(fx, ducken(norm(dingdong(), -31), E("k02") + 0.03), E("k02") + 0.03, 1.0, -0.2)
+a, b = shot("06b_privat")
+put(fx, norm(zischen(0.9), -28), a + 0.02, 1.0, 0.0)
+schritte(a + 0.25, a + 1.3, 0.42, -31, knirsch, pan=0.25)
+# p07: ihr geht los, er immer hinter dir (zwei Schrittfolgen im Schnee), „1 FOLLOWER“: Pling
+a, b = shot("07a_follower")
+schritte(a + 0.05, b, 0.44, -30, knirsch, pan=0.1)
+schritte(a + 0.27, b, 0.46, -34, knirsch, pan=0.3)
+put(fx, ducken(norm(pling(1760.0), -30), SCHILD[("p07", "1 FOLLOWER")]), SCHILD[("p07", "1 FOLLOWER")], 1.0, 0.2)
+# p08: Ausweis aus der Tasche (Rascheln)
+put(fx, norm(rascheln(0.4), -32), S("p08") + 0.05, 1.0, -0.2)
+# k04/p09/k05: er tippt ins Gerät
+t0_ = S("k04") + 0.25
+put(fx, norm(geraet_tippen(E("p09") - t0_ - 0.2, 7.0), -35), t0_, 1.0, 0.25)
+put(fx, norm(geraet_tippen(0.6, 8.0), -35), E("k05") + 0.05, 1.0, 0.25)
+# p10: „Fans sind Familie“: leises Chor-Aaah
+put(fx, norm(bp(chor(1.2), 700, 3000), -36), W("p10", 4), 1.0, 0.3)
+# k06/p11: Piep zum Unterschreiben, Pling beim Herzchen
+put(fx, norm(piep(1, 2600), -31), S("k06") - 0.15, 1.0, 0.2)
+put(fx, ducken(norm(pling(2093.0), -30), W("p11", 4)), W("p11", 4), 1.0, 0.0)
+# k07: Kasse nach „sechzig Euro“; p12: Ching bei „gratis“
+put(fx, ducken(norm(kasse(), -29), E("k07") + 0.04), E("k07") + 0.04, 1.0, 0.2)
+put(fx, ducken(norm(ching(), -30), W("p12", 11)), W("p12", 11), 1.0, -0.15)
+# k08: nach „Junge… ich bin Kontrolleur. Du bist schwarzgefahren.“ Plattenkratzer und Blech-Schlag
+put(fx, norm(kratzer(), -26), E("k08") + 0.02, 1.0, 0.0)
 bl_ = blech(0.45, 55.0)
 bl_ *= np.linspace(1, 0, len(bl_)) ** 1.5
-put(fx, ducken(norm(bl_, -25), E("t04") + 0.4), E("t04") + 0.4, 1.0, 0.0)
-# p15: Glastür mit Türglocke, Schritte im Schnee, die Marke am Halsband klimpert; Schnee rutscht vom Schild
-a, b = shot("15a_heim")
-kl = probe("klinke", -28)
-if kl is not None:
-    put(fx, kl[:int(0.6 * SR)] * np.linspace(1, 0, int(0.6 * SR)) ** 0.5, a - 0.08, 1.0, 0.1)
-put(fx, norm(glocke(), -31), a + 0.08, 1.0, 0.2)
-schritte(a + 0.25, b, 0.42, -30, knirsch)
-put(fx, norm(marke_klimpern(2), -32), W("p15", 4), 1.0, 0.0)
-a, b = shot("15b_halsband")
-put(fx, norm(marke_klimpern(3), -30), a + 0.12, 1.0, 0.0)
-t_s = W("p15", 7)
-put(fx, norm(rutsch(0.35), -35), t_s + 0.05, 1.0, -0.4)
-put(fx, norm(plumps(), -27), t_s + 0.6, 1.0, -0.4)
-tz = probe("tuer_zu", -26)
-if tz is not None:
-    put(fx, tz, SH["15b_halsband"]["t0"] - 0.05, 1.0, 0.3)
+put(fx, ducken(norm(bl_, -25), E("k08") + 0.3), E("k08") + 0.3, 1.0, 0.0)
+# p13: „Der Bus ist gefahren.“ – der Bus fährt hinter euch vorbei (links nach rechts)
+t_b = W("p13", 6) - 0.55
+vb = norm(bus_vorbei(3.4), -27)
+p_ = np.clip(np.arange(len(vb)) / len(vb) * 1.4 - 0.2, 0, 1)
+put(fx, ducken(vb * (1 - p_), t_b, 0.55), t_b, 1.0, -0.75)
+put(fx, ducken(vb * p_, t_b, 0.55), t_b, 1.0, 0.75)
+# p14: Zeitsprung (Wusch), Zimmer; „8 ZUSCHAUER“: Stream-Pling; er tippt auf dem Handy
+a, b = shot("14a_abends")
+put(fx, norm(wusch(0.45), -29), a - 0.12, 1.0, 0.0)
+put(fx, norm(tasten(b - a - 0.2, 6.0), -40), a + 0.1, 1.0, 0.3)
+t8 = SCHILD[("p14", "8 ZUSCHAUER")]
+put(fx, ducken(norm(pling(1568.0), -30), t8), t8, 1.0, 0.2)
+put(fx, ducken(norm(pling(2093.0), -33), t8 + 0.12), t8 + 0.12, 1.0, 0.2)
+# k09: FOLGEN-Pfeil (Pling), am Ende piept sein Gerät: kontrolliert
+put(fx, norm(pling(1760.0), -30), S("k09") + 0.3, 1.0, 0.35)
+put(fx, norm(piep(2, 2600), -30), E("k09") + 0.08, 1.0, 0.2)
 
 
 # ---------------------------------------------------------------- Ausgabe

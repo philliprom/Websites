@@ -209,8 +209,8 @@ def s01c(c):
     g.arm(c.t0, "r", "handy_schauen", 0.01)
     c.halte("Gamer_s", "r", "handy", bild="handy_stream7.png", rot=(0, HANDY_DREH, 0))
     c.pov.shake = 0.5
-    c.pov.at(c.t0, (-1.2, 0.832, 1.04), (-1.11, 0.82, 0.93), 0.01, lens=24)
-    c.pov.at(c.t0 + 0.05, (-1.185, 0.83, 1.02), None, max(0.8, c.t1 - c.t0), lens=25)
+    c.pov.at(c.t0, (-1.2, 0.832, 1.04), (-1.141, 0.824, 0.904), 0.01, lens=13.5)   # Handy oben, Chat über dem Untertitel
+    c.pov.at(c.t0 + 0.05, (-1.19, 0.831, 1.03), None, max(0.8, c.t1 - c.t0), lens=14.5)
 
 
 @shot("02a_mann", "bus", lambda T: T.S("p02"))

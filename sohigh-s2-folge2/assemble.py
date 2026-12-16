@@ -52,16 +52,17 @@ ROT = (255, 59, 48)
 DUNKEL = (20, 16, 26)
 EIS = (214, 240, 255)
 ROSA = (255, 178, 214)     # Folge 8: Mama am Telefon
-FARBE_WER = {"empfang": (130, 236, 222), "tierarzt": (170, 212, 255), "mama": ROSA}   # S2F1: wer spricht
+FARBE_WER = {"kontrolleur": (170, 212, 255), "mama": ROSA}   # S2F2: wer spricht (Kontrolleur hellblau)
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"01a_refrain": 1180, "02a_schild": 1150, "02b_egal": 1180, "03a_hund": 1180, "04b_miau": 1180,
-              "04c_kreuz": 1180, "05a_bello": 1180, "06a_dran": 1180, "07b_26": 1180, "07e_stubenrein": 1180,
-              "10a_poster": 1180, "12b_sitzt": 1180, "13b_leckerli": 1180, "14a_hund": 1180, "15a_heim": 1180,  # unter Mund und Kinn
-              "01b_augen": 400, "05c_eltern": 400, "07a_alt": 420, "07c_geimpft": 420, "07d_alles": 400,
-              "07f_meistens": 400, "10b_praxis": 400, "11a_doktor": 420, "13c_refrain": 400, "14b_keinen": 400,
-              "14c_tierarzt": 400, "15b_halsband": 450, "15c_refrain": 450,                                  # über den Köpfen
-              "13a_brav": 760}                                                                               # zwischen den Köpfen
+CAP_Y_SHOT = {"01a_refrain": 1180, "01c_handy": 1180, "03a_karte": 1180, "04a_oma": 1180, "04b_nurdich": 1180,
+              "05a_vorzeigen": 1180, "05c_sprachlos": 1180, "06a_aussteigen": 1180, "08a_ausweis": 1180,
+              "09a_name": 1180, "09b_nachtfalke": 1180, "10a_adresse": 1180, "10b_familie": 1180,
+              "11a_unterschreiben": 1180, "12a_sechzig": 1180, "12b_gratis": 1180, "13a_kontrolleur": 1180,
+              "13b_bus": 1180, "14c_refrain": 1180, "15a_folgen": 1180,                     # unter Mund und Kinn
+              "01b_bus": 420, "02a_mann": 420, "05b_stream": 420, "06b_privat": 420, "07a_follower": 420,
+              "08b_wirklich": 400, "09c_mitschreiben": 400, "11b_autogramm": 400, "14a_abends": 400,
+              "14b_geblieben": 400}                                                          # über Köpfen und Bildschirmen
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
 SCHILD_POS = {"SNIFF": (-200, 560), "MIAU": (180, 470), "MIAU!": (-180, 470)}   # nicht auf Gesichtern
@@ -187,6 +188,14 @@ def icon_handy(d, x, y, s, col):
     d.ellipse((x + s * 0.44, y + s * 0.8, x + s * 0.56, y + s * 0.92), fill=col)
 
 
+def icon_auge(d, x, y, s, col):
+    """Auge (Zuschauerzahl): Mandelform mit Pupille."""
+    w = max(4, s // 10)
+    d.chord((x, y + s * 0.18, x + s, y + s * 1.02), 200, 340, outline=col, width=w)
+    d.chord((x, y - s * 0.02, x + s, y + s * 0.82), 20, 160, outline=col, width=w)
+    d.ellipse((x + s * 0.32, y + s * 0.32, x + s * 0.68, y + s * 0.68), fill=col)
+
+
 def icon_thermo(d, x, y, s, col):
     """Thermometer: schmale Röhre, rote Kugel, kaum Quecksilber (kalt)."""
     cx, w, r = x + s / 2, s * 0.26, s * 0.21
@@ -242,6 +251,8 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
         img = pille(text, 74, (255, 255, 255), DUNKEL, icon=icon_haken)
     elif art == "klein":
         img = pille(text, 70, GELB, DUNKEL)
+    elif art == "auge":
+        img = pille(text, 74, (255, 255, 255), DUNKEL, icon=icon_auge)
     elif text == "VIP":
         img = pille(text, 84, GELB, DUNKEL)
     else:
@@ -334,9 +345,10 @@ def vignette(stark):
 
 
 HUETTE = set()
-DRAUSSEN = {"02a_schild", "02b_egal", "15a_heim", "15b_halsband", "15c_refrain"}   # kalter Wintertag vor der Praxis
-BEHANDLUNG = {"10a_poster", "10b_praxis", "11a_doktor", "12a_sitz", "12b_sitzt", "13a_brav", "13b_leckerli",
-              "13c_refrain", "14a_hund", "14b_keinen", "14c_tierarzt"}
+DRAUSSEN = {"06b_privat", "07a_follower", "08a_ausweis", "08b_wirklich", "09a_name", "09b_nachtfalke",
+            "09c_mitschreiben", "10a_adresse", "10b_familie", "11a_unterschreiben", "11b_autogramm", "12a_sechzig",
+            "12b_gratis", "13a_kontrolleur", "13b_bus"}   # S2F2: kalter Wintertag an der Haltestelle
+BEHANDLUNG = set()
 BLAU_AB = {}
 BLAU_TAKT = 0.25
 
@@ -355,9 +367,12 @@ def grade(a, shot):
     """a: float32-Bild. Zimmer: Monitorlila, Straße: klarer, kalter Wintertag, Kiosk: warmes Ladenlicht,
     Eltern: warmes, gedämpftes Wohnzimmer."""
     st = shot["set"]
-    if st == "zimmer":
+    if st in ("zimmer", "zimmer2"):
         a = a * np.array([0.96, 0.93, 1.08], dtype=np.float32) + np.array([3, 0, 10], dtype=np.float32)
         return a * vignette(0.55)
+    if st == "bus" and shot["id"] not in DRAUSSEN:   # S2F2: im Bus klares, leicht kühles Tageslicht
+        a = a * np.array([1.0, 1.0, 1.015], dtype=np.float32) + np.array([1, 1, 3], dtype=np.float32)
+        return a * vignette(0.34)
     if shot["id"] in HUETTE:   # Folge 7: in der Hütte warmes Licht
         a = a * np.array([1.05, 1.0, 0.93], dtype=np.float32) + np.array([4, 2, 0], dtype=np.float32)
         return a * vignette(0.4)
@@ -552,7 +567,7 @@ def compose(frame, t, fdir):
     fx = shot.get("fx") or []
     a = np.asarray(frame.resize((W, H), Image.LANCZOS) if frame.size != (W, H) else frame, dtype=np.float32)
     a = grade(a, shot)
-    if shot["set"] == "zimmer":
+    if shot["set"] in ("zimmer", "zimmer2"):
         a = bloom(a, 185, 0.7)
     elif shot["set"] == "kiosk":
         a = bloom(a, 205, 0.45)
@@ -603,6 +618,7 @@ def compose(frame, t, fdir):
             img.alpha_composite(ov, (max(0, x), cap_y - ov.height // 2))
             break
     funkeln(img, t, cap_y)
+    cta(img, t)
     for b in BLASEN:
         if b["t0"] <= t <= b["t1"]:
             u = t - b["t0"]
@@ -617,6 +633,40 @@ def compose(frame, t, fdir):
                 ov.putalpha(ov.getchannel("A").point(lambda v: int(v * aa)))
             img.alpha_composite(ov, (b["x"] + (b["img"].width - ov.width) // 2, b["y"] + (b["img"].height - ov.height)))
     return img.convert("RGB")
+
+
+CTA_T0 = LINE["k09"]["start"] + 0.3      # „Und Sie? Folgen Sie ihm schon?“
+CTA_ZIEL = (948, 880)                   # Pfeilspitze: Profilbild mit „+“ in der TikTok-Knopfspalte
+
+
+def cta_bild():
+    pil = pille("FOLGEN", 84, GELB, DUNKEL)
+    pw, ph = pil.size
+    L = 120
+    img = Image.new("RGBA", (pw + L + 30, max(ph, 150)), (0, 0, 0, 0))
+    img.alpha_composite(pil, (0, (img.height - ph) // 2))
+    d = ImageDraw.Draw(img)
+    cy = img.height // 2
+    x0 = pw - 6
+    pts = [(x0, cy - 17), (x0 + L - 52, cy - 17), (x0 + L - 52, cy - 46), (x0 + L, cy), (x0 + L - 52, cy + 46),
+           (x0 + L - 52, cy + 17), (x0, cy + 17)]
+    d.polygon(pts, fill=GELB, outline=DUNKEL, width=6)
+    return mit_schatten(img)
+
+
+CTA = cta_bild()
+
+
+def cta(img, t):
+    u = t - CTA_T0
+    if u < 0:
+        return
+    sc = 0.5 + 0.5 * ease(min(1.0, u / 0.18)) + 0.08 * max(0.0, 1 - abs(u - 0.2) / 0.12)
+    ov = CTA if abs(sc - 1) < 0.002 else CTA.resize((int(CTA.width * sc), int(CTA.height * sc)), Image.BILINEAR)
+    wipp = 16 * math.sin(2 * math.pi * 1.8 * max(0.0, u - 0.3)) if u > 0.3 else 0.0
+    x = int(CTA_ZIEL[0] - ov.width - 12 + wipp)
+    y = int(CTA_ZIEL[1] - ov.height / 2)
+    img.alpha_composite(ov, (max(0, x), y))
 
 
 def frame_path(fdir, f):
@@ -652,7 +702,7 @@ def main():
                 print(f"{f}/{nf}", flush=True)
         enc.stdin.close()
         enc.wait()
-    varianten = [("so_high_s2_folge1_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
+    varianten = [("so_high_s2_folge2_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
     for name, mix in varianten:
         src = os.path.join(BUILD, mix)
         if not os.path.exists(src):
