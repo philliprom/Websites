@@ -1439,10 +1439,11 @@ put(fx, ducken(norm(pling(2093.0), -30), W("p11", 4)), W("p11", 4), 1.0, 0.0)
 put(fx, ducken(norm(kasse(), -29), E("k07") + 0.04), E("k07") + 0.04, 1.0, 0.2)
 put(fx, ducken(norm(ching(), -30), W("p12", 11)), W("p12", 11), 1.0, -0.15)
 # k08: nach „Junge… ich bin Kontrolleur. Du bist schwarzgefahren.“ Plattenkratzer und Blech-Schlag
-put(fx, norm(kratzer(), -26), E("k08") + 0.02, 1.0, 0.0)
+# (beide in der Pause vor p13; was in „Du bist doch“ hineinklingt, wird stark geduckt)
+put(fx, ducken(norm(kratzer(), -26), E("k08") + 0.02, 0.1), E("k08") + 0.02, 1.0, 0.0)
 bl_ = blech(0.45, 55.0)
 bl_ *= np.linspace(1, 0, len(bl_)) ** 1.5
-put(fx, ducken(norm(bl_, -25), E("k08") + 0.3), E("k08") + 0.3, 1.0, 0.0)
+put(fx, ducken(norm(bl_, -25), E("k08") + 0.15, 0.1), E("k08") + 0.15, 1.0, 0.0)
 # p13: „Der Bus ist gefahren.“ – der Bus fährt hinter euch vorbei (links nach rechts)
 t_b = W("p13", 6) - 0.55
 vb = norm(bus_vorbei(3.4), -27)
@@ -1453,7 +1454,7 @@ put(fx, ducken(vb * p_, t_b, 0.55), t_b, 1.0, 0.75)
 a, b = shot("14a_abends")
 put(fx, norm(wusch(0.45), -29), a - 0.12, 1.0, 0.0)
 put(fx, norm(tasten(b - a - 0.2, 6.0), -40), a + 0.1, 1.0, 0.3)
-t8 = SCHILD[("p14", "8 ZUSCHAUER")]
+t8 = WE("p14", 5) + 0.02          # Pling erst nach „acht.“ (auf dem Wort überdeckt es das leise „acht“)
 put(fx, ducken(norm(pling(1568.0), -30), t8), t8, 1.0, 0.2)
 put(fx, ducken(norm(pling(2093.0), -33), t8 + 0.12), t8 + 0.12, 1.0, 0.2)
 # k09: FOLGEN-Pfeil (Pling), am Ende piept sein Gerät: kontrolliert

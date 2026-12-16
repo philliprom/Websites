@@ -21,16 +21,17 @@ PROV = os.environ.get("PROV") == "1"
 START = 0.05
 GAP = {"p02": 0.15, "p03": 0.15, "p04": 0.15, "k01": 0.2, "p05": 0.15, "k02": 0.15, "p06": 0.2, "p07": 0.15,
        "k03": 0.2, "p08": 0.12, "k04": 0.15, "p09": 0.15, "k05": 0.15, "p10": 0.15, "k06": 0.2, "p11": 0.15,
-       "k07": 0.15, "p12": 0.15, "k08": 0.35, "p13": 0.25, "p14": 0.35, "k09": 0.25}
+       "k07": 0.15, "p12": 0.15, "k08": 0.35, "p13": 0.65, "p14": 0.35, "k09": 0.25}
 # Staffel 2, Folge 2: Pause VOR dem Abschnitt. Frage-Antwort an der Haltestelle mit kurzem Schlag vor jeder Antwort;
-# vor der Pointe „Junge… ich bin Kontrolleur.“ Stille, danach wirken lassen; vor „Abends“ ein Zeitsprung.
+# vor der Pointe „Junge… ich bin Kontrolleur.“ Stille, danach Platz für Plattenkratzer und Blech (0,65 s, sonst
+# überdecken sie „Du bist doch“); vor „Abends“ ein Zeitsprung.
 GAP_STD = 0.07
 MAX_PAUSE = {"erzaehler": 0.13}    # Pausen im Abschnitt kappen (flüssig wie im Vorbild)
 MAX_PAUSE_STD = 0.3
 MAX_PAUSE_ID = {}   # kurze Sätze nicht verschlucken
 PAUSE_NACH = {"p04": (11, 0.2), "p09": (1, 0.15), "p12": (5, 0.15), "k08": (0, 0.3), "p13": (5, 0.15),
               "k09": (4, 0.15)}   # nach Wort k Stille einfügen
-ENDE = 1.3                         # nach dem letzten Refrain kurz stehen lassen, dann läuft das Video in den Anfang
+ENDE = 1.05                        # nach dem letzten Refrain kurz stehen lassen, dann läuft das Video in den Anfang
 
 
 def trim(w, sr, thr_db=-38, pad=0.03):

@@ -67,6 +67,12 @@ def bild(f_nr):
 
 def main():
     roh = bild(int(sys.argv[1]))
+    zoom = float(os.environ.get("ZOOM", "1"))         # Ausschnitt vergrößern, Mitte bei (ZX, ZY) im Bild
+    if zoom > 1:
+        zx, zy = int(os.environ.get("ZX", W // 2)), int(os.environ.get("ZY", H // 2))
+        w, h = W / zoom, H / zoom
+        x0, y0 = min(max(zx - w / 2, 0), W - w), min(max(zy - h / 2, 0), H - h)
+        roh = roh.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((W, H), Image.LANCZOS)
     hoch = int(os.environ.get("HOCH", "120"))        # Bild etwas nach oben schieben: Platz für die Schrift
     img = Image.new("RGB", (W, H), (10, 9, 14))
     img.paste(roh.crop((0, hoch, W, H)), (0, 0))
