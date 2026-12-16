@@ -1,13 +1,13 @@
-"""Ton für SO HIGH · Staffel 2, Folge 1 „Der Tierarzt“ – nur Stimme und Geräusche, keine Musik (den Sound legt der
-Kanal in TikTok darunter). Erzähler nah und trocken; Empfangsfrau und Tierarzt mit etwas Zimmerhall. Nach jedem „high“
-nur Crash und Snap.
+"""Ton für SO HIGH · Staffel 2, Folge 3 „Das Casting“ – nur Stimme und Geräusche, keine Musik (den Sound legt der
+Kanal in TikTok darunter). Erzähler nah und trocken; Maskenbildnerin und Regisseur mit etwas Zimmerhall. Nach jedem
+„high“ nur Crash und Snap.
 
-Geräusche synthetisch und aus assets/sfx (CC0, siehe QUELLEN.md): Uhr (360 STUNDEN), Wusch-Schnitte, Wind und
-Schnee-Schritte draußen, Ching zum Daumen hoch, Schnuppern (du und der Dackel), echtes Miauen aus der Katzenbox und dein
-Miau zurück, Chor-„Aaah“ beim Bekreuzigen, Aufruf-Gong, Stuhl, Dackel springt (Plumps, Hundemarke) und kläfft, Womp
-(„Eltern“), Tastatur mit Pling nach jeder Antwort und Fehler-Summer bei „Meistens.“, Poster-Wuschs, Türknarzen und
-Grillen, Rumms beim Sitzen, Tätscheln, Knuspern, Plattenkratzer und Blech nach „Tierarzt.“, Türglocke, Halsband-Marke,
-Schnee rutscht vom Schild. Drinnen Raumton und Wanduhr, im Behandlungszimmer Neonröhre, draußen Wind.
+Geräusche synthetisch und aus assets/sfx (CC0, siehe QUELLEN.md): Raumton, Neonröhren, Gemurmel und Stöhnen der
+Komparsen im Warteraum, Uhr (408 STUNDEN, 5:00 UHR), rasende Uhr bei „2 STUNDEN“, Zettel- und Drehplan-Rascheln,
+Wusch-Schnitte, Schlurfen, Chor-„Aaah“ bei „Endlich deine Leute“, Pinselstriche, Glitzern im Spiegel, Glanz auf der
+Sonnenbrille, Schluchzen und Schniefen, leere Dose, Boing, riesiges Gähnen, echte Schreie und Rennen im Flur,
+Plattenkratzer nach „bester Zombie“, FOLGEN-Pling, die schlurfende Horde und ihr Stöhnen am Schluss. Gähnen, Schreie,
+Kratzer und Pling liegen in den echten Sprechpausen der Stimmspur (luecke()), nicht nach den Wortzeiten.
 
   <vx>/bin/python sound.py      liest timeline.json, build/shots.json; schreibt build/mix_ohne_musik.wav (Stimme +
                                 Geräusche) und build/voice.wav
@@ -1478,6 +1478,32 @@ def schritte(t0, t1, abstand, db, art=None, pan=0.15):
         k_ += 1
 
 
+_V2 = voice.mean(1) ** 2
+_VC = np.concatenate([[0.0], np.cumsum(_V2)])
+
+
+def stimme_db(t, win=0.02):
+    """Pegel der Stimmspur um t (gleitendes Fenster)."""
+    i, h = int(t * SR), int(win * SR / 2)
+    a, b = max(0, i - h), min(len(_V2), i + h)
+    return 10 * np.log10((_VC[b] - _VC[a]) / max(1, b - a) + 1e-12)
+
+
+def luecke(t0, t1, thr=-45.0, step=0.005):
+    """Längste echte Sprechpause zwischen t0 und t1, aus der Stimmspur (die Wortzeiten liegen bis 0,2 s daneben)."""
+    best, a = (t0, t0), None
+    ts = np.arange(t0, t1, step)
+    for k, t in enumerate(ts):
+        still = stimme_db(t) < thr
+        if still and a is None:
+            a = t
+        if a is not None and (not still or k == len(ts) - 1):
+            if t - a > best[1] - best[0]:
+                best = (a, t)
+            a = None
+    return best
+
+
 def kurve(sig, at, punkte):
     """Lautstärkeverlauf über die Weltzeit: punkte = [(t, faktor), …] (zwischen den Punkten linear)."""
     tt = at + np.arange(len(sig)) / SR
@@ -1541,29 +1567,33 @@ put(fx, ducken(norm(schnueffeln(2, 1.0, 0.09), -30), E("p06") + 0.02), E("p06") 
 # p07: du schüttelst die leere Dose, starrst aufs Brötchen (Boing), er versteckt sich (Wusch, Tonk an der Kamera)
 a, b = shot("08a_drinks")
 put(fx, norm(dose_schuetteln(b - a - 0.3, 5.0), -34), a + 0.2, 1.0, 0.3)
-put(fx, norm(boing(0.5), -33), SH["08b_starren"]["t0"] + 0.03, 1.0, 0.0)
+put(fx, norm(boing(0.5), -29), SH["08b_starren"]["t0"] + 0.03, 1.0, 0.0)
 a, b = shot("08c_versteckt")
 put(fx, norm(wusch(0.3), -32), a + 0.02, 1.0, 0.2)
 put(fx, norm(tonk(330, 1.0), -34), a + 0.45, 1.0, 0.25)
 # p08: das riesige Gähnen (unter „gähnst“ leiser, in der Lücke danach voll), zwei Zombies schreien und rennen
 t_g = SCHILD[("p08", "GÄÄÄHN")] + 0.02
-gg = norm(gaehnen(W("p08", 2) + 0.25 - t_g), -21)
-gg = kurve(gg, t_g, [(0, 0.3), (WE("p08", 1) - 0.06, 0.3), (WE("p08", 1) + 0.02, 1.0), (W("p08", 2) - 0.03, 1.0),
-                    (W("p08", 2) + 0.03, 0.22), (99, 0.22)])
+g0, g1 = luecke(t_g + 0.2, W("p08", 2) + 0.1)
+print(f"Gähnen: Pause {g0:.2f}–{g1:.2f}")
+gg = norm(gaehnen(g1 + 0.12 - t_g), -7)
+gg = kurve(gg, t_g, [(0, 0.06), (g0 + 0.02, 0.06), (g0 + 0.09, 1.0), (g1 - 0.07, 1.0), (g1, 0.08), (99, 0.08)])
 put(fx, gg, t_g, 1.0, 0.0)
 a, b = shot("09c_flucht")
 t_r = a + 0.3
-for name, at, db, pan_ in (("schrei_finn", t_r + 0.08, -22, 0.45), ("schreie/208893_00", t_r - 0.05, -24, 0.6)):
+s0, s1 = luecke(WE("p08", 5) - 0.35, S("r05") + 0.1)
+print(f"Schreie: Pause {s0:.2f}–{s1:.2f}")
+for name, at, db, pan_ in (("schrei_finn", t_r + 0.08, -12, 0.45), ("schreie/208893_00", t_r - 0.05, -14, 0.6)):
     sc_ = probe(name, db)
     if sc_ is not None:
-        sc_ = kurve(sc_, at, [(0, 0.28), (WE("p08", 5) - 0.02, 0.28), (WE("p08", 5) + 0.05, 1.0),
-                              (S("r05") - 0.12, 0.9), (S("r05") - 0.03, 0.18), (99, 0.12)])
+        sc_ = kurve(sc_, at, [(0, 0.1), (s0 + 0.01, 0.1), (s0 + 0.06, 1.0), (s1 - 0.08, 0.9), (s1, 0.07), (99, 0.07)])
         put(fx, bp(sc_, 150, 6000), at, 1.0, pan_)
 schritte(t_r, b + 0.1, 0.17, -33, schuh, pan=0.5)
 schritte(t_r + 0.1, b + 0.1, 0.18, -35, schuh, pan=0.65)
 # r06: Brille hoch (leises Wusch), nach „bester Zombie“: Plattenkratzer
 put(fx, norm(wusch(0.25), -37), SH["11a_zombie"]["t0"] + 0.15, 1.0, 0.0)
-put(fx, ducken(norm(kratzer(), -26), E("r06") + 0.06), E("r06") + 0.06, 1.0, 0.0)
+k0, k1 = luecke(E("r06") - 0.3, S("p10") + 0.1)
+print(f"Kratzer: Pause {k0:.2f}–{k1:.2f}")
+put(fx, ducken(norm(kratzer(), -14), k0 + 0.03), k0 + 0.03, 1.0, 0.0)
 # p11: Drehplan raschelt, „5:00 UHR“: Uhr
 put(fx, norm(rascheln(0.4), -33), SH["12a_drehplan"]["t0"] + 0.05, 1.0, -0.2)
 t5 = SCHILD[("p11", "5:00 UHR")]
@@ -1571,7 +1601,9 @@ for d in (0.0, 0.33):
     put(fx, norm(tick(), -25), t5 + d, 1.0, 0.2)
 # r07: FOLGEN-Pfeil (Pling), die Horde schlurft hinter ihm vorbei (links nach rechts), am Ende stöhnen alle
 a, b = shot("13a_folgen")
-put(fx, norm(pling(1760.0), -30), S("r07") + 0.3, 1.0, 0.35)
+c0, c1 = luecke(W("r07", 1), W("r07", 2) + 0.1)      # FOLGEN-Pille erscheint in der Pause nach „Und ihr?“
+print(f"FOLGEN-Pling: Pause {c0:.2f}–{c1:.2f}")
+put(fx, ducken(norm(pling(1760.0), -15), c0 + 0.01), c0 + 0.01, 1.0, 0.35)
 for j in range(5):
     tt = a - 0.2 + 0.13 * j
     k_ = 0
@@ -1581,7 +1613,7 @@ for j in range(5):
         tt += 0.475
         k_ += 1
 for j, (f0_, pan_) in enumerate(((90.0, 0.0), (100.0, -0.3), (84.0, 0.3), (110.0, -0.5), (95.0, 0.5))):
-    put(fx, norm(stoehnen(1.25, f0_, 1.0 + 0.04 * j), -31), WE("r07", 8) + 0.06 + 0.05 * j, 1.0, pan_)
+    put(fx, norm(stoehnen(1.25, f0_, 1.0 + 0.04 * j), -21), WE("r07", 8) + 0.06 + 0.05 * j, 1.0, pan_)
 
 
 # ---------------------------------------------------------------- Ausgabe

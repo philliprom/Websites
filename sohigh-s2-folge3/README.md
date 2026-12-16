@@ -82,6 +82,6 @@ zur Kamera.
 - `sound.py`: Raumton und Neonröhren, Gemurmel und Stöhnen im Warteraum, Pinselstriche, rasende Uhr bei „2 STUNDEN“,
   Glitzern im Spiegel, Glanz auf der Sonnenbrille, Schlurfen, Schluchzen und Schniefen, leere Dose, Boing, riesiges
   Gähnen, Schreie und Rennen im Flur, Plattenkratzer nach „bester Zombie“, FOLGEN-Pling, die schlurfende Horde und
-  ihr Stöhnen am Schluss.
+  ihr Stöhnen am Schluss. Gähnen, Schreie, Kratzer und Pling sitzen in den echten Sprechpausen der Stimmspur.
 - `assemble.py`: Spiegelrahmen mit Glühbirnen in der Maske, Maskenbildnerin rosa, Regisseur hellblau, kühles Neonlicht
-  im Warteraum und warmes Studiolicht, GÄÄÄHN-Schild, FOLGEN-Pille mit Pfeil zum Profilbild ab „Und ihr? Folgt ihm.“.
+  im Warteraum und warmes Studiolicht, GÄÄÄHN-Schild, FOLGEN-Pille mit Pfeil zum Profilbild in der Pause nach „Und ihr?“.

@@ -58,7 +58,7 @@ CAP_Y = 1000                 # Mitte der Wort-Untertitel
 CAP_Y_SHOT = {"01a_refrain": 1180, "01b_tag": 1180, "01c_zettel": 1180, "02a_warteraum": 1180, "02b_haut": 1180,
               "02d_leute": 1180, "03b_dran": 1180, "04c_refrain": 1180, "05b_wichtig": 1180,
               "06c_weinen": 1180, "09b_gaehnen": 1180, "10b_tage": 1180, "10c_refrain": 1180,
-              "11a_zombie": 1180, "12b_refrain": 1180, "13a_folgen": 1180,                    # unter Mund und Kinn
+              "11a_zombie": 1180, "13a_folgen": 1180,                    # unter Mund und Kinn (12b: Standard, über dem Drehplan)
               "02c_humpeln": 420, "03a_maske": 420, "04a_nix": 420, "04b_schoen": 420, "05a_regisseur": 420,
               "06a_gang": 420, "06b_gehen": 420, "07a_lernen": 420, "07b_hunger": 420, "08a_drinks": 360,
               "08b_starren": 420, "08c_versteckt": 420, "09a_geraeusch": 420, "09c_flucht": 420, "10a_geuebt": 420, "11b_geschminkt": 420, "12a_drehplan": 420}   # über den Köpfen
@@ -670,7 +670,7 @@ def compose(frame, t, fdir):
     return img.convert("RGB")
 
 
-CTA_T0 = LINE["r07"]["start"] + 0.3      # „Und ihr? Folgt ihm.“
+CTA_T0 = LINE["r07"]["start"] + 0.61     # in der Pause nach „Und ihr?“ (Stimmspur: 58,48 s), vor „Folgt ihm.“
 CTA_ZIEL = (948, 880)                   # Pfeilspitze: Profilbild mit „+“ in der TikTok-Knopfspalte
 
 
