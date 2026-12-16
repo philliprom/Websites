@@ -1,0 +1,1453 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 6.821,
+   "dur": 6.701,
+   "sub": "Du bist so fucking high. Tag sechzehn ohne Schlaf. Du streamst seit drei Jahren. Sieben Zuschauer. Einer davon ist Mama.",
+   "gelb": [
+    "fucking",
+    "high",
+    "sechzehn",
+    "drei",
+    "Sieben",
+    "Mama"
+   ],
+   "schilder": [
+    [
+     5,
+     "384 STUNDEN",
+     "uhr"
+    ],
+    [
+     14,
+     "7 ZUSCHAUER",
+     "auge"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.12,
+     "Du"
+    ],
+    [
+     0.12,
+     0.36,
+     "bist"
+    ],
+    [
+     0.36,
+     0.66,
+     "so"
+    ],
+    [
+     0.66,
+     1.0,
+     "fucking"
+    ],
+    [
+     1.0,
+     1.34,
+     "high."
+    ],
+    [
+     1.54,
+     1.66,
+     "Tag"
+    ],
+    [
+     1.66,
+     2.12,
+     "sechzehn"
+    ],
+    [
+     2.12,
+     2.42,
+     "ohne"
+    ],
+    [
+     2.42,
+     2.84,
+     "Schlaf."
+    ],
+    [
+     3.02,
+     3.16,
+     "Du"
+    ],
+    [
+     3.16,
+     3.54,
+     "streamst"
+    ],
+    [
+     3.54,
+     3.68,
+     "seit"
+    ],
+    [
+     3.68,
+     4.0,
+     "drei"
+    ],
+    [
+     4.0,
+     4.36,
+     "Jahren."
+    ],
+    [
+     4.64,
+     4.9,
+     "Sieben"
+    ],
+    [
+     4.9,
+     5.4,
+     "Zuschauer."
+    ],
+    [
+     5.64,
+     5.86,
+     "Einer"
+    ],
+    [
+     5.86,
+     6.08,
+     "davon"
+    ],
+    [
+     6.08,
+     6.34,
+     "ist"
+    ],
+    [
+     6.34,
+     6.6,
+     "Mama."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 6.971,
+   "end": 9.086,
+   "dur": 2.115,
+   "sub": "Heute im Bus kommt ein Mann direkt auf dich zu.",
+   "gelb": [
+    "Bus",
+    "Mann",
+    "dich"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.32,
+     "Heute"
+    ],
+    [
+     0.32,
+     0.44,
+     "im"
+    ],
+    [
+     0.44,
+     0.62,
+     "Bus"
+    ],
+    [
+     0.62,
+     0.86,
+     "kommt"
+    ],
+    [
+     0.86,
+     1.04,
+     "ein"
+    ],
+    [
+     1.04,
+     1.26,
+     "Mann"
+    ],
+    [
+     1.26,
+     1.56,
+     "direkt"
+    ],
+    [
+     1.56,
+     1.7,
+     "auf"
+    ],
+    [
+     1.7,
+     1.86,
+     "dich"
+    ],
+    [
+     1.86,
+     2.08,
+     "zu."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 9.236,
+   "end": 10.763,
+   "dur": 1.527,
+   "sub": "Er zeigt dir seinen Fanausweis.",
+   "gelb": [
+    "Fanausweis"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Er"
+    ],
+    [
+     0.18,
+     0.4,
+     "zeigt"
+    ],
+    [
+     0.4,
+     0.6,
+     "dir"
+    ],
+    [
+     0.6,
+     0.78,
+     "seinen"
+    ],
+    [
+     0.78,
+     1.46,
+     "Fanausweis."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 10.913,
+   "end": 15.369,
+   "dur": 4.456,
+   "sub": "Die Oma neben dir hält ihm einen Zettel hin. Auch ein Fan. Er will aber nur dich.",
+   "gelb": [
+    "Oma",
+    "Zettel",
+    "Fan",
+    "dich"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Die"
+    ],
+    [
+     0.2,
+     0.5,
+     "Oma"
+    ],
+    [
+     0.5,
+     0.74,
+     "neben"
+    ],
+    [
+     0.74,
+     1.08,
+     "dir"
+    ],
+    [
+     1.08,
+     1.34,
+     "hält"
+    ],
+    [
+     1.34,
+     1.5,
+     "ihm"
+    ],
+    [
+     1.5,
+     1.74,
+     "einen"
+    ],
+    [
+     1.74,
+     2.06,
+     "Zettel"
+    ],
+    [
+     2.06,
+     2.28,
+     "hin."
+    ],
+    [
+     2.46,
+     2.58,
+     "Auch"
+    ],
+    [
+     2.58,
+     2.9,
+     "ein"
+    ],
+    [
+     2.9,
+     3.1,
+     "Fan."
+    ],
+    [
+     3.48,
+     3.6,
+     "Er"
+    ],
+    [
+     3.6,
+     3.76,
+     "will"
+    ],
+    [
+     3.76,
+     4.0,
+     "aber"
+    ],
+    [
+     4.0,
+     4.16,
+     "nur"
+    ],
+    [
+     4.16,
+     4.36,
+     "dich."
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "kontrolleur",
+   "kind": "zeile",
+   "start": 15.569,
+   "end": 16.9,
+   "dur": 1.331,
+   "sub": "Haben Sie was zum Vorzeigen?",
+   "gelb": [
+    "Vorzeigen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Haben"
+    ],
+    [
+     0.26,
+     0.4,
+     "Sie"
+    ],
+    [
+     0.4,
+     0.58,
+     "was"
+    ],
+    [
+     0.58,
+     0.84,
+     "zum"
+    ],
+    [
+     0.84,
+     1.26,
+     "Vorzeigen?"
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 17.05,
+   "end": 19.571,
+   "dur": 2.522,
+   "sub": "Du zeigst ihm deinen Stream. Er ist sprachlos.",
+   "gelb": [
+    "Stream",
+    "sprachlos"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Du"
+    ],
+    [
+     0.24,
+     0.56,
+     "zeigst"
+    ],
+    [
+     0.56,
+     0.66,
+     "ihm"
+    ],
+    [
+     0.66,
+     0.86,
+     "deinen"
+    ],
+    [
+     0.86,
+     1.24,
+     "Stream."
+    ],
+    [
+     1.42,
+     1.52,
+     "Er"
+    ],
+    [
+     1.52,
+     1.84,
+     "ist"
+    ],
+    [
+     1.84,
+     2.42,
+     "sprachlos."
+    ]
+   ]
+  },
+  {
+   "id": "k02",
+   "who": "kontrolleur",
+   "kind": "zeile",
+   "start": 19.721,
+   "end": 21.208,
+   "dur": 1.486,
+   "sub": "Sie steigen jetzt mit mir aus.",
+   "gelb": [
+    "aus"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Sie"
+    ],
+    [
+     0.18,
+     0.52,
+     "steigen"
+    ],
+    [
+     0.52,
+     0.8,
+     "jetzt"
+    ],
+    [
+     0.8,
+     0.94,
+     "mit"
+    ],
+    [
+     0.94,
+     1.08,
+     "mir"
+    ],
+    [
+     1.08,
+     1.38,
+     "aus."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 21.408,
+   "end": 24.007,
+   "dur": 2.599,
+   "sub": "Er will dich privat treffen. Du bist so fucking high.",
+   "gelb": [
+    "privat",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 5,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Er"
+    ],
+    [
+     0.18,
+     0.3,
+     "will"
+    ],
+    [
+     0.3,
+     0.5,
+     "dich"
+    ],
+    [
+     0.5,
+     0.9,
+     "privat"
+    ],
+    [
+     0.9,
+     1.2,
+     "treffen."
+    ],
+    [
+     1.42,
+     1.48,
+     "Du"
+    ],
+    [
+     1.48,
+     1.74,
+     "bist"
+    ],
+    [
+     1.74,
+     2.0,
+     "so"
+    ],
+    [
+     2.0,
+     2.28,
+     "fucking"
+    ],
+    [
+     2.28,
+     2.56,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 24.157,
+   "end": 27.526,
+   "dur": 3.369,
+   "sub": "Er geht hinter dir her. Überallhin. Dein erster echter Follower.",
+   "gelb": [
+    "Überallhin",
+    "Follower"
+   ],
+   "schilder": [
+    [
+     9,
+     "1 FOLLOWER",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Er"
+    ],
+    [
+     0.16,
+     0.36,
+     "geht"
+    ],
+    [
+     0.36,
+     0.64,
+     "hinter"
+    ],
+    [
+     0.64,
+     0.84,
+     "dir"
+    ],
+    [
+     0.84,
+     1.14,
+     "her."
+    ],
+    [
+     1.14,
+     2.16,
+     "Überallhin."
+    ],
+    [
+     2.16,
+     2.24,
+     "Dein"
+    ],
+    [
+     2.24,
+     2.62,
+     "erster"
+    ],
+    [
+     2.62,
+     2.94,
+     "echter"
+    ],
+    [
+     2.94,
+     3.28,
+     "Follower."
+    ]
+   ]
+  },
+  {
+   "id": "k03",
+   "who": "kontrolleur",
+   "kind": "zeile",
+   "start": 27.726,
+   "end": 28.978,
+   "dur": 1.252,
+   "sub": "Ausweis, bitte.",
+   "gelb": [
+    "Ausweis"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.38,
+     0.76,
+     "Ausweis,"
+    ],
+    [
+     0.98,
+     1.14,
+     "bitte."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 29.098,
+   "end": 31.188,
+   "dur": 2.09,
+   "sub": "Er will sichergehen, dass du es wirklich bist.",
+   "gelb": [
+    "wirklich"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Er"
+    ],
+    [
+     0.16,
+     0.34,
+     "will"
+    ],
+    [
+     0.34,
+     0.88,
+     "sichergehen,"
+    ],
+    [
+     1.08,
+     1.14,
+     "dass"
+    ],
+    [
+     1.14,
+     1.28,
+     "du"
+    ],
+    [
+     1.28,
+     1.44,
+     "es"
+    ],
+    [
+     1.44,
+     1.74,
+     "wirklich"
+    ],
+    [
+     1.74,
+     2.0,
+     "bist."
+    ]
+   ]
+  },
+  {
+   "id": "k04",
+   "who": "kontrolleur",
+   "kind": "zeile",
+   "start": 31.338,
+   "end": 31.908,
+   "dur": 0.57,
+   "sub": "Name?",
+   "gelb": [
+    "Name"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Name?"
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 32.058,
+   "end": 35.464,
+   "dur": 3.406,
+   "sub": "Nachtfalke 77. Er schreibt mit. Großer Fan.",
+   "gelb": [
+    "Nachtfalke",
+    "77",
+    "Fan"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.68,
+     "Nachtfalke"
+    ],
+    [
+     0.68,
+     1.44,
+     "77."
+    ],
+    [
+     1.83,
+     2.07,
+     "Er"
+    ],
+    [
+     2.07,
+     2.31,
+     "schreibt"
+    ],
+    [
+     2.31,
+     2.57,
+     "mit."
+    ],
+    [
+     2.79,
+     3.15,
+     "Großer"
+    ],
+    [
+     3.15,
+     3.37,
+     "Fan."
+    ]
+   ]
+  },
+  {
+   "id": "k05",
+   "who": "kontrolleur",
+   "kind": "zeile",
+   "start": 35.614,
+   "end": 36.236,
+   "dur": 0.622,
+   "sub": "Adresse?",
+   "gelb": [
+    "Adresse"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.5,
+     "Adresse?"
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 36.386,
+   "end": 40.057,
+   "dur": 3.671,
+   "sub": "Er will dich besuchen. Fans sind Familie. Du bist so fucking high.",
+   "gelb": [
+    "besuchen",
+    "Familie",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 7,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Er"
+    ],
+    [
+     0.18,
+     0.32,
+     "will"
+    ],
+    [
+     0.32,
+     0.52,
+     "dich"
+    ],
+    [
+     0.52,
+     1.04,
+     "besuchen."
+    ],
+    [
+     1.32,
+     1.46,
+     "Fans"
+    ],
+    [
+     1.46,
+     1.66,
+     "sind"
+    ],
+    [
+     1.66,
+     2.1,
+     "Familie."
+    ],
+    [
+     2.32,
+     2.4,
+     "Du"
+    ],
+    [
+     2.4,
+     2.66,
+     "bist"
+    ],
+    [
+     2.66,
+     3.02,
+     "so"
+    ],
+    [
+     3.02,
+     3.34,
+     "fucking"
+    ],
+    [
+     3.34,
+     3.6,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "k06",
+   "who": "kontrolleur",
+   "kind": "zeile",
+   "start": 40.257,
+   "end": 41.26,
+   "dur": 1.003,
+   "sub": "Hier unterschreiben.",
+   "gelb": [
+    "unterschreiben"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.32,
+     "Hier"
+    ],
+    [
+     0.32,
+     0.88,
+     "unterschreiben."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 41.41,
+   "end": 43.492,
+   "dur": 2.082,
+   "sub": "Dein erstes Autogramm. Mit Herzchen.",
+   "gelb": [
+    "Autogramm",
+    "Herzchen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Dein"
+    ],
+    [
+     0.28,
+     0.72,
+     "erstes"
+    ],
+    [
+     0.72,
+     1.34,
+     "Autogramm."
+    ],
+    [
+     1.36,
+     1.54,
+     "Mit"
+    ],
+    [
+     1.54,
+     2.06,
+     "Herzchen."
+    ]
+   ]
+  },
+  {
+   "id": "k07",
+   "who": "kontrolleur",
+   "kind": "zeile",
+   "start": 43.642,
+   "end": 45.019,
+   "dur": 1.377,
+   "sub": "Das macht sechzig Euro.",
+   "gelb": [
+    "sechzig",
+    "Euro"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Das"
+    ],
+    [
+     0.26,
+     0.5,
+     "macht"
+    ],
+    [
+     0.5,
+     0.96,
+     "sechzig"
+    ],
+    [
+     0.96,
+     1.26,
+     "Euro."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 45.169,
+   "end": 48.905,
+   "dur": 3.736,
+   "sub": "Er will dir sechzig Euro schenken. Nein. Für Fans ist alles gratis.",
+   "gelb": [
+    "schenken",
+    "Nein",
+    "gratis"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Er"
+    ],
+    [
+     0.18,
+     0.34,
+     "will"
+    ],
+    [
+     0.34,
+     0.56,
+     "dir"
+    ],
+    [
+     0.56,
+     0.94,
+     "sechzig"
+    ],
+    [
+     0.94,
+     1.24,
+     "Euro"
+    ],
+    [
+     1.24,
+     1.68,
+     "schenken."
+    ],
+    [
+     2.11,
+     2.25,
+     "Nein."
+    ],
+    [
+     2.43,
+     2.55,
+     "Für"
+    ],
+    [
+     2.55,
+     2.81,
+     "Fans"
+    ],
+    [
+     2.81,
+     3.03,
+     "ist"
+    ],
+    [
+     3.03,
+     3.25,
+     "alles"
+    ],
+    [
+     3.25,
+     3.71,
+     "gratis."
+    ]
+   ]
+  },
+  {
+   "id": "k08",
+   "who": "kontrolleur",
+   "kind": "zeile",
+   "start": 49.255,
+   "end": 52.642,
+   "dur": 3.387,
+   "sub": "Junge… ich bin Kontrolleur. Du bist schwarzgefahren.",
+   "gelb": [
+    "Kontrolleur",
+    "schwarzgefahren"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.46,
+     "Junge…"
+    ],
+    [
+     0.94,
+     1.0,
+     "ich"
+    ],
+    [
+     1.0,
+     1.24,
+     "bin"
+    ],
+    [
+     1.24,
+     1.82,
+     "Kontrolleur."
+    ],
+    [
+     2.1,
+     2.22,
+     "Du"
+    ],
+    [
+     2.22,
+     2.46,
+     "bist"
+    ],
+    [
+     2.46,
+     3.387,
+     "schwarzgefahren."
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 52.892,
+   "end": 55.508,
+   "dur": 2.616,
+   "sub": "Du bist doch gar nicht gefahren. Der Bus ist gefahren.",
+   "gelb": [
+    "gar",
+    "nicht",
+    "Bus"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.12,
+     "Du"
+    ],
+    [
+     0.12,
+     0.3,
+     "bist"
+    ],
+    [
+     0.3,
+     0.44,
+     "doch"
+    ],
+    [
+     0.44,
+     0.62,
+     "gar"
+    ],
+    [
+     0.62,
+     0.78,
+     "nicht"
+    ],
+    [
+     0.78,
+     1.22,
+     "gefahren."
+    ],
+    [
+     1.57,
+     1.69,
+     "Der"
+    ],
+    [
+     1.69,
+     1.93,
+     "Bus"
+    ],
+    [
+     1.93,
+     2.23,
+     "ist"
+    ],
+    [
+     2.23,
+     2.59,
+     "gefahren."
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 55.858,
+   "end": 60.536,
+   "dur": 4.678,
+   "sub": "Abends im Stream: Zuschauer Nummer acht. Er ist geblieben. Du bist so fucking high.",
+   "gelb": [
+    "acht",
+    "geblieben",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     5,
+     "8 ZUSCHAUER",
+     "auge"
+    ]
+   ],
+   "refrain": 9,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Abends"
+    ],
+    [
+     0.42,
+     0.64,
+     "im"
+    ],
+    [
+     0.64,
+     0.96,
+     "Stream:"
+    ],
+    [
+     1.3,
+     1.6,
+     "Zuschauer"
+    ],
+    [
+     1.6,
+     2.04,
+     "Nummer"
+    ],
+    [
+     2.04,
+     2.22,
+     "acht."
+    ],
+    [
+     2.48,
+     2.48,
+     "Er"
+    ],
+    [
+     2.48,
+     2.7,
+     "ist"
+    ],
+    [
+     2.7,
+     3.18,
+     "geblieben."
+    ],
+    [
+     3.32,
+     3.44,
+     "Du"
+    ],
+    [
+     3.44,
+     3.68,
+     "bist"
+    ],
+    [
+     3.68,
+     3.96,
+     "so"
+    ],
+    [
+     3.96,
+     4.3,
+     "fucking"
+    ],
+    [
+     4.3,
+     4.58,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "k09",
+   "who": "kontrolleur",
+   "kind": "zeile",
+   "start": 60.786,
+   "end": 64.108,
+   "dur": 3.322,
+   "sub": "Und Sie? Folgen Sie ihm schon? Ich kontrolliere das.",
+   "gelb": [
+    "Folgen",
+    "kontrolliere"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Und"
+    ],
+    [
+     0.22,
+     0.6,
+     "Sie?"
+    ],
+    [
+     0.96,
+     1.22,
+     "Folgen"
+    ],
+    [
+     1.22,
+     1.32,
+     "Sie"
+    ],
+    [
+     1.32,
+     1.48,
+     "ihm"
+    ],
+    [
+     1.48,
+     1.93,
+     "schon?"
+    ],
+    [
+     2.27,
+     2.49,
+     "Ich"
+    ],
+    [
+     2.49,
+     3.01,
+     "kontrolliere"
+    ],
+    [
+     3.01,
+     3.23,
+     "das."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.12,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.66,
+   "text": "384 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 4.76,
+   "text": "7 ZUSCHAUER",
+   "art": "auge",
+   "id": "p01"
+  },
+  {
+   "kind": "refrain",
+   "t": 22.828,
+   "high": 23.688,
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 27.097,
+   "text": "1 FOLLOWER",
+   "art": "klein",
+   "id": "p07"
+  },
+  {
+   "kind": "refrain",
+   "t": 38.706,
+   "high": 39.726,
+   "id": "p10"
+  },
+  {
+   "kind": "refrain",
+   "t": 59.178,
+   "high": 60.158,
+   "id": "p14"
+  },
+  {
+   "kind": "schild",
+   "t": 57.898,
+   "text": "8 ZUSCHAUER",
+   "art": "auge",
+   "id": "p14"
+  }
+ ],
+ "total": 65.408,
+ "sr": 24000,
+ "vorlaeufig": false
+}
