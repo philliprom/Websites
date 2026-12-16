@@ -77,8 +77,8 @@ zur Kamera.
 - `anim.py`: Armhaltungen „schlurfen“ und „zombie“.
 - `render_shot.py`: Pinsel, Brötchen und Tränen als Requisiten, Farbstimmung `casting`.
 - `shots.py`: 34 Einstellungen; neu `lippen()`: Maskenbildnerin und Regisseur bewegen beim Sprechen den Mund.
-- `timeline.py`: Pausen nach „Schönheit.“, „normal.“, „gähnst.“, „Pause.“, „Junge…“, „fünf.“ und „ihm.“, ein kurzes
-  Zögern vor „sein Brötchen“.
+- `timeline.py`: Pausen nach „Schönheit.“, „normal.“, „Brötchen.“, „gähnst.“, „Pause.“, „Junge…“, „fünf.“ und „ihm.“.
+  (Eine Pause zwischen „auf“ und „sein“ machte im Endmix „aufs Brötchen“ daraus.)
 - `sound.py`: Raumton und Neonröhren, Gemurmel und Stöhnen im Warteraum, Pinselstriche, rasende Uhr bei „2 STUNDEN“,
   Glitzern im Spiegel, Glanz auf der Sonnenbrille, Schlurfen, Schluchzen und Schniefen, leere Dose, Boing, riesiges
   Gähnen, Schreie und Rennen im Flur, Plattenkratzer nach „bester Zombie“, FOLGEN-Pling, die schlurfende Horde und

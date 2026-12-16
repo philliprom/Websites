@@ -28,7 +28,7 @@ GAP_STD = 0.07
 MAX_PAUSE = {"erzaehler": 0.13}    # Pausen im Abschnitt kappen (flüssig wie im Vorbild)
 MAX_PAUSE_STD = 0.3
 MAX_PAUSE_ID = {}   # kurze Sätze nicht verschlucken
-PAUSE_NACH = {"p04": (1, 0.15), "p06": (3, 0.2), "p07": (6, 0.12), "p08": (1, 0.4), "p09": (3, 0.15),
+PAUSE_NACH = {"p04": (1, 0.15), "p06": (3, 0.2), "p07": (8, 0.12), "p08": (1, 0.4), "p09": (3, 0.15),
               "r06": (0, 0.3), "p11": (4, 0.12), "r07": (3, 0.15)}   # nach Wort k Stille einfügen
 ENDE = 1.2                         # nach dem Aufruf kurz stehen lassen, dann läuft das Video in den Anfang
 
