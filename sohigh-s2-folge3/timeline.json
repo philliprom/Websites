@@ -1,0 +1,1342 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 6.571,
+   "dur": 6.451,
+   "sub": "Du bist so fucking high. Tag siebzehn ohne Schlaf. Heute hast du ein Casting. Für die Hauptrolle. Keine Erfahrung nötig.",
+   "gelb": [
+    "fucking",
+    "high",
+    "siebzehn",
+    "Casting",
+    "Hauptrolle",
+    "Erfahrung"
+   ],
+   "schilder": [
+    [
+     5,
+     "408 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.12,
+     "Du"
+    ],
+    [
+     0.12,
+     0.36,
+     "bist"
+    ],
+    [
+     0.36,
+     0.64,
+     "so"
+    ],
+    [
+     0.64,
+     0.94,
+     "fucking"
+    ],
+    [
+     0.94,
+     1.28,
+     "high."
+    ],
+    [
+     1.54,
+     1.64,
+     "Tag"
+    ],
+    [
+     1.64,
+     2.08,
+     "siebzehn"
+    ],
+    [
+     2.08,
+     2.4,
+     "ohne"
+    ],
+    [
+     2.4,
+     2.84,
+     "Schlaf."
+    ],
+    [
+     3.04,
+     3.2,
+     "Heute"
+    ],
+    [
+     3.2,
+     3.42,
+     "hast"
+    ],
+    [
+     3.42,
+     3.56,
+     "du"
+    ],
+    [
+     3.56,
+     3.7,
+     "ein"
+    ],
+    [
+     3.7,
+     4.22,
+     "Casting."
+    ],
+    [
+     4.26,
+     4.36,
+     "Für"
+    ],
+    [
+     4.36,
+     4.58,
+     "die"
+    ],
+    [
+     4.58,
+     5.06,
+     "Hauptrolle."
+    ],
+    [
+     5.3,
+     5.56,
+     "Keine"
+    ],
+    [
+     5.56,
+     5.96,
+     "Erfahrung"
+    ],
+    [
+     5.96,
+     6.42,
+     "nötig."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 6.721,
+   "end": 12.375,
+   "dur": 5.654,
+   "sub": "Im Warteraum sitzen nur Leute wie du. Graue Haut. Rote Augen. Alle humpeln. Endlich deine Leute.",
+   "gelb": [
+    "Leute",
+    "Graue",
+    "Rote",
+    "humpeln",
+    "deine"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Im"
+    ],
+    [
+     0.3,
+     0.86,
+     "Warteraum"
+    ],
+    [
+     0.86,
+     1.08,
+     "sitzen"
+    ],
+    [
+     1.08,
+     1.28,
+     "nur"
+    ],
+    [
+     1.28,
+     1.52,
+     "Leute"
+    ],
+    [
+     1.52,
+     1.72,
+     "wie"
+    ],
+    [
+     1.72,
+     2.0,
+     "du."
+    ],
+    [
+     2.24,
+     2.5,
+     "Graue"
+    ],
+    [
+     2.5,
+     2.76,
+     "Haut."
+    ],
+    [
+     3.04,
+     3.28,
+     "Rote"
+    ],
+    [
+     3.28,
+     3.56,
+     "Augen."
+    ],
+    [
+     3.84,
+     3.96,
+     "Alle"
+    ],
+    [
+     3.96,
+     4.4,
+     "humpeln."
+    ],
+    [
+     4.54,
+     5.06,
+     "Endlich"
+    ],
+    [
+     5.06,
+     5.24,
+     "deine"
+    ],
+    [
+     5.24,
+     5.56,
+     "Leute."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 12.525,
+   "end": 15.768,
+   "dur": 3.242,
+   "sub": "Die Maskenbildnerin braucht für jeden zwei Stunden. Dann bist du dran.",
+   "gelb": [
+    "Maskenbildnerin",
+    "zwei",
+    "Stunden",
+    "dran"
+   ],
+   "schilder": [
+    [
+     5,
+     "2 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Die"
+    ],
+    [
+     0.24,
+     1.04,
+     "Maskenbildnerin"
+    ],
+    [
+     1.04,
+     1.26,
+     "braucht"
+    ],
+    [
+     1.26,
+     1.46,
+     "für"
+    ],
+    [
+     1.46,
+     1.7,
+     "jeden"
+    ],
+    [
+     1.7,
+     2.0,
+     "zwei"
+    ],
+    [
+     2.0,
+     2.32,
+     "Stunden."
+    ],
+    [
+     2.56,
+     2.68,
+     "Dann"
+    ],
+    [
+     2.68,
+     2.9,
+     "bist"
+    ],
+    [
+     2.9,
+     3.08,
+     "du"
+    ],
+    [
+     3.08,
+     3.22,
+     "dran."
+    ]
+   ]
+  },
+  {
+   "id": "m01",
+   "who": "maske",
+   "kind": "zeile",
+   "start": 16.018,
+   "end": 17.112,
+   "dur": 1.095,
+   "sub": "Bei dir brauche ich nix.",
+   "gelb": [
+    "nix"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Bei"
+    ],
+    [
+     0.16,
+     0.32,
+     "dir"
+    ],
+    [
+     0.32,
+     0.66,
+     "brauche"
+    ],
+    [
+     0.66,
+     0.8,
+     "ich"
+    ],
+    [
+     0.8,
+     1.02,
+     "nix."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 17.312,
+   "end": 21.327,
+   "dur": 4.015,
+   "sub": "Natürliche Schönheit. Sagt Mama auch immer. Du bist so fucking high.",
+   "gelb": [
+    "Natürliche",
+    "Schönheit",
+    "Mama",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 6,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.9,
+     "Natürliche"
+    ],
+    [
+     0.9,
+     1.32,
+     "Schönheit."
+    ],
+    [
+     1.69,
+     1.79,
+     "Sagt"
+    ],
+    [
+     1.79,
+     2.05,
+     "Mama"
+    ],
+    [
+     2.05,
+     2.33,
+     "auch"
+    ],
+    [
+     2.33,
+     2.55,
+     "immer."
+    ],
+    [
+     2.71,
+     2.83,
+     "Du"
+    ],
+    [
+     2.83,
+     3.07,
+     "bist"
+    ],
+    [
+     3.07,
+     3.35,
+     "so"
+    ],
+    [
+     3.35,
+     3.67,
+     "fucking"
+    ],
+    [
+     3.67,
+     3.95,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 21.627,
+   "end": 25.705,
+   "dur": 4.078,
+   "sub": "Der Regisseur trägt Sonnenbrille. Drinnen. Im Dezember. Wichtiger Mann.",
+   "gelb": [
+    "Regisseur",
+    "Sonnenbrille",
+    "Drinnen",
+    "Dezember",
+    "Wichtiger"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Der"
+    ],
+    [
+     0.2,
+     0.8,
+     "Regisseur"
+    ],
+    [
+     0.8,
+     1.1,
+     "trägt"
+    ],
+    [
+     1.1,
+     1.76,
+     "Sonnenbrille."
+    ],
+    [
+     1.94,
+     2.24,
+     "Drinnen."
+    ],
+    [
+     2.42,
+     2.56,
+     "Im"
+    ],
+    [
+     2.56,
+     3.16,
+     "Dezember."
+    ],
+    [
+     3.52,
+     3.86,
+     "Wichtiger"
+    ],
+    [
+     3.86,
+     4.0,
+     "Mann."
+    ]
+   ]
+  },
+  {
+   "id": "r01",
+   "who": "regie",
+   "kind": "zeile",
+   "start": 25.855,
+   "end": 27.097,
+   "dur": 1.242,
+   "sub": "Zeig mir mal deinen Gang.",
+   "gelb": [
+    "Gang"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Zeig"
+    ],
+    [
+     0.36,
+     0.46,
+     "mir"
+    ],
+    [
+     0.46,
+     0.64,
+     "mal"
+    ],
+    [
+     0.64,
+     0.86,
+     "deinen"
+    ],
+    [
+     0.86,
+     1.12,
+     "Gang."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 27.247,
+   "end": 29.633,
+   "dur": 2.386,
+   "sub": "Du gehst ganz normal. Er fängt an zu weinen.",
+   "gelb": [
+    "normal",
+    "weinen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Du"
+    ],
+    [
+     0.16,
+     0.38,
+     "gehst"
+    ],
+    [
+     0.38,
+     0.64,
+     "ganz"
+    ],
+    [
+     0.64,
+     0.98,
+     "normal."
+    ],
+    [
+     1.36,
+     1.5,
+     "Er"
+    ],
+    [
+     1.5,
+     1.72,
+     "fängt"
+    ],
+    [
+     1.72,
+     1.92,
+     "an"
+    ],
+    [
+     1.92,
+     2.1,
+     "zu"
+    ],
+    [
+     2.1,
+     2.36,
+     "weinen."
+    ]
+   ]
+  },
+  {
+   "id": "r02",
+   "who": "regie",
+   "kind": "zeile",
+   "start": 29.833,
+   "end": 30.923,
+   "dur": 1.09,
+   "sub": "Das kann man nicht lernen.",
+   "gelb": [
+    "lernen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Das"
+    ],
+    [
+     0.22,
+     0.38,
+     "kann"
+    ],
+    [
+     0.38,
+     0.52,
+     "man"
+    ],
+    [
+     0.52,
+     0.74,
+     "nicht"
+    ],
+    [
+     0.74,
+     1.0,
+     "lernen."
+    ]
+   ]
+  },
+  {
+   "id": "r03",
+   "who": "regie",
+   "kind": "zeile",
+   "start": 31.123,
+   "end": 32.788,
+   "dur": 1.665,
+   "sub": "Und jetzt: Du hast Hunger.",
+   "gelb": [
+    "Hunger"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Und"
+    ],
+    [
+     0.22,
+     0.72,
+     "jetzt:"
+    ],
+    [
+     0.94,
+     1.1,
+     "Du"
+    ],
+    [
+     1.1,
+     1.32,
+     "hast"
+    ],
+    [
+     1.32,
+     1.54,
+     "Hunger."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 32.938,
+   "end": 37.915,
+   "dur": 4.977,
+   "sub": "Seit gestern nur Energydrinks. Du starrst auf sein Brötchen. Er versteckt sich hinter der Kamera.",
+   "gelb": [
+    "Energydrinks",
+    "Brötchen",
+    "versteckt",
+    "Kamera"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Seit"
+    ],
+    [
+     0.36,
+     0.76,
+     "gestern"
+    ],
+    [
+     0.76,
+     0.98,
+     "nur"
+    ],
+    [
+     0.98,
+     1.72,
+     "Energydrinks."
+    ],
+    [
+     1.92,
+     2.1,
+     "Du"
+    ],
+    [
+     2.1,
+     2.42,
+     "starrst"
+    ],
+    [
+     2.42,
+     2.68,
+     "auf"
+    ],
+    [
+     2.68,
+     2.84,
+     "sein"
+    ],
+    [
+     2.84,
+     3.28,
+     "Brötchen."
+    ],
+    [
+     3.46,
+     3.6,
+     "Er"
+    ],
+    [
+     3.6,
+     3.96,
+     "versteckt"
+    ],
+    [
+     3.96,
+     4.1,
+     "sich"
+    ],
+    [
+     4.1,
+     4.32,
+     "hinter"
+    ],
+    [
+     4.32,
+     4.56,
+     "der"
+    ],
+    [
+     4.56,
+     4.86,
+     "Kamera."
+    ]
+   ]
+  },
+  {
+   "id": "r04",
+   "who": "regie",
+   "kind": "zeile",
+   "start": 38.115,
+   "end": 39.253,
+   "dur": 1.138,
+   "sub": "Und jetzt ein Geräusch!",
+   "gelb": [
+    "Geräusch"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Und"
+    ],
+    [
+     0.2,
+     0.48,
+     "jetzt"
+    ],
+    [
+     0.48,
+     0.68,
+     "ein"
+    ],
+    [
+     0.68,
+     1.1,
+     "Geräusch!"
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 39.403,
+   "end": 42.027,
+   "dur": 2.624,
+   "sub": "Du gähnst. Zwei Zombies rennen raus.",
+   "gelb": [
+    "gähnst",
+    "Zwei",
+    "Zombies",
+    "raus"
+   ],
+   "schilder": [
+    [
+     1,
+     "GÄÄÄHN",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Du"
+    ],
+    [
+     0.22,
+     1.16,
+     "gähnst."
+    ],
+    [
+     1.4,
+     1.6,
+     "Zwei"
+    ],
+    [
+     1.6,
+     1.96,
+     "Zombies"
+    ],
+    [
+     1.96,
+     2.28,
+     "rennen"
+    ],
+    [
+     2.28,
+     2.5,
+     "raus."
+    ]
+   ]
+  },
+  {
+   "id": "r05",
+   "who": "regie",
+   "kind": "zeile",
+   "start": 42.327,
+   "end": 43.732,
+   "dur": 1.405,
+   "sub": "Wie lange hast du dafür geübt?",
+   "gelb": [
+    "geübt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Wie"
+    ],
+    [
+     0.22,
+     0.4,
+     "lange"
+    ],
+    [
+     0.4,
+     0.6,
+     "hast"
+    ],
+    [
+     0.6,
+     0.74,
+     "du"
+    ],
+    [
+     0.74,
+     0.92,
+     "dafür"
+    ],
+    [
+     0.92,
+     1.3,
+     "geübt?"
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 43.882,
+   "end": 47.196,
+   "dur": 3.314,
+   "sub": "Siebzehn Tage. Ohne Pause. Du bist so fucking high.",
+   "gelb": [
+    "Siebzehn",
+    "Pause",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 4,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.52,
+     "Siebzehn"
+    ],
+    [
+     0.52,
+     0.96,
+     "Tage."
+    ],
+    [
+     0.96,
+     1.34,
+     "Ohne"
+    ],
+    [
+     1.34,
+     1.7,
+     "Pause."
+    ],
+    [
+     2.09,
+     2.15,
+     "Du"
+    ],
+    [
+     2.15,
+     2.39,
+     "bist"
+    ],
+    [
+     2.39,
+     2.67,
+     "so"
+    ],
+    [
+     2.67,
+     2.95,
+     "fucking"
+    ],
+    [
+     2.95,
+     3.23,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "r06",
+   "who": "regie",
+   "kind": "zeile",
+   "start": 47.596,
+   "end": 49.838,
+   "dur": 2.242,
+   "sub": "Junge… du bist unser bester Zombie.",
+   "gelb": [
+    "bester",
+    "Zombie"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.52,
+     "Junge…"
+    ],
+    [
+     0.92,
+     1.04,
+     "du"
+    ],
+    [
+     1.04,
+     1.26,
+     "bist"
+    ],
+    [
+     1.26,
+     1.48,
+     "unser"
+    ],
+    [
+     1.48,
+     1.86,
+     "bester"
+    ],
+    [
+     1.86,
+     2.12,
+     "Zombie."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 50.388,
+   "end": 52.303,
+   "dur": 1.915,
+   "sub": "Zombie? Du bist doch gar nicht geschminkt.",
+   "gelb": [
+    "Zombie",
+    "gar",
+    "nicht",
+    "geschminkt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.56,
+     "Zombie?"
+    ],
+    [
+     0.82,
+     0.88,
+     "Du"
+    ],
+    [
+     0.88,
+     1.08,
+     "bist"
+    ],
+    [
+     1.08,
+     1.26,
+     "doch"
+    ],
+    [
+     1.26,
+     1.42,
+     "gar"
+    ],
+    [
+     1.42,
+     1.54,
+     "nicht"
+    ],
+    [
+     1.54,
+     1.88,
+     "geschminkt."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 52.553,
+   "end": 57.568,
+   "dur": 5.015,
+   "sub": "Drehbeginn morgen früh um fünf. Kein Problem. Du bist eh noch wach. Du bist so fucking high.",
+   "gelb": [
+    "Drehbeginn",
+    "fünf",
+    "Problem",
+    "wach",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     4,
+     "5:00 UHR",
+     "uhr"
+    ]
+   ],
+   "refrain": 12,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.6,
+     "Drehbeginn"
+    ],
+    [
+     0.6,
+     0.88,
+     "morgen"
+    ],
+    [
+     0.88,
+     1.06,
+     "früh"
+    ],
+    [
+     1.06,
+     1.24,
+     "um"
+    ],
+    [
+     1.24,
+     1.54,
+     "fünf."
+    ],
+    [
+     1.86,
+     2.14,
+     "Kein"
+    ],
+    [
+     2.14,
+     2.48,
+     "Problem."
+    ],
+    [
+     2.66,
+     2.74,
+     "Du"
+    ],
+    [
+     2.74,
+     2.98,
+     "bist"
+    ],
+    [
+     2.98,
+     3.2,
+     "eh"
+    ],
+    [
+     3.2,
+     3.44,
+     "noch"
+    ],
+    [
+     3.44,
+     3.68,
+     "wach."
+    ],
+    [
+     3.82,
+     3.86,
+     "Du"
+    ],
+    [
+     3.86,
+     4.06,
+     "bist"
+    ],
+    [
+     4.06,
+     4.38,
+     "so"
+    ],
+    [
+     4.38,
+     4.68,
+     "fucking"
+    ],
+    [
+     4.68,
+     4.94,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "r07",
+   "who": "regie",
+   "kind": "zeile",
+   "start": 57.868,
+   "end": 61.435,
+   "dur": 3.567,
+   "sub": "Und ihr? Folgt ihm. Jeder Zombie braucht eine Horde.",
+   "gelb": [
+    "Folgt",
+    "Horde"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Und"
+    ],
+    [
+     0.26,
+     0.76,
+     "ihr?"
+    ],
+    [
+     0.76,
+     1.28,
+     "Folgt"
+    ],
+    [
+     1.28,
+     1.66,
+     "ihm."
+    ],
+    [
+     2.15,
+     2.31,
+     "Jeder"
+    ],
+    [
+     2.31,
+     2.67,
+     "Zombie"
+    ],
+    [
+     2.67,
+     2.99,
+     "braucht"
+    ],
+    [
+     2.99,
+     3.25,
+     "eine"
+    ],
+    [
+     3.25,
+     3.49,
+     "Horde."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.06,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.66,
+   "text": "408 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 14.225,
+   "text": "2 STUNDEN",
+   "art": "uhr",
+   "id": "p03"
+  },
+  {
+   "kind": "refrain",
+   "t": 20.022,
+   "high": 20.982,
+   "id": "p04"
+  },
+  {
+   "kind": "schild",
+   "t": 39.623,
+   "text": "GÄÄÄHN",
+   "art": "geraeusch",
+   "id": "p08"
+  },
+  {
+   "kind": "refrain",
+   "t": 45.972,
+   "high": 46.832,
+   "id": "p09"
+  },
+  {
+   "kind": "refrain",
+   "t": 56.373,
+   "high": 57.233,
+   "id": "p11"
+  },
+  {
+   "kind": "schild",
+   "t": 53.793,
+   "text": "5:00 UHR",
+   "art": "uhr",
+   "id": "p11"
+  }
+ ],
+ "total": 62.635,
+ "sr": 24000,
+ "vorlaeufig": false
+}
