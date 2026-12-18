@@ -1,13 +1,15 @@
-"""Ton für SO HIGH · Staffel 2, Folge 3 „Das Casting“ – nur Stimme und Geräusche, keine Musik (den Sound legt der
-Kanal in TikTok darunter). Erzähler nah und trocken; Maskenbildnerin und Regisseur mit etwas Zimmerhall. Nach jedem
-„high“ nur Crash und Snap.
+"""Ton für SO HIGH · Staffel 2, Folge 4 „Der Aufzug“ – nur Stimme und Geräusche, keine Musik (den Sound legt der
+Kanal in TikTok darunter). Erzähler nah und trocken; Mann im Anzug, Oma und Techniker mit etwas Raum, die Zentrale
+kommt aus dem Lautsprecher der Kabine (Bandpass, leicht angezerrt, Knacken davor und danach). Nach jedem „high“ nur
+Crash und Snap.
 
-Geräusche synthetisch und aus assets/sfx (CC0, siehe QUELLEN.md): Raumton, Neonröhren, Gemurmel und Stöhnen der
-Komparsen im Warteraum, Uhr (408 STUNDEN, 5:00 UHR), rasende Uhr bei „2 STUNDEN“, Zettel- und Drehplan-Rascheln,
-Wusch-Schnitte, Schlurfen, Chor-„Aaah“ bei „Endlich deine Leute“, Pinselstriche, Glitzern im Spiegel, Glanz auf der
-Sonnenbrille, Schluchzen und Schniefen, leere Dose, Boing, riesiges Gähnen, echte Schreie und Rennen im Flur,
-Plattenkratzer nach „bester Zombie“, FOLGEN-Pling, die schlurfende Horde und ihr Stöhnen am Schluss. Gähnen, Schreie,
-Kratzer und Pling liegen in den echten Sprechpausen der Stimmspur (luecke()), nicht nach den Wortzeiten.
+Geräusche synthetisch und aus assets/sfx (CC0, siehe QUELLEN.md): fahrender Aufzug, RUMMS beim Steckenbleiben mit
+ausgehendem Motor und flackerndem Licht (gleiches Muster wie im Bild), Uhr bei „432 STUNDEN“ und „2:00:00“,
+Tastentöne 2-0-1-9 genau auf den Fingerdrücken, Grillen bei „Nichts passiert“, Notrufglocke, Fehler-Summer bei
+„-500 PUNKTE“, „Kein Netz“-Ton, Horror-Brummen mit Flackern, Power-up bei „+50 HP“, Keksbisse, knarzender Koffer,
+rappelnde Luke, Kasse bei „Kostet bestimmt extra“, Aufzug-Ding und Türen, Plattenkratzer vor „Junge…“, Tippen auf
+den Zettel, fünf Sterne-Plings, Schritte auf der Treppe, FOLGEN-Pling. Glocke, Kasse, Kratzer und Pling liegen in
+den echten Sprechpausen der Stimmspur (luecke()), nicht nach den Wortzeiten.
 
   <vx>/bin/python sound.py      liest timeline.json, build/shots.json; schreibt build/mix_ohne_musik.wav (Stimme +
                                 Geräusche) und build/voice.wav
@@ -143,12 +145,13 @@ for l in TL["lines"]:
     w[:fi] *= np.linspace(0, 1, fi)
     w[-fo:] *= np.linspace(1, 0, fo)
     w = np.concatenate([w, np.zeros(int(0.35 * SR))])
-    if l["who"] == "mama":          # am Telefon: Bandpass wie aus dem Handylautsprecher, leicht angezerrt
-        w = bp(w, 300, 3400, order=3) * 1.6
-        w = np.tanh(w * 2.2) / 2.2
-        w = w * 10 ** ((-18.5 - rms_db(w[np.abs(w) > 1e-4])) / 20)
+    if l["who"] == "zentrale":      # aus dem Kabinenlautsprecher: Bandpass, leicht angezerrt, etwas Kabinenhall
+        w = bp(w, 380, 3200, order=3) * 1.6
+        w = np.tanh(w * 2.4) / 2.4
+        w = hall(w, "nah", 0.12)
+        w = w * 10 ** ((-18.3 - rms_db(w[np.abs(w) > 1e-4])) / 20)
         put(voice, w, l["start"], 1.0, 0.0)
-    elif l["who"] in ("empfang", "tierarzt", "maske", "regie"):   # im Raum: etwas mehr Zimmerhall
+    elif l["who"] in ("anzug", "oma", "techniker"):   # in der Kabine / im Flur: etwas Raum
         w = hall(w, "zimmer", 0.07)
         w = w * 10 ** ((-17.8 - rms_db(w[np.abs(w) > 1e-4])) / 20)
         put(voice, w, l["start"], 1.0, 0.0)
@@ -1511,109 +1514,297 @@ def kurve(sig, at, punkte):
     return sig * np.interp(tt, ts, gs)
 
 
-# ---------------------------------------------------------------- Atmosphären: Warteraum, Maske, Studio
-t_maske = SH["03a_maske"]["t0"]
-t_studio = SH["05a_regisseur"]["t0"]
-put(amb, norm(brummen(t_studio + 0.05, 50.0), -45), 0.0, 1.0, 0.0)                     # Raumton
-put(amb, norm(neon(t_studio + 0.05), -47), 0.0, 1.0, 0.2)                              # Neonröhren
-put(amb, norm(bp(gemurmel(t_maske + 0.3, 6), 150, 1400), -42), 0.0, 1.0, -0.2)        # Komparsen murmeln
-for t_, pan_, f0_ in ((2.4, -0.5, 92.0), (6.5, 0.4, 104.0), (9.5, -0.3, 88.0), (12.0, 0.5, 98.0)):
-    put(fx, norm(stoehnen(1.2, f0_), -38), t_, 1.0, pan_)                               # Stöhnen im Warteraum
-L = D + 0.5 - t_studio
-put(amb, norm(brummen(L, 50.0), -45), t_studio, 1.0, 0.0)                               # Studio, still
-put(amb, norm(bp(rauschen(L, 200, 2000), 200, 2000), -49), t_studio, 1.0, -0.3)         # Lüftung
+# ---------------------------------------------------------------- Geräusche S2F4 (Aufzug)
+def fahrt(dur):
+    """Der Aufzug fährt: tiefes Motorbrummen, Surren der Seilrollen, leichtes Rumpeln im Schacht."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    mot = sum(np.sin(2 * np.pi * f * k + rs.rand() * 6) / (j + 1) for j, f in enumerate((48.0, 96.0, 144.0, 192.0)))
+    mot = mot * (1 + 0.08 * np.sin(2 * np.pi * 0.7 * k))
+    surr = bp(rs.randn(m), 280, 900) * 0.35 * (1 + 0.3 * np.sin(2 * np.pi * 3.1 * k))
+    rumpel = bp(rs.randn(m), 40, 160) * 0.5
+    return (mot * 0.5 + surr + rumpel) * np.minimum(1, k / 0.3) * np.minimum(1, (dur - k) / 0.3)
+
+
+def stahl_rumms():
+    """Der Aufzug bleibt mit einem Schlag stecken: tiefer Stoß, die Blechkabine scheppert und schwingt nach."""
+    m = int(1.4 * SR)
+    k = np.arange(m) / SR
+    boom = np.sin(2 * np.pi * np.cumsum(70 - 35 * np.minimum(k, 1)) / SR) * np.exp(-k * 5)
+    klang = sum(a_ * np.sin(2 * np.pi * f * k + rs.rand() * 6) * np.exp(-k * d) for f, a_, d in
+                ((187, 0.5, 4.5), (311, 0.45, 6), (467, 0.35, 7), (743, 0.25, 9), (1130, 0.18, 12), (1720, 0.12, 15)))
+    krach = bp(rs.randn(m), 300, 5000) * np.exp(-k * 18) * 0.9
+    return boom * 1.2 + klang + krach
+
+
+def motor_aus(dur=0.9):
+    """Der Motor geht aus: das Brummen sackt ab und verstummt."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    ph = 2 * np.pi * np.cumsum(48.0 * (1 - 0.6 * k / dur)) / SR
+    return (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)) * (1 - k / dur) ** 1.5
+
+
+def tastenpiep(f=1760.0, dur=0.09):
+    """Taste im Tableau: kurzer Piepton mit Klick."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    y = (np.sin(2 * np.pi * f * k) + 0.2 * np.sin(4 * np.pi * f * k)) * np.minimum(1, k / 0.004) * np.minimum(1, (dur - k) / 0.012)
+    c = click(0.01, 1500, 6000, 400)
+    y[:len(c)] += c * 0.6
+    return y
+
+
+def alarmglocke(dur=1.2, rate=22.0):
+    """Notrufglocke: der Klöppel schlägt schnell gegen die Schale (elektrisches Rrrring)."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    schale = sum(a_ * np.sin(2 * np.pi * f * k) for f, a_ in ((1320, 1.0), (2860, 0.55), (4170, 0.3), (5600, 0.15)))
+    schlag = np.exp(-((k * rate) % 1.0) * 7.0)
+    return schale * (0.35 + 0.65 * schlag) * np.minimum(1, k / 0.01) * np.minimum(1, (dur - k) / 0.08)
+
+
+def lautsprecher_knack():
+    """Der Kabinenlautsprecher geht an oder aus: Knacken mit kurzem Brumm."""
+    m = int(0.12 * SR)
+    k = np.arange(m) / SR
+    return bp(rs.randn(m), 400, 4000) * np.exp(-k * 40) * 0.8 + np.sin(2 * np.pi * 60 * k) * np.exp(-k * 25) * 0.4
+
+
+def kein_netz():
+    """Handy ohne Netz: drei steigende Töne wie bei „Kein Anschluss unter dieser Nummer“."""
+    outs = []
+    for f in (950.0, 1400.0, 1800.0):
+        m = int(0.11 * SR)
+        k = np.arange(m) / SR
+        outs.append(np.sin(2 * np.pi * f * k) * np.minimum(1, k / 0.005) * np.minimum(1, (0.11 - k) / 0.01))
+        outs.append(np.zeros(int(0.015 * SR)))
+    return np.concatenate(outs)
+
+
+FLACKER_TAKT = 2 / 30.0     # je Stufe zwei Bilder (gleiches Muster wie in assemble.py)
+FLACKER = [(WE("p01", 17) + 0.05, [0.25, 1, 0.45, 1, 0.2, 0.9, 1, 0.55, 1]),
+           (W("p08", 7) - 0.1, [1, 0.3, 1, 1, 0.2, 0.25, 1, 0.5, 1, 1, 0.15, 1])]
+
+
+def flacker_summ(muster):
+    """Das Licht flackert: 100-Hz-Brummen der Röhre geht mit dem Licht an und aus, Klick bei jedem Wechsel."""
+    L = int(FLACKER_TAKT * SR)
+    m = L * len(muster)
+    k = np.arange(m) / SR
+    summ = sum(np.sin(2 * np.pi * 100 * h * k) / h for h in (1, 2, 3, 4, 6)) * 0.6 + bp(rs.randn(m), 2000, 7000) * 0.1
+    g = np.repeat(np.asarray(muster, float), L)
+    g = np.convolve(g, np.ones(int(0.004 * SR)) / int(0.004 * SR), mode="same")
+    y = summ * g
+    for j in range(1, len(muster)):
+        if abs(muster[j] - muster[j - 1]) > 0.3:
+            c = click(0.008, 1500, 7000, 600) * 0.8
+            i = j * L
+            y[i:i + len(c)] += c[:m - i]
+    return y
+
+
+def ding(f=1046.5):
+    """Aufzug-Ding: ein heller Gong-Ton."""
+    m = int(1.2 * SR)
+    k = np.arange(m) / SR
+    return sum(a_ * np.sin(2 * np.pi * f * r * k) * np.exp(-k * d) for r, a_, d in
+               ((1, 1, 2.5), (2.0, 0.35, 4), (2.76, 0.25, 5), (5.4, 0.1, 8)))
+
+
+def tuer_gleiten(dur=0.9, stopp=True):
+    """Aufzugtür gleitet: Rollen-Rauschen mit leisem Motorsirren, am Ende ein weicher Anschlag."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    s_ = np.sin(np.pi * np.clip(k / dur, 0, 1)) ** 0.7
+    y = bp(rs.randn(m), 150, 1400) * s_ * 0.7 + np.sin(2 * np.pi * np.cumsum(330 + 80 * s_) / SR) * s_ * 0.12
+    if not stopp:
+        return y
+    e = int(0.25 * SR)
+    kk = np.arange(e) / SR
+    stop = np.sin(2 * np.pi * 85 * kk) * np.exp(-kk * 22) * 0.9 + bp(rs.randn(e), 300, 3000) * np.exp(-kk * 60) * 0.5
+    return np.concatenate([y, stop])
+
+
+def horror_brummen(dur=1.4):
+    """„Wie in jedem Horrorspiel“: tiefes, schwebendes Brummen, das an- und abschwillt."""
+    m = int(dur * SR)
+    k = np.arange(m) / SR
+    y = sum(np.sin(2 * np.pi * f * k + rs.rand() * 6) for f in (55.0, 58.3, 82.4, 116.5)) * 0.3
+    y = y + bp(rs.randn(m), 60, 300) * 0.4
+    return y * np.sin(np.pi * np.clip(k / dur, 0, 1)) ** 1.5
+
+
+def keks_biss():
+    """Biss in ein Plätzchen: trockenes Knacken mit Krümeln."""
+    m = int(0.14 * SR)
+    k = np.arange(m) / SR
+    y = bp(rs.randn(m), 1200, 7000) * np.exp(-k * 45) * 0.9
+    for _ in range(14):
+        c = click(0.006, 2000, 8000, 700) * rs.uniform(0.3, 0.9)
+        i = int(rs.uniform(0, 0.11) * SR)
+        y[i:i + len(c)] += c[:m - i]
+    return y
+
+
+def rappeln(dur, rate=9.0):
+    """Die Luke rappelt im Rahmen: hohle Metallschläge im Takt des Rüttelns."""
+    m = int(dur * SR)
+    y = np.zeros(m)
+    tt = 0.0
+    while tt < dur - 0.05:
+        c = tonk(rs.uniform(380, 520), 1.0)[:int(0.12 * SR)].copy()
+        cl = click(0.01, 800, 5000, 400)
+        c[:len(cl)] += cl * 0.6
+        i = int(tt * SR)
+        y[i:i + len(c)] += c[:max(0, min(len(c), m - i))] * rs.uniform(0.5, 1.0)
+        tt += 1 / rate * rs.uniform(0.85, 1.15)
+    return y
+
+
+def papier_tipp():
+    """Finger tippt auf den Aushang (Papier an der Wand)."""
+    m = int(0.06 * SR)
+    k = np.arange(m) / SR
+    return bp(rs.randn(m), 1500, 6000) * np.exp(-k * 90) * 0.8 + bp(rs.randn(m), 200, 900) * np.exp(-k * 60) * 0.5
+
+
+def sterne_klang():
+    """Fünf Sterne: fünf helle, steigende Plings."""
+    out = np.zeros(int(1.0 * SR))
+    for j, f in enumerate((1046.5, 1174.7, 1318.5, 1568.0, 2093.0)):
+        m = int(0.35 * SR)
+        k = np.arange(m) / SR
+        y = (np.sin(2 * np.pi * f * k) + 0.3 * np.sin(2 * np.pi * 2 * f * k)) * np.exp(-k * 9)
+        i = int(j * 0.09 * SR)
+        out[i:i + m] += y[:len(out) - i]
+    return out
+
+
+def deckel():
+    """Blechdeckel der Plätzchendose: hohles Plonk mit kurzem Schaben."""
+    y = tonk(1250, 1.0).copy()
+    m = int(0.12 * SR)
+    y[:m] += bp(rs.randn(m), 2000, 6000) * np.exp(-np.arange(m) / SR * 30) * 0.4
+    return y
+
+
+# ---------------------------------------------------------------- Atmosphären: fahrender Aufzug, stille Kabine, Flur
+t_rumms = FLACKER[0][0]
+t_flur = SH["14a_spaeter"]["t0"]
+put(amb, norm(fahrt(t_rumms + 0.05), -33), 0.0, 1.0, 0.0)                               # Fahrt bis zum RUMMS
+L = t_flur + 0.3 - t_rumms
+put(amb, kurve(norm(neon(L), -47), t_rumms, [(t_rumms, 0.0), (t_rumms + 0.7, 1.0), (99, 1.0)]), t_rumms, 1.0, 0.15)
+put(amb, norm(bp(rauschen(L, 200, 1500), 200, 1500), -52), t_rumms, 1.0, -0.2)          # Lüftung der Kabine
+L = D + 0.5 - t_flur
+put(amb, norm(brummen(L, 50.0), -47), t_flur, 1.0, 0.0)                                  # Flur, still
+put(amb, norm(bp(rauschen(L, 200, 2000), 200, 2000), -50), t_flur, 1.0, -0.3)
 
 
 # ---------------------------------------------------------------- Ereignisse
-# p01: Uhr bei „408 STUNDEN“, der Casting-Zettel raschelt, die Kamera fährt heran
-t_uhr = SCHILD[("p01", "408 STUNDEN")]
+# p01: Uhr bei „432 STUNDEN“, die leere Dose, RUMMS (Motor aus, Licht flackert, die Dose der Oma klappert)
+t_uhr = SCHILD[("p01", "432 STUNDEN")]
 for d in (0.0, 0.33):
     put(fx, norm(tick(), -28), t_uhr + d, 1.0, 0.2)
-a, b = shot("01c_zettel")
-put(fx, norm(rascheln(0.45), -32), a + 0.08, 1.0, -0.2)
-put(fx, norm(wusch(0.4), -33), W("p01", 17) - 0.45, 1.0, 0.0)
-# p02: Schnitt in den Warteraum, Reißschwenk zu dir, alle humpeln, „Endlich deine Leute“: leises Chor-Aaah
-put(fx, norm(wusch(0.35), -30), SH["02a_warteraum"]["t0"] - 0.2, 1.0, 0.0)
-put(fx, norm(wusch(0.3), -29), W("p02", 9) - 0.25, 1.0, 0.3)
-for t_ in (SH["02c_humpeln"]["t0"] + 0.05, SH["02c_humpeln"]["t0"] + 0.5):
-    put(fx, norm(schlurf(0.36), -32), t_, 1.0, 0.15)
-put(fx, norm(bp(chor(1.3), 700, 3000), -37), W("p02", 13), 1.0, 0.25)
-# p03: Pinselstriche im Takt, „2 STUNDEN“: die Uhr rast
-a, b = shot("03a_maske")
-tt = a + 0.05
-while tt < b - 0.15:
-    put(fx, norm(pinselstrich(0.2), -35), tt, 1.0, -0.25)
-    tt += 0.3
-t2 = SCHILD[("p03", "2 STUNDEN")]
-for j in range(7):
-    put(fx, norm(tick(), -28 - j * 0.5), t2 + j * 0.08, 1.0, 0.2)
-a, b = shot("03b_dran")
-put(fx, norm(pinselstrich(0.25), -34), a + 0.25, 1.0, 0.2)
-# m01/p04: Schnitt in den Spiegel, „Natürliche Schönheit“: Glitzern
-put(fx, norm(wusch(0.3), -31), SH["04a_nix"]["t0"] - 0.18, 1.0, 0.0)
-put(fx, norm(glitzer(1.1), -36), S("p04") - 0.05, 1.0, 0.2)
-# p05: Studio; Sonnenbrille zurechtrücken: Glanz (Ching)
-put(fx, norm(wusch(0.35), -30), t_studio - 0.2, 1.0, 0.0)
-t_c = W("p05", 7) - 0.3
-put(fx, ducken(norm(ching(), -31), t_c), t_c, 1.0, 0.25)
-# p06: du schlurfst ganz normal über die Marke, er weint (Schluchzen, dann Schniefen in der Lücke)
-a, b = shot("06b_gehen")
-tt = a + 0.05
-while tt < b:
-    put(fx, norm(schlurf(0.34), -32), tt, 1.0, 0.15)
-    tt += 0.48
-put(fx, norm(schluchzer(3, 240.0), -37), W("p06", 5) + 0.05, 1.0, -0.25)
-put(fx, ducken(norm(schnueffeln(2, 1.0, 0.09), -30), E("p06") + 0.02), E("p06") + 0.02, 1.0, -0.25)
-# p07: du schüttelst die leere Dose, starrst aufs Brötchen (Boing), er versteckt sich (Wusch, Tonk an der Kamera)
-a, b = shot("08a_drinks")
-put(fx, norm(dose_schuetteln(b - a - 0.3, 5.0), -34), a + 0.2, 1.0, 0.3)
-put(fx, norm(boing(0.5), -29), SH["08b_starren"]["t0"] + 0.03, 1.0, 0.0)
-a, b = shot("08c_versteckt")
-put(fx, norm(wusch(0.3), -32), a + 0.02, 1.0, 0.2)
-put(fx, norm(tonk(330, 1.0), -34), a + 0.45, 1.0, 0.25)
-# p08: das riesige Gähnen (unter „gähnst“ leiser, in der Lücke danach voll), zwei Zombies schreien und rennen
-t_g = SCHILD[("p08", "GÄÄÄHN")] + 0.02
-g0, g1 = luecke(t_g + 0.2, W("p08", 2) + 0.1)
-print(f"Gähnen: Pause {g0:.2f}–{g1:.2f}")
-gg = norm(gaehnen(g1 + 0.12 - t_g), -7)
-gg = kurve(gg, t_g, [(0, 0.06), (g0 + 0.02, 0.06), (g0 + 0.09, 1.0), (g1 - 0.07, 1.0), (g1, 0.08), (99, 0.08)])
-put(fx, gg, t_g, 1.0, 0.0)
-a, b = shot("09c_flucht")
-t_r = a + 0.3
-s0, s1 = luecke(WE("p08", 5) - 0.35, S("r05") + 0.1)
-print(f"Schreie: Pause {s0:.2f}–{s1:.2f}")
-for name, at, db, pan_ in (("schrei_finn", t_r + 0.08, -12, 0.45), ("schreie/208893_00", t_r - 0.05, -14, 0.6)):
-    sc_ = probe(name, db)
-    if sc_ is not None:
-        sc_ = kurve(sc_, at, [(0, 0.1), (s0 + 0.01, 0.1), (s0 + 0.06, 1.0), (s1 - 0.08, 0.9), (s1, 0.07), (99, 0.07)])
-        put(fx, bp(sc_, 150, 6000), at, 1.0, pan_)
-schritte(t_r, b + 0.1, 0.17, -33, schuh, pan=0.5)
-schritte(t_r + 0.1, b + 0.1, 0.18, -35, schuh, pan=0.65)
-# r06: Brille hoch (leises Wusch), nach „bester Zombie“: Plattenkratzer
-put(fx, norm(wusch(0.25), -37), SH["11a_zombie"]["t0"] + 0.15, 1.0, 0.0)
-k0, k1 = luecke(E("r06") - 0.3, S("p10") + 0.1)
-print(f"Kratzer: Pause {k0:.2f}–{k1:.2f}")
-put(fx, ducken(norm(kratzer(), -14), k0 + 0.03), k0 + 0.03, 1.0, 0.0)
-# p11: Drehplan raschelt, „5:00 UHR“: Uhr
-put(fx, norm(rascheln(0.4), -33), SH["12a_drehplan"]["t0"] + 0.05, 1.0, -0.2)
-t5 = SCHILD[("p11", "5:00 UHR")]
-for d in (0.0, 0.33):
-    put(fx, norm(tick(), -25), t5 + d, 1.0, 0.2)
-# r07: FOLGEN-Pfeil (Pling), die Horde schlurft hinter ihm vorbei (links nach rechts), am Ende stöhnen alle
-a, b = shot("13a_folgen")
-c0, c1 = luecke(W("r07", 1), W("r07", 2) + 0.1)      # FOLGEN-Pille erscheint in der Pause nach „Und ihr?“
+a, b = shot("01c_dose")
+put(fx, norm(dose_schuetteln(0.7, 5.0), -36), a + 0.25, 1.0, -0.25)
+put(fx, norm(stahl_rumms(), -5), t_rumms, 1.0, 0.0)
+put(fx, norm(motor_aus(0.9), -24), t_rumms, 1.0, 0.0)
+put(fx, norm(flacker_summ(FLACKER[0][1]), -33), t_rumms, 1.0, 0.1)
+put(fx, norm(klappern(0.35), -36), t_rumms + 0.08, 1.0, 0.4)
+# p02: Schwenk vom Mann zur Oma
+put(fx, norm(wusch(0.35), -34), W("p02", 6) - 0.3, 1.0, 0.2)
+# p04: du tastest die Rückwand ab (Blech), die Plakette glänzt, „Der Code!“: Herumwirbeln und Pling
+a, b = shot("05a_hinweise")
+for j in range(3):
+    put(fx, norm(tonk(300 + 40 * j, 1.0), -36), a + 0.2 + 0.3 * j, 1.0, -0.2)
+put(fx, norm(ching(), -33), SH["05b_plakette"]["t0"] + 0.1, 1.0, 0.2)
+put(fx, norm(wusch(0.3), -30), SH["05c_code"]["t0"] - 0.05, 1.0, 0.0)
+p0, p1 = luecke(WE("p04", 10) - 0.1, S("p05") + 0.05)
+put(fx, ducken(norm(pling(2093.0), -28), p0 + 0.01, 0.12), p0 + 0.01, 1.0, 0.2)
+# p05: vier Tastentöne genau auf den Fingerdrücken (wie shots.py s06a), dann Grillen bei „Nichts passiert“
+t0_ = SH["06a_tippen"]["t0"] + 0.12
+dt_ = max(0.22, min(0.34, (W("p05", 4) - t0_ - 0.15) / 4))
+for j in range(4):
+    put(fx, norm(tastenpiep(1760.0), -35 if j == 0 else -28), t0_ + j * dt_ - 0.01, 1.0, 0.3)   # die erste unter „Du“
+q0, q1 = luecke(WE("p05", 5) - 0.15, W("p05", 6) + 0.1)          # Grillen voll erst nach „Nichts passiert.“
+print(f"Grillen: Pause {q0:.2f}–{q1:.2f}")
+g_start = q0 - 0.62                                                # ein Zirp-Paket beginnt genau in der Pause
+put(fx, kurve(norm(grillen(2.0), -31), g_start,
+              [(0, 0.0), (q0 - 0.06, 0.0), (q0, 1.0), (q0 + 0.2, 1.0), (q0 + 0.5, 0.55), (W("p05", 8) - 0.1, 0.55),
+               (W("p05", 8) - 0.02, 0.0), (99, 0.0)]),
+    g_start, 1.0, -0.3)
+# p06: Notrufknopf (unter dem Wort leise, in der Pause danach voll), „-500 PUNKTE“: Fehler-Summer
+t_d = W("p06", 4) - 0.05
+put(fx, norm(click(0.012, 1200, 5000, 300), -30), t_d, 1.0, 0.3)
+g0, g1 = luecke(WE("p06", 4) - 0.15, W("p06", 5) + 0.1)
+print(f"Notrufglocke: Pause {g0:.2f}–{g1:.2f}")
+gl = norm(alarmglocke(g1 + 0.1 - t_d), -12)
+gl = kurve(gl, t_d, [(0, 0.12), (g0 + 0.01, 0.12), (g0 + 0.05, 1.0), (g1 - 0.08, 1.0), (g1 + 0.02, 0.0), (99, 0.0)])
+put(fx, gl, t_d, 1.0, 0.3)
+t_p = SCHILD[("p06", "-500 PUNKTE")]
+f0, f1 = luecke(t_p, S("z01") + 0.05)
+put(fx, ducken(norm(fehler_summer(), -20), f0 + 0.01), f0 + 0.01, 1.0, 0.0)
+# z01: Lautsprecher knackt vor und nach der Zentrale, leises Rauschen darunter
+put(fx, norm(lautsprecher_knack(), -30), S("z01") - 0.14, 1.0, -0.15)
+put(fx, norm(lautsprecher_knack(), -32), E("z01") + 0.03, 1.0, -0.15)
+put(fx, norm(bp(rauschen(E("z01") - S("z01") + 0.1, 1000, 6000), 1000, 6000), -46), S("z01") - 0.05, 1.0, -0.15)
+# p07: „2:00:00“: die Uhr läuft
+t_z = SCHILD[("p07", "2:00:00")]
+for d in (0.0, 0.33, 0.66):
+    put(fx, norm(tick(), -27), t_z + d, 1.0, 0.2)
+# p08: „Kein Netz“-Ton in der Pause, dann Horror: Brummen und Flackern
+n0, n1 = luecke(WE("p08", 4) - 0.15, W("p08", 5) + 0.1)
+print(f"Kein Netz: Pause {n0:.2f}–{n1:.2f}")
+put(fx, ducken(norm(kein_netz(), -22), n0 + 0.01, 0.4), n0 + 0.01, 1.0, -0.2)
+put(fx, norm(horror_brummen(1.5), -24), W("p08", 5), 1.0, 0.0)
+put(fx, norm(flacker_summ(FLACKER[1][1]), -31), FLACKER[1][0], 1.0, 0.1)
+# o01/p09: Deckel der Dose, „+50 HP“: Power-up, du nimmst alle (Keksbisse)
+put(fx, norm(deckel(), -33), SH["11a_plaetzchen"]["t0"] + 0.05, 1.0, 0.3)
+put(fx, norm(powerup(), -23), SCHILD[("p09", "+50 HP")] + 0.02, 1.0, 0.0)
+a, b = shot("12b_alle")
+for j in range(3):
+    put(fx, norm(keks_biss(), -29), a + 0.06 + 0.25 * j, 1.0, -0.1 + 0.1 * j)
+# p10: Koffer knarzt, die Luke rappelt (in der Pause nach „Luke.“ lauter), „Kostet bestimmt extra“: Kasse
+put(fx, norm(knarz(0.5), -31), S("p10") + 0.55, 1.0, -0.2)
+a, b = shot("13b_luke")
+t_a = W("p10", 10) - 0.1
+r0, r1 = luecke(WE("p10", 9) - 0.15, W("p10", 10) + 0.1)
+rp = norm(rappeln(t_a + 0.6 - (a + 0.15)), -24)
+rp = kurve(rp, a + 0.15, [(0, 0.3), (r0, 0.3), (r0 + 0.05, 1.0), (r1 - 0.05, 1.0), (r1 + 0.05, 0.35), (99, 0.35)])
+put(fx, rp, a + 0.15, 1.0, 0.0)
+k0, k1 = luecke(WE("p10", 13) - 0.15, S("p11") + 0.05)
+print(f"Kasse: Pause {k0:.2f}–{k1:.2f}")
+put(fx, ducken(norm(kasse(), -17), k0 + 0.01), k0 + 0.01, 1.0, 0.25)
+# p11: Ding, die Tür gleitet auf (wie shots.py s14a)
+t_auf = max(SH["14a_spaeter"]["t0"] + 0.4, W("p11", 3) - 0.1)
+put(fx, norm(ding(), -24), t_auf - 0.15, 1.0, 0.0)
+put(fx, norm(tuer_gleiten(0.9), -27), t_auf, 1.0, 0.0)
+put(fx, norm(wusch(0.3), -33), SH["14b_geschafft"]["t0"] - 0.05, 1.0, 0.0)
+# t01: Plattenkratzer in der Pause vor „Junge…“, dann das Tippen auf den Aushang (wie shots.py s15b)
+x0, x1 = luecke(E("p11") - 0.15, S("t01") + 0.05)
+print(f"Kratzer: Pause {x0:.2f}–{x1:.2f}")
+put(fx, ducken(norm(kratzer(), -15), x0 + 0.02), x0 + 0.02, 1.0, 0.0)
+a, b = shot("15b_zettel")
+for j in range(3):
+    put(fx, norm(papier_tipp(), -27), a + 0.45 + 0.28 * j, 1.0, 0.15)
+# p12: fünf Sterne, du gehst zurück in die Kabine (Schritte, Taste), die Türen gleiten zu (auf „high“ zu)
+put(fx, norm(sterne_klang(), -26), SCHILD[("p12", "★★★★★")], 1.0, 0.0)
+a, b = shot("16b_nochmal")
+schritte(a + 0.08, a + 0.75, 0.24, -33, schuh, pan=0.1)
+put(fx, norm(tastenpiep(1760.0), -30), a + 1.05, 1.0, 0.2)
+t_zu = max(a + 1.4, W("p12", 8) - 0.2)
+put(fx, norm(tuer_gleiten(b - t_zu, stopp=False), -34), t_zu, 1.0, 0.0)
+t_h = W("p12", 14)
+put(fx, norm(tuer_gleiten(0.57), -26), t_h - 0.55, 1.0, 0.0)
+put(amb, norm(fahrt(D + 0.4 - (t_h + 0.2)), -42), t_h + 0.2, 1.0, 0.0)                    # du fährst nochmal
+# t02: FOLGEN-Pfeil (Pling) in der Pause nach „Und ihr?“, Oma und Mann gehen die Treppe hoch
+c0, c1 = luecke(W("t02", 1), W("t02", 2) + 0.3)
 print(f"FOLGEN-Pling: Pause {c0:.2f}–{c1:.2f}")
 put(fx, ducken(norm(pling(1760.0), -15), c0 + 0.01), c0 + 0.01, 1.0, 0.35)
-for j in range(5):
-    tt = a - 0.2 + 0.13 * j
-    k_ = 0
-    while tt < D + 0.3:
-        pan_ = -0.5 + 1.0 * (tt - a) / (b - a) - 0.15 * j
-        put(fx, norm(schlurf(0.3, 1.0 + 0.05 * j), -37 - j * 0.6 - (3 if k_ % 2 else 0)), tt, 1.0, pan_)
-        tt += 0.475
-        k_ += 1
-for j, (f0_, pan_) in enumerate(((90.0, 0.0), (100.0, -0.3), (84.0, 0.3), (110.0, -0.5), (95.0, 0.5))):
-    put(fx, norm(stoehnen(1.25, f0_, 1.0 + 0.04 * j), -21), WE("r07", 8) + 0.06 + 0.05 * j, 1.0, pan_)
+a, b = shot("17a_cta")
+schritte(a + 0.1, D + 0.2, 0.47, -38, schuh, pan=0.45)
+schritte(a + 0.3, D + 0.2, 0.52, -40, schuh, pan=0.6)
 
 
 # ---------------------------------------------------------------- Ausgabe

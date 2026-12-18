@@ -1,11 +1,10 @@
-"""Schnitt SO HIGH · Staffel 2, Folge 3 „Das Casting“: Farbstimmung je Ort (Warteraum hell und leicht kühl, Casting-Raum
-warmes Scheinwerferlicht mit Glühen der Softboxen), Wort-für-Wort-Untertitel (Schlüsselwörter gelb, kleine Wörter
-kleiner, Maskenbildnerin rosa, Regisseur hellblau), Schilder und Geräuschwörter (Uhr „408 STUNDEN“, „2 STUNDEN“,
-„GÄÄÄHN“, „5:00 UHR“), Blick aus dem Schminkspiegel (Rahmen mit Glühbirnen), Refrain-Effekt (Ranzoom, wackelndes HIGH,
-Funkeln), FOLGEN-Pfeil zum Profilbild bei „Und ihr? Folgt ihm.“
+"""Schnitt SO HIGH · Staffel 2, Folge 4 „Der Aufzug“: Farbstimmung je Ort (Kabine kühles Neonlicht, Flur wärmer),
+Wort-für-Wort-Untertitel (Schlüsselwörter gelb, kleine Wörter kleiner; Mann im Anzug orange, Oma rosa, Zentrale grün,
+Techniker hellblau), Schilder und Geräuschwörter (Uhr „432 STUNDEN“, „RUMMS“, „−500 PUNKTE“, „2:00:00“, „+50 HP“
+mit Herz, fünf Sterne nacheinander), flackerndes Licht beim RUMMS und bei „Horrorspiel“ (gleiches Muster wie die
+Tonspur), Refrain-Effekt (Ranzoom, wackelndes HIGH, Funkeln), FOLGEN-Pfeil zum Profilbild bei „Und ihr? Folgt ihm.“
 
   python3 assemble.py <frames-ordner> [vorschau t1,t2,…]     vorschau: Standbilder nach build/check_<t>.png
-  python3 assemble.py <frames-ordner> ohne_musik              zweite Fassung mit Ton ohne Musik (für einen TikTok-Sound)
 """
 import json
 import math
@@ -34,6 +33,11 @@ def WT(i, k):
     return LINE[i]["start"] + LINE[i]["words"][k][0]
 
 
+def WE(i, k):
+    """Ende von Wort k der Zeile i (s)."""
+    return LINE[i]["start"] + LINE[i]["words"][k][1]
+
+
 def shot_by_id(sid):
     return next(s for s in SHOTS if s["id"] == sid)
 
@@ -52,25 +56,25 @@ ROT = (255, 59, 48)
 DUNKEL = (20, 16, 26)
 EIS = (214, 240, 255)
 ROSA = (255, 178, 214)     # Folge 8: Mama am Telefon
-FARBE_WER = {"regie": (170, 212, 255), "maske": ROSA}   # S2F3: wer spricht (Regisseur hellblau, Maske rosa)
+FARBE_WER = {"anzug": (255, 196, 128), "oma": ROSA, "zentrale": (150, 236, 160), "techniker": (170, 212, 255)}
 EIS_DUNKEL = (14, 70, 150)
 CAP_Y = 1000                 # Mitte der Wort-Untertitel
-CAP_Y_SHOT = {"01a_refrain": 1180, "01b_tag": 1180, "01c_zettel": 1180, "02a_warteraum": 1180, "02b_haut": 1180,
-              "02d_leute": 1180, "03b_dran": 1180, "04c_refrain": 1180, "05b_wichtig": 1180,
-              "06c_weinen": 1180, "09b_gaehnen": 1180, "10b_tage": 1180, "10c_refrain": 1180,
-              "11a_zombie": 1180, "13a_folgen": 1180,                    # unter Mund und Kinn (12b: Standard, über dem Drehplan)
-              "02c_humpeln": 420, "03a_maske": 420, "04a_nix": 420, "04b_schoen": 420, "05a_regisseur": 420,
-              "06a_gang": 420, "06b_gehen": 420, "07a_lernen": 420, "07b_hunger": 420, "08a_drinks": 360,
-              "08b_starren": 420, "08c_versteckt": 420, "09a_geraeusch": 420, "09c_flucht": 420, "10a_geuebt": 420, "11b_geschminkt": 420, "12a_drehplan": 420}   # über den Köpfen
+CAP_Y_SHOT = {"01a_refrain": 1180, "01b_tag": 1180, "01c_dose": 1180, "02a_drin": 1180, "04a_fest": 1180,
+              "05b_plakette": 1180, "05c_code": 1180, "17a_cta": 1180,          # unter Mund und Kinn bzw. der Plakette
+              "08a_zentrale": 1180, "06c_refrain": 1100, "10b_horror": 1180, "12a_leben": 1180, "12c_refrain": 1180,
+              "13b_luke": 1180, "13c_extra": 1180, "15a_junge": 1180, "16a_sterne": 1180, "16c_refrain": 1180,
+              "06a_tippen": 640, "07a_notruf": 640,                              # über Taste bzw. Notrufknopf
+              "03a_escape": 420, "10a_netz": 420, "15b_zettel": 420}             # über Kopf, Handy bzw. Aushang
 WORT_MAX = 840               # größte Wortbreite: frei von den TikTok-Knöpfen rechts (ab x ≈ 960)
 # Schilder, die nicht auf der Standardposition sitzen: Text -> (dx, y-Mitte)
-SCHILD_POS = {"GÄÄÄHN": (-150, 430)}   # S2F3: nicht auf dem Gesicht
-SCHILD_T = {}   # Folge 5: alle Schilder zum Wort
+SCHILD_POS = {"432 STUNDEN": (0, 420), "RUMMS": (0, 400), "-500 PUNKTE": (-150, 500),
+              "2:00:00": (0, 470), "+50 HP": (170, 450)}   # S2F4: über den Köpfen
+SCHILD_T = {"RUMMS": WE("p01", 17) + 0.05}   # S2F4: RUMMS genau mit dem Schlag (shots.py s01d, sound.py)
 GER_FARBE = {"FLUPP": (255, 214, 70), "HICKS": (255, 150, 200), "ZISCH": (150, 236, 160), "WAU WAU": (255, 150, 60),
              "LA LA LAAA": (255, 255, 255), "#@!%!": (255, 90, 90), "KLOPF KLOPF": (255, 214, 70),
              "GRRR": (255, 140, 60), "TATÜTATA": (110, 175, 255),
              "SNIFF": (150, 236, 160), "MIAU": (255, 150, 200), "MIAU!": (200, 160, 255), "MAMPF": (255, 176, 0),
-             "GÄÄÄHN": (196, 168, 255)}
+             "GÄÄÄHN": (196, 168, 255), "RUMMS": (255, 140, 60)}
 KLEIN = {"du", "so", "ist", "die", "der", "den", "am", "es", "er", "in", "im", "und", "da", "mit", "zu", "dir", "ein",
          "eine", "einen", "für", "das", "wie", "alle", "auf", "dein", "dich", "an", "was", "seit", "zum", "mal", "sind",
          "dann", "doch", "wenn", "sich"}
@@ -229,6 +233,39 @@ def kalt_bild(text, size=88):
     return mit_schatten(img)
 
 
+def icon_herz(d, x, y, s, col):
+    """Rotes Herz (Leben) mit dunklem Rand."""
+    pts = []
+    for j in range(60):
+        a = 2 * math.pi * j / 60
+        hx = 16 * math.sin(a) ** 3
+        hy = 13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)
+        pts.append((x + s / 2 + hx * s / 34, y + s * 0.47 - hy * s / 34))
+    d.polygon(pts, fill=(235, 52, 64), outline=DUNKEL, width=max(4, s // 14))
+    d.ellipse((x + s * 0.24, y + s * 0.2, x + s * 0.38, y + s * 0.34), fill=(255, 190, 196))
+
+
+def stern5(d, cx, cy, r, fill, outline=DUNKEL, width=6):
+    pts = []
+    for j in range(10):
+        a = -math.pi / 2 + j * math.pi / 5
+        rr = r if j % 2 == 0 else r * 0.47
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d.polygon(pts, fill=fill, outline=outline, width=width)
+
+
+def sterne_bild(n=5, r=62):
+    """Fünf goldene Sterne nebeneinander (die Schrift hat kein ★); jede Zelle ist 2,2·r breit."""
+    zelle = int(r * 2.2)
+    img = Image.new("RGBA", (zelle * n + 20, int(r * 2.3) + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for j in range(n):
+        cx, cy = 10 + zelle * j + zelle / 2, 10 + r * 1.15
+        stern5(d, cx, cy + 4, r, (255, 196, 0), width=7)
+        stern5(d, cx - r * 0.12, cy - r * 0.05, r * 0.42, (255, 236, 140), outline=None, width=0)
+    return mit_schatten(img), zelle
+
+
 def geraeusch_bild(text, col=(255, 176, 0), size=112):
     return text_bild(text, size, col, stroke=11, stroke_col=DUNKEL)
 
@@ -255,14 +292,20 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
         img = pille(text, 74, (255, 255, 255), DUNKEL, icon=icon_auge)
     elif text == "VIP":
         img = pille(text, 84, GELB, DUNKEL)
+    elif art == "minus":       # S2F4: Punktabzug, rote Pille
+        img = pille(text.replace("-", "−"), 78, (232, 48, 44), (255, 255, 255))
+    elif art == "plus":        # S2F4: Leben dazu, weiße Pille mit Herz, grüne Schrift
+        img = pille(text, 80, (255, 255, 255), (28, 150, 64), icon=icon_herz)
+    elif art == "sterne":      # S2F4: fünf Sterne, erscheinen nacheinander (Zellbreite für compose)
+        img, zelle_st = sterne_bild()
     else:
         img = text_bild(text, 96, WEISS)
     _seite = -_seite
-    winkel = {"uhr": 0.0, "kalt": -4.0, "haken": -3.0}.get(art, (-7.0 if _seite > 0 else 6.0))
+    winkel = {"uhr": 0.0, "kalt": -4.0, "haken": -3.0, "sterne": 0.0}.get(art, (-7.0 if _seite > 0 else 6.0))
     if winkel:
         img = img.rotate(winkel, resample=Image.BICUBIC, expand=True)
-    dx = {"uhr": 0, "kalt": 0}.get(art, 170 * _seite)
-    y = {"uhr": 640, "kalt": 470, "handy": 430}.get(art, 600)
+    dx = {"uhr": 0, "kalt": 0, "sterne": 0}.get(art, 170 * _seite)
+    y = {"uhr": 640, "kalt": 470, "handy": 430, "sterne": 420}.get(art, 600)
     if text in SCHILD_POS:
         dx, y = SCHILD_POS[text]
     t_s = SCHILD_T.get(text, e["t"])
@@ -271,7 +314,7 @@ for k, e in enumerate([e for e in TL["events"] if e["kind"] == "schild"]):
     if rest >= 0.35:                             # außer es stünde dann kürzer als 0,35 s
         dauer = min(dauer, rest)
     SCHILDER.append(dict(t0=t_s, t1=t_s + dauer, img=img, x=(W - img.width) // 2 + dx, y=y - img.height // 2,
-                         art=art))
+                         art=art, zelle=zelle_st if art == "sterne" else 0))
 SCHILDER.sort(key=lambda x: x["t0"])
 for cur, nxt in zip(SCHILDER, SCHILDER[1:]):     # nicht zwei Schilder übereinander
     cur["t1"] = min(cur["t1"], nxt["t0"] - 0.02)
@@ -365,6 +408,12 @@ def grade(a, shot):
     """a: float32-Bild. Zimmer: Monitorlila, Straße: klarer, kalter Wintertag, Kiosk: warmes Ladenlicht,
     Eltern: warmes, gedämpftes Wohnzimmer."""
     st = shot["set"]
+    if st == "aufzug":
+        if shot["id"] < "14":   # S2F4: in der Kabine kühles, leicht grünliches Neonlicht
+            a = a * np.array([0.98, 1.01, 1.03], dtype=np.float32) + np.array([0, 2, 4], dtype=np.float32)
+            return a * vignette(0.42)
+        a = a * np.array([1.03, 1.0, 0.95], dtype=np.float32) + np.array([3, 1, 0], dtype=np.float32)   # Flur
+        return a * vignette(0.36)
     if st == "casting":
         if shot["id"] < "05":   # S2F3: Warteraum und Maske: helles, leicht kühles Neonlicht
             a = a * np.array([0.99, 1.0, 1.03], dtype=np.float32) + np.array([1, 2, 4], dtype=np.float32)
@@ -566,6 +615,20 @@ def blaulicht(a, t, shot):
     return a * (1 - k) + np.array([40, 105, 255], dtype=np.float32) * k
 
 
+FLACKER_TAKT = 2 / 30.0     # je Stufe zwei Bilder (gleiches Muster wie in sound.py)
+FLACKER = [(WE("p01", 17) + 0.05, [0.25, 1, 0.45, 1, 0.2, 0.9, 1, 0.55, 1]),
+           (WT("p08", 7) - 0.1, [1, 0.3, 1, 1, 0.2, 0.25, 1, 0.5, 1, 1, 0.15, 1])]
+
+
+def flacker_faktor(t):
+    """S2F4: Helligkeit des Kabinenlichts beim Flackern (1 = normal)."""
+    for t0, muster in FLACKER:
+        j = int((t - t0) / FLACKER_TAKT + 1e-6)
+        if 0 <= j < len(muster):
+            return muster[j]
+    return 1.0
+
+
 _SP = {}
 
 
@@ -609,6 +672,9 @@ def compose(frame, t, fdir):
     elif shot["set"] == "casting" and shot["id"] >= "05":   # S2F3: Softboxen und Spots glühen
         a = bloom(a, 228, 0.35)
     a = blaulicht(a, t, shot)
+    fk = flacker_faktor(t)
+    if fk < 0.999:                    # S2F4: Licht flackert (dunkel mit etwas kaltem Restlicht)
+        a = a * fk + np.array([6, 10, 22], dtype=np.float32) * (1 - fk)
     img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
     z = refrain_zoom(t)
     if z > 1.0005:
@@ -628,6 +694,13 @@ def compose(frame, t, fdir):
             u = t - s["t0"]
             sc = 1.0 + 0.3 * max(0.0, 1 - u / 0.1)
             ov = s["img"]
+            if s["art"] == "sterne":     # S2F4: ein Stern je 0,09 s (wie die Plings in sound.py)
+                n_v = min(5, 1 + int(u / 0.09))
+                if n_v < 5:
+                    ov = ov.crop((0, 0, 10 + s["zelle"] * n_v + 10, ov.height))
+                    ov2 = Image.new("RGBA", s["img"].size, (0, 0, 0, 0))
+                    ov2.alpha_composite(ov, (0, 0))
+                    ov = ov2
             if s["art"] == "geraeusch":
                 ov = ov.rotate(3 * math.sin(t * 40), resample=Image.BILINEAR)
             if sc > 1.001:
@@ -670,7 +743,7 @@ def compose(frame, t, fdir):
     return img.convert("RGB")
 
 
-CTA_T0 = LINE["r07"]["start"] + 0.61     # in der Pause nach „Und ihr?“ (Stimmspur: 58,48 s), vor „Folgt ihm.“
+CTA_T0 = LINE["t02"]["start"] + 0.66     # in der Pause nach „Und ihr?“ (Stimmspur: 60,18 s), vor „Folgt ihm.“
 CTA_ZIEL = (948, 880)                   # Pfeilspitze: Profilbild mit „+“ in der TikTok-Knopfspalte
 
 
@@ -737,7 +810,7 @@ def main():
                 print(f"{f}/{nf}", flush=True)
         enc.stdin.close()
         enc.wait()
-    varianten = [("so_high_s2_folge3_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
+    varianten = [("so_high_s2_folge4_ohne_musik.mp4", "mix_ohne_musik.wav")]   # nur ohne Musik (Sound kommt in TikTok)
     for name, mix in varianten:
         src = os.path.join(BUILD, mix)
         if not os.path.exists(src):

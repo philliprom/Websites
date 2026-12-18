@@ -1,9 +1,8 @@
-"""Titelbild SO HIGH · Staffel 2, Folge 3 „Das Casting“ (1080×1920): du grinst mit roten Augen und dem Casting-Zettel
-im Warteraum zwischen den grauen Komparsen (Bild aus build/frames mit derselben Farbstimmung wie im Schnitt, ohne
-Untertitel) + Schlagzeile. Verrät die Wendung nicht (dass du als bester Zombie besetzt wirst, kommt erst am Ende).
-
+"""Titelbild SO HIGH · Staffel 2, Folge 4 „Der Aufzug“ (1080×1920): du grinst mit roten Augen in der steckengebliebenen
+Kabine, neben dir der Mann im Anzug und die Oma mit der Plätzchendose (Bild aus build/frames mit derselben
+Farbstimmung wie im Schnitt, ohne Untertitel) + Schlagzeile. Verrät die Pointe nicht (der Techniker kommt erst am
+Ende).
   python3 make_cover.py <bildnummer> [ausgabe.png]   ->  out/titelbild.png
-
 Schrift im sicheren Bereich (y 288–1248); TikTok zeigt im Raster die Mitte (3:4), dort liegen Gesicht und Text.
 """
 import os
@@ -84,17 +83,17 @@ def main():
         sd.line((0, y, W, y), fill=int(200 * min(1.0, (y - ty + 110) / 380) ** 1.2))
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade).convert("RGBA")
     d = ImageDraw.Draw(img)
-    t = "SO HIGH · STAFFEL 2 · FOLGE 3"
+    t = "SO HIGH · STAFFEL 2 · FOLGE 4"
     f = font(54)
     tw = d.textlength(t, font=f)
     d.rounded_rectangle(((W - tw) / 2 - 34, 300, (W + tw) / 2 + 34, 384), radius=42, fill=(255, 255, 255),
                         outline=DUNKEL, width=6)
     d.text(((W - tw) / 2, 312), t, font=f, fill=DUNKEL)
     y = ty
-    y = zeile(img, y, "TAG 17 OHNE SCHLAF.", 62, (255, 255, 255), 9) - 12
-    y = zeile(img, y, "SEIN ERSTES CASTING.", 84, (255, 255, 255), 12) - 26
-    y = zeile(img, y, "FÜR DIE HAUPTROLLE.", 84, (255, 255, 255), 12) - 30
-    zeile(img, y, "NATURTALENT.", 140, GELB, 15, winkel=-3.0, maxb=900)
+    y = zeile(img, y, "TAG 18 OHNE SCHLAF.", 62, (255, 255, 255), 9) - 12
+    y = zeile(img, y, "DER AUFZUG BLEIBT STECKEN.", 84, (255, 255, 255), 12) - 26
+    y = zeile(img, y, "ER DENKT:", 84, (255, 255, 255), 12) - 30
+    zeile(img, y, "ESCAPE ROOM!", 140, GELB, 15, winkel=-3.0, maxb=900)
     ziel = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "out", "titelbild.png")
     os.makedirs(os.path.dirname(os.path.abspath(ziel)), exist_ok=True)
     img.convert("RGB").save(ziel)
