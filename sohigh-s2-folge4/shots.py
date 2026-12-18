@@ -457,16 +457,15 @@ def s09a(c):
 @shot("10a_netz", "aufzug", lambda T: T.S("p08"))
 def s10a(c):
     """„Sein Handy hat kein Netz.“ – der Mann streckt das Handy zur Decke und wedelt (Bildschirm: KEIN NETZ)."""
-    offen(c)
     ap = (-0.3, 0.05)
     a = figur(c, "Anzug", ap, 0.0, look=V((ap[0] + 0.2, ap[1] - 0.2, 2.3)), augen="auf", braue="sorge")
     a.arm(c.t0, "r", "hochhalten", 0.01)
-    c.halte("Anzug", "r", "handy", bild="handy_keinnetz.png", loc=(0.0, -0.035, -0.09), rot=(0, 0, 180))
+    c.halte("Anzug", "r", "handy", bild="handy_keinnetz.png", loc=(0.0, -0.035, -0.09), rot=(0, 180, 0))
     for k in range(4):
         a.arm(c.t0 + 0.25 + 0.32 * k, "r", "hochhalten" if k % 2 else "pokal", 0.26)
-    ak = kopf("Anzug", ap, 0.0)
-    c.pov.at(c.t0, ak + V((0.35, -0.75, -0.45)), ak + V((0.15, 0, 0.3)), 0.01, lens=19)
-    c.pov.at(c.t0 + 0.05, ak + V((0.3, -0.65, -0.4)), None, max(0.8, c.t1 - c.t0), lens=20)
+    # über die linke Schulter auf das hochgehaltene Handy (Handy wandert zwischen z 1.84 und 1.98)
+    c.pov.at(c.t0, V((-0.02, 0.42, 1.78)), V((-0.36, -0.31, 1.9)), 0.01, lens=34)
+    c.pov.at(c.t0 + 0.05, V((-0.05, 0.34, 1.8)), None, max(0.8, c.t1 - c.t0), lens=36)
 
 
 @shot("10b_horror", "aufzug", lambda T: T.W("p08", 5))
@@ -497,13 +496,13 @@ def s11a(c):
     g = figur(c, "Gamer", gp, heading(gp, op), look=kopf("Oma", op, None), augen="halb")
     o = figur(c, "Oma", op, heading(op, gp), look=kopf("Gamer", gp, None), augen="wach", mund="grinsen")
     o.arm(c.t0, "beide", "kalender", 0.01)
-    o.arm(c.t0 + 0.15, "r", "geben", 0.4)
-    c.halte("Oma", "r", "keksdose", loc=(0.0, -0.08, -0.06), rot=(90, 0, 0))
+    o.bend(c.t0 + 0.15, (14, 0), 0.45)
+    c.halte("Oma", "r", "keksdose", loc=(0.06, -0.09, -0.05), rot=(90, 0, 0))
     o.look(c.t0 + 0.6, "cam", 0.4)
     ok = kopf("Oma", op, heading(op, gp))
     cam = V((0.12, -0.5, 1.66))
-    c.pov.at(c.t0, cam, ok + V((0, 0, -0.25)), 0.01, lens=21)
-    c.pov.at(c.t0 + 0.05, cam + V((0.05, 0.03, 0.0)), None, max(0.8, c.t1 - c.t0), lens=22)
+    c.pov.at(c.t0, cam, ok + V((-0.16, 0, -0.3)), 0.01, lens=19)
+    c.pov.at(c.t0 + 0.05, cam + V((0.04, 0.03, 0.0)), None, max(0.8, c.t1 - c.t0), lens=20)
 
 
 @shot("12a_leben", "aufzug", lambda T: T.S("p09"))
@@ -595,8 +594,8 @@ def s13b(c):
     g.brow(t_a, "skeptisch", 0.2)
     g.eyes(t_a, "halb", 0.2)
     lx, ly = C.LUKE
-    c.pov.at(c.t0, V((lx + 0.45, ly - 0.95, 1.0)), V((lx, ly, 2.05)), 0.01, lens=17)
-    c.pov.at(c.t0 + 0.05, V((lx + 0.42, ly - 0.88, 1.02)), None, max(0.8, c.t1 - c.t0), lens=17.5)
+    c.pov.at(c.t0, V((lx + 0.42, ly - 0.88, 0.9)), V((lx, ly - 0.15, 2.15)), 0.01, lens=16)
+    c.pov.at(c.t0 + 0.05, V((lx + 0.4, ly - 0.84, 0.92)), None, max(0.8, c.t1 - c.t0), lens=16.5)
 
 
 @shot("13c_extra", "aufzug", lambda T: T.W("p10", 11))
@@ -681,13 +680,13 @@ def s14c(c):
     te = techniker(c, pos=TE0, rot=heading(TE0, gp), look=kopf("Gamer", gp, None))
     g = figur(c, "Gamer", gp, heading(gp, TE0), look=kopf("Techniker", TE0, None), augen="wach", mund="grinsen")
     g.arm(c.t0 + 0.1, "r", "hinhalten", 0.3)
-    c.halte("Gamer", "r", "handy", bild="handy_sterne.png", loc=(0.0, -0.035, -0.09), rot=(0, 0, 180))
+    c.halte("Gamer", "r", "handy", bild="handy_sterne.png", loc=(0.0, -0.035, -0.09), rot=(0, 0, 0))
     g.brow(c.t0 + 0.2, "schreck", 0.2)
     for nm, p in (("Oma", (0.45, -0.2)), ("Anzug", (-0.42, -0.25))):
         f = figur(c, nm, p, 180.0 + (20 if nm == "Oma" else -20), look=kopf("Techniker", TE0, None), augen="halb",
                   braue="sorge")
-    c.pov.at(c.t0, V((0.95, -2.05, 1.62)), V((0.0, -0.95, 1.45)), 0.01, lens=19)
-    c.pov.at(c.t0 + 0.05, V((0.9, -1.95, 1.62)), None, max(0.6, c.t1 - c.t0), lens=19.5)
+    c.pov.at(c.t0, V((1.4, -1.12, 1.62)), V((0.08, -1.08, 1.45)), 0.01, lens=19)
+    c.pov.at(c.t0 + 0.05, V((1.32, -1.1, 1.62)), None, max(0.6, c.t1 - c.t0), lens=19.5)
 
 
 @shot("15a_junge", "aufzug", lambda T: T.S("t01"))
@@ -735,20 +734,20 @@ def s16a(c):
     gp = (0.05, -0.85)
     g = figur(c, "Gamer", gp, 20.0, look="cam", augen="wach", mund="grinsen")
     g.arm(c.t0, "r", "hinhalten", 0.01)
-    c.halte("Gamer", "r", "handy", bild="handy_sterne.png", loc=(0.0, -0.035, -0.09), rot=(0, 0, 180))
+    c.halte("Gamer", "r", "handy", bild="handy_sterne.png", loc=(-0.02, -0.06, -0.085), rot=(101, 3, -26))   # aufrecht, Bildschirm zur Kamera
     techniker(c, pos=(0.65, -1.45), rot=heading((0.65, -1.45), gp), look=kopf("Gamer", gp, None))
-    gk = kopf("Gamer", gp, 20.0)
-    c.pov.at(c.t0, gk + V((0.2, -0.95, -0.15)), gk + V((0.12, 0, -0.18)), 0.01, lens=22)
-    c.pov.at(c.t0 + 0.05, gk + V((0.18, -0.85, -0.14)), None, max(0.6, c.t1 - c.t0), lens=23)
+    # Handy (bei x 0.08, y −1.47, z 1.47) links, Gesicht rechts daneben; Techniker bleibt außerhalb des Bildes
+    c.pov.at(c.t0, V((0.3, -1.95, 1.56)), V((-0.02, -1.0, 1.52)), 0.01, lens=22)
+    c.pov.at(c.t0 + 0.05, V((0.27, -1.88, 1.56)), None, max(0.6, c.t1 - c.t0), lens=23)
 
 
 @shot("16b_nochmal", "aufzug", lambda T: T.W("p12", 5))
 def s16b(c):
     """„Und fährst nochmal. Level zwei.“ – aus dem Flur: du gehst zurück in die Kabine, drückst eine Taste und winkst;
     der Techniker, die Oma und der Mann schauen fassungslos zu. Die Tür geht zu."""
-    g = figur(c, "Gamer", (0.05, -1.0), 0.0, look=V((0.05, 0.5, 1.6)), augen="wach", mund="grinsen")
-    g.move(c.t0 + 0.05, c.t0 + 0.75, (0.05, 0.05, 0.0), walk=True, rot=0.0)
-    g.move(c.t0 + 0.8, c.t0 + 1.2, (0.05, 0.05, 0.0), walk=False, rot=180.0)
+    g = figur(c, "Gamer", (0.05, -1.0), 180.0, look=V((0.05, 0.5, 1.6)), augen="wach", mund="grinsen")
+    g.move(c.t0 + 0.05, c.t0 + 0.75, (0.05, 0.05, 0.0), walk=True, rot=180.0)
+    g.move(c.t0 + 0.8, c.t0 + 1.2, (0.05, 0.05, 0.0), walk=False, rot=0.0)
     g.look(c.t0 + 0.9, "cam", 0.3)
     g.arm(c.t0 + 1.2, "r", "winken", 0.3)
     t_zu = max(c.t0 + 1.4, c.W("p12", 8) - 0.2)
@@ -767,12 +766,12 @@ def s16c(c):
     """„Du bist so fucking high.“ – nah durch die sich schließende Tür: dein Grinsen, die Türen treffen sich auf
     „high“."""
     gp = (0.05, 0.05)
-    g = figur(c, "Gamer", gp, 180.0, look="cam", augen="wach", mund="grinsen")
+    g = figur(c, "Gamer", gp, 0.0, look="cam", augen="wach", mund="grinsen")
     g.arm(c.t0, "r", "winken", 0.01)
     t_h = c.W("p12", 14)
-    tueren(c, [(c.t0, 0.7), (t_h - 0.05, 0.0)])
+    tueren(c, [(c.t0, 0.7), (t_h - 0.55, 0.62), (t_h + 0.02, 0.0)])
     refrain_schlag(c, g, t_h - 0.3)
-    gk = kopf("Gamer", gp, 180.0)
+    gk = kopf("Gamer", gp, 0.0)
     c.pov.at(c.t0, gk + V((0.0, -1.45, -0.05)), gk + V((0, 0, -0.08)), 0.01, lens=22)
     c.pov.at(c.t0 + 0.05, gk + V((0.0, -1.2, -0.02)), gk + V((0, 0, -0.05)), max(0.5, t_h - c.t0), lens=26)
 

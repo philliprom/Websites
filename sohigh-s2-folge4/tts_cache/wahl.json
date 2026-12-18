@@ -15,10 +15,10 @@
  },
  "p03": {
   "take": "p03_erzaehler_11_2",
-  "wer": 0.143,
-  "pde": 0.941,
-  "tempo_kurz": 2.59,
-  "pause": 0.0
+  "wer": 0.0,
+  "pde": 0.98,
+  "tempo_kurz": 3.17,
+  "pause": 0.24
  },
  "a01": {
   "take": "a01_kramer_3",
@@ -98,11 +98,11 @@
   "pause": 0.56
  },
  "t01": {
-  "take": "t01_muellmann_f2_2",
+  "take": "t01_muellmann_f2_3",
   "wer": 0.0,
-  "pde": 0.944,
-  "tempo_kurz": 3.09,
-  "pause": 0.24
+  "pde": 0.968,
+  "tempo_kurz": 2.87,
+  "pause": 0.34
  },
  "p12": {
   "take": "p12_erzaehler_11_2",

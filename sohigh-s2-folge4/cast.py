@@ -279,5 +279,5 @@ ZOMBIE4 = dict(_ZOMBIE, skin="#98a890", hair="#b9b5ad", hair_style="grau", head=
 ANZUG = dict(skin="#efc9a8", hair="#2a211c", hair_style="kurz", head=1.06, top="#2c3444", top_style="anzug",
              shirt="#f7f7f4", krawatte="#b8323a", pants="#2c3444", shoes="#151515", sole="#0b0b0b", h=1.08,
              width=1.06, shoulder=0.52, brow="#2a211c", glasses="#1c1c20", gesicht=True, mouth="#5d2a24")
-TECHNIKER = dict(MUELLMANN3, top="#3a5f8f", top_style="arbeit", shirt="#3a5f8f", pants="#3a5f8f", cap="#2a3a52",
+TECHNIKER = dict(MUELLMANN3, top="#3a5f8f", top_style="jacke", shirt="#2f4b6e", pants="#3a5f8f", cap="#2a3a52",
                  weste=None)
