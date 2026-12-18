@@ -1,0 +1,1325 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 6.327,
+   "dur": 6.207,
+   "sub": "Du bist so fucking high. Tag achtzehn ohne Schlaf. Du willst nur Energydrinks holen. Der Aufzug bleibt stecken.",
+   "gelb": [
+    "fucking",
+    "high",
+    "achtzehn",
+    "Energydrinks",
+    "Aufzug",
+    "stecken"
+   ],
+   "schilder": [
+    [
+     5,
+     "432 STUNDEN",
+     "uhr"
+    ],
+    [
+     17,
+     "RUMMS",
+     "geraeusch"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high."
+    ],
+    [
+     1.724,
+     2.069,
+     "Tag"
+    ],
+    [
+     2.069,
+     2.414,
+     "achtzehn"
+    ],
+    [
+     2.414,
+     2.759,
+     "ohne"
+    ],
+    [
+     2.759,
+     3.103,
+     "Schlaf."
+    ],
+    [
+     3.103,
+     3.448,
+     "Du"
+    ],
+    [
+     3.448,
+     3.793,
+     "willst"
+    ],
+    [
+     3.793,
+     4.138,
+     "nur"
+    ],
+    [
+     4.138,
+     4.483,
+     "Energydrinks"
+    ],
+    [
+     4.483,
+     4.828,
+     "holen."
+    ],
+    [
+     4.828,
+     5.172,
+     "Der"
+    ],
+    [
+     5.172,
+     5.517,
+     "Aufzug"
+    ],
+    [
+     5.517,
+     5.862,
+     "bleibt"
+    ],
+    [
+     5.862,
+     6.207,
+     "stecken."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 6.777,
+   "end": 10.57,
+   "dur": 3.793,
+   "sub": "Mit drin: ein Mann im Anzug und eine Oma mit Plätzchen.",
+   "gelb": [
+    "Anzug",
+    "Oma",
+    "Plätzchen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Mit"
+    ],
+    [
+     0.345,
+     0.69,
+     "drin:"
+    ],
+    [
+     0.69,
+     1.034,
+     "ein"
+    ],
+    [
+     1.034,
+     1.379,
+     "Mann"
+    ],
+    [
+     1.379,
+     1.724,
+     "im"
+    ],
+    [
+     1.724,
+     2.069,
+     "Anzug"
+    ],
+    [
+     2.069,
+     2.414,
+     "und"
+    ],
+    [
+     2.414,
+     2.759,
+     "eine"
+    ],
+    [
+     2.759,
+     3.103,
+     "Oma"
+    ],
+    [
+     3.103,
+     3.448,
+     "mit"
+    ],
+    [
+     3.448,
+     3.793,
+     "Plätzchen."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 10.72,
+   "end": 13.134,
+   "dur": 2.414,
+   "sub": "Endlich mal ein Escape Room. Ohne Eintritt.",
+   "gelb": [
+    "Escape",
+    "Room",
+    "Eintritt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Endlich"
+    ],
+    [
+     0.345,
+     0.69,
+     "mal"
+    ],
+    [
+     0.69,
+     1.034,
+     "ein"
+    ],
+    [
+     1.034,
+     1.379,
+     "Escape"
+    ],
+    [
+     1.379,
+     1.724,
+     "Room."
+    ],
+    [
+     1.724,
+     2.069,
+     "Ohne"
+    ],
+    [
+     2.069,
+     2.414,
+     "Eintritt."
+    ]
+   ]
+  },
+  {
+   "id": "a01",
+   "who": "anzug",
+   "kind": "zeile",
+   "start": 13.334,
+   "end": 14.368,
+   "dur": 1.034,
+   "sub": "Wir stecken fest!",
+   "gelb": [
+    "fest"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Wir"
+    ],
+    [
+     0.345,
+     0.69,
+     "stecken"
+    ],
+    [
+     0.69,
+     1.034,
+     "fest!"
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 14.568,
+   "end": 18.361,
+   "dur": 3.793,
+   "sub": "Du suchst Hinweise. Auf der Plakette steht zwanzig neunzehn. Der Code!",
+   "gelb": [
+    "Hinweise",
+    "Plakette",
+    "zwanzig",
+    "neunzehn",
+    "Code"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "suchst"
+    ],
+    [
+     0.69,
+     1.034,
+     "Hinweise."
+    ],
+    [
+     1.034,
+     1.379,
+     "Auf"
+    ],
+    [
+     1.379,
+     1.724,
+     "der"
+    ],
+    [
+     1.724,
+     2.069,
+     "Plakette"
+    ],
+    [
+     2.069,
+     2.414,
+     "steht"
+    ],
+    [
+     2.414,
+     2.759,
+     "zwanzig"
+    ],
+    [
+     2.759,
+     3.103,
+     "neunzehn."
+    ],
+    [
+     3.103,
+     3.448,
+     "Der"
+    ],
+    [
+     3.448,
+     3.793,
+     "Code!"
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 18.511,
+   "end": 22.994,
+   "dur": 4.483,
+   "sub": "Du tippst ihn ein. Nichts passiert. Starkes Rätsel. Du bist so fucking high.",
+   "gelb": [
+    "tippst",
+    "Nichts",
+    "Rätsel",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 8,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "tippst"
+    ],
+    [
+     0.69,
+     1.034,
+     "ihn"
+    ],
+    [
+     1.034,
+     1.379,
+     "ein."
+    ],
+    [
+     1.379,
+     1.724,
+     "Nichts"
+    ],
+    [
+     1.724,
+     2.069,
+     "passiert."
+    ],
+    [
+     2.069,
+     2.414,
+     "Starkes"
+    ],
+    [
+     2.414,
+     2.759,
+     "Rätsel."
+    ],
+    [
+     2.759,
+     3.103,
+     "Du"
+    ],
+    [
+     3.103,
+     3.448,
+     "bist"
+    ],
+    [
+     3.448,
+     3.793,
+     "so"
+    ],
+    [
+     3.793,
+     4.138,
+     "fucking"
+    ],
+    [
+     4.138,
+     4.483,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 23.294,
+   "end": 26.398,
+   "dur": 3.103,
+   "sub": "Der Mann drückt den Notrufknopf. Anfänger. Hinweise kosten Punkte.",
+   "gelb": [
+    "Notrufknopf",
+    "Anfänger",
+    "Punkte"
+   ],
+   "schilder": [
+    [
+     8,
+     "-500 PUNKTE",
+     "minus"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Der"
+    ],
+    [
+     0.345,
+     0.69,
+     "Mann"
+    ],
+    [
+     0.69,
+     1.034,
+     "drückt"
+    ],
+    [
+     1.034,
+     1.379,
+     "den"
+    ],
+    [
+     1.379,
+     1.724,
+     "Notrufknopf."
+    ],
+    [
+     1.724,
+     2.069,
+     "Anfänger."
+    ],
+    [
+     2.069,
+     2.414,
+     "Hinweise"
+    ],
+    [
+     2.414,
+     2.759,
+     "kosten"
+    ],
+    [
+     2.759,
+     3.103,
+     "Punkte."
+    ]
+   ]
+  },
+  {
+   "id": "z01",
+   "who": "zentrale",
+   "kind": "zeile",
+   "start": 26.798,
+   "end": 29.211,
+   "dur": 2.414,
+   "sub": "Der Techniker ist in zwei Stunden da.",
+   "gelb": [
+    "zwei",
+    "Stunden"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Der"
+    ],
+    [
+     0.345,
+     0.69,
+     "Techniker"
+    ],
+    [
+     0.69,
+     1.034,
+     "ist"
+    ],
+    [
+     1.034,
+     1.379,
+     "in"
+    ],
+    [
+     1.379,
+     1.724,
+     "zwei"
+    ],
+    [
+     1.724,
+     2.069,
+     "Stunden"
+    ],
+    [
+     2.069,
+     2.414,
+     "da."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 29.411,
+   "end": 32.17,
+   "dur": 2.759,
+   "sub": "Zwei Stunden Zeitlimit. Du brauchst höchstens zehn Minuten.",
+   "gelb": [
+    "Zeitlimit",
+    "zehn",
+    "Minuten"
+   ],
+   "schilder": [
+    [
+     0,
+     "2:00:00",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Zwei"
+    ],
+    [
+     0.345,
+     0.69,
+     "Stunden"
+    ],
+    [
+     0.69,
+     1.034,
+     "Zeitlimit."
+    ],
+    [
+     1.034,
+     1.379,
+     "Du"
+    ],
+    [
+     1.379,
+     1.724,
+     "brauchst"
+    ],
+    [
+     1.724,
+     2.069,
+     "höchstens"
+    ],
+    [
+     2.069,
+     2.414,
+     "zehn"
+    ],
+    [
+     2.414,
+     2.759,
+     "Minuten."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 32.32,
+   "end": 35.423,
+   "dur": 3.103,
+   "sub": "Sein Handy hat kein Netz. Wie in jedem Horrorspiel.",
+   "gelb": [
+    "Handy",
+    "Netz",
+    "Horrorspiel"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Sein"
+    ],
+    [
+     0.345,
+     0.69,
+     "Handy"
+    ],
+    [
+     0.69,
+     1.034,
+     "hat"
+    ],
+    [
+     1.034,
+     1.379,
+     "kein"
+    ],
+    [
+     1.379,
+     1.724,
+     "Netz."
+    ],
+    [
+     1.724,
+     2.069,
+     "Wie"
+    ],
+    [
+     2.069,
+     2.414,
+     "in"
+    ],
+    [
+     2.414,
+     2.759,
+     "jedem"
+    ],
+    [
+     2.759,
+     3.103,
+     "Horrorspiel."
+    ]
+   ]
+  },
+  {
+   "id": "o01",
+   "who": "oma",
+   "kind": "zeile",
+   "start": 35.673,
+   "end": 37.398,
+   "dur": 1.724,
+   "sub": "Möchtest du ein Plätzchen, Junge?",
+   "gelb": [
+    "Plätzchen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Möchtest"
+    ],
+    [
+     0.345,
+     0.69,
+     "du"
+    ],
+    [
+     0.69,
+     1.034,
+     "ein"
+    ],
+    [
+     1.034,
+     1.379,
+     "Plätzchen,"
+    ],
+    [
+     1.379,
+     1.724,
+     "Junge?"
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 37.548,
+   "end": 41.341,
+   "dur": 3.793,
+   "sub": "Plus fünfzig Leben. Du nimmst alle. Du bist so fucking high.",
+   "gelb": [
+    "fünfzig",
+    "Leben",
+    "alle",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     0,
+     "+50 HP",
+     "plus"
+    ]
+   ],
+   "refrain": 6,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Plus"
+    ],
+    [
+     0.345,
+     0.69,
+     "fünfzig"
+    ],
+    [
+     0.69,
+     1.034,
+     "Leben."
+    ],
+    [
+     1.034,
+     1.379,
+     "Du"
+    ],
+    [
+     1.379,
+     1.724,
+     "nimmst"
+    ],
+    [
+     1.724,
+     2.069,
+     "alle."
+    ],
+    [
+     2.069,
+     2.414,
+     "Du"
+    ],
+    [
+     2.414,
+     2.759,
+     "bist"
+    ],
+    [
+     2.759,
+     3.103,
+     "so"
+    ],
+    [
+     3.103,
+     3.448,
+     "fucking"
+    ],
+    [
+     3.448,
+     3.793,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 41.641,
+   "end": 46.468,
+   "dur": 4.828,
+   "sub": "Du steigst auf seinen Koffer. In der Decke: eine Luke. Abgeschlossen. Kostet bestimmt extra.",
+   "gelb": [
+    "Koffer",
+    "Luke",
+    "Abgeschlossen",
+    "extra"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "steigst"
+    ],
+    [
+     0.69,
+     1.034,
+     "auf"
+    ],
+    [
+     1.034,
+     1.379,
+     "seinen"
+    ],
+    [
+     1.379,
+     1.724,
+     "Koffer."
+    ],
+    [
+     1.724,
+     2.069,
+     "In"
+    ],
+    [
+     2.069,
+     2.414,
+     "der"
+    ],
+    [
+     2.414,
+     2.759,
+     "Decke:"
+    ],
+    [
+     2.759,
+     3.103,
+     "eine"
+    ],
+    [
+     3.103,
+     3.448,
+     "Luke."
+    ],
+    [
+     3.448,
+     3.793,
+     "Abgeschlossen."
+    ],
+    [
+     3.793,
+     4.138,
+     "Kostet"
+    ],
+    [
+     4.138,
+     4.483,
+     "bestimmt"
+    ],
+    [
+     4.483,
+     4.828,
+     "extra."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 46.818,
+   "end": 51.646,
+   "dur": 4.828,
+   "sub": "Nach zwei Stunden geht die Tür auf. Knapp geschafft. Du fragst nach der Bestenliste.",
+   "gelb": [
+    "zwei",
+    "Stunden",
+    "Knapp",
+    "Bestenliste"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Nach"
+    ],
+    [
+     0.345,
+     0.69,
+     "zwei"
+    ],
+    [
+     0.69,
+     1.034,
+     "Stunden"
+    ],
+    [
+     1.034,
+     1.379,
+     "geht"
+    ],
+    [
+     1.379,
+     1.724,
+     "die"
+    ],
+    [
+     1.724,
+     2.069,
+     "Tür"
+    ],
+    [
+     2.069,
+     2.414,
+     "auf."
+    ],
+    [
+     2.414,
+     2.759,
+     "Knapp"
+    ],
+    [
+     2.759,
+     3.103,
+     "geschafft."
+    ],
+    [
+     3.103,
+     3.448,
+     "Du"
+    ],
+    [
+     3.448,
+     3.793,
+     "fragst"
+    ],
+    [
+     3.793,
+     4.138,
+     "nach"
+    ],
+    [
+     4.138,
+     4.483,
+     "der"
+    ],
+    [
+     4.483,
+     4.828,
+     "Bestenliste."
+    ]
+   ]
+  },
+  {
+   "id": "t01",
+   "who": "techniker",
+   "kind": "zeile",
+   "start": 52.096,
+   "end": 55.544,
+   "dur": 3.448,
+   "sub": "Junge… das war kein Escape Room. Der Aufzug war kaputt.",
+   "gelb": [
+    "kein",
+    "Escape",
+    "Room",
+    "kaputt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Junge…"
+    ],
+    [
+     0.345,
+     0.69,
+     "das"
+    ],
+    [
+     0.69,
+     1.034,
+     "war"
+    ],
+    [
+     1.034,
+     1.379,
+     "kein"
+    ],
+    [
+     1.379,
+     1.724,
+     "Escape"
+    ],
+    [
+     1.724,
+     2.069,
+     "Room."
+    ],
+    [
+     2.069,
+     2.414,
+     "Der"
+    ],
+    [
+     2.414,
+     2.759,
+     "Aufzug"
+    ],
+    [
+     2.759,
+     3.103,
+     "war"
+    ],
+    [
+     3.103,
+     3.448,
+     "kaputt."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 55.894,
+   "end": 61.067,
+   "dur": 5.172,
+   "sub": "Du gibst trotzdem fünf Sterne. Und fährst nochmal. Level zwei. Du bist so fucking high.",
+   "gelb": [
+    "fünf",
+    "Sterne",
+    "nochmal",
+    "Level",
+    "zwei",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     3,
+     "★★★★★",
+     "sterne"
+    ]
+   ],
+   "refrain": 10,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "gibst"
+    ],
+    [
+     0.69,
+     1.034,
+     "trotzdem"
+    ],
+    [
+     1.034,
+     1.379,
+     "fünf"
+    ],
+    [
+     1.379,
+     1.724,
+     "Sterne."
+    ],
+    [
+     1.724,
+     2.069,
+     "Und"
+    ],
+    [
+     2.069,
+     2.414,
+     "fährst"
+    ],
+    [
+     2.414,
+     2.759,
+     "nochmal."
+    ],
+    [
+     2.759,
+     3.103,
+     "Level"
+    ],
+    [
+     3.103,
+     3.448,
+     "zwei."
+    ],
+    [
+     3.448,
+     3.793,
+     "Du"
+    ],
+    [
+     3.793,
+     4.138,
+     "bist"
+    ],
+    [
+     4.138,
+     4.483,
+     "so"
+    ],
+    [
+     4.483,
+     4.828,
+     "fucking"
+    ],
+    [
+     4.828,
+     5.172,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "t02",
+   "who": "techniker",
+   "kind": "zeile",
+   "start": 61.367,
+   "end": 64.125,
+   "dur": 2.759,
+   "sub": "Und ihr? Folgt ihm. Aber nehmt die Treppe.",
+   "gelb": [
+    "Folgt",
+    "Treppe"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Und"
+    ],
+    [
+     0.345,
+     0.69,
+     "ihr?"
+    ],
+    [
+     0.69,
+     1.034,
+     "Folgt"
+    ],
+    [
+     1.034,
+     1.379,
+     "ihm."
+    ],
+    [
+     1.379,
+     1.724,
+     "Aber"
+    ],
+    [
+     1.724,
+     2.069,
+     "nehmt"
+    ],
+    [
+     2.069,
+     2.414,
+     "die"
+    ],
+    [
+     2.414,
+     2.759,
+     "Treppe."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.499,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.844,
+   "text": "432 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 5.982,
+   "text": "RUMMS",
+   "art": "geraeusch",
+   "id": "p01"
+  },
+  {
+   "kind": "refrain",
+   "t": 21.27,
+   "high": 22.649,
+   "id": "p05"
+  },
+  {
+   "kind": "schild",
+   "t": 26.053,
+   "text": "-500 PUNKTE",
+   "art": "minus",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 29.411,
+   "text": "2:00:00",
+   "art": "uhr",
+   "id": "p07"
+  },
+  {
+   "kind": "refrain",
+   "t": 39.617,
+   "high": 40.996,
+   "id": "p09"
+  },
+  {
+   "kind": "schild",
+   "t": 37.548,
+   "text": "+50 HP",
+   "art": "plus",
+   "id": "p09"
+  },
+  {
+   "kind": "refrain",
+   "t": 59.342,
+   "high": 60.722,
+   "id": "p12"
+  },
+  {
+   "kind": "schild",
+   "t": 56.928,
+   "text": "★★★★★",
+   "art": "sterne",
+   "id": "p12"
+  }
+ ],
+ "total": 65.325,
+ "sr": 24000,
+ "vorlaeufig": true
+}
