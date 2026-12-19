@@ -1,0 +1,1423 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 6.3,
+   "dur": 6.18,
+   "sub": "Du bist so fucking high. Tag vierundzwanzig ohne Schlaf. Heiligabend bei Oma. Und heute spielst du Bingo.",
+   "gelb": [
+    "fucking",
+    "high",
+    "vierundzwanzig",
+    "Heiligabend",
+    "Oma",
+    "Bingo"
+   ],
+   "schilder": [
+    [
+     5,
+     "576 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.14,
+     "Du"
+    ],
+    [
+     0.14,
+     0.38,
+     "bist"
+    ],
+    [
+     0.38,
+     0.68,
+     "so"
+    ],
+    [
+     0.68,
+     0.98,
+     "fucking"
+    ],
+    [
+     0.98,
+     1.34,
+     "high."
+    ],
+    [
+     1.78,
+     1.9,
+     "Tag"
+    ],
+    [
+     1.9,
+     2.58,
+     "vierundzwanzig"
+    ],
+    [
+     2.58,
+     2.98,
+     "ohne"
+    ],
+    [
+     2.98,
+     3.46,
+     "Schlaf."
+    ],
+    [
+     3.46,
+     4.16,
+     "Heiligabend"
+    ],
+    [
+     4.16,
+     4.36,
+     "bei"
+    ],
+    [
+     4.36,
+     4.72,
+     "Oma."
+    ],
+    [
+     4.94,
+     5.08,
+     "Und"
+    ],
+    [
+     5.08,
+     5.3,
+     "heute"
+    ],
+    [
+     5.3,
+     5.66,
+     "spielst"
+    ],
+    [
+     5.66,
+     5.78,
+     "du"
+    ],
+    [
+     5.78,
+     6.08,
+     "Bingo."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 6.6,
+   "end": 8.289,
+   "dur": 1.689,
+   "sub": "Neun Felder. Spiel mit.",
+   "gelb": [
+    "Neun",
+    "Felder",
+    "Spiel",
+    "mit"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.458,
+     "Neun"
+    ],
+    [
+     0.458,
+     1.26,
+     "Felder."
+    ],
+    [
+     1.26,
+     1.36,
+     "Spiel"
+    ],
+    [
+     1.36,
+     1.62,
+     "mit."
+    ]
+   ]
+  },
+  {
+   "id": "o01",
+   "who": "oma",
+   "kind": "zeile",
+   "start": 8.589,
+   "end": 10.799,
+   "dur": 2.21,
+   "sub": "Und, Junge? Hast du endlich eine Freundin?",
+   "gelb": [
+    "Freundin"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.32,
+     "Und,"
+    ],
+    [
+     0.32,
+     0.86,
+     "Junge?"
+    ],
+    [
+     1.06,
+     1.12,
+     "Hast"
+    ],
+    [
+     1.12,
+     1.26,
+     "du"
+    ],
+    [
+     1.26,
+     1.56,
+     "endlich"
+    ],
+    [
+     1.56,
+     1.78,
+     "eine"
+    ],
+    [
+     1.78,
+     2.18,
+     "Freundin?"
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 10.999,
+   "end": 12.834,
+   "dur": 1.836,
+   "sub": "Klar. Sie heißt Konsole.",
+   "gelb": [
+    "Konsole"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.54,
+     "Klar."
+    ],
+    [
+     0.95,
+     1.07,
+     "Sie"
+    ],
+    [
+     1.07,
+     1.27,
+     "heißt"
+    ],
+    [
+     1.27,
+     1.73,
+     "Konsole."
+    ]
+   ]
+  },
+  {
+   "id": "o02",
+   "who": "oma",
+   "kind": "zeile",
+   "start": 13.034,
+   "end": 14.832,
+   "dur": 1.798,
+   "sub": "Ach, was für ein schöner Name!",
+   "gelb": [
+    "schöner",
+    "Name"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.44,
+     "Ach,"
+    ],
+    [
+     0.66,
+     0.74,
+     "was"
+    ],
+    [
+     0.74,
+     0.92,
+     "für"
+    ],
+    [
+     0.92,
+     1.12,
+     "ein"
+    ],
+    [
+     1.12,
+     1.46,
+     "schöner"
+    ],
+    [
+     1.46,
+     1.7,
+     "Name!"
+    ]
+   ]
+  },
+  {
+   "id": "o03",
+   "who": "oma",
+   "kind": "zeile",
+   "start": 15.432,
+   "end": 17.921,
+   "dur": 2.489,
+   "sub": "Nimm dir noch was! Du bist so dünn!",
+   "gelb": [
+    "Nimm",
+    "dünn"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Nimm"
+    ],
+    [
+     0.34,
+     0.52,
+     "dir"
+    ],
+    [
+     0.52,
+     0.74,
+     "noch"
+    ],
+    [
+     0.74,
+     0.98,
+     "was!"
+    ],
+    [
+     1.3,
+     1.46,
+     "Du"
+    ],
+    [
+     1.46,
+     1.78,
+     "bist"
+    ],
+    [
+     1.78,
+     2.1,
+     "so"
+    ],
+    [
+     2.1,
+     2.46,
+     "dünn!"
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 18.071,
+   "end": 20.794,
+   "dur": 2.723,
+   "sub": "Du isst vier Teller. Plus hundert Leben.",
+   "gelb": [
+    "vier",
+    "Teller",
+    "hundert",
+    "Leben"
+   ],
+   "schilder": [
+    [
+     4,
+     "+100 HP",
+     "plus"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Du"
+    ],
+    [
+     0.2,
+     0.46,
+     "isst"
+    ],
+    [
+     0.46,
+     0.72,
+     "vier"
+    ],
+    [
+     0.72,
+     1.42,
+     "Teller."
+    ],
+    [
+     1.42,
+     1.88,
+     "Plus"
+    ],
+    [
+     1.88,
+     2.32,
+     "hundert"
+    ],
+    [
+     2.32,
+     2.64,
+     "Leben."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 21.394,
+   "end": 26.473,
+   "dur": 5.079,
+   "sub": "Papa kämpft mit der Lichterkette. Du hilfst. Du steckst sie ein. Jetzt leuchtet Papa.",
+   "gelb": [
+    "Lichterkette",
+    "hilfst",
+    "steckst",
+    "leuchtet",
+    "Papa."
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Papa"
+    ],
+    [
+     0.36,
+     0.68,
+     "kämpft"
+    ],
+    [
+     0.68,
+     0.82,
+     "mit"
+    ],
+    [
+     0.82,
+     0.96,
+     "der"
+    ],
+    [
+     0.96,
+     1.58,
+     "Lichterkette."
+    ],
+    [
+     1.82,
+     2.02,
+     "Du"
+    ],
+    [
+     2.02,
+     2.42,
+     "hilfst."
+    ],
+    [
+     2.52,
+     2.82,
+     "Du"
+    ],
+    [
+     2.82,
+     3.12,
+     "steckst"
+    ],
+    [
+     3.12,
+     3.26,
+     "sie"
+    ],
+    [
+     3.26,
+     3.54,
+     "ein."
+    ],
+    [
+     4.14,
+     4.34,
+     "Jetzt"
+    ],
+    [
+     4.34,
+     4.72,
+     "leuchtet"
+    ],
+    [
+     4.72,
+     4.98,
+     "Papa."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 27.073,
+   "end": 33.853,
+   "dur": 6.78,
+   "sub": "Opa schläft auf dem Sofa ein. In zehn Sekunden. Das schaffst du seit vierundzwanzig Tagen nicht. Du bist so fucking high.",
+   "gelb": [
+    "Opa",
+    "schläft",
+    "zehn",
+    "Sekunden",
+    "vierundzwanzig",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 16,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.44,
+     "Opa"
+    ],
+    [
+     0.44,
+     0.76,
+     "schläft"
+    ],
+    [
+     0.76,
+     0.94,
+     "auf"
+    ],
+    [
+     0.94,
+     1.14,
+     "dem"
+    ],
+    [
+     1.14,
+     1.48,
+     "Sofa"
+    ],
+    [
+     1.48,
+     1.7,
+     "ein."
+    ],
+    [
+     1.86,
+     2.04,
+     "In"
+    ],
+    [
+     2.04,
+     2.28,
+     "zehn"
+    ],
+    [
+     2.28,
+     2.8,
+     "Sekunden."
+    ],
+    [
+     3.42,
+     3.64,
+     "Das"
+    ],
+    [
+     3.64,
+     3.92,
+     "schaffst"
+    ],
+    [
+     3.92,
+     3.96,
+     "du"
+    ],
+    [
+     3.96,
+     4.14,
+     "seit"
+    ],
+    [
+     4.14,
+     4.66,
+     "vierundzwanzig"
+    ],
+    [
+     4.66,
+     5.0,
+     "Tagen"
+    ],
+    [
+     5.0,
+     5.28,
+     "nicht."
+    ],
+    [
+     5.59,
+     5.67,
+     "Du"
+    ],
+    [
+     5.67,
+     5.89,
+     "bist"
+    ],
+    [
+     5.89,
+     6.13,
+     "so"
+    ],
+    [
+     6.13,
+     6.41,
+     "fucking"
+    ],
+    [
+     6.41,
+     6.67,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 34.153,
+   "end": 38.278,
+   "dur": 4.125,
+   "sub": "Bescherung. Du packst aus: Socken. Endlich Handschuhe zum Zocken.",
+   "gelb": [
+    "Bescherung",
+    "Socken",
+    "Handschuhe",
+    "Zocken"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.66,
+     "Bescherung."
+    ],
+    [
+     1.02,
+     1.08,
+     "Du"
+    ],
+    [
+     1.08,
+     1.46,
+     "packst"
+    ],
+    [
+     1.46,
+     1.68,
+     "aus:"
+    ],
+    [
+     1.98,
+     2.22,
+     "Socken."
+    ],
+    [
+     2.8,
+     3.1,
+     "Endlich"
+    ],
+    [
+     3.1,
+     3.6,
+     "Handschuhe"
+    ],
+    [
+     3.6,
+     3.78,
+     "zum"
+    ],
+    [
+     3.78,
+     4.1,
+     "Zocken."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 38.878,
+   "end": 43.752,
+   "dur": 4.874,
+   "sub": "Onkel Bernd verliert beim Brettspiel und wirft alles um. Endlich einer, der dich versteht.",
+   "gelb": [
+    "Brettspiel",
+    "wirft",
+    "alles",
+    "versteht"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.4,
+     "Onkel"
+    ],
+    [
+     0.4,
+     0.64,
+     "Bernd"
+    ],
+    [
+     0.64,
+     0.98,
+     "verliert"
+    ],
+    [
+     0.98,
+     1.1,
+     "beim"
+    ],
+    [
+     1.1,
+     1.64,
+     "Brettspiel"
+    ],
+    [
+     1.64,
+     1.94,
+     "und"
+    ],
+    [
+     1.94,
+     2.24,
+     "wirft"
+    ],
+    [
+     2.24,
+     2.52,
+     "alles"
+    ],
+    [
+     2.52,
+     2.76,
+     "um."
+    ],
+    [
+     3.38,
+     3.8,
+     "Endlich"
+    ],
+    [
+     3.8,
+     4.06,
+     "einer,"
+    ],
+    [
+     4.12,
+     4.22,
+     "der"
+    ],
+    [
+     4.22,
+     4.38,
+     "dich"
+    ],
+    [
+     4.38,
+     4.84,
+     "versteht."
+    ]
+   ]
+  },
+  {
+   "id": "m01",
+   "who": "mama",
+   "kind": "zeile",
+   "start": 44.352,
+   "end": 45.852,
+   "dur": 1.5,
+   "sub": "Kartoffelsalat mit Essig!",
+   "gelb": [
+    "Essig"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.86,
+     "Kartoffelsalat"
+    ],
+    [
+     0.86,
+     1.0,
+     "mit"
+    ],
+    [
+     1.0,
+     1.46,
+     "Essig!"
+    ]
+   ]
+  },
+  {
+   "id": "v01",
+   "who": "papa",
+   "kind": "zeile",
+   "start": 45.952,
+   "end": 47.636,
+   "dur": 1.684,
+   "sub": "Nein! Mit Mayo!",
+   "gelb": [
+    "Mayo"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.6,
+     "Nein!"
+    ],
+    [
+     1.06,
+     1.24,
+     "Mit"
+    ],
+    [
+     1.24,
+     1.54,
+     "Mayo!"
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 48.236,
+   "end": 52.429,
+   "dur": 4.193,
+   "sub": "Du sagst: mit Ketchup. Stille. Du bist so fucking high.",
+   "gelb": [
+    "Ketchup",
+    "Stille",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 5,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Du"
+    ],
+    [
+     0.26,
+     0.66,
+     "sagst:"
+    ],
+    [
+     0.72,
+     0.92,
+     "mit"
+    ],
+    [
+     0.92,
+     1.42,
+     "Ketchup."
+    ],
+    [
+     2.09,
+     2.37,
+     "Stille."
+    ],
+    [
+     3.07,
+     3.15,
+     "Du"
+    ],
+    [
+     3.15,
+     3.33,
+     "bist"
+    ],
+    [
+     3.33,
+     3.59,
+     "so"
+    ],
+    [
+     3.59,
+     3.85,
+     "fucking"
+    ],
+    [
+     3.85,
+     4.11,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "m02",
+   "who": "mama",
+   "kind": "zeile",
+   "start": 52.729,
+   "end": 54.554,
+   "dur": 1.824,
+   "sub": "Nächstes Jahr schenken wir uns aber nichts!",
+   "gelb": [
+    "nichts"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.52,
+     "Nächstes"
+    ],
+    [
+     0.52,
+     0.68,
+     "Jahr"
+    ],
+    [
+     0.68,
+     1.0,
+     "schenken"
+    ],
+    [
+     1.0,
+     1.16,
+     "wir"
+    ],
+    [
+     1.16,
+     1.32,
+     "uns"
+    ],
+    [
+     1.32,
+     1.5,
+     "aber"
+    ],
+    [
+     1.5,
+     1.7,
+     "nichts!"
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 54.754,
+   "end": 56.496,
+   "dur": 1.742,
+   "sub": "Du hast dieses Jahr schon damit angefangen.",
+   "gelb": [
+    "dieses",
+    "Jahr",
+    "angefangen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.14,
+     "Du"
+    ],
+    [
+     0.14,
+     0.36,
+     "hast"
+    ],
+    [
+     0.36,
+     0.62,
+     "dieses"
+    ],
+    [
+     0.62,
+     0.8,
+     "Jahr"
+    ],
+    [
+     0.8,
+     1.02,
+     "schon"
+    ],
+    [
+     1.02,
+     1.22,
+     "damit"
+    ],
+    [
+     1.22,
+     1.72,
+     "angefangen."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 57.096,
+   "end": 62.69,
+   "dur": 5.594,
+   "sub": "Fehlt nur noch ein Feld. Und dann passiert es: Du schläfst ein. Mit dem Gesicht im Kartoffelsalat.",
+   "gelb": [
+    "Feld",
+    "schläfst",
+    "ein.",
+    "Gesicht",
+    "Kartoffelsalat"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.44,
+     "Fehlt"
+    ],
+    [
+     0.44,
+     0.58,
+     "nur"
+    ],
+    [
+     0.58,
+     0.74,
+     "noch"
+    ],
+    [
+     0.74,
+     1.0,
+     "ein"
+    ],
+    [
+     1.0,
+     1.2,
+     "Feld."
+    ],
+    [
+     1.2,
+     1.56,
+     "Und"
+    ],
+    [
+     1.56,
+     1.7,
+     "dann"
+    ],
+    [
+     1.7,
+     2.04,
+     "passiert"
+    ],
+    [
+     2.04,
+     2.28,
+     "es:"
+    ],
+    [
+     2.63,
+     2.79,
+     "Du"
+    ],
+    [
+     2.79,
+     3.25,
+     "schläfst"
+    ],
+    [
+     3.25,
+     3.51,
+     "ein."
+    ],
+    [
+     3.935,
+     4.17,
+     "Mit"
+    ],
+    [
+     4.17,
+     4.35,
+     "dem"
+    ],
+    [
+     4.35,
+     4.61,
+     "Gesicht"
+    ],
+    [
+     4.61,
+     4.77,
+     "im"
+    ],
+    [
+     4.77,
+     5.57,
+     "Kartoffelsalat."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 63.34,
+   "end": 66.337,
+   "dur": 2.997,
+   "sub": "Volle Karte. Bingo! Du bist so fucking high.",
+   "gelb": [
+    "Volle",
+    "Karte",
+    "Bingo",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 3,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.52,
+     "Volle"
+    ],
+    [
+     0.52,
+     0.88,
+     "Karte."
+    ],
+    [
+     1.06,
+     1.36,
+     "Bingo!"
+    ],
+    [
+     1.91,
+     1.97,
+     "Du"
+    ],
+    [
+     1.97,
+     2.17,
+     "bist"
+    ],
+    [
+     2.17,
+     2.41,
+     "so"
+    ],
+    [
+     2.41,
+     2.69,
+     "fucking"
+    ],
+    [
+     2.69,
+     2.93,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "o04",
+   "who": "oma",
+   "kind": "zeile",
+   "start": 66.687,
+   "end": 71.941,
+   "dur": 5.253,
+   "sub": "Und du? Wie viele Felder hattest du? Und folg ihm, sonst gibt's nächstes Jahr wieder Socken.",
+   "gelb": [
+    "Felder",
+    "folg",
+    "Socken"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Und"
+    ],
+    [
+     0.2,
+     0.54,
+     "du?"
+    ],
+    [
+     0.86,
+     1.04,
+     "Wie"
+    ],
+    [
+     1.04,
+     1.26,
+     "viele"
+    ],
+    [
+     1.26,
+     1.62,
+     "Felder"
+    ],
+    [
+     1.62,
+     1.96,
+     "hattest"
+    ],
+    [
+     1.96,
+     2.1,
+     "du?"
+    ],
+    [
+     2.72,
+     3.0,
+     "Und"
+    ],
+    [
+     3.0,
+     3.22,
+     "folg"
+    ],
+    [
+     3.22,
+     3.42,
+     "ihm,"
+    ],
+    [
+     3.5,
+     3.72,
+     "sonst"
+    ],
+    [
+     3.72,
+     4.1,
+     "gibt's"
+    ],
+    [
+     4.1,
+     4.46,
+     "nächstes"
+    ],
+    [
+     4.46,
+     4.64,
+     "Jahr"
+    ],
+    [
+     4.64,
+     4.88,
+     "wieder"
+    ],
+    [
+     4.88,
+     5.16,
+     "Socken."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.12,
+   "high": 1.1,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.9,
+   "text": "576 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "stempel",
+   "t": 14.952,
+   "feld": 0,
+   "text": "FREUNDIN?",
+   "id": "o02"
+  },
+  {
+   "kind": "schild",
+   "t": 19.491,
+   "text": "+100 HP",
+   "art": "plus",
+   "id": "p04"
+  },
+  {
+   "kind": "stempel",
+   "t": 20.914,
+   "feld": 1,
+   "text": "NIMM NOCH WAS!",
+   "id": "p04"
+  },
+  {
+   "kind": "stempel",
+   "t": 26.593,
+   "feld": 2,
+   "text": "LICHTER-KETTE",
+   "id": "p05"
+  },
+  {
+   "kind": "stempel",
+   "t": 29.973,
+   "feld": 3,
+   "text": "OPA PENNT",
+   "id": "p06"
+  },
+  {
+   "kind": "refrain",
+   "t": 32.663,
+   "high": 33.483,
+   "id": "p06"
+  },
+  {
+   "kind": "stempel",
+   "t": 38.398,
+   "feld": 5,
+   "text": "SOCKEN",
+   "id": "p07"
+  },
+  {
+   "kind": "stempel",
+   "t": 43.872,
+   "feld": 6,
+   "text": "SPIELE-STREIT",
+   "id": "p08"
+  },
+  {
+   "kind": "stempel",
+   "t": 47.756,
+   "feld": 7,
+   "text": "MAYO ODER ESSIG?",
+   "id": "v01"
+  },
+  {
+   "kind": "refrain",
+   "t": 51.306,
+   "high": 52.086,
+   "id": "p09"
+  },
+  {
+   "kind": "stempel",
+   "t": 56.616,
+   "feld": 8,
+   "text": "NÄCHSTES JAHR NIX!",
+   "id": "p10"
+  },
+  {
+   "kind": "stempel",
+   "t": 62.81,
+   "feld": 4,
+   "text": "DU PENNST",
+   "id": "p11"
+  },
+  {
+   "kind": "bingo",
+   "t": 64.4,
+   "id": "p12"
+  },
+  {
+   "kind": "refrain",
+   "t": 65.25,
+   "high": 66.03,
+   "id": "p12"
+  }
+ ],
+ "total": 73.141,
+ "sr": 24000,
+ "vorlaeufig": false
+}

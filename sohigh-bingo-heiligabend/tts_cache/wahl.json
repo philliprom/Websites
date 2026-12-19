@@ -1,0 +1,135 @@
+{
+ "p01": {
+  "take": "p01_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.939,
+  "tempo_kurz": 2.56,
+  "pause": 0.44
+ },
+ "p02": {
+  "take": "p02_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.9,
+  "tempo_kurz": 3.88,
+  "pause": 0.36
+ },
+ "o01": {
+  "take": "o01_oma_2",
+  "wer": 0.0,
+  "pde": 0.987,
+  "tempo_kurz": 3.17,
+  "pause": 0.24
+ },
+ "p03": {
+  "take": "p03_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.971,
+  "tempo_kurz": 2.23,
+  "pause": 0.46
+ },
+ "o02": {
+  "take": "o02_oma_3",
+  "wer": 0.0,
+  "pde": 0.984,
+  "tempo_kurz": 3.73,
+  "pause": 0.24
+ },
+ "o03": {
+  "take": "o03_oma_4",
+  "wer": 0.0,
+  "pde": 0.998,
+  "tempo_kurz": 3.32,
+  "pause": 0.32
+ },
+ "p04": {
+  "take": "p04_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.99,
+  "tempo_kurz": 2.29,
+  "pause": 0.0
+ },
+ "p05": {
+  "take": "p05_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.985,
+  "tempo_kurz": 2.89,
+  "pause": 0.34
+ },
+ "p06": {
+  "take": "p06_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.982,
+  "tempo_kurz": 3.28,
+  "pause": 0.42
+ },
+ "p07": {
+  "take": "p07_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.962,
+  "tempo_kurz": 2.47,
+  "pause": 0.4
+ },
+ "p08": {
+  "take": "p08_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.988,
+  "tempo_kurz": 3.0,
+  "pause": 0.42
+ },
+ "m01": {
+  "take": "m01_mama_f4_2",
+  "wer": 0.0,
+  "pde": 0.875,
+  "tempo_kurz": 1.69,
+  "pause": 0.0
+ },
+ "v01": {
+  "take": "v01_papa_3",
+  "wer": 0.0,
+  "pde": 0.978,
+  "tempo_kurz": 2.01,
+  "pause": 0.6
+ },
+ "p09": {
+  "take": "p09_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.866,
+  "tempo_kurz": 2.91,
+  "pause": 0.32
+ },
+ "m02": {
+  "take": "m02_mama_f4_2",
+  "wer": 0.0,
+  "pde": 0.984,
+  "tempo_kurz": 4.49,
+  "pause": 0.0
+ },
+ "p10": {
+  "take": "p10_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.997,
+  "tempo_kurz": 3.54,
+  "pause": 0.0
+ },
+ "p11": {
+  "take": "p11_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.99,
+  "tempo_kurz": 3.15,
+  "pause": 0.4
+ },
+ "p12": {
+  "take": "p12_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.891,
+  "tempo_kurz": 2.76,
+  "pause": 0.26
+ },
+ "o04": {
+  "take": "o04_oma_3",
+  "wer": 0.0,
+  "pde": 0.998,
+  "tempo_kurz": 3.45,
+  "pause": 0.68
+ }
+}
