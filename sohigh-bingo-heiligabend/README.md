@@ -58,11 +58,30 @@ Konsole, Controller, Brettspiel und Ketchup-Flasche sind ohne Namen. Der Gamer b
   Socken.“). Die gelbe „FOLGEN“-Pille mit wippendem Pfeil zum Profilbild erscheint in der Pause vor „Und folg ihm“.
   Die Bingo-Karte gleitet dafür aus dem Bild.
 - **Länge über 60 s** (73,1 s, Creator Rewards).
-- **Endkontrolle:** ENDKONTROLLE
+- **Endkontrolle:** 19 von 19 Zeilen werden im fertigen Video exakt erkannt. Die Lautheit liegt bei −14,2 LUFS mit
+  einer echten Spitze von −1,5 dBTP (`lautheit.py`). Format: 1080×1920, 30 Bilder/s. Untertitel, Namensschilder und
+  FOLGEN-Pille verdecken keine Gesichter, Steckdose und hochgehaltene Socke liegen in der sicheren Zone.
 
 ## Ergebnis
 
-ERGEBNIS_ZAHLEN
+| Datei | Inhalt |
+|---|---|
+| `out/so_high_bingo_heiligabend_ohne_musik.mp4` | fertiges Video, Ton nur Stimmen und Geräusche (nicht im Repo) |
+| `out/titelbild.png` | Titelbild „HEILIGABEND-BINGO!“ mit der Karte, das Mittelfeld bleibt verdeckt |
+| `out/beschreibung.txt` | Beschreibung mit Mitspiel-Frage, Aufruf zum Folgen und Hashtags |
+| `out/kommentar.txt` | angepinnter Kommentar mit den Stufen 0–3, 4–6, 7–8 und 9 Felder |
+
+- 73,1 s, 1080×1920, 30 fps, H.264 und AAC. 34 Einstellungen, 2.194 Einzelbilder.
+- Lautheit −14,2 LUFS, Spitze −1,5 dBTP.
+- Whisper-Endkontrolle (`aussprache_endmix.py`): **19 von 19 Zeilen exakt**.
+- Maskierungsprüfung: 182 Wörter, bei keinem liegt ein Geräusch näher als 10 dB an der Stimme. Im ersten Mix lag der
+  Krach des Brettspiels auf „um.“, jetzt schlägt das Brett erst danach auf.
+- Nach den Vorschaubildern geändert:
+  - Die Namensschilder sitzen an der Oberkante der kleinen Karte, vorher lagen sie auf Omas Mund und Papas Kopf.
+  - „DU PENNST“ steht unter der Karte, sonst läge es auf Opas Brille.
+  - Die Steckdose liegt knapp rechts der Mitte statt unter den TikTok-Knöpfen.
+  - Oma steht in den letzten zwei Einstellungen höher im Bild, die FOLGEN-Pille liegt auf ihrer Brust.
+  - Bei „Socken“ fährt die Kamera zurück, damit die Socke unter dem oberen Rand bleibt.
 
 ## Ablauf (Befehle aus diesem Ordner)
 
@@ -78,6 +97,7 @@ EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py liste build build/test
 EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py <ids> build build/frames   # zwei Prozesse
 $S/vx/bin/python sound.py                                                 # build/mix_ohne_musik.wav
 $S/vx/bin/python assemble.py build/frames                                 # out/so_high_bingo_heiligabend_ohne_musik.mp4
+$S/vx/bin/python lautheit.py out/so_high_bingo_heiligabend_ohne_musik.mp4 build/mix_ohne_musik.wav -14.0
 $S/vx/bin/python make_cover.py <bildnummer>                               # out/titelbild.png
 ```
 
@@ -127,5 +147,5 @@ Prüfhilfen:
   - warmes Wohnzimmerlicht, Kerzen und Lichterketten leuchten
   - Sprecherfarben: Oma rosa, Mama grün, Papa hellblau
   - Untertitel unten in der sicheren Zone
-  - die Bingo-Karte mit Stempeln, Namensschildern und BINGO-Schriftzug
+  - die Bingo-Karte mit Stempeln, Namensschildern (an der Oberkante, das Mittelfeld darunter) und BINGO-Schriftzug
   - FOLGEN-Pille in der Pause vor „Und folg ihm“
