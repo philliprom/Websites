@@ -585,6 +585,7 @@ T_BINGO_KLEIN = WT("p12", 3) - 0.02         # mit dem Refrain nach „Bingo!“ 
 POPS = [WT("p12", 1), WT("o04", 4)]         # „Karte“, „Felder“: Karte hüpft kurz
 MINI_B, MINI_X, MINI_Y = 300, 36, 300       # kleine Karte oben links (Breite, links, oben)
 GROSS_MX, GROSS_Y = 500, 310                # große Karte (Mitte x, oben): frei von der Knopfspalte rechts
+T_AUS = shot_by_id("18b_folgen")["t0"]      # zum Schluss gleitet die Karte links hinaus (Platz für die Socke)
 
 
 def ease_io(x):
@@ -720,6 +721,10 @@ BINGO_BILD = text_bild("BINGO!", 190, GELB, stroke=15, maxb=760)
 
 def bingo_karte(img, t):
     cx, top, b = karte_lage(t)
+    if t >= T_AUS:
+        cx -= (MINI_X + MINI_B + 90) * ease_io((t - T_AUS) / 0.45)
+        if t >= T_AUS + 0.45:
+            return
     pop = 1.0
     for e in STEMPEL_EV:
         pop += 0.12 * bump(t - e["t"], 0.3)
@@ -939,7 +944,7 @@ def compose(frame, t, fdir):
     return img.convert("RGB")
 
 
-CTA_T0 = WT("o04", 8) - 0.12            # mit „folg“ (Oma zeigt zur Seite, shots.py s18b)
+CTA_T0 = WE("o04", 6) + 0.12            # in der Pause nach „hattest du?“, vor „Und folg ihm“ (wie sound.py)
 CTA_ZIEL = (948, 880)                   # Pfeilspitze: Profilbild mit „+“ in der TikTok-Knopfspalte
 
 

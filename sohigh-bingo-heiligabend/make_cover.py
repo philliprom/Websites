@@ -1,9 +1,8 @@
-"""Titelbild SO HIGH · Staffel 2, Folge 4 „Der Aufzug“ (1080×1920): du grinst mit roten Augen in der steckengebliebenen
-Kabine, neben dir der Mann im Anzug und die Oma mit der Plätzchendose (Bild aus build/frames mit derselben
-Farbstimmung wie im Schnitt, ohne Untertitel) + Schlagzeile. Verrät die Pointe nicht (der Techniker kommt erst am
-Ende).
+"""Titelbild SO HIGH · Weihnachts-Special „Heiligabend-Bingo“ (1080×1920): du grinst mit roten Augen und hältst den
+Bingo-Stift hoch (Bild aus build/frames mit derselben Farbstimmung wie im Schnitt, ohne Untertitel), darunter die
+Bingo-Karte mit den ersten vier Stempeln (die Mitte bleibt verdeckt, verrät die Pointe nicht) und die Schlagzeile.
   python3 make_cover.py <bildnummer> [ausgabe.png]   ->  out/titelbild.png
-Schrift im sicheren Bereich (y 288–1248); TikTok zeigt im Raster die Mitte (3:4), dort liegen Gesicht und Text.
+Schrift im sicheren Bereich (y 288–1248) bzw. in der Mitte (3:4), die TikTok im Raster zeigt.
 """
 import os
 import sys
@@ -53,7 +52,7 @@ def bild(f_nr):
         a = A.bloom(a, 185, 0.7)
     elif shot["set"] == "kiosk":
         a = A.bloom(a, 205, 0.45)
-    elif shot["set"] in ("eltern", "nachbarn"):
+    elif shot["set"] in ("eltern", "nachbarn", "heiligabend"):
         a = A.bloom(a, 215, 0.35)
     elif shot["set"] in ("markt", "schlange"):
         a = A.bloom(a, 215, 0.4)
@@ -68,32 +67,35 @@ def bild(f_nr):
 
 def main():
     roh = bild(int(sys.argv[1]))
-    hoch = int(os.environ.get("HOCH", "120"))        # Bild etwas nach oben schieben: Platz für die Schrift
+    hoch = int(os.environ.get("HOCH", "170"))         # Bild etwas nach oben schieben: Platz für Karte und Schrift
     img = Image.new("RGB", (W, H), (10, 9, 14))
     img.paste(roh.crop((0, hoch, W, H)), (0, 0))
-    if hoch > 0:                                      # unten keinen schwarzen Streifen: Hoodie gespiegelt fortsetzen
+    if hoch > 0:
         img.paste(roh.crop((0, H - hoch, W, H)).transpose(Image.FLIP_TOP_BOTTOM), (0, H - hoch))
     img = ImageEnhance.Contrast(img).enhance(1.08)
     img = ImageEnhance.Color(img).enhance(1.1)
-    # unten abdunkeln (Text liegt über dem Hoodie)
-    shade = Image.new("L", (W, H), 0)
+    shade = Image.new("L", (W, H), 0)                 # unten abdunkeln (Karte und Schrift liegen über dem Tisch)
     sd = ImageDraw.Draw(shade)
-    ty = int(os.environ.get("TEXT_Y", "1090"))           # Oberkante der Schlagzeile (unter dem Kinn)
-    for y in range(ty - 110, H):
-        sd.line((0, y, W, y), fill=int(200 * min(1.0, (y - ty + 110) / 380) ** 1.2))
+    ty = int(os.environ.get("TEXT_Y", "850"))
+    for y in range(ty - 60, H):
+        sd.line((0, y, W, y), fill=int(190 * min(1.0, (y - ty + 60) / 420) ** 1.2))
     img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, shade).convert("RGBA")
     d = ImageDraw.Draw(img)
-    t = "SO HIGH · STAFFEL 2 · FOLGE 4"
+    t = "SO HIGH · WEIHNACHTS-SPECIAL"
     f = font(54)
     tw = d.textlength(t, font=f)
     d.rounded_rectangle(((W - tw) / 2 - 34, 300, (W + tw) / 2 + 34, 384), radius=42, fill=(255, 255, 255),
                         outline=DUNKEL, width=6)
     d.text(((W - tw) / 2, 312), t, font=f, fill=DUNKEL)
-    y = ty
-    y = zeile(img, y, "TAG 18 OHNE SCHLAF.", 62, (255, 255, 255), 9) - 12
-    y = zeile(img, y, "DER AUFZUG BLEIBT STECKEN.", 84, (255, 255, 255), 12) - 26
-    y = zeile(img, y, "ER DENKT:", 84, (255, 255, 255), 12) - 30
-    zeile(img, y, "ESCAPE ROOM!", 140, GELB, 15, winkel=-3.0, maxb=900)
+    k = A.karte_bild(float(os.environ.get("KARTE_T", "31.0")))     # vier Stempel, Mitte noch „???“
+    breite = int(os.environ.get("KARTE_B", "400"))
+    sc = breite / A.KW
+    kv = k.resize((int(k.width * sc), int(k.height * sc)), Image.LANCZOS).rotate(-4, resample=Image.BICUBIC,
+                                                                              expand=True)
+    img.alpha_composite(kv, ((W - kv.width) // 2 + int(os.environ.get("KARTE_DX", "200")), ty - int(A.KM * sc)))
+    y = ty + int(A.KH * sc) + 10
+    y = zeile(img, y, "HEILIGABEND-", 112, GELB, 14, winkel=-3.0, maxb=940) - 34
+    zeile(img, y, "BINGO!", 150, GELB, 15, winkel=-3.0, maxb=900)
     ziel = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "out", "titelbild.png")
     os.makedirs(os.path.dirname(os.path.abspath(ziel)), exist_ok=True)
     img.convert("RGB").save(ziel)

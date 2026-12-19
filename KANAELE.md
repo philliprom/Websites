@@ -122,3 +122,29 @@ Gelernt:
 - Der Krimi bleibt eine Sackgasse (4,3 % Likes, 2 Shares).
 - Vergleich anderer Kanäle: „Typen von …“-Sketche laufen schwach (Rocket Beans „Arten von Kollegen auf der
   Weihnachtsfeier“: 6.100 Aufrufe bei 69.600 Followern), Weihnachts-Bingo funktioniert (UK-Creatorin: 608.000).
+
+## Allgemeine TikTok-Trends (19.12.2026)
+
+Recherche über die Websuche (Trend-Seiten sind in der Umgebung gesperrt) und öffentliche Profile ohne Login.
+
+- **Die Trends der Woche brauchen fast alle echte Menschen vor der Kamera:** Lip-Sync-Memes, Pärchen-Montagen,
+  „Jingle Bell Rock Brazil“-Tanz, Geschenkkörbe, Vlogmas. Trend des Jahres war Nostalgie („2026 is the new 2016“).
+  Für Animation lässt sich davon kaum etwas übernehmen.
+- **Weihnachten ist das große Thema:** laut TikTok #cozychristmas +170 %, #pinkchristmas +210 %. In Deutschland lagen
+  Anfang Dezember #weihnachtsmarkt (97,8 Mio. Aufrufe) und #adventskalender vorn.
+- **Bei KI-Animation sind Geschichten mit festen Figuren die größte Kategorie** (Auswertung von rund 77.000 TikToks:
+  über 1 Mrd. Aufrufe). Am schnellsten wuchsen KI-Obst-Dramen. Größter Hit: „Fruit Love Island“ (Datingshow-Parodie mit
+  Obst, täglich eine Folge, Zuschauer stimmen ab und schicken Ideen): 300 Mio. Aufrufe, 3 Mio. Follower in zwei Wochen.
+- **Solche Wellen brechen schnell weg:** ein KI-Katzen-Kanal (4,3 Mio. Follower) hatte im Mai/Juni 2–20 Mio. Aufrufe
+  pro Video, am 09.12. noch 20.500; FC Asche (KI-Fußball-Comedy) startete mit ca. 300.000 pro Folge und liegt jetzt
+  trotz 53.000 Followern bei 1.200–8.200.
+
+Gelernt:
+- 2.000–6.000 Aufrufe sind in der Nische gerade normal, auch bei Kanälen mit 50.000 Followern.
+- Die Ausreißer nach oben haben drei Dinge gemeinsam: etwas, das jeder sofort kennt (TV-Show, Weihnachten mit der
+  Familie), die Zuschauer machen mit (abstimmen, Ideen schicken, mitzählen), und sie treffen eine aktuelle Welle.
+- Daraus: Weihnachts-Bingo am 20.12. (alle drei Punkte), als Nächstes „Die Weihnachts-Datingshow“ (Oma lädt drei
+  Kandidatinnen ein, die Zuschauer wählen), und jedes Video endet mit einer Frage, die zum Kommentieren einlädt.
+
+Quellen: Revid „TikTok 2026 Year in Review“, The Decoder, DesignRush und Basic Thinking zu „Fruit Love Island“,
+Social Media Today zu den TikTok-Weihnachtstrends 2026.

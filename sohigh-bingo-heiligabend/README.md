@@ -1,63 +1,64 @@
-# SO HIGH · Staffel 2, Folge 4 („Der Aufzug“)
+# SO HIGH · Weihnachts-Special („Heiligabend-Bingo“)
 
-Vierte Folge der zweiten Staffel im bewährten Format:
+Ein Weihnachts-Special für den 20. Dezember (4. Advent), im bewährten Format:
 - Ein Erzähler spricht dich direkt an („Du …“), und jeder Satz hat einen eigenen Schnitt.
 - Die Untertitel laufen Wort für Wort.
-- Der Refrain **„Du bist so fucking high.“** kommt viermal (Anfang, nach „Starkes Rätsel.“, nach „Du nimmst alle.“,
-  Schluss), jedes Mal mit Ranzoom und gelbem HIGH.
-- Am Ende steht ein **Aufruf zum Folgen**, gesprochen von einer Figur der Geschichte.
+- Der Refrain **„Du bist so fucking high.“** kommt viermal (Anfang, nach Opa auf dem Sofa, nach „Stille.“, nach
+  „Bingo!“), jedes Mal mit Ranzoom und gelbem HIGH.
+- Am Ende steht ein **Aufruf zum Folgen**, gesprochen von einer Figur der Geschichte (Oma).
+
+Neu ist das **Mitspiel-Format:** Eine Bingo-Karte mit neun Heiligabend-Momenten ist die ganze Zeit zu sehen. Jedes
+Mal, wenn ein Moment passiert, landet ein Stempel. Die Zuschauer zählen mit und schreiben ihre Zahl in die
+Kommentare (siehe Auswertung in `../KANAELE.md`: Weihnachten mit Familie läuft am besten, fast niemand kommentiert).
 
 Format und Stil sind von einem TikTok-Vorbild inspiriert. Geschichte, Figuren, Bilder und Geräusche sind eigen.
 **Diese Folge gibt es nur ohne Musik:** Den Sound legt der Kanal in TikTok darunter.
 
-**Inhalt:** Tag achtzehn ohne Schlaf. Du willst nur Energydrinks holen, da bleibt der Aufzug stecken. Mit drin sind
-ein Mann im Anzug und eine Oma mit Plätzchen. Für dich ist das endlich mal wieder ein Escape Room, und zwar ohne
-Eintritt.
+**Inhalt:** Tag vierundzwanzig ohne Schlaf, Heiligabend bei Oma. Heute spielst du Bingo, neun Felder, das in der
+Mitte ist verdeckt („???“).
 
-Der Mann ruft: „Wir stecken fest!“ Du suchst Hinweise und findest auf der Plakette „zwanzig neunzehn“: der Code! Du
-tippst ihn ein, aber nichts passiert. Starkes Rätsel.
+1. Oma fragt: „Und, Junge? Hast du endlich eine Freundin?“ Klar, sie heißt Konsole. Oma: „Ach, was für ein schöner
+   Name!“ (FREUNDIN?)
+2. Oma: „Nimm dir noch was! Du bist so dünn!“ Du isst vier Teller, plus hundert Leben. (NIMM NOCH WAS!)
+3. Papa kämpft mit der Lichterkette. Du hilfst und steckst sie ein: Jetzt leuchtet Papa. (LICHTER-KETTE)
+4. Opa schläft in zehn Sekunden auf dem Sofa ein. Das schaffst du seit vierundzwanzig Tagen nicht. (OPA PENNT)
+5. Bescherung: Socken. Endlich Handschuhe zum Zocken. (SOCKEN)
+6. Onkel Bernd verliert beim Brettspiel und wirft alles um. Endlich einer, der dich versteht. (SPIELE-STREIT)
+7. Mama: „Kartoffelsalat mit Essig!“ Papa: „Nein! Mit Mayo!“ Du sagst: mit Ketchup. Stille. (MAYO ODER ESSIG?)
+8. Mama: „Nächstes Jahr schenken wir uns aber nichts!“ Du hast dieses Jahr schon damit angefangen.
+   (NÄCHSTES JAHR NIX!)
+9. Fehlt nur noch ein Feld: Du schläfst ein, mit dem Gesicht im Kartoffelsalat. Das verdeckte Feld war DU PENNST.
+   Volle Karte. Bingo!
 
-Der Mann drückt den Notrufknopf. Anfänger, denn Hinweise kosten Punkte (−500 PUNKTE). Die Zentrale meldet: „Der
-Techniker ist in zwei Stunden da.“ Zwei Stunden Zeitlimit, du brauchst höchstens zehn Minuten. Sein Handy hat kein
-Netz, wie in jedem Horrorspiel.
+Zum Schluss schaut Oma in die Kamera: „Und du? Wie viele Felder hattest du? Und folg ihm, sonst gibt's nächstes Jahr
+wieder Socken.“ Bei „folg“ zeigt sie zum Folgen-Knopf, bei „Socken“ hält sie drohend eine Socke hoch.
 
-Die Oma fragt: „Möchtest du ein Plätzchen, Junge?“ Plus fünfzig Leben, du nimmst alle. Du steigst auf seinen Koffer.
-In der Decke ist eine Luke, abgeschlossen. Kostet bestimmt extra.
-
-Nach zwei Stunden geht die Tür auf: knapp geschafft. Du fragst nach der Bestenliste. Der Techniker sagt: „Junge… das
-war kein Escape Room. Der Aufzug war kaputt.“ Dabei tippt er auf den Aushang „Wartung am 18.12., bitte die TREPPE
-benutzen!“. Du gibst trotzdem fünf Sterne und fährst nochmal: Level zwei.
-
-Zum Schluss dreht sich der Techniker zur Kamera: „Und ihr? Folgt ihm. Aber nehmt die Treppe.“ Hinter ihm gehen die
-Oma und der Mann die Treppe hoch.
-
-Keine Drogen, kein Alkohol: „high“ kommt nur vom Schlafmangel und den Energydrinks. Der Gamer bleibt ohne Namen.
+Keine Drogen, kein Alkohol (keine Flaschen auf dem Tisch): „high“ kommt nur vom Schlafmangel. Keine Marken:
+Konsole, Controller, Brettspiel und Ketchup-Flasche sind ohne Namen. Der Gamer bleibt ohne Namen.
 
 ## Rezept
 
-- **Ohne Vorwissen verständlich:** Keine Fortsetzung ist nötig. Der Refrain kommt ab Sekunde 0: ihr drei eng im
-  Aufzug, Aufzug-Schweigen, dann reißt du die roten Augen auf. Danach folgen das Uhr-Schild „432 STUNDEN“ und der
-  RUMMS.
-- **Der Witz geht auf dich, die Zuschauer wissen es früher:**
-  - Der Aufzug bleibt sichtbar mit einem Schlag stecken.
-  - Der Mann ist wirklich in Panik, die Oma bleibt freundlich.
-  - Auf dem Aushang in der Kabine steht „Wartung heute, bitte die TREPPE benutzen“.
-  - Die Plakette ist einfach die Prüfplakette (2019).
-
-  Du spielst Escape Room bis zum Schluss.
-- **In jedem Satz ein greifbares Bild:** 2-0-1-9 leuchtet im Tableau, aber nichts passiert. Dazu kommen
-  Notrufglocke und „−500 PUNKTE“, Uhr „2:00:00“, „KEIN NETZ“ auf dem Handy und das Flackerlicht beim „Horrorspiel“.
-  Es folgen „+50 HP“, die ganze Dose im Arm, die rappelnde Luke „NOTAUSSTIEG“ und die Kasse bei „Kostet bestimmt
-  extra“.
-- **Pointe spät** („Junge… das war kein Escape Room. Der Aufzug war kaputt.“, mit Plattenkratzer davor). Die zweite
-  Pointe kommt danach: fünf Sterne auf dem Handy, und du fährst nochmal, Level zwei.
-- **Aufruf zum Folgen in der Geschichte:** Der Techniker spricht ihn („Und ihr? Folgt ihm. Aber nehmt die Treppe.“).
-  Dazu erscheint die gelbe „FOLGEN“-Pille mit wippendem Pfeil zum Profilbild in der rechten Knopfspalte. Die
-  Beschreibung gibt einen Grund zum Folgen („Folg ihm für Level 2“).
-- **Länge über 60 s** (63,9 s, Creator Rewards).
-- **Endkontrolle:** 17 von 17 Zeilen werden im fertigen Video exakt erkannt. Die Lautheit liegt bei −14,2 LUFS mit
-  einer echten Spitze von −1,8 dBTP (`lautheit.py`). Format: 1080×1920, 30 Bilder/s. Die Untertitel stehen je
-  Einstellung so, dass sie weder Gesichter noch Plakette, Tasten, Handy oder Aushang verdecken.
+- **Ohne Vorwissen verständlich:** Keine Fortsetzung ist nötig. Der Refrain kommt ab Sekunde 0, die kleine
+  Bingo-Karte ist ab dem ersten Bild zu sehen. Bei „Bingo.“ fliegt sie groß ins Bild, bei „Neun Felder“ leuchten die
+  Felder nacheinander auf, danach sitzt sie wieder klein oben links.
+- **Jedes Feld ist ein Moment, den jeder von Heiligabend kennt, und der Witz geht auf dich:** Die Freundin heißt
+  Konsole, die Socken sind Handschuhe zum Zocken, Ketchup statt Mayo oder Essig.
+- **In jedem Satz ein greifbares Bild:**
+  - der wachsende Salatberg und der Tellerstapel mit „+100 HP“
+  - Papa, eingewickelt in die blinkende Lichterkette
+  - Opa schnarchend auf dem Sofa
+  - die Socken über den Händen am Controller
+  - das fliegende Brettspiel
+  - die Ketchup-Flasche
+  - dein Gesicht in der Salatschüssel
+- **Mitspielen und Kommentieren:** Jeder Stempel kommt mit Namensschild und einem Ton, der von Feld zu Feld höher
+  wird. Das verdeckte Mittelfeld hält die Spannung bis zum Schluss. Oma fragt nach der Zahl, und der angepinnte
+  Kommentar gibt die Stufen vor (0–3, 4–6, 7–8, 9).
+- **Aufruf zum Folgen in der Geschichte:** Oma spricht ihn („Und folg ihm, sonst gibt's nächstes Jahr wieder
+  Socken.“). Die gelbe „FOLGEN“-Pille mit wippendem Pfeil zum Profilbild erscheint in der Pause vor „Und folg ihm“.
+  Die Bingo-Karte gleitet dafür aus dem Bild.
+- **Länge über 60 s** (73,1 s, Creator Rewards).
+- **Endkontrolle:** ENDKONTROLLE
 
 ## Ergebnis
 
@@ -68,74 +69,63 @@ ERGEBNIS_ZAHLEN
 `S` ist der Ordner mit den Werkzeugen aus `.claude/skills/unbekannte-nummer/scripts/setup.sh`.
 
 ```
-$S/vx/bin/python tex_s2f4.py                                              # Plakette, Aushänge, Tableau, Handybilder
 REF=erzaehler_11 QWEN_DTYPE=bf16 $S/qw/bin/python stimmen.py klon $S/models/Qwen3-TTS-Base
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python stimmen.py messen
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python stimmen.py wahl
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python timeline.py
-EGL_PLATFORM=surfaceless $S/bl/bin/python build_base.py aufzug build/aufzug.blend
+EGL_PLATFORM=surfaceless $S/bl/bin/python build_base.py heiligabend build/heiligabend.blend
 EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py liste build build/test
 EGL_PLATFORM=surfaceless $S/bl/bin/python render_shot.py <ids> build build/frames   # zwei Prozesse
 $S/vx/bin/python sound.py                                                 # build/mix_ohne_musik.wav
-python3 assemble.py build/frames                                          # out/so_high_s2_folge4_ohne_musik.mp4
-python3 make_cover.py <bildnummer>                                        # out/titelbild.png
+$S/vx/bin/python assemble.py build/frames                                 # out/so_high_bingo_heiligabend_ohne_musik.mp4
+$S/vx/bin/python make_cover.py <bildnummer>                               # out/titelbild.png
 ```
 
 Prüfhilfen:
-- `ORTE=a,b` vor `render_shot.py standbild …` druckt die Weltlage aller Objekte mit diesen Namensanfängen.
-- `MATRIX=1` druckt zusätzlich ihre Drehmatrix.
+- `HAENDE=1` vor `render_shot.py standbild …` druckt je Bild Lage, Handfläche und Fingerrichtung beider Hände.
+  Daraus rechnet ein kleines Skript die Drehung einer Requisite in der Hand (Handfläche −Y, Finger −Z), so wurden
+  Löffel, Controller und Socken ausgerichtet.
+- `ORTE=a,b` druckt die Weltlage aller Objekte mit diesen Namensanfängen, `MATRIX=1` zusätzlich ihre Drehmatrix.
 
-So wurden die Handys in 10a und 16a ausgerichtet: Der Bildschirm zeigt zur Kamera, und die Schrift steht aufrecht.
+## Dateien, die sich gegenüber Staffel 2, Folge 4 geändert haben
 
-## Dateien, die sich gegenüber Staffel 2, Folge 3 geändert haben
-
-- `story.py`: 17 Zeilen, nämlich 12 Erzähler, 1 Mann im Anzug, 1 Oma, 1 Zentrale und 2 Techniker.
-  - Schilder: 432 STUNDEN, RUMMS, −500 PUNKTE, 2:00:00, +50 HP, ★★★★★.
-  - Gelbe Wörter, Refrain viermal.
-  - „Endlich mal wieder Escape Room“ statt „Endlich mal ein Escape Room“, weil die Stimme sonst „eine Escape Room“
-    sagte.
-- `stimmen.py`: Stimmen geklont aus vorhandenen Referenzen:
-
-  | Figur | Referenz |
-  |---|---|
-  | Mann im Anzug | Kramer |
-  | Oma | Oma |
-  | Zentrale | Radio |
-  | Techniker | Müllmann aus Folge 2 |
-
-  Für die Pointe ist der trockenere, tiefere Take fest gewählt. `asr.py`: Zahlen 18, 2019 und 50.
-- `tex_s2f4.py` (neu):
-  - Prüfplakette 2019, Wartungs-Aushang mit „HEUTE!!!“, Tableau mit Tasten 0–9 und Notrufglocke
-  - Schilder 630 kg und NOTAUSSTIEG
-  - Handybilder „KEIN NETZ“ und Bewertung mit fünf Sternen
-  - Noppenboden, Stahl, Etagenschild
-- `set_aufzug.py` (neu):
-  - Kabine: Stahlwände, Spiegel, Handlauf, Lichtfeld, Luke, Tableau
-  - Flur: Fliesen, Wohnungstür, Treppe mit Geländer, Ruftaste, Aushang
-  - Bewegliche Teile: Türflügel, Luke, Notruftaste, leuchtende Tastenringe, drei Finger für Nahaufnahmen von
-    Tastendrücken, Rollkoffer
-- `figur.py`, `cast.py`, `build_base.py`:
-  - Anzug (Hemd, Krawatte, Revers, Einstecktuch)
-  - Mann im Anzug mit Brille, Techniker in blauer Jacke mit Mütze
-  - Set `aufzug`
-- `render_shot.py`: Plätzchendose mit Deckel, Keks und Werkzeugkiste als Requisiten, Farbstimmung `aufzug`.
-- `shots.py`: 35 Einstellungen. Die Tastendrücke (2-0-1-9, Notruf, Tippen auf den Aushang) macht ein Finger-Requisit
-  statt des Arms, damit sie genau sitzen.
-- `timeline.py`: Pausen nach „neunzehn.“, „ein.“, „Notrufknopf.“, „Netz.“, „Leben.“, „Luke.“, „auf.“, „Junge…“,
-  „nochmal.“ und „Und ihr?“.
+- `story.py`: 19 Abschnitte, nämlich 12 Erzähler, 4 Oma, 2 Mama und 1 Papa.
+  - Dazu die Bingo-Karte: `FELDER` (neun Felder), `VERDECKT` (Mitte „???“), `STEMPEL` (nach welchem Abschnitt oder
+    Wort ein Feld gestempelt wird) und `BINGO_WORT`.
+  - „Nimm dir noch was!“ statt „Iss noch was!“, weil die Stimme in allen Takes „Ist noch was“ sagte.
+- `stimmen.py`: Oma, Mama (ihre Stimme aus „Heiligabend“) und Papa aus vorhandenen Referenzen geklont. Für „Nimm
+  dir noch was!“ ist ein Take fest gewählt.
+- `timeline.py`: Pausen je Zeile und nach einzelnen Wörtern. Nach jedem Stempel bleiben 0,6 s, damit Schlag und
+  Namensschild Platz haben. Die Zeitleiste enthält jetzt auch die Ereignisse `stempel` und `bingo`, die `sound.py`
+  und `assemble.py` lesen.
+- `set_eltern.py`, `build_base.py`: Set `heiligabend`, das Wohnzimmer bei Oma:
+  - Festtafel mit Adventskranz, Salatschüssel und Würstchen
+  - Weihnachtsbaum mit Geschenken, Sofa, Couchtisch mit Brettspiel, Steckdose mit Stecker
+  - Dackel mit wedelndem Schwanz
+  - Figuren: Oma, Opa, Onkel Bernd und Gabi (sitzend), Mama und Papa (stehend)
+- `render_shot.py`: neue Requisiten:
+  - Lichterketten-Knäuel und um den Bauch gewickelte Kette, beide blinkend
+  - Holzlöffel mit Salat, Ketchup-Flasche ohne Etikett, Geschenk
+  - Socken über den Händen, Controller ohne Marke
+  - Salat im Gesicht
+- `anim.py`: Armhaltung `zeigen_seite` (schräg nach vorn-außen, zum Folgen-Knopf).
+- `shots.py`: 34 Einstellungen. Weite Einstellungen haben eine eigene erhöhte Kamera am Ende der Tafel. Mama und
+  Papa stehen dann hinter dem Tisch, damit niemand verdeckt ist.
 - `sound.py`:
-  - Fahrender Aufzug, RUMMS mit ausgehendem Motor, flackerndes Licht (gleiches Muster wie im Bild)
-  - Tastentöne genau auf den Fingerdrücken, Grillen bei „Nichts passiert“
-  - Notrufglocke, Fehler-Summer, Lautsprecher-Knacken um die Zentrale
-  - „Kein Netz“-Ton, Horror-Brummen, Power-up
-  - Keksbisse, knarzender Koffer, rappelnde Luke, Kasse
-  - Aufzug-Ding und Türen, Plattenkratzer vor „Junge…“, Tippen auf den Aushang
-  - Sterne-Plings, Schritte auf der Treppe, FOLGEN-Pling
+  - stilles Wohnzimmer, am Tisch ab und zu leises Besteckklirren
+  - Uhr bei „576 STUNDEN“, Wusch, wenn die Karte groß wird und zurückfliegt, neun kleine Töne bei „Neun Felder“
+  - je Stempel ein Schlag aufs Papier und ein Ton, von Feld zu Feld höher
+  - Controller-Tasten, Salat-Plumpsen, Teller klirren, Power-up bei „+100 HP“
+  - Kabelrascheln, Klick beim Einstecken, Summen und Glitzern, wenn Papa leuchtet
+  - Opa schnarcht, Geschenkpapier, „Womp“ nach „Socken“
+  - das Brettspiel kracht mit allen Figuren auf den Boden, Engelschor bei „der dich versteht“
+  - Ta-da beim Ketchup, Grillen bei „Stille“, Platschen und Blubbern im Salat
+  - Schellen, Glitzern und drei Glöckchen bei „Bingo!“, FOLGEN-Pling, zum Schluss nochmal „Womp“
 
-  Glocke, „Kein Netz“, Kasse, Kratzer und Pling sitzen in den echten Sprechpausen der Stimmspur.
+  Womp, Grillen und Pling sitzen in den echten Sprechpausen der Stimmspur.
 - `assemble.py`:
-  - Kabine in kühlem Neonlicht, Flur wärmer
-  - Sprecherfarben: Mann im Anzug orange, Oma rosa, Zentrale grün, Techniker hellblau
-  - Neue Schilder: rote Pille „−500 PUNKTE“, „+50 HP“ mit Herz, fünf Sterne nacheinander
-  - Flackern beim RUMMS und bei „Horrorspiel“
-  - FOLGEN-Pille in der Pause nach „Und ihr?“
+  - warmes Wohnzimmerlicht, Kerzen und Lichterketten leuchten
+  - Sprecherfarben: Oma rosa, Mama grün, Papa hellblau
+  - Untertitel unten in der sicheren Zone
+  - die Bingo-Karte mit Stempeln, Namensschildern und BINGO-Schriftzug
+  - FOLGEN-Pille in der Pause vor „Und folg ihm“
