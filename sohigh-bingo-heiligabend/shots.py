@@ -441,7 +441,8 @@ def s08b(c):
     c.schieb("stecker", [(c.t0 - 1.0, STECKER_RAUS), (t_in - 0.3, STECKER_RAUS), (t_in, STECKER_DRIN)], ease="in")
     flach(c)
     d = V(STECKER_DRIN)
-    c.pov.at(c.t0, d + V((0.3, -0.42, 0.08)), d + V((0.0, -0.06, 0.0)), 0.01, lens=30)
+    z = d + V((-0.03, 0.0, -0.025))                    # Steckdose knapp rechts der Mitte: frei von Karte und TikTok-Knöpfen
+    c.pov.at(c.t0, d + V((0.3, -0.42, 0.08)), z, 0.01, lens=30)
     c.pov.at(c.t0 + 0.05, d + V((0.26, -0.36, 0.07)), None, max(0.8, c.t1 - c.t0), lens=30)
 
 
@@ -536,25 +537,28 @@ def s10b(c):
 
 
 # ================================================================== Feld 6: Spiele-Streit
-def brett_flug(c, t_w):
-    """Bernd wirft das Brett um: Brett kippt hoch und fliegt Richtung Gabi, Figuren und Würfel fliegen auseinander."""
-    c.schieb("brett", [(c.t0 - 3.0, tuple(BRETT)), (t_w, tuple(BRETT)), (t_w + 0.25, tuple(BRETT + V((0.0, -0.35, 0.45)))),
-                       (t_w + 0.6, tuple(BRETT + V((0.1, -0.95, -0.4))))], ease="linear")
-    c.dreh("brett", 0, [(c.t0 - 3.0, 0.0), (t_w, 0.0), (t_w + 0.6, -160.0)], ease="linear")
+def brett_flug(c, t_w, dauer=0.6):
+    """Bernd wirft das Brett um: Brett kippt hoch und fliegt Richtung Gabi, Figuren und Würfel fliegen auseinander.
+    dauer: bis das Brett aufschlägt (in 11a nach „um.“, damit der Krach nicht auf dem Wort liegt)."""
+    q = dauer / 0.6
+    c.schieb("brett", [(c.t0 - 3.0, tuple(BRETT)), (t_w, tuple(BRETT)),
+                       (t_w + 0.25 * q, tuple(BRETT + V((0.0, -0.35, 0.45)))),
+                       (t_w + 0.6 * q, tuple(BRETT + V((0.1, -0.95, -0.4))))], ease="linear")
+    c.dreh("brett", 0, [(c.t0 - 3.0, 0.0), (t_w, 0.0), (t_w + 0.6 * q, -160.0)], ease="linear")
     for k, (px, py, _col) in enumerate(EL.SPIELFIGUREN):
         p0 = V((BRETT.x + px, BRETT.y + py, BRETT.z + 0.011))
         a = 0.6 + k * 0.78
         weit = V((math.cos(a) * 0.5, math.sin(a) * 0.4 - 0.35, 0.0))
         c.schieb(f"spielfigur_{k}", [(c.t0 - 3.0, tuple(p0)), (t_w, tuple(p0)),
-                                      (t_w + 0.3, tuple(p0 + weit * 0.5 + V((0, 0, 0.55 + 0.05 * (k % 3))))),
-                                      (t_w + 0.65, tuple(p0 + weit + V((0, 0, -0.42))))], ease="linear")
-        c.dreh(f"spielfigur_{k}", 0, [(c.t0 - 3.0, 0.0), (t_w, 0.0), (t_w + 0.65, 200.0 + 40 * k)], ease="linear")
+                                      (t_w + 0.3 * q, tuple(p0 + weit * 0.5 + V((0, 0, 0.55 + 0.05 * (k % 3))))),
+                                      (t_w + 0.65 * q, tuple(p0 + weit + V((0, 0, -0.42))))], ease="linear")
+        c.dreh(f"spielfigur_{k}", 0, [(c.t0 - 3.0, 0.0), (t_w, 0.0), (t_w + 0.65 * q, 200.0 + 40 * k)], ease="linear")
     for k, (px, py) in enumerate(EL.WUERFEL):
         p0 = V((BRETT.x + px, BRETT.y + py, BRETT.z + 0.008))
         c.schieb(f"wuerfel_{k}", [(c.t0 - 3.0, tuple(p0)), (t_w, tuple(p0)),
-                                   (t_w + 0.3, tuple(p0 + V((0.25, -0.2, 0.5)))),
-                                   (t_w + 0.6, tuple(p0 + V((0.45, -0.5, -0.41))))], ease="linear")
-        c.dreh(f"wuerfel_{k}", 1, [(c.t0 - 3.0, 0.0), (t_w, 0.0), (t_w + 0.6, 380.0)], ease="linear")
+                                   (t_w + 0.3 * q, tuple(p0 + V((0.25, -0.2, 0.5)))),
+                                   (t_w + 0.6 * q, tuple(p0 + V((0.45, -0.5, -0.41))))], ease="linear")
+        c.dreh(f"wuerfel_{k}", 1, [(c.t0 - 3.0, 0.0), (t_w, 0.0), (t_w + 0.6 * q, 380.0)], ease="linear")
 
 
 @shot("11a_bernd", "heiligabend", lambda T: T.S("p08"))
@@ -574,7 +578,7 @@ def s11a(c):
     gb.eyes(t_w + 0.05, "riesig", 0.1)
     gb.mund(t_w + 0.05, "schock", 0.1)
     gb.arm(t_w + 0.1, "beide", "abwehr", 0.15)
-    brett_flug(c, t_w)
+    brett_flug(c, t_w, c.WE("p08", 8) + 0.04 - t_w)      # schlägt nach „um.“ auf (sound.py)
     c.pov.shake = 0.35
     c.pov.stoss(t_w + 0.1, 0.02, 0.5)
     m = BRETT + V((0.0, 0.1, 0.35))
@@ -856,8 +860,8 @@ def s18a(c):
     o.arm(c.t0, "beide", "bauch", 0.01)
     o.brow(c.t0, "sorge", 0.01)
     c.pov.shake = 0.3
-    k = kopf("Oma", OMA_CTA, 0.0)
-    c.pov.at(c.t0, k + V((0.12, -1.25, -0.15)), k + V((0.0, 0, -0.16)), 0.01, lens=26)
+    k = kopf("Oma", OMA_CTA, 0.0)            # Gesicht oben im Bild: die FOLGEN-Pille (y 880) liegt dann auf der Brust
+    c.pov.at(c.t0, k + V((0.12, -1.25, -0.15)), k + V((0.0, 0, -0.36)), 0.01, lens=26)
     c.pov.at(c.t0 + 0.05, k + V((0.1, -1.1, -0.14)), None, max(0.8, c.t1 - c.t0), lens=26)
 
 
@@ -878,6 +882,8 @@ def s18b(c):
     c.skal("handsocke5_Oma_r", [(c.t0 - 1.0, 0.0), (t_s - 0.3, 0.0), (t_s - 0.12, 1.0)])   # zieht sie hervor
     c.wackel("handsocke5_Oma_r", 0, t_s - 0.05, c.t1 + 0.2, 9.0, 7.0)                     # schüttelt sie
     c.pov.shake = 0.3
-    k = kopf("Oma", OMA_CTA, 0.0)
-    c.pov.at(c.t0, k + V((0.06, -1.02, -0.13)), k + V((0.0, 0, -0.16)), 0.01, lens=26)
-    c.pov.at(c.t0 + 0.05, k + V((0.05, -0.9, -0.12)), None, max(0.8, c.t1 - c.t0), lens=26)
+    k = kopf("Oma", OMA_CTA, 0.0)            # wie 18a: Gesicht oben, Pille und Zeigearm auf Brusthöhe
+    c.pov.at(c.t0, k + V((0.04, -1.15, -0.2)), k + V((0.0, 0, -0.38)), 0.01, lens=26)
+    c.pov.at(c.t0 + 0.05, k + V((0.035, -1.08, -0.2)), None, max(0.5, t_s - 0.55 - c.t0), lens=26)
+    # bei „Socken“ zieht die Kamera zurück: die hochgehaltene Socke bleibt unter dem oberen Rand (y ≥ 288)
+    c.pov.at(t_s - 0.5, k + V((0.04, -1.4, -0.17)), k + V((0.0, 0, -0.36)), 0.45, lens=26)

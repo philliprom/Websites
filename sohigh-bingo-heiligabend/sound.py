@@ -1808,11 +1808,12 @@ print(f"Womp: Pause {w0:.2f}–{w1:.2f}")
 put(fx, ducken(norm(womp(), -22), w0 + 0.01, 0.3), w0 + 0.01, 1.0, 0.0)
 a, b = shot("10b_zocken")
 put(fx, norm(tasten(b - a - 0.3, 8.0), -35), a + 0.15, 1.0, 0.1)
-# p08: Onkel Bernd wirft das Brettspiel um (wie shots.py brett_flug: landet nach 0,6 s), Engelschor
+# p08: Onkel Bernd wirft das Brettspiel um, Engelschor
 t_w = W("p08", 6)
 put(fx, norm(wusch(0.4), -30), t_w - 0.05, 1.0, 0.0)
-put(fx, norm(rumms(), -15), t_w + 0.58, 1.0, -0.1)
-put(fx, norm(klappern(0.7), -24), t_w + 0.6, 1.0, 0.2)
+t_land = WE("p08", 8) + 0.04          # wie shots.py s11a: das Brett schlägt nach „um.“ auf
+put(fx, norm(rumms(), -15), t_land - 0.02, 1.0, -0.1)
+put(fx, norm(klappern(0.7), -24), t_land, 1.0, 0.2)
 a, b = shot("11b_versteht")
 put(fx, norm(chor(min(2.0, b - a)), -31), a + 0.05, 1.0, 0.0)
 # p09: Ketchup hoch (Ta-da), „Stille.“: Grillen in der Pause davor bis zum Refrain

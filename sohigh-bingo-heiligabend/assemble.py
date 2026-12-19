@@ -715,7 +715,9 @@ def namens_pille(text):
     return img
 
 
-PILLEN = [dict(t0=e["t"] + 0.06, t1=min(e["t"] + 1.75, BINGO_T - 0.05), img=namens_pille(e["text"])) for e in STEMPEL_EV]
+# Das aufgedeckte Mittelfeld („DU PENNST“) steht unter der Karte: in 16c sitzt Opas Gesicht rechts oben neben der Karte.
+PILLEN = [dict(t0=e["t"] + 0.06, t1=min(e["t"] + 1.75, BINGO_T - 0.05), img=namens_pille(e["text"]),
+               unten=e["feld"] in ST.VERDECKT) for e in STEMPEL_EV]
 BINGO_BILD = text_bild("BINGO!", 190, GELB, stroke=15, maxb=760)
 
 
@@ -737,7 +739,7 @@ def bingo_karte(img, t):
     x = int(cx - ov.width / 2)
     y = int(top + hoehe / 2 - ov.height / 2)
     img.alpha_composite(ov, (x, y))
-    # Namensschild rechts neben der kleinen Karte
+    # Namensschild rechts neben der kleinen Karte (das Mittelfeld darunter)
     for p_ in PILLEN:
         if p_["t0"] <= t < p_["t1"]:
             u = t - p_["t0"]
@@ -746,8 +748,12 @@ def bingo_karte(img, t):
             if a < 0.999:
                 pv = pv.copy()
                 pv.putalpha(pv.getchannel("A").point(lambda v: int(v * a)))
-            px = int(MINI_X + MINI_B + 8 - 50 * (1 - ease(u / 0.18)))
-            py = int(MINI_Y + KH * MINI_B / KW / 2 - pv.height / 2)
+            if p_["unten"]:
+                px = int(MINI_X - 50 * (1 - ease(u / 0.18)))
+                py = int(MINI_Y + KH * MINI_B / KW + 22)      # unter der kleinen Karte
+            else:
+                px = int(MINI_X + MINI_B + 8 - 50 * (1 - ease(u / 0.18)))
+                py = int(MINI_Y + 52 - pv.height / 2)         # an der Oberkante der Karte: über den Köpfen
             img.alpha_composite(pv, (px, py))
     # BINGO!-Schriftzug über der großen Karte, mit Funken
     u = t - BINGO_T - 0.06
