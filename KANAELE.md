@@ -91,3 +91,34 @@ Kommentar), Geschichte eigen. Bilder mit Blender (Cycles CPU in der Cloud), Erz�
 (tief, langsam; seit 25.11.), eigenes Sounddesign. Teil 1 fertig: `nachtschicht-teil1/` (README mit Ablauf).
 Eigener neuer Kanal: Name, Bio und Profilbild in `nachtschicht-kanal/`. Posten abends 20–23 Uhr, „KI-generierte
 Inhalte“ an. Wunsch für Teil 2: mehr Gefühl in der Stimme (an spannenden Stellen natürlich höher).
+
+## SO HIGH auf @gruselwahl.de: öffentliche Zahlen (19.12.2026)
+
+Das Konto @gruselwahl.de heißt auf TikTok inzwischen „Crazy.Shit“ (980 Follower, 39.300 Likes, 40 Videos). Dort laufen
+die SO-HIGH-Folgen. Abruf ohne Login: `python3 -I engine/tiktok.py profil gruselwahl.de`. Das zeigt nur die letzten
+10 Videos. Zuordnung über Datum und Länge; bei „Die Schlange“ meldet TikTok 70 s statt 62 s, dort also nicht ganz sicher.
+
+| Gepostet | Folge | Aufrufe | Likes | Komm. | Shares |
+|---|---|---|---|---|---|
+| 09.12. | S1F4 Heiligabend | 152.600 | 11,4 % | 68 | 2.112 |
+| 10.12. | S1F5 Der Baum | 28.300 | 12,4 % | 13 | 439 |
+| 11.12. | S1F6 Weihnachtsmarkt | 3.487 | 11,8 % | 3 | 60 |
+| 12.12. | S1F7 Die Schlange | 4.141 | 9,4 % | 1 | 53 |
+| 13.12. (3. Advent) | S1F8 Der dritte Advent | 14.900 | 11,1 % | 11 | 170 |
+| 14.12. | Krimi „Wer war's?“ | 2.089 | 4,3 % | 2 | 2 |
+| 15.12. | S2F1 Der Tierarzt | 6.081 | 8,8 % | 9 | 61 |
+| 16.12. | S2F2 Der Follower | 6.116 | 8,5 % | 4 | 24 |
+| 17.12. | S2F3 Das Casting | 2.363 | 9,9 % | 2 | 22 |
+| 19.12. | S2F4 Der Aufzug | 191 (nach ca. 15 min) | | 0 | 2 |
+
+Gelernt:
+- **Das Thema entscheidet über die Reichweite, nicht das Format.** Die drei besten sind Weihnachten mit Familie. Der dritte
+  Advent kam genau am 3. Advent und lief nach zwei schwachen Folgen viermal so gut. Alltagsthemen (Staffel 2) blieben bei
+  2.000–6.000, obwohl die Like-Rate (9–12 %) überall gut ist.
+- **Weihnachtsvideos wachsen bis Weihnachten weiter.** Heiligabend hatte nach einem Tag 53.000, zehn Tage später 152.600.
+  Nach dem 26.12. ist dieses Fenster zu.
+- **Fast niemand kommentiert** (68 Kommentare auf 152.600 Aufrufe). Jedes Video braucht einen Grund zum Kommentieren
+  (zählen, wählen, sich wiedererkennen).
+- Der Krimi bleibt eine Sackgasse (4,3 % Likes, 2 Shares).
+- Vergleich anderer Kanäle: „Typen von …“-Sketche laufen schwach (Rocket Beans „Arten von Kollegen auf der
+  Weihnachtsfeier“: 6.100 Aufrufe bei 69.600 Followern), Weihnachts-Bingo funktioniert (UK-Creatorin: 608.000).
