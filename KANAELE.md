@@ -148,3 +148,51 @@ Gelernt:
 
 Quellen: Revid „TikTok 2026 Year in Review“, The Decoder, DesignRush und Basic Thinking zu „Fruit Love Island“,
 Social Media Today zu den TikTok-Weihnachtstrends 2026.
+
+## Trend-Recherche mit TikToks eigenen Zahlen (20.12.2026)
+
+Quellen: TikTok Creative Center (öffentlich, ohne Login, je Filter nur die Top 3), Region Deutschland, 16 Branchen ×
+7/30/90 Tage, also 125 Hashtags mit Videos, Aufrufen und Verlauf. Dazu die USA zum Vergleich, die Gesamtzahlen von 31
+Hashtags, öffentliche Profile von 22 Creatorn und 8 virale Clips, angesehen und abgehört. Werkzeuge: `engine/trends/`.
+
+**Größte Welle in der Unterhaltung: „In this town …“** (3D-animierte Roblox-Geschichten mit Erzähler).
+- In Deutschland 208 Mio. Aufrufe und 32.000 Videos in 90 Tagen. Gestartet Ende Oktober, seit Mitte November auf dem
+  Höhepunkt (Kurve 95–100 bis 18.12.). Weltweit 6,3 Mrd. Aufrufe; die deutsche Form #indieserstadt hat 162 Mio.
+- Die großen Creator kommen aus Deutschland und posten auf Englisch:
+  - @synelite1: 27,1 Mio. Aufrufe, 771.000 Shares, 63 s
+  - @husslarp: 11,3 Mio. Aufrufe, 511.000 Shares, 75 s
+  - @urbanblueprint76 (Fortnite-Version): 9,3 Mio. Aufrufe, 61 s
+- Alle Videos sind 60–110 s lang, also im Bereich der Creator Rewards.
+- Aufbau:
+  - eine absurde Stadtregel („In this town, if you …“ oder „everybody … except me“)
+  - eine Kette von Beispielen: Oma, Postbote, Bürgermeister mitten in der Rede, 40 Omas vom Bingo-Club, ein Baby
+  - „ich“ bin die Ausnahme, dann Duell, Wendung
+  - Schluss: „Who won? Comment“
+- Ein Ableger macht Kommentare zum Inhalt: Wer kommentiert, kommt mit Bild auf die Wand. Das bringt bis zu 46.000
+  Kommentare auf 486.000 Aufrufe. Für uns ginge das nur mit Namen, ohne fremde Profilbilder.
+- Nachahmer schwanken stark: 2.000 bis 850.000 Aufrufe beim selben Format, ein Kanal hatte einen Treffer mit 2,2 Mio.
+  und sonst 2.000–3.000. Die Unter-Memes (Huss, Pirate Token) fallen schon wieder (Kurve auf 0 bis 32).
+
+**Weitere steigende Trends in Deutschland (Stand 18.12.):**
+
+| Trend | Zahl | Verlauf |
+|---|---|---|
+| #2026recap (Jahresrückblick) | 11,8 Mio. in 7 Tagen | Sprung am 18.12. |
+| #spotifywrapped | 214 Mio. in 30 Tagen | fällt, aber jeder kennt das Format |
+| #avengersdoomsday | 210 Mio. in 30 Tagen | Kinostart |
+| #lastminutegeschenk | 3,4 Mio. in 7 Tagen | steigt bis Heiligabend |
+| #weihnachtsfeier | 36,5 Mio. in 90 Tagen | – |
+| #pdc (Darts-WM) | 45 Mio. in 90 Tagen | steigt |
+| #vlogmas | 44 Mio. in 30 Tagen | – |
+| #erkältung, #rauchstopp | – | steigen, die Vorsätze kommen |
+
+Gesamtzahlen für die Zeit nach Weihnachten: #silvester 6,9 Mrd., #vorsätze 247 Mio., #neujahrsvorsätze 187 Mio.,
+#wichteln 400 Mio., #dinnerforone 172 Mio.
+
+Gelernt:
+- Manche „Top-Creator“ bei Geschenk- und Rückblick-Hashtags sind bezahlte Werbung: Bei fast 1 Mio. Aufrufen haben sie
+  unter 0,2 % Likes. Solche Zahlen sind kein Maßstab.
+- Deutsche 3D-Kanäle mit 64-s-Videos liegen meist bei 1.000–50.000 Aufrufen. @angenommen_de hat 51.000 Follower,
+  also eine ähnliche Liga wie wir.
+- Ohne Login sperrt TikTok die Suche, die Videolisten der Hashtags und „Erkunden“ (Anmeldung oder Bot-Prüfung).
+  Das Creative Center zeigt nur die Top 3 je Filter.
