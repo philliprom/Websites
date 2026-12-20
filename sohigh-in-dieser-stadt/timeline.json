@@ -1,0 +1,1271 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 3.476,
+   "dur": 3.356,
+   "sub": "In dieser Stadt darf niemand schlafen, solange noch einer online ist.",
+   "gelb": [
+    "dieser",
+    "Stadt",
+    "niemand",
+    "schlafen",
+    "online"
+   ],
+   "schilder": [
+    [
+     4,
+     "3:12 UHR",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "In"
+    ],
+    [
+     0.24,
+     0.48,
+     "dieser"
+    ],
+    [
+     0.48,
+     0.7,
+     "Stadt"
+    ],
+    [
+     0.7,
+     0.96,
+     "darf"
+    ],
+    [
+     0.96,
+     1.24,
+     "niemand"
+    ],
+    [
+     1.24,
+     1.84,
+     "schlafen,"
+    ],
+    [
+     2.02,
+     2.3,
+     "solange"
+    ],
+    [
+     2.3,
+     2.46,
+     "noch"
+    ],
+    [
+     2.46,
+     2.68,
+     "einer"
+    ],
+    [
+     2.68,
+     3.04,
+     "online"
+    ],
+    [
+     3.04,
+     3.32,
+     "ist."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 3.596,
+   "end": 6.108,
+   "dur": 2.512,
+   "sub": "Und du bist immer online. Du bist so fucking high.",
+   "gelb": [
+    "immer",
+    "online",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 5,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Und"
+    ],
+    [
+     0.18,
+     0.24,
+     "du"
+    ],
+    [
+     0.24,
+     0.46,
+     "bist"
+    ],
+    [
+     0.46,
+     0.74,
+     "immer"
+    ],
+    [
+     0.74,
+     1.18,
+     "online."
+    ],
+    [
+     1.34,
+     1.4,
+     "Du"
+    ],
+    [
+     1.4,
+     1.56,
+     "bist"
+    ],
+    [
+     1.56,
+     1.86,
+     "so"
+    ],
+    [
+     1.86,
+     2.18,
+     "fucking"
+    ],
+    [
+     2.18,
+     2.48,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 6.408,
+   "end": 8.099,
+   "dur": 1.691,
+   "sub": "Der Kioskmann schnarcht im Stehen.",
+   "gelb": [
+    "Kioskmann",
+    "schnarcht",
+    "Stehen"
+   ],
+   "schilder": [
+    [
+     2,
+     "ZZZ",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Der"
+    ],
+    [
+     0.24,
+     0.82,
+     "Kioskmann"
+    ],
+    [
+     0.82,
+     1.3,
+     "schnarcht"
+    ],
+    [
+     1.3,
+     1.48,
+     "im"
+    ],
+    [
+     1.48,
+     1.66,
+     "Stehen."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 8.219,
+   "end": 11.711,
+   "dur": 3.492,
+   "sub": "Der Kontrolleur kontrolliert sein eigenes Ticket. Dreimal.",
+   "gelb": [
+    "Kontrolleur",
+    "eigenes",
+    "Ticket",
+    "Dreimal"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Der"
+    ],
+    [
+     0.22,
+     0.76,
+     "Kontrolleur"
+    ],
+    [
+     0.76,
+     1.34,
+     "kontrolliert"
+    ],
+    [
+     1.34,
+     1.5,
+     "sein"
+    ],
+    [
+     1.5,
+     1.94,
+     "eigenes"
+    ],
+    [
+     1.94,
+     2.32,
+     "Ticket."
+    ],
+    [
+     2.75,
+     3.492,
+     "Dreimal."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 11.831,
+   "end": 13.634,
+   "dur": 1.804,
+   "sub": "Der Tierarzt hört ein Kuscheltier ab.",
+   "gelb": [
+    "Tierarzt",
+    "Kuscheltier"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Der"
+    ],
+    [
+     0.18,
+     0.68,
+     "Tierarzt"
+    ],
+    [
+     0.68,
+     0.86,
+     "hört"
+    ],
+    [
+     0.86,
+     1.12,
+     "ein"
+    ],
+    [
+     1.12,
+     1.56,
+     "Kuscheltier"
+    ],
+    [
+     1.56,
+     1.78,
+     "ab."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 13.754,
+   "end": 16.325,
+   "dur": 2.571,
+   "sub": "Oma strickt um vier Uhr morgens den vierzigsten Schal.",
+   "gelb": [
+    "Oma",
+    "strickt",
+    "vier",
+    "vierzigsten",
+    "Schal"
+   ],
+   "schilder": [
+    [
+     7,
+     "SCHAL NR. 40",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.34,
+     "Oma"
+    ],
+    [
+     0.34,
+     0.6,
+     "strickt"
+    ],
+    [
+     0.6,
+     0.78,
+     "um"
+    ],
+    [
+     0.78,
+     1.0,
+     "vier"
+    ],
+    [
+     1.0,
+     1.18,
+     "Uhr"
+    ],
+    [
+     1.18,
+     1.52,
+     "morgens"
+    ],
+    [
+     1.52,
+     1.72,
+     "den"
+    ],
+    [
+     1.72,
+     2.26,
+     "vierzigsten"
+    ],
+    [
+     2.26,
+     2.54,
+     "Schal."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 16.445,
+   "end": 18.211,
+   "dur": 1.766,
+   "sub": "Sogar der Dackel hat Augenringe.",
+   "gelb": [
+    "Dackel",
+    "Augenringe"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Sogar"
+    ],
+    [
+     0.42,
+     0.7,
+     "der"
+    ],
+    [
+     0.7,
+     0.9,
+     "Dackel"
+    ],
+    [
+     0.9,
+     1.12,
+     "hat"
+    ],
+    [
+     1.12,
+     1.66,
+     "Augenringe."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 18.361,
+   "end": 20.85,
+   "dur": 2.488,
+   "sub": "Und der Bürgermeister hält seine Rede im Bademantel.",
+   "gelb": [
+    "Bürgermeister",
+    "Rede",
+    "Bademantel"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Und"
+    ],
+    [
+     0.22,
+     0.4,
+     "der"
+    ],
+    [
+     0.4,
+     0.96,
+     "Bürgermeister"
+    ],
+    [
+     0.96,
+     1.2,
+     "hält"
+    ],
+    [
+     1.2,
+     1.42,
+     "seine"
+    ],
+    [
+     1.42,
+     1.64,
+     "Rede"
+    ],
+    [
+     1.64,
+     1.84,
+     "im"
+    ],
+    [
+     1.84,
+     2.42,
+     "Bademantel."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 21.15,
+   "end": 23.431,
+   "dur": 2.282,
+   "sub": "Die ganze Stadt beschließt: Du musst offline.",
+   "gelb": [
+    "ganze",
+    "Stadt",
+    "offline"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Die"
+    ],
+    [
+     0.2,
+     0.54,
+     "ganze"
+    ],
+    [
+     0.54,
+     0.8,
+     "Stadt"
+    ],
+    [
+     0.8,
+     1.34,
+     "beschließt:"
+    ],
+    [
+     1.44,
+     1.54,
+     "Du"
+    ],
+    [
+     1.54,
+     1.76,
+     "musst"
+    ],
+    [
+     1.76,
+     2.2,
+     "offline."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 23.581,
+   "end": 26.35,
+   "dur": 2.769,
+   "sub": "Oma zieht den Stecker. Du hast eine Powerbank.",
+   "gelb": [
+    "Stecker",
+    "Powerbank"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.38,
+     "Oma"
+    ],
+    [
+     0.38,
+     0.6,
+     "zieht"
+    ],
+    [
+     0.6,
+     0.78,
+     "den"
+    ],
+    [
+     0.78,
+     1.06,
+     "Stecker."
+    ],
+    [
+     1.78,
+     1.84,
+     "Du"
+    ],
+    [
+     1.84,
+     1.98,
+     "hast"
+    ],
+    [
+     1.98,
+     2.16,
+     "eine"
+    ],
+    [
+     2.16,
+     2.68,
+     "Powerbank."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 26.5,
+   "end": 31.972,
+   "dur": 5.472,
+   "sub": "Der Bürgermeister schaltet das Internet ab. Du machst einen Hotspot. Du bist so fucking high.",
+   "gelb": [
+    "Internet",
+    "ab",
+    "Hotspot",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     4,
+     "INTERNET: AUS",
+     "rot"
+    ]
+   ],
+   "refrain": 10,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Der"
+    ],
+    [
+     0.24,
+     0.92,
+     "Bürgermeister"
+    ],
+    [
+     0.92,
+     1.26,
+     "schaltet"
+    ],
+    [
+     1.26,
+     1.52,
+     "das"
+    ],
+    [
+     1.52,
+     1.92,
+     "Internet"
+    ],
+    [
+     1.92,
+     2.16,
+     "ab."
+    ],
+    [
+     2.74,
+     2.8,
+     "Du"
+    ],
+    [
+     2.8,
+     3.0,
+     "machst"
+    ],
+    [
+     3.0,
+     3.22,
+     "einen"
+    ],
+    [
+     3.22,
+     3.76,
+     "Hotspot."
+    ],
+    [
+     4.1,
+     4.22,
+     "Du"
+    ],
+    [
+     4.22,
+     4.42,
+     "bist"
+    ],
+    [
+     4.42,
+     4.74,
+     "so"
+    ],
+    [
+     4.74,
+     5.08,
+     "fucking"
+    ],
+    [
+     5.08,
+     5.38,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 32.222,
+   "end": 37.091,
+   "dur": 4.869,
+   "sub": "Die Nachbarn singen unter deinem Fenster ein Schlaflied. Du drehst lauter.",
+   "gelb": [
+    "Nachbarn",
+    "Schlaflied",
+    "lauter"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Die"
+    ],
+    [
+     0.18,
+     0.6,
+     "Nachbarn"
+    ],
+    [
+     0.6,
+     0.84,
+     "singen"
+    ],
+    [
+     0.84,
+     1.04,
+     "unter"
+    ],
+    [
+     1.04,
+     1.34,
+     "deinem"
+    ],
+    [
+     1.34,
+     1.66,
+     "Fenster"
+    ],
+    [
+     1.66,
+     1.8,
+     "ein"
+    ],
+    [
+     1.8,
+     2.4,
+     "Schlaflied."
+    ],
+    [
+     3.9,
+     4.04,
+     "Du"
+    ],
+    [
+     4.04,
+     4.46,
+     "drehst"
+    ],
+    [
+     4.46,
+     4.84,
+     "lauter."
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 37.541,
+   "end": 39.803,
+   "dur": 2.262,
+   "sub": "Um fünf Uhr morgens gehst du endlich offline.",
+   "gelb": [
+    "fünf",
+    "offline"
+   ],
+   "schilder": [
+    [
+     1,
+     "5:00 UHR",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Um"
+    ],
+    [
+     0.22,
+     0.56,
+     "fünf"
+    ],
+    [
+     0.56,
+     0.74,
+     "Uhr"
+    ],
+    [
+     0.74,
+     1.0,
+     "morgens"
+    ],
+    [
+     1.0,
+     1.28,
+     "gehst"
+    ],
+    [
+     1.28,
+     1.38,
+     "du"
+    ],
+    [
+     1.38,
+     1.74,
+     "endlich"
+    ],
+    [
+     1.74,
+     2.12,
+     "offline."
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 39.953,
+   "end": 44.299,
+   "dur": 4.347,
+   "sub": "Und in derselben Sekunde schläft die ganze Stadt ein. Licht für Licht.",
+   "gelb": [
+    "derselben",
+    "Sekunde",
+    "ganze",
+    "Stadt",
+    "Licht"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Und"
+    ],
+    [
+     0.24,
+     0.46,
+     "in"
+    ],
+    [
+     0.46,
+     0.74,
+     "derselben"
+    ],
+    [
+     0.74,
+     1.18,
+     "Sekunde"
+    ],
+    [
+     1.18,
+     1.44,
+     "schläft"
+    ],
+    [
+     1.44,
+     1.66,
+     "die"
+    ],
+    [
+     1.66,
+     1.92,
+     "ganze"
+    ],
+    [
+     1.92,
+     2.18,
+     "Stadt"
+    ],
+    [
+     2.18,
+     3.3,
+     "ein."
+    ],
+    [
+     3.62,
+     3.78,
+     "Licht"
+    ],
+    [
+     3.78,
+     4.0,
+     "für"
+    ],
+    [
+     4.0,
+     4.28,
+     "Licht."
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 44.899,
+   "end": 49.469,
+   "dur": 4.57,
+   "sub": "Der Kioskmann auf der Kasse. Der Kontrolleur im Gang. Oma in der Wolle.",
+   "gelb": [
+    "Kasse",
+    "Gang",
+    "Wolle"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Der"
+    ],
+    [
+     0.28,
+     0.82,
+     "Kioskmann"
+    ],
+    [
+     0.82,
+     1.0,
+     "auf"
+    ],
+    [
+     1.0,
+     1.24,
+     "der"
+    ],
+    [
+     1.24,
+     1.54,
+     "Kasse."
+    ],
+    [
+     2.06,
+     2.3,
+     "Der"
+    ],
+    [
+     2.3,
+     2.74,
+     "Kontrolleur"
+    ],
+    [
+     2.74,
+     2.96,
+     "im"
+    ],
+    [
+     2.96,
+     3.14,
+     "Gang."
+    ],
+    [
+     3.78,
+     3.96,
+     "Oma"
+    ],
+    [
+     3.96,
+     4.12,
+     "in"
+    ],
+    [
+     4.12,
+     4.28,
+     "der"
+    ],
+    [
+     4.28,
+     4.54,
+     "Wolle."
+    ]
+   ]
+  },
+  {
+   "id": "p16",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 49.819,
+   "end": 53.699,
+   "dur": 3.88,
+   "sub": "Nur einer liegt noch wach. Du. Du bist so fucking high.",
+   "gelb": [
+    "einer",
+    "wach",
+    "Du",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 6,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Nur"
+    ],
+    [
+     0.24,
+     0.5,
+     "einer"
+    ],
+    [
+     0.5,
+     0.76,
+     "liegt"
+    ],
+    [
+     0.76,
+     1.0,
+     "noch"
+    ],
+    [
+     1.0,
+     1.32,
+     "wach."
+    ],
+    [
+     1.95,
+     2.13,
+     "Du."
+    ],
+    [
+     2.52,
+     2.64,
+     "Du"
+    ],
+    [
+     2.64,
+     2.88,
+     "bist"
+    ],
+    [
+     2.88,
+     3.22,
+     "so"
+    ],
+    [
+     3.22,
+     3.54,
+     "fucking"
+    ],
+    [
+     3.54,
+     3.8,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "o01",
+   "who": "oma",
+   "kind": "zeile",
+   "start": 54.149,
+   "end": 60.674,
+   "dur": 6.525,
+   "sub": "Und du? Wie lange warst du am längsten wach? Und folg ihm, sonst muss die ganze Stadt wieder wach bleiben.",
+   "gelb": [
+    "längsten",
+    "wach",
+    "folg",
+    "Stadt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Und"
+    ],
+    [
+     0.3,
+     0.72,
+     "du?"
+    ],
+    [
+     1.06,
+     1.22,
+     "Wie"
+    ],
+    [
+     1.22,
+     1.42,
+     "lange"
+    ],
+    [
+     1.42,
+     1.7,
+     "warst"
+    ],
+    [
+     1.7,
+     1.78,
+     "du"
+    ],
+    [
+     1.78,
+     1.92,
+     "am"
+    ],
+    [
+     1.92,
+     2.28,
+     "längsten"
+    ],
+    [
+     2.28,
+     3.19,
+     "wach?"
+    ],
+    [
+     3.37,
+     3.67,
+     "Und"
+    ],
+    [
+     3.67,
+     3.89,
+     "folg"
+    ],
+    [
+     3.89,
+     4.19,
+     "ihm,"
+    ],
+    [
+     4.39,
+     4.59,
+     "sonst"
+    ],
+    [
+     4.59,
+     4.81,
+     "muss"
+    ],
+    [
+     4.81,
+     5.01,
+     "die"
+    ],
+    [
+     5.01,
+     5.27,
+     "ganze"
+    ],
+    [
+     5.27,
+     5.57,
+     "Stadt"
+    ],
+    [
+     5.57,
+     5.91,
+     "wieder"
+    ],
+    [
+     5.91,
+     6.11,
+     "wach"
+    ],
+    [
+     6.11,
+     6.43,
+     "bleiben."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "schild",
+   "t": 1.08,
+   "text": "3:12 UHR",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "refrain",
+   "t": 4.936,
+   "high": 5.776,
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 7.228,
+   "text": "ZZZ",
+   "art": "geraeusch",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 15.474,
+   "text": "SCHAL NR. 40",
+   "art": "klein",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 28.02,
+   "text": "INTERNET: AUS",
+   "art": "rot",
+   "id": "p11"
+  },
+  {
+   "kind": "refrain",
+   "t": 30.6,
+   "high": 31.58,
+   "id": "p11"
+  },
+  {
+   "kind": "schild",
+   "t": 37.761,
+   "text": "5:00 UHR",
+   "art": "uhr",
+   "id": "p13"
+  },
+  {
+   "kind": "refrain",
+   "t": 52.339,
+   "high": 53.359,
+   "id": "p16"
+  }
+ ],
+ "total": 62.274,
+ "sr": 24000,
+ "vorlaeufig": false
+}
