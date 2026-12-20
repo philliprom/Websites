@@ -196,3 +196,42 @@ Gelernt:
   also eine ähnliche Liga wie wir.
 - Ohne Login sperrt TikTok die Suche, die Videolisten der Hashtags und „Erkunden“ (Anmeldung oder Bot-Prüfung).
   Das Creative Center zeigt nur die Top 3 je Filter.
+
+## USA: was dort läuft und auf Deutsch fehlt (20.12.2026)
+
+Gleiche Methode wie für Deutschland: Creative Center US (alle 16 Branchen × 7/30/90 Tage), dazu Profile der
+Top-Creator, Clips mit Kontaktbogen und die Gesamtzahlen der englischen und deutschen Hashtags (weltweit, laut
+TikTok-Hashtagseite).
+
+**„In this …“-Geschichten: das größte Format, auf Deutsch fast leer:**
+
+| Englisch | Aufrufe / Videos | Deutsch | Aufrufe / Videos |
+|---|---|---|---|
+| #inthistown | 6,3 Mrd. / 495.736 | #indieserstadt | 162 Mio. / 7.416 |
+| #inthisworld | 577 Mio. / 36.413 | #indieserwelt | 33 Mio. / 819 |
+| #inthishouse | 139 Mio. / 16.968 | #indiesemhaus | 4.421 / 9 |
+| #inthiscountry | 5,6 Mio. / 344 | #indiesemland | 5,2 Mio. / 31 |
+| #inthisschool | 878.000 / 247 | #indieserschule | 88.700 / 5 |
+
+- Erfinder @larpniverse (1,1 Mio. Follower): 115 Mio. (13.11.) und 66 Mio. (17.11.), im Dezember nur noch
+  100.000–640.000 je Video (88–101 s). Die Welle reift.
+- @neyroblox23: 17–18 Mio. Ende November, im Dezember 37.000–1,5 Mio. (64–91 s).
+- @bellhollow.stories (155.000 Follower, „neue Geschichte jeden Tag“): jetzt 173-s-Videos (36.000–190.000) und
+  8-Minuten-Fassungen „alle 3 Teile“ als Grusel (482 s: 524.000, 476 s: 379.000). Die US-Version wird länger und
+  düsterer.
+- #3rdofdecember (946 Mio. / 71.606): Ableger als Weihnachts-Sound, kurze echte Clips (5–18 s), keine Geschichte.
+
+**Wrapped-Parodien:** #travelwrapped 179 Mio. / 35.562 Videos und steigend; #reisewrapped 0, #gamerwrapped 3,
+#sleepwrapped 7 Videos.
+
+**Groß in den USA, aber nichts für uns:**
+- #musteatinmycity (32 Mrd.), #citytastetest (15 Mrd.), #lunchinmycity (4,5 Mrd.): TikTok-Wettbewerbe mit
+  Gutscheinen bis 1.000 $, nur USA. Deutsch #essenindeinerstadt: 2 Videos, das Format kennt hier keiner.
+- #humordegatos (1,7 Mrd.): zusammengeschnittene fremde Katzenclips mit Shop-Links.
+- #relatablepain, #oralstory, #dentalscam: 5–12-s-Clips, Werbung für Zahnprodukte.
+- #friendsmas (Samsung-Aktion), #discoveryourgift und #theyearinentertainment (TikTok-Kampagnen).
+- #silverpalace (Spiel, 891 Mio.), #gilla (Gorilla Tag, 2,5 Mrd.), #piratetoken (Fortnite), Avengers- und
+  Panem-Memes, #fruitloveisland (2 Mrd., KI-Obst-Show unter fremder Marke): fremde Spiele, Filme, Marken.
+
+Gelernt: Die Top-3-Creator im Creative Center sind oft zufällige Konten, die den Hashtag benutzt haben. Erst das
+Profil zeigt, ob es Geschichte, Werbung oder Reupload ist.
