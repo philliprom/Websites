@@ -26,6 +26,7 @@ CREME = (246, 232, 222)
 ROT = (196, 20, 28)
 RECHTS_MAX = 905             # rechts davon liegen TikToks Knöpfe
 MITTE_MAX = int(2 * (RECHTS_MAX - PW / 2)) - 20   # Breite mittiger Schrift, damit sie rechts nicht unter die Knöpfe ragt
+TIPPEN = 48.0                # Zeichen je Sekunde der Schreibmaschinen-Schrift (vorher 30: zu langsam)
 
 _F = {}
 
@@ -371,28 +372,54 @@ def kurve_basis():
 _PLATTEN = {}
 
 
-def platte(c):
-    key = (c["bild"], c.get("schild"))
+def platte(name, schild=None):
+    key = (name, schild)
     if key not in _PLATTEN:
-        im = SZ.laden(c["bild"]).copy()
-        if c.get("schild"):
+        im = SZ.laden(name).copy()
+        if schild:
             d = ImageDraw.Draw(im)
-            f = passend("anton", 96, c["schild"], 560)
-            d.text((1120, 212), c["schild"], font=f, fill=(28, 4, 4), anchor="mm")
+            f = passend("anton", 96, schild, 560)
+            d.text((1120, 212), schild, font=f, fill=(28, 4, 4), anchor="mm")
         _PLATTEN[key] = im
     return _PLATTEN[key]
 
 
+_KICKS = []
+
+
+def pumpen(t):
+    """Bild pumpt mit der Kick: kurz 2,8 % (Eins) bzw. 1,4 % größer, klingt in ~0,1 s ab; in Beat-Aussetzern ruhig."""
+    if not _KICKS:
+        _KICKS.extend(P.kicks())
+    k = max(0, np.searchsorted([a for a, _ in _KICKS], t + 1e-6) - 1)
+    tk, staerke = _KICKS[k]
+    if tk > t or t - tk > 0.6:
+        return 1.0
+    return 1 + 0.028 * staerke * math.exp(-(t - tk) / 0.10)
+
+
 def kamerafahrt(c, t):
-    z0, z1, fx0, fy0, fx1, fy1 = c.get("kb", (1.0, 1.08, .5, .5, .5, .5))
-    u = (t - c["t0"]) / max(0.1, c["t1"] - c["t0"])
-    e = ease_inout(u) * 0.85 + 0.15 * clip01(u)
+    e_ = P.einstellung(c, t)
+    if e_["art"] == "orig":
+        z0, z1, fx0, fy0, fx1, fy1 = c.get("kb", (1.0, 1.08, .5, .5, .5, .5))
+        u = (t - c["t0"]) / max(0.1, c["t1"] - c["t0"])
+        e = ease_inout(u) * 0.85 + 0.15 * clip01(u)
+        name = c["bild"]
+    else:
+        (z0, fx0, fy0), (z1, fx1, fy1) = e_["von"], e_["nach"]
+        u = clip01((t - e_["t"]) / max(0.1, e_["t_ende"] - e_["t"]))
+        e = 0.35 * u + 0.65 * ease_out(u)           # zügig losfahren, dann ausrollen
+        name = e_.get("bild") or c["bild"]
     z = z0 + (z1 - z0) * e
     fx, fy = fx0 + (fx1 - fx0) * e, fy0 + (fy1 - fy0) * e
+    if e_["t"] > c["t0"] + 1e-6:                    # Schnitt in der Karte: kurzer Ruck (6 % größer, rastet ein)
+        z *= 1 + 0.06 * (1 - ease_out(clip01((t - e_["t"]) / 0.14)))
+    z *= pumpen(t)
     cw, ch = SZ.W / z, SZ.H / z
     cx = min(max(fx * SZ.W, cw / 2), SZ.W - cw / 2)
     cy = min(max(fy * SZ.H, ch / 2), SZ.H - ch / 2)
-    return platte(c).resize((PW, PH), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+    im = platte(name, c.get("schild") if name == c["bild"] else None)
+    return im.resize((PW, PH), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
 
 
 def _wasch_maske(layout):
@@ -466,7 +493,7 @@ def pop(panel, im, x, y, tau, anker="lt"):
     setze(panel, im, x, y, s, a, anker)
 
 
-def wisch(panel, im, x, y, tau, dauer=0.2):
+def wisch(panel, im, x, y, tau, dauer=0.14):
     if tau < 0:
         return
     w = int(im.width * ease_out(tau / dauer))
@@ -506,7 +533,7 @@ def karte(c, t):
             wisch(panel, im, RAND + 2, y, t - c["klein_t"])
             y += im.height + 10
         if "mini" in c:
-            n = int(clip01((t - c["mini_t"]) / (len(c["mini"][0]) / 30.0)) * len(c["mini"][0]))
+            n = int(clip01((t - c["mini_t"]) / (len(c["mini"][0]) / TIPPEN)) * len(c["mini"][0]))
             if t >= c["mini_t"] and n > 0:
                 im, _ = text_bild(c["mini"][0][:n], F("mono", 24), SCHWARZ, abstand=2)
                 panel.alpha_composite(im, (RAND + 4, int(y)))
@@ -533,7 +560,7 @@ def karte(c, t):
             im, _ = text_bild(c["label"][0], passend("anton", 66, c["label"][0], MITTE_MAX), SCHWARZ)
             pop(panel, im, PW / 2, 432, t - c["label_t"], "mm")
         if "mini" in c and t >= c["mini_t"]:
-            n = int(clip01((t - c["mini_t"]) / (len(c["mini"][0]) / 30.0)) * len(c["mini"][0]))
+            n = int(clip01((t - c["mini_t"]) / (len(c["mini"][0]) / TIPPEN)) * len(c["mini"][0]))
             if n:
                 im, _ = text_bild(c["mini"][0][:n], F("mono", 24), SCHWARZ, abstand=2)
                 full, _ = text_bild(c["mini"][0], F("mono", 24), SCHWARZ, abstand=2)
@@ -544,7 +571,7 @@ def karte(c, t):
             im, _ = text_bild(c["gross"][0], passend("anton", 70, c["gross"][0], RECHTS_MAX - 2 * RAND), SCHWARZ)
             pop(panel, im, RAND, 22, t - c["gross_t"])
         if "mini" in c and t >= c["mini_t"]:
-            n = int(clip01((t - c["mini_t"]) / (len(c["mini"][0]) / 30.0)) * len(c["mini"][0]))
+            n = int(clip01((t - c["mini_t"]) / (len(c["mini"][0]) / TIPPEN)) * len(c["mini"][0]))
             if n:
                 im, _ = text_bild(c["mini"][0][:n], F("mono", 22), SCHWARZ, abstand=2)
                 panel.alpha_composite(im, (RAND + 4, 112))
@@ -567,7 +594,7 @@ def karte(c, t):
         d.rectangle([x0, y0, x0 + bw, y0 + bh], fill=(12, 2, 3, int(240 * u)))
         d.rectangle([x0, y0, x0 + bw, y0 + bh], outline=(214, 30, 36, int(255 * u)), width=4)
         if "gross" in c and t >= c["gross_t"]:
-            n = int(clip01((t - c["gross_t"]) / (len(c["gross"][0]) / 34.0)) * len(c["gross"][0]))
+            n = int(clip01((t - c["gross_t"]) / (len(c["gross"][0]) / (TIPPEN + 4))) * len(c["gross"][0]))
             im, _ = text_bild(c["gross"][0][:max(1, n)], F("mono", 28), CREME, abstand=3)
             panel.alpha_composite(im, (int(x0 + 30), int(y0 + 28)))
     elif layout == "ende":
@@ -652,7 +679,20 @@ def bild(ks, i):
     c = next(k for k in reversed(ks) if k["t0"] <= t + 1e-6)
     panel, dx, dy, blitz = karte(c, t)
     p = np.asarray(panel.convert("RGB"), dtype=np.float32) * _vignette()
-    # Schnitt: kurzer Glitch auf den ersten drei Bildern
+    # Schnitt in der Karte (im Takt): leichter Glitch auf zwei Bildern
+    e_ = P.einstellung(c, t)
+    nr_e = int(round((t - e_["t"]) * FPS))
+    if e_["t"] > c["t0"] + 1e-6 and nr_e < 2:
+        rng = np.random.default_rng(i)
+        st = (16, 7)[nr_e]
+        for _ in range(4):
+            y0 = int(rng.integers(0, PH - 30))
+            hgt = int(rng.integers(6, 40))
+            p[y0:y0 + hgt] = np.roll(p[y0:y0 + hgt], int(rng.integers(-st, st + 1)), axis=1)
+        p[..., 0] = np.roll(p[..., 0], (4, 2)[nr_e], axis=1)
+        if nr_e == 0:
+            blitz = max(blitz, 0.12)
+    # Kartenwechsel: kurzer Glitch auf den ersten drei Bildern
     nr = int(round((t - c["t0"]) * FPS))
     if c["t0"] > 0 and nr < 3:
         rng = np.random.default_rng(i)

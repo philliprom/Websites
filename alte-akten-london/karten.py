@@ -9,6 +9,8 @@ Felder einer Karte:
   ziel    (x, y, r, Wort) Fadenkreuz           kurve   dict(wort, dauer) Verlauf der Todesfälle
   stempel (Text, Wort, x, y, Drehung[, Stil])   icons [(name, Wort, x, y_unten, Größe)]   folgen Wort
   ab      Wort, ab dem die Karte beginnt (für eine zweite Karte in derselben Zeile)
+  schnitte  [(Bild|None, fx, fy, Zoom)] eigene Nah-Ausschnitte statt plan.NAH, False = kein Schnitt in der Karte
+  ziel_fest  Fadenkreuz sitzt auf einem Bilddetail: vorher nah, ab dem Einrasten die Originalfahrt
 x, y in Pixeln im 16:9-Feld (1080×608); Schrift rechts höchstens bis x 905 (TikToks Knöpfe).
 """
 
@@ -41,7 +43,7 @@ KARTEN = {
     "l13": [dict(bild="strasse", kb=(1.0, 1.12, .5, .5, .5, .55), gross=("STILLSTAND.", 3),
                  balken=[("NUR DIE U-BAHN FÄHRT", 5)])],
     "l14": [dict(bild="polizei", kb=(1.3, 1.36, .40, .38, .40, .38), gross=("POLIZISTEN", 0),
-                 klein=("MIT FACKELN", 4), ziel=(596, 328, 85, 5))],
+                 klein=("MIT FACKELN", 4), ziel=(596, 328, 85, 5), ziel_fest=True)],
     "l15": [dict(bild="zimmer", kb=(1.0, 1.1, .4, .5, .45, .5), gross=("SOGAR IN DIE HÄUSER", 3))],
     "l16": [dict(bild="theater", kb=(1.0, 1.12, .5, .5, .5, .45), gross=("IM THEATER:", 2),
                  mini=("LA TRAVIATA · SADLER'S WELLS", 4), stempel=("ABGEBROCHEN", 6, 700, 430, -7))],
@@ -52,8 +54,9 @@ KARTEN = {
     "l19": [dict(bild="menge", kb=(1.25, 1.1, .5, .6, .5, .6), layout="mitte", ueber=("BIS DAHIN:", 0),
                  zahl=dict(ziel=4000, fmt="{} TOTE", wort=4, dauer=0.6))],
     "l20": [dict(bild="raster", kb=(1.0, 1.04, .5, .5, .5, .5), layout="kurve", gross=("TODESFÄLLE IN LONDON", 0),
-                 mini=("PRO TAG · VERLAUF VEREINFACHT", 1), kurve=dict(wort=0, dauer=2.0))],
+                 mini=("PRO TAG · VERLAUF VEREINFACHT", 1), kurve=dict(wort=0, dauer=1.4))],
     "l21": [dict(bild="bericht", kb=(1.0, 1.2, .5, .5, .56, .6), layout="dokument",
+                 schnitte=[(None, .42, .24, 1.6), (None, .72, .62, 2.1)],
                  stempel=("WIRKLICH?", 9, 330, 470, -8))],
     "l22": [dict(bild="raster", kb=(1.1, 1.25, .5, .5, .5, .5), layout="mitte",
                  ueber=("SPÄTER RECHNEN FORSCHER NACH", 2), zahl=dict(ziel=12000, fmt="RUND {}", wort=7, dauer=0.7),
@@ -61,8 +64,9 @@ KARTEN = {
     "l23": [dict(bild="labor", kb=(1.0, 1.12, .5, .5, .5, .55), gross=("ERST 2016:", 1),
                  klein=("EINE STUDIE KLÄRT ES", 3))],
     "l24": [dict(bild="tropfen", kb=(1.0, 1.2, .5, .5, .55, .5), gross=("IN DEN NEBELTROPFEN:", 0),
-                 ziel=(700, 300, 100, 2), stempel=("SCHWEFELSÄURE", 5, 520, 475, -6))],
+                 ziel=(700, 300, 100, 2), ziel_fest=True, stempel=("SCHWEFELSÄURE", 5, 520, 475, -6))],
     "l25": [dict(bild="parlament", kb=(1.0, 1.1, .5, .5, .5, .45), gross=("1956:", 0),
+                 schnitte=[(None, .52, .30, 1.5), (None, .50, .62, 1.6)],
                  klein=("GESETZ FÜR SAUBERE LUFT", 8), mini=("CLEAN AIR ACT", 10),
                  icons=[("paragraph", 8, 760, 330, 150)])],
     "l26": [dict(bild="skyline", kb=(1.0, 1.15, .5, .5, .45, .55), gross=("BIS HEUTE:", 0),

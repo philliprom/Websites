@@ -16,9 +16,10 @@ eines TikTok-Sounds in der App gedacht.
 |---|---|---|
 | Einstieg | „Ein Schuster. Vorbestraft.“ | **„Zwölftausend Tote.“**, die Zahl steht schon im ersten Bild, Einschlag und Kick auf 0,0 s |
 | Beat | Trap, 145 BPM, halbes Tempo, unter der Stimme um 8–15 dB abgesenkt | **Acid-Techno, 158 BPM**, Kick auf jedem Schlag ab 0,0 s, auf Handy-Lautsprecher abgestimmt (siehe Nachbesserung) |
-| Lautstärke Beat | Spitze −15,5 dB | Spitze −9 dB, alles über 250 Hz +6 dB; weicht nur in lauten Silben kurz aus |
+| Lautstärke Beat | Spitze −15,5 dB | Spitze −13 dB (zuerst −9: „zu laut“), alles über 250 Hz +6 dB; weicht nur in lauten Silben kurz aus |
 | Geräusche | Wisch, Aufschlag, Tippen, Zählwerk, Pling | **keine** (nur der Beat mit seinen drei Einschlägen) |
-| Tempo | Pausen 0,26 s | Pausen 0,12 s, jede Zeile setzt auf einer Achtel ein |
+| Tempo | Pausen 0,26 s | Stimme 12 % schneller, Pausen im Satz höchstens 0,13 s, zwischen Zeilen 0,04 s, jede Zeile setzt auf einer 16tel ein |
+| Schnitte | ein Bild je Zeile | **57 Schnitte in 79 s** (alle 1,4 s): innerhalb jeder Karte im Takt auf Nah-Ausschnitte; das Bild pumpt mit der Kick |
 | Grafik | Schrift, Stempel, Zahlen | zusätzlich schwarze Balken, Fadenkreuz, Todeskurve, 6 neue Symbole |
 | Dramaturgie | Aussetzer vor dem Titel | Aussetzer vor „LONDON 1952“, unter der Kurve („das Sterben hört nicht auf“) und einen Schlag vor „rund 12.000“; danach zusätzliche Stabs |
 
@@ -61,11 +62,11 @@ oder Blumen, Wind als Grund für das Ende (im Text steht „das Wetter schlägt 
 |---|---|
 | `story.py` | Sprechtext (27 Zeilen), Fakten im Kopf |
 | `stimme.py` | Sprecher: Klon der Stimme „kramer“ (Qwen3-TTS, lokal), Auswahl per Whisper |
-| `timeline.py` | Takes schneiden, Wortzeiten, Zeilen auf Achteln des Beats (158 BPM) anlegen |
+| `timeline.py` | Takes schneiden, Pausen im Satz kürzen, 12 % schneller (`TEMPO`, ffmpeg atempo), Wortzeiten, Zeilen auf 16teln des Beats (158 BPM) anlegen |
 | `szenen.py` | 19 gezeichnete Hintergründe (Skyline, Nebel, Schornsteine, Kraftwerk, Inversion, Straße mit Doppeldecker, Polizist mit Fackel, Zimmer, Theater, Menge, Bericht, Labor, Tropfen, Parlament …) |
 | `karten.py` | je Zeile: Hintergrund, Kamerafahrt, Schrift, Balken, Fadenkreuz, Kurve, Stempel, Symbole, Zeitanker |
-| `plan.py` | Karten mit absoluten Zeiten, Ereignisse für den Ton |
-| `video.py` | Bilder 1080×1920, 30 fps: Feld, unscharfer Hintergrund, Balken, Fadenkreuz, Kurve, Stempel, Glitch-Schnitte, Korn |
+| `plan.py` | Karten mit absoluten Zeiten; Einstellungen je Karte (Schnitte auf dem Schlag, Nah-Ausschnitte `NAH` je Bild); Kick-Zeiten und Beat-Aussetzer (gemeinsam für Bild und `beat.py`) |
+| `video.py` | Bilder 1080×1920, 30 fps: Feld, unscharfer Hintergrund, Einstellungen mit eigener Fahrt und Ruck beim Schnitt, Pumpen auf der Kick, Balken, Fadenkreuz, Kurve, Stempel, Glitch-Schnitte, Korn |
 | `beat.py` | eigener Acid-Techno: Kick mit Mitten-„Knack“ fürs Handy, Rumble, Clap, Hats, Acid-Bass (unter der Sprache leiser, in Pausen offen), Stabs, Einschläge, Riser, Aussetzer |
 | `ton.py` | Mischung: Stimme (Präsenz +3,5 dB, De-Esser), Beat in 4 Bändern mit Silben-Sidechain (20 ms Vorlauf); Geräusche sind aus (`GERAEUSCHE=1` schaltet Wisch, Aufschlag, Balken-Schlag, Einrasten, Zählwerk, Schreibmaschine, Pling wieder ein) |
 | `cover.py` | Titelbild |
@@ -73,17 +74,17 @@ oder Blumen, Wind als Grund für das Ende (im Text steht „das Wetter schlägt 
 | `machen.sh` | alles nach dem Vertonen in einem Lauf |
 | `out/beschreibung.txt`, `out/kommentar.txt` | Text für TikTok und den angepinnten Kommentar |
 
-## Prüfung der fertigen Fassung (21.12.2026)
+## Prüfung der fertigen Fassung (21.12.2026, dritte Fassung)
 
 | Punkt | Ergebnis |
 |---|---|
-| Länge, Format | 98,2 s, 2.945 Bilder, 1080×1920, 30 fps, H.264, je ca. 101 MB |
-| Lautheit | mit Beat −14,2 LUFS / −1,8 dBTP, ohne Beat (nur Stimme) −14,0 LUFS / −1,9 dBTP |
-| Aussprache (`pruefen.py`, Fassung mit Beat) | **27 von 27 Zeilen exakt erkannt** (Whisper medium), im fertigen MP4 mit dem lauteren Beat |
+| Länge, Format | 79,3 s (vorher 98,2 s), 2.378 Bilder, 1080×1920, 30 fps, H.264, je ca. 82 MB |
+| Lautheit | mit Beat −14,2 LUFS / −2,1 dBTP, ohne Beat (nur Stimme) −14,0 LUFS / −1,8 dBTP |
+| Aussprache (`pruefen.py`, Fassung mit Beat) | **27 von 27 Zeilen exakt erkannt** (Whisper medium), im fertigen MP4 mit schnellerer Stimme |
 | Takes | 2 je Zeile, alle 54 ohne Erkennungsfehler; l19 und l23 mit schwächster Wortsicherheit nur bei Ziffern („4.000“, „2016“) |
 | Beat ab Sekunde 0 | im Handy-Band (über 500 Hz) Spitze −4,8 dBFS auf dem ersten Schlag, danach jeder Schlag −7 bis −9 dBFS |
-| Beat auf dem Handy | siehe Nachbesserung: unter der Stimme 3,5 dB leiser als die Stimme (vorher 11 dB), in Pausen lauter als die Stimme |
-| Karten | Kontaktbogen aller Karten: keine Schrift rechts von x 905 (TikToks Knöpfe), nichts verdeckt |
+| Beat auf dem Handy | siehe zweite Nachbesserung: unter der Stimme 8,4 dB leiser als die Stimme, in Pausen 4,5 dB |
+| Karten | Kontaktbogen aller 58 Einstellungen: keine Schrift rechts von x 905 (TikToks Knöpfe), Schrift nicht auf dunklen Formen |
 
 Was beim Bauen auffiel und behoben wurde:
 
@@ -128,10 +129,34 @@ Geändert:
 Ergebnis im Handy-Band (Hochpass 300 Hz): Beat unter der Stimme −28,6 dB gegenüber Stimme −25,1 dB (vorher −36,1),
 in Pausen −23,7 dB (vorher −32,2). Werkzeuge für die Messung: `build/stem_*.wav` mit `STEMS=1 … ton.py`.
 
+## Zweite Nachbesserung (21.12.2026, spät): „zu langweilig, alles so langsam gezogen“, Beat zu laut
+
+Rückmeldung: Beat besser, aber zu laut; Anfang in Ordnung, danach fehlt das Tempo. Gemessen:
+
+| Messung | Referenz | vorher | jetzt |
+|---|---|---|---|
+| Sprechtempo (Silben/s, Whisper-Wortzeiten) | 3,9 | 3,7 | **4,4** |
+| Pausen über 0,15 s | 16 in 62 s | 37 in 96 s | 29 in 77 s, im Schnitt 0,31 s statt 0,41 s |
+| Bildwechsel | 67 Schnitte in 86 s (alle 1,3 s) | 26 in 98 s (alle 3,8 s) | **57 in 79 s (alle 1,4 s)** |
+| Länge | 86 s | 98,2 s | 79,3 s |
+
+Geändert:
+
+- **Stimme:** jede Zeile 12 % schneller bei gleicher Tonhöhe (ffmpeg `atempo`, WSOLA; ein Phasenvocoder klingt bei
+  Sprache hallig). Nur „Zwölftausend Tote.“ bleibt wie es war. Pausen im Satz höchstens 0,13 s, zwischen den Zeilen
+  0,04 s statt 0,12 s plus Achtelraster; längere Pausen nur noch nach dem Einstieg, dem Titel und den großen Zahlen.
+- **Schnitte im Takt:** Jede Karte schneidet nach spätestens 1,1 s auf einem Schlag auf einen Nah-Ausschnitt (Laterne,
+  Turm, Kuppel, Bus, Polizist, Bühne, Gesichter, „Grippe?“ …), jeder mit eigener schneller Fahrt, einem kurzen Ruck
+  und leichtem Glitch. Beim Fadenkreuz auf Bilddetails (Fackel, Tropfen) erst nah, dann zurück zur Originalfahrt.
+- **Pumpen:** Das Bild wird auf jeder Kick kurz 1,4 % größer (auf der Eins 2,8 %); in den Beat-Aussetzern steht es still.
+- **Schrift schneller:** Schreibmaschine 48 statt 30 Zeichen/s, Wisch 0,14 statt 0,2 s, Kurve 1,4 statt 2,0 s.
+- **Beat 4 dB leiser** (`BEAT_DB` −13 statt −9). Im Handy-Band (Hochpass 300 Hz) liegt er während der Sprache
+  8,4 dB unter der Stimme (zu laut: 3,5 dB, „kein Beat“: 11 dB), in Pausen 4,5 dB darunter (zu laut: 1,4 dB darüber).
+
 ## TikTok
 
 - Beschreibung und angepinnter Kommentar: `out/beschreibung.txt`, `out/kommentar.txt`.
-- Titelbild: `out/titelbild.png` (Bild bei 67,4 s: Kurve „TODESFÄLLE IN LONDON“, Schlagzeile „12.000 TOTE / DER TÄTER:
+- Titelbild: `out/titelbild.png` (Bild bei 53,6 s: Kurve „TODESFÄLLE IN LONDON“, Schlagzeile „12.000 TOTE / DER TÄTER:
   NEBEL“).
 - Wer lieber einen Sound aus TikToks Bibliothek nimmt: Fassung **ohne Beat** hochladen und den Sound in der App
   leise darunterlegen.
@@ -144,7 +169,7 @@ in Pausen −23,7 dB (vorher −32,2). Werkzeuge für die Messung: `build/stem_*
 REF=kramer QWEN_DTYPE=bf16 $S/qw/bin/python stimme.py klon $S/models/Qwen3-TTS-Base
 bash machen.sh $S          # messen, wählen, Zeitleiste, Beat, Ton, Bilder (4 Prozesse), beide Fassungen, -14 LUFS
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/alte_akten_london.mp4
-$S/vx/bin/python cover.py 67.4
+$S/vx/bin/python cover.py 53.6
 ```
 
 Beat-Pegel zum Ausprobieren ohne Codeänderung, zum Beispiel `BEAT_OBEN=8 $S/vx/bin/python ton.py` (Mitten und Höhen

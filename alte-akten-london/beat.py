@@ -353,14 +353,7 @@ def main():
         sprache[int(max(0, z["start"] - 0.05) * SR):int((z["ende"] + 0.08) * SR)] = 1
     k = int(0.15 * SR)
     sprache = np.convolve(sprache, np.ones(k) / k, "same")
-    titel = next(c for c in ks if c.get("layout") == "titel")
-    t_titel = titel["stempel_t"] + P.SLAM
-    zwoelf = next(c for c in ks if c["lid"] == "l22")
-    t_zwoelf = zwoelf["zahl_t"]
-    sperren = [(tl["zeilen"]["l04"]["einsatz"] - S16, t_titel),
-               (tl["zeilen"]["l20"]["einsatz"] - S16, tl["zeilen"]["l21"]["einsatz"] - S16),
-               (t_zwoelf - BEAT, t_zwoelf)]
-    sperren = [(a, math.ceil(b / S16 - 1e-6) * S16) for a, b in sperren]
+    sperren, t_titel, t_zwoelf = P.aussetzer(tl, ks)     # dieselben Aussetzer kennt das Bild (Pumpen im Takt)
     out = render(dauer, sperren, sprache, einschlaege=[0.0, t_titel, t_zwoelf], riser_bis=[t_titel, t_zwoelf],
                  stark_ab=t_zwoelf)
     sf.write(os.path.join(HERE, "build", "beat.wav"), out, SR)

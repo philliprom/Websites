@@ -17,7 +17,7 @@ import plan as P  # noqa: E402
 
 SR = 48000
 RNG = np.random.default_rng(3)
-BEAT_DB = float(os.environ.get("BEAT_DB", -9.0))      # Pegel des Beats (Spitze −1 dBFS vor dem Absenken)
+BEAT_DB = float(os.environ.get("BEAT_DB", -13.0))     # Pegel des Beats (Spitze −1 dBFS vor dem Absenken); −9 war „zu laut“
 DUCK_TIEF = float(os.environ.get("DUCK_TIEF", -2.0))    # Absenkung unter der Stimme: unter 250 Hz (Kick, Bass)
 DUCK_TIEF_SILBE = float(os.environ.get("DUCK_TIEF_SILBE", -3.0))  # zusätzlich unter 250 Hz in lauten Silben
 DUCK_MITTE = float(os.environ.get("DUCK_MITTE", -6.0))  # 250–1500 Hz (Kick-Knack, Acid), nur in lauten Silben
