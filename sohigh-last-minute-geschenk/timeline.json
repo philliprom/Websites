@@ -1,0 +1,1398 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.12,
+   "end": 4.198,
+   "dur": 4.078,
+   "sub": "Dreiundzwanzigster Dezember, kurz vor Mitternacht. Nur noch die Tankstelle hat offen.",
+   "gelb": [
+    "Dreiundzwanzigster",
+    "Mitternacht",
+    "Tankstelle",
+    "offen"
+   ],
+   "schilder": [
+    [
+     2,
+     "23:41 UHR",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     1.16,
+     "Dreiundzwanzigster"
+    ],
+    [
+     1.16,
+     1.54,
+     "Dezember,"
+    ],
+    [
+     1.76,
+     1.92,
+     "kurz"
+    ],
+    [
+     1.92,
+     2.06,
+     "vor"
+    ],
+    [
+     2.06,
+     2.6,
+     "Mitternacht."
+    ],
+    [
+     2.74,
+     2.86,
+     "Nur"
+    ],
+    [
+     2.86,
+     3.02,
+     "noch"
+    ],
+    [
+     3.02,
+     3.2,
+     "die"
+    ],
+    [
+     3.2,
+     3.58,
+     "Tankstelle"
+    ],
+    [
+     3.58,
+     3.78,
+     "hat"
+    ],
+    [
+     3.78,
+     4.04,
+     "offen."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.318,
+   "end": 8.911,
+   "dur": 4.592,
+   "sub": "Du bist seit drei Tagen wach. Und hast noch kein einziges Geschenk. Du bist so fucking high.",
+   "gelb": [
+    "drei",
+    "Tagen",
+    "wach",
+    "einziges",
+    "Geschenk",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 12,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.12,
+     "Du"
+    ],
+    [
+     0.12,
+     0.28,
+     "bist"
+    ],
+    [
+     0.28,
+     0.42,
+     "seit"
+    ],
+    [
+     0.42,
+     0.64,
+     "drei"
+    ],
+    [
+     0.64,
+     0.88,
+     "Tagen"
+    ],
+    [
+     0.88,
+     1.26,
+     "wach."
+    ],
+    [
+     1.26,
+     1.46,
+     "Und"
+    ],
+    [
+     1.46,
+     1.66,
+     "hast"
+    ],
+    [
+     1.66,
+     1.92,
+     "noch"
+    ],
+    [
+     1.92,
+     2.14,
+     "kein"
+    ],
+    [
+     2.14,
+     2.6,
+     "einziges"
+    ],
+    [
+     2.6,
+     3.24,
+     "Geschenk."
+    ],
+    [
+     3.32,
+     3.4,
+     "Du"
+    ],
+    [
+     3.4,
+     3.56,
+     "bist"
+    ],
+    [
+     3.56,
+     3.88,
+     "so"
+    ],
+    [
+     3.88,
+     4.22,
+     "fucking"
+    ],
+    [
+     4.22,
+     4.48,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 9.211,
+   "end": 13.199,
+   "dur": 3.988,
+   "sub": "Für Oma nimmst du Scheibenwischwasser. Damit sie endlich wieder klar sieht.",
+   "gelb": [
+    "Oma",
+    "Scheibenwischwasser",
+    "klar",
+    "sieht"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Für"
+    ],
+    [
+     0.24,
+     0.56,
+     "Oma"
+    ],
+    [
+     0.56,
+     0.9,
+     "nimmst"
+    ],
+    [
+     0.9,
+     1.02,
+     "du"
+    ],
+    [
+     1.02,
+     1.88,
+     "Scheibenwischwasser."
+    ],
+    [
+     2.42,
+     2.58,
+     "Damit"
+    ],
+    [
+     2.58,
+     2.74,
+     "sie"
+    ],
+    [
+     2.74,
+     3.16,
+     "endlich"
+    ],
+    [
+     3.16,
+     3.46,
+     "wieder"
+    ],
+    [
+     3.46,
+     3.72,
+     "klar"
+    ],
+    [
+     3.72,
+     3.9,
+     "sieht."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 13.319,
+   "end": 16.864,
+   "dur": 3.545,
+   "sub": "Für Mama einen Duftbaum. Ein Weihnachtsbaum, der nicht nadelt.",
+   "gelb": [
+    "Mama",
+    "Duftbaum",
+    "Weihnachtsbaum",
+    "nadelt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Für"
+    ],
+    [
+     0.26,
+     0.54,
+     "Mama"
+    ],
+    [
+     0.54,
+     0.82,
+     "einen"
+    ],
+    [
+     0.82,
+     1.32,
+     "Duftbaum."
+    ],
+    [
+     1.86,
+     1.96,
+     "Ein"
+    ],
+    [
+     1.96,
+     2.64,
+     "Weihnachtsbaum,"
+    ],
+    [
+     2.72,
+     2.86,
+     "der"
+    ],
+    [
+     2.86,
+     3.1,
+     "nicht"
+    ],
+    [
+     3.1,
+     3.48,
+     "nadelt."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 16.984,
+   "end": 20.999,
+   "dur": 4.016,
+   "sub": "Für Papa ein Starthilfekabel. Damit er morgens endlich anspringt.",
+   "gelb": [
+    "Papa",
+    "Starthilfekabel",
+    "morgens",
+    "anspringt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Für"
+    ],
+    [
+     0.2,
+     0.52,
+     "Papa"
+    ],
+    [
+     0.52,
+     0.88,
+     "ein"
+    ],
+    [
+     0.88,
+     1.94,
+     "Starthilfekabel."
+    ],
+    [
+     2.25,
+     2.38,
+     "Damit"
+    ],
+    [
+     2.38,
+     2.6,
+     "er"
+    ],
+    [
+     2.6,
+     3.08,
+     "morgens"
+    ],
+    [
+     3.08,
+     3.48,
+     "endlich"
+    ],
+    [
+     3.48,
+     3.98,
+     "anspringt."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 21.149,
+   "end": 24.456,
+   "dur": 3.307,
+   "sub": "Für den Dackel eine Bockwurst. Die isst du auf dem Heimweg.",
+   "gelb": [
+    "Dackel",
+    "Bockwurst",
+    "isst",
+    "Heimweg"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Für"
+    ],
+    [
+     0.22,
+     0.46,
+     "den"
+    ],
+    [
+     0.46,
+     0.74,
+     "Dackel"
+    ],
+    [
+     0.74,
+     0.96,
+     "eine"
+    ],
+    [
+     0.96,
+     1.58,
+     "Bockwurst."
+    ],
+    [
+     2.05,
+     2.27,
+     "Die"
+    ],
+    [
+     2.27,
+     2.49,
+     "isst"
+    ],
+    [
+     2.49,
+     2.59,
+     "du"
+    ],
+    [
+     2.59,
+     2.75,
+     "auf"
+    ],
+    [
+     2.75,
+     2.91,
+     "dem"
+    ],
+    [
+     2.91,
+     3.27,
+     "Heimweg."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 24.576,
+   "end": 27.012,
+   "dur": 2.436,
+   "sub": "Und für dich ein Nackenkissen. Für die Schlange.",
+   "gelb": [
+    "dich",
+    "Nackenkissen",
+    "Schlange"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Und"
+    ],
+    [
+     0.2,
+     0.38,
+     "für"
+    ],
+    [
+     0.38,
+     0.56,
+     "dich"
+    ],
+    [
+     0.56,
+     0.78,
+     "ein"
+    ],
+    [
+     0.78,
+     1.3,
+     "Nackenkissen."
+    ],
+    [
+     1.82,
+     1.9,
+     "Für"
+    ],
+    [
+     1.9,
+     2.1,
+     "die"
+    ],
+    [
+     2.1,
+     2.36,
+     "Schlange."
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 27.162,
+   "end": 29.061,
+   "dur": 1.899,
+   "sub": "Denn an der Kasse steht die halbe Stadt.",
+   "gelb": [
+    "Kasse",
+    "halbe",
+    "Stadt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Denn"
+    ],
+    [
+     0.18,
+     0.36,
+     "an"
+    ],
+    [
+     0.36,
+     0.54,
+     "der"
+    ],
+    [
+     0.54,
+     0.9,
+     "Kasse"
+    ],
+    [
+     0.9,
+     1.16,
+     "steht"
+    ],
+    [
+     1.16,
+     1.36,
+     "die"
+    ],
+    [
+     1.36,
+     1.64,
+     "halbe"
+    ],
+    [
+     1.64,
+     1.86,
+     "Stadt."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 29.311,
+   "end": 33.129,
+   "dur": 3.818,
+   "sub": "Der Bürgermeister kauft einen Adventskalender. Am dreiundzwanzigsten.",
+   "gelb": [
+    "Bürgermeister",
+    "Adventskalender",
+    "dreiundzwanzigsten"
+   ],
+   "schilder": [
+    [
+     5,
+     "NOCH 1 TÜRCHEN",
+     "klein"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Der"
+    ],
+    [
+     0.22,
+     0.84,
+     "Bürgermeister"
+    ],
+    [
+     0.84,
+     1.14,
+     "kauft"
+    ],
+    [
+     1.14,
+     1.4,
+     "einen"
+    ],
+    [
+     1.4,
+     2.18,
+     "Adventskalender."
+    ],
+    [
+     2.68,
+     2.86,
+     "Am"
+    ],
+    [
+     2.86,
+     3.818,
+     "dreiundzwanzigsten."
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 33.329,
+   "end": 36.981,
+   "dur": 3.652,
+   "sub": "Und ganz vorne zahlt Oma. Alles in Kleingeld.",
+   "gelb": [
+    "Oma",
+    "Kleingeld"
+   ],
+   "schilder": [
+    [
+     6,
+     "KLIMPER",
+     "geraeusch"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Und"
+    ],
+    [
+     0.3,
+     0.58,
+     "ganz"
+    ],
+    [
+     0.58,
+     0.82,
+     "vorne"
+    ],
+    [
+     0.82,
+     1.22,
+     "zahlt"
+    ],
+    [
+     1.22,
+     2.33,
+     "Oma."
+    ],
+    [
+     2.33,
+     2.71,
+     "Alles"
+    ],
+    [
+     2.71,
+     3.11,
+     "in"
+    ],
+    [
+     3.11,
+     3.59,
+     "Kleingeld."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 37.331,
+   "end": 42.526,
+   "dur": 5.194,
+   "sub": "Geschenkpapier gibt es nicht. Also wickelst du alles in Klebeband. Du bist so fucking high.",
+   "gelb": [
+    "Geschenkpapier",
+    "nicht",
+    "alles",
+    "Klebeband",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 10,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.82,
+     "Geschenkpapier"
+    ],
+    [
+     0.82,
+     0.98,
+     "gibt"
+    ],
+    [
+     0.98,
+     1.2,
+     "es"
+    ],
+    [
+     1.2,
+     1.42,
+     "nicht."
+    ],
+    [
+     1.98,
+     2.1,
+     "Also"
+    ],
+    [
+     2.1,
+     2.5,
+     "wickelst"
+    ],
+    [
+     2.5,
+     2.66,
+     "du"
+    ],
+    [
+     2.66,
+     2.88,
+     "alles"
+    ],
+    [
+     2.88,
+     3.14,
+     "in"
+    ],
+    [
+     3.14,
+     3.6,
+     "Klebeband."
+    ],
+    [
+     4.04,
+     4.12,
+     "Du"
+    ],
+    [
+     4.12,
+     4.3,
+     "bist"
+    ],
+    [
+     4.3,
+     4.56,
+     "so"
+    ],
+    [
+     4.56,
+     4.86,
+     "fucking"
+    ],
+    [
+     4.86,
+     5.1,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 42.976,
+   "end": 44.871,
+   "dur": 1.896,
+   "sub": "Heiligabend. Alle packen aus.",
+   "gelb": [
+    "Heiligabend",
+    "packen",
+    "aus"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     1.04,
+     "Heiligabend."
+    ],
+    [
+     1.04,
+     1.26,
+     "Alle"
+    ],
+    [
+     1.26,
+     1.7,
+     "packen"
+    ],
+    [
+     1.7,
+     1.8,
+     "aus."
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 45.471,
+   "end": 50.144,
+   "dur": 4.672,
+   "sub": "Oma kriegt Scheibenwischwasser. Und schenkt dir: Scheibenwischwasser.",
+   "gelb": [
+    "Oma",
+    "Scheibenwischwasser",
+    "dir"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.5,
+     "Oma"
+    ],
+    [
+     0.5,
+     0.82,
+     "kriegt"
+    ],
+    [
+     0.82,
+     1.7,
+     "Scheibenwischwasser."
+    ],
+    [
+     2.075,
+     2.43,
+     "Und"
+    ],
+    [
+     2.43,
+     2.75,
+     "schenkt"
+    ],
+    [
+     2.75,
+     3.64,
+     "dir:"
+    ],
+    [
+     3.64,
+     4.56,
+     "Scheibenwischwasser."
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 50.394,
+   "end": 54.26,
+   "dur": 3.866,
+   "sub": "Mama schenkt dir einen Duftbaum. Papa ein Starthilfekabel.",
+   "gelb": [
+    "Mama",
+    "Duftbaum",
+    "Papa",
+    "Starthilfekabel"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.38,
+     "Mama"
+    ],
+    [
+     0.38,
+     0.7,
+     "schenkt"
+    ],
+    [
+     0.7,
+     0.82,
+     "dir"
+    ],
+    [
+     0.82,
+     1.06,
+     "einen"
+    ],
+    [
+     1.06,
+     1.64,
+     "Duftbaum."
+    ],
+    [
+     2.27,
+     2.49,
+     "Papa"
+    ],
+    [
+     2.49,
+     3.01,
+     "ein"
+    ],
+    [
+     3.01,
+     3.79,
+     "Starthilfekabel."
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 54.71,
+   "end": 59.061,
+   "dur": 4.351,
+   "sub": "Die ganze Familie war auch an der Tankstelle. Und keiner von euch hat ein Auto.",
+   "gelb": [
+    "ganze",
+    "Familie",
+    "Tankstelle",
+    "keiner",
+    "Auto"
+   ],
+   "schilder": [
+    [
+     13,
+     "AUTOS: 0",
+     "rot"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Die"
+    ],
+    [
+     0.22,
+     0.54,
+     "ganze"
+    ],
+    [
+     0.54,
+     0.92,
+     "Familie"
+    ],
+    [
+     0.92,
+     1.1,
+     "war"
+    ],
+    [
+     1.1,
+     1.34,
+     "auch"
+    ],
+    [
+     1.34,
+     1.48,
+     "an"
+    ],
+    [
+     1.48,
+     1.66,
+     "der"
+    ],
+    [
+     1.66,
+     2.12,
+     "Tankstelle."
+    ],
+    [
+     2.645,
+     2.98,
+     "Und"
+    ],
+    [
+     2.98,
+     3.26,
+     "keiner"
+    ],
+    [
+     3.26,
+     3.4,
+     "von"
+    ],
+    [
+     3.4,
+     3.62,
+     "euch"
+    ],
+    [
+     3.62,
+     3.74,
+     "hat"
+    ],
+    [
+     3.74,
+     3.94,
+     "ein"
+    ],
+    [
+     3.94,
+     4.24,
+     "Auto."
+    ]
+   ]
+  },
+  {
+   "id": "p16",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 59.411,
+   "end": 62.722,
+   "dur": 3.311,
+   "sub": "Nur der Dackel freut sich. Über die leere Klebebandrolle.",
+   "gelb": [
+    "Dackel",
+    "freut",
+    "leere",
+    "Klebebandrolle"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Nur"
+    ],
+    [
+     0.24,
+     0.54,
+     "der"
+    ],
+    [
+     0.54,
+     0.74,
+     "Dackel"
+    ],
+    [
+     0.74,
+     1.06,
+     "freut"
+    ],
+    [
+     1.06,
+     1.36,
+     "sich."
+    ],
+    [
+     1.685,
+     1.94,
+     "Über"
+    ],
+    [
+     1.94,
+     2.12,
+     "die"
+    ],
+    [
+     2.12,
+     2.48,
+     "leere"
+    ],
+    [
+     2.48,
+     3.2,
+     "Klebebandrolle."
+    ]
+   ]
+  },
+  {
+   "id": "p17",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 63.022,
+   "end": 67.047,
+   "dur": 4.024,
+   "sub": "Und du schläfst schon. Im Nackenkissen. Du bist so fucking high.",
+   "gelb": [
+    "schläfst",
+    "Nackenkissen",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 6,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.16,
+     "Und"
+    ],
+    [
+     0.16,
+     0.42,
+     "du"
+    ],
+    [
+     0.42,
+     0.76,
+     "schläfst"
+    ],
+    [
+     0.76,
+     0.98,
+     "schon."
+    ],
+    [
+     1.35,
+     1.57,
+     "Im"
+    ],
+    [
+     1.57,
+     2.19,
+     "Nackenkissen."
+    ],
+    [
+     2.71,
+     2.79,
+     "Du"
+    ],
+    [
+     2.79,
+     3.01,
+     "bist"
+    ],
+    [
+     3.01,
+     3.27,
+     "so"
+    ],
+    [
+     3.27,
+     3.61,
+     "fucking"
+    ],
+    [
+     3.61,
+     3.91,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "o01",
+   "who": "oma",
+   "kind": "zeile",
+   "start": 67.547,
+   "end": 74.691,
+   "dur": 7.145,
+   "sub": "Und du? Was war dein schlimmstes Geschenk in letzter Minute? Und folg ihm, sonst kriegst du nächstes Jahr wieder Scheibenwischwasser.",
+   "gelb": [
+    "schlimmstes",
+    "Geschenk",
+    "letzter",
+    "Minute",
+    "folg",
+    "Scheibenwischwasser"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Und"
+    ],
+    [
+     0.24,
+     0.52,
+     "du?"
+    ],
+    [
+     0.8,
+     0.96,
+     "Was"
+    ],
+    [
+     0.96,
+     1.12,
+     "war"
+    ],
+    [
+     1.12,
+     1.24,
+     "dein"
+    ],
+    [
+     1.24,
+     1.7,
+     "schlimmstes"
+    ],
+    [
+     1.7,
+     2.1,
+     "Geschenk"
+    ],
+    [
+     2.1,
+     2.22,
+     "in"
+    ],
+    [
+     2.22,
+     2.5,
+     "letzter"
+    ],
+    [
+     2.5,
+     2.82,
+     "Minute?"
+    ],
+    [
+     3.78,
+     3.98,
+     "Und"
+    ],
+    [
+     3.98,
+     4.18,
+     "folg"
+    ],
+    [
+     4.18,
+     4.54,
+     "ihm,"
+    ],
+    [
+     4.88,
+     5.12,
+     "sonst"
+    ],
+    [
+     5.12,
+     5.46,
+     "kriegst"
+    ],
+    [
+     5.46,
+     5.52,
+     "du"
+    ],
+    [
+     5.52,
+     5.88,
+     "nächstes"
+    ],
+    [
+     5.88,
+     6.02,
+     "Jahr"
+    ],
+    [
+     6.02,
+     6.24,
+     "wieder"
+    ],
+    [
+     6.24,
+     7.0,
+     "Scheibenwischwasser."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "schild",
+   "t": 1.88,
+   "text": "23:41 UHR",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "refrain",
+   "t": 7.638,
+   "high": 8.538,
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 31.991,
+   "text": "NOCH 1 TÜRCHEN",
+   "art": "klein",
+   "id": "p09"
+  },
+  {
+   "kind": "schild",
+   "t": 36.039,
+   "text": "KLIMPER",
+   "art": "geraeusch",
+   "id": "p10"
+  },
+  {
+   "kind": "refrain",
+   "t": 41.371,
+   "high": 42.191,
+   "id": "p11"
+  },
+  {
+   "kind": "schild",
+   "t": 58.45,
+   "text": "AUTOS: 0",
+   "art": "rot",
+   "id": "p15"
+  },
+  {
+   "kind": "refrain",
+   "t": 65.732,
+   "high": 66.632,
+   "id": "p17"
+  }
+ ],
+ "total": 76.291,
+ "sr": 24000,
+ "vorlaeufig": false
+}
