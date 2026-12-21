@@ -15,8 +15,9 @@ eines TikTok-Sounds in der App gedacht.
 | Punkt | Fall 01 (Köpenick) | Fall 02 (London) |
 |---|---|---|
 | Einstieg | „Ein Schuster. Vorbestraft.“ | **„Zwölftausend Tote.“**, die Zahl steht schon im ersten Bild, Einschlag und Kick auf 0,0 s |
-| Beat | Trap, 145 BPM, halbes Tempo, unter der Stimme um 8–15 dB abgesenkt | **Acid-Techno, 158 BPM**, Kick auf jedem Schlag ab 0,0 s, unter der Stimme nur −2 dB (Tiefen) / −7 dB (Höhen) |
-| Lautstärke Beat | Spitze −15,5 dB | Spitze −9 dB (gesamt etwa so laut wie die Stimme) |
+| Beat | Trap, 145 BPM, halbes Tempo, unter der Stimme um 8–15 dB abgesenkt | **Acid-Techno, 158 BPM**, Kick auf jedem Schlag ab 0,0 s, auf Handy-Lautsprecher abgestimmt (siehe Nachbesserung) |
+| Lautstärke Beat | Spitze −15,5 dB | Spitze −9 dB, alles über 250 Hz +6 dB; weicht nur in lauten Silben kurz aus |
+| Geräusche | Wisch, Aufschlag, Tippen, Zählwerk, Pling | **keine** (nur der Beat mit seinen drei Einschlägen) |
 | Tempo | Pausen 0,26 s | Pausen 0,12 s, jede Zeile setzt auf einer Achtel ein |
 | Grafik | Schrift, Stempel, Zahlen | zusätzlich schwarze Balken, Fadenkreuz, Todeskurve, 6 neue Symbole |
 | Dramaturgie | Aussetzer vor dem Titel | Aussetzer vor „LONDON 1952“, unter der Kurve („das Sterben hört nicht auf“) und einen Schlag vor „rund 12.000“; danach zusätzliche Stabs |
@@ -65,8 +66,8 @@ oder Blumen, Wind als Grund für das Ende (im Text steht „das Wetter schlägt 
 | `karten.py` | je Zeile: Hintergrund, Kamerafahrt, Schrift, Balken, Fadenkreuz, Kurve, Stempel, Symbole, Zeitanker |
 | `plan.py` | Karten mit absoluten Zeiten, Ereignisse für den Ton |
 | `video.py` | Bilder 1080×1920, 30 fps: Feld, unscharfer Hintergrund, Balken, Fadenkreuz, Kurve, Stempel, Glitch-Schnitte, Korn |
-| `beat.py` | eigener Acid-Techno: Kick, Rumble, Clap, Hats, Acid-Bass (Filter öffnet sich in Sprechpausen), Stabs, Einschläge, Riser, Aussetzer |
-| `ton.py` | Mischung: Stimme (Präsenz +3,5 dB, De-Esser), Beat, Wisch, Aufschlag, Balken-Schlag, Einrasten, Zählwerk, Schreibmaschine, Pling |
+| `beat.py` | eigener Acid-Techno: Kick mit Mitten-„Knack“ fürs Handy, Rumble, Clap, Hats, Acid-Bass (unter der Sprache leiser, in Pausen offen), Stabs, Einschläge, Riser, Aussetzer |
+| `ton.py` | Mischung: Stimme (Präsenz +3,5 dB, De-Esser), Beat in 4 Bändern mit Silben-Sidechain (20 ms Vorlauf); Geräusche sind aus (`GERAEUSCHE=1` schaltet Wisch, Aufschlag, Balken-Schlag, Einrasten, Zählwerk, Schreibmaschine, Pling wieder ein) |
 | `cover.py` | Titelbild |
 | `pruefen.py` | Endkontrolle: jede Zeile im fertigen Video per Whisper |
 | `machen.sh` | alles nach dem Vertonen in einem Lauf |
@@ -77,11 +78,11 @@ oder Blumen, Wind als Grund für das Ende (im Text steht „das Wetter schlägt 
 | Punkt | Ergebnis |
 |---|---|
 | Länge, Format | 98,2 s, 2.945 Bilder, 1080×1920, 30 fps, H.264, je ca. 101 MB |
-| Lautheit | mit Beat −14,0 LUFS / −1,8 dBTP, ohne Beat −14,1 LUFS / −1,9 dBTP |
-| Aussprache (`pruefen.py`, Fassung mit Beat) | **27 von 27 Zeilen exakt erkannt** (Whisper medium), auch im fertigen MP4 |
+| Lautheit | mit Beat −14,2 LUFS / −1,8 dBTP, ohne Beat (nur Stimme) −14,0 LUFS / −1,9 dBTP |
+| Aussprache (`pruefen.py`, Fassung mit Beat) | **27 von 27 Zeilen exakt erkannt** (Whisper medium), im fertigen MP4 mit dem lauteren Beat |
 | Takes | 2 je Zeile, alle 54 ohne Erkennungsfehler; l19 und l23 mit schwächster Wortsicherheit nur bei Ziffern („4.000“, „2016“) |
-| Beat ab Sekunde 0 | Tiefen-Spitzen im MP4: −3,9 dBFS auf 0,0 s (Einschlag), danach jeder Schlag −8 bis −11 dBFS |
-| Klang gegen Referenz | Bandpegel relativ zu 300–500 Hz: Tiefen +7,8 / +8,8 / +5,8 dB (Referenz +7,1 / +6,7 / +5,2), Präsenz 1–4 kHz −4,8 / −6,3 dB (Referenz −2,7 / −5,0) |
+| Beat ab Sekunde 0 | im Handy-Band (über 500 Hz) Spitze −4,8 dBFS auf dem ersten Schlag, danach jeder Schlag −7 bis −9 dBFS |
+| Beat auf dem Handy | siehe Nachbesserung: unter der Stimme 3,5 dB leiser als die Stimme (vorher 11 dB), in Pausen lauter als die Stimme |
 | Karten | Kontaktbogen aller Karten: keine Schrift rechts von x 905 (TikToks Knöpfe), nichts verdeckt |
 
 Was beim Bauen auffiel und behoben wurde:
@@ -90,8 +91,42 @@ Was beim Bauen auffiel und behoben wurde:
   Mitte rechts; für die Nahaufnahme in l10 gibt es das Bild ohne Schrift (`deckel_nah`).
 - **Mittige Zahlen** durften bis x 952 reichen. Jetzt sind sie auf 710 px Breite begrenzt (bis x 895).
 - **Stimme zischte** (4–8 kHz viel stärker als in der Referenz). Ein dynamischer De-Esser senkt nur laute Zischlaute,
-  die Präsenz ist angehoben. Die Wisch-Geräusche bei Schnitten sind leiser und oben beschnitten.
+  die Präsenz ist angehoben. (Die Geräusche wurden später ganz entfernt, siehe Nachbesserung.)
 - **Kraftwerk, Bus, Fackel, Zimmer:** Rauch sichtbarer, Fenster am Doppeldecker, Fackel heller, Smog im Zimmer.
+
+## Nachbesserung (21.12.2026 abends): „Wo ist der Beat?“
+
+Rückmeldung nach dem ersten Anhören: kein Beat zu hören, dafür seltsame Soundeffekte. **Ursache:** Der Beat steckte
+fast nur im tiefen Bass (Kick bei ~56 Hz, Rumble). Über volle Lautsprecher war er sogar etwas lauter als die Stimme,
+aber Handy-Lautsprecher geben unter ~300–500 Hz kaum etwas wieder. Gemessen durch einen Handy-Filter (Hochpass 300 Hz)
+lag er **11 dB unter der Stimme**, und unter der Stimme waren seine Mitten zusätzlich abgesenkt. Hörbar blieben die
+Geräusche (Wisch bei jedem Schnitt, Aufschläge, Tippen, Pieptöne).
+
+Vergleich mit der Referenz: Hüllkurve im Handy-Band 500 Hz–7 kHz, Abstand der leisen Stellen (p10, fast nur Musik
+zwischen den Silben) zu den Sprachspitzen (p90):
+
+| Fassung | p10 | p25 | p50 | Whisper |
+|---|---|---|---|---|
+| Referenz (Nachrichten-Video) | −11,5 dB | −8,9 dB | −6,1 dB | (fremde Stimme) |
+| erste Fassung | −19,4 dB | −15,5 dB | −10,7 dB | 27/27 |
+| Beat auf Referenz-Niveau | −12,3 dB | −8,9 dB | −6,1 dB | **13/27**: Stimme verdeckt |
+| **jetzt** | **−15,1 dB** | **−11,6 dB** | **−7,6 dB** | **27/27** |
+
+Geändert:
+
+- **Kick mit „Knack“**: übersteuerter Kick-Körper im Band 250–2500 Hz plus Klick, damit man ihn auf dem Handy hört;
+  Sub unter 100 Hz leiser (sonst bestimmt er die Spitze und alles Hörbare muss leiser sein), Biss 0,9–3,5 kHz lauter.
+- **Clap, Hi-Hats, offene Hats** deutlich lauter (das „ts“ auf dem Offbeat), Acid-Filter höher (430–1380 Hz statt
+  260–1000 Hz), dafür die Acid-Melodie unter der Sprache 6 dB leiser.
+- **Silben-Sidechain statt Absenken ganzer Zeilen:** Der Beat weicht nur in lauten Silben aus (Mitten −6 dB,
+  Konsonantenbereich 1,5–5 kHz −12 dB, Höhen −4 dB, Tiefen −3 dB), mit 20 ms Vorlauf und 80 ms Rückgang. Zwischen
+  den Wörtern ist er sofort wieder voll da. Der Vorlauf war nötig, weil „kriecht“ (l15) genau auf Kick und Clap
+  beginnt: Ohne ihn hörte Whisper „riecht“.
+- **Geräusche entfernt** (Wisch, Aufschlag, Balken-Schlag, Einrasten, Zählwerk, Schreibmaschine, Pling). Die
+  Fassung ohne Beat ist jetzt nur die Stimme.
+
+Ergebnis im Handy-Band (Hochpass 300 Hz): Beat unter der Stimme −28,6 dB gegenüber Stimme −25,1 dB (vorher −36,1),
+in Pausen −23,7 dB (vorher −32,2). Werkzeuge für die Messung: `build/stem_*.wav` mit `STEMS=1 … ton.py`.
 
 ## TikTok
 
@@ -112,5 +147,7 @@ QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/alte_akten_l
 $S/vx/bin/python cover.py 67.4
 ```
 
-Beat-Pegel zum Ausprobieren ohne Codeänderung: `BEAT_DB=-8 DUCK_TIEF=-2 DUCK_HOCH=-7 $S/vx/bin/python ton.py`
-(danach Schnitt und Lautheit wie in `machen.sh`, dann `pruefen.py`).
+Beat-Pegel zum Ausprobieren ohne Codeänderung, zum Beispiel `BEAT_OBEN=8 $S/vx/bin/python ton.py` (Mitten und Höhen
+des Beats) oder `BEAT_DB=-8` (alles); weitere Schalter: `DUCK_TIEF`, `DUCK_TIEF_SILBE`, `DUCK_MITTE`, `DUCK_PRAES`,
+`DUCK_HOCH`, `ACID_SPRACHE_DB` (in `beat.py`), `GERAEUSCHE=1`. Danach den Ton ins Video legen
+(`lautheit.py out/alte_akten_london.mp4 build/mix.wav -14.0`) und `pruefen.py` laufen lassen.

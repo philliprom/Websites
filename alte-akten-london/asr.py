@@ -44,7 +44,7 @@ def asr(audio, sr):
 
 ZAHL.update({"1906": "neunzehnhundertsechs", "57": "siebenundfünfzig", "3500": "dreieinhalbtausend",
              "sechzehnten": "sechzehn", "1996": "neunzehnhundertsechsundneunzig", "1908": "neunzehnhundertacht",
-             "köpenikiade": "köpenickiade", "12000": "zwölftausend", "1952": "neunzehnhundertzweiundfünfzig",
+             "köpenikiade": "köpenickiade", "12000": "zwölftausend", "4": "vier", "1952": "neunzehnhundertzweiundfünfzig",
              "4000": "viertausend", "2016": "zweitausendsechzehn", "fünften": "fünf", "neunten": "neun",
              "smok": "smog", "1956": "neunzehnhundertsechsundfünfzig"})
 

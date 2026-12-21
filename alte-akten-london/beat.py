@@ -27,6 +27,8 @@ S16 = BEAT / 4
 TAKT = 4 * BEAT
 RNG = np.random.default_rng(11)
 
+ACID_SPRACHE = 10 ** (float(os.environ.get("ACID_SPRACHE_DB", -6.0)) / 20)   # Acid-Pegel, während gesprochen wird
+
 # Acid-Muster (16 Schritte): (MIDI-Note, Akzent, Slide) oder None = Pause. a-Moll mit phrygischem b (B♭).
 A1, B1b, C2, D2, E2, G2, A2, C3 = 33, 34, 36, 38, 40, 43, 45, 48
 MUSTER = [
@@ -82,6 +84,17 @@ def kick():
     return x * 0.92
 
 
+def knack():
+    """Mittenanteil der Kick für Handy-Lautsprecher (die unter ~400 Hz kaum etwas wiedergeben):
+    stark übersteuerter Kick-Körper im Band 250–2500 Hz plus kurzer Klick, sehr kurz."""
+    t = zeitachse(0.12)
+    f = 56 + 190 * np.exp(-t * 34)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    x = bp(np.tanh(10 * body), 250, 2500) * np.exp(-t * 38)
+    x += 0.8 * bp(RNG.standard_normal(len(t)), 1200, 5000) * np.exp(-t * 260)
+    return x / (np.max(np.abs(x)) + 1e-9) * 0.6
+
+
 def clap():
     t = zeitachse(0.5)
     n = RNG.standard_normal(len(t))
@@ -89,12 +102,12 @@ def clap():
     for d in (0.0, 0.009, 0.019, 0.027):
         hk += np.exp(-np.clip(t - d, 0, None) * 190) * (t >= d)
     hk += 0.5 * np.exp(-t * 16)
-    return bp(n, 1000, 6000) * hk * 0.75
+    return (bp(n, 1000, 6000) + 0.6 * bp(n, 700, 1800)) * hk * 0.75
 
 
 def hat(offen=False):
     t = zeitachse(0.22 if offen else 0.05)
-    x = hp(RNG.standard_normal(len(t)), 8000, 4) * np.exp(-t * (20 if offen else 120))
+    x = hp(RNG.standard_normal(len(t)), 6500 if not offen else 5000, 4) * np.exp(-t * (20 if offen else 120))
     if offen:
         x += 0.3 * hp(np.sign(np.sin(2 * np.pi * 7100 * t) + np.sin(2 * np.pi * 5300 * t)), 6000) * np.exp(-t * 20)
     return x * (0.5 if offen else 0.4)
@@ -220,8 +233,8 @@ def render(dauer, sperren=(), sprache=None, einschlaege=(), riser_bis=(), stark_
     def frei(t):
         return not any(a <= t < b for a, b in sperren)
 
-    spur = {k: np.zeros(n) for k in ("kick", "clap", "hat", "ohat", "stab", "fx")}
-    K, CL = kick(), clap()
+    spur = {k: np.zeros(n) for k in ("kick", "knack", "clap", "hat", "ohat", "stab", "fx")}
+    K, KN, CL = kick(), knack(), clap()
     takte = int(math.ceil(dauer / TAKT))
     schritte = []
     for b in range(takte + 1):
@@ -234,8 +247,11 @@ def render(dauer, sperren=(), sprache=None, einschlaege=(), riser_bis=(), stark_
             if letzte4 and v == 3:              # Fill: Kick auf 16tel 0 und 2
                 lege(spur["kick"], K, t, 0.9)
                 lege(spur["kick"], K, t + 2 * S16, 0.7)
+                lege(spur["knack"], KN, t, 0.9)
+                lege(spur["knack"], KN, t + 2 * S16, 0.7)
             else:
                 lege(spur["kick"], K, t)
+                lege(spur["knack"], KN, t)
             if v in (1, 3):
                 lege(spur["clap"], CL, t)
         for s in range(16):
@@ -265,7 +281,7 @@ def render(dauer, sperren=(), sprache=None, einschlaege=(), riser_bis=(), stark_
     if stark_ab is not None:
         offen = np.clip(offen + 0.25 * (t >= stark_ab), 0, 1)
     welle = 0.5 + 0.5 * np.sin(2 * np.pi * t / (8 * TAKT))             # langsames Auf und Zu über 8 Takte
-    basis = 260 + 520 * offen + 220 * welle
+    basis = 430 + 650 * offen + 300 * welle         # Resonanz im Bereich, den Handys wiedergeben (über ~400 Hz)
     acid_spur = acid(schritte, n, basis, 1900 + 900 * offen.mean(), 0.86)
 
     for a in einschlaege:
@@ -289,6 +305,7 @@ def render(dauer, sperren=(), sprache=None, einschlaege=(), riser_bis=(), stark_
                 side[i:i + len(lauf)] = np.minimum(side[i:i + len(lauf)], 1 - np.exp(-lauf / 0.07))
     rumble *= side
     acid_spur *= 0.55 + 0.45 * side                       # Pumpen
+    acid_spur *= ACID_SPRACHE ** np.clip(sprache, 0, 1)   # Melodie unter der Sprache leiser, Trommeln bleiben
 
     # Bus
     ir_l, ir_r = nachhall_ir(1.2, 4.5, 5), nachhall_ir(1.2, 4.5, 6)
@@ -298,16 +315,19 @@ def render(dauer, sperren=(), sprache=None, einschlaege=(), riser_bis=(), stark_
     d = int(0.75 * BEAT * SR)                              # punktiertes Achtel-Echo auf Acid und Stab
     echo = np.zeros(n)
     echo[d:] = (acid_spur[:-d] * 0.22 + spur["stab"][:-d] * 0.35)
-    mono = spur["kick"] * 0.95 + rumble * 0.3 + spur["clap"] * 0.5 + acid_spur * 1.0 + spur["fx"] * 0.8
-    L = mono + spur["hat"] * 0.22 + spur["ohat"] * 0.2 + spur["stab"] * 0.5 + hall_l + echo
-    R = mono + spur["hat"] * 0.26 + spur["ohat"] * 0.16 + spur["stab"] * 0.5 + hall_r + 0.6 * echo
+    mono = (spur["kick"] * 0.95 + spur["knack"] * 0.55 + rumble * 0.2 + spur["clap"] * 0.75 + acid_spur * 1.0
+            + spur["fx"] * 0.8)
+    L = mono + spur["hat"] * 0.4 + spur["ohat"] * 0.5 + spur["stab"] * 0.5 + hall_l + echo
+    R = mono + spur["hat"] * 0.44 + spur["ohat"] * 0.45 + spur["stab"] * 0.5 + hall_r + 0.6 * echo
     out = np.stack([L, R], 1)
-    # Klang fürs Handy: Tiefbass unter 35 Hz weg, unter 90 Hz etwas leiser, Druckbereich 120–300 Hz etwas lauter
+    # Klang fürs Handy: Tiefbass unter 35 Hz weg, unter 100 Hz deutlich leiser (sonst bestimmt der Sub die Spitze
+    # und alles Hörbare muss leiser sein), Druck 120–300 Hz und Biss 0,9–3,5 kHz lauter
     for c in range(2):
         x = hp(out[:, c], 35, 2)
-        tief = lp(x, 90, 2)
+        tief = lp(x, 100, 2)
         druck = bp(x, 120, 300, 2)
-        out[:, c] = x - 0.6 * tief + 0.35 * druck
+        biss = bp(x, 900, 3500, 2)
+        out[:, c] = x - 0.75 * tief + 0.25 * druck + 0.45 * biss
     out = np.tanh(out * 1.3) / 1.3
     ausblenden = np.clip((dauer + 0.3 - t) / 1.5, 0, 1)
     out *= ausblenden[:, None]

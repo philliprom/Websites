@@ -18,8 +18,13 @@ import plan as P  # noqa: E402
 SR = 48000
 RNG = np.random.default_rng(3)
 BEAT_DB = float(os.environ.get("BEAT_DB", -9.0))      # Pegel des Beats (Spitze −1 dBFS vor dem Absenken)
-DUCK_TIEF = float(os.environ.get("DUCK_TIEF", -2.0))    # Absenkung unter der Stimme: Kick und Bass
-DUCK_HOCH = float(os.environ.get("DUCK_HOCH", -7.0))    # Absenkung unter der Stimme: Acid, Hats, Clap
+DUCK_TIEF = float(os.environ.get("DUCK_TIEF", -2.0))    # Absenkung unter der Stimme: unter 250 Hz (Kick, Bass)
+DUCK_TIEF_SILBE = float(os.environ.get("DUCK_TIEF_SILBE", -3.0))  # zusätzlich unter 250 Hz in lauten Silben
+DUCK_MITTE = float(os.environ.get("DUCK_MITTE", -6.0))  # 250–1500 Hz (Kick-Knack, Acid), nur in lauten Silben
+DUCK_PRAES = float(os.environ.get("DUCK_PRAES", -12.0))  # 1,5–5 kHz (Konsonanten), nur in lauten Silben
+DUCK_HOCH = float(os.environ.get("DUCK_HOCH", -4.0))    # über 5 kHz (Hats), nur in lauten Silben
+BEAT_OBEN = float(os.environ.get("BEAT_OBEN", 6.0))     # zusätzlich über 250 Hz: das, was Handys wiedergeben
+GERAEUSCHE = os.environ.get("GERAEUSCHE", "0") == "1"   # Wisch, Aufschlag, Tippen …: aus (nur der Beat trägt)
 
 
 def db(x):
@@ -131,6 +136,26 @@ def entzischen(x, schwelle_db=-34.0, hoechstens_db=-7.0):
     return x - (1 - g) * band
 
 
+def silben_druck(st, angriff=0.005, rueckgang=0.08, unten=-45.0, spanne=20.0, vorlauf=0.02):
+    """Dynamischer Sidechain: 0 zwischen den Wörtern, 1 in lauten Silben (schnell rein, in 80 ms wieder raus).
+    Mit Vorlauf: der Beat weicht schon 20 ms vor einem Laut aus, damit Anlaute wie „k“ in „kriecht“ nicht unter
+    einem Kick oder Clap verschwinden. Gerechnet mit 1 kHz und dann auf 48 kHz gedehnt."""
+    hop = SR // 1000
+    k = len(st) // hop
+    e = np.sqrt((st[:k * hop].reshape(k, hop) ** 2).mean(1)) + 1e-9
+    roh = np.clip((20 * np.log10(e) - unten) / spanne, 0, 1)
+    a, r = np.exp(-1 / (angriff * 1000)), np.exp(-1 / (rueckgang * 1000))
+    s = np.zeros(k)
+    v = 0.0
+    for i in range(k):
+        c = a if roh[i] > v else r
+        v = c * v + (1 - c) * roh[i]
+        s[i] = v
+    L = int(vorlauf * 1000)
+    s = np.maximum.reduce([np.concatenate([s[j:], np.zeros(j)]) for j in range(0, L + 1, 2)])
+    return np.interp(np.arange(len(st)), np.arange(k) * hop, s)
+
+
 def main():
     tl = P.timeline()
     ks = P.karten(tl)
@@ -189,10 +214,25 @@ def main():
     k = int(0.12 * SR)
     duck = np.convolve(zeile, np.ones(k) / k, "same")
     musik = beat[:n] if len(beat) >= n else np.pad(beat, ((0, n - len(beat)), (0, 0)))
-    tief = np.stack([filt(musik[:, c], "lowpass", 250) for c in range(2)], 1)
-    hoch = musik - tief
-    musik = db(BEAT_DB) * (tief * (db(DUCK_TIEF) ** duck)[:, None] + hoch * (db(DUCK_HOCH) ** duck)[:, None])
+    baender = []
+    rest = musik
+    for grenze in (250, 1500, 5000):
+        teil = np.stack([filt(rest[:, c], "lowpass", grenze) for c in range(2)], 1)
+        baender.append(teil)
+        rest = rest - teil
+    baender.append(rest)
+    druck = silben_druck(st)
+    druck_k = silben_druck(filt(st, "bandpass", [1500, 6000]), unten=-58.0, spanne=16.0)   # Konsonanten
+    stufen = [db(DUCK_TIEF) ** duck * db(DUCK_TIEF_SILBE) ** druck, db(DUCK_MITTE) ** druck, db(DUCK_PRAES) ** np.maximum(druck, druck_k),
+              db(DUCK_HOCH) ** np.maximum(druck, druck_k)]
+    musik = db(BEAT_DB) * sum(b * g[:, None] * (db(BEAT_OBEN) if k else 1.0)
+                              for k, (b, g) in enumerate(zip(baender, stufen)))
 
+    if os.environ.get("STEMS"):
+        for name, x in (("stem_stimme", st), ("stem_fx", fx), ("stem_musik", musik.mean(1))):
+            sf.write(os.path.join(HERE, "build", f"{name}.wav"), x.astype(np.float32), SR)
+    if not GERAEUSCHE:
+        fx[:] = 0.0
     trocken = st + fx
     mit = np.stack([trocken, trocken], 1) + musik
     ohne = np.stack([trocken, trocken], 1)
