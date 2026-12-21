@@ -55,7 +55,17 @@ und Kasse sind ohne Namen und Logos. Der Gamer bleibt ohne Namen.
 | `out/beschreibung.txt` | Beschreibung mit Kommentar-Frage, Aufruf zum Folgen und Hashtags |
 | `out/kommentar.txt` | angepinnter Kommentar mit Antworten zur Auswahl |
 
-<!-- PRUEFUNG -->
+## Prüfung der fertigen Fassung (21.12.2026)
+
+- **Bilder:** 2289 von 2289 (76,3 s bei 30 fps), keine Lücken.
+- **Lautheit:** −14,1 LUFS, echte Spitze −1,8 dBTP (`lautheit.py … -14.0`).
+- **Aussprache im Endmix** (`aussprache_endmix.py`): 16 von 18 Zeilen exakt. Die beiden Abweichungen sind nur
+  Schreibweisen der Erkennung („23. Dezember“ statt „Dreiundzwanzigster Dezember“, „am 23.“ statt „Am dreiundzwanzigsten“),
+  gesprochen ist es richtig.
+- **Kontaktbogen** (alle 2 s) und Einzelbilder an den Schildern: „NOCH 1 TÜRCHEN“ über dem Kopf des Bürgermeisters,
+  „KLIMPER“ auf Brusthöhe des Kassierers, „AUTOS: 0“ oben über der Familie. Kein Schild verdeckt ein Gesicht.
+- **Korrekturen nach dem Vollrendern:** 10a/10b neu gerendert (größere Münzen, Kamera links von Oma, damit die Münzen
+  sichtbar sind). Titelbild mit `RUNTER=120` (Kopf ganz unter der Schlagzeile).
 
 ## Ablauf (Befehle aus diesem Ordner)
 
