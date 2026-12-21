@@ -44,7 +44,7 @@ LINES = [
     ("l22", "Nach nicht einmal zwei Jahren wird er begnadigt. Vom Kaiser."),
     ("l23", "Heute steht er in Bronze vor dem Rathaus Köpenick."),
     ("l24", "Und sein Trick hat einen eigenen Namen: die Köpenickiade."),
-    ("l25", "Mehr alte Akten? Dann folg dem Kanal."),
+    ("l25", "Mehr alte Akten? Dann folge dem Kanal."),
 ]
 
 SAY = dict(LINES)

@@ -1,0 +1,227 @@
+{
+ "l01": {
+  "take": "l01_kramer_4",
+  "wer": 0.0,
+  "pde": 0.995,
+  "f0": 94,
+  "tempo": 1.72,
+  "min_sicher": 0.365,
+  "rand": -40.2
+ },
+ "l02": {
+  "take": "l02_kramer_1",
+  "wer": 0.0,
+  "pde": 0.998,
+  "f0": 95,
+  "tempo": 2.9,
+  "min_sicher": 0.565,
+  "rand": -49.1
+ },
+ "l03": {
+  "take": "l03_kramer_2",
+  "wer": 0.0,
+  "pde": 0.987,
+  "f0": 104,
+  "tempo": 2.75,
+  "min_sicher": 0.815,
+  "rand": -76.9
+ },
+ "l04": {
+  "take": "l04_kramer_2",
+  "wer": 0.0,
+  "pde": 0.992,
+  "f0": 91,
+  "tempo": 3.33,
+  "min_sicher": 0.954,
+  "rand": -80.1
+ },
+ "l05": {
+  "take": "l05_kramer_1",
+  "wer": 0.0,
+  "pde": 0.985,
+  "f0": 79,
+  "tempo": 1.52,
+  "min_sicher": 0.642,
+  "rand": -70.7
+ },
+ "l06": {
+  "take": "l06_kramer_2",
+  "wer": 0.0,
+  "pde": 0.997,
+  "f0": 90,
+  "tempo": 2.65,
+  "min_sicher": 0.944,
+  "rand": -53.8
+ },
+ "l07": {
+  "take": "l07_kramer_1",
+  "wer": 0.0,
+  "pde": 0.998,
+  "f0": 87,
+  "tempo": 2.82,
+  "min_sicher": 0.912,
+  "rand": -81.2
+ },
+ "l08": {
+  "take": "l08_kramer_1",
+  "wer": 0.0,
+  "pde": 0.996,
+  "f0": 94,
+  "tempo": 2.55,
+  "min_sicher": 0.629,
+  "rand": -71.0
+ },
+ "l09": {
+  "take": "l09_kramer_2",
+  "wer": 0.0,
+  "pde": 0.999,
+  "f0": 94,
+  "tempo": 2.26,
+  "min_sicher": 0.744,
+  "rand": -82.5
+ },
+ "l10": {
+  "take": "l10_kramer_1",
+  "wer": 0.0,
+  "pde": 0.997,
+  "f0": 85,
+  "tempo": 3.43,
+  "min_sicher": 0.966,
+  "rand": -50.4
+ },
+ "l11": {
+  "take": "l11_kramer_1",
+  "wer": 0.0,
+  "pde": 0.999,
+  "f0": 87,
+  "tempo": 2.19,
+  "min_sicher": 0.86,
+  "rand": -45.2
+ },
+ "l12": {
+  "take": "l12_kramer_2",
+  "wer": 0.0,
+  "pde": 0.999,
+  "f0": 106,
+  "tempo": 2.55,
+  "min_sicher": 0.928,
+  "rand": -81.2
+ },
+ "l13": {
+  "take": "l13_kramer_1",
+  "wer": 0.0,
+  "pde": 0.998,
+  "f0": 93,
+  "tempo": 2.4,
+  "min_sicher": 0.956,
+  "rand": -90.2
+ },
+ "l14": {
+  "take": "l14_kramer_2",
+  "wer": 0.0,
+  "pde": 0.999,
+  "f0": 86,
+  "tempo": 2.36,
+  "min_sicher": 0.849,
+  "rand": -81.7
+ },
+ "l15": {
+  "take": "l15_kramer_1",
+  "wer": 0.0,
+  "pde": 0.999,
+  "f0": 98,
+  "tempo": 1.69,
+  "min_sicher": 0.558,
+  "rand": -87.9
+ },
+ "l16": {
+  "take": "l16_kramer_1",
+  "wer": 0.0,
+  "pde": 0.997,
+  "f0": 104,
+  "tempo": 2.65,
+  "min_sicher": 0.736,
+  "rand": -77.2
+ },
+ "l17": {
+  "take": "l17_kramer_1",
+  "wer": 0.0,
+  "pde": 0.994,
+  "f0": 84,
+  "tempo": 2.43,
+  "min_sicher": 0.941,
+  "rand": -78.6
+ },
+ "l18": {
+  "take": "l18_kramer_1",
+  "wer": 0.0,
+  "pde": 0.997,
+  "f0": 98,
+  "tempo": 2.26,
+  "min_sicher": 0.832,
+  "rand": -83.0
+ },
+ "l19": {
+  "take": "l19_kramer_2",
+  "wer": 0.0,
+  "pde": 1.0,
+  "f0": 98,
+  "tempo": 2.94,
+  "min_sicher": 0.863,
+  "rand": -81.4
+ },
+ "l20": {
+  "take": "l20_kramer_1",
+  "wer": 0.0,
+  "pde": 0.988,
+  "f0": 100,
+  "tempo": 1.69,
+  "min_sicher": 0.385,
+  "rand": -89.4
+ },
+ "l21": {
+  "take": "l21_kramer_1",
+  "wer": 0.0,
+  "pde": 0.996,
+  "f0": 79,
+  "tempo": 2.42,
+  "min_sicher": 0.751,
+  "rand": -88.8
+ },
+ "l22": {
+  "take": "l22_kramer_2",
+  "wer": 0.0,
+  "pde": 0.993,
+  "f0": 87,
+  "tempo": 2.91,
+  "min_sicher": 0.876,
+  "rand": -77.4
+ },
+ "l23": {
+  "take": "l23_kramer_2",
+  "wer": 0.0,
+  "pde": 0.995,
+  "f0": 92,
+  "tempo": 2.94,
+  "min_sicher": 0.835,
+  "rand": -71.2
+ },
+ "l24": {
+  "take": "l24_kramer_4",
+  "wer": 0.0,
+  "pde": 0.995,
+  "f0": 95,
+  "tempo": 2.17,
+  "min_sicher": 0.623,
+  "rand": -69.1
+ },
+ "l25": {
+  "take": "l25_kramer_4",
+  "wer": 0.0,
+  "pde": 0.989,
+  "f0": 85,
+  "tempo": 2.24,
+  "min_sicher": 0.927,
+  "rand": -71.6
+ }
+}

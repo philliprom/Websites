@@ -149,6 +149,19 @@ def kopf_profil(d, x, y, s, wert=255):
     d.polygon([(x + px * k, y + py * k) for px, py in pts], fill=wert)
 
 
+def kopf_front(d, x, y, s, wert=255):
+    """Brustbild von vorn mit Schirmmütze (Silhouette), Mitte unten (x, y), Höhe s."""
+    k = s / 100.0
+    d.pieslice([x - 50 * k, y - 42 * k, x + 50 * k, y + 42 * k], 180, 360, fill=wert)       # Schultern
+    d.rectangle([x - 10 * k, y - 56 * k, x + 10 * k, y - 34 * k], fill=wert)              # Hals
+    d.ellipse([x - 17 * k, y - 90 * k, x + 17 * k, y - 48 * k], fill=wert)                 # Kopf
+    d.ellipse([x - 21 * k, y - 75 * k, x - 13 * k, y - 62 * k], fill=wert)                 # Ohren
+    d.ellipse([x + 13 * k, y - 75 * k, x + 21 * k, y - 62 * k], fill=wert)
+    d.polygon([(x - 19 * k, y - 85 * k), (x + 19 * k, y - 85 * k), (x + 25 * k, y - 98 * k),
+               (x - 25 * k, y - 98 * k)], fill=wert)                                         # Mütze
+    d.chord([x - 21 * k, y - 89 * k, x + 21 * k, y - 77 * k], 0, 180, fill=wert)           # Schirm
+
+
 def lok(d, x, y, s, wert=255):
     """Dampflok von der Seite, Mitte unten (x, y), Länge s."""
     k = s / 100.0
@@ -319,7 +332,7 @@ def rathaus(seed=3, wachen=True, denkmal=False):
 def gitter(seed=4, tuer_offen=False):
     z = ziegel(H, W, 70, 28, seed)
     b = 0.10 * z + 0.02
-    fx0, fx1, fy0, fy1 = 1220, 1520, 150, 390
+    fx0, fx1, fy0, fy1 = 1440, 1720, 110, 330
     fen = maske(lambda d: d.rectangle([fx0, fy0, fx1, fy1], fill=255))
     b = auf(b, fen, 1.0)
     b += 0.55 * strahlen((fx0 + fx1) / 2, (fy0 + fy1) / 2, 125, 14, 14, seed)
@@ -496,19 +509,19 @@ def amt(seed=11):
     b = 0.07 + 0.05 * wolke(H, W, 100, seed, 3)
     holz = 0.5 + 0.5 * np.sin(np.linspace(0, 60 * math.pi, W))[None, :] * 0.2
     b = b + 0.06 * holz * verlauf(1, 0.6)
-    schalter = maske(lambda d: (d.rectangle([700, 330, 1220, 760], fill=255)))
+    schalter = maske(lambda d: (d.rectangle([860, 330, 1380, 760], fill=255)))
     b = auf(b, schalter, 0.5 + 0.25 * wolke(H, W, 50, seed + 2, 2))
-    stab = maske(lambda d: [d.rectangle([x, 330, x + 10, 760], fill=255) for x in range(740, 1200, 60)])
+    stab = maske(lambda d: [d.rectangle([x, 330, x + 10, 760], fill=255) for x in range(900, 1360, 60)])
     b = auf(b, stab, 0.06)
-    rahmen = maske(lambda d: d.rectangle([680, 310, 1240, 780], outline=255, width=24))
+    rahmen = maske(lambda d: d.rectangle([840, 310, 1400, 780], outline=255, width=24))
     b = auf(b, rahmen, 0.04)
-    schild = maske(lambda d: d.rectangle([640, 150, 1280, 270], fill=255))
+    schild = maske(lambda d: d.rectangle([800, 150, 1440, 270], fill=255))
     b = auf(b, schild, 0.62 + 0.1 * wolke(H, W, 40, seed + 5, 2))
     theke = maske(lambda d: d.rectangle([0, 780, W, H], fill=255))
     b = auf(b, theke, 0.05 + 0.04 * wolke(H, W, 40, seed + 3, 2))
     stapel = maske(lambda d: [d.rectangle([260 + i * 4, 740 - i * 9, 520 + i * 4, 746 - i * 9], fill=255) for i in range(12)])
     b = auf(b, stapel, 0.55)
-    b += 0.6 * leuchten(960, 545, 260, sx=1.2)
+    b += 0.6 * leuchten(1120, 545, 260, sx=1.2)
     return np.clip(b, 0, 1)
 
 
@@ -558,10 +571,11 @@ def quittung(seed=14):
               "bescheinigt", "Cöpenick, den 16. Oktober 1906"]
     for i, z in enumerate(zeilen):
         d.text((340, 360 + i * 92), z, font=font("schreib", 62), fill=tinte)
-    # Unterschrift als Schnörkel
+    # Unterschrift mit dem falschen Namen (so auf der echten Quittung), darunter ein Schnörkel
+    d.text((1090, 770), "v. Malzahn", font=font("fraktur", 112), fill=tinte)
     pts = []
     for t in np.linspace(0, 1, 160):
-        pts.append((1080 + 420 * t + 40 * math.sin(t * 25), 880 + 30 * math.sin(t * 13) - 60 * t))
+        pts.append((1090 + 470 * t + 22 * math.sin(t * 25), 915 + 14 * math.sin(t * 13) - 18 * t))
     d.line(pts, fill=tinte, width=6)
     return np.asarray(im, dtype=np.float32) / 255
 
@@ -570,7 +584,7 @@ def zeitung(seed=15):
     b = 0.05 + 0.04 * wolke(H, W, 150, seed, 3)
     im = Image.fromarray((np.clip(b, 0, 1) * 255).astype(np.uint8))
     rng = np.random.default_rng(seed)
-    for k, (x, y, rot) in enumerate(((140, 140, -7), (900, 60, 5), (520, 420, -2))):
+    for k, (x, y, rot) in enumerate(((1250, 130, 6), (180, 560, -8), (820, 500, -3))):
         p = papier(760, 980, seed + k, hell=0.82)
         bl = Image.fromarray((p * 255).astype(np.uint8))
         d = ImageDraw.Draw(bl)

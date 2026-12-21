@@ -145,12 +145,18 @@ def main():
     c18 = next(k for k in ks if k["lid"] == "l18")
     lege(fx, anschwellen(1.6), c18["stempel_t"] + P.SLAM - 1.6, -8)
 
-    # Beat unter der Stimme absenken (bis 8 dB), weich
-    sv = huellkurve(st, 0.04)
-    duck = np.clip((20 * np.log10(sv + 1e-6) + 45) / 20, 0, 1)
-    duck = np.convolve(duck, np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
+    # Beat während jeder Zeile (Zeitleiste) um 10 dB absenken, weich; in den Pausen kommt er voll zurück.
+    # (Nach der Hüllkurve allein war er auf leisen Zeilenenden so laut wie die Stimme: „Köpenick“ in l23.)
+    zeile = np.zeros(n)
+    for z in tl["zeilen"].values():
+        zeile[int(max(0.0, z["start"] - 0.06) * SR):int(min(n / SR, z["ende"] + 0.12) * SR)] = 1.0
+    k = int(0.12 * SR)
+    duck = np.convolve(zeile, np.ones(k) / k, "same")
     musik = beat[:n] if len(beat) >= n else np.pad(beat, ((0, n - len(beat)), (0, 0)))
-    musik = musik * db(-15.5) * (db(-8) ** duck)[:, None]
+    # Tiefen (Kick, 808) nur um 8 dB, Höhen (Hats, Clap, Glocke) um 15 dB: die Höhen verdecken sonst Konsonanten
+    tief = np.stack([filt(musik[:, c], "lowpass", 250) for c in range(2)], 1)
+    hoch = musik - tief
+    musik = db(-15.5) * (tief * (db(-8) ** duck)[:, None] + hoch * (db(-15) ** duck)[:, None])
 
     trocken = st + fx
     mit = np.stack([trocken, trocken], 1) + musik

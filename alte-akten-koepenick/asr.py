@@ -42,7 +42,13 @@ def asr(audio, sr):
     return words(audio, sr)[1]
 
 
+ZAHL.update({"1906": "neunzehnhundertsechs", "57": "siebenundfünfzig", "3500": "dreieinhalbtausend",
+             "sechzehnten": "sechzehn", "1996": "neunzehnhundertsechsundneunzig", "1908": "neunzehnhundertacht",
+             "köpenikiade": "köpenickiade"})
+
+
 def norm(s):
+    s = re.sub(r"(\d)\s*\.\s*(\d{3})\b", r"\1\2", s)          # 3.500 / „3 .500“ -> 3500
     s = unicodedata.normalize("NFKC", s.lower()).replace("ß", "ss").replace("-", " ").replace("%", " prozent ")
     out = []
     for w in re.sub(r"[^a-zäöü0-9' ]", " ", s).split():

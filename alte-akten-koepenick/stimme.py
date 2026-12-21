@@ -38,6 +38,8 @@ STIMMEN = {
                " True-crime podcast style, engaging and suspenseful, medium pace, crisp articulation.",
 }
 SEEDS = (11, 29)
+# von Hand festgelegte Takes (alle mit WER 0): l01 abgehackt wie im Text („Ein Schuster. Vorbestraft.“) statt als Aufzählung
+FEST = {"l01": "l01_kramer_4"}
 VARIANTEN = [(1, 0.8), (2, 0.9)]
 if os.environ.get("VAR"):                     # z. B. VAR="3:0.85,4:0.75" für weitere Takes einzelner Zeilen
     VARIANTEN = [(int(v.split(":")[0]), float(v.split(":")[1])) for v in os.environ["VAR"].split(",")]
@@ -150,6 +152,8 @@ def wahl():
             rand = r["rand"] > -40
             return (0 if ok else 1, r["wer"], lage, rand, -(r["sicher"] + 0.8 * r["min_sicher"]))
         k, r = sorted(cand, key=note)[0]
+        if FEST.get(lid) in rows:
+            k, r = FEST[lid], rows[FEST[lid]]
         shutil.copy(os.path.join(TAKES, f"{k}.wav"), os.path.join(CACHE, f"{lid}.wav"))
         out[lid] = dict(take=k, **{x: r[x] for x in ("wer", "pde", "f0", "tempo", "min_sicher", "rand")})
         warn = "" if r["wer"] == 0 and r["pde"] >= 0.85 and r["min_sicher"] >= 0.6 else "  <-- PRÜFEN"

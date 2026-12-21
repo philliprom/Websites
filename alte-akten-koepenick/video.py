@@ -130,7 +130,7 @@ def icon_bild(name, groesse):
     d = ImageDraw.Draw(im)
     c = s
     if name == "kopf":
-        SZ.kopf_profil(d, c, 2 * s - 2, s * 0.95)
+        SZ.kopf_front(d, c, 2 * s - 2, s * 0.95)
     elif name == "muetze":
         d.polygon([(c - 0.42 * s, c - 0.05 * s), (c - 0.36 * s, c - 0.34 * s), (c + 0.4 * s, c - 0.4 * s),
                    (c + 0.42 * s, c - 0.05 * s)], fill=255)
@@ -229,7 +229,7 @@ def platte(c):
         if c.get("schild"):
             d = ImageDraw.Draw(im)
             f = passend("anton", 96, c["schild"], 560)
-            d.text((960, 212), c["schild"], font=f, fill=(28, 4, 4), anchor="mm")
+            d.text((1120, 212), c["schild"], font=f, fill=(28, 4, 4), anchor="mm")
         _PLATTEN[key] = im
     return _PLATTEN[key]
 
@@ -278,8 +278,11 @@ def _vignette():
 def _korn(i):
     key = ("korn", i % 6)
     if key not in _CACHE:
+        # grobes, schwaches Korn (2×2-Klumpen): sieht nach Film aus, bläht die Datei aber nicht auf
         rng = np.random.default_rng(100 + i % 6)
-        _CACHE[key] = rng.normal(0, 5.0, (BH, BW, 1)).astype(np.float32)
+        k = rng.normal(0, 3.2, (BH // 2, BW // 2)).astype(np.float32)
+        k = np.asarray(Image.fromarray(k, mode="F").resize((BW, BH), Image.BILINEAR), dtype=np.float32)
+        _CACHE[key] = k[..., None]
     return _CACHE[key]
 
 
@@ -453,6 +456,17 @@ def bild(ks, i):
         p[..., 0] = np.roll(p[..., 0], (7, 4, 2)[nr], axis=1)
         if nr == 0:
             blitz = max(blitz, 0.2)
+    # alter Film: leichtes Flackern, Kratzer, Staub
+    rng = np.random.default_rng(10_000 + i)
+    p *= 1 + 0.03 * (rng.random() - 0.5)
+    for _ in range(int(rng.integers(0, 3))):
+        x = int(rng.integers(0, PW - 2))
+        hell = rng.random() < 0.5
+        p[:, x:x + 2] = p[:, x:x + 2] * 0.7 + (60 if hell else 0) * 0.3
+    for _ in range(int(rng.integers(2, 8))):
+        x, y = int(rng.integers(0, PW - 4)), int(rng.integers(0, PH - 4))
+        r = int(rng.integers(1, 3))
+        p[y:y + r + 1, x:x + r + 1] *= 0.45
     if t < 0.25:                                    # Einstieg: Blitz zum ersten Schlag
         blitz = max(blitz, 0.45 * (1 - t / 0.25))
     if blitz:
