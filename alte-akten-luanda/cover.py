@@ -1,4 +1,4 @@
-"""Titelbild für ALTE AKTEN · Fall 04 (1080×1920): die Maschine von vorn, Zahl und Schlagzeile.
+"""Titelbild für ALTE AKTEN · Fall 04 (1080×1920): die Maschine von vorn und die Schlagzeile.
 
   vx/bin/python cover.py [ausgabe.png]      -> out/titelbild.png
 Schrift im sicheren Bereich und in der Mitte (3:4), die TikTok im Profilraster zeigt.
@@ -24,11 +24,11 @@ def main():
     d = np.clip((np.arange(V.BH) - 200) / 200, 0, 1) * np.clip((760 - np.arange(V.BH)) / 220, 0, 1)
     p = p * (1 - .50 * d[:, None, None])                                  # hinter der Schrift dunkler
     l = G.Lage(p.astype(np.float32), {})
-    gr = G.passend("anton", 270, "47 METER", 980)
-    l.setze(G.text("47 METER", "anton", gr, G.CREME, rand=8), 540, 460, 1, 1, "mm")
+    gr = G.passend("anton", 270, "FLUGZEUG", 960)
+    l.setze(G.text("FLUGZEUG", "anton", gr, G.CREME, rand=8), 540, 460, 1, 1, "mm")
     l.setze(G.stempel("GEKLAUT!", True, -6, 205), 540, 1110, 1, 1, "mm")
     l.setze(G.kasten("BIS HEUTE SPURLOS", 104), 540, 1330, 1, 1, "mm")
-    l.setze(G.kasten("ALTE AKTEN · FALL 04: LUANDA", 38, G.SCHWARZ, G.CREME, "mono", 235), 540, 1456, 1, 1, "mm")
+    l.setze(G.kasten("47 METER LANG · FALL 04: LUANDA", 38, G.SCHWARZ, G.CREME, "mono", 235), 540, 1456, 1, 1, "mm")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     Image.fromarray(np.clip(l.p + V.korn(3)[..., None] * 3.5, 0, 255).astype(np.uint8)).save(out)
     print(out)

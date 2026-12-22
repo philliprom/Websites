@@ -535,10 +535,10 @@ def flughafen():
     B.leer(); himmel(8, 2.2, .36, .9, 1.0, seed=1.2); sonne(24, 10, 1.7, .8)
     wiese(); bahn(True, 1500, 45, (0, 0), 9.0)
     t = B.beton("taxi", .17, 9.0, .1)
-    B.quader("vorfeld", -170, 60, -190, -84, -.02, .005, t); B.quader("rollweg", -400, 340, -66, -48, -.02, .005, t); B.quader("quer", 312, 332, -66, 24, -.02, .005, t)
-    B.quader("quer", -100, -78, -90, -60, -.02, .005, t); B.quader("quer", 20, 38, -90, -60, -.02, .005, t); B.quader("quer", -160, -142, -66, 0, -.02, .005, t)
+    B.quader("vorfeld", -170, 60, -190, -84, -.02, .005, t); B.quader("rollweg", -400, 340, -66, -48, -.02, .030, t); B.quader("quer", 312, 332, -66, 24, -.02, .055, t)     # jede Fläche eigene Höhe, sonst schwarze Überlappung
+    B.quader("quer", -100, -78, -90, -60, -.02, .055, t); B.quader("quer", 20, 38, -90, -60, -.02, .055, t); B.quader("quer", -160, -142, -66, 0, -.02, .055, t)
     g = B.mat("rollinie", .5, .6)
-    B.quader("l", -400, 330, -57.2, -56.8, .006, .009, g)
+    B.quader("l", -400, 330, -57.2, -56.8, .060, .066, g)
     jet(ort=(-92, -124), kurs=80, hell=.7)
     for x, y, k in ((-20, -140, 95), (22, -138, 88)):
         jet(ort=(x, y), kurs=k, hell=.4)
@@ -605,7 +605,7 @@ def meer_oben():
     PUNKTE.update(jet=(3.7, -1.0, 66.0))
 
 
-def wrack3d():
+def wrack3d(mit=True):
     """Theorie eins: dieselbe Maschine auf dem Meeresgrund. Wassertrübung, Lichtstrahlen und Lichtmuster rechnet raum/unterwasser.py dazu."""
     B.leer(); B.bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = .0
     k = B.Knoten("sand", .3)
@@ -618,12 +618,13 @@ def wrack3d():
     for q in range(26):
         w, a, p = r.uniform(.02, .16), r.uniform(0, 6.28), r.uniform(0, 6.28)
         hz += .16 / (w * 14) * np.sin(w * (x * math.cos(a) + y * math.sin(a)) + p)
-    hz += 1.0 * np.exp(-(np.maximum(0, np.abs(x - 3) - 18) / 5) ** 2 - ((np.abs(y) - 3.0) / 2.2) ** 2)
+    hz += (1.0 if mit else .0) * np.exp(-(np.maximum(0, np.abs(x - 3) - 18) / 5) ** 2 - ((np.abs(y) - 3.0) / 2.2) ** 2)
     v = np.c_[x.ravel(), y.ravel(), hz.ravel()]; i = np.arange(n * n).reshape(n, n)
     B.netz("grund", v, np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4), k.m, True)
-    jet(ort=(0, 0), kurs=6, nick=-2.5, roll=11, hoehe=-1.75, fahrwerk=False, hell=.62)
+    if mit:
+        jet(ort=(0, 0), kurs=6, nick=-2.5, roll=11, hoehe=-1.75, fahrwerk=False, hell=.62)
     tr = B.mat("truemmer", .22, .6, .4)
-    for q in range(46):                                                  # Trümmerfeld
+    for q in range(46 if mit else 0):                                    # Trümmerfeld
         a, d = r.uniform(0, 6.28), r.uniform(8, 34)
         s = r.uniform(.12, .75)
         x0, y0 = 14 + d * math.cos(a), -8 + d * .6 * math.sin(a)
@@ -708,6 +709,11 @@ def dschungel3d():
     B.lampe((-34, -34, 40), (6, 0, 4), 90000, 10).visible_glossy = False                 # Mondlicht von hinten
     B.lampe((40, -10, 9), (18, 0, 4), 3600, 7).visible_glossy = False
     B.kamera((41.0, 8.4, 1.6), (12.0, -1.1, 4.3), 26)
+
+
+def meeresgrund():
+    """„Kein Wrack“: derselbe Meeresgrund, leer."""
+    wrack3d(False)
 
 
 def lichtmuster(ort, ziel, watt, winkel, feld=17.0):

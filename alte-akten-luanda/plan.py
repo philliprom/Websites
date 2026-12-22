@@ -20,17 +20,17 @@ MIT_BEAT = os.environ.get("MIT_BEAT") == "1"
 _3D = "3D-MODELL"
 BILDER = {}
 for _n, _l in (("nase", 37), ("platz_voll", 23), ("platz_leer", 23), ("abend", 25), ("rad", 24), ("heck", 24), ("rollen", 27), ("rollen_nah", 24), ("meer_jet", 26), ("meer_leer", 26),
-               ("meer_oben", 30), ("kabine", 21), ("flughafen", 30), ("wrack3d", 28), ("dschungel3d", 26)):
+               ("meer_oben", 30), ("kabine", 21), ("flughafen", 30), ("wrack3d", 28), ("meeresgrund", 28), ("dschungel3d", 26)):
     BILDER[_n] = dict(datei=f"raum/bild/{_n}.jpg", tiefe=f"raum/bild/{_n}.npz", linse=_l, skala=1.25, marke=_3D)
 for _n in ("draufsicht", "kreide_oben", "triebwerk"):
     BILDER[_n] = dict(datei=f"raum/bild/{_n}.jpg", skala=1.4, marke=_3D)
 for _n in ("karte_gross", "karte_guinea"):
     BILDER[_n] = dict(datei=f"raum/bild/{_n}.jpg", skala=1.6, marke="KARTE")
-BILDER["sitze"] = dict(datei="raum/film/sitze_%04d.png", folge=True, fps=15, n=18, marke=_3D + " · SCHEMA", gamma=.90)
-BILDER["tanks"] = dict(datei="raum/film/tanks_%04d.png", folge=True, fps=15, n=23, marke=_3D + " · SCHEMA", gamma=.90)
+BILDER["sitze"] = dict(datei="raum/film/sitze_%04d.png", folge=True, fps=15, n=18, marke=_3D + " · SCHEMA", gamma=1.45)
+BILDER["tanks"] = dict(datei="raum/film/tanks_%04d.png", folge=True, fps=15, n=23, marke=_3D + " · SCHEMA", gamma=1.45)
 BILDER["start"] = dict(datei="raum/film/start_%04d.png", folge=True, fps=30, n=35, marke=_3D, gamma=.90)
 BILDER["radar"] = dict(datei="", radar=True, marke="GRAFIK")
-KI = ("akte maenner treppe cockpit schubhebel funk lotse rechnungen ingenieur mechaniker tankuhr kontrolle bildschirme fahnder satellit zeuge guinea taucher keller "
+KI = ("akte maenner treppe cockpit schubhebel funk lotse rechnungen ingenieur mechaniker bildschirme fahnder satellit zeuge guinea keller "
       "zerlegt teile familie entfuehrt").split()
 for _n in KI:
     BILDER[_n] = dict(datei=f"bilder/fertig/{_n}.jpg", tiefe=f"bilder/fertig/{_n}_t.png")
@@ -77,8 +77,8 @@ def S(von, bild, fahrt=None, **k):
 # ---------------------------------------------------------------- Einstellungen
 SCHNITTE = [
     S("l01", "nase", f((1.12, 1.22), .47, .52, px=(-.5, .5), pz=(0, 1.0)), fx=dict(staub=.5, dunst=.10)),
-    S("l01.2", "platz_voll", f((1.0, 1.05), .5, .5, pz=(0, 2.5)), fx=dict(staub=.4)),
-    S("l01.3", "platz_leer", f((1.0, 1.06), .5, .5, pz=(1.0, 3.5)), fx=dict(staub=.9, dunst=.16)),
+    S("l01.2", "platz_voll", f((1.18, 1.24), .45, .40, pz=(0, 2.0)), fx=dict(staub=.4), hell=1.3),
+    S("l01.3", "platz_leer", f((1.24, 1.31), .45, .40, pz=(2.0, 4.0)), fx=dict(staub=.9, dunst=.16), hell=1.15),
     S("l02", "funk", f((1.04, 1.20), .5, .47, px=(-30, 30)), fx=dict(staub=.4)),
     S("l02.2", "rollen", f((1.18, 1.06), .5, .46, px=(.7, -.7)), hell=.55, fx=dict(dunst=.14, staub=.3)),
     S("l02.4", "meer_leer", f((1.0, 1.08), .5, .5, pz=(0, 6)), fx=dict(dunst=.10)),
@@ -104,8 +104,8 @@ SCHNITTE = [
     S("l09", "cockpit", f((1.0, 1.10), .5, (.46, .42)), fx=dict(staub=.4)),
     S("l09.4", "cockpit", f((1.16, 1.03), .5, (.50, .52)), fx=dict(staub=.4)),
     S("l10", "schubhebel", f((1.05, 1.24), .5, .5, px=(-30, 30)), fx=dict(staub=.4)),
-    S("l10.2", "triebwerk", f((1.0, 1.10), .5, .5), beben=.5, fx=dict(fan=dict(von=2, bis=26), dunst=.08)),
-    S("l10.4", "triebwerk", f((1.45, 1.75), .5, .5), beben=1.0, fx=dict(fan=dict(von=26, bis=60), dunst=.08)),
+    S("l10.2", "triebwerk", f((1.0, 1.10), .5, .5), beben=.5, fx=dict(fan=dict(von=1.5, bis=11), dunst=.08)),
+    S("l10.4", "triebwerk", f((1.45, 1.75), .5, .5), beben=1.0, fx=dict(fan=dict(von=11, bis=34), dunst=.08)),
     S("l11", "rollen", f((1.0, 1.14), .5, .48, px=(-.6, .6), pz=(0, 7)), fx=dict(dunst=.14, staub=.5), beben=.25),
     S("l11.4", "lotse", f((1.24, 1.08), .5, .46, px=(30, -30)), fx=dict(staub=.4)),
     S("l11.6", "rollen_nah", f((1.02, 1.12), .5, .5, px=(-.3, .3), pz=(0, 1.2)), fx=dict(dunst=.16, staub=.4), hell=.85, beben=.4),
@@ -118,12 +118,12 @@ SCHNITTE = [
     S("l14", "meer_jet", f((1.12, 1.0), .5, .46, px=(-2, 2)), fx=dict(dunst=.10)),
     S("l14.3", "meer_oben", f((1.0, 1.14), .5, .46, px=(-5, 5)), fx=dict(dunst=.20)),
     S("l14.6-0.05", "radar", f((1.0, 1.10)), fx=dict(radar=dict(ziel=.62))),
-    S("l15", "tankuhr", f((1.24, 1.06), .5, .5, px=(-32, 32)), fx=dict(staub=.4)),
+    S("l15", "kabine", f((1.75, 1.45), (.34, .40), (.56, .54), pz=(1.2, 0)), fx=dict(staub=.6, dunst=.08)),
     S("l15.4", "karte_gross", f((1.12, 1.0), (.54, .5), (.55, .5)), fx=dict(dunst=.08)),
     S("l15.7-0.10", "karte_gross", f((1.17, 1.09), .57, .60), fx=dict(dunst=.08)),
     S("l16", "bildschirme", f((1.02, 1.14), .5, .5, px=(-36, 36), pz=(0, .16)), fx=dict(staub=.4, roehre=4)),
     S("l16.4", "bildschirme", f((1.62, 1.48), (.42, .56), .40, px=(26, -26)), fx=dict(staub=.4, roehre=5)),
-    S("l16.6", "kontrolle", f((1.04, 1.18), .5, .5, px=(-36, 36)), fx=dict(dunst=.20, staub=.4)),
+    S("l16.6", "rollen_nah", f((1.06, 1.24), .5, .47, px=(.3, -.3), pz=(0, 1.6)), fx=dict(dunst=.20, staub=.4), beben=.7),
     S("l16.10", "meer_oben", f((1.35, 1.75), (.51, .536), (.46, .447)), fx=dict(dunst=.16)),
     S("l17", "fahnder", f((1.02, 1.14), .5, .5, px=(-36, 36), pz=(0, .16)), fx=dict(staub=.4)),
     S("l17.3", "satellit", f((1.18, 1.04), .5, .5, px=(36, -36), dreh=(-2, 2)), fx=dict(staub=.25)),
@@ -133,7 +133,7 @@ SCHNITTE = [
     S("l18.4", "guinea", f((1.22, 1.06), .5, .5, px=(34, -34)), fx=dict(regen=.8, dunst=.14)),
     S("l18.8", "karte_guinea", f((1.0, 1.10), .5, .5), fx=dict(dunst=.08)),
     S("l18.12", "guinea", f((1.65, 1.5), (.44, .55), .46, px=(26, -26)), fx=dict(regen=.8, dunst=.14), dunkel=.7),
-    S("l19", "taucher", f((1.04, 1.18), .5, .5, px=(-34, 34)), fx=dict(blasen=.8, dunst=.14)),
+    S("l19", "meeresgrund", f((1.02, 1.12), .5, .48, px=(-1.2, 1.2), pz=(0, 2.0)), fx=dict(strahlen=.30, blasen=.8, dunst=.12, lampe=dict(weg=[(0, .20, .62), (1, .74, .54)], r=.30, dunkel=.42))),
     S("l19.2", "meer_leer", f((1.6, 1.42), (.42, .58), .66), fx=dict(dunst=.10)),
     S("l19.4", "radar", f((1.22, 1.10)), fx=dict(radar=dict(ziel=None))),
     S("l20", "fahnder", f((1.7, 1.52), (.42, .56), .42, px=(26, -26)), fx=dict(staub=.4), dunkel=.85),

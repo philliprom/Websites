@@ -8,7 +8,7 @@ from PIL import Image
 import unterwasser
 
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bild")
-LUFT = {"wrack3d": unterwasser.wasser, "dschungel3d": unterwasser.nebel}       # Wasser und Nebel erst hier, nach der Tiefe
+LUFT = {"wrack3d": unterwasser.wasser, "meeresgrund": unterwasser.wasser, "dschungel3d": unterwasser.nebel}       # Wasser und Nebel erst hier, nach der Tiefe
 for p in sorted(glob.glob(os.path.join(HERE, "*.png"))):
     n = p[:-4]
     if os.path.exists(n + ".jpg") and os.path.getmtime(n + ".jpg") > os.path.getmtime(p):

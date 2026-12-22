@@ -107,8 +107,12 @@ def main():
     torch.set_num_threads(int(os.environ.get("THREADS", 2)))
     P = M = None
     alle = {}
+    sys.path.insert(0, os.path.dirname(HERE))
+    import plan
     for p in sorted(glob.glob(os.path.join(roh, "*.png")), key=os.path.getmtime):
         n, s = os.path.basename(p)[:-4].rsplit("_", 1)
+        if n not in plan.KI or not os.path.getsize(p):                                   # im Schnitt durch 3D-Bilder ersetzt
+            continue
         if n not in WAHL or WAHL[n] == int(s):
             alle[n] = p
     for n, p in alle.items():

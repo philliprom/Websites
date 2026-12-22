@@ -120,8 +120,11 @@ def aufnahme(name, f, rot=False, statt=None):
     if art == "meter" and (px or py or pz):
         for _ in range(5):
             Z = np.maximum(_probe(K, X, Y), .25)
-            X = BW / 2 + ((X0 - BW / 2) * (Z - pz) + brenn * px) / Z
-            Y = BH / 2 + ((Y0 - BH / 2) * (Z - pz) + brenn * py) / Z
+            q = pz / Z                                               # ganz Nahes bewegt sich höchstens so weit, dass nichts aufreißt
+            q = q / (1 + np.abs(q) / .42)
+            sx, sy = brenn * px / Z, brenn * py / Z
+            X = X0 - (X0 - BW / 2) * q + sx / (1 + np.abs(sx) / 95.0)
+            Y = Y0 - (Y0 - BH / 2) * q + sy / (1 + np.abs(sy) / 95.0)
     elif art == "naehe" and (px or py or pz):
         for _ in range(4):
             d = _probe(K, X, Y) - .45
@@ -322,13 +325,29 @@ def _radar_fest():
 
 
 RADAR_M, RADAR_R = (540.0, 780.0), 452.0
+RADAR_ZEILEN = (("TRANSPONDER", "AUS"), ("LICHTER", "AUS"), ("FUNK", "KEINE ANTWORT"), ("SIGNAL", "WEG"))
 _RD = {}
+
+
+def _radar_zeilen():
+    """Messdaten unter dem Schirm: je Zeile ein Bild (0…1)."""
+    from PIL import ImageDraw
+    aus = []
+    for j, (a, b) in enumerate(RADAR_ZEILEN):
+        im = Image.new("L", (BW, BH), 0)
+        d, y = ImageDraw.Draw(im), 1312 + 62 * j
+        d.text((112, y), a, fill=150, font=G.F("mono", 32))
+        d.text((560, y), b, fill=250 if j == 3 else 205, font=G.F("mono", 32))
+        for x in range(112 + int(G.F("mono", 32).getlength(a)) + 18, 540, 14):
+            d.rectangle((x, y + 26, x + 3, y + 29), fill=80)
+        aus.append(np.asarray(im).astype(np.float32) / 255)
+    return aus
 
 
 def radar(t, u, ziel=None):
     """Umlaufender Strahl mit Nachleuchten; ziel = Anteil der Einstellung, nach dem der Punkt erlischt (None: leerer Schirm)."""
     if "f" not in _RD:
-        _RD["f"] = _radar_fest()
+        _RD["f"], _RD["z"] = _radar_fest(), _radar_zeilen()
     k, grund, n, w, d, innen = _RD["f"]
     a = (t * 2.9) % (2 * math.pi)
     hinter = np.mod(a - w, 2 * math.pi)                                          # Winkel hinter dem Strahl
@@ -351,6 +370,13 @@ def radar(t, u, ziel=None):
             b = math.exp(-(u - ziel) / .5)
             m = (np.minimum(np.abs((_xx * BW - x) - (_yy * BH - y)), np.abs((_xx * BW - x) + (_yy * BH - y))) < 5) & (np.hypot(_xx * BW - x, _yy * BH - y) < 40)
             L = L + m * .8 * b
+    y0 = int(RADAR_M[1] + RADAR_R + 6)                                              # Spiegelung auf dem Pult
+    n_ = min(BH - y0, y0)
+    sp = cv2.GaussianBlur(L[y0 - n_:y0][::-1].astype(np.float32), (0, 0), 7)
+    L[y0:y0 + n_] += .42 * sp * np.exp(-np.arange(n_, dtype=np.float32)[:, None] / 190)
+    for j, z in enumerate(_RD["z"]):                                                # Zeilen erscheinen nacheinander, die letzte blinkt
+        if u > .06 + .11 * j and (j < 3 or int(t * 7) % 3):
+            L = L + z * .85
     return L.astype(np.float32)
 
 
@@ -358,7 +384,7 @@ def radar(t, u, ziel=None):
 _FAN = {}
 
 
-def drehen(name, s, t, von, bis, hell=2.4):
+def drehen(name, s, t, von, bis, hell=7.0):
     """Schaufelrad im Einlauf drehen: Polarbild verschieben, mit der Drehzahl verwischen. von/bis = Drehzahl (rad/s)."""
     g, _, skala = quelle(name)
     q = P.punkte(name)
@@ -368,25 +394,40 @@ def drehen(name, s, t, von, bis, hell=2.4):
         n = 1440
         pol = cv2.warpPolar(g, (int(r), n), (cx, cy), r, cv2.INTER_LINEAR | cv2.WARP_POLAR_LINEAR)
         licht = cv2.GaussianBlur(np.vstack([pol, pol, pol]), (0, 0), sigmaX=2, sigmaY=60)[n:2 * n]        # Beleuchtung bleibt stehen, nur die Schaufeln drehen sich
-        _FAN[name] = (cx, cy, r, n, pol / np.maximum(licht, .02), licht)
-    cx, cy, r, n, muster, licht = _FAN[name]
+        muster = pol / np.maximum(licht, .02)
+        w_ = np.arange(n, dtype=np.float32)[:, None] / n * 2 * np.pi
+        for mitte, st in ((.5, .8), (2.7, .5), (4.4, .65)):                          # einzelne Schaufeln glänzen stärker: Drehung bleibt sichtbar
+            muster = muster * (1 + st * np.exp(-(((w_ - mitte + np.pi) % (2 * np.pi) - np.pi) / .13) ** 2))
+        rn = math.hypot(q["nabe"][0] - q["mitte"][0], q["nabe"][1] - q["mitte"][1]) * skala
+        c_ = np.arange(int(r), dtype=np.float32)[None]
+        ab = (w_ - c_ / rn * 2 * np.pi * 1.05 + np.pi) % (2 * np.pi) - np.pi
+        spirale = np.clip((.30 - np.abs(ab)) / .10, 0, 1) * np.clip((rn * .93 - c_) / 3, 0, 1) * np.clip((c_ - rn * .12) / 4, 0, 1)
+        yy, xx_ = np.mgrid[0:g.shape[0], 0:g.shape[1]].astype(np.float32)
+        ring = np.hypot(xx_ - cx, yy - cy) / r
+        ring = np.clip((ring - 1.0) / .03, 0, 1) * np.clip((1.50 - ring) / .06, 0, 1)                      # Einlauf heller, zum Rand hin mehr
+        grund = g * (1 + 2.4 * ring)
+        _FAN[name] = (cx, cy, r, n, muster, licht, spirale.astype(np.float32), grund.astype(np.float32))
+    cx, cy, r, n, muster, licht, spirale, grund = _FAN[name]
     d = max(.1, s["t1"] - s["t0"])
     x = t - s["t0"]
     w = von + (bis - von) * x / d
     phi = von * x + .5 * (bis - von) * x * x / d
-    m = np.roll(muster, int(round(phi / (2 * math.pi) * n)), axis=0)
-    b = int(abs(w) / 60 / (2 * math.pi) * n) | 1
+    k = int(round(phi / (2 * math.pi) * n))
+    m, sp = np.roll(muster, k, axis=0), np.roll(spirale, k, axis=0)
+    b = int(.45 * abs(w) / 60 / (2 * math.pi) * n) | 1
     if b > 1:
-        m = cv2.blur(np.vstack([m[-b:], m, m[:b]]), (1, b))[b:-b]
+        m, sp = (cv2.blur(np.vstack([q_[-b:], q_, q_[:b]]), (1, b))[b:-b] for q_ in (m, sp))
+    m = (m - .55) * 1.35 + .55                                                       # Schaufeln deutlicher
     R = int(math.ceil(r)) + 2
     x0, y0 = int(cx) - R, int(cy) - R
-    neu = cv2.warpPolar(m * licht, (2 * R, 2 * R), (cx - x0, cy - y0), r, cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP | cv2.WARP_POLAR_LINEAR)
+    h_ = np.maximum(m, 0) * licht * hell
+    h_ = np.where(h_ < .60, h_, .60 + .30 * (1 - np.exp(-(h_ - .60) / .30)))                              # hell, ohne auszubrennen
+    neu = cv2.warpPolar(np.maximum(h_, .92 * sp).astype(np.float32), (2 * R, 2 * R), (cx - x0, cy - y0), r, cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP | cv2.WARP_POLAR_LINEAR)
     yy, xx_ = np.mgrid[0:2 * R, 0:2 * R]
     rr = np.hypot(xx_ - (cx - x0), yy - (cy - y0))
     a = np.clip((r - 3 - rr) / 4, 0, 1)
-    g = g.copy()
+    g = grund.copy()
     t_ = g[y0:y0 + 2 * R, x0:x0 + 2 * R]
-    neu = np.where(neu * hell < .75, neu * hell, .75 + .30 * (1 - np.exp(-(neu * hell - .75) / .30)))      # hell, ohne auszubrennen
     t_[:] = t_ * (1 - a) + neu * a
     return g
 

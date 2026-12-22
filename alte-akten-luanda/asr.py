@@ -90,3 +90,5 @@ def wer(ref, hyp):
 # Fall 03: Schreibweisen, die Whisper für die Sprechzahlen verwendet
 ZAHL.update({"150": "hundertfünfzig", "150000000": "hundertfünfzig millionen", "40": "vierzig", "3000": "dreitausend", "200": "zweihundert", "10000": "zehntausend",
              "650": "sechshundertfünfzig", "300": "dreihundert", "45": "viereinhalb", "cm": "zentimeter", "gelsenkirchens": "gelsenkirchen"})
+# Fall 04: Whisper schreibt Zahlen als Ziffern
+ZAHL.update({"2003": "zweitausenddrei", "14": "vierzehn", "47": "siebenundvierzig", "2400": "zweitausendvierhundert", "2.400": "zweitausendvierhundert", "20": "zwanzig", "11": "elften"})

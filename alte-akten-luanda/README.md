@@ -16,7 +16,7 @@ Fadenkreuz, Aufflackern beim Schnitt). Text, Bilder und 3D-Modell sind eigen.
 | Beat | keiner (`MIT_BEAT=1` legt Schnitte und Pausen wieder auf 158 BPM, falls später ein Beat dazukommt) |
 | Schnitte und Aufflackern | hängen ohne Beat direkt an den gesprochenen Wörtern: Schnitt auf dem Wortanfang, Zucken auf betonten Wörtern |
 | Flugzeug | selbst gebautes 3D-Modell mit drei Triebwerken, Nieten, Cockpitscheiben, Fahrwerk, Schnittmodell der Kabine; von außen immer dieselbe Maschine |
-| Bewegung | 3D-Film „Start über die Kamera hinweg“, Sitze fliegen raus, zehn Tanks fallen rein, drehende Turbine, Radarschirm mit verlöschendem Punkt, Karte mit wachsendem Reichweitenkreis, Regen, Luftblasen, Funken |
+| Bewegung | 3D-Film „Start über die Kamera hinweg“, Sitze fliegen raus, zehn Tanks fallen rein, drehende Turbine, Radarschirm mit verlöschendem Punkt und Messdaten, Karte mit wachsendem Reichweitenkreis, Meeresgrund mit wandernden Lichtstrahlen und Suchlicht, Regen, Luftblasen, Funken |
 
 ## Fakten und Quellen (geprüft am 22.12.2026)
 
@@ -74,10 +74,12 @@ Kartenumrisse: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei.
 | `plan.py` | Schnittliste, Einblendungen, Untertitel; Anker sind Wörter |
 | `video.py` | Bilder 1080×1920 mit 30 fps: Tiefenfahrt, rote Farbkurve, Wetter und Licht, Radar, Turbine, Aufflackern, Korn |
 | `grafik.py` | Schrift und Grafik: Balken, Stempel, Maßband, Fadenkreuz, Rollweg, Karte, Funkwelle |
-| `raum/bau.py`, `raum/szenen3d.py`, `raum/film3d.py`, `raum/packen.py` | 3D-Modell in Blender, Standbilder und drei Filme; `raum/afrika.json` = Umrisse |
+| `raum/bau.py`, `raum/szenen3d.py`, `raum/film3d.py` | 3D-Modell in Blender, Standbilder und drei Filme; `raum/afrika.json` = Umrisse |
+| `raum/unterwasser.py`, `raum/packen.py` | Wasser und Nachtnebel nach Entfernung; Standbilder fürs Repo klein machen |
 | `bilder/prompts.py`, `ki_text.py`, `ki_bild.py`, `fertig.py` | Bildbeschreibungen, Erzeugung (FLUX.2-klein-4B, Apache-2.0), Zusammensetzen und Tiefenkarten (Depth-Anything-V2-Small, Apache-2.0) |
 | `ton.py`, `lautheit.py` | Bearbeitung der Stimme, −14 LUFS |
 | `pruefen.py`, `asr.py` | jede Zeile im fertigen Video per Whisper prüfen |
+| `technik.py` | Format, Lautheit, Standbilder, Aufflackern an jedem Schnitt |
 | `machen.sh` (`bilder.sh`, `schnitt.sh`), `cover.py` | alles nach Vertonung und Bildern; Titelbild |
 | `out/beschreibung.txt`, `out/kommentar.txt` | Texte für TikTok und den angepinnten Kommentar |
 
