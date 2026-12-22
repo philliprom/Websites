@@ -44,7 +44,10 @@ def pegel(x, fenster=0.012, hop=0.004):
 
 
 def hoeren(x, name):
-    """Whisper-Wörter einer Aufnahme, zwischengespeichert in build/worte/."""
+    """Wortzeiten einer Aufnahme: aus den Lauten (stimme/werkzeug/lautzeiten.py, genauer), sonst Whisper (build/worte/)."""
+    p = os.path.join(HERE, "stimme", os.path.splitext(name)[0] + ".json")
+    if os.path.exists(p):
+        return json.load(open(p))
     p = os.path.join(HERE, "build", "worte", os.path.splitext(os.path.basename(name))[0] + ".json")
     if not os.path.exists(p):
         os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -54,6 +57,14 @@ def hoeren(x, name):
 
 def wortzeiten(W, soll, dauer):
     """Sprechwörter (wie geschrieben) mit Zeiten; Whisper-Wörter werden auf die Soll-Wörter abgebildet."""
+    if isinstance(W, dict):                          # [Wort, erster Laut, letzter Laut] in derselben Reihenfolge wie im Text
+        L = W["woerter"]
+        assert len(L) == len(soll.split()), (len(L), len(soll.split()))
+        out = [[w, max(0, q[1] - .035), q[2] + .055, q[1], q[2]] for w, q in zip(soll.split(), L)]
+        for a, b in zip(out, out[1:]):
+            if a[2] > b[1]:
+                a[2] = b[1] = (a[4] + b[3]) / 2
+        return out
     ist, izeit = [], []
     for w, a, b, _p in W:
         teile = asr.norm(w)
@@ -107,8 +118,21 @@ def stille(x, unter=-38.0, mind=0.05):
     return out
 
 
-def grenze(st, a_ende, b_anfang, x):
-    """Pause zwischen zwei Wörtern: die stille Stelle am Übergang; ohne Pause der leiseste Punkt dazwischen."""
+def grenze(st, p, q, x):
+    """Pause zwischen den Wörtern p und q: die stille Stelle am Übergang; ohne Pause der leiseste Punkt dazwischen.
+    Sind die Laute bekannt, liegt der Schnitt immer zwischen dem letzten Laut von p und dem ersten von q."""
+    a_ende, b_anfang = p[2], q[1]
+    if len(p) > 3:
+        lo, hi = p[4] + .012, q[3] - .012
+        nah = [(max(u, lo), min(v, hi)) for u, v in st if min(v, hi) - max(u, lo) > .03]
+        if nah:
+            return max(nah, key=lambda z: z[1] - z[0])
+        if lo > len(x) / SR - .04:                   # der Nachsatz wurde nicht mehr gesprochen
+            return len(x) / SR - .01, len(x) / SR - .01
+        i, j = int(lo * SR), int(max(hi, lo + .012) * SR)
+        e = np.sqrt(np.convolve(x[max(0, i - 480):j + 480] ** 2, np.ones(480) / 480, "same"))[480:-480]
+        t = (i + int(np.argmin(e))) / SR
+        return t, t
     m = (a_ende + b_anfang) / 2
     nah = [(q, r) for q, r in st if r > a_ende - 0.18 and q < b_anfang + 0.18]
     if nah:
@@ -124,7 +148,7 @@ def saetze_aus(k, datei, nur):
     aus, pad = [], 0.035
     x = laden(os.path.join(HERE, "stimme", datei))
     ids = ST.abschnitt(k)
-    W = wortzeiten(hoeren(x, datei), " ".join(ST.SAY[i] for i in ids) + " Ende.", len(x) / SR)
+    W = wortzeiten(hoeren(x, datei), " ".join(ST.SAY[i] for i in ids) + (" Schluss." if os.path.splitext(datei)[0].endswith("g") else " Ende."), len(x) / SR)
     st = stille(x)
     x *= 10 ** (-20 / 20) / np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2))
     i = 0
@@ -136,8 +160,8 @@ def saetze_aus(k, datei, nur):
                 continue
             w = [list(q) for q in W[i + kopf:i + j + 1]]
             davor, danach = i + kopf - 1, i + j + 1
-            vor = grenze(st, W[davor][2], w[0][1], x) if davor >= 0 else None
-            nach = grenze(st, w[-1][2], W[danach][1], x)
+            vor = grenze(st, W[davor], w[0], x) if davor >= 0 else None
+            nach = grenze(st, w[-1], W[danach], x)
             a = vor[1] if vor else max(0.0, next((r for q, r in st if q < 0.02), w[0][1] - 0.03))
             b = nach[0] if danach < len(W) - 1 or W[danach][2] - W[danach][1] > .05 else len(x) / SR - .01      # Nachsatz „Ende.“ nicht gesprochen
             ko = min(pad, max(.004, (vor[1] - vor[0]) * .5)) if vor else pad               # ohne Pause kein Vorlauf vom Nachbarwort
@@ -147,7 +171,7 @@ def saetze_aus(k, datei, nur):
             for p, q in zip(w, w[1:]):
                 if p[0][-1] != ",":
                     continue
-                g = grenze(st, p[2], q[1], x)
+                g = grenze(st, p, q, x)
                 if g and a < g[0] and g[1] < b and g[1] - g[0] > P_KOMMA:
                     weg.append((g[0] + P_KOMMA * .6, g[1] - P_KOMMA * .4))
             teile, t0, f = [], a - ko, int(0.008 * SR)

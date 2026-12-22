@@ -45,7 +45,27 @@ def klon(im, mitte, r, versatz):
     return Image.fromarray(np.clip(a * (1 - m) + q * m, 0, 255).astype(np.uint8))
 
 
+def glied(im, mitte, b, h, dicke):
+    """Kettenglied zwischen den beiden Handschellen (das Modell hat die Kette vergessen)."""
+    ss, w = 8, (b + 24, h + 24)
+    gx, gy = np.meshgrid((np.arange(w[0] * ss) + .5) / ss - w[0] / 2, (np.arange(w[1] * ss) + .5) / ss - w[1] / 2)
+    d = np.hypot(np.maximum(np.abs(gx) - (b - h) / 2, 0), gy) - (h - dicke) / 2          # Abstand zur Mittellinie des Ovals
+    m = np.clip((dicke / 2 - np.abs(d)) * 2, 0, 1)
+    licht = np.clip(.42 - .9 * (gy / h) + .75 * np.exp(-((np.abs(d) - .4) / (dicke * .16)) ** 2) * (gy < 0) - .35 * np.abs(d) / dicke, .06, 1)
+    klein = lambda q: np.asarray(Image.fromarray((q * 255).astype(np.uint8)).resize(w, Image.LANCZOS)).astype(np.float32) / 255
+    m, licht = klein(m), klein(licht)
+    x, y = mitte[0] - w[0] // 2, mitte[1] - w[1] // 2
+    a = np.asarray(im).astype(np.float32)
+    sch = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3))).astype(np.float32) / 255
+    a[y + 5:y + 5 + w[1], x + 1:x + 1 + w[0]] *= 1 - .75 * sch[..., None]                  # Schatten auf dem Tisch
+    q = a[y:y + w[1], x:x + w[0]]
+    farbe = licht[..., None] * np.array([196, 206, 218], np.float32) + np.random.default_rng(3).normal(0, 3, (*licht.shape, 1))
+    q[:] = q * (1 - m[..., None]) + farbe * m[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
 RETUSCHE = {
+    "handschellen": lambda im: glied(glied(im, (334, 837), 44, 23, 7), (370, 838), 44, 23, 7),
     "menge": lambda im: flaeche(im, (207, 308, 544, 350), (520, 310, 540, 326), "BANK", 31),
     "kombi": lambda im: klon(im, (425, 809), 28, (-58, -1)),
 }

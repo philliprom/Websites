@@ -11,11 +11,12 @@ Balken, Fadenkreuz, Aufflackern beim Schnitt, durchgehender Techno-Beat). Text, 
 
 | Punkt | Fall 02 (London) | Fall 03 (Gelsenkirchen) |
 |---|---|---|
-| Bilder | gezeichnete Flächen in einem Feld in der Bildmitte | **bildschirmfüllend**: 31 fotorealistische Symbolbilder und ein selbst gebautes 3D-Modell des Tresorraums mit **3.256 einzeln nummerierten Fächern** |
+| Bilder | gezeichnete Flächen in einem Feld in der Bildmitte | **bildschirmfüllend**: 32 fotorealistische Symbolbilder und ein selbst gebautes 3D-Modell des Tresorraums mit **3.256 einzeln nummerierten Fächern** |
 | Bewegung | Kamerafahrt über flache Bilder | echte Tiefe: Jedes Bild hat eine Tiefenkarte, Vorder- und Hintergrund bewegen sich verschieden; dazu Schnee, Dunst, Staub, Funken, Warnlicht, Taschenlampe, Kamerablitz; zwei 3D-Fahrten (alle Fächer springen auf, Flug durch das Bohrloch) |
 | Fakten im Bild | Zahlen und Kurve | Uhrzeiten, Laufweg im Schnittmodell, Maß am Bohrloch, Zählwerk, Vergleich Versicherung/Schaden, Gutachten-Karte |
-| Stimme | Klon aus Qwen3-TTS, 12 % beschleunigt, Tonhöhe und Formanten nachbearbeitet | **ZONOS3-Mini, Stimme „Wolfgang“**: ganze Absätze am Stück gesprochen, kein Zeitraffer, keine Tonhöhenkorrektur, nur Pausen gekürzt und träger Pegelausgleich |
-| Schnitte | 57 in 79 s | (folgt mit der fertigen Fassung) |
+| Stimme | Klon aus Qwen3-TTS, 12 % beschleunigt, Tonhöhe und Formanten nachbearbeitet | **ZONOS3-Mini, Stimme „Wolfgang“**: ganze Absätze am Stück gesprochen, kein Zeitraffer, keine Tonhöhenkorrektur, nur Pausen gekürzt und Lautstärke je Zeile angeglichen; Aussprache Laut für Laut geprüft |
+| Beat | 4 bis 7 dB unter der Stimme, in Pausen deutlich lauter | **9 bis 11 dB unter der Stimme**, Einschläge und Pausen gedeckelt |
+| Schnitte | 57 in 79 s | 73 in 88 s, im Mittel alle 1.2 s |
 
 ## Fakten und Quellen (geprüft am 22.12.2026)
 
@@ -75,9 +76,9 @@ Quellen:
 |---|---|
 | `story.py` | Sprechtext (26 Zeilen, vier Abschnitte), Fakten im Kopf |
 | `stimme/aufnahmen/`, `stimme/wahl.json` | die verwendeten Aufnahmen und welche für welchen Abschnitt gilt |
-| `stimme/werkzeug/` | Vertonung (`zonos.py`), Erkennung, Natürlichkeits- und Melodiemessung |
+| `stimme/werkzeug/` | Vertonung (`zonos.py`, `text.py`), Laut-Prüfung (`aussprache.py`, `gesamt.py`, `endstimme.py`), genaue Wortzeiten (`lautzeiten.py`), Abstand Stimme/Beat (`beatlage.py`), Natürlichkeits- und Melodiemessung |
 | `zeit.py` | schneidet die Aufnahmen in Sätze, kürzt nur Pausen, legt Zeilen auf den Beat; schreibt `timeline.json` |
-| `plan.py` | Schnittliste (64 Einstellungen), Einblendungen, Untertitel, Aussetzer im Beat; Anker sind Wörter |
+| `plan.py` | Schnittliste (73 Einstellungen), Einblendungen, Untertitel, Aussetzer im Beat; Anker sind Wörter |
 | `video.py` | Bilder 1080×1920 mit 30 fps: Tiefenfahrt, rote Farbkurve, Wetter und Licht, Aufflackern, Korn |
 | `grafik.py` | Schrift und Grafik: Balken, Stempel, Uhr, Zählwerk, Maß, Laufweg, Fadenkreuz, Diagramm, Karte |
 | `raum/bau.py`, `raum/szenen3d.py`, `raum/film3d.py` | 3D-Modell in Blender: Fächer, Kassetten, Papiere, Sichtbeton, Bohrloch; Standbilder und zwei Fahrten |
@@ -89,6 +90,30 @@ Quellen:
 
 Nicht im Repo: Videos, Modelle, die Einzelbilder der beiden 3D-Fahrten. Letztere neu rechnen mit
 `film3d.py welle 720 1280 6` und `film3d.py flug 720 1280 6`.
+
+## Rückmeldung zur Hörprobe und was geändert wurde
+
+„Beat teilweise ein bisschen zu laut“ und „teilweise werden Sachen nicht richtig ausgesprochen“ (22.12.2026).
+
+**Aussprache.** Whisper verstand schon vorher alle Zeilen, denn es ergänzt undeutliche Wörter aus dem Zusammenhang. Deshalb prüft
+jetzt ein Laut-Erkenner ohne Sprachmodell (wav2vec2, Phoneme) jede Zeile, geeicht an 40 Aufnahmen echter Sprecher; ü, u und a
+werden zusätzlich über die Formanten gegengemessen. Gefunden und behoben:
+
+| Vorher | Klang wie | Jetzt |
+|---|---|---|
+| „Hundertfünfzig“ | „Handertfünfzig“ | „Einhundertfünfzig“, andere Aufnahme |
+| „Montag früh“ | „Montag fruh“ | „Montagmorgen“ |
+| „In der Nacht sehen Zeugen“ | „Nachtzehn“ | „Zeugen sehen nachts“ |
+| „Um Viertel vor elf geht …“ | „Um“ verschluckt | „Viertel vor elf: Das erste Schließfach geht auf.“ |
+| „keine eigene Alarmanlage“ | Silben verschluckt | „selbst keine Alarmanlage“ |
+| „Sicherheitsgurte“ | Laute eingefügt | „Gurte“ |
+
+Für jeden Abschnitt gibt es acht bis elf Fassungen; `wahl.json` nimmt je Zeile die sauberste, die in der Tonhöhe zu den
+Nachbarn passt. Die Schnitte liegen genau zwischen dem letzten und dem ersten Laut, nichts wird angeschnitten.
+
+**Beat.** Einschläge und Becken 8 dB leiser, der Beat insgesamt etwa 2 dB leiser und mit Deckel: Er wird nirgends mehr lauter als
+1,5 dB über seinem Mittelwert unter der Sprache, auch nicht in den Pausen. Jede Zeile der Stimme ist gleich laut (vorher bis 5 dB
+Unterschied, bei den leisen wirkte der Beat zu laut).
 
 ## Prüfung
 

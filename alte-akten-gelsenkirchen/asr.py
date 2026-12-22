@@ -50,6 +50,7 @@ ZAHL.update({"1906": "neunzehnhundertsechs", "57": "siebenundfünfzig", "3500": 
 
 
 def norm(s):
+    s = re.sub(r"(?i)\beinhundert", "hundert", s)             # „einhundertfünfzig“ schreibt Whisper als 150
     s = re.sub(r"(\d)\s*\.\s*(\d{3})\b", r"\1\2", s)          # 3.500 / „3 .500“ -> 3500
     s = unicodedata.normalize("NFKC", s.lower()).replace("ß", "ss").replace("-", " ").replace("%", " prozent ")
     out = []

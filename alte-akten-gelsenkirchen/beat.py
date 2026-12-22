@@ -27,7 +27,8 @@ S16 = BEAT / 4
 TAKT = 4 * BEAT
 RNG = np.random.default_rng(11)
 
-ACID_SPRACHE = 10 ** (float(os.environ.get("ACID_SPRACHE_DB", -6.0)) / 20)   # Acid-Pegel, während gesprochen wird
+ACID_SPRACHE = 10 ** (float(os.environ.get("ACID_SPRACHE_DB", -4.0)) / 20)   # Acid-Pegel, während gesprochen wird
+SCHLAG = 10 ** (float(os.environ.get("SCHLAG_DB", -8.0)) / 20)               # Einschläge und Becken: 0 dB stach heraus („Beat teilweise zu laut“)
 
 # Acid-Muster (16 Schritte): (MIDI-Note, Akzent, Slide) oder None = Pause. a-Moll mit phrygischem b (B♭).
 A1, B1b, C2, D2, E2, G2, A2, C3 = 33, 34, 36, 38, 40, 43, 45, 48
@@ -281,14 +282,14 @@ def render(dauer, sperren=(), sprache=None, einschlaege=(), riser_bis=(), stark_
     if stark_ab is not None:
         offen = np.clip(offen + 0.25 * (t >= stark_ab), 0, 1)
     welle = 0.5 + 0.5 * np.sin(2 * np.pi * t / (8 * TAKT))             # langsames Auf und Zu über 8 Takte
-    basis = 430 + 650 * offen + 300 * welle         # Resonanz im Bereich, den Handys wiedergeben (über ~400 Hz)
+    basis = 430 + 380 * offen + 300 * welle         # Resonanz im Bereich, den Handys wiedergeben (über ~400 Hz)
     acid_spur = acid(schritte, n, basis, 1900 + 900 * offen.mean(), 0.86)
 
     for a in einschlaege:
-        lege(spur["fx"], einschlag(True), a, 1.0)
-        lege(spur["fx"], crash(), a, 0.9)
+        lege(spur["fx"], einschlag(True), a, SCHLAG)
+        lege(spur["fx"], crash(), a, 0.9 * SCHLAG)
     for e in riser_bis:
-        lege(spur["fx"], riser(1.8), e - 1.8, 0.8)
+        lege(spur["fx"], riser(1.8), e - 1.8, 0.45)
 
     # Rumble: Kick verhallt, tiefpass, übersteuert, vom Kick weggedrückt (Sidechain)
     ir = nachhall_ir(1.4, 3.2, seed=3)

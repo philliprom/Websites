@@ -14,7 +14,7 @@ m = Zonos3MiniForConditionalGeneration.from_pretrained(M, dtype=torch.float32 if
 print("geladen", round(time.time() - t, 1), next(m.parameters()).dtype, flush=True)
 stimme, tempo, seed, absaetze = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4:]
 v = load_file(f"{M}/voices/{stimme}.safetensors")
-for a in absaetze:
+for seed, a in [(s_, a_) for s_ in ([seed] + [int(q) for q in os.environ.get("SEEDS", "").split(",") if q]) for a_ in absaetze]:
     kw = {"language": "de"}
     if os.environ.get("EMB"): kw["speaker_embeddings"] = v["embedding"][None]
     else: kw["speaker_audio_codes"] = [v["codes"]]

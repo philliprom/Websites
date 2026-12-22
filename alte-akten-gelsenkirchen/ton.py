@@ -27,6 +27,8 @@ AGC_GRENZE = float(os.environ.get("AGC_GRENZE", 2.5))      # höchstens ± so vi
 PRAESENZ = float(os.environ.get("PRAESENZ", 2.5))          # Anhebung 1,2–4,5 kHz (Fall 02: 3,5 dB, klang schärfer)
 DUCK_HOCH = float(os.environ.get("DUCK_HOCH", -4.0))    # über 5 kHz (Hats), nur in lauten Silben
 BEAT_OBEN = float(os.environ.get("BEAT_OBEN", 6.0))     # zusätzlich über 250 Hz: das, was Handys wiedergeben
+ABSTAND = float(os.environ.get("ABSTAND", -10.0))       # Beat unter der Stimme, im Mittel während des Sprechens (Handyband ab 300 Hz)
+DECKEL = float(os.environ.get("DECKEL", 1.5))           # lauter als dieser Mittelwert + DECKEL dB wird der Beat nirgends, auch nicht in Pausen
 
 
 def db(x):
@@ -75,6 +77,40 @@ def silben_druck(st, angriff=0.005, rueckgang=0.08, unten=-45.0, spanne=20.0, vo
     return np.interp(np.arange(len(st)), np.arange(k) * hop, s)
 
 
+def zeilen_gleich(st, tl, grenze=6.0):
+    """Jede Zeile auf dieselbe Lautheit im Handyband (ab 300 Hz, nur die lauten Silben): Aufnahmen aus verschiedenen
+    Durchgängen liegen sonst bis 5 dB auseinander, und bei den leisen wirkt der Beat zu laut. Umgeschaltet wird in den Pausen."""
+    h, wert = filt(st, "highpass", 300, 4), []
+    Z = list(tl["zeilen"].values())
+    for z in Z:
+        e = mittel(h[int(z["start"] * SR):int(z["ende"] * SR)] ** 2, .10)[::SR // 100]
+        wert.append(10 * np.log10(np.mean(e[e > e.max() * db(-25) ** 2])))
+    ziel = np.median(wert)
+    g = np.zeros(len(st))
+    for k, (z, w) in enumerate(zip(Z, wert)):
+        a = 0 if k == 0 else int((Z[k - 1]["ende"] + z["start"]) / 2 * SR)
+        g[a:] = np.clip(ziel - w, -grenze, grenze)
+    print("Zeilen angeglichen (dB):", " ".join(f"{i}{ziel - w:+.1f}" for i, w in zip(tl["zeilen"], wert)))
+    return st * db(mittel(g, .06))
+
+
+def deckeln(baender, st, rede):
+    """Beat auf ABSTAND unter die Stimme setzen und laute Stellen begrenzen (Fenster ein Schlag: der Groove bleibt, nur
+    ganze Stellen, die herausstechen, werden leiser). Bässe und der Rest getrennt, damit ein Bassschlag nicht alles drückt."""
+    eng = lambda x: 10 * np.log10(np.mean(x) + 1e-12)
+    laut = rede & (huellkurve(st, .10) > db(-40))
+    stimme = eng(filt(st, "highpass", 300, 4)[laut] ** 2)
+    oben = sum(baender[1:])
+    g = db(stimme + ABSTAND - eng(filt(oben.mean(1), "highpass", 300, 4)[laut] ** 2))
+    aus = []
+    for x in (baender[0] * g, oben * g):
+        e = np.sqrt(uniform_filter1d((x ** 2).mean(1), int(.38 * SR), mode="nearest") + 1e-12)
+        grenze = np.sqrt(np.mean((x[laut] ** 2).mean(1))) * db(DECKEL)
+        aus.append(x * uniform_filter1d(np.minimum(1.0, grenze / e), int(.12 * SR), mode="nearest")[:, None])
+    print(f"Beat um {20 * np.log10(g):+.1f} dB auf {ABSTAND:.0f} dB unter die Stimme gesetzt")
+    return sum(aus)
+
+
 def main():
     tl = P.timeline()
     stimme, sr = sf.read(os.path.join(HERE, "build", "stimme.wav"), dtype="float32")
@@ -87,6 +123,7 @@ def main():
     # etwas Präsenz (1,2–4,5 kHz), laute Zischlaute bis −7 dB: Stimme setzt sich gegen den Beat durch, ohne zu zischen
     st = st + (db(PRAESENZ) - 1) * filt(st, "bandpass", [1200, 4500])
     st = entzischen(st)
+    st = zeilen_gleich(st, tl)
     # nur träger Pegelausgleich: Die Absätze sind am Stück gesprochen und schon gleich laut (zeit.py)
     env = huellkurve(st, AGC_FENSTER)
     ziel = db(-20)
@@ -114,8 +151,7 @@ def main():
     druck_k = silben_druck(filt(st, "bandpass", [1500, 6000]), unten=-58.0, spanne=16.0)   # Konsonanten
     stufen = [db(DUCK_TIEF) ** duck * db(DUCK_TIEF_SILBE) ** druck, db(DUCK_MITTE) ** druck, db(DUCK_PRAES) ** np.maximum(druck, druck_k),
               db(DUCK_HOCH) ** np.maximum(druck, druck_k)]
-    musik = db(BEAT_DB) * sum(b * g[:, None] * (db(BEAT_OBEN) if k else 1.0)
-                              for k, (b, g) in enumerate(zip(baender, stufen)))
+    musik = deckeln([db(BEAT_DB) * b * g[:, None] * (db(BEAT_OBEN) if k else 1.0) for k, (b, g) in enumerate(zip(baender, stufen))], st, zeile > .5)
 
     if os.environ.get("STEMS"):
         for name, x in (("stem_stimme", st), ("stem_musik", musik.mean(1))):
