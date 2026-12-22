@@ -58,7 +58,9 @@ if __name__ == "__main__":
     f = int(os.environ.get("THREADS", 0))
     if name == "flug":
         cam = flug_bau()
-    for i in range(von, bis):
+        bpy.context.scene.render.use_persistent_data = True         # nur die Kamera bewegt sich: Szene nicht jedes Mal neu aufbauen
+    nummern = range(von, bis)
+    for i in (reversed(nummern) if os.environ.get("RUECK") else nummern):      # RUECK=1: von hinten, zweiter Prozess daneben
         p = f"{ORD}/{name}_{i:04d}.png"
         if os.path.exists(p):
             continue
