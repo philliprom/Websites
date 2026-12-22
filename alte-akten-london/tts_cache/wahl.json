@@ -18,13 +18,14 @@
   "rand": -67.4
  },
  "l03": {
-  "take": "l03_kramer_1",
+  "take": "l03_kramer_2",
   "wer": 0.0,
-  "pde": 0.898,
-  "f0": 75,
-  "tempo": 2.41,
-  "min_sicher": 0.823,
-  "rand": -89.5
+  "pde": 0.747,
+  "f0": 89,
+  "tempo": 2.74,
+  "min_sicher": 0.81,
+  "rand": -82.3,
+  "grund": "Tonhöhe näher an 88 Hz und/oder schneller (Rückmeldung Stimmfarbe)"
  },
  "l04": {
   "take": "l04_kramer_1",
@@ -72,13 +73,14 @@
   "rand": -81.4
  },
  "l09": {
-  "take": "l09_kramer_1",
+  "take": "l09_kramer_2",
   "wer": 0.0,
-  "pde": 0.996,
-  "f0": 88,
-  "tempo": 2.47,
-  "min_sicher": 0.74,
-  "rand": -70.1
+  "pde": 0.994,
+  "f0": 94,
+  "tempo": 2.83,
+  "min_sicher": 0.707,
+  "rand": -72.7,
+  "grund": "Tonhöhe näher an 88 Hz und/oder schneller (Rückmeldung Stimmfarbe)"
  },
  "l10": {
   "take": "l10_kramer_2",
@@ -99,13 +101,14 @@
   "rand": -69.3
  },
  "l12": {
-  "take": "l12_kramer_1",
+  "take": "l12_kramer_2",
   "wer": 0.0,
-  "pde": 0.996,
-  "f0": 98,
-  "tempo": 2.97,
-  "min_sicher": 0.642,
-  "rand": -66.1
+  "pde": 0.995,
+  "f0": 87,
+  "tempo": 3.14,
+  "min_sicher": 0.483,
+  "rand": -75.7,
+  "grund": "Tonhöhe näher an 88 Hz und/oder schneller (Rückmeldung Stimmfarbe)"
  },
  "l13": {
   "take": "l13_kramer_2",
@@ -123,7 +126,8 @@
   "f0": 100,
   "tempo": 3.06,
   "min_sicher": 0.96,
-  "rand": -54.6
+  "rand": -54.6,
+  "grund": "zurück zu Variante 1: Variante 2 wird im Mix mit Beat als „leiden“ erkannt; Tonhöhe gleicht jetzt die Zeitleiste an"
  },
  "l15": {
   "take": "l15_kramer_1",
@@ -153,13 +157,14 @@
   "rand": -70.3
  },
  "l18": {
-  "take": "l18_kramer_1",
+  "take": "l18_kramer_2",
   "wer": 0.0,
-  "pde": 0.995,
-  "f0": 97,
-  "tempo": 2.22,
-  "min_sicher": 0.913,
-  "rand": -89.5
+  "pde": 0.999,
+  "f0": 92,
+  "tempo": 2.78,
+  "min_sicher": 0.893,
+  "rand": -66.8,
+  "grund": "Tonhöhe näher an 88 Hz und/oder schneller (Rückmeldung Stimmfarbe)"
  },
  "l19": {
   "take": "l19_kramer_2",
@@ -171,13 +176,14 @@
   "rand": -75.7
  },
  "l20": {
-  "take": "l20_kramer_2",
+  "take": "l20_kramer_1",
   "wer": 0.0,
-  "pde": 0.996,
-  "f0": 100,
+  "pde": 0.997,
+  "f0": 86,
   "tempo": 3.41,
-  "min_sicher": 0.841,
-  "rand": -66.9
+  "min_sicher": 0.838,
+  "rand": -70.6,
+  "grund": "Tonhöhe näher an 88 Hz und/oder schneller (Rückmeldung Stimmfarbe)"
  },
  "l21": {
   "take": "l21_kramer_1",

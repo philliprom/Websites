@@ -62,11 +62,12 @@ oder Blumen, Wind als Grund für das Ende (im Text steht „das Wetter schlägt 
 |---|---|
 | `story.py` | Sprechtext (27 Zeilen), Fakten im Kopf |
 | `stimme.py` | Sprecher: Klon der Stimme „kramer“ (Qwen3-TTS, lokal), Auswahl per Whisper |
-| `timeline.py` | Takes schneiden, Pausen im Satz kürzen, 12 % schneller (`TEMPO`, ffmpeg atempo), Wortzeiten, Zeilen auf 16teln des Beats (158 BPM) anlegen |
+| `timeline.py` | Takes schneiden, Pausen im Satz kürzen, 12 % schneller und Tonhöhe angleichen (Praat-PSOLA), Zahlwörter straffen, Klangfarbe angleichen, Wortzeiten, Zeilen auf 16teln des Beats (158 BPM) anlegen |
 | `szenen.py` | 19 gezeichnete Hintergründe (Skyline, Nebel, Schornsteine, Kraftwerk, Inversion, Straße mit Doppeldecker, Polizist mit Fackel, Zimmer, Theater, Menge, Bericht, Labor, Tropfen, Parlament …) |
 | `karten.py` | je Zeile: Hintergrund, Kamerafahrt, Schrift, Balken, Fadenkreuz, Kurve, Stempel, Symbole, Zeitanker |
 | `plan.py` | Karten mit absoluten Zeiten; Einstellungen je Karte (Schnitte auf dem Schlag, Nah-Ausschnitte `NAH` je Bild); Kick-Zeiten und Beat-Aussetzer (gemeinsam für Bild und `beat.py`) |
-| `video.py` | Bilder 1080×1920, 30 fps: Feld, unscharfer Hintergrund, Einstellungen mit eigener Fahrt und Ruck beim Schnitt, Pumpen auf der Kick, Balken, Fadenkreuz, Kurve, Stempel, Glitch-Schnitte, Korn |
+| `video.py` | Bilder 1080×1920, 30 fps: Feld, unscharfer Hintergrund, Einstellungen mit eigener Fahrt und Ruck beim Schnitt, Pumpen auf der Kick, Hintergrundwörter, Balken, Fadenkreuz, Kurve, Stempel, Aufflackern bei jedem Schnitt, Korn |
+| `belebung.py` | Bewegung in den Bildern: ziehender Smog in zwei Ebenen und vorbeiziehende Schwaden, aufsteigender Rauch, Rußflocken und Glut, flackernde Lichter (Kick), Funken, Blasen, Tropfen, Lichtschimmer |
 | `beat.py` | eigener Acid-Techno: Kick mit Mitten-„Knack“ fürs Handy, Rumble, Clap, Hats, Acid-Bass (unter der Sprache leiser, in Pausen offen), Stabs, Einschläge, Riser, Aussetzer |
 | `ton.py` | Mischung: Stimme (Präsenz +3,5 dB, De-Esser), Beat in 4 Bändern mit Silben-Sidechain (20 ms Vorlauf); Geräusche sind aus (`GERAEUSCHE=1` schaltet Wisch, Aufschlag, Balken-Schlag, Einrasten, Zählwerk, Schreibmaschine, Pling wieder ein) |
 | `cover.py` | Titelbild |
@@ -153,10 +154,60 @@ Geändert:
 - **Beat 4 dB leiser** (`BEAT_DB` −13 statt −9). Im Handy-Band (Hochpass 300 Hz) liegt er während der Sprache
   8,4 dB unter der Stimme (zu laut: 3,5 dB, „kein Beat“: 11 dB), in Pausen 4,5 dB darunter (zu laut: 1,4 dB darüber).
 
+## Dritte Nachbesserung (22.12.2026): Stimmfarbe, langsame Zahlen, Aufflackern, bewegter Hintergrund
+
+Rückmeldung: Die Stimme ändert teilweise die Stimmfarbe und spricht hier und da wieder langsam, vor allem Zahlen. Der
+Hintergrund ist zu langweilig, mehr Animation. Beim Beat fehlen die Effekte, „dieses Aufflackern“ (zweite Referenz,
+„Rote Fakten“, 39,7 s). Gemessen:
+
+| Messung | vorher | jetzt |
+|---|---|---|
+| Tonhöhe je Zeile (Median) | 75–104 Hz, Streuung 7,2 Hz | **86–94 Hz, Streuung 2,0 Hz** |
+| Tonhöhensprung von Zeile zu Zeile | im Mittel 8,2 Hz | **2,4 Hz** |
+| „Zwölftausend“ (Einstieg) | 1,14 s | **0,72 s** |
+| „neunzehnhundertzweiundfünfzig“ (l04, l06) | 1,60 / 1,64 s | 1,30 / 1,28 s |
+| „fünf“ (Meter), „Vier“ (Jahre) | 0,48 / 0,46 s | 0,32 / 0,34 s |
+| Sprechtempo | 4,4 Silben/s | 4,65 Silben/s, 31 Pausen über 0,15 s (Ø 0,23 s) |
+| Schnitte | 58 in 79,3 s | 59 in 76,1 s (alle 1,29 s; Referenz: alle 1,3 s) |
+
+Die Stimmfarbe sprang, weil die Takes je Zeile verschieden hoch lagen (der Sprecher-Fingerabdruck ist mit 0,98–1,00
+Ähnlichkeit überall derselbe). Geändert:
+
+- **Stimme:** Tempo und Tonhöhe jetzt in einem Schritt mit Praat (PSOLA) statt ffmpeg `atempo`. Jede Zeile wird
+  70 % des Weges zu 88 Hz gezogen (Faktor 0,86–1,16, Sprachmelodie bleibt). Zahlwörter bekommen eine Zieldauer
+  (0,15 s + 0,135 s je Silbe, höchstens auf 62 % gekürzt). Das Langzeitspektrum jeder Zeile wird halb an den Median
+  aller Zeilen angeglichen (Oktavbänder, höchstens ±2,5 dB). Auch „Zwölftausend Tote.“ läuft jetzt im Grundtempo.
+  Vier Zeilen nutzen die zweite Aufnahme (l03, l09, l12, l18), l20 die erste, weil sie näher an 88 Hz liegen. Bei l14
+  bleibt die erste: Die zweite wird im Mix mit Beat als „leiden“ statt „leiten“ erkannt.
+- **Aufflackern bei jedem Schnitt**, wie in der Referenz gemessen (30 Blitze in 39,7 s, meist ein Bild lang): Bild 0
+  hell ausgewaschen, fast einfarbig rot, das neue Bild schimmert durch; Bild 1 waagerecht verschmiert mit Geisterbild;
+  Bild 2 versetzte Streifen und Farbversatz; dann ruhig. Auf der Eins ohne Schnitt in der Nähe flackert es schwächer
+  (42 %). Höchstens etwa 1,5 Blitze pro Sekunde, unter der Grenze von 3 pro Sekunde für Lichtempfindliche.
+- **Hintergrundwörter:** 13 Karten haben ein riesiges, halb durchsichtiges dunkelrotes Wort hinter der Schrift (TOTE,
+  NEBEL, TÖTEN, 1952, KOHLE, SMOG, SICHT, STILLSTAND, HUSTEN, 4.000, 12.000, SÄURE, BIS HEUTE). Es zieht langsam
+  zur Seite.
+- **Bewegter Hintergrund** (`belebung.py`, im selben Ausschnitt wie die Kamerafahrt, also in Nahaufnahmen größer):
+  Smog in zwei Ebenen (40 und 110 px/s) und dunkle Schwaden, die schnell vorne vorbeiziehen; Rauch steigt aus den
+  Schornsteinen und staut sich unter dem Deckel der Inversion; Rußflocken und Glutteilchen treiben; Laternen, Sonne,
+  Bühne, Busscheinwerfer und Fackel flackern und leuchten auf jeder Kick auf; Funken an der Fackel, Blasen im Labor,
+  treibende Tropfen, Smog durchs Fenster, Lichtschimmer über dem Bericht. Bei „Der Smog zieht ab“ zieht er sichtbar
+  ab.
+
+Prüfung dieser Fassung:
+
+| Punkt | Ergebnis |
+|---|---|
+| Länge, Format | 76,1 s, 2.284 Bilder, 1080×1920, 30 fps, H.264, je ca. 79 MB |
+| Lautheit | mit Beat −14,1 LUFS / −1,7 dBTP, ohne Beat −14,1 LUFS / −1,9 dBTP |
+| Aussprache (`pruefen.py`) | **27 von 27 Zeilen exakt erkannt**, in der Mischung und im fertigen MP4 |
+| Beat auf dem Handy | Hochpass 300 Hz: während der Sprache 7,9 dB unter der Stimme, in Pausen −28,9 dB |
+| Aufflackern | Blitzbild an allen 58 Schnitten; erst ein Fehler gefunden: Lag der Schlag zwischen zwei Bildern, fiel das Blitzbild weg (gerundet statt abgerundet) |
+| Bewegung | jede der 19 Szenen mit Rand-Ausschnitten und langen Karten durchgerechnet; PIL bricht bei Ausschnitten außerhalb des Felds ab, deshalb werden die Versätze begrenzt |
+
 ## TikTok
 
 - Beschreibung und angepinnter Kommentar: `out/beschreibung.txt`, `out/kommentar.txt`.
-- Titelbild: `out/titelbild.png` (Bild bei 53,6 s: Kurve „TODESFÄLLE IN LONDON“, Schlagzeile „12.000 TOTE / DER TÄTER:
+- Titelbild: `out/titelbild.png` (Bild bei 50,7 s: Kurve „TODESFÄLLE IN LONDON“, Schlagzeile „12.000 TOTE / DER TÄTER:
   NEBEL“).
 - Wer lieber einen Sound aus TikToks Bibliothek nimmt: Fassung **ohne Beat** hochladen und den Sound in der App
   leise darunterlegen.
@@ -169,7 +220,7 @@ Geändert:
 REF=kramer QWEN_DTYPE=bf16 $S/qw/bin/python stimme.py klon $S/models/Qwen3-TTS-Base
 bash machen.sh $S          # messen, wählen, Zeitleiste, Beat, Ton, Bilder (4 Prozesse), beide Fassungen, -14 LUFS
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/alte_akten_london.mp4
-$S/vx/bin/python cover.py 53.6
+$S/vx/bin/python cover.py 50.7
 ```
 
 Beat-Pegel zum Ausprobieren ohne Codeänderung, zum Beispiel `BEAT_OBEN=8 $S/vx/bin/python ton.py` (Mitten und Höhen

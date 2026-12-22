@@ -1,9 +1,12 @@
 """Zeitleiste: gewählte Takes schneiden, straffen, Wortzeiten holen, Zeilen im 16tel-Raster des Beats (158 BPM) anlegen.
 
   QA_WHISPER=<whisper-medium> vx/bin/python timeline.py      -> timeline.json, build/stimme.wav (48 kHz)
-  TEMPO=1.12 (Standard)  Sprechtempo; Tonhöhe bleibt (ffmpeg atempo, WSOLA)
+  TEMPO=1.12 (Standard)  Sprechtempo; Tonhöhe bleibt
+  F0_ZIEL=88               gemeinsame Tonhöhe (Hz), zu der jede Zeile zu 70 % hingezogen wird
 
-Je Take: Stille vorn/hinten weg, Pausen im Satz auf höchstens INNEN_MAX gekürzt, dann um TEMPO schneller.
+Je Take: Stille vorn/hinten weg, Pausen im Satz auf höchstens INNEN_MAX gekürzt, dann mit Praat (PSOLA, overlap-add)
+um TEMPO schneller, Zahlwörter zusätzlich bis auf ein zügiges Tempo gestrafft, Tonhöhe zur gemeinsamen Mitte gerückt
+(Rückmeldung: „ändert die Stimmfarbe, spricht Zahlen langsam“). Danach Klangfarbe an den Mittelwert angeglichen.
 Jede Zeile beginnt (Sprecheinsatz) genau auf einer 16tel des Beats; die Karten schneiden dort.
 Wortzeiten: Whisper je Zeile, den Wörtern des Sprechtexts zugeordnet (fehlende werden aufgeteilt).
 """
@@ -11,6 +14,7 @@ import difflib
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 
@@ -33,7 +37,11 @@ PAUSE = 0.04        # Zeilen gehen fast ohne Lücke ineinander über (Rückmeldu
 PAUSE_NACH = {"l01": 0.22, "l03": 0.18, "l04": 0.25, "l19": 0.12, "l20": 0.20, "l22": 0.18, "l26": 0.15}
 INNEN_MAX = 0.13    # Pausen innerhalb einer Zeile (Punkt, Doppelpunkt) höchstens so lang
 TEMPO = float(os.environ.get("TEMPO", "1.12"))
-TEMPO_JE = {"l01": 1.0}   # Einstieg „Zwölftausend Tote.“ bleibt wie er war
+F0_ZIEL = float(os.environ.get("F0_ZIEL", "88"))
+F0_ZUG = 0.7              # Anteil des Abstands zur Zieltonhöhe, der ausgeglichen wird (Satzmelodie bleibt)
+ZAHL = re.compile(r"(zwölf|tausend|hundert|zwanzig|fünfzig|fünf|vier|neun|zehn|sechzehn|zwei)", re.I)
+ZAHL_DAUER = (0.15, 0.135)  # Ziel für Zahlwörter: höchstens 0,15 s + 0,135 s je Silbe
+ZAHL_MIN = 0.62           # stärkste zusätzliche Straffung (relative Dauer)
 AUSKLANG = 2.0
 
 
@@ -84,6 +92,86 @@ def pausen_kuerzen(w, sr, hoechstens=INNEN_MAX):
     return out
 
 
+def silben(wort):
+    """Silbenkerne (Diphthonge als ein Kern): neunzehnhundertzweiundfünfzig -> 8."""
+    return max(1, len(re.findall(r"ei|ie|eu|äu|au|[aeiouäöüy]", wort.lower())))
+
+
+def f0_median(w, sr):
+    import parselmouth
+    from parselmouth.praat import call
+    snd = parselmouth.Sound(w.astype(np.float64), sampling_frequency=sr)
+    f = call(call(snd, "To Pitch", 0.0, 60, 400), "Get quantile", 0, 0, 0.5, "Hertz")
+    return float(f) if f == f and f > 0 else 0.0
+
+
+def psola(w, sr, basis, abschnitte=(), f0_faktor=1.0):
+    """Praat-Manipulation (overlap-add): relative Dauer `basis`, in `abschnitte` [(a, b, d)] die Dauer d;
+    Tonhöhe mal f0_faktor (Satzmelodie und Klangfarbe/Formanten bleiben)."""
+    import parselmouth
+    from parselmouth.praat import call
+    snd = parselmouth.Sound(w.astype(np.float64), sampling_frequency=sr)
+    man = call(snd, "To Manipulation", 0.01, 60, 300)
+    dt = call("Create DurationTier", "d", 0, snd.duration)
+    call(dt, "Add point", 0.0, basis)
+    for a, b, d in abschnitte:
+        call(dt, "Add point", max(0.001, a - 0.015), basis)
+        call(dt, "Add point", a + 0.015, d)
+        call(dt, "Add point", b - 0.015, d)
+        call(dt, "Add point", min(snd.duration - 0.001, b + 0.015), basis)
+    call(dt, "Add point", snd.duration, basis)
+    call([man, dt], "Replace duration tier")
+    if abs(f0_faktor - 1) > 0.004:
+        pt = call(man, "Extract pitch tier")
+        call(pt, "Multiply frequencies", 0, snd.duration, f0_faktor)
+        call([man, pt], "Replace pitch tier")
+    out = call(man, "Get resynthesis (overlap-add)")
+    return np.asarray(out.values[0], dtype=np.float32)
+
+
+def zahl_abschnitte(say, w, sr, basis):
+    """Zahlwörter, die nach dem Grundtempo noch länger als ihr Ziel wären: [(a, b, relative Dauer)]."""
+    import asr
+    ws, _ = asr.words(w, sr)
+    zeit = ausrichten(say, ws, len(w) / sr)
+    out = []
+    for wort, (a, b) in zip(say.split(), zeit):
+        if not ZAHL.search(wort) or b - a < 0.12:
+            continue
+        ziel = ZAHL_DAUER[0] + ZAHL_DAUER[1] * silben(wort)
+        d = max(ZAHL_MIN, min(basis, ziel / (b - a)))
+        if d < basis - 0.01:
+            out.append((a, b, d))
+    return out
+
+
+def klang_angleichen(spuren, sr, staerke=0.5, grenze=2.5):
+    """Langzeitspektrum je Zeile (Oktavbänder) halb an den Median aller Zeilen angleichen (höchstens ±2,5 dB)."""
+    from scipy.signal import firwin2, welch
+    f, _ = welch(spuren[0], sr, nperseg=4096)
+    spek = []
+    for w in spuren:
+        _, p = welch(w, sr, nperseg=4096)
+        spek.append(10 * np.log10(p + 1e-14))
+    spek = np.array(spek)
+    mitten = 125 * 2.0 ** np.arange(0, 7)            # 125 Hz … 8 kHz
+    def baender(x):
+        return np.array([x[(f >= m / 2 ** 0.5) & (f < m * 2 ** 0.5)].mean() for m in mitten])
+    b = np.array([baender(x) for x in spek])
+    b -= b.mean(1, keepdims=True)                    # nur die Form, nicht der Pegel
+    ziel = np.median(b, 0)
+    out, korr = [], []
+    for w, bz in zip(spuren, b):
+        k = np.clip(staerke * (ziel - bz), -grenze, grenze)
+        korr.append(k)
+        frq = np.concatenate([[0], mitten, [sr / 2]]) / (sr / 2)
+        gain = 10 ** (np.concatenate([[k[0]], k, [k[-1]]]) / 20)
+        h = firwin2(1023, frq, gain)
+        y = np.convolve(w, h)[511:511 + len(w)].astype(np.float32)
+        out.append(y)
+    return out, np.array(korr)
+
+
 def schneller(w, sr, faktor):
     """Sprechtempo ändern, Tonhöhe bleibt (ffmpeg atempo: WSOLA, für Sprache sauberer als ein Phasenvocoder)."""
     if abs(faktor - 1) < 1e-3:
@@ -122,18 +210,35 @@ def ausrichten(say, ws, dauer):
 
 def main():
     import asr
-    spur = []
-    zeilen = {}
-    t_ende = 0.0
-    for idx, (lid, say) in enumerate(LINES):
+    # 1. Durchgang: jede Zeile schneiden, Pausen kürzen, mit Praat straffen und auf die gemeinsame Tonhöhe rücken
+    verarbeitet, info, roh = [], {}, {}
+    for lid, say in LINES:
         w, sr = sf.read(os.path.join(HERE, "tts_cache", f"{lid}.wav"), dtype="float32")
         w = w.mean(1) if w.ndim > 1 else w
         w = schneiden(w, sr)
         if sr != SR:
             g = math.gcd(SR, sr)
             w = resample_poly(w, SR // g, sr // g).astype(np.float32)
-        roh = len(w) / SR
-        w = schneller(pausen_kuerzen(w, SR), SR, TEMPO_JE.get(lid, TEMPO))
+        roh[lid] = len(w) / SR
+        w = pausen_kuerzen(w, SR)
+        basis = 1.0 / TEMPO
+        zahlen = zahl_abschnitte(say, w, SR, basis)
+        f0 = f0_median(w, SR)
+        f0_faktor = float(np.clip((F0_ZIEL + (1 - F0_ZUG) * (f0 - F0_ZIEL)) / f0, 0.86, 1.16)) if f0 else 1.0
+        w = psola(w, SR, basis, zahlen, f0_faktor)
+        info[lid] = dict(f0=round(f0, 1), f0_faktor=round(f0_faktor, 3),
+                         zahlen=[(round(a, 2), round(b, 2), round(d, 2)) for a, b, d in zahlen])
+        verarbeitet.append(w)
+    # 2. Klangfarbe: Langzeitspektrum jeder Zeile halb an den Median aller Zeilen angleichen
+    verarbeitet, korr = klang_angleichen(verarbeitet, SR)
+    # 3. Durchgang: Wortzeiten und Lage im 16tel-Raster
+    spur = []
+    zeilen = {}
+    t_ende = 0.0
+    for idx, ((lid, say), w, k) in enumerate(zip(LINES, verarbeitet, korr)):
+        n = int(0.006 * SR)
+        w[:n] *= np.linspace(0, 1, n)
+        w[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))
         dauer = len(w) / SR
         ws, hyp = asr.words(w, SR)
         zeit = ausrichten(say, ws, dauer)
@@ -144,10 +249,13 @@ def main():
             start = math.ceil((frei + VOR) / RASTER - 1e-6) * RASTER - VOR
         zeilen[lid] = dict(start=round(start, 4), ende=round(start + dauer, 4), einsatz=round(start + VOR, 4),
                            woerter=[[wd, round(start + z[0], 3), round(start + z[1], 3)]
-                                    for wd, z in zip(say.split(), zeit)], erkannt=hyp)
+                                    for wd, z in zip(say.split(), zeit)], erkannt=hyp,
+                           stimme=dict(info[lid], klang_db=[round(float(x), 1) for x in k]))
         spur.append((start, w))
         t_ende = start + dauer
-        print(f"{lid} {start:6.2f}-{t_ende:6.2f} ({roh:.2f} -> {dauer:.2f} s) | {hyp}")
+        z = info[lid]
+        print(f"{lid} {start:6.2f}-{t_ende:6.2f} ({roh[lid]:.2f} -> {dauer:.2f} s) f0 {z['f0']:5.1f} x{z['f0_faktor']:.3f} "
+              f"Zahlen {z['zahlen']} | {hyp}")
     gesamt = t_ende + AUSKLANG
     out = np.zeros(int(gesamt * SR) + 1, np.float32)
     for s, w in spur:

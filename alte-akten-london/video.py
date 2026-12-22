@@ -13,8 +13,10 @@ from scipy.ndimage import gaussian_filter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import belebung as BL  # noqa: E402
 import plan as P  # noqa: E402
 import szenen as SZ  # noqa: E402
+from scipy.ndimage import uniform_filter1d  # noqa: E402
 
 FPS = 30
 BW, BH = 1080, 1920
@@ -398,6 +400,17 @@ def pumpen(t):
     return 1 + 0.028 * staerke * math.exp(-(t - tk) / 0.10)
 
 
+def kick_puls(t):
+    """0..1: wie stark die letzte Kick gerade nachwirkt (für Lichter und Flackern)."""
+    if not _KICKS:
+        _KICKS.extend(P.kicks())
+    k = max(0, np.searchsorted([a for a, _ in _KICKS], t + 1e-6) - 1)
+    tk, staerke = _KICKS[k]
+    if tk > t or t - tk > 0.6:
+        return 0.0
+    return min(1.0, 0.5 + staerke * 0.5) * math.exp(-(t - tk) / 0.12)
+
+
 def kamerafahrt(c, t):
     e_ = P.einstellung(c, t)
     if e_["art"] == "orig":
@@ -419,7 +432,8 @@ def kamerafahrt(c, t):
     cx = min(max(fx * SZ.W, cw / 2), SZ.W - cw / 2)
     cy = min(max(fy * SZ.H, ch / 2), SZ.H - ch / 2)
     im = platte(name, c.get("schild") if name == c["bild"] else None)
-    return im.resize((PW, PH), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+    box = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
+    return im.resize((PW, PH), Image.BILINEAR, box=box), name, box
 
 
 def _wasch_maske(layout):
@@ -501,6 +515,50 @@ def wisch(panel, im, x, y, tau, dauer=0.14):
         panel.alpha_composite(im.crop((0, 0, w, im.height)), (int(x), int(y)))
 
 
+def hintergrundwort(text):
+    """Wort in riesiger Schrift, dunkelrot und halb durchsichtig (wie in der Referenz „SCHON“ hinter „SCHON WIEDER?“)."""
+    key = ("hw", text)
+    if key not in _CACHE:
+        f = F("anton", 520)
+        im, _ = text_bild(text, f, (96, 6, 10))
+        a = im.split()[3].point(lambda v: int(v * 0.42))
+        im = im.copy()
+        im.putalpha(a)
+        _CACHE[key] = im
+    return _CACHE[key]
+
+
+def streifen(p, rng, n, weite):
+    """Versetzte waagerechte Bildstreifen (Glitch)."""
+    for _ in range(n):
+        y0 = int(rng.integers(0, PH - 30))
+        hgt = int(rng.integers(6, 46))
+        p[y0:y0 + hgt] = np.roll(p[y0:y0 + hgt], int(rng.integers(-weite, weite + 1)), axis=1)
+
+
+FLACKER = np.array([236, 64, 58], np.float32)
+
+
+def aufflackern(p, nr, i, staerke=1.0):
+    """Schnitt wie in der Referenz (Rote Fakten): Bild 0 hell ausgewaschen (fast einfarbig, das neue Bild schimmert
+    durch), Bild 1 waagerecht verschmiert mit Geisterbild, Bild 2 versetzte Streifen und Farbversatz, dann ruhig."""
+    rng = np.random.default_rng(i)
+    if nr == 0:
+        a = 0.74 * staerke
+        p = p * (1 - a) + FLACKER * a
+    elif nr == 1:
+        unscharf = uniform_filter1d(p, size=int(15 + 60 * staerke), axis=1, mode="nearest")
+        geist = np.roll(p, -int(40 * staerke), axis=1)
+        p = 0.45 * unscharf + 0.30 * p + 0.25 * geist
+        p = p * (1 - 0.2 * staerke) + FLACKER * 0.2 * staerke
+        streifen(p, rng, int(3 + 4 * staerke), int(10 + 34 * staerke))
+    elif nr == 2:
+        streifen(p, rng, int(2 + 3 * staerke), int(6 + 18 * staerke))
+        p[..., 0] = np.roll(p[..., 0], 3, axis=1)
+        p[..., 2] = np.roll(p[..., 2], -2, axis=1)
+    return p
+
+
 def zahl_text(z, wert):
     s = f"{int(round(wert)):,}".replace(",", ".")
     return z["fmt"].format(s)
@@ -508,15 +566,21 @@ def zahl_text(z, wert):
 
 def karte(c, t):
     """Panel (RGBA, 1080×608) und Erschütterung (dx, dy, blitz) zur Zeit t."""
-    bild = kamerafahrt(c, t).convert("RGB")
+    bild, name, box = kamerafahrt(c, t)
     layout = c.get("layout", "links")
-    arr = np.asarray(bild, dtype=np.float32)
+    arr = np.array(bild.convert("RGB"), dtype=np.float32)
+    arr = BL.anwenden(arr, name, box, t, t - c["t0"], kick_puls(t))     # Smog, Rauch, Flocken, Lichter, …
     m = _wasch_maske(layout)
     if m.any():
         arr = arr * (1 - m) + np.array([206, 34, 28], np.float32) * m
     if layout in ("titel", "ende"):
         arr *= 0.85
     panel = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
+    if "wort" in c:                     # riesiges Hintergrundwort hinter der Schrift, zieht langsam zur Seite
+        hw = hintergrundwort(c["wort"])
+        u = (t - c["t0"]) / max(0.1, c["t1"] - c["t0"])
+        x = PW / 2 + 70 - 150 * u
+        setze(panel, hw, x, PH / 2 + 10, 1.0 + 0.04 * u, 1.0, "mm")
     d = ImageDraw.Draw(panel)
     y_stapel = 40
 
@@ -679,31 +743,22 @@ def bild(ks, i):
     c = next(k for k in reversed(ks) if k["t0"] <= t + 1e-6)
     panel, dx, dy, blitz = karte(c, t)
     p = np.asarray(panel.convert("RGB"), dtype=np.float32) * _vignette()
-    # Schnitt in der Karte (im Takt): leichter Glitch auf zwei Bildern
+    # Aufflackern bei jedem Schnitt (Kartenwechsel und Schnitte im Takt), wie in der Referenz
     e_ = P.einstellung(c, t)
-    nr_e = int(round((t - e_["t"]) * FPS))
-    if e_["t"] > c["t0"] + 1e-6 and nr_e < 2:
-        rng = np.random.default_rng(i)
-        st = (16, 7)[nr_e]
-        for _ in range(4):
-            y0 = int(rng.integers(0, PH - 30))
-            hgt = int(rng.integers(6, 40))
-            p[y0:y0 + hgt] = np.roll(p[y0:y0 + hgt], int(rng.integers(-st, st + 1)), axis=1)
-        p[..., 0] = np.roll(p[..., 0], (4, 2)[nr_e], axis=1)
-        if nr_e == 0:
-            blitz = max(blitz, 0.12)
-    # Kartenwechsel: kurzer Glitch auf den ersten drei Bildern
-    nr = int(round((t - c["t0"]) * FPS))
-    if c["t0"] > 0 and nr < 3:
-        rng = np.random.default_rng(i)
-        st = (34, 18, 8)[nr]
-        for _ in range(7):
-            y0 = int(rng.integers(0, PH - 30))
-            hgt = int(rng.integers(8, 60))
-            p[y0:y0 + hgt] = np.roll(p[y0:y0 + hgt], int(rng.integers(-st, st + 1)), axis=1)
-        p[..., 0] = np.roll(p[..., 0], (7, 4, 2)[nr], axis=1)
-        if nr == 0:
-            blitz = max(blitz, 0.2)
+    nr_e = int(math.floor((t - e_["t"]) * FPS + 1e-6))      # erstes Bild nach dem Schnitt = 0 (auch wenn der Schlag zwischen zwei Bildern liegt)
+    if nr_e < 3:
+        p = aufflackern(p, nr_e, i, 0.85 if e_["t"] <= 0 else 1.0)
+    else:
+        # Eins des Takts ohne Schnitt in der Nähe: schwächer aufflackern (Effekt auf dem Beat)
+        if "schnittzeiten" not in _CACHE:
+            _CACHE["schnittzeiten"] = np.array(sorted(e["t"] for k in ks for e in k["einstellungen"]))
+        if not _KICKS:
+            _KICKS.extend(P.kicks())
+        k = max(0, np.searchsorted([x for x, _ in _KICKS], t + 1e-6) - 1)
+        tk, staerke = _KICKS[k]
+        nr_k = int(math.floor((t - tk) * FPS + 1e-6))
+        if staerke >= 1 and 0 <= nr_k < 2 and np.min(np.abs(_CACHE["schnittzeiten"] - tk)) > 0.45:
+            p = aufflackern(p, nr_k, i, 0.42)
     # alter Film: leichtes Flackern, Kratzer, Staub
     rng = np.random.default_rng(10_000 + i)
     p *= 1 + 0.03 * (rng.random() - 0.5)
@@ -715,8 +770,6 @@ def bild(ks, i):
         x, y = int(rng.integers(0, PW - 4)), int(rng.integers(0, PH - 4))
         r = int(rng.integers(1, 3))
         p[y:y + r + 1, x:x + r + 1] *= 0.45
-    if t < 0.25:                                    # Einstieg: Blitz zum ersten Schlag
-        blitz = max(blitz, 0.45 * (1 - t / 0.25))
     if blitz:
         p = p * (1 + blitz) + 18 * blitz
     p = np.clip(p, 0, 255)
