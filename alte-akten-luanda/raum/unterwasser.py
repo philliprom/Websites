@@ -12,7 +12,7 @@ def _wellen(h, w, seed, fx, fy, n=5):
     return s / np.abs(s).max()
 
 
-def wasser(L, Z, sicht=33.0):
+def wasser(L, Z, sicht=46.0):
     import cv2
     h, w = L.shape
     Z = cv2.resize(np.minimum(Z, 400).astype(np.float32), (w, h), interpolation=cv2.INTER_LINEAR)
@@ -23,7 +23,7 @@ def wasser(L, Z, sicht=33.0):
     o = _wellen(h, w, 3, 3.2, 9.0)                                         # Unterseite der Wasseroberfläche
     flaeche = np.exp(-y / .055) * np.clip(.35 + o, 0, 1.4) ** 1.6 * np.exp(-((x - .62) / .42) ** 2)
     L = L * (1 - .50 * np.clip((y - .60) / .30, 0, 1))                       # Sand im Vordergrund ruhiger
-    aus = L * T * 1.25 + licht * (1 - T) + .75 * flaeche * (Z > 200)
+    aus = L * T * 1.75 + licht * (1 - T) + .75 * flaeche * (Z > 200)
     schein = cv2.GaussianBlur(aus, (0, 0), w / 60)
     return np.clip(aus * .86 + schein * .24, 0, 1)
 

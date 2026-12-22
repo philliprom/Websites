@@ -23,7 +23,7 @@ import grafik as G  # noqa: E402
 cv2.setNumThreads(1)
 FPS = 30
 BW, BH = 1080, 1920
-UB, UH = 270, 480                       # Raster der Bewegungskarte (danach vergrößert)
+UB, UH = 540, 960                       # Raster der Bewegungskarte (danach vergrößert)
 
 clip01, ease_out, ease_io = G.clip01, G.ease_out, G.ease_io
 
@@ -82,12 +82,14 @@ def quelle(name):
         p = os.path.join(HERE, e["tiefe"])
         if p.endswith(".npz"):
             Z = np.load(p)["z"].astype(np.float32)
-            Z = cv2.resize(np.minimum(Z, 400.0), (UB * 2, UH * 2), interpolation=cv2.INTER_AREA)
+            Z = cv2.resize(np.minimum(Z, 400.0), (UB, UH), interpolation=cv2.INTER_AREA)
+            Z = cv2.erode(Z, np.ones((5, 5), np.uint8))                 # Kanten gehören zum Vordergrund, dann franst nichts aus
+            Z = 1 / cv2.GaussianBlur(1 / np.maximum(Z, .25), (0, 0), 1.1)
             t = ("meter", Z, e["linse"] / 36.0 * BH)
         else:
             D = cv2.imread(p, cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255.0
             D = D[int(D.shape[0] * y0 / h):, :] if y0 > 1 else D
-            D = cv2.resize(D, (UB * 2, UH * 2), interpolation=cv2.INTER_AREA)
+            D = cv2.resize(D, (UB, UH), interpolation=cv2.INTER_AREA)
             t = ("naehe", cv2.GaussianBlur(D, (0, 0), 2.0), 0)
     else:
         t = ("flach", None, 0)
@@ -118,7 +120,7 @@ def aufnahme(name, f, rot=False, statt=None):
     X, Y = X0, Y0
     px, py, pz = f.get("px", 0.0), f.get("py", 0.0), f.get("pz", 0.0)
     if art == "meter" and (px or py or pz):
-        for _ in range(5):
+        for _ in range(7):
             Z = np.maximum(_probe(K, X, Y), .25)
             q = pz / Z                                               # ganz Nahes bewegt sich höchstens so weit, dass nichts aufreißt
             q = q / (1 + np.abs(q) / .42)
@@ -171,12 +173,14 @@ def korn(i):
 
 # ---------------------------------------------------------------- Wetter, Staub, Licht (alles in Helligkeit)
 def _rauschfeld(seed, zelle):
+    """Wolkiges Rauschen, links und rechts nahtlos: so entsteht beim Ziehen keine Kante."""
     r = np.random.default_rng(seed)
     out = np.zeros((480, 270), np.float32)
     amp = 1.0
     for k in range(4):
         n = max(2, int(480 / zelle * 2 ** k)), max(2, int(270 / zelle * 2 ** k))
-        out += amp * cv2.resize(r.random(n).astype(np.float32), (270, 480), interpolation=cv2.INTER_CUBIC)
+        q = np.tile(r.random(n).astype(np.float32), (1, 3))
+        out += amp * cv2.resize(q, (810, 480), interpolation=cv2.INTER_CUBIC)[:, 270:540]
         amp *= .5
     return (out - out.min()) / np.ptp(out)
 
@@ -184,12 +188,18 @@ def _rauschfeld(seed, zelle):
 _FELD = {}
 
 
+def _ziehen(f, x):
+    """Feld waagerecht verschieben, auch um Bruchteile eines Punktes."""
+    k = math.floor(x)
+    return np.roll(f, k, 1) * (1 - (x - k)) + np.roll(f, k + 1, 1) * (x - k)
+
+
 def dunst(L, t, staerke, tempo=14):
     """Zwei gegeneinander ziehende Nebelschleier."""
     if "d" not in _FELD:
         _FELD["d"] = [_rauschfeld(5, 130), _rauschfeld(6, 90)]
     a, b = _FELD["d"]
-    s = np.roll(a, int(t * tempo), 1) * np.roll(b, -int(t * tempo * .7), 1)
+    s = (_ziehen(a, t * tempo) * _ziehen(b, -t * tempo * .7)).astype(np.float32)
     s = cv2.resize(s, (BW, BH), interpolation=cv2.INTER_LINEAR)
     return L + staerke * s * (1 - .6 * np.clip(L, 0, 1))
 

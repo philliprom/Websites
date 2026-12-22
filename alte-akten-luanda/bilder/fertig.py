@@ -87,7 +87,9 @@ def gefuehrt(I, p, r, eps):
 
 
 MAENNER = dict(tiefe=([.0, .60, .70, 1.0], [.42, .42, .55, .9]), band=(.505, .575))
-RETUSCHE = {}
+RETUSCHE = {
+    "cockpit": lambda im: im.crop((2, 46, 766, 1404)),                                   # rechts am Rand saß eine dritte Person, an Bord waren nur zwei
+}
 
 
 def tiefe_von(im, P, M):

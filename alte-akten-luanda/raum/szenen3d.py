@@ -527,7 +527,7 @@ def maenner_jet():
     for k in range(20):
         palme(r.uniform(-230, -120), r.uniform(-120, 120), r.uniform(9, 15), k + 20)
     B.lampe((58, -20, 9), (22, 0, 4), 9000, 8).visible_glossy = False
-    B.kamera((66.0, .35, 1.42), (66.0 - 32.0, .35 - .45, 1.42 - 1.58), 32)
+    B.kamera((54.0, .35, 1.42), (54.0 - 32.0, .35 - .45, 1.42 - 1.58), 32)
 
 
 def flughafen():
