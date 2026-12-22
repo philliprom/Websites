@@ -128,7 +128,8 @@ def gras(x0, x1, y0, y1, n, hoehe=.5, seed=1, frei=()):
     verteilt("gras", v, [(2, 3, 4)], M, m)
 
 
-def palme(x, y, h=9.0, seed=0, m=None):
+def palme(x, y, h=9.0, seed=0, m=None, g=None, z0=0.0):
+    g = g or h / 9                                              # Größe der Wedel; kleine h mit großem g = Farn
     r = np.random.default_rng(seed)
     m = m or B.mat("palme", .030, .8)
     neig, w = r.uniform(.02, .14), r.uniform(0, 6.28)
@@ -137,21 +138,21 @@ def palme(x, y, h=9.0, seed=0, m=None):
     ay = y + np.sin(w) * neig * zs ** 1.6 / h ** .6 * 2
     rr = .22 - .10 * zs / h
     a = np.linspace(0, 2 * np.pi, 8, endpoint=False)
-    B.ringe("stamm", [np.c_[ax[i] + rr[i] * np.cos(a), ay[i] + rr[i] * np.sin(a), np.full(8, zs[i])] for i in range(9)], m)
+    B.ringe("stamm", [np.c_[ax[i] + rr[i] * np.cos(a), ay[i] + rr[i] * np.sin(a), np.full(8, z0 + zs[i])] for i in range(9)], m)
     v, f = [], []
     for k in range(17):                                         # Wedel: gebogene Rippe mit Fiederblättern
-        aw, l_, st = k / 17 * 6.283 * 2.4 + r.uniform(-.2, .2), r.uniform(2.4, 3.6) * h / 9, r.uniform(-.1, 1.1)
+        aw, l_, st = k / 17 * 6.283 * 2.4 + r.uniform(-.2, .2), r.uniform(2.4, 3.6) * g, r.uniform(-.1, 1.1)
         u = np.linspace(0, 1, 11)
         px, pz = l_ * u * (1 - .10 * u), l_ * (st * u * .55 - (.55 + .25 * st) * u ** 2)
         for i in range(1, 11):
             c, s = math.cos(aw), math.sin(aw)
-            bl = .95 * h / 9 * math.sin(math.pi * min(1, .12 + .88 * u[i])) ** .7
+            bl = .95 * g * math.sin(math.pi * min(1, .12 + .88 * u[i])) ** .7
             for q in (-1, 1):
                 o = len(v)
                 p = (px[i], 0, pz[i]); e = (px[i] + bl * .45, q * bl * .85, pz[i] - bl * .42)
-                d = .085 * h / 9
+                d = .085 * g
                 for (gx, gy, gz) in (p, (p[0] + d, 0, p[2] + .01), (e[0] + .01, e[1], e[2])):
-                    v.append((ax[-1] + c * gx - s * gy, ay[-1] + s * gx + c * gy, h + gz))
+                    v.append((ax[-1] + c * gx - s * gy, ay[-1] + s * gx + c * gy, z0 + h + gz))
                 f.append((o, o + 1, o + 2))
     B.netz("wedel", v, f, m)
 
@@ -265,7 +266,7 @@ def platz_leer():
 
 
 def nase():
-    vorfeld(True, 176); B.kamera((33.6, -3.1, .62), (22.0, .55, 4.35), 21)
+    vorfeld(True, 176); B.kamera((41.5, -4.4, 2.5), (22.0, .35, 5.35), 37)
     B.lampe((50, -24, 6), (20, 0, 4), 7000, 7).visible_glossy = False; B.lampe((40, 14, 1.0), (22, 0, 3), 900, 3).visible_glossy = False
 
 
@@ -303,6 +304,14 @@ def rad():
     gras(-5, 6.5, -7.5, .5, 9000, .62, 3, frei=((2.6, 6.5, -6.4, -3.4),)); gras(-14, 3, 1, 16, 8000, .7, 5)
     B.lampe((6, -10, 2.4), (0, -3, .8), 520, 1.2); B.lampe((-3, -8, .6), (0, -3, .8), 90, .5)
     B.kamera((5.6, -5.4, .42), (-.6, -2.4, 1.35), 24, blende=2.8, schaerfe=5.4)
+
+
+def abend():
+    """Tower und Palmen vor der untergehenden Sonne (Sonntag, kurz vor Sonnenuntergang)."""
+    vorfeld(False, 152); B.kamera((-37, 21, 1.6), (-88, 57, 17.5), 25)
+    r = np.random.default_rng(21)
+    for k, (x, y) in enumerate(((-70, 30), (-76, 26), (-92, 82), (-84, 88), (-64, 58))):
+        palme(x, y, r.uniform(10, 15), k + 40)
 
 
 def heck():
@@ -389,7 +398,7 @@ def innen(e, sitze=None, tanks=None):
                 B.ringe("schlauch", [B.kreis(xa + (xb - xa) * q, y, zz - .25 - .16 * math.sin(math.pi * q), .05, .05, 10) for q in u], ba, eltern=e)
 
 
-SCHNITT_K = ((38.0, 20.5, 14.0), (8.4, .2, 3.2), 30)
+SCHNITT_K = ((25.0, 11.8, 10.0), (12.2, .0, 4.0), 21.5)
 
 
 def schnitt_bau(sitze, tanks):
@@ -422,9 +431,31 @@ def kabine():
     for x in np.arange(7.6, 31.2, .508):
         B.quader("fenster", x - .11, x + .11, -1.70, -1.665, B.ZM + .42, B.ZM + .76, fe, eltern=e)
     B.quader("schott", 31.3, 31.4, -1.8, 1.8, ZB, B.ZM + 1.9, B.mat("schott", .16, .7), eltern=e)
-    for x in (9, 14, 19, 24, 29):
-        B.lampe((27.2 - x, 0, B.ZM + 1.62), (27.2 - x, 0, ZB), 34, .3, 1.6).visible_glossy = False
-    B.kamera((27.2 - 7.5, .12, ZB + 1.74), (27.2 - 19, 0, ZB + .55), 20)
+    sp, ka, me = B.mat("spant", .22, .5, .4), B.mat("kabel", .03, .5), B.mat("leitung", .50, .3, .9)
+    a = np.linspace(-.18, math.pi + .18, 40)
+    for x in np.arange(8.6, 31.2, 1.02):                                 # Spanten: schmale Bögen vor der Haut
+        P_ = [np.c_[np.full(40, x + u), (1.80 - d) * np.cos(a), B.ZM + (1.90 - d) * np.sin(a)] for u, d in ((-.045, .0), (-.045, .11), (.045, .11), (.045, .0))]
+        B.ringe("spant", P_, sp, (False, False), False, e, offen=(39, 40))
+    for w in np.radians((38, 58, 76, 104, 122, 142)):                     # Längsträger an der Decke
+        y, z = 1.74 * math.cos(w), B.ZM + 1.84 * math.sin(w)
+        B.quader("traeger", 7.0, 31.3, y - .025, y + .025, z - .03, z + .03, sp, eltern=e)
+    for k, (y, d) in enumerate(((.34, .12), (.40, .17), (-.36, .14))):     # durchhängende Kabel
+        x = np.linspace(7.2, 31.2, 160)
+        z = B.ZM + 1.66 - d * np.abs(np.sin(x * math.pi / 2.04 + k))
+        B.ringe("kabel", [B.kreis(q, y + .02 * math.sin(q * 2.1 + k), w, .016, .016, 8) for q, w in zip(x, z)], ka, eltern=e)
+    B.rohr("leitung", 8.8, 30.6, 0, ZB + .11, .075, .075, me, 20, e)       # Sammelleitung im Gang, je Tank ein Schlauch
+    for k in range(10):
+        x, y = TANK_X[k // 2] - 1.15, (-1.02, 1.02)[k % 2]
+        u = np.linspace(0, 1, 16)
+        B.ringe("schlauch2", [B.kreis(x + .10 * math.sin(math.pi * q), y * (1 - q) * .62 + 0, ZB + .10 + .34 * (1 - q) ** 1.6 + .05 * math.sin(math.pi * q), .045, .045, 10) for q in u], ka, eltern=e)
+        B.rohr("ventil", x - .10, x + .10, 0, ZB + .11, .11, .11, me, 18, e)
+    for y in (-.42, .42):
+        B.quader("schiene", 7.0, 31.3, y - .02, y + .02, ZB, ZB + .012, me, eltern=e)
+    li = B.mat("birne", 1, .4, leuchten=16)
+    for x in (10, 14.6, 19.2, 23.8, 28.4):
+        B.quader("leuchte", x - .34, x + .34, -.055, .055, B.ZM + 1.55, B.ZM + 1.59, li, eltern=e)
+        B.lampe((27.2 - x, 0, B.ZM + 1.50), (27.2 - x, 0, ZB), 26, .12, .7).visible_glossy = False
+    B.kamera((27.2 - 7.3, .42, ZB + 1.52), (27.2 - 19, -.12, ZB + .62), 21)
 
 
 # ---- Rollen, Start, Flug
@@ -480,6 +511,23 @@ def rollen_nah():
 
 
 FLUGHAFEN_WEG = [(-92, -118), (-88, -88), (-70, -66), (-40, -58), (0, -57), (60, -56), (150, -55), (240, -54), (300, -50), (322, -30), (322, -8), (300, 0), (240, 0)]
+
+
+def maenner_jet():
+    """Hintergrund für das Bild der zwei Männer: Maschine von vorn vor der Sonne, Augenhöhe 1,42 m, Horizont bei 45,6 % der Bildhöhe
+    (wie im KI-Bild, wird in bilder/fertig.py zusammengesetzt)."""
+    B.leer(); himmel(180, 2.6, .30, .75, 1.35, seed=6.2); sonne(180, 5, 1.8, 1.0)
+    boden(); jet(hell=.60)
+    for y in (-2.86, 2.86):
+        klotz(.75, y)
+    terminal(-150, -90, 60, 78, 9, 5); tower(-120, -44, 27)
+    for k, (x, y) in enumerate(((-60, 26), (-74, -30), (-130, 14))):
+        mast(x, y, 20, True)
+    r = np.random.default_rng(11)
+    for k in range(20):
+        palme(r.uniform(-230, -120), r.uniform(-120, 120), r.uniform(9, 15), k + 20)
+    B.lampe((58, -20, 9), (22, 0, 4), 9000, 8).visible_glossy = False
+    B.kamera((66.0, .35, 1.42), (66.0 - 32.0, .35 - .45, 1.42 - 1.58), 32)
 
 
 def flughafen():
@@ -554,6 +602,139 @@ def meer_oben():
     B.leer(); himmel(40, 14, .34, .5, 1.1, seed=1.9); sonne(40, 20, 1.6, 1.2)
     meer_netz(1700, 460, 5, .11, .55); jet(ort=(6, -4), kurs=128, roll=8, hoehe=62, fahrwerk=False, hell=.75)
     B.kamera((-46, -52, 168), (22, 24, 0), 30)
+    PUNKTE.update(jet=(3.7, -1.0, 66.0))
+
+
+def wrack3d():
+    """Theorie eins: dieselbe Maschine auf dem Meeresgrund. Wassertrübung, Lichtstrahlen und Lichtmuster rechnet raum/unterwasser.py dazu."""
+    B.leer(); B.bpy.context.scene.world.node_tree.nodes["Background"].inputs[1].default_value = .0
+    k = B.Knoten("sand", .3)
+    h = k.re("MULTIPLY", k.bereich(k.rauschen(.12, 6, lokal=False), .3, .7, .6, 1.3), k.re("MULTIPLY", k.bereich(k.rauschen(9, 8, lokal=False), .3, .7, .8, 1.2), .105))
+    k.l.new(k.grau(h), k.b.inputs["Base Color"]); k.setze("Roughness", .95)
+    k.beule(k.rauschen(1.3, 4, (.35, 1.6, 1), lokal=False), .8, .16)
+    n = 260; g = 170.0                                                   # leicht welliger Boden, am Rumpf aufgeworfen
+    x, y = np.meshgrid(np.linspace(-g, g, n), np.linspace(-g, g, n))
+    r = np.random.default_rng(7); hz = np.zeros_like(x)
+    for q in range(26):
+        w, a, p = r.uniform(.02, .16), r.uniform(0, 6.28), r.uniform(0, 6.28)
+        hz += .16 / (w * 14) * np.sin(w * (x * math.cos(a) + y * math.sin(a)) + p)
+    hz += 1.0 * np.exp(-(np.maximum(0, np.abs(x - 3) - 18) / 5) ** 2 - ((np.abs(y) - 3.0) / 2.2) ** 2)
+    v = np.c_[x.ravel(), y.ravel(), hz.ravel()]; i = np.arange(n * n).reshape(n, n)
+    B.netz("grund", v, np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4), k.m, True)
+    jet(ort=(0, 0), kurs=6, nick=-2.5, roll=11, hoehe=-1.75, fahrwerk=False, hell=.62)
+    tr = B.mat("truemmer", .22, .6, .4)
+    for q in range(46):                                                  # Trümmerfeld
+        a, d = r.uniform(0, 6.28), r.uniform(8, 34)
+        s = r.uniform(.12, .75)
+        x0, y0 = 14 + d * math.cos(a), -8 + d * .6 * math.sin(a)
+        o = B.quader("teil", -s, s, -s * r.uniform(.4, 1), s * .7, -.05, .05 + .10 * r.random(), tr)
+        o.location = (x0, y0, .25 + .2 * r.random()); o.rotation_euler = (r.uniform(-.5, .5), r.uniform(-.5, .5), r.uniform(0, 6.28))
+    lichtmuster((10, 8, 62), (10, -1, 0), 190000, 84, 24.0)                     # Sonnenlicht, von den Wellen gebrochen
+    B.lampe((8, 10, 60), (6, 0, 0), 26000, 30).visible_glossy = False
+    B.lampe((50, -26, 22), (14, 0, 3), 5200, 14).visible_glossy = False
+    B.kamera((50.5, -19.5, 5.0), (15.0, -.4, 3.2), 28)
+
+
+def baum(x, y, h, seed, stamm, laub, n=420, krone=1.0):
+    """Urwaldbaum: krummer Stamm, Äste, Laub aus einzelnen Blättern."""
+    r = np.random.default_rng(seed)
+    zs = np.linspace(-.3, h * .82, 10); w = r.uniform(0, 6.28); nei = r.uniform(.0, .10) * h
+    ax = x + math.cos(w) * nei * (zs / h) ** 2 + .15 * np.sin(zs * .5 + w); ay = y + math.sin(w) * nei * (zs / h) ** 2 + .15 * np.cos(zs * .6 + w)
+    rr = h * .020 * (1.25 - zs / h) + .25 * np.exp(-np.maximum(zs, 0) / .7) * h / 14
+    a = np.linspace(0, 6.283, 9, endpoint=False)
+    B.ringe("stamm", [np.c_[ax[i] + rr[i] * np.cos(a), ay[i] + rr[i] * np.sin(a), np.full(9, zs[i])] for i in range(10)], stamm)
+    P = []
+    for q in range(7):
+        i = r.integers(5, 10); aw, l_ = r.uniform(0, 6.28), h * r.uniform(.12, .26) * krone
+        s = np.array([ax[i], ay[i], zs[i]]); t = s + np.array([math.cos(aw) * l_, math.sin(aw) * l_, l_ * r.uniform(.3, .9)])
+        u = np.linspace(0, 1, 4)[:, None]; m = s + (t - s) * u
+        B.ringe("ast", [np.c_[m[j, 0] + rr[i] * .4 * (1 - .7 * u[j]) * np.cos(a), m[j, 1] + rr[i] * .4 * (1 - .7 * u[j]) * np.sin(a), np.full(9, m[j, 2])] for j in range(4)], stamm)
+        P.append(t + r.normal(0, 1, (n // 7, 3)) * np.array([1, 1, .55]) * h * .075 * krone)
+    P = np.concatenate(P); k = len(P)
+    M = stellen(P[:, 0], P[:, 1], P[:, 2], r.uniform(0, 6.28, k), r.uniform(.6, 1.4, k) * h * .030)
+    M[:, 0, 2], M[:, 1, 2] = r.normal(0, .5, k) * h * .03, r.normal(0, .5, k) * h * .03
+    M[:, 2, 0], M[:, 2, 1] = r.normal(-.35, .4, k) * h * .03, r.normal(0, .4, k) * h * .03
+    verteilt("laub", [(0, -.35, 0), (.9, -.28, -.05), (1.5, 0, -.18), (.9, .28, -.05), (0, .35, 0)], [(0, 1, 2, 3, 4)], M, laub)
+
+
+def dschungel3d():
+    """Theorie zwei: dieselbe Maschine nachts auf einer Lichtung, halb unter einem Tarnnetz. Nebel kommt in raum/unterwasser.py dazu."""
+    B.leer([(0, .02), (.50, .11), (.55, .16), (.66, .050), (1, .012)], 1.0)
+    k = B.Knoten("erde", .5)
+    n1 = k.rauschen(.16, 6, lokal=False)
+    pf = k.bereich(k.rauschen(.23, 4, lokal=False), .50, .57, 0, 1)
+    h = k.re("MULTIPLY", k.bereich(n1, .3, .7, .55, 1.35), k.re("MULTIPLY", k.bereich(k.rauschen(7, 8, lokal=False), .3, .7, .7, 1.3), .11))
+    k.l.new(k.grau(k.re("MULTIPLY", h, k.bereich(pf, 0, 1, 1, .4))), k.b.inputs["Base Color"])
+    k.setze("Roughness", k.bereich(pf, 0, 1, .85, .06))
+    k.beule(k.re("MULTIPLY", k.rauschen(2.2, 7, lokal=False), k.bereich(pf, 0, 1, 1, .02)), .9, .12)
+    boden(260, k.m)
+    jet(ort=(0, 0), kurs=0, hell=.55)
+    # Tarnnetz: Tuch, das über Rumpf und Flügeln durchhängt; die Nase bleibt frei
+    nx, ny = 130, 150
+    X, Y = np.meshgrid(np.linspace(-26, 15.5, nx), np.linspace(-17.5, 17.5, ny))
+    rumpf = np.where(np.abs(Y) < 2.1, 3.9 + np.sqrt(np.maximum(0, 2.0 ** 2 - np.minimum(np.abs(Y), 2.0) ** 2)), 0)
+    fl = np.where((X < 8 - .55 * np.abs(Y)) & (X > -2 - .42 * np.abs(Y)) & (np.abs(Y) < 16), 2.7 + .05 * np.abs(Y), 0)
+    from scipy.ndimage import gaussian_filter
+    H = np.maximum(rumpf, fl) + .05
+    for _ in range(26):                                                  # hängt durch, bleibt aber über der Maschine
+        H = np.maximum(np.maximum(rumpf, fl) + .12, gaussian_filter(H, 1.6) - .035)
+    r = np.random.default_rng(9)
+    H += .22 * gaussian_filter(r.normal(0, 1, H.shape), 3) * 6 * (H > .4)
+    H = np.maximum(H * np.clip((17.3 - np.abs(Y)) / 2.0, 0, 1) ** .5, .02)
+    H[:, -1] -= .5
+    i = np.arange(nx * ny).reshape(ny, nx)
+    t = B.Knoten("netz", .2)
+    t.l.new(t.grau(t.bereich(t.rauschen(.9, 5, lokal=False), .42, .58, .06, .24)), t.b.inputs["Base Color"]); t.setze("Roughness", .9)
+    t.l.new(t.bereich(t.rauschen(3.4, 3, lokal=False), .44, .50, .0, 1.0), t.b.inputs["Alpha"])
+    B.netz("tarnnetz", np.c_[X.ravel(), Y.ravel(), H.ravel()], np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4), t.m, True)
+    stamm, laub, fern = B.mat("stamm", .060, .9), B.mat("laub", .075, .5), B.mat("fern", .018, .9)
+    for q in range(54):                                                  # Wald dahinter und an den Seiten
+        w, d = r.uniform(1.75, 4.55), r.uniform(29, 78)
+        baum(-2 + d * math.cos(w), d * .85 * math.sin(w), r.uniform(13, 27), 100 + q, stamm, fern if d > 52 else laub, 980 if d < 52 else 620, 1.25)
+    for q, (x, y, hh) in enumerate(((21, -15, 15), (15, 19, 18), (28, -12.5, 12), (25, 17.5, 15), (4, -23, 20), (2, 24, 21), (32, -10, 9))):
+        baum(x, y, hh, 40 + q, stamm, laub, 1900, 1.25)
+    for q, (x, y, hh, g) in enumerate(((37.4, 4.1, 4.7, .60), (34.6, 9.9, 4.9, .62), (36.4, 11.0, 4.0, .66), (12, 21, 10, 1.1), (8, -21, 11, 1.1), (24, 14.2, 6.5, .8))):
+        palme(x, y, hh, 60 + q, fern if x > 32 else laub, g)
+    for q in range(70):                                                  # Farne und Stauden am Rand der Lichtung
+        x = r.uniform(-4, 37); s = 1 if r.random() < .5 else -1
+        y = s * r.uniform(17.5, 24) if x < 19 else s * r.uniform(7.0, 13) + (3.0 if s > 0 else -1.5)
+        palme(x, y, .3, 200 + q, laub, r.uniform(.30, .75))
+    for q, (x, y, g) in enumerate(((37.2, 5.2, .17), (36.6, 9.4, .20), (35.0, 10.4, .26), (36.4, 3.7, .20))):
+        palme(x, y, .12, 300 + q, fern, g)
+    B.rohr("pfahl", -.02, .02, 0, 0, .03, .03, stamm).matrix_world = Matrix.Translation((30.4, 5.7, .8)) @ Matrix.Rotation(math.pi / 2, 4, "Y") @ Matrix.Scale(40, 4, (1, 0, 0))
+    k = B.ringe("laterne", [B.kreis(q, 0, 0, w_, w_, 16) for q, w_ in ((-.16, .03), (-.12, .10), (.10, .10), (.15, .03))], B.mat("glut", 1, .5, leuchten=26))
+    k.matrix_world = Matrix.Translation((30.4, 5.7, 1.75)) @ Matrix.Rotation(math.pi / 2, 4, "Y")
+    B.lampe((30.3, 5.5, 1.9), (22, .4, 3.6), 1500, .3, art="POINT").visible_glossy = False
+    B.lampe((-34, -34, 40), (6, 0, 4), 90000, 10).visible_glossy = False                 # Mondlicht von hinten
+    B.lampe((40, -10, 9), (18, 0, 4), 3600, 7).visible_glossy = False
+    B.kamera((41.0, 8.4, 1.6), (12.0, -1.1, 4.3), 26)
+
+
+def lichtmuster(ort, ziel, watt, winkel, feld=17.0):
+    """Lampe mit Netzmuster (Kaustik), wie es bewegtes Wasser auf den Grund wirft."""
+    o = B.lampe(ort, ziel, watt, .4, art="SPOT", winkel=winkel, weich=.8); d = o.data; d.use_nodes = True
+    n, l = d.node_tree.nodes, d.node_tree.links
+    em = next(q for q in n if q.type == "EMISSION")
+    tc = n.new("ShaderNodeTexCoord"); mp = n.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (feld, feld, 0)
+    l.new(tc.outputs["Normal"], mp.inputs["Vector"])
+    ns = n.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = .9; ns.inputs["Detail"].default_value = 3
+    l.new(mp.outputs["Vector"], ns.inputs["Vector"])
+    ad = n.new("ShaderNodeVectorMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value = (.9, .9, 0)
+    l.new(ns.outputs["Color"], ad.inputs[0]); l.new(mp.outputs["Vector"], ad.inputs[2])
+    summe = None
+    for sk, st in ((1.0, 1.0), (1.9, .55)):
+        v = n.new("ShaderNodeTexVoronoi"); v.feature = "DISTANCE_TO_EDGE"; v.inputs["Scale"].default_value = sk
+        l.new(ad.outputs["Vector"], v.inputs["Vector"])
+        r = n.new("ShaderNodeMapRange"); r.interpolation_type = "SMOOTHERSTEP"
+        r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = 0, .20 / sk ** .5
+        r.inputs["To Min"].default_value, r.inputs["To Max"].default_value = 3.4 * st, .14
+        l.new(v.outputs["Distance"], r.inputs["Value"])
+        if summe is None:
+            summe = r.outputs[0]
+        else:
+            q = n.new("ShaderNodeMath"); q.operation = "ADD"; l.new(summe, q.inputs[0]); l.new(r.outputs[0], q.inputs[1]); summe = q.outputs[0]
+    l.new(summe, em.inputs["Strength"])
+    return o
 
 
 # ---- Karte
@@ -632,7 +813,7 @@ def karte_guinea():
     karte(("AGO", "GIN")); B.kamera((1.5, -31, 60), (1.5, .8, 0), 38)
 
 
-ALLE = "platz_voll platz_leer nase draufsicht kreide_oben rad heck triebwerk schnitt_sitze schnitt_tanks kabine rollen rollen_nah flughafen meer_jet meer_leer meer_oben karte_gross karte_nah karte_guinea".split()
+ALLE = "platz_voll platz_leer nase draufsicht kreide_oben abend rad heck triebwerk schnitt_sitze schnitt_tanks kabine rollen rollen_nah flughafen meer_jet meer_leer meer_oben karte_gross karte_guinea".split()
 
 if __name__ == "__main__":
     namen = ALLE if sys.argv[1] == "alle" else sys.argv[1].split(",")
@@ -644,6 +825,9 @@ if __name__ == "__main__":
         try:
             globals()[name]()
             t1 = time.time()
+            r_ = B.bpy.context.scene.render                              # Seitenverhältnis muss vor punkt2d stimmen
+            r_.resolution_x, r_.resolution_y, r_.resolution_percentage = b, h, 100
+            B.bpy.context.view_layer.update()
             J = {}
             for k, p in PUNKTE.items():                                   # w00, w01 … -> Liste "w"
                 if len(k) == 3 and k[1:].isdigit():
@@ -651,6 +835,9 @@ if __name__ == "__main__":
                 else:
                     J[k] = B.punkt2d(p)
             json.dump(J, open(f"{ordner}/{name}.json", "w"))
+            if os.environ.get("NUR_PUNKTE"):
+                print(name, "Punkte", flush=True)
+                continue
             B.rendern(f"{ordner}/{name}.png", b, h, n, int(os.environ.get("THREADS", 0)))
             t2 = time.time()
             if not os.environ.get("OHNE_TIEFE"):

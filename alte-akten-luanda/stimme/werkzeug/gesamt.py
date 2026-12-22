@@ -10,7 +10,7 @@ P = Pruefer()
 def st(a, b): return 12 * np.log2(a / b)
 def bewerte(p, zeilen, texte):
     y = laden(p); woerter = [w for l in zeilen for w in texte[l].split() if any(c.isalpha() for c in w)]
-    text = " ".join(texte[l] for l in zeilen) + (" Schluss." if os.path.splitext(p)[0].endswith("g") else " Ende."); L = P.zeile(y, text); Z = P.zeiten
+    text = " ".join(texte[l] for l in zeilen) + (" Schluss." if os.path.splitext(p)[0].endswith(("g", "h")) else " Ende."); L = P.zeile(y, text); Z = P.zeiten
     s = parselmouth.Sound(y.astype(np.float64), 16000); fm = s.to_formant_burg(.005, 5, 5000, .025); pi = s.to_pitch_ac(time_step=.01, pitch_floor=60, pitch_ceiling=350)
     f, tt = pi.selected_array["frequency"], pi.xs(); aus, i = {}, 0
     for l in zeilen:

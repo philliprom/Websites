@@ -2,7 +2,8 @@
 
   QA_WHISPER=<whisper-medium> vx/bin/python zeit.py
 Die Stimme wird nicht gedehnt, nicht umgestimmt und nicht in Einzelzeilen zerlegt (das machte Fall 02 unnatürlich).
-Geändert werden nur die Pausen: zu lange werden gekürzt, und jede Zeile beginnt auf einer Achtel des Beats.
+Geändert werden nur die Pausen: Sie behalten das Verhältnis der Aufnahme, zu lange werden gekürzt.
+Mit MIT_BEAT=1 beginnt jede Zeile auf einer Achtel des Beats (wie in Fall 03).
 """
 import difflib
 import json
@@ -21,12 +22,15 @@ import story as ST  # noqa: E402
 SR = 48000
 BEAT = 60.0 / 158.0
 ACHTEL = BEAT / 2
+MIT_BEAT = os.environ.get("MIT_BEAT") == "1"
 START = 0.17                       # erste Silbe
 P_KOMMA = 0.15                     # höchste Pause nach einem Komma
-P_SATZ = (0.10, 0.31)              # Pause vor einem neuen Satz in derselben Zeile (kleinste, größte)
-P_ZEILE = (0.14, 0.35)             # Pause vor einer neuen Zeile
-LANG = {"l03": 0.45, "l09": 0.36, "l22": 0.42, "l24": 0.36, "l25": 0.40, "l26": 0.36}      # vor diesen Zeilen etwas mehr Luft
-AUF_SCHLAG = {("l01", 3), ("l03", 0), ("l09", 4), ("l22", 5)}         # diese Wörter fallen auf einen ganzen Schlag (Einschlag im Beat)
+P_SATZ = (0.11, 0.29)              # Pause vor einem neuen Satz in derselben Zeile (kleinste, größte)
+P_ZEILE = (0.15, 0.33)             # Pause vor einer neuen Zeile
+P_TEIL = 0.62                      # von der gesprochenen Pause bleibt dieser Anteil (innerhalb der Grenzen)
+LANG = {"l03": 0.40, "l09": 0.34, "l15": 0.42, "l21": 0.42, "l24": 0.36, "l25": 0.38, "l26": 0.36}      # vor diesen Zeilen etwas mehr Luft
+LANG_SATZ = {("l01", 3): 0.20, ("l13", 8): 0.26, ("l14", 6): 0.30, ("l20", 8): 0.30}                    # vor diesen Sätzen auch
+AUF_SCHLAG = {("l01", 3), ("l03", 0), ("l13", 8), ("l20", 8)}         # nur mit Beat: diese Wörter fallen auf einen ganzen Schlag
 NACHLAUF = 1.25                    # nach dem letzten Wort (Folgen-Knopf bleibt kurz stehen)
 
 
@@ -144,13 +148,13 @@ def grenze(st, p, q, x):
 
 
 def saetze_aus(k, datei, nur):
-    """Eine Aufnahme von Abschnitt k in Sätze zerlegen: [(Zeile, Nummer des ersten Worts, Audio, Wörter relativ, Vorlauf)]."""
+    """Eine Aufnahme von Abschnitt k in Sätze zerlegen: [(Zeile, Nummer des ersten Worts, Audio, Wörter relativ, Vorlauf, gesprochene Pause davor)]."""
     aus, pad = [], 0.035
     x = laden(os.path.join(HERE, "stimme", datei))
     gehoert = hoeren(x, datei)
     ids = gehoert.get("zeilen") if isinstance(gehoert, dict) else None          # kurze Neuaufnahme: nur ein paar Zeilen
     ids = ids or ST.abschnitt(k)
-    W = wortzeiten(gehoert, " ".join(ST.SAY[i] for i in ids) + (" Schluss." if os.path.splitext(datei)[0].endswith("g") else " Ende."), len(x) / SR)
+    W = wortzeiten(gehoert, " ".join(ST.SAY[i] for i in ids) + (" Schluss." if os.path.splitext(datei)[0].endswith(("g", "h")) else " Ende."), len(x) / SR)
     st = stille(x)
     x *= 10 ** (-20 / 20) / np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2))
     i = 0
@@ -190,7 +194,7 @@ def saetze_aus(k, datei, nur):
             wn = [[q[0], max(ko, neu(q[1])), neu(q[2])] for q in w]
             wn[0][1], wn[-1][2] = ko, neu(b)
             if lid in nur:
-                aus.append((lid, kopf, np.concatenate(teile), wn, ko))
+                aus.append((lid, kopf, np.concatenate(teile), wn, ko, vor[1] - vor[0] if vor else .3))
             kopf = j + 1
         i += n
     return aus
@@ -209,9 +213,13 @@ def main():
         saetze += sorted(teil, key=lambda q: (ids.index(q[0]), q[1]))
     # auf den Beat legen
     ende, zeilen, spur, luecken = None, {}, [], []
-    for lid, kopf, y, w, ko in saetze:
+    for lid, kopf, y, w, ko, pause in saetze:
         if ende is None:
             s = START
+        elif not MIT_BEAT:
+            fest = LANG_SATZ.get((lid, kopf)) if kopf else LANG.get(lid)
+            s = ende + (fest or min(max(pause * P_TEIL, (P_SATZ if kopf else P_ZEILE)[0]), (P_SATZ if kopf else P_ZEILE)[1]))
+            luecken.append(round(float(s - ende), 2))
         else:
             lo, hi = P_SATZ if kopf else ((LANG[lid] - ACHTEL / 2, LANG[lid] + ACHTEL / 2) if lid in LANG else P_ZEILE)
             raster = BEAT if (lid, kopf) in AUF_SCHLAG else ACHTEL
@@ -226,7 +234,7 @@ def main():
             zeilen[lid] = dict(start=round(s, 3), ende=0, text=ST.SAY[lid], woerter=[])
         zeilen[lid]["woerter"] += ww
         ende = zeilen[lid]["ende"] = ww[-1][2]
-    dauer = np.ceil((ende + NACHLAUF) / BEAT) * BEAT
+    dauer = np.ceil((ende + NACHLAUF) / BEAT) * BEAT if MIT_BEAT else np.ceil((ende + NACHLAUF) * 30) / 30
     out = np.zeros(int((dauer + 0.2) * SR))
     for d, y in spur:
         i = int(round(d * SR))

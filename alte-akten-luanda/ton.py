@@ -1,7 +1,7 @@
-"""Ton für ALTE AKTEN: Sprecher und eigener Techno-Beat (deutlich hörbar, unter der Stimme nur leicht abgesenkt).
+"""Ton für ALTE AKTEN: Fall 04 läuft ohne Beat, nur mit der Stimme. Die Bearbeitung der Stimme ist dieselbe wie in Fall 03.
 
-  vx/bin/python ton.py     -> build/mix.wav (mit Beat) und build/mix_ohne_beat.wav (nur Stimme)
-Keine Geräusche: Nur Stimme und Beat tragen das Video.
+  vx/bin/python ton.py     -> build/mix_ohne_beat.wav (nur Stimme); liegt build/beat.wav vor, zusätzlich build/mix.wav (mit Beat)
+Keine Geräusche.
 """
 import os
 import sys
@@ -114,7 +114,8 @@ def deckeln(baender, st, rede):
 def main():
     tl = P.timeline()
     stimme, sr = sf.read(os.path.join(HERE, "build", "stimme.wav"), dtype="float32")
-    beat, sr2 = sf.read(os.path.join(HERE, "build", "beat.wav"), dtype="float32")
+    b_ = os.path.join(HERE, "build", "beat.wav")
+    beat, sr2 = sf.read(b_, dtype="float32") if os.path.exists(b_) else (np.zeros((len(stimme), 2), np.float32), SR)
     assert sr == SR and sr2 == SR
     n = max(len(stimme), len(beat))
     st = np.zeros(n)
@@ -132,6 +133,12 @@ def main():
     aktiv = env > db(-45)
     st = st * np.where(aktiv, g, 1.0)
     st *= db(-20) / (np.sqrt(np.mean(st[aktiv] ** 2)) + 1e-9)
+
+    if not os.path.exists(b_):
+        x = np.stack([st, st], 1)
+        sf.write(os.path.join(HERE, "build", "mix_ohne_beat.wav"), (x / max(1.0, np.max(np.abs(x)) / db(-1))).astype(np.float32), SR)
+        print(f"Ton: {n / SR:.1f} s, nur Stimme, RMS {20 * np.log10(np.sqrt(np.mean(st[aktiv] ** 2))):.1f} dB")
+        return
 
     # Beat unter jeder Zeile (Zeitleiste) weich absenken; in den Pausen kommt er voll zurück.
     # Der Beat soll wie im Nachrichten-Stil tragen: Tiefen fast voll, Mitten/Höhen etwas leiser (Konsonanten).

@@ -12,7 +12,7 @@ import torch
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NAMEN = {"loch": "loch_ki"}
+NAMEN = {}
 WAHL = {}
 
 
@@ -45,30 +45,58 @@ def klon(im, mitte, r, versatz):
     return Image.fromarray(np.clip(a * (1 - m) + q * m, 0, 255).astype(np.uint8))
 
 
-def glied(im, mitte, b, h, dicke):
-    """Kettenglied zwischen den beiden Handschellen (das Modell hat die Kette vergessen)."""
-    ss, w = 8, (b + 24, h + 24)
-    gx, gy = np.meshgrid((np.arange(w[0] * ss) + .5) / ss - w[0] / 2, (np.arange(w[1] * ss) + .5) / ss - w[1] / 2)
-    d = np.hypot(np.maximum(np.abs(gx) - (b - h) / 2, 0), gy) - (h - dicke) / 2          # Abstand zur Mittellinie des Ovals
-    m = np.clip((dicke / 2 - np.abs(d)) * 2, 0, 1)
-    licht = np.clip(.42 - .9 * (gy / h) + .75 * np.exp(-((np.abs(d) - .4) / (dicke * .16)) ** 2) * (gy < 0) - .35 * np.abs(d) / dicke, .06, 1)
-    klein = lambda q: np.asarray(Image.fromarray((q * 255).astype(np.uint8)).resize(w, Image.LANCZOS)).astype(np.float32) / 255
-    m, licht = klein(m), klein(licht)
-    x, y = mitte[0] - w[0] // 2, mitte[1] - w[1] // 2
-    a = np.asarray(im).astype(np.float32)
-    sch = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3))).astype(np.float32) / 255
-    a[y + 5:y + 5 + w[1], x + 1:x + 1 + w[0]] *= 1 - .75 * sch[..., None]                  # Schatten auf dem Tisch
-    q = a[y:y + w[1], x:x + w[0]]
-    farbe = licht[..., None] * np.array([196, 206, 218], np.float32) + np.random.default_rng(3).normal(0, 3, (*licht.shape, 1))
-    q[:] = q * (1 - m[..., None]) + farbe * m[..., None]
-    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+def grau(im):
+    """Helligkeit wie in video.py: die Videos sind einfarbig, deshalb reicht sie zum Zusammensetzen."""
+    return np.asarray(im).astype(np.float32) @ np.array([.32, .52, .16], np.float32)
 
 
-RETUSCHE = {
-    "handschellen": lambda im: glied(glied(im, (334, 837), 44, 23, 7), (370, 838), 44, 23, 7),
-    "menge": lambda im: flaeche(im, (207, 308, 544, 350), (520, 310, 540, 326), "BANK", 31),
-    "kombi": lambda im: klon(im, (425, 809), 28, (-58, -1)),
-}
+def jet_dahinter(im, tiefe):
+    """Zwei Männer: Das KI-Modell malte ein anderes Flugzeug (Triebwerke an den Flügeln). Himmel, Maschine und Horizont kommen deshalb
+    aus dem 3D-Modell (raum/szenen3d.py maenner_jet, gleiche Augenhöhe und gleicher Horizont), Männer, Boden und Schatten bleiben."""
+    import cv2
+    w, h = im.size
+    g = grau(im)
+    m3 = grau(Image.open(os.path.join(HERE, "..", "raum", "bild", "maenner_jet.png")).convert("RGB").resize((w, h), Image.LANCZOS))
+    D = cv2.resize(tiefe.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+    s = MAENNER
+    y = np.arange(h)[:, None] / h
+    grenze = np.interp(np.arange(h) / h, *s["tiefe"])[:, None]                          # ab dieser Nähe gehört ein Punkt zu den Männern
+    M = np.clip((D - grenze) / .05 + .5, 0, 1)
+    M *= (np.abs(np.arange(w)[None] / w - .52) < .36)
+    M = np.clip(cv2.ximgproc.guidedFilter((g / 255).astype(np.float32), M.astype(np.float32), 9, 4e-4) if hasattr(cv2, "ximgproc") else gefuehrt(g / 255, M, 7, 3e-4), 0, 1)
+    M = np.clip((M - .18) / .64, 0, 1)
+    band = (int(s["band"][0] * h), int(s["band"][1] * h))
+    boden = (M[band[0]:band[1]] < .05)
+    f = np.median(g[band[0]:band[1]][boden]) / max(1.0, np.median(m3[band[0]:band[1]][boden]))        # Helligkeit an der Nahtstelle angleichen
+    v = np.clip((y - s["band"][0]) / (s["band"][1] - s["band"][0]), 0, 1); v = v * v * (3 - 2 * v)
+    m3 = m3 * (1 + (np.clip(f, .4, 2.2) - 1) * np.clip((y - .44) / .06, 0, 1))
+    hinten = m3 * (1 - v) + g * v
+    aus = hinten * (1 - M) + g * M
+    aus += np.random.default_rng(4).normal(0, 2.0, aus.shape) * (1 - v) * (1 - M)
+    return Image.fromarray(np.clip(aus, 0, 255).astype(np.uint8)).convert("RGB")
+
+
+def gefuehrt(I, p, r, eps):
+    """Kantenerhaltender Filter (guided filter), nur mit Mittelwertfiltern."""
+    import cv2
+    I, p = I.astype(np.float32), p.astype(np.float32)
+    k = (2 * r + 1, 2 * r + 1); b = lambda q: cv2.blur(q, k)
+    mI, mp = b(I), b(p)
+    a = (b(I * p) - mI * mp) / (b(I * I) - mI * mI + eps)
+    return b(a) * I + b(mp - a * mI)
+
+
+MAENNER = dict(tiefe=([.0, .60, .70, 1.0], [.42, .42, .55, .9]), band=(.505, .575))
+RETUSCHE = {}
+
+
+def tiefe_von(im, P, M):
+    """Nähe 0…1 (hell = nah)."""
+    x = P(images=im, return_tensors="pt", size={"height": 924, "width": 518}, keep_aspect_ratio=False)
+    with torch.inference_mode():
+        d = M(**x).predicted_depth[0].float().numpy()
+    a, c = np.percentile(d, 1), np.percentile(d, 99)
+    return np.clip((d - a) / max(c - a, 1e-6), 0, 1)
 
 
 def main():
@@ -89,17 +117,15 @@ def main():
             continue
         im = Image.open(p).convert("RGB")
         im = RETUSCHE.get(n, lambda q: q)(im)
-        w, h = im.size
-        b = min(w, h * 9 / 16)
-        im = im.crop((int((w - b) / 2), 0, int((w + b) / 2), h))
         if P is None:
             P = AutoImageProcessor.from_pretrained(modell)
             M = AutoModelForDepthEstimation.from_pretrained(modell).eval()
-        x = P(images=im, return_tensors="pt", size={"height": 924, "width": 518}, keep_aspect_ratio=False)
-        with torch.inference_mode():
-            d = M(**x).predicted_depth[0].float().numpy()
-        a, c = np.percentile(d, 1), np.percentile(d, 99)
-        d = np.clip((d - a) / max(c - a, 1e-6), 0, 1)
+        if n == "maenner":
+            im = jet_dahinter(im, tiefe_von(im, P, M))
+        w, h = im.size
+        b = min(w, h * 9 / 16)
+        im = im.crop((int((w - b) / 2), 0, int((w + b) / 2), h))
+        d = tiefe_von(im, P, M)
         Image.fromarray((d * 255).astype(np.uint8)).resize((540, 960), Image.BICUBIC).save(z + "_t.png")
         im.save(z + ".jpg", quality=91)
         print(os.path.basename(z), im.size, flush=True)

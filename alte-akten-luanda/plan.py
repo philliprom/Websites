@@ -1,7 +1,8 @@
 """Schnittplan: welches Bild bei welchem Wort, welche Einblendung, Untertitel, Beat-Aussetzer. Zeiten kommen aus timeline.json.
 
 Anker: "l07.4" = Beginn des 5. Wortes in Zeile l07, "l07.4e" = Ende, "+0.2"/"-0.1" dahinter verschiebt.
-Bildschnitte rasten auf Achteln des Beats ein (158 BPM), am liebsten auf ganzen Schlägen.
+Ohne Beat (Standard) liegt jeder Schnitt auf dem Wortanfang, und das Aufflackern folgt den betonten Wörtern.
+Mit MIT_BEAT=1 rasten Schnitte und Aufflackern wie in Fall 03 auf dem Takt ein (158 BPM).
 """
 import bisect
 import functools
@@ -13,23 +14,24 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 BEAT = 60.0 / 158.0
 ACHTEL = BEAT / 2
+MIT_BEAT = os.environ.get("MIT_BEAT") == "1"
 
 # ---------------------------------------------------------------- Bilder
 _3D = "3D-MODELL"
 BILDER = {}
-for _n, _l in (("nase", 21), ("platz_voll", 23), ("platz_leer", 23), ("rad", 24), ("heck", 24), ("rollen", 27), ("rollen_nah", 24), ("meer_jet", 26), ("meer_leer", 26),
-               ("meer_oben", 30), ("kabine", 20), ("flughafen", 30)):
+for _n, _l in (("nase", 37), ("platz_voll", 23), ("platz_leer", 23), ("abend", 25), ("rad", 24), ("heck", 24), ("rollen", 27), ("rollen_nah", 24), ("meer_jet", 26), ("meer_leer", 26),
+               ("meer_oben", 30), ("kabine", 21), ("flughafen", 30), ("wrack3d", 28), ("dschungel3d", 26)):
     BILDER[_n] = dict(datei=f"raum/bild/{_n}.jpg", tiefe=f"raum/bild/{_n}.npz", linse=_l, skala=1.25, marke=_3D)
 for _n in ("draufsicht", "kreide_oben", "triebwerk"):
     BILDER[_n] = dict(datei=f"raum/bild/{_n}.jpg", skala=1.4, marke=_3D)
 for _n in ("karte_gross", "karte_guinea"):
     BILDER[_n] = dict(datei=f"raum/bild/{_n}.jpg", skala=1.6, marke="KARTE")
-BILDER["sitze"] = dict(datei="raum/film/sitze_%04d.png", folge=True, fps=15, n=20, marke=_3D + " · SCHEMA", gamma=.90)
-BILDER["tanks"] = dict(datei="raum/film/tanks_%04d.png", folge=True, fps=15, n=30, marke=_3D + " · SCHEMA", gamma=.90)
-BILDER["start"] = dict(datei="raum/film/start_%04d.png", folge=True, fps=30, n=54, marke=_3D, gamma=.90)
+BILDER["sitze"] = dict(datei="raum/film/sitze_%04d.png", folge=True, fps=15, n=18, marke=_3D + " · SCHEMA", gamma=.90)
+BILDER["tanks"] = dict(datei="raum/film/tanks_%04d.png", folge=True, fps=15, n=23, marke=_3D + " · SCHEMA", gamma=.90)
+BILDER["start"] = dict(datei="raum/film/start_%04d.png", folge=True, fps=30, n=35, marke=_3D, gamma=.90)
 BILDER["radar"] = dict(datei="", radar=True, marke="GRAFIK")
 KI = ("akte maenner treppe cockpit schubhebel funk lotse rechnungen ingenieur mechaniker tankuhr kontrolle bildschirme fahnder satellit zeuge guinea taucher keller "
-      "wrack dschungel zerlegt teile familie entfuehrt").split()
+      "zerlegt teile familie entfuehrt").split()
 for _n in KI:
     BILDER[_n] = dict(datei=f"bilder/fertig/{_n}.jpg", tiefe=f"bilder/fertig/{_n}_t.png")
 for _n in ("nase", "platz_voll", "platz_leer", "draufsicht", "kreide_oben", "karte_gross", "karte_guinea"):
@@ -57,7 +59,9 @@ def zeit(a):
 
 
 def auf_beat(t):
-    """Nächste Achtel; ganze Schläge gewinnen, wenn sie kaum weiter weg sind."""
+    """Nächste Achtel; ganze Schläge gewinnen, wenn sie kaum weiter weg sind. Ohne Beat: nächstes Einzelbild."""
+    if not MIT_BEAT:
+        return round(t * 30) / 30
     v = round(t / BEAT) * BEAT
     return v if abs(v - t) <= .115 else round(t / ACHTEL) * ACHTEL
 
@@ -72,7 +76,7 @@ def S(von, bild, fahrt=None, **k):
 
 # ---------------------------------------------------------------- Einstellungen
 SCHNITTE = [
-    S("l01", "nase", f((1.02, 1.10), .5, .46, px=(-.5, .5), pz=(0, 1.0)), fx=dict(staub=.5, dunst=.10)),
+    S("l01", "nase", f((1.12, 1.22), .47, .52, px=(-.5, .5), pz=(0, 1.0)), fx=dict(staub=.5, dunst=.10)),
     S("l01.2", "platz_voll", f((1.0, 1.05), .5, .5, pz=(0, 2.5)), fx=dict(staub=.4)),
     S("l01.3", "platz_leer", f((1.0, 1.06), .5, .5, pz=(1.0, 3.5)), fx=dict(staub=.9, dunst=.16)),
     S("l02", "funk", f((1.04, 1.20), .5, .47, px=(-30, 30)), fx=dict(staub=.4)),
@@ -80,25 +84,25 @@ SCHNITTE = [
     S("l02.4", "meer_leer", f((1.0, 1.08), .5, .5, pz=(0, 6)), fx=dict(dunst=.10)),
     S("l02.7-0.05", "radar", f((1.0, 1.06)), fx=dict(radar=dict(ziel=None))),
     S("l03", "akte", f((1.02, 1.10), .5, .5, px=(-24, 24), dreh=(-1.2, .6)), fx=dict(staub=.4), dunkel=.62),
-    S("l04", "karte_gross", f((1.0, 1.65), (.5, .57), (.5, .60)), fx=dict(dunst=.08), lauf="weich"),
+    S("l04", "karte_gross", f((1.0, 1.65), (.5, .52), (.5, .57)), fx=dict(dunst=.08), lauf="weich"),
     S("l04.3", "flughafen", f((1.0, 1.12), .5, .5, pz=(0, 26)), fx=dict(dunst=.12)),
     S("l04.6", "heck", f((1.04, 1.16), .5, .5, px=(-.9, .9)), fx=dict(staub=.5, dunst=.08)),
-    S("l04.9-0.05", "draufsicht", f((1.10, 1.0), .5, .5)),
+    S("l04.9-0.05", "draufsicht", f((1.10, 1.03), .5, .455)),
     S("l05", "rad", f((1.02, 1.12), .5, .5, px=(-.25, .25), pz=(0, .8)), fx=dict(staub=.8, dunst=.08)),
     S("l05.4", "heck", f((1.55, 1.38), (.44, .56), .44, px=(.6, -.6)), fx=dict(staub=.5)),
     S("l05.7", "rechnungen", f((1.05, 1.22), .5, .5, px=(-34, 34)), fx=dict(staub=.6)),
     S("l06", "sitze", f((1.0, 1.05)), fx=dict(staub=.3)),
     S("l06.4", "tanks", f((1.05, 1.10)), fx=dict(staub=.3)),
     S("l06.9-0.05", "kabine", f((1.0, 1.10), .5, .5, pz=(0, 1.9)), fx=dict(staub=.6, dunst=.08)),
-    S("l07", "maenner", f((1.02, 1.12), .5, .5, px=(-40, 40), pz=(0, .16)), fx=dict(staub=.6, dunst=.10)),
-    S("l07.4", "treppe", f((1.02, 1.12), .5, .5, px=(36, -36), pz=(0, .16)), fx=dict(staub=.5)),
-    S("l07.6", "treppe", f((1.62, 1.45), .52, (.44, .38), px=(-26, 26)), fx=dict(staub=.5)),
+    S("l07", "abend", f((1.0, 1.10), .5, .5, px=(-1.2, 1.2)), fx=dict(dunst=.12)),
+    S("l07.4", "maenner", f((1.02, 1.12), .5, .5, px=(-40, 40), pz=(0, .16)), fx=dict(staub=.6, dunst=.10)),
+    S("l07.6", "treppe", f((1.04, 1.18), .5, .5, px=(36, -36), pz=(0, .16)), fx=dict(staub=.5)),
     S("l08", "ingenieur", f((1.04, 1.18), .5, .48, px=(-34, 34)), fx=dict(staub=.4)),
     S("l08.2", "mechaniker", f((1.20, 1.05), .5, .5, px=(34, -34)), fx=dict(staub=.5)),
     S("l08.5", "maenner", f((1.75, 1.95), .5, .56, px=(-26, 26)), fx=dict(staub=.5)),
-    S("l08.8", "cockpit", f((1.45, 1.30), .46, .42, px=(26, -26)), fx=dict(staub=.4), dunkel=.62),
-    S("l09", "cockpit", f((1.0, 1.05), .5, .5), fx=dict(staub=.4)),
-    S("l09.4", "cockpit", f((1.38, 1.55), (.58, .66), (.56, .60)), fx=dict(staub=.4)),
+    S("l08.8", "nase", f((1.30, 1.18), (.50, .46), .50, px=(.4, -.4)), fx=dict(staub=.5, dunst=.10), dunkel=.72),
+    S("l09", "cockpit", f((1.0, 1.10), .5, (.46, .42)), fx=dict(staub=.4)),
+    S("l09.4", "cockpit", f((1.16, 1.03), .5, (.50, .52)), fx=dict(staub=.4)),
     S("l10", "schubhebel", f((1.05, 1.24), .5, .5, px=(-30, 30)), fx=dict(staub=.4)),
     S("l10.2", "triebwerk", f((1.0, 1.10), .5, .5), beben=.5, fx=dict(fan=dict(von=2, bis=26), dunst=.08)),
     S("l10.4", "triebwerk", f((1.45, 1.75), .5, .5), beben=1.0, fx=dict(fan=dict(von=26, bis=60), dunst=.08)),
@@ -116,11 +120,11 @@ SCHNITTE = [
     S("l14.6-0.05", "radar", f((1.0, 1.10)), fx=dict(radar=dict(ziel=.62))),
     S("l15", "tankuhr", f((1.24, 1.06), .5, .5, px=(-32, 32)), fx=dict(staub=.4)),
     S("l15.4", "karte_gross", f((1.12, 1.0), (.54, .5), (.55, .5)), fx=dict(dunst=.08)),
-    S("l15.7-0.10", "karte_gross", f((1.45, 1.62), .55, .60), fx=dict(dunst=.08)),
+    S("l15.7-0.10", "karte_gross", f((1.17, 1.09), .57, .60), fx=dict(dunst=.08)),
     S("l16", "bildschirme", f((1.02, 1.14), .5, .5, px=(-36, 36), pz=(0, .16)), fx=dict(staub=.4, roehre=4)),
     S("l16.4", "bildschirme", f((1.62, 1.48), (.42, .56), .40, px=(26, -26)), fx=dict(staub=.4, roehre=5)),
     S("l16.6", "kontrolle", f((1.04, 1.18), .5, .5, px=(-36, 36)), fx=dict(dunst=.20, staub=.4)),
-    S("l16.10", "meer_oben", f((1.35, 1.75), (.5, .5), (.46, .455)), fx=dict(dunst=.16)),
+    S("l16.10", "meer_oben", f((1.35, 1.75), (.51, .536), (.46, .447)), fx=dict(dunst=.16)),
     S("l17", "fahnder", f((1.02, 1.14), .5, .5, px=(-36, 36), pz=(0, .16)), fx=dict(staub=.4)),
     S("l17.3", "satellit", f((1.18, 1.04), .5, .5, px=(36, -36), dreh=(-2, 2)), fx=dict(staub=.25)),
     S("l17.6", "karte_gross", f((1.0, 1.12), .5, .5), fx=dict(dunst=.08)),
@@ -136,23 +140,23 @@ SCHNITTE = [
     S("l20.3", "keller", f((1.04, 1.18), .5, .5, px=(-34, 34)), fx=dict(staub=.7, roehre=7)),
     S("l20.8-0.05", "akte", f((1.12, 1.02), .5, .5, px=(24, -24), dreh=(1, -1)), fx=dict(staub=.5), dunkel=.62),
     S("l21", "meer_leer", f((1.0, 1.35), .5, (.55, .72)), fx=dict(dunst=.12)),
-    S("l21.2", "wrack", f((1.02, 1.12), .5, .5, px=(-38, 38), pz=(0, .18)), fx=dict(blasen=.9, dunst=.18)),
-    S("l21.6-0.05", "wrack", f((1.62, 1.48), (.42, .56), .52, px=(28, -28)), fx=dict(blasen=.9, dunst=.16)),
-    S("l22", "dschungel", f((1.02, 1.12), .5, .5, px=(-38, 38), pz=(0, .16)), fx=dict(dunst=.24, staub=.5)),
-    S("l22.4", "dschungel", f((1.68, 1.5), (.56, .44), .46, px=(28, -28)), fx=dict(dunst=.20, staub=.5)),
-    S("l22.6", "zerlegt", f((1.04, 1.18), .5, .5, px=(-34, 34)), fx=dict(funken=(.5, .48), staub=.9), beben=.5),
-    S("l22.9-0.05", "teile", f((1.20, 1.04), .5, .5, px=(30, -30), dreh=(1.5, -1.5)), fx=dict(staub=.5)),
+    S("l21.2", "wrack3d", f((1.0, 1.10), .5, .48, px=(-1.5, 1.5), pz=(0, 3.0)), fx=dict(strahlen=.34, blasen=.9, dunst=.12)),
+    S("l21.6-0.05", "wrack3d", f((1.70, 1.52), (.40, .60), .50, px=(1.0, -1.0)), fx=dict(strahlen=.28, blasen=.9, dunst=.10)),
+    S("l22", "dschungel3d", f((1.0, 1.10), .5, .5, px=(-.55, .55), pz=(0, 1.6)), fx=dict(dunst=.16, staub=.6, regen=.30)),
+    S("l22.4", "dschungel3d", f((1.62, 1.46), (.36, .54), .47, px=(.45, -.45)), fx=dict(dunst=.14, staub=.6, regen=.30)),
+    S("l22.6", "teile", f((1.20, 1.04), .5, .5, px=(30, -30), dreh=(1.5, -1.5)), fx=dict(staub=.5)),
+    S("l22.10-0.03", "zerlegt", f((1.04, 1.18), .5, .5, px=(-34, 34)), fx=dict(funken=(.5, .48), staub=.9), beben=.5),
     S("l23", "maenner", f((1.40, 1.58), .5, .54, px=(-26, 26)), fx=dict(staub=.5), dunkel=.85),
     S("l23.4", "cockpit", f((1.30, 1.42), .46, .42, px=(26, -26)), fx=dict(staub=.4), dunkel=.62),
     S("l23.7", "familie", f((1.04, 1.18), .5, .5, px=(-32, 32)), fx=dict(staub=.6)),
     S("l23.10", "entfuehrt", f((1.22, 1.06), .5, .5, px=(30, -30)), fx=dict(staub=.8, dunst=.10, roehre=11)),
-    S("l24", "draufsicht", f((1.0, 1.05), .5, .5)),
+    S("l24", "draufsicht", f((1.03, 1.10), .5, .455)),
     S("l24.4", "nase", f((1.22, 1.10), .5, .44, px=(.5, -.5)), fx=dict(staub=.5, dunst=.10)),
     S("l24.6", "kreide_oben", f((1.05, 1.0), .5, .5), fx=dict(staub=.9)),
-    S("l24.8", "kreide_oben", f((1.45, 1.30), .5, (.42, .48)), fx=dict(staub=.9)),
+    S("l24.9", "kreide_oben", f((1.45, 1.30), .5, (.42, .48)), fx=dict(staub=.9)),
     S("l25", "meer_oben", f((1.05, 1.16), .5, .46, px=(-5, 5)), fx=dict(dunst=.18)),
-    S("l25.3-0.03", "wrack", f((1.14, 1.05), .5, .5, px=(28, -28)), fx=dict(blasen=.9, dunst=.16)),
-    S("l25.5-0.03", "dschungel", f((1.05, 1.18), .5, .5, px=(-30, 30)), fx=dict(dunst=.22, staub=.5)),
+    S("l25.3-0.03", "wrack3d", f((1.14, 1.05), .5, .48, px=(1.0, -1.0)), fx=dict(strahlen=.34, blasen=.9, dunst=.12)),
+    S("l25.5-0.03", "dschungel3d", f((1.24, 1.36), .44, .37, px=(-.45, .45)), fx=dict(dunst=.16, staub=.6, regen=.30)),
     S("l26", "akte", f((1.10, 1.02), .5, .5, px=(24, -24), dreh=(1, -1)), fx=dict(staub=.4), dunkel=.60),
     S("l26.3", "akte", f((1.62, 1.44), (.44, .54), .48, px=(-20, 20), dreh=(-1, 1)), fx=dict(staub=.4), dunkel=.52),
 ]
@@ -182,7 +186,7 @@ TEXTE = [
     E("balken", "l08.1-0.05", "l08.2", text=["FLUGINGENIEUR"], y=430, gr=112),
     E("balken", "l08.4-0.05", "l08.5", text=["MECHANIKER"], y=430, gr=112),
     E("stempel", "l08.8", "l09", text="NICHT ZUGELASSEN", y=600, gr=130, dreh=-6, x=540),
-    E("crew", "l09", "l10", orte=[(.20, .40, "1", 0), (.60, .40, "2", 0), (.80, .66, "FEHLT!", 1)], zeiten=["l09.1", "l09.2", "l09.4"]),
+    E("crew", "l09", "l10", orte=[(.16, .335, "1", 0), (.75, .345, "2", 0), (.80, .62, "FEHLT!", 1)], zeiten=["l09.1", "l09.2", "l09.4"]),
     E("balken", "l10.4-0.05", "l11", text=["TRIEBWERKE AN"], y=430, gr=108, rot=0),
     E("haken", "l11.4", "l12", text=["FREIGABE", "LICHT", "FUNKKONTAKT"], zeiten=["l11.5-0.05", "l11.7-0.05", "l11.10-0.05"], y=420),
     E("funkwelle", "l12", "l13", still="l12.4-0.05", y=1010),
@@ -191,12 +195,12 @@ TEXTE = [
     E("balken", "l13.6", "l13.7e-0.02", text=["VOLLGAS"], y=430, gr=140, rot=0),
     E("stempel", "l13.10-0.03", "l14", text="ABGEHOBEN!", y=1010, gr=150, dreh=-6, x=480),
     E("hud", "l14", "l14.6", text="ATLANTIK · RICHTUNG SÜDWESTEN"),
-    E("stempel", "l14.7-0.03", "l15", text="WEG.", y=1010, gr=170, dreh=-6, x=480),
+    E("stempel", "l14.7-0.03", "l15", text="WEG.", y=505, gr=210, dreh=-6, x=540),
     E("zahl", "l15", "l15.4", ziel=53000, dauer=.6, label="LITER SPRIT", y=500, gr=230),
     E("reichweite", "l15.4", "l16", text="2.400 KM", dauer=1.1, ab=.10, bei="l15.6"),
     E("balken", "l16", "l16.6", text=["20 MONATE NACH", "DEM 11. SEPTEMBER"], zeiten=["l16", "l16.4"], y=430, gr=100, rot=1),
     E("gross", "l16.8-0.05", "l16.10", text="GROSSE ANGST", y=480, gr=150),
-    E("ziel", "l16.10", "l17", ort=(.5, .455), r=190, text="FLUGZEUG ALS WAFFE?", ty=-330, gr=84),
+    E("ziel", "l16.10", "l17", ort=(.536, .447), r=190, text="FLUGZEUG ALS WAFFE?", ty=-330, gr=84),
     E("stempel", "l17.1-0.05", "l17.3", text="FBI", y=560, gr=260, dreh=-7, x=540),
     E("stempel", "l17.4-0.05", "l17.6", text="CIA", y=560, gr=260, dreh=6, x=540),
     E("wellen", "l17.6", "l18", ort="luanda"),
@@ -204,13 +208,13 @@ TEXTE = [
     E("hud", "l18", "l18.4", text="GUINEA · SOMMER 2003"),
     E("stempel", "l18.7-0.05", "l18.8", text="GESEHEN?", y=600, gr=170, dreh=-6, x=540),
     E("strecke", "l18.8", "l18.12", text="3.600 KM", dauer=.8, ab=.05),
-    E("stempel", "l18.13-0.05", "l19", text="VERWECHSLUNG", y=600, gr=160, dreh=-6, x=540),
+    E("stempel", "l18.13-0.05", "l19", text="VERWECHSLUNG", y=600, gr=142, dreh=-6, x=540),
     E("haken", "l19", "l20", text=["WRACK", "TRÜMMER", "LEBENSZEICHEN"], zeiten=["l19.1-0.05", "l19.3-0.05", "l19.5-0.05"], y=420),
     E("zahl", "l20", "l20.3", ziel=2005, von=2003, dauer=.5, roh=True, label="ZWEI JAHRE SPÄTER", y=520, gr=260),
     E("balken", "l20.3", "l20.8-0.05", text=["FBI SCHLIESST", "DEN FALL"], zeiten=["l20.3", "l20.6"], y=430, gr=108),
     E("stempel", "l20.8-0.03", "l21", text="UNGELÖST", y=600, gr=210, dreh=-7, x=540, wucht=30),
     E("balken", "l21", "l22", text=["THEORIE 1", "AUF DEM MEERESGRUND"], zeiten=["l21", "l21.6-0.05"], y=420, gr=108, rot=0),
-    E("balken", "l22", "l23", text=["THEORIE 2", "HEIMLICH GELANDET", "UND ZERLEGT"], zeiten=["l22", "l22.4", "l22.9-0.05"], y=420, gr=108, rot=0),
+    E("balken", "l22", "l23", text=["THEORIE 2", "HEIMLICH GELANDET", "UND ZERLEGT"], zeiten=["l22", "l22.4", "l22.10-0.05"], y=420, gr=108, rot=0),
     E("gross", "l23.2", "l23.4", text="DIE ZWEI MÄNNER?", y=480, gr=140),
     E("zwei", "l23.4", "l23.7", text=["DIEBE?", "OPFER?"], zeiten=["l23.4-0.03", "l23.6-0.03"], y=640),
     E("zitat", "l23.7", "l24", text=["ER WURDE", "ENTFÜHRT"], wer="GLAUBT EINE DER FAMILIEN", y=520),
@@ -328,8 +332,32 @@ def aussetzer():
     return [(t - BEAT * n, t) for t, (_, n) in zip(schluessel(), STELLEN)]
 
 
+def _betont():
+    """Pulse ohne Beat: Anfänge der betonten Wörter (Hauptwörter, Zahlen, Satzanfänge), mindestens .32 s auseinander."""
+    W, neu = [], True
+    for z in timeline()["zeilen"].values():
+        for w, a, _ in z["woerter"]:
+            W.append((a, 2 if neu else 1 if w[0].isupper() or len(w) > 9 else 0))
+            neu = w[-1] in ".!?:"
+    P_ = []
+    for a, g in W:
+        if not g:
+            continue
+        if P_ and a - P_[-1] < .32:
+            continue
+        if P_ and a - P_[-1] > .95:                              # lange Strecke ohne Hauptwort: das mittlere Wort nehmen
+            m = (P_[-1] + a) / 2
+            k = min((b for b, _ in W), key=lambda b: abs(b - m))
+            if k - P_[-1] >= .32 and a - k >= .32:
+                P_.append(k)
+        P_.append(a)
+    return [q - .02 for q in P_]
+
+
 @functools.lru_cache(1)
 def _kicks():
+    if not MIT_BEAT:
+        return _betont()
     sp = aussetzer()
     n = int(timeline()["dauer"] / BEAT) + 1
     return [k * BEAT for k in range(n) if not any(a - 1e-3 <= k * BEAT < b - 1e-3 for a, b in sp)]
@@ -345,14 +373,14 @@ def kick_puls(t):
     tk = _letzte_kick(t)
     if tk is None or t - tk > .6:
         return 0.0
-    eins = round(tk / BEAT) % 4 == 0
+    eins = round(tk / BEAT) % 4 == 0 if MIT_BEAT else any(abs(tk - q) < .06 for q in schluessel())
     return (1.0 if eins else .72) * math.exp(-(t - tk) / .11)
 
 
 def kick_bild(t):
-    """0/1/2 = Bilder seit der Kick auf der Eins jedes Takts (leichtes Aufflackern zwischen den Schnitten)."""
+    """0/1/2 = Bilder seit jedem zweiten Puls (leichtes Aufflackern zwischen den Schnitten)."""
     tk = _letzte_kick(t)
-    if tk is None or round(tk / BEAT) % 2:
+    if tk is None or (round(tk / BEAT) if MIT_BEAT else bisect.bisect_left(_kicks(), tk - 1e-6)) % 2:
         return None
     k = int(math.floor((t - tk) * 30 + 1e-4))
     return k if k <= 2 else None

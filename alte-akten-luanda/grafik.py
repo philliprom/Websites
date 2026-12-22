@@ -450,7 +450,7 @@ def _strecke(l, o, t, tau, s, P):
         a, b = d, min(lang, d + 34)
         linie(l, [(np.interp(a, seg, C[:, 0]), np.interp(a, seg, C[:, 1])), (np.interp(b, seg, C[:, 0]), np.interp(b, seg, C[:, 1]))], HELLROT, 11, 1, 1.0)
         d += 56
-    for p, n, dx, dy in ((C[0], "LUANDA", 0, 82), (C[-1], "GUINEA", 60, -96)):
+    for p, n, dx, dy in ((C[0], "LUANDA", 0, 82), (C[-1], "GUINEA", 60, 84)):
         if p is C[-1] and lang < seg[-1] * .97:
             continue
         kreis(l, p[0], p[1], 17, CREME, 1, -1, 1.4)

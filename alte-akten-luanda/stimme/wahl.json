@@ -1,0 +1,13 @@
+{
+ "A": "aufnahmen/Wolfgang_20_41_Ae.flac",
+ "B": "aufnahmen/Wolfgang_20_41_Be.flac",
+ "C": "aufnahmen/Wolfgang_20_45_Ce.flac",
+ "D": "aufnahmen/Wolfgang_20_41_Dh.flac",
+ "ersatz": {
+  "l03": "aufnahmen/Wolfgang_20_42_Ae.flac",
+  "l16": "aufnahmen/Wolfgang_20_44_Ce.flac",
+  "l17": "aufnahmen/Wolfgang_20_44_Ce.flac",
+  "l25": "aufnahmen/Wolfgang_20_43_Dg.flac",
+  "l26": "aufnahmen/Wolfgang_20_43_Dg.flac"
+ }
+}

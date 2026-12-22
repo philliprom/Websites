@@ -7,7 +7,7 @@ import story as ST
 P = Pruefer()
 for a in sys.argv[1:]:
     k, _, p = a.partition("="); y = laden(p); d = len(y) / 16000
-    zeilen = ST.abschnitt(k) if len(k) == 1 else k.split(","); text = " ".join(ST.SAY[i] for i in zeilen) + (" Schluss." if os.path.splitext(p)[0].endswith("g") else " Ende.")
+    zeilen = ST.abschnitt(k) if len(k) == 1 else k.split(","); text = " ".join(ST.SAY[i] for i in zeilen) + (" Schluss." if os.path.splitext(p)[0].endswith(("g", "h")) else " Ende.")
     P.zeile(y, text); W = [[w, None, None] for w in text.split()]
     assert len(P.woerter) == len(W), (len(P.woerter), len(W))
     for wi, soll, ist, t in P.zeiten:

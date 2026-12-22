@@ -10,7 +10,7 @@ import bau as B
 import szenen3d as Z
 
 ORD = os.path.join(B.HERE, "film")
-N = dict(sitze=20, tanks=30, start=54)
+N = dict(sitze=18, tanks=23, start=35)                              # so viele Bilder braucht der Schnitt
 
 
 def fahrt(u, a=Z.SCHNITT_K, weit=1.0):
@@ -23,16 +23,16 @@ def fahrt(u, a=Z.SCHNITT_K, weit=1.0):
 
 def sitze(i):
     t = i / 15
-    s = np.clip(1 - (t - .12 - np.linspace(0, .62, len(Z.SITZ_X))) / .34, 0, 1)
+    s = np.clip(1 - (t - .12 - np.linspace(0, .56, len(Z.SITZ_X))) / .34, 0, 1)
     Z.schnitt_bau(s, None)
-    B.kamera(*fahrt(i / 50))
+    B.kamera(*fahrt(i / 41))
 
 
 def tanks(i):
     t = i / 15
     h = []
     for k in range(10):
-        q = t - .05 - k * .125                                       # Fall, kleiner Rückprall
+        q = t - .02 - k * .098                                       # Fall, kleiner Rückprall
         if q < 0:
             h.append(None)
         elif q < .30:
@@ -40,14 +40,14 @@ def tanks(i):
         else:
             h.append(max(0.0, .22 * math.sin(min(1, (q - .30) / .18) * math.pi)) if q < .48 else 0.0)
     Z.schnitt_bau(None, h)
-    B.kamera(*fahrt((20 + i) / 50))
+    B.kamera(*fahrt((18 + i) / 41))
 
 
 def start_lage(t):
     """Lage des Flugzeugs beim Start: x, Höhe, Nase hoch (Grad)."""
-    x = -168 + 104 * t
-    q = max(0.0, t - .34)
-    return x, 11.5 * q ** 1.7 / 1.0, 11.5 * min(1, max(0, (t - .10) / .55)) ** 1.2
+    x = -112 + 104 * t
+    q = max(0.0, t - .22)
+    return x, 13.5 * q ** 1.6, 11.5 * min(1, max(0, (t - .02) / .45)) ** 1.2
 
 
 def start_bau():
@@ -75,7 +75,7 @@ def start(i, e):
         e.rotation_mode = "QUATERNION"
         e.keyframe_insert("location", frame=f); e.keyframe_insert("rotation_quaternion", frame=f); e.keyframe_insert("scale", frame=f)
     sc.frame_set(1)
-    cam, u = sc.camera, i / 53
+    cam, u = sc.camera, i / 34
     x, h, _ = start_lage(i / 30)
     B.richten(cam, (3.0, -3.4, 1.05), (min(x + 10, -7), .5, max(5.0, h * .92 + 3.0)), math.radians(-2 + 5 * u))
     cam.data.lens = 34 - 13 * u

@@ -1,6 +1,6 @@
-"""Endkontrolle: jede Zeile im fertigen Video (mit Beat und Geräuschen) per Whisper prüfen.
+"""Endkontrolle: jede Zeile im fertigen Video per Whisper prüfen.
 
-  QA_WHISPER=<whisper-medium> vx/bin/python pruefen.py out/alte_akten_gelsenkirchen.mp4 [l01 l11 …]
+  QA_WHISPER=<whisper-medium> vx/bin/python pruefen.py out/alte_akten_luanda.mp4 [l01 l11 …]
 """
 import json
 import os

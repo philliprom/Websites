@@ -82,7 +82,7 @@ def quelle(name):
         p = os.path.join(HERE, e["tiefe"])
         if p.endswith(".npz"):
             Z = np.load(p)["z"].astype(np.float32)
-            Z = cv2.resize(np.minimum(Z, 30.0), (UB * 2, UH * 2), interpolation=cv2.INTER_AREA)
+            Z = cv2.resize(np.minimum(Z, 400.0), (UB * 2, UH * 2), interpolation=cv2.INTER_AREA)
             t = ("meter", Z, e["linse"] / 36.0 * BH)
         else:
             D = cv2.imread(p, cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255.0
@@ -255,6 +255,16 @@ def regen(L, t, n=420, staerke=.8, seed=12):
     return L + staerke * cv2.resize(cv2.GaussianBlur(k, (0, 0), .7), (BW, BH), interpolation=cv2.INTER_LINEAR)
 
 
+def strahlen(L, t, staerke=.3, quelle=(.64, -.30)):
+    """Lichtstrahlen unter Wasser, die langsam wandern: Fächer aus einem Punkt über der Oberfläche."""
+    y, x = np.mgrid[0:240, 0:135].astype(np.float32)
+    x, y = (x + .5) / 135, (y + .5) / 240
+    a = np.arctan2((x - quelle[0]) * BW / BH, y - quelle[1])
+    s = (.5 + .5 * np.sin(a * 47 + .9 * t)) * (.5 + .5 * np.sin(a * 83 - 1.4 * t + 1)) + .6 * (.5 + .5 * np.sin(a * 29 - .6 * t + 2)) ** 3 + .35 * (.5 + .5 * np.sin(a * 151 + 2.1 * t)) ** 2
+    s = np.clip(s - .25, 0, 2) * np.exp(-np.maximum(y, 0) / .42) * np.exp(-(a / .52) ** 2)
+    return L + staerke * cv2.resize(s, (BW, BH), interpolation=cv2.INTER_CUBIC) * (1 - .55 * np.clip(L, 0, 1))
+
+
 def blasen(L, t, n=90, staerke=.8, seed=21):
     """Aufsteigende Luftblasen und schwebende Teilchen unter Wasser."""
     r = np.random.default_rng(seed)
@@ -278,16 +288,16 @@ def _radar_fest():
     k = np.zeros((BH * ss, BW * ss), np.float32)
     c = (int(RADAR_M[0] * ss), int(RADAR_M[1] * ss))
     for q in range(1, 5):
-        cv2.circle(k, c, int(RADAR_R * ss * q / 4), .30 if q < 4 else .62, (2 if q < 4 else 5) * ss // 2, cv2.LINE_AA)
+        cv2.circle(k, c, int(RADAR_R * ss * q / 4), .46 if q < 4 else .80, (2 if q < 4 else 5) * ss // 2, cv2.LINE_AA)
     for w in range(0, 360, 5):
         a = math.radians(w)
         l_ = 26 if w % 30 == 0 else 13
         p, q = RADAR_R * ss, (RADAR_R - l_) * ss
-        cv2.line(k, (int(c[0] + p * math.cos(a)), int(c[1] + p * math.sin(a))), (int(c[0] + q * math.cos(a)), int(c[1] + q * math.sin(a))), .5, ss, cv2.LINE_AA)
+        cv2.line(k, (int(c[0] + p * math.cos(a)), int(c[1] + p * math.sin(a))), (int(c[0] + q * math.cos(a)), int(c[1] + q * math.sin(a))), .70, ss, cv2.LINE_AA)
     for w in (0, 45, 90, 135):
         a = math.radians(w)
         p = RADAR_R * ss
-        cv2.line(k, (int(c[0] - p * math.cos(a)), int(c[1] - p * math.sin(a))), (int(c[0] + p * math.cos(a)), int(c[1] + p * math.sin(a))), .20, ss, cv2.LINE_AA)
+        cv2.line(k, (int(c[0] - p * math.cos(a)), int(c[1] - p * math.sin(a))), (int(c[0] + p * math.cos(a)), int(c[1] + p * math.sin(a))), .32, ss, cv2.LINE_AA)
     import json
     d = json.load(open(os.path.join(HERE, "raum", "afrika.json"), encoding="utf8"))["land"]
     fl = np.zeros_like(k)
@@ -297,18 +307,18 @@ def _radar_fest():
             x = (p[:, 0] - 13.231) * 111.32 * math.cos(math.radians(8.86)) / .72
             y = -(p[:, 1] + 8.858) * 110.57 / .72
             q = np.c_[(x + RADAR_M[0]) * ss, (y + RADAR_M[1]) * ss].astype(np.int32)
-            cv2.fillPoly(fl, [q], .085, cv2.LINE_AA)
-            cv2.polylines(k, [q], True, .42, ss, cv2.LINE_AA)
+            cv2.fillPoly(fl, [q], .20, cv2.LINE_AA)
+            cv2.polylines(k, [q], True, .66, 2 * ss, cv2.LINE_AA)
     k = np.maximum(k, fl)
     k = cv2.resize(k, (BW, BH), interpolation=cv2.INTER_AREA)
     y, x = np.ogrid[:BH, :BW]
     d_ = np.hypot(x - RADAR_M[0], y - RADAR_M[1])
     innen = np.clip(RADAR_R + 3 - d_, 0, 1)
-    grund = .055 + .05 * np.exp(-(d_ / (RADAR_R * .8)) ** 2)
+    grund = .125 + .085 * np.exp(-(d_ / (RADAR_R * .8)) ** 2)
     n = _rauschfeld(31, 40)
     n = cv2.resize(n, (BW, BH), interpolation=cv2.INTER_LINEAR)
     w = np.arctan2(y - RADAR_M[1], x - RADAR_M[0]).astype(np.float32)
-    return (k * innen).astype(np.float32), (grund * innen + .018).astype(np.float32), (n * innen).astype(np.float32), w, d_.astype(np.float32), innen.astype(np.float32)
+    return (k * innen).astype(np.float32), (grund * innen + .030).astype(np.float32), (n * innen).astype(np.float32), w, d_.astype(np.float32), innen.astype(np.float32)
 
 
 RADAR_M, RADAR_R = (540.0, 780.0), 452.0
@@ -323,7 +333,7 @@ def radar(t, u, ziel=None):
     a = (t * 2.9) % (2 * math.pi)
     hinter = np.mod(a - w, 2 * math.pi)                                          # Winkel hinter dem Strahl
     schweif = np.exp(-hinter / .55) * innen
-    L = grund + k * (.55 + .9 * schweif) + schweif * (.20 + .26 * n) + (hinter < .022) * innen * .75
+    L = grund + k * (.62 + .9 * schweif) + schweif * (.28 + .30 * n) + (hinter < .022) * innen * .80
     L = L + innen * .10 * (n > .74) * np.exp(-hinter / 1.6)                        # Störflecken
     if ziel is not None:
         q = min(1.0, u / ziel)
@@ -348,7 +358,7 @@ def radar(t, u, ziel=None):
 _FAN = {}
 
 
-def drehen(name, s, t, von, bis):
+def drehen(name, s, t, von, bis, hell=2.4):
     """Schaufelrad im Einlauf drehen: Polarbild verschieben, mit der Drehzahl verwischen. von/bis = Drehzahl (rad/s)."""
     g, _, skala = quelle(name)
     q = P.punkte(name)
@@ -376,6 +386,7 @@ def drehen(name, s, t, von, bis):
     a = np.clip((r - 3 - rr) / 4, 0, 1)
     g = g.copy()
     t_ = g[y0:y0 + 2 * R, x0:x0 + 2 * R]
+    neu = np.where(neu * hell < .75, neu * hell, .75 + .30 * (1 - np.exp(-(neu * hell - .75) / .30)))      # hell, ohne auszubrennen
     t_[:] = t_ * (1 - a) + neu * a
     return g
 
@@ -501,6 +512,8 @@ def einstellung(s, t, i):
         L = schnee(L, t, staerke=fx["schnee"])
     if "regen" in fx:
         L = regen(L, t, staerke=fx["regen"])
+    if "strahlen" in fx:
+        L = strahlen(L, t, fx["strahlen"])
     if "blasen" in fx:
         L = blasen(L, t, staerke=fx["blasen"])
     if "funken" in fx:
