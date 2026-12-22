@@ -5,7 +5,9 @@ AAC-Überschwinger bei Schlägen und Schreien). Beim Umwandeln durch TikTok kann
 Originalmix neu bauen (loudnorm ohne alimiter), auf die Ziel-Lautheit heben, echte Spitzen (4× überabgetastet erkannt)
 mit einem Begrenzer unter der Decke halten (5 ms Vorlauf, weicher Angriff, 80 ms Rückgang), einmal AAC kodieren und die
 Tonspur ersetzen (das Bild wird nur kopiert). Liegt die Spitze nach dem Kodieren noch über −1,5 dBTP, wird die Decke
-gesenkt und neu gerechnet.
+gesenkt und neu gerechnet. AAC ohne Rauschersatz (PNS): Der Kodierer ersetzt sonst rauschige Bänder (Hats, Riser) durch
+selbst erzeugtes Rauschen, das einzelne Spitzen bis 7 dB über das Original treibt (Fall 02, 68,7 s: −0,2 dBTP trotz
+Decke −4 dBTP); ohne PNS bleibt das Überschwingen unter 1,5 dB.
 
   <vx>/bin/python lautheit.py <video.mp4> [quelle.wav] [ziel_lufs=-14.5]
 
@@ -87,7 +89,7 @@ def main():
             if abs(lufs - ziel) < 0.1:
                 break
             gain *= 10 ** ((ziel - lufs) / 20)
-        ff("-i", video, "-i", neu, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar",
+        ff("-i", video, "-i", neu, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-aac_pns", "0", "-b:a", "192k", "-ar",
            str(sr), "-t", f"{n_bild:.3f}", "-movflags", "+faststart", aus)
         nachher = messen(aus)
         print(f"Versuch {versuch + 1}: Decke {decke_db:.1f} dBTP -> {nachher[0]:.1f} LUFS, Spitze {nachher[1]:.1f} dBTP")

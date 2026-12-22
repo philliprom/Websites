@@ -62,7 +62,8 @@ oder Blumen, Wind als Grund für das Ende (im Text steht „das Wetter schlägt 
 |---|---|
 | `story.py` | Sprechtext (27 Zeilen), Fakten im Kopf |
 | `stimme.py` | Sprecher: Klon der Stimme „kramer“ (Qwen3-TTS, lokal), Auswahl per Whisper |
-| `timeline.py` | Takes schneiden, Pausen im Satz kürzen, 12 % schneller und Tonhöhe angleichen (Praat-PSOLA), Zahlwörter straffen, Klangfarbe angleichen, Wortzeiten, Zeilen auf 16teln des Beats (158 BPM) anlegen |
+| `stimmbild.py` | Takes nach Stimmbild wählen (Klarheit, Formanten, Klangfarbe, Tonhöhe, Tempo der Zahlwörter); `zeilen` misst die fertige Stimmspur je Zeile |
+| `timeline.py` | Takes schneiden, Pausen im Satz kürzen, 12 % schneller, Tonhöhe, Tonhöhenumfang und Formanten angleichen (Praat-PSOLA), Zahlwörter straffen, Klangfarbe und Pegel angleichen, Wortzeiten, Zeilen auf 16teln des Beats (158 BPM) anlegen |
 | `szenen.py` | 19 gezeichnete Hintergründe (Skyline, Nebel, Schornsteine, Kraftwerk, Inversion, Straße mit Doppeldecker, Polizist mit Fackel, Zimmer, Theater, Menge, Bericht, Labor, Tropfen, Parlament …) |
 | `karten.py` | je Zeile: Hintergrund, Kamerafahrt, Schrift, Balken, Fadenkreuz, Kurve, Stempel, Symbole, Zeitanker |
 | `plan.py` | Karten mit absoluten Zeiten; Einstellungen je Karte (Schnitte auf dem Schlag, Nah-Ausschnitte `NAH` je Bild); Kick-Zeiten und Beat-Aussetzer (gemeinsam für Bild und `beat.py`) |
@@ -204,10 +205,63 @@ Prüfung dieser Fassung:
 | Aufflackern | Blitzbild an allen 58 Schnitten; erst ein Fehler gefunden: Lag der Schlag zwischen zwei Bildern, fiel das Blitzbild weg (gerundet statt abgerundet) |
 | Bewegung | jede der 19 Szenen mit Rand-Ausschnitten und langen Karten durchgerechnet; PIL bricht bei Ausschnitten außerhalb des Felds ab, deshalb werden die Versätze begrenzt |
 
+## Vierte Nachbesserung (22.12.2026): Stimmbild gleichmäßig
+
+Rückmeldung: „Schon besser. Jedoch ist die Erzählstimme irgendwie zu ungleichmäßig immer noch … die schwankt immer
+noch, die Stimme vom Stimmbild her.“ Jede Zeile der Stimmspur wurde mit Praat vermessen. An der Tonhöhe allein lag es
+nicht mehr: Die Zeilen unterschieden sich in Klarheit (heisere, knarrende Takes), Stimmgröße (Formanten F3/F4),
+Helligkeit und Lautstärke. Dazu hob die Pegelautomatik in der Mischung knarrende Satzenden an.
+
+| Messung je Zeile, Spanne über alle 27 Zeilen | vorige Fassung | jetzt |
+|---|---|---|
+| Klarheit (HNR) der schlechtesten Zeile | 6,7 dB | **8,1 dB** |
+| Stimmgröße (F4) | 501 Hz | **298 Hz** |
+| Helligkeit (1–4 kHz gegen 0,1–1 kHz) | 7,6 dB | **2,2 dB** |
+| Tonhöhe (Median je Zeile) | 7,7 Hz | **2,4 Hz** |
+| Lautstärke vor der Mischung | 5,7 dB | **0,0 dB** |
+| Abweichung der Klangfarbe vom Mittel (Terzbänder) | Ø 1,9 dB | **Ø 1,2 dB** |
+| in der fertigen Mischung: Lautstärke / Helligkeit / Tonhöhe | 2,1 dB / 6,2 dB / 7,7 Hz | **0,8 dB / 2,2 dB / 3,9 Hz** |
+| in der fertigen Mischung: Klarheit der schlechtesten Zeile | 6,0 dB | **7,2 dB** |
+
+Geändert:
+
+- **Mehr Aufnahmen, ruhiger gesprochen:** je Zeile zwei weitere Takes mit niedrigerer Temperatur (0,6 und 0,65 statt
+  0,8 und 0,9), für l01 und l10 drei weitere; 114 Takes, alle 60 neuen fehlerfrei erkannt.
+- **Auswahl nach Stimmbild** (`stimmbild.py`, ersetzt `stimme.py wahl`): misst jeden Take (Klarheit, Jitter, Shimmer,
+  F3/F4, Tonhöhe, Klangfarbe der stimmhaften Stellen, Tempo der Zahlwörter) und nimmt je Zeile den klaren Take nahe der
+  Mitte. Was sich später nicht reparieren lässt (Heiserkeit, Zittern, langsame Zahlwörter), zählt voll; was
+  `timeline.py` angleicht (Tonhöhe, Klangfarbe, Formanten bis ±5 %), nur über das Korrigierbare hinaus. 21 Zeilen nutzen
+  jetzt einen anderen Take, 10 davon einen der neuen. Klarheit des schlechtesten gewählten Takes: 5,5 → 8,7 dB. l14
+  bleibt bei der ersten Aufnahme (die zweite wird im Mix als „leiden“ erkannt).
+- **Angleichen in `timeline.py`:** Tonhöhe 92 % des Weges zu 88 Hz (vorher 70 %; Faktor 0,80–1,22), Tonhöhenverlauf
+  geglättet (gegen Zittern), Tonhöhenumfang halb zum Median. Formanten (Stimmgröße) 60 % zum Median, höchstens ±5 %,
+  über Umrechnen der Abtastrate; Dauer und Tonhöhe stellt PSOLA zurück. Klangfarbe nur aus stimmhaften Stellen in
+  Terzbändern (90 %, höchstens ±7 dB; vorher Oktavbänder, 50 %, ±2,5 dB). Jede Zeile auf denselben Sprechpegel.
+- **Zahlwörter:** kurze höchstens auf 70 % gestrafft (62 % machte „Zwölftausend“ hörbar rau, −0,9 dB Klarheit), lange ab
+  6 Silben weiter auf 62 % (kostet bei „neunzehnhundertzweiundfünfzig“ nur 0,2–0,5 dB). Die Auswahl meidet Takes, deren
+  Zahlwörter so nicht auf ihre Zieldauer kommen; deshalb wechseln l12 („fünf Meter“) und l25 („Vier Jahre“). Dauer jetzt:
+  „Zwölftausend“ 0,72 s, „1952“ 1,26 / 1,30 s, „fünf“ 0,28 s, „Vier“ 0,34 s (vorher 0,72 / 1,28 / 1,28 / 0,32 / 0,34 s).
+- **Mischung (`ton.py`):** Pegelautomatik der Stimme sanfter (Fenster 120 ms, Glättung 200 ms, höchstens ±3 dB; vorher
+  50 / 80 ms und ±6 dB). Die alte Einstellung hob knarrende Satzenden an (Klarheit im Mittel −0,5 dB).
+- **AAC ohne Rauschersatz** (`lautheit.py`, `machen.sh`: `-aac_pns 0`): Der Kodierer ersetzte rauschige Bänder durch
+  eigenes Rauschen; bei 68,7 s (Kick auf dem „t“ von „Luft“) stieg die Spitze dadurch auf −0,2 dBTP, obwohl der
+  Begrenzer bei −4 dBTP lag. Ohne PNS schwingt die Kodierung höchstens 1,4 dB über.
+
+Prüfung dieser Fassung:
+
+| Punkt | Ergebnis |
+|---|---|
+| Länge, Format | 77,4 s, 2.321 Bilder, 1080×1920, 30 fps, H.264, je ca. 80 MB |
+| Lautheit | mit Beat −14,1 LUFS / −2,5 dBTP, ohne Beat −14,1 LUFS / −1,8 dBTP |
+| Aussprache (`pruefen.py`) | **27 von 27 Zeilen exakt erkannt**, in der Mischung und im fertigen MP4 |
+| Beat auf dem Handy | Hochpass 300 Hz: während der Sprache 7,4 dB unter der Stimme |
+| Aufflackern | Blitzbild an allen 58 Schnitten (alle 1,33 s), zwei davon auf ohnehin hellen Bildern |
+| Titelbild | Bild bei 51,75 s, Kurve fertig gezeichnet |
+
 ## TikTok
 
 - Beschreibung und angepinnter Kommentar: `out/beschreibung.txt`, `out/kommentar.txt`.
-- Titelbild: `out/titelbild.png` (Bild bei 50,7 s: Kurve „TODESFÄLLE IN LONDON“, Schlagzeile „12.000 TOTE / DER TÄTER:
+- Titelbild: `out/titelbild.png` (Bild bei 51,75 s: Kurve „TODESFÄLLE IN LONDON“, Schlagzeile „12.000 TOTE / DER TÄTER:
   NEBEL“).
 - Wer lieber einen Sound aus TikToks Bibliothek nimmt: Fassung **ohne Beat** hochladen und den Sound in der App
   leise darunterlegen.
@@ -218,9 +272,11 @@ Prüfung dieser Fassung:
 
 ```bash
 REF=kramer QWEN_DTYPE=bf16 $S/qw/bin/python stimme.py klon $S/models/Qwen3-TTS-Base
-bash machen.sh $S          # messen, wählen, Zeitleiste, Beat, Ton, Bilder (4 Prozesse), beide Fassungen, -14 LUFS
+REF=kramer QWEN_DTYPE=bf16 VAR="6:0.6,7:0.65" $S/qw/bin/python stimme.py klon $S/models/Qwen3-TTS-Base   # ruhigere Takes
+bash machen.sh $S          # messen, Auswahl nach Stimmbild, Zeitleiste, Beat, Ton, Bilder (4 Prozesse), beide Fassungen, -14 LUFS
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/alte_akten_london.mp4
-$S/vx/bin/python cover.py 50.7
+$S/vx/bin/python stimmbild.py zeilen       # Stimmbild je Zeile der fertigen Stimmspur (Streuung und Spanne)
+$S/vx/bin/python cover.py 51.75
 ```
 
 Beat-Pegel zum Ausprobieren ohne Codeänderung, zum Beispiel `BEAT_OBEN=8 $S/vx/bin/python ton.py` (Mitten und Höhen

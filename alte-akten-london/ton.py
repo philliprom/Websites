@@ -22,6 +22,9 @@ DUCK_TIEF = float(os.environ.get("DUCK_TIEF", -2.0))    # Absenkung unter der St
 DUCK_TIEF_SILBE = float(os.environ.get("DUCK_TIEF_SILBE", -3.0))  # zusätzlich unter 250 Hz in lauten Silben
 DUCK_MITTE = float(os.environ.get("DUCK_MITTE", -6.0))  # 250–1500 Hz (Kick-Knack, Acid), nur in lauten Silben
 DUCK_PRAES = float(os.environ.get("DUCK_PRAES", -12.0))  # 1,5–5 kHz (Konsonanten), nur in lauten Silben
+AGC_FENSTER = float(os.environ.get("AGC_FENSTER", 0.12))   # Pegelautomatik der Stimme: Hüllkurve (s)
+AGC_GLATT = float(os.environ.get("AGC_GLATT", 0.2))        # Glättung der Verstärkung (s)
+AGC_GRENZE = float(os.environ.get("AGC_GRENZE", 3.0))      # höchstens ± so viel dB
 DUCK_HOCH = float(os.environ.get("DUCK_HOCH", -4.0))    # über 5 kHz (Hats), nur in lauten Silben
 BEAT_OBEN = float(os.environ.get("BEAT_OBEN", 6.0))     # zusätzlich über 250 Hz: das, was Handys wiedergeben
 GERAEUSCHE = os.environ.get("GERAEUSCHE", "0") == "1"   # Wisch, Aufschlag, Tippen …: aus (nur der Beat trägt)
@@ -169,11 +172,12 @@ def main():
     # Präsenz +3,5 dB (1,2–4,5 kHz), laute Zischlaute bis −7 dB: Stimme setzt sich gegen den Beat durch, ohne zu zischen
     st = st + (db(3.5) - 1) * filt(st, "bandpass", [1200, 4500])
     st = entzischen(st)
-    # sanfte Verdichtung der Stimme (gleichmäßiger Pegel)
-    env = huellkurve(st, 0.05)
+    # sanfte Verdichtung der Stimme. Die Zeilen sind schon in timeline.py auf gleichen Pegel gebracht; eine schnelle
+    # Automatik (50 ms, ±6 dB) hob leise, oft knarzige Satzenden an und machte raue Zeilen rauer (HNR −0,5 dB im Mittel)
+    env = huellkurve(st, AGC_FENSTER)
     ziel = db(-20)
-    g = np.clip(ziel / (env + 1e-4), db(-6), db(6))
-    g = np.convolve(g, np.ones(int(0.08 * SR)) / int(0.08 * SR), "same")
+    g = np.clip(ziel / (env + 1e-4), db(-AGC_GRENZE), db(AGC_GRENZE))
+    g = np.convolve(g, np.ones(int(AGC_GLATT * SR)) / int(AGC_GLATT * SR), "same")
     aktiv = env > db(-45)
     st = st * np.where(aktiv, g, 1.0)
     st *= db(-20) / (np.sqrt(np.mean(st[aktiv] ** 2)) + 1e-9)
