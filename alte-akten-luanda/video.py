@@ -402,7 +402,7 @@ def drehen(name, s, t, von, bis, hell=7.0):
         cx, cy = q["mitte"][0] * skala, q["mitte"][1] * skala
         r = math.hypot(q["rand"][0] - q["mitte"][0], q["rand"][1] - q["mitte"][1]) * skala * 1.0
         n = 1440
-        pol = cv2.warpPolar(g, (int(r), n), (cx, cy), r, cv2.INTER_LINEAR | cv2.WARP_POLAR_LINEAR)
+        pol = cv2.warpPolar(g, (int(r), n), (cx, cy), r, cv2.INTER_LINEAR | cv2.WARP_POLAR_LINEAR | cv2.WARP_FILL_OUTLIERS)
         licht = cv2.GaussianBlur(np.vstack([pol, pol, pol]), (0, 0), sigmaX=2, sigmaY=60)[n:2 * n]        # Beleuchtung bleibt stehen, nur die Schaufeln drehen sich
         muster = pol / np.maximum(licht, .02)
         w_ = np.arange(n, dtype=np.float32)[:, None] / n * 2 * np.pi
@@ -432,7 +432,8 @@ def drehen(name, s, t, von, bis, hell=7.0):
     x0, y0 = int(cx) - R, int(cy) - R
     h_ = np.maximum(m, 0) * licht * hell
     h_ = np.where(h_ < .60, h_, .60 + .30 * (1 - np.exp(-(h_ - .60) / .30)))                              # hell, ohne auszubrennen
-    neu = cv2.warpPolar(np.maximum(h_, .92 * sp).astype(np.float32), (2 * R, 2 * R), (cx - x0, cy - y0), r, cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP | cv2.WARP_POLAR_LINEAR)
+    neu = cv2.warpPolar(np.maximum(h_, .92 * sp).astype(np.float32), (2 * R, 2 * R), (cx - x0, cy - y0), r,
+                        cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP | cv2.WARP_POLAR_LINEAR | cv2.WARP_FILL_OUTLIERS)      # sonst bleibt außen zufälliger Speicher stehen
     yy, xx_ = np.mgrid[0:2 * R, 0:2 * R]
     rr = np.hypot(xx_ - (cx - x0), yy - (cy - y0))
     a = np.clip((r - 3 - rr) / 4, 0, 1)

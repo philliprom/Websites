@@ -36,6 +36,7 @@ for _n in KI:
     BILDER[_n] = dict(datei=f"bilder/fertig/{_n}.jpg", tiefe=f"bilder/fertig/{_n}_t.png")
 for _n in ("nase", "platz_voll", "platz_leer", "draufsicht", "kreide_oben", "karte_gross", "karte_guinea"):
     BILDER[_n]["mitte"] = .20
+BILDER["dschungel3d"]["mitte"] = BILDER["treppe"]["mitte"] = .27                    # sehr dunkle Bilder: sonst auf dem Handy kaum zu erkennen
 
 
 # ---------------------------------------------------------------- Zeit
@@ -96,7 +97,7 @@ SCHNITTE = [
     S("l06.9-0.05", "kabine", f((1.0, 1.10), .5, .5, pz=(0, 1.9)), fx=dict(staub=.6, dunst=.08)),
     S("l07", "abend", f((1.0, 1.10), .5, .5, px=(-1.2, 1.2)), fx=dict(dunst=.12)),
     S("l07.4", "maenner", f((1.02, 1.16), .5, .49, px=(-14, 14), pz=(0, .10)), fx=dict(staub=.6, dunst=.10)),
-    S("l07.6", "treppe", f((1.04, 1.18), .5, .5, px=(36, -36), pz=(0, .16)), fx=dict(staub=.5)),
+    S("l07.6", "treppe", f((1.04, 1.18), .5, .5, px=(36, -36), pz=(0, .16)), fx=dict(staub=.5), hell=1.15),
     S("l08", "ingenieur", f((1.04, 1.18), .5, .48, px=(-34, 34)), fx=dict(staub=.4)),
     S("l08.2", "mechaniker", f((1.20, 1.05), .5, .5, px=(34, -34)), fx=dict(staub=.5)),
     S("l08.5", "maenner", f((1.62, 1.80), .5, .465, px=(-26, 26)), fx=dict(staub=.5)),
@@ -142,8 +143,8 @@ SCHNITTE = [
     S("l21", "meer_leer", f((1.0, 1.35), .5, (.55, .72)), fx=dict(dunst=.12)),
     S("l21.2", "wrack3d", f((1.0, 1.10), .5, .48, px=(-1.5, 1.5), pz=(0, 3.0)), fx=dict(strahlen=.34, blasen=.9, dunst=.12)),
     S("l21.6-0.05", "wrack3d", f((1.70, 1.52), (.40, .60), .50, px=(1.0, -1.0)), fx=dict(strahlen=.28, blasen=.9, dunst=.10)),
-    S("l22", "dschungel3d", f((1.0, 1.10), .5, .5, px=(-.55, .55), pz=(0, 1.6)), fx=dict(dunst=.16, staub=.6, regen=.30)),
-    S("l22.4", "dschungel3d", f((1.62, 1.46), (.36, .54), .47, px=(.45, -.45)), fx=dict(dunst=.14, staub=.6, regen=.30)),
+    S("l22", "dschungel3d", f((1.0, 1.10), .5, .5, px=(-.55, .55), pz=(0, 1.6)), fx=dict(dunst=.16, staub=.6, regen=.30), hell=1.12),
+    S("l22.4", "dschungel3d", f((1.62, 1.46), (.36, .54), .47, px=(.45, -.45)), fx=dict(dunst=.14, staub=.6, regen=.30), hell=1.12),
     S("l22.6", "teile", f((1.20, 1.04), .5, .5, px=(30, -30), dreh=(1.5, -1.5)), fx=dict(staub=.5)),
     S("l22.10-0.03", "zerlegt", f((1.04, 1.18), .5, .5, px=(-34, 34)), fx=dict(funken=(.5, .48), staub=.9), beben=.5),
     S("l23", "maenner", f((1.40, 1.58), .5, .43, px=(-18, 18)), fx=dict(staub=.5), dunkel=.85),
@@ -156,7 +157,7 @@ SCHNITTE = [
     S("l24.9", "kreide_oben", f((1.45, 1.30), .5, (.42, .48)), fx=dict(staub=.9)),
     S("l25", "meer_oben", f((1.05, 1.16), .5, .46, px=(-5, 5)), fx=dict(dunst=.18)),
     S("l25.3-0.03", "wrack3d", f((1.14, 1.05), .5, .48, px=(1.0, -1.0)), fx=dict(strahlen=.34, blasen=.9, dunst=.12)),
-    S("l25.5-0.03", "dschungel3d", f((1.24, 1.36), .44, .37, px=(-.45, .45)), fx=dict(dunst=.16, staub=.6, regen=.30)),
+    S("l25.5-0.03", "dschungel3d", f((1.24, 1.36), .44, .37, px=(-.45, .45)), fx=dict(dunst=.16, staub=.6, regen=.30), hell=1.08),
     S("l26", "akte", f((1.10, 1.02), .5, .5, px=(24, -24), dreh=(1, -1)), fx=dict(staub=.4), dunkel=.60),
     S("l26.3", "akte", f((1.62, 1.44), (.44, .54), .48, px=(-20, 20), dreh=(-1, 1)), fx=dict(staub=.4), dunkel=.52),
 ]
