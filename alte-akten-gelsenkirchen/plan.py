@@ -117,7 +117,7 @@ SCHNITTE = [
     S("l16.9", "auto_masken", f((1.06, 1.22), .5, .47, px=(-32, 32)), fx=dict(staub=.4)),
     S("l16.12", "kombi", f((1.95, 2.25), .5, .60, px=(18, -18)), fx=dict(dunst=.12)),
     S("l17", "sirene", f((1.6, 1.3), .5, .45, px=(26, -26)), fx=dict(rundum=.76, dunst=.16)),
-    S("l17.6", "loch_ki", f((1.02, 1.2), .5, .5, px=(-34, 34), pz=(0, .2)), fx=dict(staub=.9, dunst=.14)),
+    S("l17.6", "loch_ki", f((1.55, 1.38), (.34, .37), (.47, .49), px=(-30, 30), pz=(0, .15)), fx=dict(staub=.9, dunst=.14)),
     S("l18", "menge", f((1.0, 1.14), .5, .5, px=(-40, 40), pz=(0, .16)), fx=dict(schnee=.55, dunst=.12)),
     S("l18.4", "menge", f((1.75, 1.55), (.40, .60), .5, px=(30, -30)), fx=dict(schnee=.55)),
     S("l18.6", "bargeld", f((1.05, 1.2), .5, .5, px=(-34, 34)), fx=dict(staub=.4)),
