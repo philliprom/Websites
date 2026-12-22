@@ -69,7 +69,7 @@ Kartenumrisse: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei.
 |---|---|
 | `story.py` | Sprechtext (26 Zeilen, vier Abschnitte), Fakten im Kopf |
 | `stimme/aufnahmen/`, `stimme/wahl.json` | die verwendeten Aufnahmen und welche für welche Zeile gilt |
-| `stimme/werkzeug/` | Vertonung (`zonos.py`, `text.py`), Laut-Prüfung (`gesamt.py`, `buchstaben_take.py`, `endstimme.py`), Vergleich mit der Stimme eines früheren Videos (`stimmbild.py`), Wortzeiten (`lautzeiten.py`) |
+| `stimme/werkzeug/` | Vertonung (`zonos.py`, `text.py`), Laut-Prüfung (`gesamt.py`, `buchstaben_take.py`, `endstimme.py`), Vergleich mit der Stimme eines früheren Videos (`stimmbild.py`), Wortzeiten (`lautzeiten.py`), alles zusammen am fertigen Video (`video_pruefen.sh`) |
 | `zeit.py` | schneidet die Aufnahmen in Sätze, kürzt nur Pausen; schreibt `timeline.json` |
 | `plan.py` | Schnittliste, Einblendungen, Untertitel; Anker sind Wörter |
 | `video.py` | Bilder 1080×1920 mit 30 fps: Tiefenfahrt, rote Farbkurve, Wetter und Licht, Radar, Turbine, Aufflackern, Korn |
@@ -85,3 +85,33 @@ Kartenumrisse: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei.
 
 Nicht im Repo: Videos, Modelle, die Einzelbilder der drei 3D-Filme. Letztere neu rechnen mit
 `film3d.py start 630 1120 4`, `film3d.py tanks 630 1120 5` und `film3d.py sitze 630 1120 5`.
+
+## Prüfung
+
+Gemessen am fertigen Video vom 22.12.2026, nicht an der Rohspur. Wiederholen mit
+`bash stimme/werkzeug/video_pruefen.sh <S> ../alte-akten-gelsenkirchen <dessen mp4 ohne Beat>` und `python technik.py`.
+
+**Ist es dieselbe Stimme wie in Fall 03?** Verglichen ist der Ton der beiden fertigen Videos ohne Beat:
+
+| Messung | Fall 03 | Fall 04 |
+|---|---|---|
+| Tonhöhe, Median (tiefste bis höchste Zeile) | 125 Hz (116 bis 132) | 128 Hz (117 bis 133) |
+| Schwankung der Tonhöhe von Zeile zu Zeile | 0,58 Halbtöne | 0,59 Halbtöne |
+| Klangfarbe je Zeile, Abstand zum Mittel von Fall 03 | 2,4 dB (höchstens 3,4) | 2,2 dB (höchstens 3,6) |
+| Klangfarbe der ganzen Spur, Abstand zu Fall 03 | – | 0,8 dB |
+| Lautstärke je Zeile, Streuung | 0,8 dB | 0,8 dB |
+| Sprechtempo | 5,17 Silben/s | 5,14 Silben/s |
+
+**Aussprache und Technik**
+
+| Prüfung | Ergebnis |
+|---|---|
+| Whisper hört jede Zeile im Video | 26 von 26 exakt |
+| Buchstaben-Erkenner ohne Sprachmodell | 8 Abweichungen, alles Schreibweisen („acte“, „cokpit“, „spritt“, „vrak“, „siayay“ für CIA, „gipvollgas“) |
+| Laut-Erkenner ohne Sprachmodell | 17 kleine Abweichungen (Fall 03: 8), 7 davon in Fremdwörtern und Abkürzungen (FBI, CIA, Tower, Cockpit, Guinea, Flugingenieur). „zahlt“, „Mai“, „Gebühren“ und „Entführung“ sind einzeln nachgemessen und richtig; das ü in „Trümmer“ ist etwas dunkel, aber verständlich |
+| Format | 1080×1920, 30 fps, 87,2 s, 90 MB |
+| Lautheit | −14,0 LUFS, höchste Spitze −1,9 dBTP |
+| Aufflackern | an allen 82 Schnitten |
+| Stand- oder Schwarzbilder | keine |
+
+Nicht belegt: die Wortbetonung und wie natürlich die Stimme wirkt. Das entscheidet das Ohr.

@@ -1,7 +1,8 @@
 """stimmbild.py <vergleichsprojekt> <wav>… : Klingt eine Aufnahme wie die Stimme eines früheren Videos?
 
 Je Zeile: Tonhöhe, Klangabstand (Spektrum der stimmhaften Teile gegen das Mittel des Vergleichsprojekts, dB) und Zischlaute
-gegen Stimme. Zeilengrenzen kommen aus build/urteil/<name>.json (gesamt.py) oder aus timeline.json (fertige Spur eines Projekts).
+gegen Stimme. Zeilengrenzen kommen aus build/urteil/<name>.json (gesamt.py) oder aus timeline.json (fertige Spur eines Projekts;
+mit „projekt:ton.wav“ der Ton aus dessen fertigem Video).
 """
 import json, os, sys
 import numpy as np, parselmouth, soundfile as sf
@@ -18,6 +19,8 @@ def laden(p):
 
 
 def zeilen_von(p):
+    if ":" in p:                                                                # "projekt:ton.wav" = Ton aus dem fertigen Video dieses Projekts
+        o, w = p.split(":", 1); return w, {k: (z["start"], z["ende"]) for k, z in json.load(open(os.path.join(o, "timeline.json")))["zeilen"].items()}
     if os.path.isdir(p):
         return os.path.join(p, "build", "stimme.wav"), {k: (z["start"], z["ende"]) for k, z in json.load(open(os.path.join(p, "timeline.json")))["zeilen"].items()}
     u = json.load(open(os.path.join(PROJEKT, "build", "urteil", os.path.splitext(os.path.basename(p))[0] + ".json")))
