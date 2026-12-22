@@ -30,6 +30,9 @@ KI = ("geld taeter_flur maske handschellen akte weihnachten bank_zu garage_taete
       "treppenhaus kombi auto_masken loch_ki menge bargeld gold erbstuecke oma gutachten ermittler spuren fotos gurte baum fach_leer").split()
 for _n in KI:
     BILDER[_n] = dict(datei=f"bilder/fertig/{_n}.jpg", tiefe=f"bilder/fertig/{_n}_t.png")
+BILDER["gurte"]["rotmaske"] = True                    # graues Bild, nur die Gurte bleiben rot
+BILDER["treppenhaus"]["mitte"] = .22
+BILDER["melder"]["mitte"] = .13
 
 
 # ---------------------------------------------------------------- Zeit
@@ -74,6 +77,7 @@ SCHNITTE = [
     S("l02", "taeter_flur", f((1.04, 1.20), .5, .47, px=(-30, 30), pz=(0, .18)), fx=dict(dunst=.16, staub=.4)),
     S("l02.2", "maske", f((1.05, 1.18), .5, .46, px=(-34, 34)), fx=dict(staub=.4)),
     S("l02.4", "handschellen", f((1.22, 1.05), .5, .5, px=(36, -36)), fx=dict(staub=.5)),
+    S("l02.7-0.05", "handschellen", f((1.95, 1.75), (.42, .54), .46, px=(-24, 24)), fx=dict(staub=.5)),
     S("l03", "akte", f((1.02, 1.10), .5, .5, px=(-24, 24), dreh=(-1.2, .6)), fx=dict(staub=.4), dunkel=.62),
     S("l04", "weihnachten", f((1.0, 1.12), .5, .5, px=(-46, 46), pz=(0, .2)), fx=dict(schnee=.9)),
     S("l04.4", "weihnachten", f((1.75, 1.5), (.42, .58), .42, px=(40, -20)), fx=dict(schnee=.9)),
@@ -81,12 +85,14 @@ SCHNITTE = [
     S("l05", "garage_taeter", f((1.02, 1.18), .5, .5, px=(-40, 40), pz=(0, .22)), fx=dict(roehre=3, staub=.4)),
     S("l05.3", "haus", f((1.95, 1.80), (.30, .56), (.742, .700)), fx=dict(staub=.25), lauf="weich"),
     S("l06", "tuer", f((1.05, 1.22), .5, .5, px=(-38, 38)), fx=dict(staub=.5, lampe=dict(weg=[(0, .25, .35), (.6, .5, .5), (1, .55, .52)], r=.48, dunkel=.35))),
-    S("l06.4", "melder", f((1.28, 1.08), .5, .42, px=(32, -32)), fx=dict(staub=.4)),
+    S("l06.4", "melder", f((1.24, 1.04), .5, .5, px=(32, -32)), fx=dict(staub=.4, lampe=dict(weg=[(0, .25, .30), (.4, .5, .5), (1, .48, .48)], r=.60, dunkel=.40, stark=.62))),
+    S("l06.7-0.05", "melder", f((1.42, 1.52), .5, .5, px=(20, -20)), fx=dict(staub=.4, lampe=dict(weg=[(0, .5, .5), (1, .48, .48)], r=.60, dunkel=.40, stark=.62))),
     S("l07", "bohrer", f((1.04, 1.16), .5, .48, px=(-30, 30)), beben=1.0, fx=dict(funken=(.5, .45), staub=1.0, dunst=.16)),
     S("l07.4", "bohrer", f((1.75, 1.62), .52, .44, px=(20, -20)), beben=1.5, fx=dict(funken=(.5, .5), staub=1.0)),
     S("l07.8", "loch", f((1.10, 1.16), .5, .60, pz=(0, .22)), fx=dict(staub=.9, dunst=.10, lampe=dict(weg=[(0, .22, .30), (.35, .5, .385), (1, .5, .385)], r=.40, dunkel=.30))),
     S("l08", "flug", f((1.0, 1.0)), fx=dict(staub=.4)),
     S("l09", "monitore", f((1.18, 1.04), .5, .5, px=(-34, 34)), fx=dict(staub=.3)),
+    S("l09.2", "bank_zu", f((1.55, 1.40), (.42, .55), .42, px=(24, -24)), fx=dict(schnee=.8)),
     S("l09.4", "sirene", f((1.02, 1.24), .5, .46, px=(-26, 26)), fx=dict(rundum=.76, dunst=.18), flacker=1.25),
     S("l10", "feuerwehr", f((1.02, 1.2), .5, .5, px=(-36, 36), pz=(0, .22)), fx=dict(dunst=.16, staub=.5)),
     S("l10.2", "vorraum", f((1.24, 1.08), .5, .5, px=(36, -36)), fx=dict(dunst=.10, staub=.5)),
@@ -102,8 +108,12 @@ SCHNITTE = [
     S("l14", "boden", f((1.0, 1.08), .5, .5, px=(-.14, .14), pz=(0, .20)), fx=dict(staub=.7)),
     S("l14.6", "oben", f((1.0, 1.10), .5, .5, dreh=(-2, 3)), fx=dict(staub=.4)),
     S("l15", "treppenhaus", f((1.02, 1.12), .5, .5, px=(-34, 34)), fx=dict(roehre=5, staub=.4)),
-    S("l15.5", "treppenhaus", f((1.72, 1.5), (.45, .55), .55, px=(26, -26)), fx=dict(roehre=6, staub=.4)),
-    S("l16", "kombi", f((1.0, 1.26), .5, .52, px=(-24, 24), pz=(0, .3)), fx=dict(dunst=.18, staub=.5)),
+    S("l15.4", "treppenhaus", f((1.72, 1.5), (.45, .55), .55, px=(26, -26)), fx=dict(roehre=6, staub=.4)),
+    S("l15.7", "taeter_flur", f((2.35, 2.1), (.38, .35), (.665, .655), px=(-24, 24)), fx=dict(dunst=.10, staub=.4)),
+    S("l15.9", "treppenhaus", f((1.45, 1.25), (.56, .5), (.62, .55), px=(-26, 26)), fx=dict(roehre=6, staub=.4)),
+    S("l16", "kombi", f((1.0, 1.14), .5, .52, px=(-24, 24), pz=(0, .3)), fx=dict(dunst=.18, staub=.5)),
+    S("l16.4", "kombi", f((1.95, 1.75), (.36, .60), .52, px=(24, -24)), fx=dict(dunst=.14, staub=.4)),
+    S("l16.6", "kombi", f((1.16, 1.34), .5, .54, px=(20, -20), pz=(.1, .4)), fx=dict(dunst=.18, staub=.5)),
     S("l16.9", "auto_masken", f((1.06, 1.22), .5, .47, px=(-32, 32)), fx=dict(staub=.4)),
     S("l16.12", "kombi", f((1.95, 2.25), .5, .60, px=(18, -18)), fx=dict(dunst=.12)),
     S("l17", "sirene", f((1.6, 1.3), .5, .45, px=(26, -26)), fx=dict(rundum=.76, dunst=.16)),
@@ -120,18 +130,20 @@ SCHNITTE = [
     S("l20.3", "zu", f((1.35, 1.12), .5, (.36, .46), pz=(1.3, .5)), fx=dict(staub=.4, lampe=dict(weg=[(0, .25, .24), (.45, .74, .30), (1, .5, .40)], r=.44, dunkel=.32))),
     S("l20.8", "monitore", f((1.45, 1.6), .5, .44, px=(24, -24)), fx=dict(staub=.3)),
     S("l21", "bank_zu", f((1.4, 1.55), .5, .5, px=(26, -26)), fx=dict(schnee=.8), dunkel=.7),
+    S("l21.5", "nah_zu", f((1.28, 1.12), .5, .5, px=(.08, -.08)), fx=dict(staub=.5, lampe=dict(weg=[(0, .2, .25), (1, .75, .5)], r=.44, dunkel=.30)), dunkel=.75),
     S("l22", "ermittler", f((1.02, 1.16), .5, .48, px=(-34, 34)), fx=dict(staub=.5)),
     S("l22.2", "spuren", f((1.05, 1.18), .5, .5, px=(32, -32)), fx=dict(staub=.4, blitz=[.0, .42, .80])),
     S("l22.4", "handschellen", f((1.05, 1.24), .5, .5, px=(-30, 30)), fx=dict(staub=.5), dunkel=.62),
     S("l23", "fotos", f((1.05, 1.18), .5, .5, px=(-30, 30), dreh=(-1.5, 1)), fx=dict(staub=.4)),
     S("l23.6", "ermittler", f((1.7, 1.5), (.42, .56), .42, px=(26, -26)), fx=dict(staub=.4)),
     S("l23.8", "gurte", f((1.04, 1.2), .5, .5, px=(-34, 34)), fx=dict(staub=.4)),
-    S("l23.11", "gurte", f((1.62, 1.45), (.44, .56), .5, px=(26, -26)), fx=dict(staub=.3)),
+    S("l23.11", "gurte", f((1.66, 1.46), (.31, .37), (.50, .52), px=(26, -26)), fx=dict(staub=.3)),
     S("l24", "maske", f((1.45, 1.7), .5, .42, px=(26, -26)), fx=dict(staub=.4)),
     S("l24.3", "baum", f((1.02, 1.14), .5, .5, px=(-40, 40), pz=(0, .15)), fx=dict(schnee=.35, staub=.4)),
     S("l24.6", "baum", f((1.6, 1.42), .5, (.66, .58), px=(30, -30)), fx=dict(staub=.4)),
     S("l25", "ende", f((1.0, 1.06), .5, .5, pz=(0, 1.3)), fx=dict(staub=.7, roehre=9)),
     S("l26", "akte", f((1.10, 1.02), .5, .5, px=(24, -24), dreh=(1, -1)), fx=dict(staub=.4), dunkel=.60),
+    S("l26.3", "akte", f((1.62, 1.44), (.44, .54), .48, px=(-20, 20), dreh=(-1, 1)), fx=dict(staub=.4), dunkel=.52),
 ]
 
 
@@ -152,7 +164,7 @@ TEXTE = [
     E("weg", "l05.3", "l06", dauer=1.05, teil=(0, .52), ab=.05, gr=52,
       orte=[("garage", .16, "TIEFGARAGE", 40, -170), ("tuer", .50, "TÜR", -210, -90)]),
     E("balken", "l06.1", "l06.4", text=["TÜR MANIPULIERT"], y=440, gr=98),
-    E("ziel", "l06.7-0.15", "l07", ort=(.5, .40), r=150, text="BEWEGUNGSMELDER ABGEKLEBT", ty=-290, gr=72),
+    E("ziel", "l06.7-0.15", "l07", ort=(.49, .50), r=160, text="BEWEGUNGSMELDER ABGEKLEBT", ty=-420, gr=78),
     E("balken", "l07.1", "l07.8", text=["KERNBOHRUNG", "DURCH BETON"], y=420, gr=98, zeiten=["l07.1", "l07.4"]),
     E("mass", "l07.8", "l08", text="40 CM"),
     E("balken", "l08.3-0.1", "l09", text=["TRESORRAUM", "3.256 SCHLIESSFÄCHER"], y=420, gr=100, rot=0),
@@ -170,7 +182,7 @@ TEXTE = [
     E("ring", "l13.8", "l14", text="4,5", klein="SEKUNDEN", unten="PRO SCHLIESSFACH", y=620),
     E("zahl", "l14.6", "l15", ziel=500000, dauer=.7, label="GEGENSTÄNDE AUF DEM BODEN", y=520),
     E("hud", "l15", "l16", text="PARKHAUS · NACHT AUF SONNTAG"),
-    E("ziel", "l15.7", "l16", ort=(.365, .585), r=130, text="GROSSE TASCHEN", tx=120, ty=-330, gr=78),
+    E("ziel", "l15.7", "l15.9", ort=(.377, .645), r=150, text="GROSSE TASCHEN", tx=120, ty=-330, gr=84),
     E("hud", "l16", "l16.9", text="AUSFAHRT · MONTAG FRÜH"),
     E("balken", "l16.10", "l16.12", text=["INSASSEN MASKIERT"], y=430, gr=96),
     E("stempel", "l16.14-0.05", "l17", text="KENNZEICHEN FALSCH", y=560, gr=120, dreh=-6, x=540),
@@ -186,7 +198,7 @@ TEXTE = [
     E("zahl", "l22.2", "l22.4", ziel=300, dauer=.35, label="SPUREN", y=500, gr=260),
     E("zahl", "l22.5-0.03", "l23", ziel=0, label="FESTNAHMEN", y=580, gr=420),
     E("balken", "l23", "l23.8", text=["NEUE FOTOS", "9. DEZEMBER 2026"], zeiten=["l23.3", "l23.6"], y=430, gr=96),
-    E("ziel", "l23.11", "l24", ort=(.5, .5), r=150, text="KNALLROTE GURTE", ty=-290, gr=80),
+    E("ziel", "l23.11", "l24", ort=(.214, .48), r=150, text="KNALLROTE GURTE", tx=190, ty=-330, gr=80),
     E("gross", "l24", "l24.3", text="WO SIND SIE?", y=480, gr=170),
     E("gross", "l25", "l26", text=["KRIEGT MAN", "SIE NOCH?"], y=430, gr=170),
     E("antwort", "l25", "l26", zeiten=["l25.3"], y=850),

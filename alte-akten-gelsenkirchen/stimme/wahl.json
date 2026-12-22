@@ -1,10 +1,11 @@
 {
- "A": "aufnahmen/Wolfgang_20_3_Ae.flac",
+ "A": "aufnahmen/Wolfgang_20_4_Ae.flac",
  "B": "aufnahmen/Wolfgang_20_3_Be.flac",
  "C": "aufnahmen/Wolfgang_20_2_Ce.flac",
- "D": "aufnahmen/Wolfgang_20_2_De.flac",
+ "D": "aufnahmen/Wolfgang_20_1_De.flac",
  "ersatz": {
-  "l01": "aufnahmen/Wolfgang_20_1_Ae.flac",
-  "l26": "aufnahmen/Wolfgang_20_1_De.flac"
+  "l04": "aufnahmen/Wolfgang_20_3_Ae.flac",
+  "l22": "aufnahmen/Wolfgang_20_2_De.flac",
+  "l24": "aufnahmen/Wolfgang_20_2_De.flac"
  }
 }

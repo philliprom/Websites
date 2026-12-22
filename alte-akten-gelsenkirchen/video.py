@@ -29,7 +29,7 @@ clip01, ease_out, ease_io = G.clip01, G.ease_out, G.ease_io
 
 
 # ---------------------------------------------------------------- Bildquellen
-_Q = {}
+_Q, _ROT = {}, {}
 
 
 def _tonwert(L, mitte=None):
@@ -62,6 +62,10 @@ def quelle(name):
     e = _platzhalter(name, e)
     im = cv2.imread(os.path.join(HERE, e["datei"]), cv2.IMREAD_COLOR)
     assert im is not None, e["datei"]
+    if e.get("rotmaske"):                                           # Rotes im Bild merken: bleibt später als Einziges rot
+        q = im.astype(np.float32)
+        m = np.clip((q[..., 2] - np.maximum(q[..., 0], q[..., 1]) - 30) / 60, 0, 1)
+        _ROT[name] = cv2.resize(np.dstack([cv2.GaussianBlur(m, (0, 0), .8), q[..., 2] / 255.0]), (BW, BH), interpolation=cv2.INTER_CUBIC)
     g = (im.astype(np.float32) @ np.array([.16, .52, .32], np.float32)) / 255.0
     h, w = g.shape
     zb = min(w, h * BW / BH)
@@ -98,8 +102,8 @@ def _probe(K, X, Y):
     return cv2.remap(K, X * (K.shape[1] / BW) - .5, Y * (K.shape[0] / BH) - .5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
-def aufnahme(name, f):
-    """Bild aus Sicht der Kamera f: z Zoom, x/y Bildmitte (0…1), px/py seitliche Bewegung, pz Fahrt nach vorn, dreh Grad."""
+def aufnahme(name, f, rot=False):
+    """Bild (rot=True: die Rotmaske) aus Sicht der Kamera f: z Zoom, x/y Bildmitte (0…1), px/py seitliche Bewegung, pz Fahrt nach vorn, dreh Grad."""
     g, (art, K, brenn), skala = quelle(name)
     gx, gy = _gx, _gy
     if f.get("dreh"):
@@ -123,6 +127,8 @@ def aufnahme(name, f):
             d = _probe(K, X, Y) - .45
             X = X0 - px * d - (X0 - cx) * pz * d
             Y = Y0 - py * d - (Y0 - cy) * pz * d
+    if rot:
+        g, skala = _ROT[name], 1.0
     mx = cv2.resize(X, (BW, BH), interpolation=cv2.INTER_LINEAR) * skala - .5
     my = cv2.resize(Y, (BW, BH), interpolation=cv2.INTER_LINEAR) * skala - .5
     return cv2.remap(g, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
@@ -247,12 +253,12 @@ def rundumlicht(L, t, takt=.76, staerke=.9, mitte=.5):
     return L * (.55 + staerke * 1.7 * (s + s2)) + .07 * (s + s2)
 
 
-def taschenlampe(L, t, bahn, r=.30, dunkel=.22):
+def taschenlampe(L, t, bahn, r=.30, dunkel=.22, stark=1.55):
     """Lichtkegel wandert: bahn = [(zeit 0…1, x, y)…] wird von plan mit u aufgerufen."""
     x, y = bahn
     d2 = ((_xx - x) * BW / (r * BW)) ** 2 + ((_yy - y) * BH / (r * BW)) ** 2
     k = np.exp(-d2 * 1.1)
-    return L * (dunkel + 1.55 * k) + .05 * k
+    return L * (dunkel + stark * k) + .05 * k
 
 
 def roehre(t, seed=1, staerke=.5):
@@ -337,7 +343,7 @@ def einstellung(s, t, i):
         b = fx["lampe"]
         x = np.interp(u, [q[0] for q in b["weg"]], [q[1] for q in b["weg"]]) + .012 * math.sin(t * 7.3)
         y = np.interp(u, [q[0] for q in b["weg"]], [q[2] for q in b["weg"]]) + .008 * math.sin(t * 9.1)
-        L = taschenlampe(L, t, (x, y), b.get("r", .30), b.get("dunkel", .22))
+        L = taschenlampe(L, t, (x, y), b.get("r", .30), b.get("dunkel", .22), b.get("stark", 1.55))
     if "rundum" in fx:
         L = rundumlicht(L, t - s["t0"], fx["rundum"])
     if "dunst" in fx:
@@ -387,6 +393,14 @@ def bild(i):
     L, f, u = einstellung(s, t, i)
     L = L * VIG
     p = faerben(L)
+    if s["bild"] in _ROT:                                          # graues Bild, nur das Rote leuchtet
+        q = aufnahme(s["bild"], f, True)
+        m = np.clip(q[..., :1], 0, 1)
+        grau = np.clip(L, 0, 1.1)[..., None] ** 1.15 * np.array([214, 206, 208], np.float32) + np.array([8, 5, 6], np.float32)
+        glut = cv2.GaussianBlur(cv2.resize(m[..., 0], (270, 480)), (0, 0), 14)
+        glut = cv2.resize(glut, (BW, BH))[..., None] * np.array([120, 8, 10], np.float32) * (.75 + .5 * P.kick_puls(t))
+        r = np.clip(q[..., 1:2], 0, 1) * (1.05 + .22 * P.kick_puls(t))
+        p = grau * (1 - m) + np.minimum(255, r * np.array([262, 22, 28], np.float32) + np.clip(r - .8, 0, 1) * 120) * m + glut * (1 - .6 * m)
     if s.get("dunkel"):
         p *= s["dunkel"]
     # Schrift und Grafik
