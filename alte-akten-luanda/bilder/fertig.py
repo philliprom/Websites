@@ -125,6 +125,7 @@ MAENNER = dict(tiefe=([.0, .60, .70, 1.0], [.42, .42, .55, .9]), band=(.505, .57
 RETUSCHE = {
     "cockpit": lambda im: im.crop((2, 46, 766, 1404)),                                   # rechts am Rand saß eine dritte Person, an Bord waren nur zwei
     "zerlegt": lambda im: weg(im, [(126, 731), (168, 713), (173, 721), (164, 730), (130, 739)], [(544, 731), (581, 720), (587, 731), (551, 744)]),
+    "guinea": lambda im: weg(im, [(200, 584), (223, 582), (227, 613), (202, 617)]),       # Zeichen am Leitwerk
     "familie": lambda im: spiegelung(im, [(183, 530), (464, 488), (541, 840), (258, 914)], (338, 612), (74, 98)),
 }
 
