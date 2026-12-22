@@ -28,7 +28,7 @@ def bewerte(p, zeilen, texte):
         i += n
     return aus
 if __name__ == "__main__":
-    k = sys.argv[1]; zeilen = ST.abschnitt(k)
+    k = sys.argv[1]; zeilen = ST.abschnitt(k) if len(k) == 1 else k.split(",")
     texte = dict(ST.SAY)
     for a in os.environ.get("TEXT", "").split("|"):
         if "=" in a: l, _, t = a.partition("="); texte[l] = t

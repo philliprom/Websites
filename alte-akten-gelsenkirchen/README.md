@@ -16,7 +16,7 @@ Balken, Fadenkreuz, Aufflackern beim Schnitt, durchgehender Techno-Beat). Text, 
 | Fakten im Bild | Zahlen und Kurve | Uhrzeiten, Laufweg im Schnittmodell, Maß am Bohrloch, Zählwerk, Vergleich Versicherung/Schaden, Gutachten-Karte |
 | Stimme | Klon aus Qwen3-TTS, 12 % beschleunigt, Tonhöhe und Formanten nachbearbeitet | **ZONOS3-Mini, Stimme „Wolfgang“**: ganze Absätze am Stück gesprochen, kein Zeitraffer, keine Tonhöhenkorrektur, nur Pausen gekürzt und Lautstärke je Zeile angeglichen; Aussprache Laut für Laut geprüft |
 | Beat | 4 bis 7 dB unter der Stimme, in Pausen deutlich lauter | **9 bis 11 dB unter der Stimme**, Einschläge und Pausen gedeckelt |
-| Schnitte | 57 in 79 s | 73 in 88 s, im Mittel alle 1.2 s |
+| Schnitte | 57 in 79 s | 73 in 89 s, im Mittel alle 1,2 s |
 
 ## Fakten und Quellen (geprüft am 22.12.2026)
 
@@ -76,7 +76,7 @@ Quellen:
 |---|---|
 | `story.py` | Sprechtext (26 Zeilen, vier Abschnitte), Fakten im Kopf |
 | `stimme/aufnahmen/`, `stimme/wahl.json` | die verwendeten Aufnahmen und welche für welchen Abschnitt gilt |
-| `stimme/werkzeug/` | Vertonung (`zonos.py`, `text.py`), Laut-Prüfung (`aussprache.py`, `gesamt.py`, `endstimme.py`), genaue Wortzeiten (`lautzeiten.py`), Abstand Stimme/Beat (`beatlage.py`), Natürlichkeits- und Melodiemessung |
+| `stimme/werkzeug/` | Vertonung (`zonos.py`, `text.py`), Laut-Prüfung (`aussprache.py`, `gesamt.py`, `endstimme.py`, `buchstaben.py`), genaue Wortzeiten (`lautzeiten.py`), Abstand Stimme/Beat (`beatlage.py`), Natürlichkeits- und Melodiemessung |
 | `zeit.py` | schneidet die Aufnahmen in Sätze, kürzt nur Pausen, legt Zeilen auf den Beat; schreibt `timeline.json` |
 | `plan.py` | Schnittliste (73 Einstellungen), Einblendungen, Untertitel, Aussetzer im Beat; Anker sind Wörter |
 | `video.py` | Bilder 1080×1920 mit 30 fps: Tiefenfahrt, rote Farbkurve, Wetter und Licht, Aufflackern, Korn |
@@ -95,9 +95,9 @@ Nicht im Repo: Videos, Modelle, die Einzelbilder der beiden 3D-Fahrten. Letztere
 
 „Beat teilweise ein bisschen zu laut“ und „teilweise werden Sachen nicht richtig ausgesprochen“ (22.12.2026).
 
-**Aussprache.** Whisper verstand schon vorher alle Zeilen, denn es ergänzt undeutliche Wörter aus dem Zusammenhang. Deshalb prüft
+**Aussprache.** Whisper verstand schon vorher fast alle Zeilen, denn es ergänzt undeutliche Wörter aus dem Zusammenhang. Deshalb prüft
 jetzt ein Laut-Erkenner ohne Sprachmodell (wav2vec2, Phoneme) jede Zeile, geeicht an 40 Aufnahmen echter Sprecher; ü, u und a
-werden zusätzlich über die Formanten gegengemessen. Gefunden und behoben:
+werden zusätzlich über die Formanten gegengemessen, und ein zweiter Erkenner schreibt Buchstaben mit. Gefunden und behoben:
 
 | Vorher | Klang wie | Jetzt |
 |---|---|---|
@@ -108,14 +108,30 @@ werden zusätzlich über die Formanten gegengemessen. Gefunden und behoben:
 | „Um Viertel vor elf geht …“ | „Um“ verschluckt | „Viertel vor elf: Das erste Schließfach geht auf.“ |
 | „keine eigene Alarmanlage“ | Silben verschluckt | „selbst keine Alarmanlage“ |
 | „Sicherheitsgurte“ | Laute eingefügt | „Gurte“ |
+| „Tresorraum“ (Gutachten) | „Tresoron“ | gleicher Satz, neu gesprochen |
 
-Für jeden Abschnitt gibt es acht bis elf Fassungen; `wahl.json` nimmt je Zeile die sauberste, die in der Tonhöhe zu den
-Nachbarn passt. Die Schnitte liegen genau zwischen dem letzten und dem ersten Laut, nichts wird angeschnitten.
+Je Abschnitt gibt es 6 bis 13 Fassungen, für drei Zeilen zusätzlich kurze Neuaufnahmen mit Nachbarsätzen; `wahl.json` nimmt je
+Zeile die sauberste, die in der Tonhöhe zu den Nachbarn passt. Die Schnitte liegen genau zwischen dem letzten und dem ersten Laut, nichts wird angeschnitten.
 
-**Beat.** Einschläge und Becken 8 dB leiser, der Beat insgesamt etwa 2 dB leiser und mit Deckel: Er wird nirgends mehr lauter als
-1,5 dB über seinem Mittelwert unter der Sprache, auch nicht in den Pausen. Jede Zeile der Stimme ist gleich laut (vorher bis 5 dB
-Unterschied, bei den leisen wirkte der Beat zu laut).
+**Beat.** Einschläge und Becken 8 dB leiser, der Beat insgesamt etwa 2 dB leiser und mit Deckel. Gemessen ab 300 Hz (das, was ein
+Handy wiedergibt): In jeder Zeile liegt er 9 bis 11 dB unter der Stimme (vorher 4 bis 10), in den Pausen im Mittel nur 1 dB höher
+als unter der Sprache (vorher 4), die lauteste Stelle ist 9 dB leiser als vorher. Jede Zeile der Stimme ist gleich laut (vorher
+bis 5 dB Unterschied, bei den leisen wirkte der Beat zu laut).
 
 ## Prüfung
 
-Folgt mit der fertigen Fassung.
+Gemessen am fertigen Video vom 22.12.2026:
+
+| Prüfung | Ergebnis |
+|---|---|
+| Whisper hört jede Zeile im Video, mit Beat | 26 von 26 exakt |
+| Laut-Erkenner ohne Sprachmodell | 8 kleine Abweichungen (z. B. „Täter“, „Tür“) |
+| Buchstaben-Erkenner ohne Sprachmodell | 3 Abweichungen („baargeld“, „festnamen“, „gurtel“); kein Wort wird von zwei Verfahren bemängelt |
+| Beat unter der Stimme, ab 300 Hz | 9,2 bis 11,3 dB in allen Zeilen |
+| Format | 1080×1920, 30 fps, 88,8 s, 92 MB |
+| Lautheit | −14,1 LUFS, höchste Spitze −1,5 dBTP |
+| Aufflackern | an allen 72 Schnitten |
+| Stand- oder Schwarzbilder | keine |
+
+Nicht belegt: die Wortbetonung (das Messverfahren findet selbst bei echten Sprechern nur 62 % der betonten Silben) und wie
+natürlich die Stimme wirkt. Das entscheidet das Ohr.
