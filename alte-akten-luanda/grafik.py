@@ -690,7 +690,8 @@ def _aktenbild(b, h):
 
 
 def _zitat(l, o, t, tau, s, P):
-    pop(l, text("„", "anton", 260, HELLROT), LINKS + 60, o.get("y", 640) - 60, tau)
+    if not o.get("sinngemaess"):                                      # Anführungszeichen nur bei wörtlichen Zitaten
+        pop(l, text("„", "anton", 260, HELLROT), LINKS + 60, o.get("y", 640) - 60, tau)
     y = o.get("y", 640) + 40
     for k, z in enumerate(o["text"]):
         im = kasten(z, passend("anton", 96, z, 780), SCHWARZ)

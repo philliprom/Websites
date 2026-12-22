@@ -45,6 +45,41 @@ def klon(im, mitte, r, versatz):
     return Image.fromarray(np.clip(a * (1 - m) + q * m, 0, 255).astype(np.uint8))
 
 
+def weg(im, *polygone):
+    """Unleserliche KI-Schrift mit der Umgebung übermalen; Ecken in Bildpunkten des Rohbilds."""
+    import cv2
+    a = np.asarray(im)
+    m = np.zeros(a.shape[:2], np.uint8)
+    for q in polygone:
+        cv2.fillPoly(m, [np.round(np.array(q)).astype(np.int32)], 255)
+    b = cv2.inpaint(a[..., ::-1].copy(), cv2.dilate(m, np.ones((3, 3), np.uint8)), 6, cv2.INPAINT_TELEA)[..., ::-1].astype(np.float32)
+    k = cv2.GaussianBlur((m > 0).astype(np.float32), (0, 0), 1.0)[..., None]
+    b += np.random.default_rng(7).normal(0, 2.4, a.shape[:2] + (1,)) * k
+    return Image.fromarray(np.clip(a * (1 - k) + b * k, 0, 255).astype(np.uint8))
+
+
+def spiegelung(im, glas, gesicht, r, richtung=(.36, -.93), breite=64):
+    """Erfundenes Gesicht im Bilderrahmen verdecken: weich zeichnen und eine Lichtspiegelung im Glas darüberlegen.
+    Bei einem echten Fall soll niemand glauben, das sei der verschwundene Mann."""
+    import cv2
+    a = np.asarray(im).astype(np.float32)
+    h, w = a.shape[:2]
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    g = np.zeros((h, w), np.uint8)
+    cv2.fillPoly(g, [np.array(glas, np.int32)], 255)
+    g = cv2.GaussianBlur(cv2.erode(g, np.ones((5, 5), np.uint8)).astype(np.float32) / 255, (0, 0), 1.6)
+    k = np.clip(1.35 - np.hypot((x - gesicht[0]) / r[0], (y - gesicht[1]) / r[1]), 0, .35) / .35 * g
+    a = a * (1 - k[..., None]) + cv2.GaussianBlur(a, (0, 0), 17) * k[..., None]
+    d = np.array(richtung) / np.hypot(*richtung)
+    quer = (x - gesicht[0]) * -d[1] + (y - gesicht[1]) * d[0]
+    laengs = (x - gesicht[0]) * d[0] + (y - gesicht[1]) * d[1]
+    band = np.clip((breite - np.abs(quer)) / 16 + .5, 0, 1) + .55 * np.clip((9 - np.abs(quer - breite - 34)) / 6 + .5, 0, 1)
+    band *= (.62 + .38 * np.clip((laengs + 60) / 200, 0, 1)) * np.clip((laengs + 330) / 160, 0, 1) * g
+    licht = np.array([214, 206, 196], np.float32)
+    a += (licht - a) * (band * .86)[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
 def grau(im):
     """Helligkeit wie in video.py: die Videos sind einfarbig, deshalb reicht sie zum Zusammensetzen."""
     return np.asarray(im).astype(np.float32) @ np.array([.32, .52, .16], np.float32)
@@ -89,6 +124,8 @@ def gefuehrt(I, p, r, eps):
 MAENNER = dict(tiefe=([.0, .60, .70, 1.0], [.42, .42, .55, .9]), band=(.505, .575))
 RETUSCHE = {
     "cockpit": lambda im: im.crop((2, 46, 766, 1404)),                                   # rechts am Rand saß eine dritte Person, an Bord waren nur zwei
+    "zerlegt": lambda im: weg(im, [(126, 731), (168, 713), (173, 721), (164, 730), (130, 739)], [(544, 731), (581, 720), (587, 731), (551, 744)]),
+    "familie": lambda im: spiegelung(im, [(183, 530), (464, 488), (541, 840), (258, 914)], (338, 612), (74, 98)),
 }
 
 

@@ -217,7 +217,7 @@ TEXTE = [
     E("balken", "l22", "l23", text=["THEORIE 2", "HEIMLICH GELANDET", "UND ZERLEGT"], zeiten=["l22", "l22.4", "l22.10-0.05"], y=420, gr=108, rot=0),
     E("gross", "l23.2", "l23.4", text="DIE ZWEI MÄNNER?", y=480, gr=140),
     E("zwei", "l23.4", "l23.7", text=["DIEBE?", "OPFER?"], zeiten=["l23.4-0.03", "l23.6-0.03"], y=640),
-    E("zitat", "l23.7", "l24", text=["ER WURDE", "ENTFÜHRT"], wer="GLAUBT EINE DER FAMILIEN", y=520),
+    E("zitat", "l23.7", "l24", text=["WURDE ER", "ENTFÜHRT?"], wer="DAS GLAUBT EINE DER FAMILIEN", y=390, sinngemaess=True),
     E("massband", "l24", "l24.4", a="nase", b="heck", text="47 METER", ab=.0),
     E("stempel", "l24.8-0.03", "l25", text="SPURLOS", y=600, gr=230, dreh=-7, x=540),
     E("zahl", "l24.4", "l24.6", ziel=23, dauer=.35, label="JAHRE VERSCHWUNDEN", y=520, gr=280),
