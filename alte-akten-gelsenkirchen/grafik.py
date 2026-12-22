@@ -689,7 +689,7 @@ def untertitel(l, t, P):
         return
     W, tau = g
     f = F("anton", UT_GR)
-    lu = 17
+    lu = 22
     br = [f.getlength(w) for w, _, _ in W]
     ges = sum(br) + lu * (len(W) - 1)
     k = min(1.0, 830 / ges)
@@ -701,7 +701,7 @@ def untertitel(l, t, P):
     for (w, a, e), wb in zip(W, br):
         an = a - .03 <= t < e
         sp = _utwort(w, an)
-        l.setze(sp, x + wb * k / 2, UT_Y + _versatz(w), s0 * (1.04 if an else 1), 1, "mm")
+        l.setze(sp, MITTE + (x + wb * k / 2 - MITTE) * s0 / k, UT_Y + _versatz(w), s0 * (1.04 if an else 1), 1, "mm")      # Abstände wachsen beim Aufspringen mit
         x += (wb + lu) * k
 
 

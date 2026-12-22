@@ -103,7 +103,8 @@ werden zusätzlich über die Formanten gegengemessen. Gefunden und behoben:
 |---|---|---|
 | „Hundertfünfzig“ | „Handertfünfzig“ | „Einhundertfünfzig“, andere Aufnahme |
 | „Montag früh“ | „Montag fruh“ | „Montagmorgen“ |
-| „In der Nacht sehen Zeugen“ | „Nachtzehn“ | „Zeugen sehen nachts“ |
+| „In der Nacht sehen Zeugen“ | „Nachtzehn“, später „Säugensee“ | „Nachts beobachten Zeugen“ |
+| „die Bank ist zu“ | „Bankes zu“ | „die Bank hat geschlossen“ |
 | „Um Viertel vor elf geht …“ | „Um“ verschluckt | „Viertel vor elf: Das erste Schließfach geht auf.“ |
 | „keine eigene Alarmanlage“ | Silben verschluckt | „selbst keine Alarmanlage“ |
 | „Sicherheitsgurte“ | Laute eingefügt | „Gurte“ |

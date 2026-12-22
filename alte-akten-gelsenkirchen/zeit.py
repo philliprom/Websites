@@ -147,8 +147,10 @@ def saetze_aus(k, datei, nur):
     """Eine Aufnahme von Abschnitt k in Sätze zerlegen: [(Zeile, Nummer des ersten Worts, Audio, Wörter relativ, Vorlauf)]."""
     aus, pad = [], 0.035
     x = laden(os.path.join(HERE, "stimme", datei))
-    ids = ST.abschnitt(k)
-    W = wortzeiten(hoeren(x, datei), " ".join(ST.SAY[i] for i in ids) + (" Schluss." if os.path.splitext(datei)[0].endswith("g") else " Ende."), len(x) / SR)
+    gehoert = hoeren(x, datei)
+    ids = gehoert.get("zeilen") if isinstance(gehoert, dict) else None          # kurze Neuaufnahme: nur ein paar Zeilen
+    ids = ids or ST.abschnitt(k)
+    W = wortzeiten(gehoert, " ".join(ST.SAY[i] for i in ids) + (" Schluss." if os.path.splitext(datei)[0].endswith("g") else " Ende."), len(x) / SR)
     st = stille(x)
     x *= 10 ** (-20 / 20) / np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2))
     i = 0
