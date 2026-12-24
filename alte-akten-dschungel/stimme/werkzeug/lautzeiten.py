@@ -1,7 +1,7 @@
 """lautzeiten.py <aufnahme.wav>… : Wortzeiten aus den Lauten -> <aufnahme>.json daneben: [Wort, erster Laut, letzter Laut].
 Gesprochen wird: Vorsatz, alle Zeilen, Nachsatz (story.py); die Zahl der Vorsatzwörter steht in der Datei."""
 import json, os, sys
-HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
+HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.environ.get("PROJEKT") or os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
 from aussprache import Pruefer
 from takepruefung import laden
 from stimmfarbe import einbauen

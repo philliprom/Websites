@@ -90,7 +90,7 @@ def seite(i):
     """Von schräg hinten auf gleicher Höhe: Sitzlehnen, Mädchen, Haare und Beine geben einen klaren Umriss. Die Reihe kippt in 3,7 s um 150 Grad."""
     t = i / FPS; klar(); R = rot(-18 - 41 * t - 5 * math.sin(2.3 * t), "Y") @ rot(24 - 2.6 * t + 4 * math.sin(1.4 * t), "Z") @ rot(5 * math.sin(1.8 * t + .5), "X")
     _reihe(R, t, (.06 - .09 * t + .10 * math.sin(2.4 * t), .05, 1), (-.12, .30, -.70), (1,), .16)
-    B.lampe((-3.0, -1.2, 3.4), (0, 0, 0), 420, .7); B.lampe((2.6, -3.8, .8), (0, 0, 0), 230, .9); B.lampe((-4.2, 2.8, 1.8), (0, 0, 0), 200, .8)
+    B.lampe((-3.0, -1.2, 3.4), (0, 0, 0), 235, .5); B.lampe((2.6, -3.8, .8), (0, 0, 0), 95, .9); B.lampe((-4.2, 2.8, 1.8), (0, 0, 0), 150, .6)
     B.kamera((0, -4.55, .34), (0, 0, .27), 60, math.radians(3 * math.sin(1.1 * t))); return {}
 
 

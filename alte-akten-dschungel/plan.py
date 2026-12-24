@@ -82,7 +82,7 @@ ST = dict(strahlen=dict(staerke=.30))                                      # Son
 SCHNITTE = [
     # Dreitausend Meter
     S("l01", "sturz", f((1.0, 1.08)), sturz=dict(film=("oben", 0, 1.0), gross=(.98, 1.12), breite=(1500, 900), dreh=(-25, 40), ort=(.5, .62), wolken=((760, 900, .50), (1350, 900, .56)))),
-    S("l01.4", "kopf", f((1.0, 1.10)), kopf=dict(film=("seite", 0, 1.0), grund="wolken", gross=(1.02, 1.12), dreh=(-7, 5), ort=(.60, .40), zoom=1.35)),
+    S("l01.4", "kopf", f((1.0, 1.10)), kopf=dict(film=("seite", 0, 1.0), grund="wolken", gross=(.94, 1.02), dreh=(-7, 5), ort=(.60, .41), zoom=1.35)),
     S("l01.7", "sturz", f((1.0, 1.12)), sturz=dict(film=("oben", 44, 1.0), gross=(1.14, 1.32), breite=(760, 420), dreh=(60, 150), ort=(.50, .67), wolken=((420, 700, .52),), wseed=3)),
     S("l01.9", "sturz", f((1.0, 1.05)), sturz=dict(film=("oben", 74, 1.0), gross=(.95, .30), breite=(420, 120), dreh=(150, 250), ort=(.5, .50), wolken=((200, 500, .54),), wseed=5)),
     # Heiligabend 1971
@@ -118,12 +118,12 @@ SCHNITTE = [
     S("l05.25", "bruch", f((1.25, 1.10)), bruch=dict(film=("bruch", 20, .75), grund="wolken", gross=1.80, ort=(.46, .44)), fx=dict(regen=.5), beben=.8),
     # Stille
     S("l06", "weit", f((1.0, 1.16), .5, (.46, .50)), weit=dict(film=("seite", 16, .8), grund="wolken", gross=.20, bahn=(.56, .33, .50, .52)), flacker=.6),
-    S("l06.5", "kopf", f((1.0, 1.12)), kopf=dict(film=("seite", 80, 1.0), grund="wolken", gross=(1.02, 1.10), dreh=(-8, 8), ort=(.50, .45))),
+    S("l06.5", "kopf", f((1.0, 1.12)), kopf=dict(film=("seite", 80, 1.0), grund="wolken", gross=(1.00, 1.06), dreh=(-8, 8), ort=(.50, .395))),
     S("l06.8", "kopf", f((1.0, 1.10)), kopf=dict(film=("seite", 38, 1.0), grund="wolken", gross=(1.22, 1.34), dreh=(9, -4), ort=(.54, .45), zoom=1.7)),
     S("l06.11", "sturz", f((1.0, 1.10)), sturz=dict(film=("oben", 18, 1.0), gross=(1.55, 1.75), breite=(900, 620), dreh=(-60, 10), ort=(.60, .52), wolken=((500, 600, .50),), wseed=7)),
     S("l06.14", "weit", f((1.30, 1.10), .5, (.52, .48)), weit=dict(film=("seite", 62, 1.0), grund="wolken", gross=.30, bahn=(.42, .36, .52, .48))),
-    S("l06.17", "kopf", f((1.0, 1.10)), kopf=dict(film=("seite", 86, 1.0), grund="wolken", gross=(1.05, .92), dreh=(-9, 9), ort=(.50, .47), zoom=1.6)),
-    S("l06.20", "kopf", f((1.0, 1.14)), kopf=dict(film=("seite", 58, 1.0), grund="wolken", gross=(1.50, 1.62), dreh=(12, -8), ort=(.66, .50), zoom=1.9, dunst=.75, vorn=.60), fx=dict(wind=.9)),
+    S("l06.17", "kopf", f((1.0, 1.10)), kopf=dict(film=("seite", 86, 1.0), grund="wolken", gross=(.86, .78), dreh=(-9, 9), ort=(.50, .445), zoom=1.6)),
+    S("l06.20", "kopf", f((1.0, 1.14)), kopf=dict(film=("seite", 58, 1.0), grund="wolken", gross=(1.28, 1.40), dreh=(12, -8), ort=(.67, .47), zoom=1.9, dunst=.75, vorn=.60), fx=dict(wind=.9)),
     S("l06.23", "sturz", f((1.0, 1.06)), sturz=dict(film=("oben", 40, 1.0), gross=(1.06, .88), breite=(560, 260), dreh=(0, 130), ort=(.64, .52), wolken=((330, 520, .52),), wseed=9)),
     S("l06.27", "sturz", f((1.0, 1.0)), sturz=dict(breite=(260, 9), dreh=(130, 250), wolken=(), kranz=.8, wackeln=1.6)),
     # Der nächste Morgen
@@ -210,7 +210,7 @@ TEXTE = [
     E("balken", "l04", "l04.6", text=["DER VATER", "WARNT NOCH!"], zeiten=["l04", "l04.5-0.10"], y=420, gr=124, rot=1),
     E("tafel", "l04.6", "l04.10", text=["FLUG 1    OK", "FLUG 2    OK", "FLUG 3    OK", "DIESER  NEIN"], zeiten=["l04.6", "l04.7", "l04.8", "l04.9"], y=400, kreuz=3, bei="l04.10-0.10"),
     E("stempel", "l04.11", "l05", text="NICHT DIESE!", y=600, gr=184, dreh=-7, x=540, wucht=32),
-    E("strecke", "l05", "l05.3", start="lima", ziel="pucallpa", ende="absturz", namen=["LIMA", "PUCALLPA"], ab=.05, dauer=1.5, d1=(150, 70), d2=(90, -90)),
+    E("strecke", "l05", "l05.3", start="lima", ziel="pucallpa", ende="absturz", namen=["LIMA", "PUCALLPA"], ab=.02, dauer=.40, d1=(150, 70), d2=(90, -90)),
     E("stempel", "l05.9", "l05.12", text="BLITZEINSCHLAG", y=560, gr=150, dreh=-6, x=540, wucht=34),
     E("balken", "l05.12", "l05.16", text=["IHRE MUTTER:"], y=430, gr=120, rot=0),
     E("zitat", "l05.16", "l05.20", text=["JETZT IST", "ALLES AUS"], wer="SO ERINNERT SICH DIE TOCHTER", y=476, gr=166),
@@ -227,7 +227,7 @@ TEXTE = [
     E("balken", "l09.5", "l09.12", text=["DER RAT", "IHRES VATERS"], zeiten=["l09.5", "l09.7-0.05"], y=420, gr=120, rot=1),
     E("balken", "l09.12", "l09.16", text=["VERIRRT?"], y=430, gr=170, rot=0),
     E("kette", "l09.16", "l10", text=["BACH SUCHEN", "IHM FOLGEN", "MENSCHEN"], zeiten=["l09.16", "l09.20", "l09.26"], y=400, gr=118),
-    E("striche", "l10", "l10.5", von=1, zeiten=["l10.2", "l10.3", "l10.4", "l10.4+0.16", "l10.4+0.32", "l10.4+0.48"], y=470),
+    E("striche", "l10", "l10.5", von=1, zeiten=["l10.1", "l10.2", "l10.3", "l10.4", "l10.4+0.12", "l10.4+0.24"], y=470),
     E("balken", "l10.5", "l11", text=["1 SCHUH", "1 DÜNNES KLEID", "1 TÜTE BONBONS"], zeiten=["l10.5", "l10.8", "l10.11"], y=410, gr=118, rot=2),
     E("zahl", "l11", "l11.5", ziel=10, von=6, dauer=.5, label="TAGE ALLEIN", y=510, gr=360, lgr=96),
     E("balken", "l11.6", "l11.10", text=["EIN BOOT!"], y=430, gr=170, rot=0),
@@ -303,35 +303,49 @@ def einblendungen():
 
 
 # ---------------------------------------------------------------- Untertitel
+_KLEB = set("der die das den dem des ein eine einen einem einer eines ihr ihre ihren ihrer ihrem dein sein seinen und oder in im am an auf aus mit von vom zu zum zur bei bis für nach vor so wie dass".upper().split())
+
+
+def _teilen(W, danach):
+    """Einen Satzteil in Untertitel-Gruppen teilen: kurz genug zum Lesen, lang genug zu sehen, kein Artikel allein am Zeilenende."""
+    n = len(W)
+    best = [(0.0, None)] + [(1e9, None)] * n
+    for j in range(1, n + 1):
+        for i in range(max(0, j - 6), j):
+            c = sum(len(q[0]) + 1 for q in W[i:j]) - 1
+            d = (W[j][1] if j < n else danach) - W[i][1]
+            k = 1 + 7 * max(0, .50 - d) + .30 * max(0, c - 18) + 1.0 * max(0, j - i - 4) + (60 if c > 26 and j - i > 1 else 0) + (.45 if j < n and W[j - 1][0] in _KLEB else 0)
+            if best[i][0] + k < best[j][0]:
+                best[j] = (best[i][0] + k, i)
+    out, j = [], n
+    while j:
+        i = best[j][1]
+        out.append(list(W[i:j]))
+        j = i
+    return out[::-1]
+
+
 @functools.lru_cache(1)
 def _ut():
-    G = []
+    teile = []                                                   # Satzteile: bis zum nächsten Satzzeichen oder zu einem Wort, das schon groß im Bild steht
     for lid, z in timeline()["zeilen"].items():
         gr = []
         for k, (w, a, e) in enumerate(z["woerter"]):
             if (lid, k) in OHNE_UT:
                 if gr:
-                    G.append(gr)
+                    teile.append((gr, a))
                 gr = []
                 continue
-            t = w.rstrip(".,:").upper().replace("ß", "SS")
-            zeichen = sum(len(q[0]) + 1 for q in gr)
-            if gr and (len(gr) >= 4 or zeichen + len(t) > 19):
-                G.append(gr)
-                gr = []
-            gr.append((t, a, e))
+            gr.append((w.rstrip(".,:").upper().replace("ß", "SS"), a, e))
             if w[-1] in ".,:!?":
-                G.append(gr)
+                teile.append((gr, None))
                 gr = []
         if gr:
-            G.append(gr)
-    # einzelne kurze Reste an die vorige Gruppe hängen
+            teile.append((gr, None))
     out = []
-    for g in G:
-        if out and len(g) == 1 and len(g[0][0]) <= 4 and g[0][1] - out[-1][-1][2] < .12 and sum(len(q[0]) + 1 for q in out[-1]) + len(g[0][0]) <= 23:
-            out[-1] = out[-1] + g
-        else:
-            out.append(list(g))
+    for i, (gr, ende) in enumerate(teile):
+        danach = ende if ende is not None else min(gr[-1][2] + .28, teile[i + 1][0][0][1] if i + 1 < len(teile) else 1e9)
+        out += _teilen(gr, danach)
     R = []
     for i, g in enumerate(out):
         a = g[0][1] - .04

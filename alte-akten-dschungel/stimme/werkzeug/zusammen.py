@@ -4,7 +4,7 @@ hinein. Vorsatz und Nachsatz bleiben ganz vorn und ganz hinten stehen (zeit.py s
 Zwischen zwei Abschnitten bleibt so viel Atempause stehen wie zwischen den anderen Sätzen (PAUSE).
 Schreibt <ziel.wav>.pt samt Auftrag. Danach: NUR=ton kugel.py <ziel.wav>.json  -> eine durchgehende WAV, in einem Zug umgewandelt."""
 import json, math, os, sys
-HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
+HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.environ.get("PROJEKT") or os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
 import torch
 from weiter import RATE, grenze
 PAUSE = .28                                                                             # s zwischen zwei Sätzen, Mittel innerhalb der Abschnitte

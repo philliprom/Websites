@@ -3,7 +3,7 @@ Schreibt den Auftrag für den nächsten Abschnitt: Das Modell bekommt seine eige
 und spricht direkt dahinter weiter. Als Vorspann taugen ruhig gesprochene Zeilen besser als die letzten: Nach hinten wird das Modell schneller,
 und ein schneller Vorspann macht den nächsten Abschnitt hastig (gemessen: 7,3 statt 6,1 Silben/s). Schnittstellen liegen in den Sprechpausen. Dazu <zielordner>/schnitt.json mit den Rahmennummern."""
 import json, math, os, sys
-HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
+HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.environ.get("PROJEKT") or os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
 import numpy as np, soundfile as sf
 import story as ST
 RATE = 7.5

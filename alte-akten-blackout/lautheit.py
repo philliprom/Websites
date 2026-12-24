@@ -72,8 +72,8 @@ def main():
     tmp = tempfile.mkdtemp()
     atexit.register(shutil.rmtree, tmp, True)   # je Lauf ca. 40 MB: sonst läuft /tmp voll
     roh, neu, aus = os.path.join(tmp, "ton.wav"), os.path.join(tmp, "neu.wav"), video.replace(".mp4", "_laut.mp4")
-    if quelle:      # wie assemble.py, nur ohne alimiter (den ersetzt der Begrenzer hier)
-        ff("-i", quelle, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "pcm_f32le", roh)
+    if quelle:
+        ff("-i", quelle, "-ar", "48000", "-c:a", "pcm_f32le", roh)                # kein loudnorm: die Dynamik der Stimme bleibt, wie sie ist
     else:
         ff("-i", video, "-vn", "-c:a", "pcm_f32le", roh)
     x, sr = sf.read(roh, dtype="float32", always_2d=True)

@@ -322,35 +322,49 @@ def einblendungen():
 
 
 # ---------------------------------------------------------------- Untertitel
+_KLEB = set("der die das den dem des ein eine einen einem einer eines ihr ihre ihren ihrer ihrem dein sein seinen und oder in im am an auf aus mit von vom zu zum zur bei bis für nach vor so wie dass".upper().split())
+
+
+def _teilen(W, danach):
+    """Einen Satzteil in Untertitel-Gruppen teilen: kurz genug zum Lesen, lang genug zu sehen, kein Artikel allein am Zeilenende."""
+    n = len(W)
+    best = [(0.0, None)] + [(1e9, None)] * n
+    for j in range(1, n + 1):
+        for i in range(max(0, j - 6), j):
+            c = sum(len(q[0]) + 1 for q in W[i:j]) - 1
+            d = (W[j][1] if j < n else danach) - W[i][1]
+            k = 1 + 7 * max(0, .50 - d) + .30 * max(0, c - 18) + 1.0 * max(0, j - i - 4) + (60 if c > 26 and j - i > 1 else 0) + (.45 if j < n and W[j - 1][0] in _KLEB else 0)
+            if best[i][0] + k < best[j][0]:
+                best[j] = (best[i][0] + k, i)
+    out, j = [], n
+    while j:
+        i = best[j][1]
+        out.append(list(W[i:j]))
+        j = i
+    return out[::-1]
+
+
 @functools.lru_cache(1)
 def _ut():
-    G = []
+    teile = []                                                   # Satzteile: bis zum nächsten Satzzeichen oder zu einem Wort, das schon groß im Bild steht
     for lid, z in timeline()["zeilen"].items():
         gr = []
         for k, (w, a, e) in enumerate(z["woerter"]):
             if (lid, k) in OHNE_UT:
                 if gr:
-                    G.append(gr)
+                    teile.append((gr, a))
                 gr = []
                 continue
-            t = w.rstrip(".,:").upper().replace("ß", "SS")
-            zeichen = sum(len(q[0]) + 1 for q in gr)
-            if gr and (len(gr) >= 4 or zeichen + len(t) > 19):
-                G.append(gr)
-                gr = []
-            gr.append((t, a, e))
+            gr.append((w.rstrip(".,:").upper().replace("ß", "SS"), a, e))
             if w[-1] in ".,:!?":
-                G.append(gr)
+                teile.append((gr, None))
                 gr = []
         if gr:
-            G.append(gr)
-    # einzelne kurze Reste an die vorige Gruppe hängen
+            teile.append((gr, None))
     out = []
-    for g in G:
-        if out and len(g) == 1 and len(g[0][0]) <= 4 and g[0][1] - out[-1][-1][2] < .12 and sum(len(q[0]) + 1 for q in out[-1]) + len(g[0][0]) <= 23:
-            out[-1] = out[-1] + g
-        else:
-            out.append(list(g))
+    for i, (gr, ende) in enumerate(teile):
+        danach = ende if ende is not None else min(gr[-1][2] + .28, teile[i + 1][0][0][1] if i + 1 < len(teile) else 1e9)
+        out += _teilen(gr, danach)
     R = []
     for i, g in enumerate(out):
         a = g[0][1] - .04

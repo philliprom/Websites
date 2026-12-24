@@ -3,7 +3,7 @@ Wortzeiten und Aussprache Laut für Laut, Tempo, Pausen, Tonhöhe, Melodie; Klan
 unter 0,4 = kein hörbarer Unterschied) und Sprecher-Ähnlichkeit. Schreibt <fassung>.json (Wörter mit erstem und letztem Laut)."""
 import json, os, re, sys, time, warnings
 warnings.filterwarnings("ignore")
-HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
+HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.environ.get("PROJEKT") or os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
 import numpy as np, parselmouth, torch
 import stimmfarbe as SF
 from aussprache import Pruefer

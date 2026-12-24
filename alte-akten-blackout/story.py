@@ -21,7 +21,8 @@ Bewusst weggelassen: Namen, der Name der Gruppe, wie das Feuer gelegt wurde, pol
 say = Sprechtext (Zahlen ausgeschrieben).
 """
 
-ERZAEHLER = "ZONOS3-Mini, Stimme „Wolfgang“ (Apache-2.0), dieselbe Einstellung wie Fall 03 und 04, aber der ganze Text in einer Aufnahme."
+ERZAEHLER = "Stimme B aus den Hörproben: KugelAudio-0-Open (MIT-Lizenz), künstliche Stimme „eigen_km_3“, dieselbe wie in Fall 06."
+VORSATZ, NACHSATZ = "Okay, pass auf.", "Kein Witz."              # spricht die Stimme mit, wird abgeschnitten
 
 LINES = [
     ("l01", "Hunderttausend Menschen. Kein Strom. Keine Heizung. Kein Internet."),
@@ -52,6 +53,21 @@ LINES = [
 ]
 SAY = dict(LINES)
 IDS = [i for i, _ in LINES]
+# Für die Stimme: dieselben Wörter, aber Aufzählungen mit Komma statt Punkt. So bleibt sie im Fluss, statt nach jedem Bruchstück abzusetzen.
+SPRICH = dict(SAY,
+              l01="Hunderttausend Menschen, kein Strom, keine Heizung, kein Internet.",
+              l02="Nicht irgendwo: in Berlin. Mitten im Winter, vier Tage lang.",
+              l03="Eine Million Euro Belohnung, und bis heute keine Festnahme.",
+              l08="Fünfundvierzigtausend Haushalte, zweitausendzweihundert Betriebe, alles aus.",
+              l09="Heizungen fallen aus, Ampeln fallen aus, Supermärkte machen dicht.",
+              l11="Stell dir das mal vor: Dein Handy hat noch zwanzig Prozent, und jede Steckdose ist tot.",
+              l12="Pflegeheime werden geräumt, Krankenhäuser laufen auf Notstrom.",
+              l13="Menschen schlafen in Turnhallen, Soldaten bringen Diesel.",
+              l18="Doch dann kommt noch ein Schreiben, gleicher Gruppenname, und darin steht: Damit haben wir nichts zu tun.",
+              l20="Deutschlands oberste Ankläger übernehmen den Fall. Eine Million Euro Belohnung, vier Wochen lang.",
+              l21="Viele Hinweise. Medien berichten sogar von Verdächtigen, doch festgenommen ist bis heute niemand.",
+              l22="Und im Oktober? Da brennt es wieder, wieder an einer Kabelbrücke in Berlin.")
+assert all([w.strip(".,:!?").lower() for w in SAY[i].split()] == [w.strip(".,:!?").lower() for w in SPRICH[i].split()] for i in IDS)
 ABSCHNITTE = {"G": ("l01", "l25")}                                     # alles in einer einzigen Aufnahme
 
 

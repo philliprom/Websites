@@ -9,7 +9,7 @@ import numpy as np, parselmouth, soundfile as sf
 from concurrent.futures import ProcessPoolExecutor
 from scipy.signal import resample_poly
 
-HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.path.dirname(os.path.dirname(HIER))
+HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.environ.get("PROJEKT") or os.path.dirname(os.path.dirname(HIER))
 BAND = np.geomspace(150, 7500, 23)                                              # etwa Terzen
 
 

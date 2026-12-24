@@ -15,7 +15,7 @@ und 3D-Modelle sind eigen.
 | ein Guss | Das Modell bricht nach rund 55 Sekunden ab und wird nach hinten immer hastiger. Deshalb vier Abschnitte: Die beiden mittleren bekommen eigene, ruhig gesprochene Sätze als Klangrahmen und sprechen direkt dahinter weiter (`weiter.py`), der Schluss ist frisch angesetzt wie der Anfang. Alle Rahmen zusammen werden in einem Zug in Ton umgewandelt (`zusammen.py`) |
 | Bearbeitung der Stimme | nur das, was auch die Hörprobe hatte: Hochpass bei 60 Hz, sanfter Pegelausgleich, −15 LUFS. Nicht schneller gemacht, nicht umgestimmt |
 | Einstieg | große Zahl ab dem ersten Bild, dahinter der freie Fall: Der Dschungel dreht sich und kommt endlos näher |
-| neue 3D-Filme | viermotoriges Flugzeug im Gewitter, das Zerbrechen mit Trümmern und Feuer, die Sitzreihe von oben und kopfüber mit wehenden Haaren und Gurten |
+| neue 3D-Filme | viermotoriges Flugzeug im Gewitter, das Zerbrechen mit Trümmern und Feuer, die Sitzreihe im freien Fall von oben und von schräg hinten: Sie kippt nach hinten, bis das Mädchen kopfüber hängt, Haare und Gurte wehen im Wind |
 | neue Grafik | Höhenmesser, Sitzplan (92 Plätze gehen aus), Klapptafel wie am Flughafen, Strichliste, Flugroute auf der Karte |
 | Beat und Soundeffekte | keine, wie gewünscht (`MIT_BEAT=1` legt die Schnitte wieder auf 158 BPM) |
 
@@ -81,7 +81,8 @@ Kartendaten: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei; Ber
 | `stimme/aufnahmen/`, `stimme/wahl.json` | die verwendete Aufnahme mit Wasserzeichen und den Wortzeiten |
 | `stimme/werkzeug/kugel.py` | Vertonung mit KugelAudio. Neu ist `vorspann`: Das Modell bekommt eigene Klangrahmen und spricht direkt dahinter weiter |
 | `stimme/werkzeug/weiter.py`, `zusammen.py` | Auftrag für den nächsten Abschnitt; alle Abschnitte zu einer Aufnahme verbinden |
-| `stimme/werkzeug/teil_pruefen.py`, `lautzeiten.py`, `satzfarbe.py`, `gleich.py` | Fassungen vergleichen, Wortzeiten, Klangfarbe je Satz, Vergleich mit der Hörprobe |
+| `stimme/werkzeug/teil_pruefen.py`, `lautzeiten.py`, `satzfarbe.py` | Fassungen vergleichen, Wortzeiten, Klangfarbe je Satz. Mit `PROJEKT=<ordner>` arbeiten sie auch für ein anderes Video |
+| `../stimmproben/neue-modelle/werkzeug/gleich.py`, `siegel.py` | Vergleich mit der Hörprobe, unhörbares Wasserzeichen |
 | `zeit.py`, `ton.py` | Vor- und Nachsatz abschneiden, `timeline.json` schreiben; sanfte Bearbeitung der Stimme |
 | `plan.py` | Schnittliste, Einblendungen, Untertitel; Anker sind Wörter |
 | `video.py`, `wirkung.py` | Bilder 1080×1920 mit 30 fps: Tiefenfahrt, rote Farbkurve, Regen, Blitze, Wasser, Glühwürmchen, Aufflackern, Korn |

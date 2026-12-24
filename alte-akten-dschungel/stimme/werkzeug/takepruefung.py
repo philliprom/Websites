@@ -1,6 +1,6 @@
 """takepruefung.py <abschnitt> <wav>… : je Zeile die auffälligen Wörter (Laut klar anders als erwartet), ganze Aufnahme auf einmal"""
 import json, os, sys, time
-S = os.environ["WERKZEUG"]; HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
+S = os.environ["WERKZEUG"]; HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.environ.get("PROJEKT") or os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
 import numpy as np, soundfile as sf
 from math import gcd
 from scipy.signal import resample_poly
