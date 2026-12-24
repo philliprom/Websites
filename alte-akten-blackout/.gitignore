@@ -1,0 +1,13 @@
+build/
+out/*.mp4
+out/*.wav
+*.log
+__pycache__/
+stimme/takes/
+bilder/roh/
+bilder/text.pt
+raum/probe/
+raum/tafel/
+raum/bild/*.png
+!raum/bild/*_folge.png
+raum/bild/*.npy
