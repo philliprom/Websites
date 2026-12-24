@@ -274,7 +274,14 @@ def stirnlampe(im):
     return Image.fromarray(neu.clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = dict(biologin=stirnlampe, roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+def knie_im_schatten(im):
+    a = np.asarray(im, np.float32).copy(); m = np.zeros(a.shape[:2], np.float32)
+    cv2.fillPoly(m, [np.int32([(366, 812), (404, 812), (432, 846), (470, 850), (489, 862), (489, 985), (470, 996), (452, 988), (468, 930), (452, 880), (420, 862), (372, 860)])], 1.0)
+    m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]
+    return Image.fromarray((a * (1 - .80 * m)).clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(verband=knie_im_schatten, biologin=stirnlampe, roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):
