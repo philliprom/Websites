@@ -702,11 +702,11 @@ def _klappe(c, halb):
 
 def _tafel(l, o, t, tau, s, P):
     """Anzeigetafel mit Klappbuchstaben: jede Zeile rattert, bis sie stimmt; „rot“ blinkt am Ende."""
-    n = max(len(z) for z in o["text"])
-    k = min(1.75, (RECHTS_OBEN - LINKS) / (n * 58))
+    n, re_ = max(len(z) for z in o["text"]), o.get("rechts", RECHTS_OBEN)
+    k = min(1.75, (re_ - LINKS) / (n * 58))
     x0, y0 = LINKS, o.get("y", 420)
     h = len(o["text"]) * 92 * k
-    l.p[int(y0 - 22):int(y0 + h + 8), x0 - 18:RECHTS_OBEN + 18] *= 1 - .86 * clip01(tau / .08)
+    l.p[int(y0 - 22):int(y0 + h + 8), x0 - 18:re_ + 18] *= 1 - .86 * clip01(tau / .08)
     for r, z in enumerate(o["text"]):
         ab = o["zeiten"][r] if "zeiten" in o else o["t0"] + .07 * r
         for j, c in enumerate(z.ljust(n)):
@@ -721,7 +721,7 @@ def _tafel(l, o, t, tau, s, P):
             u = ease_out((t - o["bei"]) / .14)
             y = y0 + (r * 92 + 39) * k
             for fa, d_ in ((SCHWARZ, 26), (HELLROT, 15)):
-                linie(l, [(x0 - 10, y + 10), (x0 - 10 + (RECHTS_OBEN - x0 + 20) * u, y - 10)], fa, d_)
+                linie(l, [(x0 - 10, y + 10), (x0 - 10 + (re_ - x0 + 20) * u, y - 10)], fa, d_)
 
 
 def _striche(l, o, t, tau, s, P):

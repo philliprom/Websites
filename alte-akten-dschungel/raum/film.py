@@ -76,7 +76,7 @@ def _reihe(R, t, wind=(0, 0, 1), mitte=(-.12, .12, -.62), griff=(), gurt=.60, ka
 def oben(i):
     """Kamera fällt senkrecht über der Reihe mit: Blick auf das Mädchen im Gurt; Haare, Arme und Gurte wehen im Fahrtwind."""
     t = i / FPS; klar(); R = rot(196 + 24 * t + 9 * math.sin(1.1 * t), "Z") @ rot(-13 + 23 * math.sin(1.45 * t + .5), "Y") @ rot(15 * math.sin(1.9 * t + .6), "X")
-    _reihe(R, t, (.62 * math.cos(2.6 + .7 * t), .62 * math.sin(2.6 + .7 * t), .9)); _licht_sitz()
+    _reihe(R, t, (.62 * math.cos(2.6 + .7 * t), .62 * math.sin(2.6 + .7 * t), .9), kamera=(0, 0, 1)); _licht_sitz()
     B.kamera((0, 0, 4.9), (0, 0, 0), 60, 0); bpy.context.scene.camera.rotation_euler = (0, 0, 0); return {}
 
 
