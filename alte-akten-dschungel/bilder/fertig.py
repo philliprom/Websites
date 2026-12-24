@@ -109,7 +109,43 @@ def zwei_arme(im):
     return Image.fromarray((a * (1 - m) + v * m).clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = dict(vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+def _kleid_ruhig(a, ecken, k=21, stark=.92):
+    """Dunkle Flecken und harte Schatten auf dem hellen Kleid ausgleichen: Es bleibt schmutzig und faltig, aber ohne Muster."""
+    m0 = _maske(a.shape, ecken, .8)
+    hell = cv2.morphologyEx(a, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    mittel = lambda b, s: cv2.GaussianBlur(b * m0, (0, 0), s) / np.maximum(cv2.GaussianBlur(m0, (0, 0), s)[..., None], 1e-3)     # nur über den Stoff gemittelt
+    neu = mittel(hell, 42) * .90 + (hell - mittel(hell, 11)) * .55 + (a - cv2.GaussianBlur(a, (0, 0), 3)) * .5
+    m = _maske(a.shape, ecken, 3) * stark
+    return a * (1 - m) + neu * m
+
+
+def _langes_haar(a, ecken, scheitel, alt_bis, neu_bis, seed=4, breit=1.0):
+    """Dunkles, kürzeres Haar wird lang und blond; Strähnen fallen vom Scheitel nach außen."""
+    m = _maske(a.shape, ecken, 1.8)
+    g = cv2.GaussianBlur(a.mean(2), (0, 0), .8)[..., None]
+    y, x = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32)
+    sx, sy = scheitel
+    unten = np.clip((y - alt_bis) / 12, 0, 1)[..., None]                                  # unterhalb der alten Spitzen liegt Stoff: dort nur neue Strähnen
+    hell = (48 + 128 * (np.clip(g, 0, 90) / 90) ** .5) * (1 - unten) + 118 * unten
+    faecher = (x - sx) / np.clip(1 + (y - sy) * .008, 1, 2) / breit + 1.5 * np.sin(y * .040 + x * .030)
+    r = np.random.default_rng(seed)
+    n = sum(s * np.interp(faecher * f, np.arange(-300, 301), r.normal(0, 1, 601)) for f, s in ((.35, .6), (1.1, .5), (2.6, .35)))[..., None]
+    hell = hell * np.clip(1.0 + .22 * n - .22 * np.clip((y[..., None] - sy) / max(neu_bis - sy, 1), 0, 1), .35, 1.7)
+    return a * (1 - m) + hell * np.array([1.0, .85, .62], np.float32) * m
+
+
+def waten(im):
+    """Langes blondes Haar wie in den anderen Bildern, ruhigeres Kleid, das Wasser steht bis über die Knöchel."""
+    a = np.asarray(im, np.float32).copy()
+    a = _kleid_ruhig(a, [(332, 664), (384, 664), (390, 700), (396, 760), (406, 830), (409, 890), (306, 890), (309, 830), (322, 760), (326, 700)])
+    m = _maske(a.shape, [(336, 985), (350, 981), (376, 981), (390, 986), (394, 1000), (384, 1016), (342, 1016), (332, 1000)], 2.4)
+    a = a * (1 - m) + np.roll(a, -46, axis=1) * m
+    a = _langes_haar(a, [(352, 561), (366, 560), (378, 568), (388, 588), (391, 612), (394, 640), (392, 668), (386, 690), (378, 702), (370, 696), (360, 706), (350, 697), (342, 703), (332, 690), (325, 668), (323, 640),
+                         (330, 610), (334, 586), (342, 569)], (360, 562), 652, 704)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):

@@ -727,7 +727,8 @@ def _tafel(l, o, t, tau, s, P):
 def _striche(l, o, t, tau, s, P):
     """Strichliste der Tage: jeder Strich wird in den Stamm geritzt, jeder fünfte quer."""
     y0 = o.get("y", 470)
-    l.p[int(y0 - 130):int(y0 + 330)] *= 1 - .58 * clip01(tau / .12) * np.minimum(1, np.minimum(np.arange(460), np.arange(460)[::-1]) / 70.0)[:, None, None].astype(np.float32)
+    v = np.minimum(1, np.minimum(np.arange(460), np.arange(460)[::-1]) / 120.0)[:, None] * np.clip((800 - np.arange(l.p.shape[1])) / 360.0, 0, 1)[None]     # nur hinter den Strichen dunkler, Farbe bleibt rot
+    l.p[int(y0 - 130):int(y0 + 330)] *= (1 - clip01(tau / .12) * v[..., None] * np.array([.36, .66, .66])).astype(np.float32)
     n = int(o["von"] + sum(t >= z for z in o["zeiten"]))
     pop(l, kasten(f"TAG {max(1, n)}", 112, ROT), LINKS, y0 - 62, tau, "lm")
     r = np.random.default_rng(3)
