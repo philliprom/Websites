@@ -3,13 +3,14 @@
   vx/bin/python ton.py     -> build/mix_ohne_beat.wav (nur Stimme); liegt build/beat.wav vor, zusätzlich build/mix.wav (mit Beat)
 Keine Geräusche.
 """
+import json
 import os
 import sys
 
 import numpy as np
 import soundfile as sf
 from scipy.ndimage import uniform_filter1d
-from scipy.signal import butter, sosfilt
+from scipy.signal import butter, firwin2, oaconvolve, sosfilt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -77,6 +78,27 @@ def silben_druck(st, angriff=0.005, rueckgang=0.08, unten=-45.0, spanne=20.0, vo
     return np.interp(np.arange(len(st)), np.arange(k) * hop, s)
 
 
+def farbe_gleich(st, tl):
+    """Klangfarbe einzelner Zeilen an den Rest des Textes angleichen: sanfter Klangregler (linearphasig, höchstens ±5 dB),
+    umgeschaltet in den Pausen. Die Kurven stehen in stimme/farbe.json, gemessen von stimme/werkzeug/stimmfarbe.py --angleichen."""
+    p = os.path.join(HERE, "stimme", "farbe.json")
+    if not os.path.exists(p) or os.environ.get("OHNE_FARBE"):
+        return st
+    F, Z, aus = json.load(open(p)), list(tl["zeilen"].items()), st.copy()
+    f = np.geomspace(20, SR / 2, 200)
+    for i, kurve in F["zeilen"].items():
+        g = np.interp(np.log(f), np.log(F["mitte"]), np.clip(kurve, -5, 5))
+        h = firwin2(2047, np.r_[0, f[:-1], SR / 2] / (SR / 2), db(np.r_[g[0], g]))
+        k = [q for q, _ in Z].index(i)
+        a = 0.0 if k == 0 else (Z[k - 1][1]["ende"] + Z[k][1]["start"]) / 2
+        b = len(st) / SR if k == len(Z) - 1 else (Z[k][1]["ende"] + Z[k + 1][1]["start"]) / 2
+        m = np.zeros(len(st))
+        m[int(a * SR):int(b * SR)] = 1
+        aus += mittel(m, .05) * (oaconvolve(st, h, "same") - st)
+    print("Klangfarbe angeglichen:", " ".join(f"{i} ({min(k):+.1f} bis {max(k):+.1f} dB)" for i, k in F["zeilen"].items()))
+    return aus
+
+
 def zeilen_gleich(st, tl, grenze=6.0):
     """Jede Zeile auf dieselbe Lautheit im Handyband (ab 300 Hz, nur die lauten Silben): Aufnahmen aus verschiedenen
     Durchgängen liegen sonst bis 5 dB auseinander, und bei den leisen wirkt der Beat zu laut. Umgeschaltet wird in den Pausen."""
@@ -121,6 +143,7 @@ def main():
     st = np.zeros(n)
     st[:len(stimme)] = stimme
     st = filt(st, "highpass", 70)
+    st = farbe_gleich(st, tl)
     # etwas Präsenz (1,2–4,5 kHz), laute Zischlaute bis −7 dB: Stimme setzt sich gegen den Beat durch, ohne zu zischen
     st = st + (db(PRAESENZ) - 1) * filt(st, "bandpass", [1200, 4500])
     st = entzischen(st)

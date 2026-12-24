@@ -26,7 +26,7 @@ for _n, _l in (("stadt", 25), ("strasse", 28), ("kreuzung", 27), ("bruecke", 25)
 BILDER["karte"] = dict(datei="raum/bild/karte.jpg", skala=1.5, marke="KARTE · VEREINFACHT", linse=31)
 for _n in _ZWEI:
     BILDER[_n].update(aus=f"raum/bild/{_n}_aus.jpg", folge=f"raum/bild/{_n}_folge.png")
-KI = ("decken fenster rollstuhl schwester soldaten feuerwehr verkohlt laptop ermittler wand gericht handschellen schatten monteur leitstelle treppenhaus streichholz "
+KI = ("decken rollstuhl schwester soldaten verkohlt laptop ermittler wand gericht handschellen schatten monteur leitstelle streichholz "
       "reporter halle supermarkt schlange umspann kerze").split()
 for _n in KI:
     BILDER[_n] = dict(datei=f"bilder/fertig/{_n}.jpg", tiefe=f"bilder/fertig/{_n}_t.png")
@@ -142,7 +142,7 @@ SCHNITTE = [
     S("l13", "turnhalle", f((1.0, 1.12), .5, .5, px=(-.3, .3), pz=(0, 2.0)), fx=dict(staub=.6, dunst=.08)),
     S("l13.2", "halle", f((1.20, 1.05), .5, .5, px=(32, -32)), fx=dict(staub=.5)),
     S("l13.4", "soldaten", f((1.03, 1.17), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(schnee=.7)),
-    S("l13.6-0.03", "feuerwehr", f((1.24, 1.08), .5, .5, px=(30, -30)), fx=dict(schnee=.7, rundum=.7)),
+    S("l13.6-0.03", "soldaten", f((1.95, 1.72), (.68, .60), (.50, .53), px=(28, -28)), fx=dict(schnee=.7)),
     # Nach über hundert Stunden
     S("l14", "strasse", f((1.22, 1.08), (.52, .5), .5, px=(.14, -.14), pz=(1.2, 0)), strom="aus", fx=dict(schnee=.7)),
     S("l14.3", "block", f((1.12, 1.02), .5, .5, px=(-.6, .6)), strom="aus", fx=dict(schnee=.7)),

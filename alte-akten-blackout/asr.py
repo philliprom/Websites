@@ -92,3 +92,5 @@ ZAHL.update({"150": "hundertfünfzig", "150000000": "hundertfünfzig millionen",
              "650": "sechshundertfünfzig", "300": "dreihundert", "45": "viereinhalb", "cm": "zentimeter", "gelsenkirchens": "gelsenkirchen"})
 # Fall 04: Whisper schreibt Zahlen als Ziffern
 ZAHL.update({"2003": "zweitausenddrei", "14": "vierzehn", "47": "siebenundvierzig", "2400": "zweitausendvierhundert", "2.400": "zweitausendvierhundert", "20": "zwanzig", "11": "elften"})
+# Fall 05: dasselbe für die Zahlen dieses Textes („eine“ und „1“, „dritter“ und „3.“ gelten als gleich)
+ZAHL.update({"100000": "hunderttausend", "45000": "fünfundvierzigtausend", "2200": "zweitausendzweihundert", "dritter": "drei", "dritten": "drei", "eine": "eins", "1000000": "eins million"})
