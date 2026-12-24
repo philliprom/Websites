@@ -104,4 +104,34 @@ mit `BPY=<Blender-Python> bash raum/alles.sh`, dann `raum/packen.py`.
 
 ## Prüfung
 
-Folgt mit dem fertigen Video.
+Gemessen am fertigen Video vom 24.12.2026, nicht an der Rohspur. Wiederholen mit
+`bash stimme/werkzeug/video_pruefen.sh <S> ../alte-akten-luanda <dessen mp4>` und `python technik.py`.
+
+**Bleibt die Stimme gleich?** Beide fertigen Videos mit derselben Messung (`satzfarbe.py`):
+
+| Messung | Fall 04 | Fall 05 |
+|---|---|---|
+| Sätze, die anders klingen als der Rest (ab 0,4 dB) | 3 (Sekunde 15, 27 und 74) | 1, genau an der Grenze (Sekunde 67) |
+| stärkste Abweichung eines Satzes | 1,45 dB in Sekunde 27 | 0,40 dB |
+| Schwankung der Tonhöhe von Zeile zu Zeile | 0,59 Halbtöne | 0,60 Halbtöne |
+| Tonhöhe, Median | 128 Hz | 118 Hz (1,4 Halbtöne tiefer) |
+| Sprechtempo | 5,08 Silben/s | 5,10 Silben/s |
+
+In Fall 04 begann bei Sekunde 27 eine neue Aufnahme. Fall 05 ist durchgehend eine Aufnahme. Ihre ersten beiden Sätze klangen
+trotzdem etwas dunkler als der Rest (1,1 und 1,6 dB) und sind mit einem Filter angeglichen (`stimme/farbe.json`).
+
+**Aussprache und Technik**
+
+| Prüfung | Ergebnis |
+|---|---|
+| Whisper hört jede Zeile im Video | 24 von 25 exakt; bei l03 schreibt es „Millionen“ statt „Million“. Der Erkenner ohne Sprachmodell findet „Million“ dort klar passender, derselbe Satz in l20 wird exakt erkannt |
+| Buchstaben-Erkenner ohne Sprachmodell | 3 Abweichungen: „der“ → „er“ (nach „ist“), „hältst“ → „hälst“, „Diesel“ → „diese“ |
+| Laut-Erkenner ohne Sprachmodell | 15 kleine Abweichungen (Fall 04: 17) |
+| Format | 1080×1920, 30 fps, 90,4 s, 93 MB |
+| Lautheit | −14,0 LUFS, höchste Spitze −1,9 dBTP |
+| Aufflackern | an allen 99 Schnitten |
+| Stand- oder Schwarzbilder | keine |
+
+Das L am Ende von „Diesel“ ist weich gesprochen. Whisper versteht das Wort in jedem Ausschnitt, und es steht im Bild.
+
+Nicht belegt: die Wortbetonung und wie natürlich die Stimme wirkt. Das entscheidet das Ohr.
