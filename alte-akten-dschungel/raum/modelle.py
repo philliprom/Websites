@@ -244,26 +244,41 @@ def _einheit(v):
     return np.asarray(v, float) / max(1e-9, np.linalg.norm(v))
 
 
-def maedchen(e, wind, t, platz=-1, haare=420, griff=()):
+def _hand(wurzel, a, c, daumen, krumm=.16, spreiz=.17, g=1.12, t=0.0):
+    """Teile einer Hand für _kugeln: a = Richtung der Finger, c = Seite der Handfläche, daumen = ±1, krumm = Beugung je Gelenk."""
+    a = _einheit(a); c = _einheit(np.asarray(c, float) - a * np.dot(a, c)); b = np.cross(c, a) * daumen; T = [([wurzel - a * .022 * g, wurzel + a * .016 * g], [.0205 * g, .0190 * g])]
+    for f, (vor, lang) in enumerate(((.079, .90), (.084, 1.0), (.080, .93), (.071, .74))):      # Zeigefinger bis kleiner Finger
+        q = f - 1.5; kn = wurzel + (a * vor - b * q * .0190) * g; T.append(([wurzel + (a * .014 - b * q * .0095) * g, kn], [.0112 * g, .0098 * g]))
+        w = -q * spreiz + .05 * math.sin(9 * t + 1.7 * f); d0 = math.cos(w) * a + math.sin(w) * b; k = krumm * (.6 + .25 * abs(q)) + .06 * math.sin(7 * t + 2.1 * f); P = [kn]
+        for l_ in (.043, .027, .021):
+            P.append(P[-1] + (math.cos(k) * d0 + math.sin(k) * c) * l_ * lang * g); k += krumm
+        T.append((P, [.0076 * g, .0072 * g, .0066 * g, .0054 * g]))
+    d = _einheit(a * .60 + b * .80 + c * .22); P = [wurzel + (a * .016 + b * .017) * g]
+    for l_, zu in ((.040, .0), (.031, .22), (.024, .16)):
+        d = _einheit(d + a * zu); P.append(P[-1] + d * l_ * g)
+    T.append((P, [.0125 * g, .0094 * g, .0080 * g, .0062 * g])); return T
+
+
+def maedchen(e, wind, t, platz=-1, haare=420, griff=(), blick=None):
     """Angeschnallt auf dem Fensterplatz, Gesicht nur angedeutet (glatt): Arme, Unterschenkel, Kleid und Haare folgen dem Fahrtwind.
-    griff: Seiten (-1, 1), auf denen sich die Hand an der Armlehne festhält."""
+    griff: Seiten (-1, 1), auf denen sich die Hand an der Armlehne festhält. blick: Richtung zur Kamera, ihr zeigt sich die freie Hand."""
     w, y0 = _einheit(wind), platz * SB; ha, kl, hr, sh = B.mat("haut", .50, .55), stoff("kleid", .80), B.mat("haar", .66, .38, 0, spiegel=.7), B.mat("schuhe", .86, .5)
     P = lambda x, y, z: np.array([x, y0 + y, z]); huefte, brust, hals, kopf = P(.05, 0, .56), P(.0, 0, .84), P(.015, 0, 1.05), P(.05, 0, 1.205)
     wank = .05 * math.sin(6.1 * t)
     _kugeln("kopfform", [([kopf + (-.012, 0, .015)], [.102]), ([kopf + (.028, 0, -.055)], [.070]), ([hals - (0, 0, .05), hals + (.01, 0, .06)], [.046, .044])], ha, e)
-    teile, schuhe = [], []
+    teile, schuhe, haende = [], [], []
     for s in (-1, 1):                                                     # Arme: Schulter, Ellbogen, Hand; der Wind zieht sie nach oben
         sch = P(-.01, s * .165, .975); ko = max(0.0, -w[2]) ** 2; ri = _einheit(w * (.95 - .62 * ko) + np.array([.28 + .42 * ko, s * (.42 + .50 * ko), .10 * (1 - ko)])); el = sch + ri * .27; ri2 = _einheit(w * (1.1 - .15 * ko) + np.array([.30 + .22 * ko + .1 * math.sin(5 * t + s), s * (-.05 + .40 * ko) + .16 * math.sin(4.3 * t + 2 * s), .0])); hand = el + ri2 * .24
         if s in griff:
             el = P(-.02, s * .262, .735); hand = P(.225, s * .247, .712); ri2 = _einheit([.94, 0, -.34])
-        teile += [([sch, el], [.043, .036]), ([el, hand], [.035, .026]), ([hand, hand + ri2 * .07], [.034, .026])]
-        for f in range(4):
-            fi = hand + ri2 * .075; teile.append(([fi, fi + _einheit(ri2 + np.array([0, (f - 1.5) * .20, .1 * (f - 1.5)])) * .055], [.0095, .0075]))
+        teile += [([sch, el], [.043, .036]), ([el, hand], [.035, .024])]
+        haende += _hand(hand, ri2, (0, 0, -1), s, 1.05, .05, t=t) if s in griff else _hand(hand, ri2, (0, s, 0) if blick is None else -np.asarray(blick, float), -s, t=t)
         knie = P(.50, s * .095, .55); un = _einheit(w * .75 + np.array([.62, s * .10, -.55 + .1 * math.sin(4 * t + s)])); fuss = knie + un * .40; zeh = fuss + _einheit(un * .35 + np.array([.8, 0, .25])) * .17
         teile += [([P(.40, s * .09, .55), knie], [.070, .058]), ([knie, knie + un * .16, fuss], [.056, .054, .034]), ([fuss, zeh], [.036, .026])]
         B_ = _einheit(zeh - fuss)                                          # im Fall trägt sie noch beide Schuhe
         schuhe.append(([fuss - B_ * .035 + un * .012, fuss + B_ * .05 + un * .016, zeh + B_ * .012 + un * .008], [.047, .046, .034]))
     _kugeln("glieder", teile, ha, e, .016)
+    _kugeln("handform", haende, ha, e, .0045)
     _kugeln("schuhform", schuhe, sh, e, .014)
     _kugeln("kleidform", [([huefte + (.0, 0, .02), brust, P(-.005, 0, .985)], [.135, .118, .100]), ([P(-.01, -.12, .985), P(-.01, .12, .985)], [.062, .062]), ([P(.06, -.085, .555), P(.38, -.095, .56)], [.100, .092]), ([P(.06, .085, .555), P(.38, .095, .56)], [.100, .092])], kl, e)
     a = np.linspace(0, 2 * np.pi, 44, endpoint=False); q = []                # Rocksaum flattert
