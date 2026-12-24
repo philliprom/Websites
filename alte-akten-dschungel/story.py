@@ -24,7 +24,7 @@ Kommentar), sowie unbelegte Einzelheiten (Geschenke in der Kabine, Piranhas, Kai
 say = Sprechtext (Zahlen ausgeschrieben).
 """
 
-ERZAEHLER = "KugelAudio-0-Open (MIT-Lizenz), eigene künstliche Stimme B aus den Hörproben; drei Abschnitte, jeder spricht direkt am vorigen weiter."
+ERZAEHLER = "KugelAudio-0-Open (MIT-Lizenz), eigene künstliche Stimme B aus den Hörproben; vier Abschnitte, in den Klangrahmen verbunden und in einem Zug umgewandelt."
 
 LINES = [
     ("l01", "Dreitausend Meter fällt dieses Mädchen vom Himmel, ohne Fallschirm, und sie überlebt."),

@@ -1,7 +1,7 @@
 """teil_pruefen.py <auftrag.json> [schon gewählte Aufnahmen: a.wav:von:bis …] : vergleicht alle Fassungen eines Abschnitts.
 Wortzeiten und Aussprache Laut für Laut, Tempo, Pausen, Tonhöhe, Melodie; Klangfarbe gegen die schon gewählten Teile (dB, Zufall abgezogen,
 unter 0,4 = kein hörbarer Unterschied) und Sprecher-Ähnlichkeit. Schreibt <fassung>.json (Wörter mit erstem und letztem Laut)."""
-import json, os, re, sys, warnings
+import json, os, re, sys, time, warnings
 warnings.filterwarnings("ignore")
 HIER = os.path.dirname(os.path.abspath(__file__)); PROJEKT = os.path.dirname(os.path.dirname(HIER)); sys.path[:0] = [HIER, PROJEKT]
 import numpy as np, parselmouth, torch
@@ -17,6 +17,7 @@ for a in sys.argv[2:]:
 r16 = np.concatenate(R16) if R16 else None; e0 = emb(np.concatenate(R44)) if R44 else None
 for f in A["stapel"]:
     n = os.path.basename(f["ziel"])[:-4]
+    while os.environ.get("WARTE") and not os.path.exists(f["ziel"] + ".fertig"): time.sleep(1)              # Vertonung läuft noch
     if nur and n not in nur or not os.path.exists(f["ziel"]): continue
     y = SF.lade(f["ziel"], 16000); y4 = SF.lade(f["ziel"], 44100); F = []; W = [[w, None, None] for w in f["text"].split()]
     for w, laute, q in P.zeile(y.astype(np.float32), f["text"]):

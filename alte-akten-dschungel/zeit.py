@@ -1,8 +1,8 @@
 """Zeitleiste: der ganze Text als eine durchgehende Aufnahme von Stimme B -> build/stimme.wav und timeline.json.
 
   vx/bin/python zeit.py
-Das Modell hält nur rund 55 s am Stück durch. Deshalb sprach es in drei Abschnitten, jeder setzt an den eigenen letzten Sätzen an
-(stimme/werkzeug/weiter.py), und alle Klangrahmen zusammen werden in einem Zug in Ton umgewandelt (zusammen.py).
+Das Modell hält nur rund 55 s am Stück durch und wird dabei immer schneller. Deshalb sprach es in vier Abschnitten; die mittleren setzen
+an eigenen ruhigen Sätzen an (stimme/werkzeug/weiter.py), und alle Klangrahmen werden in einem Zug in Ton umgewandelt (zusammen.py).
 Hier wird nichts gedehnt und nichts umgestimmt. Weg kommen nur Vorsatz und Nachsatz (Schnitt an der leisesten Stelle) und das Zuviel
 in langen stillen Pausen; Atem und Ausklang bleiben stehen, wie in der Hörprobe, die gefallen hat.
 """
@@ -23,6 +23,7 @@ SR = 48000
 START = 0.15                                            # erste Silbe
 PAUSE = float(os.environ.get("PAUSE", ".45"))           # höchste Stille am Stück (wie in der Hörprobe)
 PAUSE_ZEILE = {"l01": 0.24, "l02": 0.30}                # im Einstieg enger: Stille in dieser Zeile und direkt davor
+LUFT = {("l15", 6): .16}                                # Pause nach diesem Wort länger: die Frage darf kurz stehen
 NACHLAUF = 1.30                                         # nach dem letzten Wort (der Folgen-Knopf bleibt kurz stehen)
 
 
@@ -47,17 +48,39 @@ def leiseste(e, a, b, spaet):
     return (i + (k[-1] if spaet else k[0])) / 100
 
 
+def luft_geben(x, W, erstes):
+    """Verlängert einzelne Pausen mit der leisesten Stelle aus einer Satzpause derselben Aufnahme (kein digitales Nichts)."""
+    f = int(.010 * SR)
+    r = np.linspace(0, 1, f)
+    for (zeile, nr), dauer in LUFT.items():
+        k = erstes[zeile] + nr
+        n = int(dauer * SR)
+        e, _ = huelle(x)
+        g = uniform_filter1d(e, 3)
+        a, b = int(W[k][2] * 100) - 1, int(W[k + 1][1] * 100) + 3
+        m = int((a + np.argmin(g[a:b])) * SR / 100)
+        i, j = int((W[erstes[zeile] - 1][2] + .06) * SR), int((W[erstes[zeile]][1] - .02) * SR) - n - 2 * f
+        s = min(range(i, j, 240), key=lambda q: float((x[q:q + n + 2 * f] ** 2).sum()))
+        ruhe = x[s:s + n + 2 * f].copy()
+        ruhe[:f] = ruhe[:f] * np.sqrt(r) + x[m - f:m] * np.sqrt(1 - r)
+        ruhe[-f:] = ruhe[-f:] * np.sqrt(1 - r) + x[m:m + f] * np.sqrt(r)
+        x = np.r_[x[:m - f], ruhe, x[m + f:]]
+        W = [[w, u + dauer * (q > k), v + dauer * (q > k)] for q, (w, u, v) in enumerate(W)]
+    return x, W
+
+
 def main():
     wahl = json.load(open(os.path.join(HERE, "stimme", "wahl.json")))
     p = os.path.join(HERE, "stimme", wahl["aufnahme"])
     x, J = laden(p), json.load(open(os.path.splitext(p)[0] + ".json"))
     W, vor, nach = J["woerter"], J["vorsatz"], J["nachsatz"]
+    lid = [i for i in ST.IDS for _ in ST.SAY[i].split()]
+    x, W = luft_geben(x, W, {i: vor + lid.index(i) for i in ST.IDS})
     e, still = huelle(x)
     a = leiseste(e, W[vor - 1][2] + .05, W[vor][1] - .01, True)
     b = leiseste(e, W[-nach - 1][2] + .08, W[-nach][1] - .01, False)
     a = max(a, W[vor][1] - .12)
     T = W[vor:len(W) - nach]
-    lid = [i for i in ST.IDS for _ in ST.SAY[i].split()]
     assert len(lid) == len(T), (len(lid), len(T))
     # stille Stellen im Text, jede mit ihrer Grenze
     weg, i, n = [], int(a * 100), int(b * 100)

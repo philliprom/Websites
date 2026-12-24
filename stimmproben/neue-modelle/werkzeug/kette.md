@@ -26,6 +26,15 @@ Alles läuft ohne Grafikkarte auf 4 Kernen und 16 GB Speicher.
 
 4. `stimme_merken.py <name> aufnahme.wav.pt <von> <bis>` macht aus einer solchen Aufnahme eine Stimmdatei, damit dieselbe künstliche Stimme den
    nächsten Text spricht. Nur aus eigenen Aufnahmen des Modells, nie aus Aufnahmen echter Menschen.
+5. **Texte über rund 50 Sekunden:** Am Stück bricht das Modell nach etwa 55 Sekunden ab. Für ganze Videos deshalb in Abschnitten von höchstens
+   20 bis 30 Sekunden sprechen lassen. Ein Abschnitt kann Sätze des vorigen als `vorspann` bekommen (die eigenen Klangrahmen des Modells,
+   keine Tondatei) und spricht dann direkt dahinter weiter, mit derselben Stimme und demselben Schwung. **Der Schwung überträgt sich auch im
+   Schlechten:** Nach hinten wird jeder Abschnitt schneller. Mit den letzten beiden Sätzen als Vorspann kam der nächste auf 7,3 statt
+   6,1 Silben pro Sekunde. Also ruhige Sätze aus der Mitte nehmen oder frisch mit „Okay, pass auf.“ ansetzen, das klang genauso gleichmäßig.
+   Am Ende werden alle Rahmen zusammen in einem Zug in Ton umgewandelt, es gibt also keine Klebestelle im Ton. Skripte und Ablauf:
+   `../../../alte-akten-dschungel/stimme/werkzeug/` (`kugel.py` mit `vorspann`, `teil_pruefen.py`, `weiter.py`, `zusammen.py`).
+6. **Klang je Zeile in der ganzen Aufnahme prüfen** (`satzfarbe.py`), nicht nur im Abschnitt: Zwei Fassungen, die für sich genommen passten,
+   wichen in der fertigen Aufnahme um 0,5 bis 0,7 dB vom Rest ab.
 
 ## Higgs TTS 2 (Boson AI)
 

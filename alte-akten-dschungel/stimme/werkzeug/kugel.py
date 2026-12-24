@@ -4,7 +4,8 @@ Stimmen: die mitgelieferten des Modells (voices/*.pt), null = das Modell wählt 
 Kein Klonen echter Aufnahmen: das ist in der offenen Fassung nicht vorgesehen. Aufruf: kugel.py auftrag.json…
 auftrag: {"samen","schritte","cfg","max","vorspann":{"datei","von","bis"},"stapel":[{"stimme","text","ziel"}…]}; schreibt <ziel>.pt (Klanglatenten) und danach die WAV.
 vorspann (neu): schon gesprochene Rahmen derselben künstlichen Stimme aus <datei>.pt. Der Text beginnt mit denselben Worten, das Modell spricht direkt dahinter weiter.
-So bleiben Klang und Tonfall über lange Texte gleich; am Stück bricht es nach rund 55 s ab. Die WAV enthält den Vorspann, die .pt nur das Neue."""
+So bleiben Klang und Tonfall über lange Texte gleich; am Stück bricht es nach rund 55 s ab. Die WAV enthält den Vorspann, die .pt nur das Neue.
+NUR=ton wandelt nur vorhandene .pt in Ton um; KUGEL=<ordner in models/> nimmt dafür einen Auszug mit dem Tonteil allein (0,7 statt 18,7 GB)."""
 import json, os, sys, time
 from pathlib import Path
 import numpy as np, soundfile as sf, torch
@@ -18,7 +19,7 @@ from transformers.models.vibevoice.modeling_vibevoice import VibeVoiceDiffusionH
 from transformers.models.vibevoice_acoustic_tokenizer.configuration_vibevoice_acoustic_tokenizer import VibeVoiceAcousticTokenizerConfig
 from transformers.models.vibevoice_acoustic_tokenizer.modeling_vibevoice_acoustic_tokenizer import VibeVoiceAcousticTokenizerDecoderModel
 
-S = Path(os.environ["WERKZEUG"]); M = S / "models/kugel"; V = S / "models/kugel_stimmen"; B16 = torch.bfloat16; torch.set_num_threads(int(os.environ.get("FAEDEN", "4")))
+S = Path(os.environ["WERKZEUG"]); M = S / "models" / os.environ.get("KUGEL", "kugel"); V = S / "models/kugel_stimmen"; B16 = torch.bfloat16; torch.set_num_threads(int(os.environ.get("FAEDEN", "4")))
 START, ENDE, TON, EOS = 151652, 151653, 151654, 151643
 KARTE = json.load(open(M / "model.safetensors.index.json"))["weight_map"]; OFFEN = {}
 def datei(k):

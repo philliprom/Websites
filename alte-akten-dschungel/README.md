@@ -12,7 +12,7 @@ und 3D-Modelle sind eigen.
 | Punkt | Fall 06 |
 |---|---|
 | Stimme | **Stimme B** aus den Hörproben (`stimmproben/neue-modelle/`): KugelAudio-0-Open (MIT-Lizenz), eine künstliche Stimme ohne echtes Vorbild |
-| ein Guss | Das Modell bricht nach rund 55 Sekunden ab. Deshalb drei Abschnitte: Jeder bekommt die letzten Sätze des vorigen als eigene Klangrahmen und spricht direkt dahinter weiter (`weiter.py`). Alle Rahmen zusammen werden in einem Zug in Ton umgewandelt (`zusammen.py`) |
+| ein Guss | Das Modell bricht nach rund 55 Sekunden ab und wird nach hinten immer hastiger. Deshalb vier Abschnitte: Die beiden mittleren bekommen eigene, ruhig gesprochene Sätze als Klangrahmen und sprechen direkt dahinter weiter (`weiter.py`), der Schluss ist frisch angesetzt wie der Anfang. Alle Rahmen zusammen werden in einem Zug in Ton umgewandelt (`zusammen.py`) |
 | Bearbeitung der Stimme | nur das, was auch die Hörprobe hatte: Hochpass bei 60 Hz, sanfter Pegelausgleich, −15 LUFS. Nicht schneller gemacht, nicht umgestimmt |
 | Einstieg | große Zahl ab dem ersten Bild, dahinter der freie Fall: Der Dschungel dreht sich und kommt endlos näher |
 | neue 3D-Filme | viermotoriges Flugzeug im Gewitter, das Zerbrechen mit Trümmern und Feuer, die Sitzreihe von oben und kopfüber mit wehenden Haaren und Gurten |
@@ -72,3 +72,25 @@ Quellen:
 zum Kommentar: [Wikipedia, Dokumentarfilm](https://en.wikipedia.org/wiki/Wings_of_Hope_(film)),
 [Deutsche Kinemathek](https://www.deutsche-kinemathek.de/en/node/2358).
 Kartendaten: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei; Berge frei gerechnet.
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `story.py` | Sprechtext (15 Zeilen, vier Abschnitte), Vor- und Nachsatz, die wieder weggeschnitten werden |
+| `stimme/aufnahmen/`, `stimme/wahl.json` | die verwendete Aufnahme mit Wasserzeichen und den Wortzeiten |
+| `stimme/werkzeug/kugel.py` | Vertonung mit KugelAudio. Neu ist `vorspann`: Das Modell bekommt eigene Klangrahmen und spricht direkt dahinter weiter |
+| `stimme/werkzeug/weiter.py`, `zusammen.py` | Auftrag für den nächsten Abschnitt; alle Abschnitte zu einer Aufnahme verbinden |
+| `stimme/werkzeug/teil_pruefen.py`, `lautzeiten.py`, `satzfarbe.py`, `gleich.py` | Fassungen vergleichen, Wortzeiten, Klangfarbe je Satz, Vergleich mit der Hörprobe |
+| `zeit.py`, `ton.py` | Vor- und Nachsatz abschneiden, `timeline.json` schreiben; sanfte Bearbeitung der Stimme |
+| `plan.py` | Schnittliste, Einblendungen, Untertitel; Anker sind Wörter |
+| `video.py`, `wirkung.py` | Bilder 1080×1920 mit 30 fps: Tiefenfahrt, rote Farbkurve, Regen, Blitze, Wasser, Glühwürmchen, Aufflackern, Korn |
+| `sturz.py` | der freie Fall: 3D-Film vor Wolken und dem Blätterdach, das endlos näher kommt |
+| `grafik.py` | Schrift und Grafik: Höhenmesser, Sitzplan, Klapptafel, Flugroute, Stempel, Balken |
+| `raum/modelle.py`, `film.py`, `karte.py`, `packen.py` | Flugzeug, Sitzreihe, Zerbrechen und Karte von Peru in Blender |
+| `bilder/prompts.py`, `ki_text.py`, `ki_bild.py`, `fertig.py` | Bildbeschreibungen, Erzeugung (FLUX.2-klein-4B, Apache-2.0), Zuschnitt und Tiefenkarten (Depth-Anything-V2-Small, Apache-2.0) |
+| `pruefen.py`, `technik.py`, `lautheit.py` | jede Zeile per Whisper, Format, Lautheit, Standbilder, Aufflackern an jedem Schnitt |
+| `machen.sh` (`bilder.sh`, `schnitt.sh`), `cover.py` | alles nach Vertonung und Bildern; Titelbild |
+| `out/beschreibung.txt`, `out/kommentar.txt` | Texte für TikTok und den angepinnten Kommentar |
+
+Nicht im Repo: Videos, Modelle und die Einzelbilder der 3D-Filme (`raum/film/`, neu rechnen mit `raum/film.py <name> 20`).

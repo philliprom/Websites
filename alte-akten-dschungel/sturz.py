@@ -148,6 +148,25 @@ def _strahlenkranz(L, t, n=54, staerke=.55, mx=0.0, my=0.0, seed=71):
     return L + staerke * cv2.resize(cv2.GaussianBlur(k, (0, 0), .8), (BW, BH), interpolation=cv2.INTER_LINEAR)
 
 
+def verwischen(L, mx, my, zoom, dreh, k=5):
+    """Bewegungsunschärfe einer Belichtung: zoom = ln(Breite vorher / nachher), dreh = Winkel vorher minus nachher (Bogenmaß).
+    2^k Zwischenlagen entlang der Bahn, durch wiederholtes Mitteln in nur k Schritten: keine Stufen, kein Strickmuster."""
+    h, w = L.shape
+    cx, cy = w / 2 + mx * w, h / 2 + my * w
+    weite = math.hypot(zoom, dreh) * math.hypot(w, h) / 2               # weitester Weg am Bildrand in Pixeln
+    if weite < 1.2:
+        return L
+    k = min(k, max(1, math.ceil(math.log2(weite / 1.2))))
+    L = L.astype(np.float32)
+    for j in range(k):
+        d = 2.0 ** (j - k)
+        g, a = math.exp(zoom * d), dreh * d
+        c, s_ = g * math.cos(a), g * math.sin(a)
+        M = np.float32([[c, -s_, cx - c * cx + s_ * cy], [s_, c, cy - s_ * cx - c * cy]])
+        L = .5 * (L + cv2.warpAffine(L, M, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT_101))
+    return L
+
+
 def _wackeln(t, a=1.0):
     return a * (.012 * math.sin(7.1 * t) + .008 * math.sin(13.7 * t + 1)), a * (.010 * math.sin(8.3 * t + 2) + .008 * math.sin(15.1 * t))
 
@@ -170,11 +189,9 @@ def sturz(s, t, u, f, V):
     my += e.get("my", -.06)
     dauer = max(.1, s["t1"] - s["t0"])
     lage = lambda q: (b0 * (b1 / b0) ** q, w0 + (w1 - w0) * q)
-    L, n = 0.0, e.get("proben", 3)
-    for j in range(n):
-        b, w = lage(u - j * .011 / dauer)
-        L = L + unten(b, w, mx, my, e.get("ox", 0), e.get("oy", 0)) / n
     b, w = lage(u)
+    b_, w_ = lage(u - e.get("belichtung", .024) / dauer)
+    L = verwischen(unten(b, w, mx, my, e.get("ox", 0), e.get("oy", 0)), mx, my, math.log(b_ / b), w_ - w)
     hoch = clip01(math.log(max(b, 60) / 60) / math.log(1900 / 60))
     L = L * (1 - .34 * hoch) + .085 * hoch
     for j, (d0, tempo, dicht) in enumerate(e.get("wolken", ((900, 1100, .50), (1500, 1100, .56)))):
