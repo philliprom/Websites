@@ -1,5 +1,5 @@
-"""Schrift und Grafik für ALTE AKTEN · Fall 04: Schlagzeilen, Balken, Stempel, Zahlen, Maßband, Fadenkreuz, Rollweg, Karte mit
-Reichweite und Strecke, Funkwelle, Untertitel. Alles liegt im sicheren Bereich (y 288–1248); rechts von x 905 beginnen ab y 720 TikToks Knöpfe."""
+"""Schrift und Grafik für ALTE AKTEN · Fall 05: Schlagzeilen, Balken, Stempel, Zahlen, durchgestrichene Symbole, Akku, Tagesleiste,
+Wochenfelder, Orte auf der Karte, Fadenkreuz, Untertitel. Alles liegt im sicheren Bereich (y 288–1248); rechts von x 905 beginnen ab y 720 TikToks Knöpfe."""
 import functools
 import math
 import os
@@ -239,11 +239,14 @@ def kreis(l, x, y, r, farbe, alpha=1.0, breite=-1, gluehen=0.0):
 
 # ---------------------------------------------------------------- Bildpunkt -> Bildschirm (für Maß, Ziel, Weg)
 def schirm(f, X, Y, Z=None, brenn=0):
-    """Punkt im Ausgangsbild (Pixel) nach der Kamerabewegung f. Mit Z (Meter): Fahrt im 3D-Modell eingerechnet."""
+    """Punkt im Ausgangsbild (Pixel) nach der Kamerabewegung f. Mit Z (Meter): Fahrt im 3D-Modell eingerechnet, mit denselben
+    Grenzen wie in video.aufnahme, damit Feuer und Lichter genau auf ihrem Platz bleiben."""
     if Z is not None and (f.get("px") or f.get("py") or f.get("pz")):
-        n = max(.2, Z - f.get("pz", 0))
-        X = BW / 2 + ((X - BW / 2) * Z - brenn * f.get("px", 0)) / n
-        Y = BH / 2 + ((Y - BH / 2) * Z - brenn * f.get("py", 0)) / n
+        q = f.get("pz", 0.0) / max(.25, Z)
+        q = q / (1 + abs(q) / .42)
+        sx, sy = brenn * f.get("px", 0.0) / Z, brenn * f.get("py", 0.0) / Z
+        X = BW / 2 + (X - BW / 2 - sx / (1 + abs(sx) / 95.0)) / (1 - q)
+        Y = BH / 2 + (Y - BH / 2 - sy / (1 + abs(sy) / 95.0)) / (1 - q)
     cx = min(max(f["x"], .5 / f["z"]), 1 - .5 / f["z"]) * BW
     cy = min(max(f["y"], .5 / f["z"]), 1 - .5 / f["z"]) * BH
     x, y = BW / 2 + (X - cx) * f["z"], BH / 2 + (Y - cy) * f["z"]
@@ -377,25 +380,6 @@ def _zaehlerbild(n, label, u, b):
     return im
 
 
-def _massband(l, o, t, tau, s, P):
-    """Maßlinie neben dem Flugzeug (Draufsicht) mit Endstrichen und laufender Zahl."""
-    q = P.punkte(s["bild"])
-    (x0, y0), (x1, y1) = schirm(l.f, *q[o["a"]][:2]), schirm(l.f, *q[o["b"]][:2])
-    u = ease_out((tau - o.get("ab", 0)) / .42)
-    if u <= 0:
-        return
-    X = LINKS + 118
-    for y in (y0, y1):                                                          # Hilfslinien von Nase und Heck zur Maßlinie
-        linie(l, [(X - 34, y), (X + (x0 - X - 30) * u, y)], CREME, 4, .85)
-    m = (y0 + y1) / 2
-    linie(l, [(X, m + (y0 - m) * u), (X, m + (y1 - m) * u)], CREME, 9, 1, .8)
-    if u > .92:
-        for y, s_ in ((y0, 1), (y1, -1)):
-            linie(l, [(X - 22, y + s_ * 32), (X, y + s_ * 4), (X + 22, y + s_ * 32)], CREME, 9)
-    n = int(round(47 * ease_out((tau - o.get("ab", 0)) / .50)))
-    pop(l, kasten(o["text"].replace("47", str(n)), o.get("gr", 120), ROT), X + 250, m + o.get("dy", -330), tau - o.get("ab", 0))
-
-
 def _pin(l, o, t, tau, s, P):
     """Ort auf der Karte: Pulsringe, Punkt, Namensschild."""
     X, Y = schirm(l.f, *P.punkte(s["bild"])[o["ort"]][:2])
@@ -413,101 +397,14 @@ def _pin(l, o, t, tau, s, P):
         pop(l, kasten(o["klein"], 36, SCHWARZ, CREME, "mono", 235), tx, ty - im.height / 2 - 36, tau - .20)
 
 
-def _reichweite(l, o, t, tau, s, P):
-    """Reichweitenkreis (Großkreis, aus dem Kartenmodell) wächst von Luanda aus."""
-    q = P.punkte(s["bild"])
-    c = np.array(schirm(l.f, *q["luanda"][:2]))
-    K = np.array([schirm(l.f, *p[:2]) for p in q["k"]])
-    u = ease_io(clip01((tau - o.get("ab", 0)) / o["dauer"]))
-    if u > .01:
-        p = (c + (K - c) * u).astype(np.float32)
-        m = np.zeros((BH // 2, BW // 2), np.float32)
-        cv2.fillPoly(m, [(p * 4).astype(np.int32)], 1.0, cv2.LINE_AA, 3)
-        m = cv2.resize(m, (BW, BH), interpolation=cv2.INTER_LINEAR)[..., None]
-        l.p += m * np.array([96, 10, 12], np.float32) * (.75 + .25 * math.sin(t * 9))
-        linie(l, p, CREME, 7, 1, 1.0)
-        w = t * 2.2                                                             # umlaufender Zeiger
-        k = int((w / (2 * math.pi)) % 1 * (len(K) - 1))
-        linie(l, [c, c + (K[k] - c) * u], HELLROT, 5, .9, .8)
-        kreis(l, *(c + (K[k] - c) * u), 12, HELLROT, 1, -1, 1.0)
-    kreis(l, *c, 17, CREME, 1, -1, 1.4)
-    kreis(l, *c, 10, HELLROT)
-    if t >= o["bei"] - .05:
-        pop(l, text(o["text"], "anton", o.get("gr", 176), CREME, rand=6), BW / 2, o.get("y", 480), t - o["bei"] + .05)
-        pop(l, kasten("REICHWEITE", 60, ROT), BW / 2, o.get("y", 480) + 140, t - o["bei"] - .05)
-
-
-def _strecke(l, o, t, tau, s, P):
-    """Gestrichelte Strecke Luanda – Conakry, dahinter der Reichweitenkreis: der Ort liegt weit außerhalb."""
-    q = P.punkte(s["bild"])
-    K = np.array([schirm(l.f, *p[:2]) for p in q["k"]], np.float32)
-    linie(l, K, CREME, 5, .75 * clip01(tau / .12), .5)
-    C = np.array([schirm(l.f, *p[:2]) for p in q["c"]])
-    seg = np.r_[0, np.cumsum(np.hypot(*np.diff(C, axis=0).T))]
-    lang = seg[-1] * ease_io(clip01((tau - o.get("ab", 0)) / o["dauer"]))
-    d = 0.0
-    while d < lang:
-        a, b = d, min(lang, d + 34)
-        linie(l, [(np.interp(a, seg, C[:, 0]), np.interp(a, seg, C[:, 1])), (np.interp(b, seg, C[:, 0]), np.interp(b, seg, C[:, 1]))], HELLROT, 11, 1, 1.0)
-        d += 56
-    for p, n, dx, dy in ((C[0], "LUANDA", 0, 82), (C[-1], "GUINEA", 60, 84)):
-        if p is C[-1] and lang < seg[-1] * .97:
-            continue
-        kreis(l, p[0], p[1], 17, CREME, 1, -1, 1.4)
-        kreis(l, p[0], p[1], 10, HELLROT)
-        im = kasten(n, 66, SCHWARZ)
-        l.setze(im, min(max(p[0] + dx, LINKS + im.width / 2), RECHTS - im.width / 2), p[1] + dy, 1, clip01(tau / .1), "mm")
-    if tau > .30:
-        pop(l, text(o["text"], "anton", 156, CREME, rand=6), BW / 2, o.get("y", 470), tau - .30)
-        pop(l, kasten("ENTFERNT · SPRIT NUR FÜR 2.400 KM", 40, ROT, CREME, "mono"), BW / 2, o.get("y", 470) + 118, tau - .42)
-
-
 def _wellen(l, o, t, tau, s, P):
-    """Suchwellen laufen von Luanda über die Karte."""
+    """Wellen laufen von einem Ort über die Karte."""
     X, Y = schirm(l.f, *P.punkte(s["bild"])[o["ort"]][:2])
     for k in range(5):
         r = (tau * .62 + k / 5) % 1.0
         kreis(l, X, Y, 30 + 760 * r, HELLROT if k % 2 else CREME, (1 - r) ** 1.4 * clip01(tau / .1), 6, .5)
     kreis(l, X, Y, 17, CREME, 1, -1, 1.4)
     kreis(l, X, Y, 10, HELLROT)
-
-
-def _crew(l, o, t, tau, s, P):
-    """Drei Plätze im Cockpit: zwei besetzt, einer leer."""
-    for k, (x, y, n, rot) in enumerate(o["orte"]):
-        ta = t - o["zeiten"][k]
-        if ta < 0:
-            continue
-        X, Y = schirm(l.f, x * BW, y * BH)
-        r = 92 + 60 * (1 - ease_out(ta / .22))
-        a = clip01(ta / .06)
-        blink = 1 if not rot or int(ta * 7) % 2 == 0 or ta > .8 else .35
-        for q in range(4):                                                      # Eckwinkel
-            sx, sy = (1, -1)[q % 2], (1, -1)[q // 2]
-            linie(l, [(X + sx * r, Y + sy * (r - 42)), (X + sx * r, Y + sy * r), (X + sx * (r - 42), Y + sy * r)], HELLROT if rot else CREME, 9, a * blink, .7)
-        im = kasten(n, 92 if not rot else 104, ROT if rot else SCHWARZ)
-        pop(l, im, min(max(X, LINKS + im.width / 2), RECHTS - im.width / 2), Y - r - 66, ta - .04, alpha=blink)
-
-
-def _funkwelle(l, o, t, tau, s, P):
-    """Tonspur des Funks: lebhaft, solange der Tower ruft, danach nur noch eine flache Linie."""
-    y, b, n = o.get("y", 1000), 860, 72
-    x0 = MITTE - b / 2
-    r = l.p[int(y - 84):int(y + 84), int(x0 - 20):int(x0 + b + 20)]
-    r *= .30
-    r += np.array(SCHWARZ, np.float32) * .7
-    if t < o["still"]:
-        for k in range(n):
-            q = k / (n - 1)
-            h = 8 + 62 * abs(math.sin(q * 23 + t * 17) * math.sin(q * 7.3 - t * 9.1)) * (.35 + .65 * math.sin(math.pi * q)) * clip01(tau / .12)
-            x = int(x0 + b * q)
-            l.p[int(y - h):int(y + h), x - 4:x + 4] = CREME
-    else:
-        d = t - o["still"]
-        X = np.linspace(x0, x0 + b, 160)
-        Y = y + 26 * np.sin(X * .11 + t * 30) * math.exp(-d / .10)
-        linie(l, np.c_[X, Y], HELLROT, 7, 1, 1.2)
-        kreis(l, x0 + b * ((t * .9) % 1), y, 13, CREME, 1, -1, 1.2)
 
 
 def _zwei(l, o, t, tau, s, P):
@@ -519,7 +416,9 @@ def _zwei(l, o, t, tau, s, P):
 
 def _ziel(l, o, t, tau, s, P):
     fest, ring = zielkreuz(o.get("r", 120))
-    if "ort" in o:
+    if "punkt" in o:                                                        # Punkt aus dem 3D-Modell, mit Tiefe
+        x, y = schirm(l.f, *P.punkte(s["bild"])[o["punkt"]][:3], P.BILDER[s["bild"]]["linse"] / 36.0 * BH)
+    elif "ort" in o:
         x, y = schirm(l.f, o["ort"][0] * BW, o["ort"][1] * BH)
     else:
         x, y = o["x"], o["y"]
@@ -537,40 +436,6 @@ def _ziel(l, o, t, tau, s, P):
         tx = min(max(x + o.get("tx", 0), LINKS + im.width / 2), RECHTS - im.width / 2)
         linie(l, [(x, y + math.copysign(o.get("r", 120) * .6, ty)), (tx, y + ty)], CREME, 4)
         pop(l, im, tx, y + ty, tau - .22)
-
-
-def _weg(l, o, t, tau, s, P):
-    """Leuchtender Rollweg über den Flughafen; Stationen erscheinen, wenn die Spitze sie erreicht."""
-    pk = np.array([schirm(l.f, *a[:2]) for a in P.punkte(s["bild"])["w"]])
-    seg = np.r_[0, np.cumsum(np.hypot(*np.diff(pk, axis=0).T))]
-    a, b = o.get("teil", (0, 1))
-    u = a + (b - a) * ease_io(clip01((t - o["t0"] - o.get("ab", 0)) / o["dauer"]))
-    lang = u * seg[-1]
-    if lang > 2:
-        n = max(2, int(lang / 10))
-        x = np.interp(np.linspace(0, lang, n), seg, pk[:, 0])
-        y = np.interp(np.linspace(0, lang, n), seg, pk[:, 1])
-        linie(l, np.c_[x, y], CREME, 9, 1, 1.3)
-        kreis(l, x[-1], y[-1], 19 + 4 * P.kick_puls(t), HELLROT, 1, -1, 1.4)
-        kreis(l, x[-1], y[-1], 9, CREME)
-    for k, (_, anteil, name, dx, dy) in enumerate(o.get("orte", [])):
-        if u >= anteil - 1e-3:
-            d = anteil * seg[-1]
-            X, Y = np.interp(d, seg, pk[:, 0]), np.interp(d, seg, pk[:, 1])
-            im = kasten(name, o.get("gr", 52), ROT if k else SCHWARZ)
-            tx = min(max(X + dx, LINKS + im.width / 2), RECHTS - im.width / 2)
-            linie(l, [(X, Y), (tx, Y + dy)], CREME, 4)
-            kreis(l, X, Y, 9, CREME)
-            pop(l, im, tx, Y + dy, t - o["t0"] - o.get("ab", 0) - _zeit_bei(anteil, a, b) * o["dauer"])
-
-
-@functools.lru_cache(100)
-def _zeit_bei(anteil, a, b):
-    if anteil <= a:
-        return 0.0
-    v = np.linspace(0, 1, 400)
-    w = a + (b - a) * v * v * (3 - 2 * v)
-    return float(v[min(399, np.searchsorted(w, anteil))])
 
 
 def _karte(l, o, t, tau, s, P):
@@ -607,49 +472,13 @@ def _kartenbild(kopf, zeilen, b, n):
     return im
 
 
-def _diagramm(l, o, t, tau, s, P):
-    """Zwei waagerechte Balken mit Beträgen."""
-    y = o.get("y", 700)
-    hoch = max(w for _, w, _ in o["werte"])
-    for k, (name, w, anker) in enumerate(o["werte"]):
-        ta = t - o["zeiten"][k]
-        if ta < 0:
-            continue
-        u = ease_out(ta / .55)
-        b = 60 + (780 - 60) * w / hoch * u
-        l.setze(kasten(name, 34, SCHWARZ, CREME, "mono", 235), LINKS, y)
-        r = l.p[int(y + 58):int(y + 158), LINKS:int(LINKS + b)]
-        r[:] = np.array(HELLROT if k else CREME, np.float32)
-        im = text(tausend(w * u) + " €", "anton", 84, CREME if k == 0 or b < 330 else SCHWARZ, 1.0 if k == 0 or b < 330 else 0)
-        x = LINKS + b + 6 if k == 0 or b < 330 else LINKS + b - im.width + 6
-        l.setze(im, x, y + 108, 1, 1, "lm")
-        y += 214
-    if o.get("fuss") and t >= o["zeiten"][-1] + .2:
-        l.setze(kasten(o["fuss"], 26, SCHWARZ, (214, 190, 180), "mono", 215), LINKS, y - 28)
-
-
-def _ring(l, o, t, tau, s, P):
-    """Ring, der in 4,5 Sekunden einmal voll liefe – hier im Zeitraffer – mit Zahl in der Mitte."""
-    x, y, r = o.get("x", BW / 2), o.get("y", 600), o.get("r", 232)
-    a = clip01(tau / .08)
-    kreis(l, x, y, r + 26, SCHWARZ, .72 * a)
-    kreis(l, x, y, r, (110, 12, 18), a, 26)
-    u = (tau / (2 * P.BEAT)) % 1.0
-    w = np.linspace(-math.pi / 2, -math.pi / 2 + 2 * math.pi * u, max(2, int(70 * u)))
-    linie(l, np.c_[x + r * np.cos(w), y + r * np.sin(w)], CREME, 26, a, .7)
-    pop(l, text(o["text"], "anton", 190, CREME, .6), x, y - 26, tau)
-    pop(l, text(o["klein"], "anton", 58, HELLROT, .6), x, y + 104, tau - .06)
-    if o.get("unten"):
-        pop(l, kasten(o["unten"], 62, ROT), x, y + r + 86, tau - .14)
-
-
 def _haken(l, o, t, tau, s, P):
     y = o.get("y", 640)
     for k, (name, z) in enumerate(zip(o["text"], o["zeiten"])):
         ta = t - z
         if ta < 0:
             continue
-        im = kasten(name, 88, SCHWARZ)
+        im = kasten(name, o.get("gr", 104), SCHWARZ)
         wisch(l, im, LINKS, y, ta)
         x = LINKS + im.width + 66
         v = ease_out((ta - .1) / .12)
@@ -694,7 +523,7 @@ def _zitat(l, o, t, tau, s, P):
         pop(l, text("„", "anton", 260, HELLROT), LINKS + 60, o.get("y", 640) - 60, tau)
     y = o.get("y", 640) + 40
     for k, z in enumerate(o["text"]):
-        im = kasten(z, passend("anton", 96, z, 780), SCHWARZ)
+        im = kasten(z, passend("anton", o.get("gr", 96), z, 900), SCHWARZ)
         wisch(l, im, LINKS, y, tau - .08 - k * .1)
         y += im.height + 12
     if tau > .35:
@@ -752,25 +581,159 @@ def _hud(l, o, t, tau, s, P):
         kreis(l, x1 - 46, y0 + 48, 13, HELLROT, a, -1, .8)
 
 
-def _aufzaehlung(l, o, t, tau, s, P):
-    """Wörter nacheinander, jedes wird am Ende durchgestrichen."""
-    y = o.get("y", 420)
-    for k, z in enumerate(o["text"]):
-        ta = t - o["zeiten"][k]
+# ---------------------------------------------------------------- Fall 05
+@functools.lru_cache(12)
+def _symbol(art, b=268, h=268):
+    """Kachel mit Zeichen: blitz, heizung, netz."""
+    ss = 3
+    im = neu(b * ss, h * ss)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, b * ss - 1, h * ss - 1], fill=SCHWARZ + (236,), outline=CREME + (255,), width=5 * ss)
+    c, x, y = CREME + (255,), b * ss / 2, h * ss / 2
+    e = b * ss / 268 * .37
+    if art == "blitz":
+        d.polygon([(x + q * e, y + w * e) for q, w in ((36, -270), (-138, 36), (-18, 36), (-54, 276), (138, -66), (12, -66), (96, -270))], fill=c)
+    elif art == "heizung":
+        for k in range(5):
+            q = x + (k - 2) * 92 * e
+            d.rounded_rectangle([q - 32 * e, y - 190 * e, q + 32 * e, y + 190 * e], int(30 * e), fill=c)
+        for q in (-120, 120):
+            d.rectangle([x - 200 * e, y + (q - 20) * e, x + 200 * e, y + (q + 20) * e], fill=c)
+        d.rectangle([x + 200 * e, y + 100 * e, x + 290 * e, y + 140 * e], fill=c)
+    else:
+        m = y + 170 * e
+        d.ellipse([x - 40 * e, m - 40 * e, x + 40 * e, m + 40 * e], fill=c)
+        for q in (130, 236, 342):
+            d.arc([x - q * e, m - q * e, x + q * e, m + q * e], 225, 315, fill=c, width=int(54 * e))
+    return im.resize((b, h), Image.LANCZOS)
+
+
+def _kein(l, o, t, tau, s, P):
+    """Drei Kacheln: Strom, Heizung, Internet. Jede erscheint mit ihrem Wort und wird sofort durchgestrichen."""
+    n, y, b = len(o["symbole"]), o.get("y", 392), 268
+    lu = (RECHTS_OBEN - LINKS - n * b) // (n - 1)
+    stoss = None
+    for k, (art, wort, z) in enumerate(zip(o["symbole"], o["text"], o["zeiten"])):
+        ta = t - z
         if ta < 0:
             continue
-        im = text(z, "anton", o.get("gr", 128), CREME, rand=4)
-        pop(l, im, BW / 2, y, ta)
-        ts = t - o["streich"] - k * .07
-        if ts > 0:
-            b = (im.width - 40) * ease_out(ts / .14)
-            linie(l, [(BW / 2 - (im.width - 40) / 2, y + 6), (BW / 2 - (im.width - 40) / 2 + b, y - 6)], HELLROT, 18, 1, .5)
-        y += o.get("gr", 128) * 1.22
+        x = LINKS + k * (b + lu)
+        pop(l, _symbol(art), x + b / 2, y + b / 2, ta)
+        pop(l, kasten(wort, passend("anton", 64, wort, b - 44), ROT), x + b / 2, y + b + 44, ta - .04)
+        u = ease_out((ta - .10) / .09)
+        if u > 0:
+            linie(l, [(x - 8, y - 4), (x - 8 + (b + 16) * u, y - 4 + (b + 8) * u)], SCHWARZ, 44)
+            linie(l, [(x - 4, y), (x - 4 + (b + 8) * u, y + b * u)], HELLROT, 28, 1, .8)
+        m = ta - .19
+        if 0 <= m < .3:
+            a = 20 * math.exp(-m / .08)
+            stoss = a * math.sin(107 * m), .7 * a * math.cos(82 * m), max(0, 1 - m / .06) * .18
+    return stoss
 
 
-ARTEN = dict(gross=_gross, hook=_hook, balken=_balken, stempel=_stempel, zahl=_zahl, uhr=_uhr, zaehler=_zaehler, massband=_massband, ziel=_ziel, weg=_weg,
-             pin=_pin, reichweite=_reichweite, strecke=_strecke, wellen=_wellen, crew=_crew, funkwelle=_funkwelle, zwei=_zwei, karte=_karte, diagramm=_diagramm, ring=_ring, haken=_haken, akte=_akte, zitat=_zitat, antwort=_antwort, folgen=_folgen,
-             hud=_hud, aufzaehlung=_aufzaehlung)
+def _akku(l, o, t, tau, s, P):
+    """Akkuanzeige läuft von 100 auf ziel leer, am Ende blinkt sie."""
+    u = ease_io((tau - o.get("ab", 0)) / o["dauer"])
+    n = 100 + (o["ziel"] - 100) * u
+    b, h = 640, 268
+    x, y = MITTE - b / 2 + 10, o.get("y", 408)
+    fertig = u >= 1
+    im = _akkubild(int(round(n)), b, h, fertig and (t * 3.1) % 1 > .62)
+    l.setze(im, x + im.width / 2, y + im.height / 2, 1 + .18 * (1 - ease_out(tau / .16)) + .03 * P.kick_puls(t), clip01(tau / .05), "mm")
+
+
+@functools.lru_cache(120)
+def _akkubild(n, b, h, aus):
+    ss = 2
+    im = neu((b + 44) * ss, h * ss)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, b * ss - 1, h * ss - 1], 44 * ss, fill=SCHWARZ + (240,), outline=CREME + (255,), width=13 * ss)
+    d.rounded_rectangle([(b + 6) * ss, h * .30 * ss, (b + 40) * ss, h * .70 * ss], 12 * ss, fill=CREME + (255,))
+    v = 28 * ss
+    e = (b * ss - 2 * v) * max(n, 4) / 100
+    if not aus:
+        d.rounded_rectangle([v, v, v + e, h * ss - v], 20 * ss, fill=(HELLROT if n <= 35 else CREME) + (255,))
+    im = im.resize((b + 44, h), Image.LANCZOS)
+    t_ = text(f"{n} %", "anton", 168, CREME, rand=9)
+    im.alpha_composite(t_, (int(b / 2 - t_.width / 2), int(h / 2 - t_.height / 2)))
+    return im
+
+
+def _tage(l, o, t, tau, s, P):
+    """Tagesleiste: ein Feld nach dem anderen wird dunkel, das letzte springt rot heraus."""
+    T_, y, lu = o["text"], o.get("y", 420), 12
+    b = (RECHTS_OBEN - LINKS - lu * (len(T_) - 1)) // len(T_)
+    u = clip01((t - o["zeiten"][0]) / max(.01, o["zeiten"][1] - o["zeiten"][0]))
+    if o.get("kopf"):
+        pop(l, kasten(o["kopf"], 50, SCHWARZ, CREME, "mono", 235), BW / 2, y - 52, tau)
+    for k, n in enumerate(T_):
+        x, letzt = LINKS + k * (b + lu) + b / 2, k == len(T_) - 1
+        an = u * (len(T_) - 1) >= k - 1e-6
+        ta = t - (o["zeiten"][0] + (o["zeiten"][1] - o["zeiten"][0]) * k / (len(T_) - 1))
+        im = _tagbild(n, o["datum"][k], b, letzt and an, an)
+        z = 1.0
+        if an:
+            z = 1 + (.34 if letzt else .16) * (1 - ease_out(ta / .16)) + (.10 + .03 * P.kick_puls(t) if letzt else 0)
+        l.setze(im, x - (.06 * b if letzt and an else 0), y + 92, z, clip01(tau / .08), "mm")
+    n = t - o["zeiten"][1]
+    if 0 <= n < .35:
+        a = 18 * math.exp(-n / .08)
+        return a * math.sin(107 * n), .7 * a * math.cos(82 * n), max(0, 1 - n / .06) * .22
+
+
+@functools.lru_cache(40)
+def _tagbild(n, datum, b, rot, an):
+    im = Image.new("RGBA", (b, 184), (ROT if rot else SCHWARZ) + (246 if an else 170,))
+    d = ImageDraw.Draw(im)
+    c = CREME + ((255 if an else 120),)
+    d.rectangle([0, 0, b - 1, 183], outline=c, width=5)
+    d.text((b / 2, 76), n, font=F("anton", 92), fill=c, anchor="mm")
+    d.text((b / 2, 150), datum, font=F("mono", 34), fill=c, anchor="mm")
+    return im
+
+
+def _orte(l, o, t, tau, s, P):
+    """Kleine Ortsschilder auf der Karte, eins nach dem anderen."""
+    q = P.punkte(s["bild"])
+    for k, (ort, name, dx, dy) in enumerate(o["orte"]):
+        ta = tau - k * o.get("nach", .10)
+        if ta < 0:
+            continue
+        X, Y = schirm(l.f, *q[ort][:2])
+        im = kasten(name, o.get("gr", 46), SCHWARZ, CREME, "anton", 238)
+        x = min(max(X + dx, LINKS + im.width / 2), RECHTS_OBEN - im.width / 2)
+        linie(l, [(X, Y), (x, Y + dy)], CREME, 4, clip01(ta / .06))
+        kreis(l, X, Y, 9, CREME, 1, -1, 1.0)
+        pop(l, im, x, Y + dy, ta)
+
+
+def _wochen(l, o, t, tau, s, P):
+    """Vier Wochenfelder laufen voll, darunter Anfang und Ende der Frist."""
+    n, y, lu = 4, o.get("y", 420), 16
+    b = (RECHTS_OBEN - LINKS - lu * (n - 1)) // n
+    u = clip01((tau - o.get("ab", 0)) / o["dauer"]) * n
+    for k in range(n):
+        x = LINKS + k * (b + lu)
+        l.setze(_wochenbild(k + 1, b, round(clip01(u - k), 2)), x, y, 1, clip01(tau / .06))
+    pop(l, kasten(o["von"], 50, SCHWARZ, CREME, "mono", 238), LINKS, y + 206, tau - .05, "lm")
+    if u >= n - .05:
+        im = kasten(o["bis"], 50, ROT, CREME, "mono", 250)
+        pop(l, im, RECHTS_OBEN - im.width / 2, y + 206, tau - o.get("ab", 0) - o["dauer"])
+
+
+@functools.lru_cache(420)
+def _wochenbild(k, b, u):
+    im = Image.new("RGBA", (b, 160), SCHWARZ + (240,))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, int(b * u), 160], fill=ROT + (255,))
+    d.rectangle([0, 0, b - 1, 159], outline=CREME + (255,), width=5)
+    d.text((b / 2, 62), str(k), font=F("anton", 84), fill=CREME + (255,), anchor="mm")
+    d.text((b / 2, 130), "WOCHE", font=F("mono", 30), fill=CREME + (255,), anchor="mm")
+    return im
+
+
+ARTEN = dict(gross=_gross, hook=_hook, balken=_balken, stempel=_stempel, zahl=_zahl, uhr=_uhr, zaehler=_zaehler, ziel=_ziel, pin=_pin, wellen=_wellen, zwei=_zwei,
+             karte=_karte, haken=_haken, akte=_akte, zitat=_zitat, antwort=_antwort, folgen=_folgen, hud=_hud, kein=_kein, akku=_akku, tage=_tage, orte=_orte, wochen=_wochen)
 
 
 def zeichne(l, o, t, s, P):
@@ -819,6 +782,6 @@ def _versatz(w):
 
 def kopfzeile(l, t, s, P):
     kreis(l, LINKS + 12, 316, 9, HELLROT, .55 + .45 * P.kick_puls(t), -1, .5)
-    l.setze(text("ALTE AKTEN · FALL 04", "mono", 27, CREME, 1.2), LINKS + 8, 316, 1, .92, "lm")
+    l.setze(text("ALTE AKTEN · FALL 05", "mono", 27, CREME, 1.2), LINKS + 8, 316, 1, .92, "lm")
     art = P.BILDER[s["bild"]].get("marke", "SYMBOLBILD · KI")
     l.setze(text(art, "mono", 23, (232, 190, 176), 1.2), RECHTS_OBEN + 26, 316, 1, .85, "rm")

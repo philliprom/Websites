@@ -122,7 +122,7 @@ def aktendeckel():
     et = papier(760, 420, 232, 7); q = ImageDraw.Draw(et); q.rectangle((14, 14, 746, 406), outline=40, width=5); q.text((380, 92), "AKTE 05", fill=20, font=F(ANTON, 104), anchor="mm"); q.rectangle((60, 158, 700, 163), fill=60)
     q.text((380, 238), "BLACKOUT", fill=14, font=F(ANTON, 132), anchor="mm"); q.text((380, 352), "BERLIN · 3. JANUAR 2026", fill=50, font=S(40, True), anchor="mm"); im.paste(et, (120, 230))
     t = Image.new("L", (820, 250), 0); q = ImageDraw.Draw(t); q.rounded_rectangle((8, 8, 812, 242), 24, outline=235, width=17); q.text((410, 122), "UNGEKLÄRT", fill=235, font=F(ANTON, 160), anchor="mm"); t = t.rotate(-11, expand=True, resample=Image.BICUBIC)
-    n = np.asarray(t, np.float32) / 255 * np.clip(r.normal(.86, .22, (t.height, t.width)), .3, 1); im.paste(26, (150, 880), Image.fromarray((n * 255).astype(np.uint8))); im.save(Z + "/deckel.png")
+    n = np.asarray(t, np.float32) / 255 * np.clip(r.normal(.86, .22, (t.height, t.width)), .3, 1); im.save(Z + "/deckel.png"); im.paste(26, (150, 880), Image.fromarray((n * 255).astype(np.uint8))); im.save(Z + "/deckel2.png")
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import plan as P  # noqa: E402
 
-V = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out", "alte_akten_luanda.mp4")
+V = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out", "alte_akten_blackout.mp4")
 B, H = 135, 240
 
 

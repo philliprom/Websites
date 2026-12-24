@@ -953,7 +953,7 @@ def karte():
     g = np.array(D["suedwest"]["ring"]); g = np.vstack([g, g[:1]]); li = B.mat("umriss", 1, .5, leuchten=0.0); schalte(li.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"], .0, 7.0); staebe("umriss", np.c_[g[:-1], np.full(len(g) - 1, 1.06)], np.c_[g[1:], np.full(len(g) - 1, 1.06)], .055, li, 6); kugeln("ecken", np.c_[g[:-1], np.full(len(g) - 1, 1.06)], .055, li, stufen=(8, 5))
     fernsehturm(0, 0, .010); staebe("nadel", [(0, 0, 1)], [(0, 0, 4.2)], .05, B.mat("nadel", .7, .3), 8); kugeln("nadelkopf", [(0, 0, 3.2)], .17, T.leucht("nadelkopf", 6, am_netz=False))
     B.lampe((-40, 34, 30), (0, 0, 0), 26000, 10).visible_glossy = False; B.lampe((30, -40, 30), (0, 0, 0), 5000, 20).visible_glossy = False
-    f = ll(52.4335, 13.315); c = g.mean(0); PUNKTE.update(feuer=(*f, 1.2), mitte=(c[0], c[1], 1.1), turm=(0, 0, 4.0), wannsee=(*ll(52.421, 13.155), 1.1), zehlendorf=(*ll(52.434, 13.259), 1.1), nikolassee=(*ll(52.432, 13.202), 1.1), lichterfelde=(*ll(52.436, 13.31), 1.1))
+    f = ll(52.4335, 13.315); c = g.mean(0); PUNKTE.update(feuer=(*f, 1.2), mitte=(c[0], c[1], 1.1), turm=(0, 0, 4.0), wannsee=(*ll(52.421, 13.155), 1.1), zehlendorf=(*ll(52.434, 13.259), 1.1), nikolassee=(*ll(52.432, 13.202), 1.1), lichterfelde=(*ll(52.436, 13.31), 1.1), marzahn=(*ll(52.545, 13.565), 1.1))
     B.kamera((.8, -52, 62), (.9, -5.2, 0), 31)
 
 
@@ -1018,11 +1018,11 @@ def kalender():
     PUNKTE.update(blatt=(0, -.3, 0)); B.kamera((1.55, -7.4, -.10), (.05, 0, -.05), 46)
 
 
-def akte():
+def akte(deckel="deckel"):
     """Die Fallakte auf dem Schreibtisch, Beweisfotos (eigene 3D-Bilder) unter der Büroklammer, daneben eine Kerze."""
     B.leer(); himmel(90, 20, .010, 0, .02, scheibe=0); schreibtisch(.075); w = .10; M = Matrix.Translation((0, 0, .02)) @ Matrix.Rotation(w, 4, "Z")
     for j in range(7): o = kisten("seiten", K_(.05 + .02 * j, .02 * math.sin(j * 5), .03 + .016 * j, 2.42, 3.2, .006, .006 * math.sin(j * 3)), B.mat("seite", .66, .8)); o.matrix_world = M
-    T.platte("ruecken", 2.55, 3.45, .06, .02, T.putz("pappe", .30, .4), M); de = T.tafel("deckel", [(-1.27, -1.73, .16), (1.27, -1.73, .165), (1.27, 1.73, .165), (-1.27, 1.73, .16)], T.bildmat("deckel", TAFEL + "/deckel.png", rauh=.7, spiegel=.2), 12, lambda u, v, p: p + np.stack([0 * u, 0 * u, .03 * np.sin(u * 3.1) + .02 * u * v], -1)); de.matrix_world = M
+    T.platte("ruecken", 2.55, 3.45, .06, .02, T.putz("pappe", .30, .4), M); de = T.tafel("deckel", [(-1.27, -1.73, .16), (1.27, -1.73, .165), (1.27, 1.73, .165), (-1.27, 1.73, .16)], T.bildmat("deckel", TAFEL + "/" + deckel + ".png", rauh=.7, spiegel=.2), 12, lambda u, v, p: p + np.stack([0 * u, 0 * u, .03 * np.sin(u * 3.1) + .02 * u * v], -1)); de.matrix_world = M
     fo = os.path.join(B.HERE, "bild")
     for j, (n, x, y, q) in enumerate((("stadt_aus", 1.40, 1.55, -.30), ("bruecke", 1.62, .30, -.10))):                         # Fotos schauen heraus
         d = os.path.join(fo, n + ".png"); d = d if os.path.exists(d) else os.path.join(os.environ.get("PROBE", fo), n + ".png")
@@ -1031,7 +1031,12 @@ def akte():
     B.lampe((3.4, 4.2, 5.6), (0, 0, 0), 900, .5, art="SPOT", winkel=46, weich=.8); B.lampe((-2, -4, 4), (0, 0, 0), 30, 3); PUNKTE.update(etikett=(0, .6, .2), stempel=(0, -.7, .2)); B.kamera((.30, -4.2, 4.9), (.0, .14, .05), 37)
 
 
-ALLE = "stadt strasse kreuzung bruecke bruecke_herbst zimmer heizkoerper handy steckdose markt klinik turnhalle block laeden karte litfass briefe kalender akte".split()
+def akte2():
+    """Dieselbe Akte mit aufgedrücktem Stempel (Schlussbild)."""
+    akte("deckel2")
+
+
+ALLE = "stadt strasse kreuzung bruecke bruecke_herbst zimmer heizkoerper handy steckdose markt klinik turnhalle block laeden karte litfass briefe kalender akte akte2".split()
 
 
 def ort_und_tiefe(pfad, b=540, h=960, fern=3000.0):

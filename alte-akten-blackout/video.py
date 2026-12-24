@@ -1,10 +1,11 @@
-"""Bildmischer für ALTE AKTEN · Fall 04 (1080×1920, 30 Bilder/s, bildschirmfüllend).
+"""Bildmischer für ALTE AKTEN · Fall 05 (1080×1920, 30 Bilder/s, bildschirmfüllend).
 
   vx/bin/python video.py <von> <bis>      -> build/frames/f_%05d.jpg
   vx/bin/python video.py bild <sek>…      -> build/probe_<sek>.jpg
 
-Jede Einstellung ist ein Standbild mit Tiefenkarte (3D-Modell: echte Tiefe, KI-Bild: geschätzte Tiefe) oder eine
-Bildfolge aus dem 3D-Modell. Die Kamera bewegt sich wirklich durch die Tiefe (nahe Dinge wandern schneller als ferne).
+Jede Einstellung ist ein Standbild mit Tiefenkarte (3D-Modell: echte Tiefe, KI-Bild: geschätzte Tiefe). Die Kamera bewegt
+sich wirklich durch die Tiefe (nahe Dinge wandern schneller als ferne). Szenen mit Strom gibt es in zwei Zuständen, an und
+aus; das Licht erlischt Block für Block nach einer Karte aus dem 3D-Modell. Feuer, Rauch, Glut und fahrende Autos entstehen hier.
 Gerechnet wird in Helligkeit, am Ende färbt eine Kurve alles rot (schwarz – dunkelrot – rot – creme).
 """
 import math
@@ -19,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import plan as P  # noqa: E402
 import grafik as G  # noqa: E402
+import handy as HA  # noqa: E402
 
 cv2.setNumThreads(1)
 FPS = 30
@@ -29,55 +31,73 @@ clip01, ease_out, ease_io = G.clip01, G.ease_out, G.ease_io
 
 
 # ---------------------------------------------------------------- Bildquellen
-_Q, _ROT = {}, {}
+_Q, _AUS = {}, {}
 
 
-def _tonwert(L, mitte=None):
+def _tonpar(L, mitte=None):
     """Belichtung angleichen: Schwarz- und Weißpunkt, dann die Mitte auf einen festen Wert."""
     a, b = np.percentile(L, 0.6), np.percentile(L, 99.6)
-    L = np.clip((L - a) / max(b - a, 1e-3), 0, 1.15)
+    e = 1.0
     if mitte:
-        m = float(np.clip(np.mean(np.sqrt(np.clip(L, 0, 1))) ** 2, .01, .9))
-        L = np.clip(L, 0, None) ** float(np.clip(math.log(mitte) / math.log(m), .55, 1.6))
-    return L.astype(np.float32)
+        q = np.clip((L - a) / max(b - a, 1e-3), 0, 1)
+        m = float(np.clip(np.mean(np.sqrt(q)) ** 2, .01, .9))
+        e = float(np.clip(math.log(mitte) / math.log(m), .55, 1.6))
+    return float(a), float(b), e
+
+
+def _tonwert(L, par):
+    a, b, e = par
+    return (np.clip((L - a) / max(b - a, 1e-3), 0, 1.15) ** e).astype(np.float32)
 
 
 def _platzhalter(name, e):
     """PROBE=<ordner>: solange ein Bild noch gerechnet wird, das kleine Testbild (oder irgendein fertiges) nehmen."""
     o = os.environ.get("PROBE")
-    d = e["datei"] % 0 if e.get("folge") else e["datei"]
-    if not o or e.get("radar") or os.path.exists(os.path.join(HERE, d)):
+    if not o or os.path.exists(os.path.join(HERE, e["datei"])):
         return e
-    k = os.path.join(o, {"sitze": "schnitt_sitze", "tanks": "schnitt_tanks", "start": "rollen"}.get(name, name) + ".png")
-    return dict(e, datei=k, tiefe=None, folge=False) if os.path.exists(k) else P.BILDER["akte"]
+    k = os.path.join(o, name)
+    if os.path.exists(k + ".png"):
+        return dict(e, datei=k + ".png", aus=k + "_aus.png" if e.get("aus") and os.path.exists(k + "_aus.png") else None, tiefe=None, folge=None)
+    return _platzhalter("akte", P.BILDER["akte"])
 
 
-def quelle(name):
-    """Bild (Helligkeit 0…1, 1080×1920) und Tiefe: ("naehe", 0…1) bei KI-Bildern, ("meter", Z, Brennweite) im Modell."""
-    if name in _Q:
-        return _Q[name]
-    if len(_Q) > 14:
-        _Q.pop(next(iter(_Q)))
-    e = P.BILDER[name]
-    e = _platzhalter(name, e)
-    im = cv2.imread(os.path.join(HERE, e["datei"]), cv2.IMREAD_COLOR)
-    assert im is not None, e["datei"]
-    if e.get("rotmaske"):                                           # Rotes im Bild merken: bleibt später als Einziges rot
-        q = im.astype(np.float32)
-        m = np.clip((q[..., 2] - np.maximum(q[..., 0], q[..., 1]) - 30) / 60, 0, 1)
-        _ROT[name] = cv2.resize(np.dstack([cv2.GaussianBlur(m, (0, 0), .8), q[..., 2] / 255.0]), (BW, BH), interpolation=cv2.INTER_CUBIC)
+def _laden(datei, skala):
+    """Bilddatei als Helligkeit 0…1, auf 9:16 beschnitten und auf Arbeitsgröße gebracht."""
+    im = cv2.imread(os.path.join(HERE, datei), cv2.IMREAD_COLOR)
+    assert im is not None, datei
     g = (im.astype(np.float32) @ np.array([.16, .52, .32], np.float32)) / 255.0
     h, w = g.shape
     zb = min(w, h * BW / BH)
     zh = zb * BH / BW
     x0, y0 = (w - zb) / 2, (h - zh) / 2
     g = g[int(round(y0)):int(round(y0 + zh)), int(round(x0)):int(round(x0 + zb))]
-    skala = e.get("skala", 1.0)
     ziel = (int(BW * skala), int(BH * skala))
     if g.shape[1] != ziel[0]:
         g = cv2.resize(g, ziel, interpolation=cv2.INTER_LANCZOS4 if g.shape[1] < ziel[0] else cv2.INTER_AREA)
         g = g + .45 * (g - cv2.GaussianBlur(g, (0, 0), 1.6))
-    g = _tonwert(g, e.get("mitte", .17))
+    return g, y0, h
+
+
+def quelle(name):
+    """Bild (Helligkeit 0…1, 1080×1920) und Tiefe: ("naehe", 0…1) bei KI-Bildern, ("meter", Z, Brennweite) im Modell."""
+    if name in _Q:
+        return _Q[name]
+    if len(_Q) > 9:
+        alt = next(iter(_Q))
+        _Q.pop(alt)
+        _AUS.pop(alt, None)
+    e = P.BILDER[name]
+    e = _platzhalter(name, e)
+    skala = e.get("skala", 1.0)
+    g, y0, h = _laden(e["datei"], skala)
+    par = _tonpar(g, e.get("mitte", .17))
+    g = _tonwert(g, par)
+    if e.get("aus"):                                                # zweiter Zustand: ohne Strom, gleiche Belichtung
+        q, _, _ = _laden(e["aus"], skala)
+        q = np.clip((q - np.percentile(q, .6)) / max(par[1] - par[0], 1e-3), 0, 1.15) ** (par[2] * e.get("aus_kurve", .80)) * e.get("aus_hell", 1.0)
+        o = cv2.imread(os.path.join(HERE, e["folge"]), cv2.IMREAD_UNCHANGED) if e.get("folge") else None
+        o = np.repeat(np.linspace(0, 1, UH, dtype=np.float32)[:, None], UB, 1) if o is None else o.astype(np.float32) / 65535.0
+        _AUS[name] = (q.astype(np.float32), cv2.resize(o, (g.shape[1], g.shape[0]), interpolation=cv2.INTER_LINEAR))
     if e.get("tiefe"):
         p = os.path.join(HERE, e["tiefe"])
         if p.endswith(".npz"):
@@ -104,8 +124,8 @@ def _probe(K, X, Y):
     return cv2.remap(K, X * (K.shape[1] / BW) - .5, Y * (K.shape[0] / BH) - .5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
-def aufnahme(name, f, rot=False, statt=None):
-    """Bild (rot=True: die Rotmaske) aus Sicht der Kamera f: z Zoom, x/y Bildmitte (0…1), px/py seitliche Bewegung, pz Fahrt nach vorn, dreh Grad."""
+def aufnahme(name, f, statt=None):
+    """Bild (oder statt: ein gleich großes Ersatzbild) aus Sicht der Kamera f: z Zoom, x/y Bildmitte (0…1), px/py seitliche Bewegung, pz Fahrt nach vorn, dreh Grad."""
     g, (art, K, brenn), skala = quelle(name)
     gx, gy = _gx, _gy
     if f.get("dreh"):
@@ -132,10 +152,8 @@ def aufnahme(name, f, rot=False, statt=None):
             d = _probe(K, X, Y) - .45
             X = X0 - px * d - (X0 - cx) * pz * d
             Y = Y0 - py * d - (Y0 - cy) * pz * d
-    if rot:
-        g, skala = _ROT[name], 1.0
     if statt is not None:
-        g = statt
+        g, skala = statt, statt.shape[1] / BW
     mx = cv2.resize(X, (BW, BH), interpolation=cv2.INTER_LINEAR) * skala - .5
     my = cv2.resize(Y, (BW, BH), interpolation=cv2.INTER_LINEAR) * skala - .5
     return cv2.remap(g, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
@@ -268,183 +286,220 @@ def regen(L, t, n=420, staerke=.8, seed=12):
     return L + staerke * cv2.resize(cv2.GaussianBlur(k, (0, 0), .7), (BW, BH), interpolation=cv2.INTER_LINEAR)
 
 
-def strahlen(L, t, staerke=.3, quelle=(.64, -.30)):
-    """Lichtstrahlen unter Wasser, die langsam wandern: Fächer aus einem Punkt über der Oberfläche."""
-    y, x = np.mgrid[0:240, 0:135].astype(np.float32)
-    x, y = (x + .5) / 135, (y + .5) / 240
-    a = np.arctan2((x - quelle[0]) * BW / BH, y - quelle[1])
-    s = (.5 + .5 * np.sin(a * 47 + .9 * t)) * (.5 + .5 * np.sin(a * 83 - 1.4 * t + 1)) + .6 * (.5 + .5 * np.sin(a * 29 - .6 * t + 2)) ** 3 + .35 * (.5 + .5 * np.sin(a * 151 + 2.1 * t)) ** 2
-    s = np.clip(s - .25, 0, 2) * np.exp(-np.maximum(y, 0) / .42) * np.exp(-(a / .52) ** 2)
-    return L + staerke * cv2.resize(s, (BW, BH), interpolation=cv2.INTER_CUBIC) * (1 - .55 * np.clip(L, 0, 1))
-
-
-def blasen(L, t, n=90, staerke=.8, seed=21):
-    """Aufsteigende Luftblasen und schwebende Teilchen unter Wasser."""
-    r = np.random.default_rng(seed)
-    x, y, g = r.uniform(0, BW, n), r.uniform(0, BH, n), r.random(n) ** 3
-    ph = r.uniform(0, 6.28, n)
-    k = np.zeros((BH // 2, BW // 2), np.float32)
-    for i in range(n):
-        yy = (y[i] - (60 + 260 * g[i]) * t) % (BH + 80) - 40
-        xx_ = x[i] + (6 + 14 * g[i]) * math.sin(ph[i] + 3.1 * t)
-        rad = 1.5 + 11 * g[i]
-        cv2.circle(k, (int(xx_ * 4), int(yy * 4)), max(4, int(rad * 4)), float(.35 + .3 * g[i]), 1 if rad > 4 else -1, cv2.LINE_AA, 3)
-        if rad > 5:
-            cv2.circle(k, (int((xx_ - rad * .35) * 4), int((yy - rad * .35) * 4)), max(3, int(rad * .22 * 4)), .8, -1, cv2.LINE_AA, 3)
-    return L + staerke * cv2.resize(cv2.GaussianBlur(k, (0, 0), .8), (BW, BH), interpolation=cv2.INTER_LINEAR)
-
-
-# ---------------------------------------------------------------- Radarschirm (ganz gerechnet)
-def _radar_fest():
-    """Ringe, Achsen, Gradstriche und die angolanische Küste (Natural Earth) um Luanda, 1 Pixel = 0,72 km."""
-    ss = 2
-    k = np.zeros((BH * ss, BW * ss), np.float32)
-    c = (int(RADAR_M[0] * ss), int(RADAR_M[1] * ss))
-    for q in range(1, 5):
-        cv2.circle(k, c, int(RADAR_R * ss * q / 4), .46 if q < 4 else .80, (2 if q < 4 else 5) * ss // 2, cv2.LINE_AA)
-    for w in range(0, 360, 5):
-        a = math.radians(w)
-        l_ = 26 if w % 30 == 0 else 13
-        p, q = RADAR_R * ss, (RADAR_R - l_) * ss
-        cv2.line(k, (int(c[0] + p * math.cos(a)), int(c[1] + p * math.sin(a))), (int(c[0] + q * math.cos(a)), int(c[1] + q * math.sin(a))), .70, ss, cv2.LINE_AA)
-    for w in (0, 45, 90, 135):
-        a = math.radians(w)
-        p = RADAR_R * ss
-        cv2.line(k, (int(c[0] - p * math.cos(a)), int(c[1] - p * math.sin(a))), (int(c[0] + p * math.cos(a)), int(c[1] + p * math.sin(a))), .32, ss, cv2.LINE_AA)
-    import json
-    d = json.load(open(os.path.join(HERE, "raum", "afrika.json"), encoding="utf8"))["land"]
-    fl = np.zeros_like(k)
-    for a3 in ("AGO", "COD", "COG", "GAB", "NAM"):
-        for r in d[a3]["ringe"]:
-            p = np.array(r)
-            x = (p[:, 0] - 13.231) * 111.32 * math.cos(math.radians(8.86)) / .72
-            y = -(p[:, 1] + 8.858) * 110.57 / .72
-            q = np.c_[(x + RADAR_M[0]) * ss, (y + RADAR_M[1]) * ss].astype(np.int32)
-            cv2.fillPoly(fl, [q], .20, cv2.LINE_AA)
-            cv2.polylines(k, [q], True, .66, 2 * ss, cv2.LINE_AA)
-    k = np.maximum(k, fl)
-    k = cv2.resize(k, (BW, BH), interpolation=cv2.INTER_AREA)
-    y, x = np.ogrid[:BH, :BW]
-    d_ = np.hypot(x - RADAR_M[0], y - RADAR_M[1])
-    innen = np.clip(RADAR_R + 3 - d_, 0, 1)
-    grund = .125 + .085 * np.exp(-(d_ / (RADAR_R * .8)) ** 2)
-    n = _rauschfeld(31, 40)
-    n = cv2.resize(n, (BW, BH), interpolation=cv2.INTER_LINEAR)
-    w = np.arctan2(y - RADAR_M[1], x - RADAR_M[0]).astype(np.float32)
-    return (k * innen).astype(np.float32), (grund * innen + .030).astype(np.float32), (n * innen).astype(np.float32), w, d_.astype(np.float32), innen.astype(np.float32)
-
-
-RADAR_M, RADAR_R = (540.0, 780.0), 452.0
-RADAR_ZEILEN = (("TRANSPONDER", "AUS"), ("LICHTER", "AUS"), ("FUNK", "KEINE ANTWORT"), ("SIGNAL", "WEG"))
-_RD = {}
-
-
-def _radar_zeilen():
-    """Messdaten unter dem Schirm: je Zeile ein Bild (0…1)."""
-    from PIL import ImageDraw
-    aus = []
-    for j, (a, b) in enumerate(RADAR_ZEILEN):
-        im = Image.new("L", (BW, BH), 0)
-        d, y = ImageDraw.Draw(im), 1312 + 62 * j
-        d.text((112, y), a, fill=150, font=G.F("mono", 32))
-        d.text((560, y), b, fill=250 if j == 3 else 205, font=G.F("mono", 32))
-        for x in range(112 + int(G.F("mono", 32).getlength(a)) + 18, 540, 14):
-            d.rectangle((x, y + 26, x + 3, y + 29), fill=80)
-        aus.append(np.asarray(im).astype(np.float32) / 255)
-    return aus
-
-
-def radar(t, u, ziel=None):
-    """Umlaufender Strahl mit Nachleuchten; ziel = Anteil der Einstellung, nach dem der Punkt erlischt (None: leerer Schirm)."""
-    if "f" not in _RD:
-        _RD["f"], _RD["z"] = _radar_fest(), _radar_zeilen()
-    k, grund, n, w, d, innen = _RD["f"]
-    a = (t * 2.9) % (2 * math.pi)
-    hinter = np.mod(a - w, 2 * math.pi)                                          # Winkel hinter dem Strahl
-    schweif = np.exp(-hinter / .55) * innen
-    L = grund + k * (.62 + .9 * schweif) + schweif * (.28 + .30 * n) + (hinter < .022) * innen * .80
-    L = L + innen * .10 * (n > .74) * np.exp(-hinter / 1.6)                        # Störflecken
-    if ziel is not None:
-        q = min(1.0, u / ziel)
-        x, y = RADAR_M[0] - 250 * q ** .9 * .74, RADAR_M[1] + 250 * q ** .9 * .67   # nach Südwesten, hinaus auf den Atlantik
-        for j in range(9):                                                         # Spur der letzten Umläufe
-            v_ = max(0.0, q - j * .10)
-            xx_, yy_ = RADAR_M[0] - 250 * v_ ** .9 * .74, RADAR_M[1] + 250 * v_ ** .9 * .67
-            an = (.75 ** j) * (1 if u < ziel else math.exp(-(u - ziel) / .05))
-            if q - j * .10 >= 0 and an > .02:
-                L = L + an * .9 * np.exp(-(((_xx * BW - xx_) ** 2 + (_yy * BH - yy_) ** 2) / (2 * (9 if j == 0 else 5) ** 2)))
-        if u < ziel:
-            r = 34 + 6 * math.sin(t * 18)
-            L = L + .8 * np.exp(-((np.hypot(_xx * BW - x, _yy * BH - y) - r) / 2.6) ** 2)
-        else:                                                                    # letzter Ort bleibt als verblassendes Kreuz
-            b = math.exp(-(u - ziel) / .5)
-            m = (np.minimum(np.abs((_xx * BW - x) - (_yy * BH - y)), np.abs((_xx * BW - x) + (_yy * BH - y))) < 5) & (np.hypot(_xx * BW - x, _yy * BH - y) < 40)
-            L = L + m * .8 * b
-    y0 = int(RADAR_M[1] + RADAR_R + 6)                                              # Spiegelung auf dem Pult
-    n_ = min(BH - y0, y0)
-    sp = cv2.GaussianBlur(L[y0 - n_:y0][::-1].astype(np.float32), (0, 0), 7)
-    L[y0:y0 + n_] += .42 * sp * np.exp(-np.arange(n_, dtype=np.float32)[:, None] / 190)
-    for j, z in enumerate(_RD["z"]):                                                # Zeilen erscheinen nacheinander, die letzte blinkt
-        if u > .06 + .11 * j and (j < 3 or int(t * 7) % 3):
-            L = L + z * .85
-    return L.astype(np.float32)
-
-
-# ---------------------------------------------------------------- drehendes Triebwerk
-_FAN = {}
-
-
-def drehen(name, s, t, von, bis, hell=7.0):
-    """Schaufelrad im Einlauf drehen: Polarbild verschieben, mit der Drehzahl verwischen. von/bis = Drehzahl (rad/s)."""
-    g, _, skala = quelle(name)
-    q = P.punkte(name)
-    if name not in _FAN:
-        cx, cy = q["mitte"][0] * skala, q["mitte"][1] * skala
-        r = math.hypot(q["rand"][0] - q["mitte"][0], q["rand"][1] - q["mitte"][1]) * skala * 1.0
-        n = 1440
-        pol = cv2.warpPolar(g, (int(r), n), (cx, cy), r, cv2.INTER_LINEAR | cv2.WARP_POLAR_LINEAR | cv2.WARP_FILL_OUTLIERS)
-        licht = cv2.GaussianBlur(np.vstack([pol, pol, pol]), (0, 0), sigmaX=2, sigmaY=60)[n:2 * n]        # Beleuchtung bleibt stehen, nur die Schaufeln drehen sich
-        muster = pol / np.maximum(licht, .02)
-        w_ = np.arange(n, dtype=np.float32)[:, None] / n * 2 * np.pi
-        for mitte, st in ((.5, .8), (2.7, .5), (4.4, .65)):                          # einzelne Schaufeln glänzen stärker: Drehung bleibt sichtbar
-            muster = muster * (1 + st * np.exp(-(((w_ - mitte + np.pi) % (2 * np.pi) - np.pi) / .13) ** 2))
-        rn = math.hypot(q["nabe"][0] - q["mitte"][0], q["nabe"][1] - q["mitte"][1]) * skala
-        c_ = np.arange(int(r), dtype=np.float32)[None]
-        ab = (w_ - c_ / rn * 2 * np.pi * 1.05 + np.pi) % (2 * np.pi) - np.pi
-        spirale = np.clip((.30 - np.abs(ab)) / .10, 0, 1) * np.clip((rn * .93 - c_) / 3, 0, 1) * np.clip((c_ - rn * .12) / 4, 0, 1)
-        yy, xx_ = np.mgrid[0:g.shape[0], 0:g.shape[1]].astype(np.float32)
-        ring = np.hypot(xx_ - cx, yy - cy) / r
-        ring = np.clip((ring - 1.0) / .03, 0, 1) * np.clip((1.50 - ring) / .06, 0, 1)                      # Einlauf heller, zum Rand hin mehr
-        grund = g * (1 + 2.4 * ring)
-        _FAN[name] = (cx, cy, r, n, muster, licht, spirale.astype(np.float32), grund.astype(np.float32))
-    cx, cy, r, n, muster, licht, spirale, grund = _FAN[name]
-    d = max(.1, s["t1"] - s["t0"])
-    x = t - s["t0"]
-    w = von + (bis - von) * x / d
-    phi = von * x + .5 * (bis - von) * x * x / d
-    k = int(round(phi / (2 * math.pi) * n))
-    m, sp = np.roll(muster, k, axis=0), np.roll(spirale, k, axis=0)
-    b = int(.45 * abs(w) / 60 / (2 * math.pi) * n) | 1
-    if b > 1:
-        m, sp = (cv2.blur(np.vstack([q_[-b:], q_, q_[:b]]), (1, b))[b:-b] for q_ in (m, sp))
-    m = (m - .55) * 1.35 + .55                                                       # Schaufeln deutlicher
-    R = int(math.ceil(r)) + 2
-    x0, y0 = int(cx) - R, int(cy) - R
-    h_ = np.maximum(m, 0) * licht * hell
-    h_ = np.where(h_ < .60, h_, .60 + .30 * (1 - np.exp(-(h_ - .60) / .30)))                              # hell, ohne auszubrennen
-    neu = cv2.warpPolar(np.maximum(h_, .92 * sp).astype(np.float32), (2 * R, 2 * R), (cx - x0, cy - y0), r,
-                        cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP | cv2.WARP_POLAR_LINEAR | cv2.WARP_FILL_OUTLIERS)      # sonst bleibt außen zufälliger Speicher stehen
-    yy, xx_ = np.mgrid[0:2 * R, 0:2 * R]
-    rr = np.hypot(xx_ - (cx - x0), yy - (cy - y0))
-    a = np.clip((r - 3 - rr) / 4, 0, 1)
-    g = grund.copy()
-    t_ = g[y0:y0 + 2 * R, x0:x0 + 2 * R]
-    t_[:] = t_ * (1 - a) + neu * a
-    return g
-
-
 _xx = (np.arange(BW, dtype=np.float32) / BW)[None]
 _yy = (np.arange(BH, dtype=np.float32) / BH)[:, None]
+
+
+# ---------------------------------------------------------------- Strom weg, Strom wieder da
+_WEG = (np.array([-.02, 0, .034, .068, .102, .136, .17, .26], np.float32), np.array([1, .12, .92, .08, .55, .05, .16, 0], np.float32))
+_DA = (np.array([-.02, 0, .034, .068, .102, .136, .22, .50], np.float32), np.array([0, .80, .06, 1.0, .25, 1.30, 1.12, 1], np.float32))
+
+
+def _verlauf(tau, tab):
+    """Helligkeit nach Zeit seit dem Umschalten, für ein ganzes Feld über eine feine Tabelle."""
+    n = 640
+    q = np.interp(np.linspace(-.04, .60, n), *tab).astype(np.float32)
+    return q[np.clip((tau + .04) * ((n - 1) / .64), 0, n - 1).astype(np.int32)]
+
+
+def strom(name, s, t):
+    """Mischung der beiden Zustände: s["strom"] = "aus" oder dict(ab, dauer, an, zuck). Jeder Block hat seinen eigenen Zeitpunkt."""
+    A = quelle(name)[0]
+    B, o = _AUS[name]
+    e = s.get("strom")
+    if e == "aus":
+        return B
+    if s.get("feuer"):                                              # Feuerschein statt Netz: flackert, wächst
+        return B + (A - B) * feuerschein(s, t)
+    if not e:
+        return A
+    tau = t - e["ab"]
+    d = e.get("dauer", .5)
+    if tau < -.03:
+        w = 0.0 if e.get("an") else 1.0
+    elif tau > d + .55:
+        w = 1.0 if e.get("an") else 0.0
+    else:
+        w = _verlauf(tau - o * d, _DA if e.get("an") else _WEG)
+    for z in e.get("zuck", ()):                                     # Spannung sackt kurz ab
+        q = t - z
+        if 0 <= q < .30:
+            w = w * float(np.interp(q, [0, .034, .068, .102, .17, .30], [.45, .95, .35, .80, .62, 1]))
+    return B + (A - B) * w
+
+
+# ---------------------------------------------------------------- Feuer, Rauch, Glut
+def _wabern(t, ph=0.0):
+    """Unruhe des Feuers, 0…1."""
+    return .5 + .22 * math.sin(t * 11.3 + ph) + .16 * math.sin(t * 17.9 + 2.1 * ph + 1) + .12 * math.sin(t * 29.7 + ph * .7 + 2)
+
+
+def _wuchs(s, t):
+    e = s["feuer"]
+    return ease_out((t - e["ab"]) / e.get("wachs", .7)) if t >= e["ab"] else 0.0
+
+
+def feuerschein(s, t):
+    g = _wuchs(s, t)
+    stich = 1.5 * math.exp(-max(0.0, t - s["feuer"]["ab"]) / .07) if t >= s["feuer"]["ab"] else 0.0        # Lichtbogen im ersten Augenblick
+    return (.72 + .50 * (_wabern(t) - .5)) * g * s["feuer"].get("schein", 1.0) + stich
+
+
+def _kachel(seed):
+    """Rauschen 256×256, in beiden Richtungen nahtlos."""
+    r = np.random.default_rng(seed)
+    a = np.zeros((256, 256), np.float32)
+    for k, amp in ((4, 1.0), (8, .6), (16, .36), (32, .2)):
+        q = np.tile(r.random((k, k)).astype(np.float32), (3, 3))
+        a += amp * cv2.resize(q, (768, 768), interpolation=cv2.INTER_CUBIC)[256:512, 256:512]
+    a -= a.min()
+    return a / a.max()
+
+
+def _hol(n, x, y):
+    if n not in _FELD:
+        _FELD[n] = _kachel(n)
+    return cv2.remap(_FELD[n], np.mod(x, 255.0).astype(np.float32), np.mod(y, 255.0).astype(np.float32), cv2.INTER_LINEAR)
+
+
+def flamme(L, t, x, y, b, h, ph=0.0, staerke=1.0, deck=None):
+    """Eine Flammenzunge: Fuß bei (x, y), halbe Breite b, Höhe h (Pixel); deck = was davorsteht (1 = verdeckt)."""
+    if h < 8 or b < 4:
+        return
+    st = 2
+    x0, x1, y0, y1 = int(x - 1.7 * b), int(x + 1.7 * b), int(y - 1.45 * h), int(y + .10 * h)
+    x0, x1, y0, y1 = max(0, x0), min(BW, x1), max(0, y0), min(BH, y1)
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        return
+    X, Y = np.meshgrid(np.arange(x0, x1, st, dtype=np.float32), np.arange(y0, y1, st, dtype=np.float32))
+    v = (y - Y) / h
+    zug = _hol(901, X * .10 + ph * 37, Y * .16 + t * 95 + ph * 71) - .5                              # Zunge weicht seitlich aus
+    u = (X - x) / b + 1.5 * zug * np.clip(v, 0, 1.4)
+    n = .62 * _hol(902, u * 34 + ph * 53, v * 46 + t * 118 + ph * 29) + .38 * _hol(903, u * 74 + ph * 11, v * 92 + t * 205 + ph * 7)
+    breite = np.sqrt(np.clip(1.12 - v, .0, 1)) * (.62 + .50 * np.clip(v * 3.2, 0, 1) * np.clip(1.3 - v, 0, 1))
+    k = 1 - np.abs(u) / np.maximum(breite, .03)
+    I = np.clip(k * 1.35 + (n - .52) * (1.3 + 2.1 * np.clip(v, 0, 1.3)) - .42 * np.clip(v, 0, 2), 0, 1) * np.clip((v + .10) / .12, 0, 1)
+    I = cv2.resize(I, (x1 - x0, y1 - y0), interpolation=cv2.INTER_LINEAR)
+    if deck is not None:
+        I = I * (1 - .86 * deck[y0:y1, x0:x1])
+    q = L[y0:y1, x0:x1]
+    q *= 1 - .80 * I
+    q += staerke * (1.18 * I ** 1.15)
+
+
+def rauch(L, t, x, y, b, h, dichte=.6, schein=.16):
+    """Schwarzer Qualm steigt auf und zieht nach rechts weg, unten vom Feuer angeleuchtet."""
+    st = 4
+    X, Y = np.meshgrid(np.arange(0, BW, st, dtype=np.float32), np.arange(0, BH, st, dtype=np.float32))
+    v = (y - Y) / h
+    m = x + b * (.55 * v + .95 * np.clip(v, 0, 3) ** 1.6)
+    p = np.clip(1.15 - np.abs(X - m) / (b * (.55 + 1.5 * np.clip(v, 0, 3))), 0, 1) * np.clip(v / .15, 0, 1) * np.clip(1.9 - v, 0, 1)
+    n = .60 * _hol(904, X * .115 - t * 9, Y * .115 + t * 46) + .40 * _hol(905, X * .30 - t * 16, Y * .30 + t * 88)
+    d = np.clip((n - .30) * 2.6, 0, 1) * np.clip(p * 1.6, 0, 1)
+    hell = d * (.35 + 1.1 * n) * np.exp(-np.clip(v, 0, 9) * 1.5) * schein * (.7 + .6 * _wabern(t))
+    d, hell = (cv2.resize(q, (BW, BH), interpolation=cv2.INTER_CUBIC) for q in (d.astype(np.float32), hell.astype(np.float32)))
+    return L * (1 - dichte * np.clip(d, 0, 1)) + np.clip(hell, 0, 1)
+
+
+def glut(L, t, x, y, b, h, n=60, seed=14, staerke=1.0):
+    """Glutfunken steigen aus dem Feuer auf, taumeln und verlöschen."""
+    r = np.random.default_rng(seed)
+    k = np.zeros((BH // 2, BW // 2), np.float32)
+    for i in range(n):
+        T, ph = r.uniform(.8, 2.1), r.random()
+        u0 = t / T + ph
+        u = u0 % 1.0
+        q = np.random.default_rng(int(u0) * 131 + i)
+        a, wx, tief = q.uniform(-1, 1), q.uniform(-.4, 1.5), q.uniform(.35, 1.0)
+        def ort(w):
+            return x + b * (a * .8 + wx * w * 1.6 + .22 * math.sin(9 * w + 6 * ph)), y - h * (.25 + 1.75 * tief * w ** .85)
+        (xa, ya), (xb, yb) = ort(max(0, u - .035)), ort(u)
+        cv2.line(k, (int(xa * 4), int(ya * 4)), (int(xb * 4), int(yb * 4)), float((1.25 - .9 * u) * (1 if q.random() < .8 else .5)), 2 if tief > .8 else 1, cv2.LINE_AA, 3)
+    k = k + 1.1 * cv2.GaussianBlur(k, (0, 0), 3.5)
+    return L + staerke * cv2.resize(k, (BW, BH), interpolation=cv2.INTER_LINEAR)
+
+
+def _davor(name, f, Z):
+    """Was näher ist als Z (Meter), aus Sicht der Kamera: 1 = steht vor dem Feuer."""
+    art, K, _ = quelle(name)[1]
+    if art != "meter":
+        return None
+    m = cv2.resize(np.clip((Z - K) / .35, 0, 1).astype(np.float32), (BW, BH), interpolation=cv2.INTER_LINEAR)
+    return aufnahme(name, f, statt=m)
+
+
+def feuer(L, s, t, f):
+    """Brand an den Punkten aus dem 3D-Modell: Qualm hinten, Flammen, Glut; Größe in Metern, damit es überall stimmt."""
+    g, name, e = _wuchs(s, t), s["bild"], s["feuer"]
+    if g <= 0:
+        return L
+    q = P.punkte(name)
+    brenn = P.BILDER[name]["linse"] / 36.0 * BH
+    orte = [(k, *G.schirm(f, *q[k][:3], brenn), q[k][2]) for k in ("feuer2", "feuer") if k in q]
+    m = [brenn / max(1.0, z - f.get("pz", 0)) * f["z"] for *_, z in orte]                             # Pixel je Meter
+    k, x, y, z = orte[-1]
+    st = e.get("staerke", 1.0) * g
+    L = rauch(L, t, x, y - .8 * m[-1], 1.5 * m[-1], 5.2 * m[-1], .62 * min(1, st), .20 * st)
+    hof = np.exp(-(((_xx * BW - x) / (3.4 * m[-1])) ** 2 + ((_yy * BH - y + 1.0 * m[-1]) / (2.9 * m[-1])) ** 2))
+    L = L + hof.astype(np.float32) * .30 * st * (.6 + .8 * _wabern(t))
+    for (k, x, y, z), p in zip(orte, m):
+        d = _davor(name, f, z - .55)
+        for j, (dx, b, h) in enumerate(((-1.35, .50, 1.5), (1.25, .55, 1.7), (-.55, .62, 2.5), (.60, .60, 2.2), (.05, .78, 3.1))):
+            ph = j * 1.7 + (3.1 if k == "feuer" else 0)
+            hh = h * p * st * (.80 + .42 * _wabern(t, ph))
+            flamme(L, t, x + dx * p * (.4 + .6 * g), y + .25 * p, b * p * (.55 + .45 * g), hh, ph, 1.0, d)
+    return glut(L, t, x, y, 1.6 * m[-1], 4.4 * m[-1], int(70 * min(1, st)), staerke=min(1.0, st))
+
+
+# ---------------------------------------------------------------- Autos auf der Allee: im Dunkeln das Einzige, was noch leuchtet
+_KAM = dict(stadt=((-9, -58, 74), (16, 900, 14), 25), handy=((.10, -2.62, 3.05), (.06, .10, .02), 38))
+
+
+def _welt(name, p):
+    """Weltpunkte (n,3) -> Bildpunkt und Tiefe, gleiche Kamera wie im 3D-Modell."""
+    o, z, l_ = _KAM[name]
+    o, z = np.array(o, float), np.array(z, float)
+    v = (z - o) / np.linalg.norm(z - o)
+    re = np.cross(v, [0, 0, 1.0])
+    re /= np.linalg.norm(re)
+    q = np.asarray(p, float) - o
+    T = q @ v
+    b = l_ / 36.0 * BH
+    return BW / 2 + b * (q @ re) / T, BH / 2 - b * (q @ np.cross(re, v)) / T, T
+
+
+def verkehr(L, t, name, f, n=30, staerke=1.0):
+    r = np.random.default_rng(17)
+    k, b = np.zeros((BH // 2, BW // 2), np.float32), P.BILDER[name]["linse"] / 36.0 * BH
+    boden = np.zeros_like(k)
+    for x, richtung, v in ((-7.9, -1, 17.0), (-12.0, -1, 14.5), (7.9, 1, 16.5), (12.0, 1, 14.0)):
+        y0 = np.cumsum(r.uniform(18, 95, n))
+        lang = y0[-1] + 40
+        y = 12 + np.mod(y0 + richtung * v * t, lang)
+        for yy in y:
+            if yy > 1500:
+                continue
+            X, Y, Z = _welt(name, [(x - .62, yy, .7), (x + .62, yy, .7), (x, yy + richtung * 9, .05), (x, yy + richtung * 15, .05)])
+            P_ = [G.schirm(f, a, b_, z, b) for a, b_, z in zip(X, Y, Z)]
+            p = b / Z[0] * f["z"]
+            ran = min(1.0, (yy - 8) / 30) * min(1.0, (1500 - yy) / 300)
+            for px, py in P_[:2]:
+                cv2.circle(k, (int(px * 4), int(py * 4)), int(max(3.4, .42 * p * 4)), float((1.5 if richtung < 0 else .62) * ran), -1, cv2.LINE_AA, 3)
+            if richtung < 0:                                        # Lichtkegel auf der Straße
+                cv2.line(boden, tuple(int(q * 4) for q in P_[2]), tuple(int(q * 4) for q in P_[3]), float(.62 * ran), max(1, int(1.7 * p / 2)), cv2.LINE_AA, 3)
+    k = k + 1.6 * cv2.GaussianBlur(k, (0, 0), 3.0) + 1.2 * cv2.GaussianBlur(k, (0, 0), 9) + cv2.GaussianBlur(boden, (0, 0), 2.6)
+    return L + staerke * cv2.resize(k, (BW, BH), interpolation=cv2.INTER_LINEAR)
+
+
+def kerzen(L, t, name, f, orte, r=300, staerke=.30):
+    """Kerzenlicht atmet: der Schein um jede Flamme schwankt."""
+    q = P.punkte(name)
+    for j, k in enumerate(orte):
+        x, y = G.schirm(f, *(q[k][:2] if isinstance(k, str) else (k[0] * BW, k[1] * BH)))
+        d = ((_xx * BW - x) ** 2 + (_yy * BH - y) ** 2) / (r * f["z"]) ** 2
+        w = staerke * (_wabern(t * .62, j * 2.3) - .5) * 2
+        L = L * (1 + w * np.exp(-d * .8)) + .05 * (1 + w) * np.exp(-d * 5)
+    return L.astype(np.float32)
 
 
 def rundumlicht(L, t, takt=.76, staerke=.9, mitte=.5):
@@ -532,19 +587,18 @@ def kamera(s, t):
 def einstellung(s, t, i):
     f, u = kamera(s, t)
     name = s["bild"]
-    e = P.BILDER[name]
-    if e.get("radar"):
-        L = radar(t, u, s["fx"]["radar"]["ziel"])
-        M = np.float32([[1 / f["z"], 0, RADAR_M[0] * (1 - 1 / f["z"])], [0, 1 / f["z"], RADAR_M[1] * (1 - 1 / f["z"])]])
-        L = cv2.warpAffine(L, M, (BW, BH), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
-    elif s.get("fx", {}).get("fan") and not (os.environ.get("PROBE") and not os.path.exists(os.path.join(HERE, e["datei"]))):
-        L = aufnahme(name, f, statt=drehen(name, s, t, **s["fx"]["fan"]))
-    elif _platzhalter(name, e).get("folge"):                         # Bildfolge aus dem 3D-Modell
-        k = (t - s["t0"]) * s.get("schnell", 1.0) + s.get("ab", 0.0)
-        k = int(min(max(0, k * e["fps"]), e["n"] - 1))
-        L = folge(name, k, f)
+    quelle(name)
+    if name in _AUS and (s.get("strom") or s.get("feuer")):
+        L = aufnahme(name, f, statt=strom(name, s, t))
+    elif s.get("handy"):                                            # Bildschirm im Modell lebt: Akku, Netzbalken, Meldungen
+        g = quelle(name)[0]
+        X, Y, _ = _welt(name, HA.ecken_im_modell())
+        k = g.shape[1] / BW
+        L = aufnahme(name, f, statt=HA.aufsetzen(g, [(a * k, b * k) for a, b in zip(X, Y)], t, s["handy"]))
     else:
         L = aufnahme(name, f)
+    if s.get("feuer"):
+        L = feuer(np.maximum(L, 0).astype(np.float32), s, t, f)
     puls = P.kick_puls(t)
     fx = s.get("fx", {})
     if "roehre" in fx:
@@ -556,6 +610,8 @@ def einstellung(s, t, i):
         L = taschenlampe(L, t, (x, y), b.get("r", .30), b.get("dunkel", .22), b.get("stark", 1.55))
     if "rundum" in fx:
         L = rundumlicht(L, t - s["t0"], fx["rundum"])
+    if "verkehr" in fx:
+        L = verkehr(L, t, name, f, staerke=fx["verkehr"])
     if "dunst" in fx:
         L = dunst(L, t, fx["dunst"])
     if "staub" in fx:
@@ -564,10 +620,8 @@ def einstellung(s, t, i):
         L = schnee(L, t, staerke=fx["schnee"])
     if "regen" in fx:
         L = regen(L, t, staerke=fx["regen"])
-    if "strahlen" in fx:
-        L = strahlen(L, t, fx["strahlen"])
-    if "blasen" in fx:
-        L = blasen(L, t, staerke=fx["blasen"])
+    if "kerzen" in fx:
+        L = kerzen(L, t, name, f, fx["kerzen"])
     if "funken" in fx:
         L = funken(L, t, fx["funken"])
     if "blitz" in fx:                                              # Kamerablitz der Spurensicherung
@@ -580,27 +634,6 @@ def einstellung(s, t, i):
     return L * (.93 + .17 * puls), f, u
 
 
-_FOLGE = {}
-
-
-def folge(name, k, f):
-    """Ein Bild der 3D-Bildfolge, mit derselben Kamerabewegung wie Standbilder (Tiefe des Anfangsbilds)."""
-    e = P.BILDER[name]
-    if (name, k) not in _FOLGE:
-        if len(_FOLGE) > 6:
-            _FOLGE.pop(next(iter(_FOLGE)))
-        im = cv2.imread(os.path.join(HERE, e["datei"] % k), cv2.IMREAD_COLOR)
-        g = (im.astype(np.float32) @ np.array([.16, .52, .32], np.float32)) / 255.0
-        if g.shape[1] != BW:
-            g = cv2.resize(g, (BW, BH), interpolation=cv2.INTER_CUBIC)
-            g = g + .5 * (g - cv2.GaussianBlur(g, (0, 0), 1.8))
-        _FOLGE[(name, k)] = np.clip(g, 0, 1.1).astype(np.float32) ** e.get("gamma", .85)
-    g = _FOLGE[(name, k)]
-    z = f["z"]
-    M = np.float32([[1 / z, 0, f["x"] * BW - BW / 2 / z], [0, 1 / z, f["y"] * BH - BH / 2 / z]])
-    return cv2.warpAffine(g, M, (BW, BH), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT_101)
-
-
 def bild(i):
     t = (i - 1) / FPS
     S = P.schnitte()
@@ -609,14 +642,6 @@ def bild(i):
     L, f, u = einstellung(s, t, i)
     L = L * VIG
     p = faerben(L)
-    if s["bild"] in _ROT:                                          # graues Bild, nur das Rote leuchtet
-        q = aufnahme(s["bild"], f, True)
-        m = np.clip(q[..., :1], 0, 1)
-        grau = np.clip(L, 0, 1.1)[..., None] ** 1.15 * np.array([214, 206, 208], np.float32) + np.array([8, 5, 6], np.float32)
-        glut = cv2.GaussianBlur(cv2.resize(m[..., 0], (270, 480)), (0, 0), 14)
-        glut = cv2.resize(glut, (BW, BH))[..., None] * np.array([120, 8, 10], np.float32) * (.75 + .5 * P.kick_puls(t))
-        r = np.clip(q[..., 1:2], 0, 1) * (1.05 + .22 * P.kick_puls(t))
-        p = grau * (1 - m) + np.minimum(255, r * np.array([262, 22, 28], np.float32) + np.clip(r - .8, 0, 1) * 120) * m + glut * (1 - .6 * m)
     if s.get("dunkel"):
         p *= s["dunkel"]
     # Schrift und Grafik

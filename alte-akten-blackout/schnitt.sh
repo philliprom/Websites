@@ -9,7 +9,7 @@ ffmpeg -nostdin -loglevel error -y -framerate 30 -i build/frames/f_%05d.jpg -c:v
 for v in "" _mit_beat; do
   m=build/mix_ohne_beat.wav; [ -n "$v" ] && m=build/mix.wav; [ -f $m ] || continue
   ( ffmpeg -nostdin -loglevel error -y -i build/bild.mp4 -i $m -map 0:v -map 1:a -c:v copy -c:a aac -aac_pns 0 \
-      -b:a 192k -shortest -movflags +faststart out/alte_akten_luanda${v}.mp4
-    $S/vx/bin/python lautheit.py out/alte_akten_luanda${v}.mp4 $m -14.0 ) &
+      -b:a 192k -shortest -movflags +faststart out/alte_akten_blackout${v}.mp4
+    $S/vx/bin/python lautheit.py out/alte_akten_blackout${v}.mp4 $m -14.0 ) &
 done
 wait

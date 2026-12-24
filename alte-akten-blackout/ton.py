@@ -1,4 +1,4 @@
-"""Ton für ALTE AKTEN: Fall 04 läuft ohne Beat, nur mit der Stimme. Die Bearbeitung der Stimme ist dieselbe wie in Fall 03.
+"""Ton für ALTE AKTEN: Fall 05 läuft ohne Beat, nur mit der Stimme. Die Bearbeitung der Stimme ist dieselbe wie in Fall 03.
 
   vx/bin/python ton.py     -> build/mix_ohne_beat.wav (nur Stimme); liegt build/beat.wav vor, zusätzlich build/mix.wav (mit Beat)
 Keine Geräusche.

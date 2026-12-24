@@ -1,4 +1,4 @@
-"""Bauteile für Fall 04 (Blender 5.3, Cycles auf der CPU): dreistrahliges Passagierflugzeug, Flughafen, Tanks.
+"""Bauteile und Rechenwerkzeug (Blender 5.3, Cycles auf der CPU), übernommen aus Fall 04.
 
 Alles aus Zahlen gebaut, keine fremden Modelle, keine Beschriftung, keine Marke. Maße nach öffentlichen Typdaten:
 Länge 46,7 m, Spannweite 32,9 m, Höhe 10,4 m, Rumpfdurchmesser 3,76 m.

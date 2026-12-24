@@ -58,76 +58,7 @@ def weg(im, *polygone):
     return Image.fromarray(np.clip(a * (1 - k) + b * k, 0, 255).astype(np.uint8))
 
 
-def spiegelung(im, glas, gesicht, r, richtung=(.36, -.93), breite=64):
-    """Erfundenes Gesicht im Bilderrahmen verdecken: weich zeichnen und eine Lichtspiegelung im Glas darüberlegen.
-    Bei einem echten Fall soll niemand glauben, das sei der verschwundene Mann."""
-    import cv2
-    a = np.asarray(im).astype(np.float32)
-    h, w = a.shape[:2]
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    g = np.zeros((h, w), np.uint8)
-    cv2.fillPoly(g, [np.array(glas, np.int32)], 255)
-    g = cv2.GaussianBlur(cv2.erode(g, np.ones((5, 5), np.uint8)).astype(np.float32) / 255, (0, 0), 1.6)
-    k = np.clip(1.35 - np.hypot((x - gesicht[0]) / r[0], (y - gesicht[1]) / r[1]), 0, .35) / .35 * g
-    a = a * (1 - k[..., None]) + cv2.GaussianBlur(a, (0, 0), 17) * k[..., None]
-    d = np.array(richtung) / np.hypot(*richtung)
-    quer = (x - gesicht[0]) * -d[1] + (y - gesicht[1]) * d[0]
-    laengs = (x - gesicht[0]) * d[0] + (y - gesicht[1]) * d[1]
-    band = np.clip((breite - np.abs(quer)) / 16 + .5, 0, 1) + .55 * np.clip((9 - np.abs(quer - breite - 34)) / 6 + .5, 0, 1)
-    band *= (.62 + .38 * np.clip((laengs + 60) / 200, 0, 1)) * np.clip((laengs + 330) / 160, 0, 1) * g
-    licht = np.array([214, 206, 196], np.float32)
-    a += (licht - a) * (band * .86)[..., None]
-    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-
-
-def grau(im):
-    """Helligkeit wie in video.py: die Videos sind einfarbig, deshalb reicht sie zum Zusammensetzen."""
-    return np.asarray(im).astype(np.float32) @ np.array([.32, .52, .16], np.float32)
-
-
-def jet_dahinter(im, tiefe):
-    """Zwei Männer: Das KI-Modell malte ein anderes Flugzeug (Triebwerke an den Flügeln). Himmel, Maschine und Horizont kommen deshalb
-    aus dem 3D-Modell (raum/szenen3d.py maenner_jet, gleiche Augenhöhe und gleicher Horizont), Männer, Boden und Schatten bleiben."""
-    import cv2
-    w, h = im.size
-    g = grau(im)
-    m3 = grau(Image.open(os.path.join(HERE, "..", "raum", "bild", "maenner_jet.png")).convert("RGB").resize((w, h), Image.LANCZOS))
-    D = cv2.resize(tiefe.astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
-    s = MAENNER
-    y = np.arange(h)[:, None] / h
-    grenze = np.interp(np.arange(h) / h, *s["tiefe"])[:, None]                          # ab dieser Nähe gehört ein Punkt zu den Männern
-    M = np.clip((D - grenze) / .05 + .5, 0, 1)
-    M *= (np.abs(np.arange(w)[None] / w - .52) < .36)
-    M = np.clip(cv2.ximgproc.guidedFilter((g / 255).astype(np.float32), M.astype(np.float32), 9, 4e-4) if hasattr(cv2, "ximgproc") else gefuehrt(g / 255, M, 7, 3e-4), 0, 1)
-    M = np.clip((M - .18) / .64, 0, 1)
-    band = (int(s["band"][0] * h), int(s["band"][1] * h))
-    boden = (M[band[0]:band[1]] < .05)
-    f = np.median(g[band[0]:band[1]][boden]) / max(1.0, np.median(m3[band[0]:band[1]][boden]))        # Helligkeit an der Nahtstelle angleichen
-    v = np.clip((y - s["band"][0]) / (s["band"][1] - s["band"][0]), 0, 1); v = v * v * (3 - 2 * v)
-    m3 = m3 * (1 + (np.clip(f, .4, 2.2) - 1) * np.clip((y - .44) / .06, 0, 1))
-    hinten = m3 * (1 - v) + g * v
-    aus = hinten * (1 - M) + g * M
-    aus += np.random.default_rng(4).normal(0, 2.0, aus.shape) * (1 - v) * (1 - M)
-    return Image.fromarray(np.clip(aus, 0, 255).astype(np.uint8)).convert("RGB")
-
-
-def gefuehrt(I, p, r, eps):
-    """Kantenerhaltender Filter (guided filter), nur mit Mittelwertfiltern."""
-    import cv2
-    I, p = I.astype(np.float32), p.astype(np.float32)
-    k = (2 * r + 1, 2 * r + 1); b = lambda q: cv2.blur(q, k)
-    mI, mp = b(I), b(p)
-    a = (b(I * p) - mI * mp) / (b(I * I) - mI * mI + eps)
-    return b(a) * I + b(mp - a * mI)
-
-
-MAENNER = dict(tiefe=([.0, .60, .70, 1.0], [.42, .42, .55, .9]), band=(.505, .575))
-RETUSCHE = {
-    "cockpit": lambda im: im.crop((2, 46, 766, 1404)),                                   # rechts am Rand saß eine dritte Person, an Bord waren nur zwei
-    "zerlegt": lambda im: weg(im, [(126, 731), (168, 713), (173, 721), (164, 730), (130, 739)], [(544, 731), (581, 720), (587, 731), (551, 744)]),
-    "guinea": lambda im: weg(im, [(200, 584), (223, 582), (227, 613), (202, 617)]),       # Zeichen am Leitwerk
-    "familie": lambda im: spiegelung(im, [(183, 530), (464, 488), (541, 840), (258, 914)], (338, 612), (74, 98)),
-}
+RETUSCHE = {}
 
 
 def tiefe_von(im, P, M):
@@ -164,8 +95,6 @@ def main():
         if P is None:
             P = AutoImageProcessor.from_pretrained(modell)
             M = AutoModelForDepthEstimation.from_pretrained(modell).eval()
-        if n == "maenner":
-            im = jet_dahinter(im, tiefe_von(im, P, M))
         w, h = im.size
         b = min(w, h * 9 / 16)
         im = im.crop((int((w - b) / 2), 0, int((w + b) / 2), h))
