@@ -73,7 +73,34 @@ def blatt_davor(im):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = dict(gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor)
+def eigene_tragflaeche(im):
+    """Vor dem Fenster flog ein ganzes zweites Flugzeug. Stattdessen: die eigene Tragfläche mit zwei Triebwerken, vom Fensterplatz aus
+    gesehen (raum/film.py tragflaeche), hinter denselben Regentropfen."""
+    a = np.asarray(im, np.float32).copy()
+    o, u = 548, 738                                                                       # Zeilen mit dem fremden Flugzeug: Himmel von oben und unten hineinziehen
+    n = u - o
+    w = (np.arange(n) / n)[:, None, None].astype(np.float32)
+    w = w * w * (3 - 2 * w)
+    oben, unten = a[o - n:o][::-1], a[u:u + n][::-1]
+    a[o:u, 96:590] = (oben * (1 - w) + unten * w)[:, 96:590]
+    a[o:u, 536:586] = a[o:u, 486:536][:, ::-1]                                            # dort lag gespiegelter Fensterrahmen
+    oeffnung = _maske(a.shape, [(150, 300), (190, 258), (250, 240), (440, 252), (520, 290), (566, 360), (584, 450), (584, 760), (570, 830), (530, 885), (460, 908), (250, 920), (170, 890), (120, 820), (102, 720),
+                                (100, 480), (112, 390)], 1.2)
+    f = cv2.imread(os.path.join(HERE, "..", "raum", "film", "tragflaeche_000.png"), cv2.IMREAD_UNCHANGED).astype(np.float32)
+    f = cv2.resize(f, (500, 706), interpolation=cv2.INTER_AREA)
+    f, al = f[..., 2::-1], f[..., 3:] / 255
+    g = 255 * (f.mean(2, keepdims=True) / 255) ** 1.5 * .90 * np.array([.94, .98, 1.06], np.float32)
+    x, y = 92, 262
+    v = np.zeros_like(a)
+    m = np.zeros((*a.shape[:2], 1), np.float32)
+    v[y:y + 706, x:x + 500], m[y:y + 706, x:x + 500] = g, al
+    tropfen = a - cv2.GaussianBlur(a, (0, 0), 7)                                          # Tropfen und Schlieren auf der Scheibe liegen davor
+    v += np.clip(tropfen, -22, 26) * .55
+    m = m * oeffnung
+    return Image.fromarray((a * (1 - m) + v * m).clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):

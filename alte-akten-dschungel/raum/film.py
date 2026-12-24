@@ -3,7 +3,7 @@
   film.py <name> <proben> [von bis schritt]      -> raum/film/<name>_%03d.png und <name>.json (Bildpunkte für Feuer und Funken)
 flug: Maschine im Gewitter · bruch: sie zerbricht · oben: Sitzreihe im freien Fall von oben · seite: dieselbe von schräg hinten,
 sie kippt nach hinten, bis das Mädchen kopfüber hängt · kopf: kopfüber von schräg vorn (nicht mehr verwendet, der Umriss war schwer zu lesen)
-suche: Suchflugzeug senkrecht von oben (ein Bild)"""
+suche: Suchflugzeug senkrecht von oben (ein Bild) · tragflaeche: Blick vom Fensterplatz hinter der Tragfläche (ein Bild, für bilder/fertig.py)"""
 import json
 import math
 import os
@@ -19,8 +19,8 @@ import bau as B
 import modelle as M
 
 ORD = os.path.join(B.HERE, "film")
-GR = dict(flug=(720, 1280), bruch=(720, 1280), oben=(880, 880), kopf=(880, 1160), seite=(960, 1040), suche=(520, 520))
-N = dict(flug=66, bruch=60, oben=112, kopf=100, seite=112, suche=1)
+GR = dict(flug=(720, 1280), bruch=(720, 1280), oben=(880, 880), kopf=(880, 1160), seite=(960, 1040), suche=(520, 520), tragflaeche=(756, 1068))
+N = dict(flug=66, bruch=60, oben=112, kopf=100, seite=112, suche=1, tragflaeche=1)
 FPS = 30
 Z = math.sin, math.cos
 rot = lambda w, a: Matrix.Rotation(math.radians(w), 4, a)
@@ -96,6 +96,10 @@ def seite(i):
 
 def suche(i):
     klar(); e, _ = M.flugzeug(drehen=.4, hell=.75); e.matrix_world = weg(-15.5, 0, 0); B.lampe((-20, 16, 40), (0, 0, 0), 60000, 12); B.kamera((0, 0, 60), (0, 0, 0), 64); bpy.context.scene.camera.rotation_euler = (0, 0, math.radians(-90)); return {}
+
+
+def tragflaeche(i):
+    klar(); M.flugzeug(drehen=.9, hell=.55); B.lampe((4, 26, 22), (12, 7, 0), 30000, 10).visible_glossy = False; B.lampe((30, 14, 10), (12, 7, 0), 5200, 8); B.lampe((-14, 18, -4), (10, 8, 0), 6000, 8); B.kamera((18.6, 1.95, .75), (11.4, 8.4, -.60), 26, math.radians(6)); return {}
 
 
 if __name__ == "__main__":
