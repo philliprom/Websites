@@ -136,7 +136,7 @@ SCHNITTE = [
     S("l07.19", "urwald", f((1.30, 1.06), .5, (.58, .5), px=(-34, 34), pz=(.10, 0)), fx=dict(dunst=.16, blaetter=.8)),
     S("l07.22", "sturz", f((1.0, 1.0)), sturz=dict(breite=(26, 1500), dreh=(0, 30), wolken=(), kranz=.0, wackeln=.0, my=-.12)),
     # Die Suche
-    S("l08", "suche", f((1.0, 1.10)), suche=dict(gross=.34)),
+    S("l08", "suche", f((1.0, 1.10)), suche=dict(gross=.34, ph=-1.5, bahn=(.5, .37, .24, .10))),
     S("l08.3", "suchflug", f((1.04, 1.22), .5, (.5, .46), px=(-30, 30)), fx=dict(dunst=.10)),
     S("l08.4", "kronen", f((1.03, 1.18), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(blaetter=1.0, **ST)),
     S("l08.8", "suche", f((1.35, 1.12)), suche=dict(gross=.26, breite=330)),

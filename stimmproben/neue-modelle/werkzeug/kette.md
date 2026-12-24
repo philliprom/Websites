@@ -32,7 +32,8 @@ Alles läuft ohne Grafikkarte auf 4 Kernen und 16 GB Speicher.
    Schlechten:** Nach hinten wird jeder Abschnitt schneller. Mit den letzten beiden Sätzen als Vorspann kam der nächste auf 7,3 statt
    6,1 Silben pro Sekunde. Also ruhige Sätze aus der Mitte nehmen oder frisch mit „Okay, pass auf.“ ansetzen, das klang genauso gleichmäßig.
    Am Ende werden alle Rahmen zusammen in einem Zug in Ton umgewandelt, es gibt also keine Klebestelle im Ton. Skripte und Ablauf:
-   `../../../alte-akten-dschungel/stimme/werkzeug/` (`kugel.py` mit `vorspann`, `teil_pruefen.py`, `weiter.py`, `zusammen.py`).
+   `../../../alte-akten-dschungel/stimme/werkzeug/` (`kugel.py` mit `vorspann`, `teil_pruefen.py`, `kombi.py`, `weiter.py`, `zusammen.py`).
+   `kombi.py` sucht vor dem Verbinden die Fassungen aus, die am gleichmäßigsten zueinander passen.
 6. **Klang je Zeile in der ganzen Aufnahme prüfen** (`satzfarbe.py`), nicht nur im Abschnitt: Zwei Fassungen, die für sich genommen passten,
    wichen in der fertigen Aufnahme um 0,5 bis 0,7 dB vom Rest ab.
 

@@ -295,8 +295,8 @@ def bruch(s, t, u, f, V):
 SUCHE = dict(breite=430.0, bahn=(.5, .40, .33, .20))                     # sichtbare Breite (m); Kreisbahn: Mitte und Halbmesser in 0…1
 
 
-def suche_ort(t, tempo=1.05, ph=.6):
-    x, y, rx, ry = SUCHE["bahn"]
+def suche_ort(t, tempo=1.05, ph=.6, bahn=None):
+    x, y, rx, ry = bahn or SUCHE["bahn"]
     a = -tempo * t + ph
     return x + rx * math.cos(a), y + ry * math.sin(a), math.degrees(math.atan2(-ry * math.cos(a) * BH, rx * math.sin(a) * BW))
 
@@ -307,7 +307,7 @@ def suche(s, t, u, f, V):
     b = e.get("breite", SUCHE["breite"]) / f["z"]
     L = unten(b, .3 + .02 * t, 0, 0, 40 + 9 * t, 25 + 5 * t, st=1 if e.get("scharf", True) else 2)
     L = _gross(L) * 1.15
-    x, y, w = suche_ort(t)
+    x, y, w = suche_ort(t, ph=e.get("ph", .6), bahn=e.get("bahn"))
     g = e.get("gross", .30) * f["z"]
     q, a, _ = film("suche", 0)
     x, y = .5 + (x - .5) * f["z"], .44 + (y - .44) * f["z"]

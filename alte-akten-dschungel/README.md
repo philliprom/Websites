@@ -81,6 +81,7 @@ Kartendaten: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei; Ber
 | `stimme/aufnahmen/`, `stimme/wahl.json` | die verwendete Aufnahme mit Wasserzeichen und den Wortzeiten |
 | `stimme/werkzeug/kugel.py` | Vertonung mit KugelAudio. Neu ist `vorspann`: Das Modell bekommt eigene Klangrahmen und spricht direkt dahinter weiter |
 | `stimme/werkzeug/weiter.py`, `zusammen.py` | Auftrag für den nächsten Abschnitt; alle Abschnitte zu einer Aufnahme verbinden |
+| `stimme/werkzeug/kombi.py` | probiert alle Kombinationen der Abschnitts-Fassungen durch und nennt die, in der keine Zeile anders klingt |
 | `stimme/werkzeug/teil_pruefen.py`, `lautzeiten.py`, `satzfarbe.py` | Fassungen vergleichen, Wortzeiten, Klangfarbe je Satz. Mit `PROJEKT=<ordner>` arbeiten sie auch für ein anderes Video |
 | `../stimmproben/neue-modelle/werkzeug/gleich.py`, `siegel.py` | Vergleich mit der Hörprobe, unhörbares Wasserzeichen |
 | `zeit.py`, `ton.py` | Vor- und Nachsatz abschneiden, `timeline.json` schreiben; sanfte Bearbeitung der Stimme |
