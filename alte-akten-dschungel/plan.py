@@ -132,7 +132,7 @@ SCHNITTE = [
     S("l07.8", "roentgen", f((1.08, 1.62), (.53, .72), (.46, .39), px=(-18, 18)), fx=dict(staub=.3)),
     S("l07.11", "kronen", f((1.30, 1.12), .5, .5, px=(28, -28)), fx=dict(blaetter=.8)),
     S("l07.13", "brille", f((1.04, 1.20), .5, .5, px=(-28, 28)), fx=dict(staub=.4, **ST)),
-    S("l07.16", "schuh", f((1.22, 1.06), .5, .5, px=(28, -28)), fx=dict(blaetter=.6, **ST)),
+    S("l07.16", "schuh", f((1.40, 1.26), .5, (.372, .398), px=(28, -28)), fx=dict(blaetter=.6, **ST)),
     S("l07.19", "urwald", f((1.30, 1.06), .5, (.58, .5), px=(-34, 34), pz=(.10, 0)), fx=dict(dunst=.16, blaetter=.8)),
     S("l07.22", "sturz", f((1.0, 1.0)), sturz=dict(breite=(26, 1500), dreh=(0, 30), wolken=(), kranz=.0, wackeln=.0, my=-.12)),
     # Die Suche
@@ -152,7 +152,7 @@ SCHNITTE = [
     # Tagelang
     S("l10", "waten", f((1.03, 1.18), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(dunst=.10, **W_, **ST)),
     S("l10.4", "nacht", f((1.17, 1.28), .5, (.440, .447), px=(-28, 28)), fx=dict(regen=.8)),
-    S("l10.5", "schuh", f((1.50, 1.36), (.5, .5), (.56, .54), px=(24, -24)), fx=dict(blaetter=.5, **ST)),
+    S("l10.5", "schuh", f((1.44, 1.30), (.5, .5), (.455, .465), px=(24, -24)), fx=dict(blaetter=.5, **ST)),
     S("l10.8", "waten", f((1.72, 1.56), (.5, .5), (.48, .50), px=(24, -24)), fx=dict(dunst=.12, **W_)),
     S("l10.11", "bonbons", f((1.34, 1.46), .5, (.378, .386), px=(-26, 26)), fx=dict(regen=.45)),
     # Das Boot

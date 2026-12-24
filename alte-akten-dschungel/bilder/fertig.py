@@ -287,7 +287,13 @@ KNIE_HUETTE = _schatten([(366, 812), (404, 812), (432, 846), (470, 850), (489, 8
 KNIE_NACHT = _schatten([(258, 872), (284, 872), (308, 940), (304, 962), (286, 996), (262, 960)], [(410, 936), (438, 876), (460, 880), (460, 960), (438, 1002), (424, 966), (406, 952)], stark=.84)
 
 
-RETUSCHE = dict(verband=KNIE_HUETTE, nacht=KNIE_NACHT, biologin=stirnlampe, roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+def sohle_ohne_schrift(im):
+    a = np.asarray(im, np.float32).copy()
+    a = _ohne_schrift(a, [[(462, 540), (520, 526), (532, 552), (474, 570)]], 13)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(schuh=sohle_ohne_schrift, verband=KNIE_HUETTE, nacht=KNIE_NACHT, biologin=stirnlampe, roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):
