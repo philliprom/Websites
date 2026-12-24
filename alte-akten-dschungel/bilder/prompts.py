@@ -35,7 +35,7 @@ P = {
  "fluss": "Aerial view of a long winding river cutting through an endless dark rainforest at dusk, the bright shining water surface forms big curves up to the horizon, mist above the trees.",
  "waten": "A teenage girl in a simple dirty light knee-length dress seen from behind wading through a shallow stream in the middle of a dark rainforest, holding a long stick, giant trees and lianas on both sides, mist, sunbeams, reflections on the water.",
  "nacht": "The rainforest at night in heavy rain, a teenage girl with long blond hair in a simple light summer dress with short sleeves, seen from behind, small in the picture, sitting huddled with her arms around her knees between the gigantic roots of a huge tree, giant wet leaves above her like a roof, cold moonlight through the rain, darkness all around.",
- "bonbons": "Close-up of an open dirty hand holding five small wrapped candies in shiny paper, rain drops, wet dark rainforest leaves in the background.",
+ "bonbons": "Close-up of the slender open palm of a teenage girl with fair skin and a little mud on the fingers, holding five small wrapped candies in shiny colorful paper, rain drops, wet dark rainforest leaves in the background.",
  # Hütte
  "boot": "An old wooden boat with a small outboard motor tied with a rope to the muddy bank of a wide river in the rainforest at dusk, mist above the water, reflections, roots on the bank, nobody around.",
  "huette": "A small simple hut with a palm leaf roof and open sides standing on a river bank at the edge of a dark rainforest at dusk, a narrow muddy path leads up to it, a wooden boat on the shore, mist, nobody around.",
