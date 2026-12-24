@@ -188,7 +188,13 @@ def maedchen_in_der_tuer(im):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = dict(arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+def kanister_ohne_schrift(im):
+    a = np.asarray(im, np.float32).copy()
+    a = _ohne_schrift(a, [[(516, 620), (584, 620), (584, 644), (516, 644)]], 19)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):
