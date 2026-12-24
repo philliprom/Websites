@@ -24,9 +24,12 @@ SR = 48000
 START = 0.15                                            # erste Silbe
 PAUSE = float(os.environ.get("PAUSE", ".45"))           # höchste Stille am Stück (wie in der Hörprobe)
 PAUSE_ZEILE = {"l01": 0.24, "l02": 0.30}                # im Einstieg enger: Stille in dieser Zeile und direkt davor
-# {(Zeile, Wort): s} Sätze, die ohne Atempause aneinanderstießen, bekommen Luft (wie in Fall 06 rund 0,25 s zwischen zwei Sätzen)
+# {(Zeile, Wort): s} Sätze, die ohne Atempause aneinanderstießen, bekommen Luft (wie in Fall 06 rund 0,25 s zwischen zwei Sätzen). Nur dort, wo
+# das Original fast still ist: „Hinweise. Medien“ klingt durch, eine Pause zerschnitt dort das e. BLENDE: zwei m treffen aufeinander
+# (länger ausklingen), das leise l in „Diesel“ (nicht anschneiden).
 LUFT = {("l01", 7): .12, ("l02", 9): .06, ("l06", 8): .16, ("l08", 5): .14, ("l09", 8): .18, ("l12", 6): .18, ("l13", 6): .12, ("l14", 8): .16,
-        ("l15", 9): .18, ("l16", 4): .18, ("l17", 5): .08, ("l17", 15): .16, ("l20", 12): .10, ("l21", 1): .08, ("l23", 8): .10}
+        ("l15", 9): .18, ("l16", 4): .18, ("l17", 5): .08, ("l17", 15): .16, ("l20", 12): .10, ("l23", 8): .10}
+BLENDE = {("l12", 6): (.050, .030), ("l13", 6): (.008, .008)}
 NACHLAUF = 1.30                                         # nach dem letzten Wort (der Folgen-Knopf bleibt kurz stehen)
 
 
@@ -68,9 +71,9 @@ def rest_weg(x, c, d):
 
 def luft_geben(x, W, erstes):
     """Verlängert Pausen nach einem Wort mit der leisesten Stelle derselben Aufnahme (kein digitales Nichts); das Wort klingt 30 ms weich aus."""
-    aus, ein = int(.030 * SR), int(.012 * SR)
-    ra, re_ = np.linspace(0, 1, aus), np.linspace(0, 1, ein)
     for (zeile, nr), dauer in LUFT.items():
+        aus, ein = (int(b * SR) for b in BLENDE.get((zeile, nr), (.030, .012)))
+        ra, re_ = np.linspace(0, 1, aus), np.linspace(0, 1, ein)
         k = erstes[zeile] + nr
         n = int(dauer * SR) + aus + ein
         e, _ = huelle(x)

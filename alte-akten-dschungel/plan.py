@@ -269,7 +269,7 @@ def schnitte():
         t = 0.0 if not S_ else auf_beat(zeit(s["von"]) - .02)
         if S_ and t <= S_[-1]["t0"] + .30:                       # zu dicht am vorigen Schnitt: eine Achtel später
             t = S_[-1]["t0"] + ACHTEL * 2
-        S_.append(dict(s, t0=round(round(t * 30) / 30, 6), fx=_sekunden(s.get("fx", {}), t)))
+        S_.append(dict(s, t0=round(t * 30) / 30, fx=_sekunden(s.get("fx", {}), t)))
     for a, b in zip(S_, S_[1:]):
         a["t1"] = b["t0"]
     S_[-1]["t1"] = timeline()["dauer"]

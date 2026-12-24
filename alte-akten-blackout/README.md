@@ -111,34 +111,34 @@ mit `BPY=<Blender-Python> bash raum/alles.sh`, dann `raum/packen.py`.
 
 ## Prüfung
 
-Gemessen am fertigen Video vom 24.12.2026, nicht an der Rohspur. Wiederholen mit
-`bash stimme/werkzeug/video_pruefen.sh <S> ../alte-akten-luanda <dessen mp4>` und `python technik.py`.
+Gemessen am fertigen Video vom 24.12.2026 mit Stimme B, nicht an der Rohspur. Wiederholen mit
+`bash stimme/werkzeug/video_pruefen.sh <S> ../alte-akten-dschungel <dessen mp4>` und `python technik.py`.
 
-**Bleibt die Stimme gleich?** Beide fertigen Videos mit derselben Messung (`satzfarbe.py`):
+**Bleibt die Stimme gleich, und klingt sie wie die Hörprobe?**
 
-| Messung | Fall 04 | Fall 05 |
-|---|---|---|
-| Sätze, die anders klingen als der Rest (ab 0,4 dB) | 3 (Sekunde 15, 27 und 74) | 1, genau an der Grenze (Sekunde 67) |
-| stärkste Abweichung eines Satzes | 1,45 dB in Sekunde 27 | 0,40 dB |
-| Schwankung der Tonhöhe von Zeile zu Zeile | 0,59 Halbtöne | 0,60 Halbtöne |
-| Tonhöhe, Median | 128 Hz | 118 Hz (1,4 Halbtöne tiefer) |
-| Sprechtempo | 5,08 Silben/s | 5,10 Silben/s |
-
-In Fall 04 begann bei Sekunde 27 eine neue Aufnahme. Fall 05 ist durchgehend eine Aufnahme. Ihre ersten beiden Sätze klangen
-trotzdem etwas anders als der Rest (1,1 und 1,6 dB) und sind mit einem Filter angeglichen (`stimme/farbe.json`).
+| Messung | Ergebnis |
+|---|---|
+| Zeilen, die anders klingen als der Rest (ab 0,4 dB, `satzfarbe.py`) | keine von 25 (erste Fassung: 1) |
+| Ähnlichkeit der Sprecherstimme mit der Hörprobe, in fünf Stücken | 0,94 / 0,91 / 0,91 / 0,94 / 0,93 (verschiedene Stimmen höchstens 0,70) |
+| Ähnlichkeit innerhalb der Aufnahme | mindestens 0,93 (erste Fassung: 0,88) |
+| Tonhöhe, in fünf Stücken | 129 / 128 / 122 / 121 / 121 Hz; Hörprobe 122 Hz |
+| Natürlichkeit (UTMOS, 1 bis 5), in fünf Stücken | 3,68 / 3,43 / 3,18 / 3,52 / 3,65; die Hörprobe hat 3,73. Im Mittelteil liegen alle sechs Fassungen so niedrig (3,33 bis 3,45), es liegt dort am Text. Der alten Stimme gab das Programm bessere Noten (3,67 bis 3,97), obwohl Stimme B besser gefällt; es taugt nur zum Vergleich innerhalb einer Stimme |
+| Sprechtempo | rund 6,6 Silben/s (erste Fassung: 5,1) |
 
 **Aussprache und Technik**
 
 | Prüfung | Ergebnis |
 |---|---|
-| Whisper hört jede Zeile im Video | 24 von 25 exakt; bei l03 schreibt es „Millionen“ statt „Million“. Der Erkenner ohne Sprachmodell findet „Million“ dort klar passender, derselbe Satz in l20 wird exakt erkannt |
-| Buchstaben-Erkenner ohne Sprachmodell | 3 Abweichungen: „der“ → „er“ (nach „ist“), „hältst“ → „hälst“, „Diesel“ → „diese“ |
-| Laut-Erkenner ohne Sprachmodell | 15 kleine Abweichungen (Fall 04: 17) |
-| Format | 1080×1920, 30 fps, 90,4 s, 93 MB |
-| Lautheit | −14,0 LUFS, höchste Spitze −1,9 dBTP |
-| Aufflackern | an allen 99 Schnitten |
+| Whisper hört jede Zeile im Video | 24 von 25 exakt. In l22 schreibt es „Kabeldrücke“; der Erkenner ohne Sprachmodell hört dort klar „Kabelbrücke“ |
+| Buchstaben-Erkenner ohne Sprachmodell | 5 kleine Abweichungen, zum Beispiel „bleckaut“ und „gruppennahme“ |
+| Laut-Erkenner ohne Sprachmodell | 26 kleine Abweichungen in 25 Zeilen |
+| Satzgrenzen | An allen 24 Zeilengrenzen und an jeder eingefügten Pause hören beide Erkenner nur die Wörter aus dem Text. Vorher standen dort zwei Lautreste: Eine eingefügte Pause hatte „Hinweise. Medien“ mitten im e zerschnitten (Pause entfernt), und vor „Doch“ war der Rest eines „gedoch“ übrig (`weg` in `stimme/wahl.json`) |
+| Format | 1080×1920, 30 fps, 68,9 s, 72 MB |
+| Lautheit | −15,4 LUFS, höchste Spitze −3,0 dBTP |
+| Aufflackern | an allen 87 Schnitten; die Schnitte liegen genau auf dem Bildraster |
 | Stand- oder Schwarzbilder | keine |
 
-Das L am Ende von „Diesel“ ist weich gesprochen. Whisper versteht das Wort in jedem Ausschnitt, und es steht im Bild.
+Das L am Ende von „Diesel“ ist weich gesprochen, wie in allen sechs Fassungen. Whisper und der Buchstaben-Erkenner verstehen das Wort
+im Satz, und es steht im Bild.
 
 Nicht belegt: die Wortbetonung und wie natürlich die Stimme wirkt. Das entscheidet das Ohr.
