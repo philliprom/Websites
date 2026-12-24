@@ -4,7 +4,8 @@
 Das Modell hält nur rund 55 s am Stück durch und wird dabei immer schneller. Deshalb sprach es in vier Abschnitten; die mittleren setzen
 an eigenen ruhigen Sätzen an (stimme/werkzeug/weiter.py), und alle Klangrahmen werden in einem Zug in Ton umgewandelt (zusammen.py).
 Hier wird nichts gedehnt und nichts umgestimmt. Weg kommen nur Vorsatz und Nachsatz (Schnitt an der leisesten Stelle) und das Zuviel
-in langen stillen Pausen; Atem und Ausklang bleiben stehen, wie in der Hörprobe, die gefallen hat.
+in langen stillen Pausen; Atem und Ausklang bleiben stehen, wie in der Hörprobe, die gefallen hat. „weg“ in stimme/wahl.json nennt
+Stellen der Aufnahme, an denen ein Rest des Klangrahmens zu hören war; dort steht jetzt ihre eigene Stille.
 """
 import json
 import os
@@ -48,6 +49,21 @@ def leiseste(e, a, b, spaet):
     return (i + (k[-1] if spaet else k[0])) / 100
 
 
+def rest_weg(x, c, d):
+    """Ersetzt x[c..d] (Sekunden) durch die leiseste gleich lange Stelle derselben Aufnahme: Laut, der von einem Klangrahmen übrig ist."""
+    f = int(.012 * SR)
+    r = np.linspace(0, 1, f)
+    i, n = int(c * SR), int((d - c) * SR)
+    q = np.cumsum(np.r_[0, x ** 2])
+    s = min(range(f, len(x) - n - f, 240), key=lambda k: q[k + n] - q[k] if (q[k + n] - q[k]) / n > 1e-9 else np.inf)
+    ruhe = x[s:s + n].copy()
+    ruhe[:f] = ruhe[:f] * np.sqrt(r) + x[i:i + f] * np.sqrt(1 - r)
+    ruhe[-f:] = ruhe[-f:] * np.sqrt(1 - r) + x[i + n - f:i + n] * np.sin(r * np.pi / 2) ** 2
+    y = x.copy()
+    y[i:i + n] = ruhe
+    return y
+
+
 def luft_geben(x, W, erstes):
     """Verlängert einzelne Pausen mit der leisesten Stelle aus einer Satzpause derselben Aufnahme (kein digitales Nichts)."""
     f = int(.010 * SR)
@@ -74,6 +90,8 @@ def main():
     p = os.path.join(HERE, "stimme", wahl["aufnahme"])
     x, J = laden(p), json.load(open(os.path.splitext(p)[0] + ".json"))
     W, vor, nach = J["woerter"], J["vorsatz"], J["nachsatz"]
+    for c, d in wahl.get("weg", []):
+        x = rest_weg(x, c, d)
     lid = [i for i in ST.IDS for _ in ST.SAY[i].split()]
     x, W = luft_geben(x, W, {i: vor + lid.index(i) for i in ST.IDS})
     e, still = huelle(x)
