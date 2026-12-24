@@ -200,7 +200,55 @@ def lampe_ohne_kabel(im):
     return Image.fromarray(cv2.inpaint(a, m, 7, cv2.INPAINT_TELEA))
 
 
-RETUSCHE = dict(hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+def schluesselbein_gebrochen(im):
+    """Das Schlüsselbein war auf dem Bild heil. Jetzt: Bruch mit Zacken, äußeres Stück abgesunken, zwei kleine Splitter.
+    Außerdem weg: ein messerartiger heller Fleck neben der Wirbelsäule und der Mund am oberen Rand."""
+    a = np.asarray(im, np.float32).copy(); h, w = a.shape[:2]; rng = np.random.default_rng(4)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    korn = cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), .8)[..., None] * 9
+
+    # heller Keil: Lungenzeichnung von rechts hineinspiegeln, am Wirbel weich auslaufen lassen
+    kante = np.interp(np.arange(h), [590, 606, 640, 680, 715, 745, 762, 776], [394, 398, 404, 411, 418, 424, 422, 412])
+    alt = a.copy()
+    for y in range(588, 778):
+        l, r = 376, int(kante[y] + 5); x = np.arange(l, r); u = ((x - l) / 20).clip(0, 1)[:, None]; u = u * u * (3 - 2 * u)
+        a[y, l:r] = alt[y, l - 6:l].mean(0) * (1 - u) + (alt[y, 2 * r - x] + 22 * (1 - (x - l) / (r - l))[:, None]) * u
+    m = np.zeros((h, w), np.float32); cv2.fillPoly(m, [np.int32([(376, 588), (400, 588), (414, 672), (430, 745), (426, 777), (376, 777)])], 1.0)
+    m = cv2.GaussianBlur(m, (0, 0), 2)[..., None]; a = alt * (1 - m) + (cv2.GaussianBlur(a, (0, 0), .8) + korn * .5) * m
+
+    # äußeres Schlüsselbein herauslösen
+    oben = lambda x: np.interp(x, [520, 540, 560, 580, 600, 620, 640, 660, 680, 694, 703], [407, 401, 395, 389, 383, 377, 373, 371, 375, 381, 384]) - 4
+    unten = lambda x: np.interp(x, [520, 540, 560, 580, 600, 620, 640, 660, 680, 694, 703], [436, 427, 420, 412, 405, 400, 395, 392, 392, 391, 390]) + 4
+    X = np.arange(536, w); o, u = oben(X).astype(int), unten(X).astype(int)
+    vo = np.stack([a[max(0, q - 4):q, x].mean(0) for x, q in zip(X, o)]); vu = np.stack([a[q:q + 4, x].mean(0) for x, q in zip(X, u)])
+    vo, vu = (cv2.GaussianBlur(v[None], (0, 0), 6)[0] for v in (vo, vu))
+    grund = a.copy()
+    for k, x in enumerate(X):
+        t = np.linspace(0, 1, u[k] - o[k])[:, None]; grund[o[k]:u[k], x] = vo[k] * (1 - t) + vu[k] * t + korn[o[k]:u[k], x] * .6
+    knochen = (a - grund).clip(0)
+    zacken = [(579, 372), (577, 387), (566, 392), (573, 398), (561, 404), (568, 409), (556, 415), (563, 420), (551, 427), (546, 440)]
+    g = np.zeros((h * 4, w * 4), np.float32); cv2.fillPoly(g, [np.int32(zacken + [(540, 460), (w, 460), (w, 360), (579, 360)]) * 4], 1.0, cv2.LINE_AA)
+    rechts = cv2.GaussianBlur(cv2.resize(g, (w, h), interpolation=cv2.INTER_AREA), (0, 0), .6)
+    g[:] = 0; cv2.polylines(g, [np.int32(zacken) * 4], False, 1.0, 9, cv2.LINE_AA)
+    rand = cv2.GaussianBlur(cv2.resize(g, (w, h), interpolation=cv2.INTER_AREA), (0, 0), .8)[..., None] * (knochen > 14)
+    innen = knochen * (1 - rechts)[..., None] + 42 * rand
+    aussen = knochen * rechts[..., None] + 42 * rand
+    M = cv2.getRotationMatrix2D((566, 406), -6.5, 1.0); M[:, 2] += (3, 23)
+    neu = grund + np.maximum(innen, 0) + cv2.warpAffine(aussen, M, (w, h), flags=cv2.INTER_CUBIC) * .92
+    for q in ([(581, 397), (590, 402), (584, 403)], [(552, 433), (557, 430), (560, 441)]):
+        s = np.zeros((h * 4, w * 4), np.float32); cv2.fillPoly(s, [np.int32(q) * 4], 1.0, cv2.LINE_AA)
+        neu += cv2.GaussianBlur(cv2.resize(s, (w, h), interpolation=cv2.INTER_AREA), (0, 0), .7)[..., None] * 135
+    b = np.zeros((h, w), np.float32); b[:, 536:] = 1; b = cv2.GaussianBlur(b, (0, 0), 1)[..., None]
+    a = a * (1 - b) + neu * b
+
+    # Gesicht oben ausblenden, Halswirbel bleiben
+    st = lambda v: (lambda t: t * t * (3 - 2 * t))(v.clip(0, 1))
+    wirbel = 1 / (1 + np.exp((np.abs(xx - 322) - 58) / 5))
+    a *= (st((yy - 195) / 65) * (1 - wirbel) + st((yy - 180) / 60) * wirbel)[..., None]
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):

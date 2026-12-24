@@ -129,7 +129,7 @@ SCHNITTE = [
     # Der nächste Morgen
     S("l07", "aufwachen", f((1.12, 1.03), .5, .5, dreh=(-5, 2)), fx=dict(strahlen=dict(staerke=.42, quelle=(.5, -.05)), unscharf=(34, 5), lider=True, blaetter=.7), flacker=0.0),
     S("l07.4", "aufwachen", f((1.30, 1.50), (.5, .52), (.42, .38), dreh=(2, -2)), fx=dict(strahlen=dict(staerke=.42, quelle=(.5, -.05)), blaetter=1.0)),
-    S("l07.8", "roentgen", f((1.05, 1.24), (.5, .52), (.5, .46), px=(-18, 18)), fx=dict(staub=.3)),
+    S("l07.8", "roentgen", f((1.08, 1.62), (.53, .72), (.46, .39), px=(-18, 18)), fx=dict(staub=.3)),
     S("l07.11", "kronen", f((1.30, 1.12), .5, .5, px=(28, -28)), fx=dict(blaetter=.8)),
     S("l07.13", "brille", f((1.04, 1.20), .5, .5, px=(-28, 28)), fx=dict(staub=.4, **ST)),
     S("l07.16", "schuh", f((1.22, 1.06), .5, .5, px=(28, -28)), fx=dict(blaetter=.6, **ST)),
@@ -220,6 +220,7 @@ TEXTE = [
     E("hoehe", "l06.20", "l07", von=980, bis=0),
     E("hud", "l07.4", "l07.8", text="25. DEZEMBER 1971 · MORGEN"),
     E("karte", "l07.8", "l07.19", kopf="NACH DEM STURZ", zeilen=[("SCHLÜSSELBEIN", "GEBROCHEN"), ("SCHNITTE", "TIEF"), ("BRILLE", "WEG"), ("EIN SCHUH", "WEG")], zeiten=["l07.8", "l07.11", "l07.13", "l07.16"], y=372, breite=850),
+    E("ziel", "l07.10-0.05", "l07.11", ort=(.815, .335), r=150),
     E("ziel", "l07.22", "l08", x=540, y=830, r=120, text="SIE", ty=190, gr=110),
     E("hud", "l08", "l08.4", text="SUCHE LÄUFT"),
     E("balken", "l08.4", "l08.8", text=["VON OBEN:", "NUR BAUMKRONEN"], zeiten=["l08.4", "l08.7-0.05"], y=420, gr=112, rot=1),
