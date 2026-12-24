@@ -17,7 +17,63 @@ NAMEN = {}
 WAHL = {}
 
 
-RETUSCHE = {}
+# ---------------------------------------------------------------- Retuschen (Bildpunkte im Rohbild)
+def _maske(form, ecken, weich):
+    m = np.zeros(form[:2], np.float32)
+    cv2.fillPoly(m, [np.int32(ecken)], 1.0, cv2.LINE_AA)
+    return cv2.GaussianBlur(m, (0, 0), weich)[..., None]
+
+
+def _setze(a, stueck, maske, x, y):
+    """Stück mit weicher Maske an (x, y) einsetzen, am Bildrand beschnitten."""
+    h, w = maske.shape[:2]
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(a.shape[1], x + w), min(a.shape[0], y + h)
+    s, m = stueck[y0 - y:y1 - y, x0 - x:x1 - x], maske[y0 - y:y1 - y, x0 - x:x1 - x]
+    a[y0:y1, x0:x1] = a[y0:y1, x0:x1] * (1 - m) + s * m
+
+
+def vier_motoren(im):
+    """Die Unglücksmaschine hatte vier Propeller, das Bild nur zwei: beide Triebwerke weiter außen verkleinert wiederholen."""
+    a = np.asarray(im, np.float32).copy()
+    for x, neu in ((344, 283), (477, 541)):
+        s = a[572:624, x - 24:x + 24].copy()
+        m = np.zeros(s.shape[:2], np.float32)
+        cv2.ellipse(m, (24, 30), (14, 18), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+        g = .88
+        s, m = (cv2.resize(q_, None, fx=g, fy=g, interpolation=cv2.INTER_AREA) for q_ in (s, cv2.GaussianBlur(m, (0, 0), 1.6)))
+        _setze(a, s, m[..., None], neu - s.shape[1] // 2, 572 + 2)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+def blond(im):
+    """Das Mädchen hat in allen anderen Bildern lange blonde Haare."""
+    a = np.asarray(im, np.float32).copy()
+    m = _maske(a.shape, [(352, 835), (366, 842), (374, 862), (378, 885), (378, 900), (368, 908), (350, 909), (334, 906), (324, 896), (330, 870), (335, 850), (343, 838)], 1.6)
+    g = a.mean(2, keepdims=True)
+    hell = 38 + 150 * (np.clip(g, 0, 90) / 90) ** .55
+    r = np.random.default_rng(4)                                                          # Strähnen: fallen vom Scheitel nach außen
+    y, x = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype(np.float32)
+    faecher = (x - 353) / np.clip(1 + (y - 838) * .012, 1, 2) * 3.2 + 2.0 * np.sin(y * .11 + x * .05)
+    n = np.interp(faecher, np.arange(-120, 121), r.normal(0, 1, 241))[..., None]
+    hell = hell * np.clip(1.02 + .30 * n - .25 * np.clip((y[..., None] - 838) / 70, 0, 1), .35, 1.7)
+    a = a * (1 - m) + hell * np.array([1.0, .84, .60], np.float32) * m
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+def blatt_davor(im):
+    """Beine und Hose des Liegenden verschwinden: Schatten, davor das große Blatt von rechts, gespiegelt."""
+    a = np.asarray(im, np.float32).copy()
+    ecken = np.array([(625, 995), (635, 1025), (682, 1045), (685, 1080), (655, 1095), (660, 1130), (625, 1170), (615, 1215), (575, 1248), (452, 1248), (452, 1180), (430, 1160), (440, 1105), (465, 1070),
+                      (500, 1040), (545, 1025), (585, 1040), (590, 1015)])
+    s, m = a[985:1248, 420:695].copy(), _maske(a.shape, ecken, 1.5)[985:1248, 420:695]
+    a *= 1 - .93 * _maske(a.shape, [(322, 1035), (380, 1035), (425, 1100), (470, 1248), (225, 1248), (285, 1100)], 9)
+    g = 1.16
+    s, m = (cv2.resize(cv2.flip(q_, 1), None, fx=g, fy=g, interpolation=cv2.INTER_LINEAR) for q_ in (s, m))
+    _setze(a, s * .92, m[..., None], 205, 985)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor)
 
 
 def tiefe_von(im, P, M):

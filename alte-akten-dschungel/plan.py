@@ -82,7 +82,7 @@ ST = dict(strahlen=dict(staerke=.30))                                      # Son
 SCHNITTE = [
     # Dreitausend Meter
     S("l01", "sturz", f((1.0, 1.08)), sturz=dict(film=("oben", 0, 1.0), gross=(.98, 1.12), breite=(1500, 900), dreh=(-25, 40), ort=(.5, .62), wolken=((760, 900, .50), (1350, 900, .56)))),
-    S("l01.4", "kopf", f((1.0, 1.10)), kopf=dict(film=("kopf", 6, 1.0), grund="wolken", gross=1.18, dreh=(-10, 9), ort=(.54, .45))),
+    S("l01.4", "kopf", f((1.0, 1.10)), kopf=dict(film=("seite", 0, 1.0), grund="wolken", gross=(1.02, 1.12), dreh=(-7, 5), ort=(.60, .40), zoom=1.35)),
     S("l01.7", "sturz", f((1.0, 1.12)), sturz=dict(film=("oben", 44, 1.0), gross=(1.14, 1.32), breite=(760, 420), dreh=(60, 150), ort=(.50, .67), wolken=((420, 700, .52),), wseed=3)),
     S("l01.9", "sturz", f((1.0, 1.05)), sturz=dict(film=("oben", 74, 1.0), gross=(.95, .30), breite=(420, 120), dreh=(150, 250), ort=(.5, .50), wolken=((200, 500, .54),), wseed=5)),
     # Heiligabend 1971
@@ -117,13 +117,13 @@ SCHNITTE = [
     S("l05.22", "bruch", f((1.0, 1.08)), bruch=dict(film=("bruch", 0, .9), grund="wolken", gross=1.45, ort=(.50, .44)), fx=dict(regen=.5), beben=1.0),
     S("l05.25", "bruch", f((1.25, 1.10)), bruch=dict(film=("bruch", 20, .75), grund="wolken", gross=1.80, ort=(.46, .44)), fx=dict(regen=.5), beben=.8),
     # Stille
-    S("l06", "weit", f((1.0, 1.16), .5, (.46, .50)), weit=dict(film=("kopf", 0, .8), grund="wolken", gross=.17, bahn=(.56, .33, .50, .52)), flacker=.6),
-    S("l06.5", "kopf", f((1.0, 1.12)), kopf=dict(film=("kopf", 10, 1.0), grund="wolken", gross=1.02, dreh=(-8, 10), ort=(.50, .45))),
-    S("l06.8", "kopf", f((1.0, 1.10)), kopf=dict(film=("kopf", 30, 1.0), grund="wolken", gross=1.10, dreh=(9, -4), ort=(.48, .47), zoom=1.7)),
+    S("l06", "weit", f((1.0, 1.16), .5, (.46, .50)), weit=dict(film=("seite", 16, .8), grund="wolken", gross=.20, bahn=(.56, .33, .50, .52)), flacker=.6),
+    S("l06.5", "kopf", f((1.0, 1.12)), kopf=dict(film=("seite", 80, 1.0), grund="wolken", gross=(1.02, 1.10), dreh=(-8, 8), ort=(.50, .45))),
+    S("l06.8", "kopf", f((1.0, 1.10)), kopf=dict(film=("seite", 38, 1.0), grund="wolken", gross=(1.22, 1.34), dreh=(9, -4), ort=(.54, .45), zoom=1.7)),
     S("l06.11", "sturz", f((1.0, 1.10)), sturz=dict(film=("oben", 18, 1.0), gross=(1.55, 1.75), breite=(900, 620), dreh=(-60, 10), ort=(.60, .52), wolken=((500, 600, .50),), wseed=7)),
-    S("l06.14", "weit", f((1.30, 1.10), .5, (.52, .48)), weit=dict(film=("kopf", 40, 1.0), grund="wolken", gross=.24, bahn=(.42, .36, .52, .48))),
-    S("l06.17", "kopf", f((1.0, 1.10)), kopf=dict(film=("kopf", 44, 1.0), grund="wolken", gross=1.12, dreh=(-9, 9), ort=(.54, .48), zoom=1.6)),
-    S("l06.20", "kopf", f((1.0, 1.14)), kopf=dict(film=("kopf", 58, 1.0), grund="wolken", gross=1.06, dreh=(12, -8), ort=(.53, .47), zoom=1.9, dunst=.75, vorn=.60), fx=dict(wind=.9)),
+    S("l06.14", "weit", f((1.30, 1.10), .5, (.52, .48)), weit=dict(film=("seite", 62, 1.0), grund="wolken", gross=.30, bahn=(.42, .36, .52, .48))),
+    S("l06.17", "kopf", f((1.0, 1.10)), kopf=dict(film=("seite", 86, 1.0), grund="wolken", gross=(1.05, .92), dreh=(-9, 9), ort=(.50, .47), zoom=1.6)),
+    S("l06.20", "kopf", f((1.0, 1.14)), kopf=dict(film=("seite", 58, 1.0), grund="wolken", gross=(1.50, 1.62), dreh=(12, -8), ort=(.66, .50), zoom=1.9, dunst=.75, vorn=.60), fx=dict(wind=.9)),
     S("l06.23", "sturz", f((1.0, 1.06)), sturz=dict(film=("oben", 40, 1.0), gross=(1.06, .88), breite=(560, 260), dreh=(0, 130), ort=(.64, .52), wolken=((330, 520, .52),), wseed=9)),
     S("l06.27", "sturz", f((1.0, 1.0)), sturz=dict(breite=(260, 9), dreh=(130, 250), wolken=(), kranz=.8, wackeln=1.6)),
     # Der nächste Morgen

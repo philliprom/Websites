@@ -18,7 +18,7 @@ import wirkung as W
 HERE = os.path.dirname(os.path.abspath(__file__))
 BW, BH = 1080, 1920
 FILM = os.environ.get("FILM", os.path.join(HERE, "raum", "film"))
-KURVE = dict(oben=(1.05, .92), kopf=(1.55, .80), flug=(1.35, .86), bruch=(1.35, .86), suche=(1.3, .9))      # Verstärkung, Gamma je Film
+KURVE = dict(oben=(1.05, .92), seite=(1.15, .92), kopf=(1.55, .80), flug=(1.35, .86), bruch=(1.35, .86), suche=(1.3, .9))      # Verstärkung, Gamma je Film
 clip01, ease_out, ease_io = W.clip01, W.ease_out, W.ease_io
 _BILD = {}
 

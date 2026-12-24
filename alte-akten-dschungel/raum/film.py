@@ -1,7 +1,8 @@
 """Bewegte 3D-Einstellungen mit durchsichtigem Hintergrund (30 Bilder/s); Himmel, Wolken, Dschungel, Blitze und Feuer kommen in video.py dazu.
 
   film.py <name> <proben> [von bis schritt]      -> raum/film/<name>_%03d.png und <name>.json (Bildpunkte für Feuer und Funken)
-flug: Maschine im Gewitter · bruch: sie zerbricht · oben: Sitzreihe im freien Fall von oben · kopf: dieselbe kopfüber von der Seite
+flug: Maschine im Gewitter · bruch: sie zerbricht · oben: Sitzreihe im freien Fall von oben · seite: dieselbe von schräg hinten,
+sie kippt nach hinten, bis das Mädchen kopfüber hängt · kopf: kopfüber von schräg vorn (nicht mehr verwendet, der Umriss war schwer zu lesen)
 suche: Suchflugzeug senkrecht von oben (ein Bild)"""
 import json
 import math
@@ -18,8 +19,8 @@ import bau as B
 import modelle as M
 
 ORD = os.path.join(B.HERE, "film")
-GR = dict(flug=(720, 1280), bruch=(720, 1280), oben=(880, 880), kopf=(880, 1160), suche=(520, 520))
-N = dict(flug=66, bruch=60, oben=112, kopf=100, suche=1)
+GR = dict(flug=(720, 1280), bruch=(720, 1280), oben=(880, 880), kopf=(880, 1160), seite=(960, 1040), suche=(520, 520))
+N = dict(flug=66, bruch=60, oben=112, kopf=100, seite=112, suche=1)
 FPS = 30
 Z = math.sin, math.cos
 rot = lambda w, a: Matrix.Rotation(math.radians(w), 4, a)
@@ -68,8 +69,8 @@ def _licht_sitz(seite=False):
         B.lampe((-3.6, 2.6, 2.6), (0, 0, .1), 300, .6); B.lampe((3.8, -3.0, .6), (0, 0, .1), 220, .7); B.lampe((.6, -1.0, 5.5), (0, 0, .1), 22, 1.6)
 
 
-def _reihe(R, t, wind=(0, 0, 1)):
-    e = M.leerobjekt("reihe"); w = np.array(R.to_3x3().inverted() @ Vector(wind).normalized()); M.sitzreihe(e, w, t); M.maedchen(e, w, t, -1, 1900); e.matrix_world = R @ weg(-.12, .12, -.62); return e
+def _reihe(R, t, wind=(0, 0, 1), mitte=(-.12, .12, -.62), griff=(), gurt=.60):
+    e = M.leerobjekt("reihe"); w = np.array(R.to_3x3().inverted() @ Vector(wind).normalized()); M.sitzreihe(e, w, t, gurt); M.maedchen(e, w, t, -1, 1900, griff); e.matrix_world = R @ weg(*mitte); return e
 
 
 def oben(i):
@@ -83,6 +84,14 @@ def kopf(i):
     """Kopfüber im Gurt, von schräg vorn auf gleicher Höhe; Haare und Arme wehen nach oben."""
     t = i / FPS; klar(); R = rot(9 * math.sin(1.7 * t), "Y") @ rot(180 + 12 * math.sin(1.3 * t + .8), "X") @ rot(-4 + 9 * t, "Z"); _reihe(R, t, (.18 * math.sin(2.2 * t), .12, 1)); _licht_sitz(True)
     B.kamera((2.5, 4.3, .30 + .25 * math.sin(1.1 * t)), (.10, .10, -.02), 74, math.radians(5 * math.sin(.9 * t))); return {}
+
+
+def seite(i):
+    """Von schräg hinten auf gleicher Höhe: Sitzlehnen, Mädchen, Haare und Beine geben einen klaren Umriss. Die Reihe kippt in 3,7 s um 150 Grad."""
+    t = i / FPS; klar(); R = rot(-18 - 41 * t - 5 * math.sin(2.3 * t), "Y") @ rot(24 - 2.6 * t + 4 * math.sin(1.4 * t), "Z") @ rot(5 * math.sin(1.8 * t + .5), "X")
+    _reihe(R, t, (.06 - .09 * t + .10 * math.sin(2.4 * t), .05, 1), (-.12, .30, -.70), (1,), .16)
+    B.lampe((-3.0, -1.2, 3.4), (0, 0, 0), 420, .7); B.lampe((2.6, -3.8, .8), (0, 0, 0), 230, .9); B.lampe((-4.2, 2.8, 1.8), (0, 0, 0), 200, .8)
+    B.kamera((0, -4.55, .34), (0, 0, .27), 60, math.radians(3 * math.sin(1.1 * t))); return {}
 
 
 def suche(i):

@@ -203,9 +203,9 @@ def stoff(name, hell, streif=0.0):
     k.l.new(k.grau(h), k.b.inputs["Base Color"]); k.setze("Roughness", .92); k.beule(k.rauschen(220, 3), .35, .002); return k.m
 
 
-def sitzreihe(e, wind, t):
+def sitzreihe(e, wind, t, gurt=.60):
     """Dreiersitz der sechziger Jahre, aus dem Boden gerissen; die Gurte der leeren Plätze flattern im Wind."""
-    po, le, tu, me, gu = stoff("polster", .19, 1.7), stoff("lehne", .155, 1.7), stoff("tuch", .82), B.mat("rohr", .55, .28, .9), B.mat("gurt", .60, .7)
+    po, le, tu, me, gu = stoff("polster", .19, 1.7), stoff("lehne", .155, 1.7), stoff("tuch", .82), B.mat("rohr", .55, .28, .9), B.mat("gurt", gurt, .7)
     for k in range(3):
         y = (k - 1) * SB
         _kasten("kissen", (.21, y, .40), (.48, .49, .15), po, e, .06, .05); _kasten("lehne", (-.12, y, .80), (.14, .49, .74), le, e, -.20, .055)
@@ -244,8 +244,9 @@ def _einheit(v):
     return np.asarray(v, float) / max(1e-9, np.linalg.norm(v))
 
 
-def maedchen(e, wind, t, platz=-1, haare=420):
-    """Angeschnallt auf dem Fensterplatz, Gesicht nur angedeutet (glatt): Arme, Unterschenkel, Kleid und Haare folgen dem Fahrtwind."""
+def maedchen(e, wind, t, platz=-1, haare=420, griff=()):
+    """Angeschnallt auf dem Fensterplatz, Gesicht nur angedeutet (glatt): Arme, Unterschenkel, Kleid und Haare folgen dem Fahrtwind.
+    griff: Seiten (-1, 1), auf denen sich die Hand an der Armlehne festhält."""
     w, y0 = _einheit(wind), platz * SB; ha, kl, hr, sh = B.mat("haut", .50, .55), stoff("kleid", .80), B.mat("haar", .66, .38, 0, spiegel=.7), B.mat("schuhe", .86, .5)
     P = lambda x, y, z: np.array([x, y0 + y, z]); huefte, brust, hals, kopf = P(.05, 0, .56), P(.0, 0, .84), P(.015, 0, 1.05), P(.05, 0, 1.205)
     wank = .05 * math.sin(6.1 * t)
@@ -253,6 +254,8 @@ def maedchen(e, wind, t, platz=-1, haare=420):
     teile, schuhe = [], []
     for s in (-1, 1):                                                     # Arme: Schulter, Ellbogen, Hand; der Wind zieht sie nach oben
         sch = P(-.01, s * .165, .975); ko = max(0.0, -w[2]) ** 2; ri = _einheit(w * (.95 - .62 * ko) + np.array([.28 + .42 * ko, s * (.42 + .50 * ko), .10 * (1 - ko)])); el = sch + ri * .27; ri2 = _einheit(w * (1.1 - .15 * ko) + np.array([.30 + .22 * ko + .1 * math.sin(5 * t + s), s * (-.05 + .40 * ko) + .16 * math.sin(4.3 * t + 2 * s), .0])); hand = el + ri2 * .24
+        if s in griff:
+            el = P(-.02, s * .262, .735); hand = P(.225, s * .247, .712); ri2 = _einheit([.94, 0, -.34])
         teile += [([sch, el], [.043, .036]), ([el, hand], [.035, .026]), ([hand, hand + ri2 * .07], [.034, .026])]
         for f in range(4):
             fi = hand + ri2 * .075; teile.append(([fi, fi + _einheit(ri2 + np.array([0, (f - 1.5) * .20, .1 * (f - 1.5)])) * .055], [.0095, .0075]))
