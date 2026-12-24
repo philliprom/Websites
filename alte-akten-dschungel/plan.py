@@ -88,7 +88,7 @@ SCHNITTE = [
     # Heiligabend 1971
     S("l02", "flughafen", f((1.02, 1.14), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(dunst=.12)),
     S("l02.2", "karte", f((1.0, 1.32), (.5, .47), (.5, .47)), fx=dict(dunst=.05)),
-    S("l02.3", "treppe", f((1.20, 1.05), .5, .5, px=(32, -32)), fx=dict(staub=.4)),
+    S("l02.3", "treppe", f((1.30, 1.19), .5, (.424, .434), px=(32, -32)), fx=dict(staub=.4)),
     S("l02.5", "kabine", f((1.03, 1.16), .5, .5, px=(-30, 30), pz=(0, .16)), fx=dict(staub=.6)),
     S("l02.9", "kabine", f((1.55, 1.42), .5, .46, px=(26, -26)), fx=dict(staub=.4, flackern=.6), dunkel=.55),
     # Siebzehn, Tochter deutscher Forscher
