@@ -1,0 +1,29 @@
+"""Fall 05: Bildbeschreibungen für FLUX.2-klein-4B (Symbolbilder, keine echten Personen, keine Marken, keine Schrift).
+Alles, was wirklich passiert ist (Kabelbrücke, Straßen ohne Licht, Karte), kommt aus dem 3D-Modell; hier stehen nur Menschen und Symbole."""
+STIL = (" Photorealistic cinematic film still, dramatic low-key lighting, deep blacks, high contrast, fine detail, sharp focus,"
+        " vertical composition. No text, no letters, no logos.")
+P = {
+ "decken": "A person seen from behind sitting on a sofa wrapped in several thick wool blankets and a knitted hat, in a dark freezing living room at night, three candles on the coffee table, visible breath in the cold air, a big window with frost and falling snow outside.",
+ "fenster": "A family of three seen from behind, two adults and a child, standing close together at a big dark window at night looking out over a completely dark snowy city without any lights, one candle on the window sill, moonlight.",
+ "rollstuhl": "Two paramedics in winter jackets with reflective stripes seen from behind pushing an elderly person wrapped in blankets in a wheelchair through deep snow at night toward the open bright rear doors of an ambulance, snowflakes, flashing lights, breath in the cold air.",
+ "schwester": "A nurse seen from behind walking with a flashlight through a pitch dark hospital corridor, the light cone hits empty beds and an infusion stand, polished floor reflecting the light.",
+ "soldaten": "Two soldiers in winter camouflage uniforms and helmets seen from behind dragging a thick fuel hose from a big military tank truck to a large humming generator at night in the snow, one floodlight, exhaust fumes, breath in the cold air.",
+ "feuerwehr": "Silhouettes of three firefighters with helmets seen from behind spraying water at a burning bundle of thick cables on a steel bridge at night, huge flames and black smoke, sparks, snow on the ground, reflections on wet ground.",
+ "verkohlt": "Extreme close-up of a bundle of thick burnt high voltage cables, charred black insulation melted and dripping, bare shiny copper strands exposed, thin smoke rising, snowflakes, the beam of a flashlight from the side.",
+ "laptop": "A person in a dark hoodie seen from behind sitting in a completely dark room in front of a glowing laptop, the screen is only a blurry bright page, cold light on the edges of the hood, cables on the desk, rain on the window.",
+ "ermittler": "Two detectives in winter coats seen from behind kneeling in the snow at night next to thick burnt cables, one holds a bright flashlight, small plain evidence markers in the snow, a police tape in the background, falling snow.",
+ "wand": "A huge investigation wall in a dark office covered with dozens of photographs of places, a big city map, and strings connecting pins, one desk lamp shining from below, a detective in a shirt standing in front of it seen from behind.",
+ "gericht": "Low angle view of a massive old courthouse with tall stone columns at night in heavy snowfall, one single lit window high above, long wide staircase covered in snow, one person in a dark coat with a briefcase walking up seen from behind.",
+ "handschellen": "Extreme close-up of a pair of open empty steel handcuffs lying on a dark scratched metal table, one hard lamp from the side, long shadows, dust in the air, nobody around.",
+ "schatten": "Two mysterious human silhouettes standing next to each other behind a frosted glass door in a dark corridor, strong backlight, only the dark outlines visible, no faces.",
+ "monteur": "A power line technician with a helmet and a headlamp seen from behind working in a deep open trench at night on very thick black high voltage cables, thick gloves, snow around the trench, one hanging work lamp, steam.",
+ "leitstelle": "A dark power grid control room at night, a giant wall screen showing a glowing network diagram of lines and dots with one large part completely dark, two operators at a long desk seen from behind, many monitors.",
+ "treppenhaus": "View down a pitch dark spiral staircase of an old apartment building, far below one person seen from behind holds a flashlight, the light beam throws long shadows of the railing on the walls.",
+ "streichholz": "Extreme close-up of a hand holding a burning match just lighting the wick of a candle in total darkness, warm glow on the fingers, smoke curling up, black background.",
+ "reporter": "A television reporter seen from behind standing in a dark snowy street at night in front of a camera operator with a big camera and one bright camera light, black apartment buildings without any light behind them, snowflakes in the light.",
+ "halle": "A big sports hall at night filled with long rows of simple camp beds, many people wrapped in blankets lying and sitting on them seen from behind, a few dim lamps, basketball hoop on the wall, quiet and sad mood.",
+ "supermarkt": "A closed dark supermarket at night seen from the street through big glass doors, a lone person with a flashlight and an empty shopping bag seen from behind standing in front of the locked doors, snow on the ground, dark shelves inside.",
+ "schlange": "A long line of people in thick winter clothes seen from behind waiting in the snow at night in front of a big tent with one bright lamp, holding cups and power cables, steam rising, breath in the cold air.",
+ "umspann": "A huge electrical substation at night in falling snow, rows of insulators, steel frames and thick wires against a dark cloudy sky, one lone technician with a flashlight seen from behind, everything switched off.",
+ "kerze": "Close-up of the hands of an old person wrapped around a hot cup next to one single burning candle on a wooden table in a dark cold kitchen, thick knitted sweater, steam rising, frost flowers on the window behind.",
+}
