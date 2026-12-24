@@ -145,7 +145,20 @@ def waten(im):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = dict(waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+def _ohne_schrift(a, felder, k=15):
+    """Schriftzeichen auf Geräten ausblenden: weicher Median der Umgebung."""
+    glatt = cv2.medianBlur(a.clip(0, 255).astype(np.uint8), k).astype(np.float32)
+    m = sum(_maske(a.shape, e, 1.5) for e in felder).clip(0, 1)
+    return a * (1 - m) + cv2.GaussianBlur(glatt, (0, 0), 1.2) * m
+
+
+def motor_ohne_schrift(im):
+    a = np.asarray(im, np.float32).copy()
+    a = _ohne_schrift(a, [[(78, 588), (106, 588), (106, 614), (76, 614)], [(100, 612), (194, 622), (196, 646), (98, 638)]], 17)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):
