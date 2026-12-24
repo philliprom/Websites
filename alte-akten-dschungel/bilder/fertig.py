@@ -274,14 +274,20 @@ def stirnlampe(im):
     return Image.fromarray(neu.clip(0, 255).astype(np.uint8))
 
 
-def knie_im_schatten(im):
-    a = np.asarray(im, np.float32).copy(); m = np.zeros(a.shape[:2], np.float32)
-    cv2.fillPoly(m, [np.int32([(366, 812), (404, 812), (432, 846), (470, 850), (489, 862), (489, 985), (470, 996), (452, 988), (468, 930), (452, 880), (420, 862), (372, 860)])], 1.0)
-    m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]
-    return Image.fromarray((a * (1 - .80 * m)).clip(0, 255).astype(np.uint8))
+def _schatten(*flaechen, stark=.80, weich=5):
+    def tun(im):
+        a = np.asarray(im, np.float32).copy(); m = np.zeros(a.shape[:2], np.float32)
+        for f in flaechen:
+            cv2.fillPoly(m, [np.int32(f)], 1.0)
+        return Image.fromarray((a * (1 - stark * cv2.GaussianBlur(m, (0, 0), weich)[..., None])).clip(0, 255).astype(np.uint8))
+    return tun
 
 
-RETUSCHE = dict(verband=knie_im_schatten, biologin=stirnlampe, roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+KNIE_HUETTE = _schatten([(366, 812), (404, 812), (432, 846), (470, 850), (489, 862), (489, 985), (470, 996), (452, 988), (468, 930), (452, 880), (420, 862), (372, 860)])
+KNIE_NACHT = _schatten([(258, 872), (284, 872), (308, 940), (304, 962), (286, 996), (262, 960)], [(410, 936), (438, 876), (460, 880), (460, 960), (438, 1002), (424, 966), (406, 952)], stark=.84)
+
+
+RETUSCHE = dict(verband=KNIE_HUETTE, nacht=KNIE_NACHT, biologin=stirnlampe, roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):

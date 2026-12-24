@@ -141,7 +141,7 @@ SCHNITTE = [
     S("l08.4", "kronen", f((1.03, 1.18), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(blaetter=1.0, **ST)),
     S("l08.8", "suche", f((1.35, 1.12)), suche=dict(gross=.26, breite=330)),
     # Der Rat des Vaters
-    S("l09", "nacht", f((1.20, 1.06), .5, .5, px=(30, -30)), fx=dict(regen=.7, dunst=.10)),
+    S("l09", "nacht", f((1.32, 1.18), .5, (.438, .444), px=(30, -30)), fx=dict(regen=.7, dunst=.10)),
     S("l09.5", "vaterkind", f((1.03, 1.17), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(blaetter=.8, **ST)),
     S("l09.9", "vaterkind", f((1.60, 1.46), (.46, .54), (.52, .55), px=(26, -26)), fx=dict(blaetter=.8, **ST)),
     S("l09.12", "urwald", f((1.12, 1.40), .5, (.52, .58), px=(-34, 34)), fx=dict(dunst=.20, blaetter=.6)),
@@ -151,7 +151,7 @@ SCHNITTE = [
     S("l09.26", "fluss", f((1.60, 1.44), (.5, .52), (.40, .42), px=(20, -20)), fx=dict(dunst=.10, **W_)),
     # Tagelang
     S("l10", "waten", f((1.03, 1.18), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(dunst=.10, **W_, **ST)),
-    S("l10.4", "nacht", f((1.04, 1.16), .5, .5, px=(-28, 28)), fx=dict(regen=.8)),
+    S("l10.4", "nacht", f((1.17, 1.28), .5, (.440, .447), px=(-28, 28)), fx=dict(regen=.8)),
     S("l10.5", "schuh", f((1.50, 1.36), (.5, .5), (.56, .54), px=(24, -24)), fx=dict(blaetter=.5, **ST)),
     S("l10.8", "waten", f((1.72, 1.56), (.5, .5), (.48, .50), px=(24, -24)), fx=dict(dunst=.12, **W_)),
     S("l10.11", "bonbons", f((1.03, 1.18), .5, .5, px=(-26, 26)), fx=dict(regen=.45)),
