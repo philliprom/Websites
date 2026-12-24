@@ -14,7 +14,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMEN = {}
-WAHL = {"verband": 12, "nacht": 12, "bonbons": 12, "schuh": 12, "kanu": 12}
+WAHL = {"verband": 12, "nacht": 12, "bonbons": 12, "schuh": 12, "kanu": 13}
 
 
 # ---------------------------------------------------------------- Retuschen (Bildpunkte im Rohbild)
@@ -285,6 +285,7 @@ def _schatten(*flaechen, stark=.80, weich=5):
 
 KNIE_HUETTE = _schatten([(366, 812), (404, 812), (432, 846), (470, 850), (489, 862), (489, 985), (470, 996), (452, 988), (468, 930), (452, 880), (420, 862), (372, 860)])
 KNIE_NACHT = _schatten([(258, 872), (284, 872), (308, 940), (304, 962), (286, 996), (262, 960)], [(410, 936), (438, 876), (460, 880), (460, 960), (438, 1002), (424, 966), (406, 952)], stark=.84)
+FUSS_KANU = _schatten([(432, 722), (462, 716), (470, 760), (470, 838), (430, 838), (404, 846), (430, 800)], [(270, 748), (284, 748), (284, 806), (272, 806)], stark=.86, weich=4)
 
 
 def sohle_ohne_schrift(im):
@@ -293,7 +294,7 @@ def sohle_ohne_schrift(im):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = dict(schuh=sohle_ohne_schrift, verband=KNIE_HUETTE, nacht=KNIE_NACHT, biologin=stirnlampe, roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+RETUSCHE = dict(kanu=FUSS_KANU, schuh=sohle_ohne_schrift, verband=KNIE_HUETTE, nacht=KNIE_NACHT, biologin=stirnlampe, roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):
