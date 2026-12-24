@@ -7,58 +7,36 @@ import glob
 import os
 import sys
 
+import cv2
 import numpy as np
 import torch
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMEN = {}
 WAHL = {}
 
 
-# ---------------------------------------------------------------- Retusche: Kauderwelsch-Schrift und Marken-Embleme weg
-def flaeche(im, kasten, probe, schrift=None, gr=30, farbe=(34, 38, 42)):
-    """Kasten mit der Farbe der Probe füllen (Helligkeitsverlauf und Korn bleiben), wahlweise neu beschriften."""
-    x0, y0, x1, y1 = kasten
-    a = np.asarray(im).astype(np.float32)
-    q = a[probe[1]:probe[3], probe[0]:probe[2]].reshape(-1, 3)
-    r = np.random.default_rng(1)
-    w = np.linspace(-1, 1, x1 - x0)[None, :, None]
-    neu = np.median(q, 0) * (1 - .05 * w) + r.normal(0, 3.2, (y1 - y0, x1 - x0, 1))
-    a[y0:y1, x0:x1] = neu
-    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-    if schrift:
-        ss = 4
-        t = Image.new("L", ((x1 - x0) * ss, (y1 - y0) * ss), 0)
-        ImageDraw.Draw(t).text((t.width / 2, t.height / 2), schrift, 255, ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", gr * ss), "mm")
-        t = t.resize((x1 - x0, y1 - y0), Image.LANCZOS).filter(ImageFilter.GaussianBlur(.5))
-        im.paste(Image.new("RGB", t.size, farbe), (x0, y0), t.point(lambda v: int(v * .9)))
+def schilder_leer(im):
+    """Fantasieschrift auf den kleinen Schildchen im Schnee entfernen: dunkle Striche auf hellem Grund auffüllen."""
+    a = np.asarray(im).copy()
+    m = np.zeros(a.shape[:2], np.uint8)
+    for x0, y0, x1, y1 in ((349, 975, 411, 998), (41, 1026, 99, 1066), (264, 912, 288, 932), (241, 897, 259, 911)):
+        h = a[y0:y1, x0:x1].mean(-1)
+        m[y0:y1, x0:x1] = (h < np.percentile(h, 75) * .86) * 255
+    m = cv2.dilate(m, np.ones((3, 3), np.uint8))
+    return Image.fromarray(cv2.inpaint(a, m, 4, cv2.INPAINT_TELEA))
+
+
+def foto_tauschen(im):
+    """An der Ermittlungswand hing ein Foto mit zwei Männern: gegen den gespiegelten Ausschnitt eines Straßenfotos tauschen."""
+    teil = im.crop((447, 394, 522, 472)).transpose(Image.FLIP_LEFT_RIGHT).resize((77, 88), Image.LANCZOS)
+    im = im.copy()
+    im.paste(teil, (477, 295))
     return im
 
 
-def klon(im, mitte, r, versatz):
-    """Runden Fleck mit der Stelle daneben überdecken, weicher Rand."""
-    a = np.asarray(im).astype(np.float32)
-    y, x = np.ogrid[:a.shape[0], :a.shape[1]]
-    m = np.clip((r + 5 - np.hypot(x - mitte[0], y - mitte[1])) / 6, 0, 1)[..., None]
-    q = np.roll(a, (-versatz[1], -versatz[0]), axis=(0, 1))
-    return Image.fromarray(np.clip(a * (1 - m) + q * m, 0, 255).astype(np.uint8))
-
-
-def weg(im, *polygone):
-    """Unleserliche KI-Schrift mit der Umgebung übermalen; Ecken in Bildpunkten des Rohbilds."""
-    import cv2
-    a = np.asarray(im)
-    m = np.zeros(a.shape[:2], np.uint8)
-    for q in polygone:
-        cv2.fillPoly(m, [np.round(np.array(q)).astype(np.int32)], 255)
-    b = cv2.inpaint(a[..., ::-1].copy(), cv2.dilate(m, np.ones((3, 3), np.uint8)), 6, cv2.INPAINT_TELEA)[..., ::-1].astype(np.float32)
-    k = cv2.GaussianBlur((m > 0).astype(np.float32), (0, 0), 1.0)[..., None]
-    b += np.random.default_rng(7).normal(0, 2.4, a.shape[:2] + (1,)) * k
-    return Image.fromarray(np.clip(a * (1 - k) + b * k, 0, 255).astype(np.uint8))
-
-
-RETUSCHE = {}
+RETUSCHE = {"ermittler": schilder_leer, "wand": foto_tauschen}
 
 
 def tiefe_von(im, P, M):

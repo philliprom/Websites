@@ -484,8 +484,9 @@ def _haken(l, o, t, tau, s, P):
         v = ease_out((ta - .1) / .12)
         if v > 0:
             q = 34 * v
-            linie(l, [(x - q, y + im.height / 2 - q), (x + q, y + im.height / 2 + q)], HELLROT, 16, 1, .5)
-            linie(l, [(x + q, y + im.height / 2 - q), (x - q, y + im.height / 2 + q)], HELLROT, 16, 1, .5)
+            for farbe, dick, *glanz in ((SCHWARZ, 34), (HELLROT, 18, 1, .5)):          # dunkle Kontur: hält sich auch vor hellen Bildern
+                linie(l, [(x - q, y + im.height / 2 - q), (x + q, y + im.height / 2 + q)], farbe, dick, *glanz)
+                linie(l, [(x + q, y + im.height / 2 - q), (x - q, y + im.height / 2 + q)], farbe, dick, *glanz)
         y += im.height + 18
 
 
