@@ -29,7 +29,7 @@ for _n, _s in (("sturz", "sturz"), ("kopf", "kopfueber"), ("weit", "weit"), ("fl
 BILDER["roentgen"]["mitte"] = .11
 # Wasserflächen (Vielecke 0…1), Strömung in Pixeln je Sekunde, Höhe des Horizonts
 WASSER = dict(
-    bach=dict(poly=[[(.0, .55), (1, .55), (1, 1), (0, 1)]], fluss=(0, 90), hoch=.40),
+    bach=dict(poly=[[(.355, .473), (.291, .506), (.244, .521), (.270, .551), (.355, .557), (.372, .579), (.256, .597), (.085, .609), (0, .665), (0, 1), (1, 1), (1, .641), (.909, .613), (.795, .579), (.717, .561), (.625, .571), (.547, .561), (.568, .535), (.646, .522), (.597, .490), (.551, .474)]], fluss=(0, 90), hoch=.44),
     waten=dict(poly=[[(.0, .62), (1, .62), (1, 1), (0, 1)]], fluss=(0, 60), hoch=.45),
     fluss=dict(poly=[[(.0, .45), (1, .45), (1, 1), (0, 1)]], fluss=(0, 30), hoch=.30),
     boot=dict(poly=[[(.0, .55), (1, .55), (1, 1), (0, 1)]], fluss=(40, 10), hoch=.40),

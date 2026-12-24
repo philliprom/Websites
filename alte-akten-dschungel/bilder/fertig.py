@@ -100,7 +100,16 @@ def eigene_tragflaeche(im):
     return Image.fromarray((a * (1 - m) + v * m).clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = dict(gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+def zwei_arme(im):
+    """Hinter dem Kopf des Kindes zeigte eine dritte Hand nach oben: mit dem unscharfen Hintergrund daneben überdeckt."""
+    a = np.asarray(im, np.float32).copy()
+    P = [(505, 420), (512, 370), (560, 296), (600, 255), (650, 250), (672, 305), (660, 390), (610, 475), (566, 490), (552, 545), (536, 560), (528, 500), (522, 450)]
+    m = _maske(a.shape, [(190 + x / 5, 520 + y / 5) for x, y in P], 1.0)
+    v = np.roll(a, -36, axis=1)                                                           # 36 Punkte weiter rechts liegt derselbe Dunst und dieselbe Uferlinie
+    return Image.fromarray((a * (1 - m) + v * m).clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):
