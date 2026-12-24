@@ -3,6 +3,11 @@
 Neues Video vom 24.12.2026, eigenständig: Am 3. Januar 2026 brennt in Berlin eine Brücke voller Stromkabel. Rund 100.000 Menschen
 sitzen mitten im Winter bis zu vier Tage ohne Strom da, es gibt eine Million Euro Belohnung und bis heute keine bekannte Festnahme.
 
+**Neu vertont am 24.12.2026** mit Stimme B aus den Hörproben („Bitte vertone dann auch das alte Video noch“). Die Wörter sind genau
+dieselben wie in der ersten Fassung, nur der Sprecher ist ein anderer. Schnitte, Untertitel und Zähler hängen an den Wörtern und sind
+mitgewandert. Die neue Stimme spricht zügiger, das Video dauert jetzt 69 statt 90 Sekunden. Zwölf Nahaufnahmen, die dadurch nur noch eine
+Drittelsekunde zu sehen wären, sind mit dem Bild davor zusammengefasst.
+
 Auftrag nach Fall 04: Die Stimmfarbe hat sich „irgendwo in der Mitte leicht verändert“, das soll nicht mehr passieren. Die Grafik ist
 gut so. Gewünscht ist ein interessanteres, aktuelles Thema, das die Leute wirklich betrifft, und ein Einstieg, der hält.
 
@@ -13,7 +18,8 @@ Fadenkreuz, Aufflackern beim Schnitt). Text, Bilder und 3D-Modelle sind eigen.
 
 | Punkt | Fall 05 |
 |---|---|
-| Stimme | dieselbe Stimme und Einstellung wie Fall 03 und 04 (ZONOS3-Mini „Wolfgang“), aber der **ganze Text in einer einzigen Aufnahme**. In Fall 04 kippte die Klangfarbe genau dort, wo zwei Aufnahmen aneinanderstießen (Sekunden 6, 7, 27 und 82) |
+| Stimme | **Stimme B** aus den Hörproben (`stimmproben/neue-modelle/`): KugelAudio-0-Open (MIT-Lizenz), eine künstliche Stimme ohne echtes Vorbild, dieselbe wie in Fall 06. Drei Abschnitte mit je sechs Fassungen, jeder frisch angesetzt. Gewählt ist die Mischung, in der keine der 25 Zeilen anders klingt (im ersten Abschnitt zwei Fassungen, Wechsel in einer Satzpause), zusammen in einem Zug in Ton umgewandelt |
+| Bearbeitung der Stimme | nur das, was auch die Hörprobe hatte: Hochpass bei 60 Hz, sanfter Pegelausgleich, −15 LUFS. Nicht schneller gemacht, nicht umgestimmt. Sätze, die ohne Atempause aneinanderstießen, haben etwas Stille aus derselben Aufnahme bekommen (`LUFT` in `zeit.py`) |
 | Einstieg | große Zahl ab dem ersten Bild, nach zwei Sekunden rollt die Dunkelheit durch die Stadt, nur die Autos leuchten noch |
 | Strom weg | jede 3D-Szene mit Licht ist zweimal gerechnet (an und aus); jedes Fenster und jede Laterne geht zu ihrer eigenen Zeit aus und zuckt vorher |
 | Feuer | Flammen, Rauch, Glut und Lichtschein sitzen als Punkte im 3D-Raum und verdecken sich richtig |
@@ -82,10 +88,11 @@ Kartendaten: Bezirke und Ortsteile CC-BY Amt für Statistik Berlin-Brandenburg, 
 
 | Datei | Inhalt |
 |---|---|
-| `story.py` | Sprechtext (25 Zeilen, ein Abschnitt), Fakten im Kopf |
-| `stimme/aufnahmen/`, `stimme/wahl.json` | die verwendete Aufnahme |
-| `stimme/werkzeug/` | Vertonung (`zonos.py`, `text.py`), Vergleich ganzer Aufnahmen (`auswahl.py`), **Klangfarbe je Satz (`satzfarbe.py`, neu; `stimmfarbe.py` mittelt über 10 Sekunden)**, Laut-Prüfung (`gesamt.py`, `buchstaben_take.py`, `endstimme.py`), Vergleich mit einem früheren Video (`stimmbild.py`), alles am fertigen Video (`video_pruefen.sh`) |
-| `zeit.py` | schneidet die Aufnahme in Sätze, kürzt nur Pausen; schreibt `timeline.json` |
+| `story.py` | Sprechtext (25 Zeilen, drei Abschnitte) für Untertitel und Stimme, Vor- und Nachsatz, die wieder weggeschnitten werden, Fakten im Kopf |
+| `stimme/aufnahmen/`, `stimme/wahl.json` | die verwendete Aufnahme mit Wasserzeichen und den Wortzeiten (`b_ganz`); `W54_G` ist die Stimme der ersten Fassung |
+| `../alte-akten-dschungel/stimme/werkzeug/` | Vertonung mit KugelAudio (`kugel.py`), Kombinationen testen, verbinden, Wortzeiten (`kombi.py`, `zusammen.py`, `lautzeiten.py`) |
+| `stimme/werkzeug/` | Vertonung der ersten Fassung (`zonos.py`, `text.py`), Vergleich ganzer Aufnahmen (`auswahl.py`), **Klangfarbe je Satz (`satzfarbe.py`, neu; `stimmfarbe.py` mittelt über 10 Sekunden)**, Laut-Prüfung (`gesamt.py`, `buchstaben_take.py`, `endstimme.py`), Vergleich mit einem früheren Video (`stimmbild.py`), alles am fertigen Video (`video_pruefen.sh`) |
+| `zeit.py` | schneidet Vor- und Nachsatz ab, kürzt nur Pausen; schreibt `timeline.json` |
 | `plan.py` | Schnittliste, Einblendungen, Untertitel; Anker sind Wörter |
 | `video.py` | Bilder 1080×1920 mit 30 fps: Tiefenfahrt, rote Farbkurve, Strom weg und wieder da, Feuer, Verkehr, Kerzen, Wetter, Aufflackern, Korn |
 | `handy.py` | der lebendige Handybildschirm |
@@ -93,7 +100,7 @@ Kartendaten: Bezirke und Ortsteile CC-BY Amt für Statistik Berlin-Brandenburg, 
 | `raum/szenen3d.py`, `teile.py`, `tafeln.py`, `bau.py` | 20 Szenen in Blender; `raum/berlin.json` = Umrisse; `raum/alles.sh` rechnet alle groß |
 | `raum/packen.py` | Bilder fürs Repo klein machen und berechnen, welches Licht wann ausgeht |
 | `bilder/prompts.py`, `ki_text.py`, `ki_bild.py`, `fertig.py` | Bildbeschreibungen, Erzeugung (FLUX.2-klein-4B, Apache-2.0), Zuschnitt und Tiefenkarten (Depth-Anything-V2-Small, Apache-2.0) |
-| `ton.py`, `lautheit.py` | Bearbeitung der Stimme, −14 LUFS |
+| `ton.py`, `lautheit.py` | sanfte Bearbeitung der Stimme, −15 LUFS |
 | `pruefen.py`, `asr.py` | jede Zeile im fertigen Video per Whisper prüfen |
 | `technik.py` | Format, Lautheit, Standbilder, Aufflackern an jedem Schnitt |
 | `machen.sh` (`bilder.sh`, `schnitt.sh`), `cover.py` | alles nach Vertonung und Bildern; Titelbild |

@@ -94,11 +94,9 @@ SCHNITTE = [
     S("l02.7", "strasse", f((1.0, 1.12), .5, .5, px=(-.12, .12), pz=(0, 1.6)), strom="aus", fx=dict(schnee=.75, dunst=.10)),
     # Belohnung
     S("l03", "litfass", f((1.02, 1.45), (.5, .495), (.5, .47), px=(-.16, .16)), fx=dict(schnee=.6)),
-    S("l03.3-0.03", "litfass", f((2.05, 1.86), .485, (.502, .507), px=(.10, -.10)), fx=dict(schnee=.6)),
     S("l03.4", "schatten", f((1.04, 1.18), .5, .5, px=(-34, 34)), fx=dict(staub=.5, dunst=.10)),
     S("l03.7", "handschellen", f((1.26, 1.06), .5, .5, px=(30, -30), dreh=(1.5, -1)), fx=dict(staub=.5)),
     S("l04", "akte", f((1.0, 1.12), .5, .5, px=(-.25, .15), dreh=(-1.5, .4)), fx=dict(staub=.5, kerzen=[(.045, .40)])),
-    S("l04.3", "akte", f((1.62, 1.44), (.46, .49), (.55, .56), px=(.14, -.10)), fx=dict(staub=.5, kerzen=[(.045, .40)])),
     # 3. Januar, sechs Uhr
     S("l05", "strasse", f((1.0, 1.10), .5, .5, px=(.16, -.10), pz=(0, 1.8)), fx=dict(schnee=.8, dunst=.08)),
     S("l05.3", "block", f((1.05, 1.22), (.5, .52), (.5, .44), px=(-.6, .6)), fx=dict(schnee=.8)),
@@ -118,11 +116,8 @@ SCHNITTE = [
     S("l08.4", "stadt", f((1.18, 1.30), .5, .46, pz=(10, 40)), strom=weg("l08.4+0.02", .28), fx=dict(verkehr=1.0, schnee=.4)),
     # Heizung, Ampeln, Supermarkt
     S("l09", "heizkoerper", f((1.0, 1.16), (.5, .54), .5, px=(-.04, .04), pz=(0, .06)), fx=dict(dunst=.22, staub=.5)),
-    S("l09.2", "heizkoerper", f((1.95, 1.75), .70, .545, px=(.02, -.02)), fx=dict(dunst=.22, staub=.5)),
     S("l09.3", "kreuzung", f((1.04, 1.20), (.54, .58), (.48, .46), px=(-.10, .10), pz=(0, .5)), strom=weg("l09.4+0.05", .24), fx=dict(schnee=.8)),
-    S("l09.5", "kreuzung", f((1.95, 1.78), (.71, .69), (.42, .43), px=(.06, -.06)), strom="aus", fx=dict(schnee=.8)),
     S("l09.6", "markt", f((1.0, 1.12), .5, .5, px=(-.10, .10), pz=(0, 1.0)), strom=weg("l09.7+0.02", .42), fx=dict(staub=.4)),
-    S("l09.8", "supermarkt", f((1.24, 1.08), .5, .5, px=(30, -30)), fx=dict(staub=.5, dunst=.10)),
     # Bis Donnerstag
     S("l10", "leitstelle", f((1.02, 1.14), .5, .5, px=(-36, 36), pz=(0, .16)), fx=dict(staub=.4, roehre=4)),
     S("l10.3", "umspann", f((1.20, 1.06), .5, .5, px=(32, -32)), fx=dict(schnee=.6, dunst=.12)),
@@ -152,13 +147,10 @@ SCHNITTE = [
     S("l15.7", "stadt", f((1.42, 1.55), (.50, .52), (.44, .42), pz=(0, 26)), strom="aus", fx=dict(verkehr=1.0, schnee=.35)),
     # Brandstiftung
     S("l16", "verkohlt", f((1.03, 1.16), .5, .5, px=(-32, 32)), fx=dict(staub=.7, dunst=.12)),
-    S("l16.3", "verkohlt", f((1.62, 1.48), (.42, .56), .5, px=(26, -26)), fx=dict(staub=.7, dunst=.12)),
-    S("l16.5", "streichholz", f((1.10, 1.28), .5, .5, px=(-22, 22)), fx=dict(staub=.4)),
+    S("l16.5-0.16", "streichholz", f((1.10, 1.28), .5, .5, px=(-22, 22)), fx=dict(staub=.4)),
     S("l16.7-0.03", "bruecke", f((1.30, 1.14), (.58, .55), (.50, .48), px=(.3, -.3)), feuer=dict(ab="l16.5", wachs=.3, staerke=1.2), beben=.8),
-    S("l16.7+0.45", "bruecke", f((1.95, 2.15), (.60, .59), (.47, .46), px=(-.2, .2)), feuer=dict(ab="l16.5", wachs=.3, staerke=1.25), beben=.6),
     # Zwei Schreiben
     S("l17", "laptop", f((1.03, 1.17), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(staub=.5)),
-    S("l17.2", "laptop", f((1.58, 1.44), (.44, .55), .46, px=(26, -26)), fx=dict(staub=.5)),
     S("l17.4", "brief", f((1.30, 1.62), (.40, .34), (.44, .37), px=(-.16, .10), dreh=(2, 5)), fx=dict(staub=.5)),
     S("l17.6", "schatten", f((1.42, 1.28), .5, .44, px=(26, -26)), fx=dict(staub=.5, dunst=.10), dunkel=.80),
     S("l17.8", "brief", f((2.30, 2.05), (.30, .42), (.46, .47), px=(.10, -.10), dreh=(6, 5)), fx=dict(staub=.5), dunkel=.80),
@@ -171,18 +163,14 @@ SCHNITTE = [
     S("l18.11", "briefe", f((1.72, 1.92), (.60, .64), (.60, .64), px=(-.10, .10), dreh=(-5, -6)), fx=dict(staub=.5), dunkel=.86),
     S("l18.14", "briefe", f((2.35, 2.15), (.56, .66), .66, px=(.08, -.08), dreh=(-6, -5)), fx=dict(staub=.5), dunkel=.80),
     S("l19", "schatten", f((1.06, 1.22), .5, .48, px=(-30, 30)), fx=dict(staub=.5, dunst=.12)),
-    S("l19.2", "schatten", f((1.62, 1.75), .5, .42, px=(22, -22)), fx=dict(staub=.5, dunst=.12)),
     # Die Bundesanwälte
     S("l20", "gericht", f((1.02, 1.15), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(schnee=.6, dunst=.10)),
-    S("l20.2", "gericht", f((1.55, 1.42), (.46, .54), .42, px=(26, -26)), fx=dict(schnee=.6)),
     S("l20.3+0.02", "wand", f((1.22, 1.06), .5, .5, px=(30, -30)), fx=dict(staub=.5)),
     S("l20.6", "litfass", f((1.30, 1.62), (.5, .49), (.545, .500), px=(.18, -.14)), fx=dict(schnee=.6)),
-    S("l20.9", "litfass", f((2.35, 2.15), .485, (.62, .60), px=(-.10, .10)), fx=dict(schnee=.6)),
     S("l20.10", "litfass", f((1.12, 1.02), (.52, .5), .5, px=(-.18, .18)), fx=dict(schnee=.6), dunkel=.58),
     # Keine Festnahme
     S("l21", "wand", f((1.03, 1.16), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(staub=.5)),
     S("l21.2", "reporter", f((1.20, 1.05), .5, .5, px=(32, -32)), fx=dict(staub=.4, blitz=(.12, .42, .66))),
-    S("l21.4", "wand", f((1.75, 1.60), (.40, .58), .44, px=(26, -26)), fx=dict(staub=.5)),
     S("l21.6", "schatten", f((1.24, 1.08), .5, .5, px=(28, -28)), fx=dict(staub=.5, dunst=.12)),
     S("l21.7", "handschellen", f((1.04, 1.18), .5, .5, px=(-30, 30), dreh=(-1.5, 1)), fx=dict(staub=.5)),
     S("l21.10", "handschellen", f((1.62, 1.45), .5, .5, px=(24, -24), dreh=(2, 0)), fx=dict(staub=.5), dunkel=.82),

@@ -24,7 +24,9 @@ SR = 48000
 START = 0.15                                            # erste Silbe
 PAUSE = float(os.environ.get("PAUSE", ".45"))           # höchste Stille am Stück (wie in der Hörprobe)
 PAUSE_ZEILE = {"l01": 0.24, "l02": 0.30}                # im Einstieg enger: Stille in dieser Zeile und direkt davor
-LUFT = {}                                               # {(Zeile, Wort): s} Pause nach diesem Wort länger
+# {(Zeile, Wort): s} Sätze, die ohne Atempause aneinanderstießen, bekommen Luft (wie in Fall 06 rund 0,25 s zwischen zwei Sätzen)
+LUFT = {("l01", 7): .12, ("l02", 9): .06, ("l06", 8): .16, ("l08", 5): .14, ("l09", 8): .18, ("l12", 6): .18, ("l13", 6): .12, ("l14", 8): .16,
+        ("l15", 9): .18, ("l16", 4): .18, ("l17", 5): .08, ("l17", 15): .16, ("l20", 12): .10, ("l21", 1): .08, ("l23", 8): .10}
 NACHLAUF = 1.30                                         # nach dem letzten Wort (der Folgen-Knopf bleibt kurz stehen)
 
 
@@ -65,23 +67,23 @@ def rest_weg(x, c, d):
 
 
 def luft_geben(x, W, erstes):
-    """Verlängert einzelne Pausen mit der leisesten Stelle aus einer Satzpause derselben Aufnahme (kein digitales Nichts)."""
-    f = int(.010 * SR)
-    r = np.linspace(0, 1, f)
+    """Verlängert Pausen nach einem Wort mit der leisesten Stelle derselben Aufnahme (kein digitales Nichts); das Wort klingt 30 ms weich aus."""
+    aus, ein = int(.030 * SR), int(.012 * SR)
+    ra, re_ = np.linspace(0, 1, aus), np.linspace(0, 1, ein)
     for (zeile, nr), dauer in LUFT.items():
         k = erstes[zeile] + nr
-        n = int(dauer * SR)
+        n = int(dauer * SR) + aus + ein
         e, _ = huelle(x)
         g = uniform_filter1d(e, 3)
-        a, b = int(W[k][2] * 100) - 1, int(W[k + 1][1] * 100) + 3
+        a, b = int(W[k][2] * 100) - 1, int(W[k + 1][1] * 100) + 2
         m = int((a + np.argmin(g[a:b])) * SR / 100)
-        i, j = int((W[erstes[zeile] - 1][2] + .06) * SR), int((W[erstes[zeile]][1] - .02) * SR) - n - 2 * f
-        s = min(range(i, j, 240), key=lambda q: float((x[q:q + n + 2 * f] ** 2).sum()))
-        ruhe = x[s:s + n + 2 * f].copy()
-        ruhe[:f] = ruhe[:f] * np.sqrt(r) + x[m - f:m] * np.sqrt(1 - r)
-        ruhe[-f:] = ruhe[-f:] * np.sqrt(1 - r) + x[m:m + f] * np.sqrt(r)
-        x = np.r_[x[:m - f], ruhe, x[m + f:]]
-        W = [[w, u + dauer * (q > k), v + dauer * (q > k)] for q, (w, u, v) in enumerate(W)]
+        q = np.cumsum(np.r_[0, x ** 2])
+        s = min(range(0, len(x) - n, 240), key=lambda i: q[i + n] - q[i] if (q[i + n] - q[i]) / n > 1e-9 else np.inf)
+        ruhe = x[s:s + n].copy()
+        ruhe[:aus] = ruhe[:aus] * np.sqrt(ra) + x[m - aus:m] * np.cos(ra * np.pi / 2) ** 2
+        ruhe[-ein:] = ruhe[-ein:] * np.sqrt(1 - re_) + x[m:m + ein] * np.sqrt(re_)
+        x = np.r_[x[:m - aus], ruhe, x[m + ein:]]
+        W = [[w, u + dauer * (p > k), v + dauer * (p > k)] for p, (w, u, v) in enumerate(W)]
     return x, W
 
 

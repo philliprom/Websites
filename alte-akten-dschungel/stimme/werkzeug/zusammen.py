@@ -16,7 +16,8 @@ def anfang(W, plan, zeile, rest):
     for k, n in plan:
         if k == zeile: break
         i += n
-    a, b = W[i - 1][2], W[i][1]; return min(range(math.ceil((a + .03) * RATE), math.floor((b - .01) * RATE) + 1), key=lambda k: abs(rest + b - k / RATE - PAUSE))
+    a, b = W[i - 1][2], W[i][1]; eng = range(math.ceil((a + .03) * RATE), math.floor((b - .01) * RATE) + 1)
+    return min(eng or range(math.ceil(a * RATE), math.floor(b * RATE) + 1), key=lambda k: abs(rest + b - k / RATE - PAUSE))     # sehr kurze Pause: ganze Lücke nehmen, danach auf Lautreste prüfen
 
 
 ziel, teile = sys.argv[1], sys.argv[2:]; aus, bericht, zeilen, rest = [], [], [], 0.0
