@@ -1,7 +1,7 @@
-"""Zeitleiste: vier am Stück gesprochene Abschnitte -> build/stimme.wav und timeline.json.
+"""Zeitleiste: der ganze Text aus EINER Aufnahme -> build/stimme.wav und timeline.json.
 
   QA_WHISPER=<whisper-medium> vx/bin/python zeit.py
-Die Stimme wird nicht gedehnt, nicht umgestimmt und nicht in Einzelzeilen zerlegt (das machte Fall 02 unnatürlich).
+Die Stimme wird nicht gedehnt, nicht umgestimmt und nicht aus mehreren Aufnahmen zusammengesetzt (in Fall 04 kippte dort die Klangfarbe).
 Geändert werden nur die Pausen: Sie behalten das Verhältnis der Aufnahme, zu lange werden gekürzt.
 Mit MIT_BEAT=1 beginnt jede Zeile auf einer Achtel des Beats (wie in Fall 03).
 """
@@ -28,9 +28,9 @@ P_KOMMA = 0.15                     # höchste Pause nach einem Komma
 P_SATZ = (0.11, 0.29)              # Pause vor einem neuen Satz in derselben Zeile (kleinste, größte)
 P_ZEILE = (0.15, 0.33)             # Pause vor einer neuen Zeile
 P_TEIL = 0.62                      # von der gesprochenen Pause bleibt dieser Anteil (innerhalb der Grenzen)
-LANG = {"l03": 0.40, "l09": 0.34, "l15": 0.42, "l21": 0.42, "l24": 0.36, "l25": 0.38, "l26": 0.36}      # vor diesen Zeilen etwas mehr Luft
-LANG_SATZ = {("l01", 3): 0.20, ("l13", 8): 0.26, ("l14", 6): 0.30, ("l20", 8): 0.30}                    # vor diesen Sätzen auch
-AUF_SCHLAG = {("l01", 3), ("l03", 0), ("l13", 8), ("l20", 8)}         # nur mit Beat: diese Wörter fallen auf einen ganzen Schlag
+LANG = {"l04": 0.36, "l05": 0.44, "l16": 0.42, "l19": 0.34, "l20": 0.42, "l22": 0.44, "l24": 0.46, "l25": 0.40}      # vor diesen Zeilen etwas mehr Luft
+LANG_SATZ = {("l16", 5): 0.30, ("l22", 3): 0.26, ("l21", 7): 0.26}                                               # vor diesen Sätzen auch
+AUF_SCHLAG = {("l01", 2), ("l03", 0)}         # nur mit Beat: diese Wörter fallen auf einen ganzen Schlag
 NACHLAUF = 1.25                    # nach dem letzten Wort (Folgen-Knopf bleibt kurz stehen)
 
 
@@ -204,7 +204,7 @@ def main():
     wahl = json.load(open(os.path.join(HERE, "stimme", "wahl.json")))
     ersatz = wahl.get("ersatz", {})                # einzelne Zeilen aus einer anderen Aufnahme desselben Abschnitts
     saetze = []
-    for k in "ABCD":
+    for k in ST.ABSCHNITTE:
         ids = ST.abschnitt(k)
         teil = saetze_aus(k, wahl[k], [i for i in ids if i not in ersatz])
         for lid in ids:

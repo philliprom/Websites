@@ -113,3 +113,17 @@ def preisschilder():
 if __name__ == "__main__":
     telefon(); plakat(); plakate_neutral(); brief("brief1", ("BEKENNERSCHREIBEN",), 26, None, 3); brief("brief2", ("ZWEITES SCHREIBEN", "7. JANUAR 2026"), 14, None, 5); kalender(); thermostat(); notausgang(); preisschilder()
     print(sorted(os.listdir(Z)))
+
+
+def aktendeckel():
+    """Deckel der Fallakte mit Etikett und Stempel."""
+    b, h = 1100, 1500; im = papier(b, h, 150, 12, 26); d = ImageDraw.Draw(im); r = np.random.default_rng(2)
+    a = np.asarray(im, np.float32).copy(); a += r.normal(0, 5, (h, b)); a[:, :70] *= .72; a[:, 70:76] *= .5; im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    et = papier(760, 420, 232, 7); q = ImageDraw.Draw(et); q.rectangle((14, 14, 746, 406), outline=40, width=5); q.text((380, 92), "AKTE 05", fill=20, font=F(ANTON, 104), anchor="mm"); q.rectangle((60, 158, 700, 163), fill=60)
+    q.text((380, 238), "BLACKOUT", fill=14, font=F(ANTON, 132), anchor="mm"); q.text((380, 352), "BERLIN · 3. JANUAR 2026", fill=50, font=S(40, True), anchor="mm"); im.paste(et, (120, 230))
+    t = Image.new("L", (820, 250), 0); q = ImageDraw.Draw(t); q.rounded_rectangle((8, 8, 812, 242), 24, outline=235, width=17); q.text((410, 122), "UNGEKLÄRT", fill=235, font=F(ANTON, 160), anchor="mm"); t = t.rotate(-11, expand=True, resample=Image.BICUBIC)
+    n = np.asarray(t, np.float32) / 255 * np.clip(r.normal(.86, .22, (t.height, t.width)), .3, 1); im.paste(26, (150, 880), Image.fromarray((n * 255).astype(np.uint8))); im.save(Z + "/deckel.png")
+
+
+if __name__ == "__main__":
+    aktendeckel()

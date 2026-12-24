@@ -589,3 +589,125 @@ def scheibe(name="scheibe", licht=2.4, an=.62, kerze=.07):
     k.setze("Emission Strength", e)
     k.setze("Roughness", .08)
     return k.m
+
+
+# ------------------------------------------------------------------ Innenräume
+def rund_rechteck(b, h, r, k=40):
+    """Umriss eines Rechtecks mit runden Ecken, k Punkte, gegen den Uhrzeigersinn ab der Mitte rechts."""
+    P = []
+    for cx, cy, a0 in ((b / 2 - r, h / 2 - r, 0), (-b / 2 + r, h / 2 - r, 90), (-b / 2 + r, -h / 2 + r, 180), (b / 2 - r, -h / 2 + r, 270)):
+        for a in np.radians(np.linspace(a0, a0 + 90, k // 4)):
+            P.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return np.array(P)
+
+
+def platte(name, b, h, r, dick, material, M=None, fase=.0):
+    """Flacher Körper mit runden Ecken (liegt in x/y, Dicke in z); M = 4×4-Lage."""
+    P = rund_rechteck(b, h, r)
+    R_ = [np.c_[P * (1 - 2 * fase / b), np.zeros(len(P))], np.c_[P, np.full(len(P), fase)], np.c_[P, np.full(len(P), dick - fase)], np.c_[P * (1 - 2 * fase / b), np.full(len(P), dick)]]
+    o = B.ringe(name, R_, material, winkel=35)
+    if M is not None: o.matrix_world = M
+    return o
+
+
+def drehkoerper(name, x, y, prof, material, k=36, winkel=40, zu=(True, True), z0=0.0):
+    """Profil [(z, r)…] um die senkrechte Achse durch x, y drehen."""
+    a = np.linspace(0, 2 * np.pi, k, endpoint=False)
+    return B.ringe(name, [np.c_[x + r * np.cos(a), y + r * np.sin(a), np.full(k, z0 + z)] for z, r in prof], material, zu, True, None, winkel)
+
+
+def kerze(x, y, z, h=.12, r=.035, watt=2.0, glas=False, s=1.0, licht=True):
+    """Kerze mit eingeschmolzenem Rand, Docht, Flamme und kleinem Licht (brennt auch ohne Strom)."""
+    wa = bpy.data.materials.get("wachs")
+    if not wa:
+        wa = mat("wachs", .74, .45); b = wa.node_tree.nodes["Principled BSDF"]; b.inputs["Subsurface Weight"].default_value = .35; b.inputs["Subsurface Radius"].default_value = (.05 * s, .05 * s, .05 * s); b.inputs["Subsurface Scale"].default_value = .4
+    drehkoerper("kerze", x, y, [(0, r), (h * .96, r * .98), (h, r * .90), (h * .985, r * .72), (h * .93, r * .45), (h * .92, .001)], wa, 30, 30, (True, True), z)
+    staebe("docht", [(x, y, z + h * .92)], [(x + .001 * s, y, z + h + .016 * s)], .0016 * s, mat("docht", .01, .9), 6)
+    fl = bpy.data.materials.get("flamme") or mat("flamme", 1, .5, leuchten=26)
+    zf = z + h + .010 * s
+    drehkoerper("flamme", x, y, [(0, .001 * s), (.004 * s, .0048 * s), (.012 * s, .0072 * s), (.022 * s, .0058 * s), (.034 * s, .0028 * s), (.044 * s, .0004 * s)], fl, 14, 60, (True, True), zf)
+    if glas:
+        g = bpy.data.materials.get("glas")
+        if not g:
+            g = mat("glas", .9, .02); b = g.node_tree.nodes["Principled BSDF"]; b.inputs["Transmission Weight"].default_value = 1.0; b.inputs["IOR"].default_value = 1.12
+        drehkoerper("glas", x, y, [(-.004 * s, r * 1.32), (h * 1.55, r * 1.40)], g, 30, 40, (False, False), z)
+    if licht:
+        return B.lampe((x, y, zf + .020 * s), None, watt, .010 * s, art="POINT")
+
+
+def vorhang(x0, x1, y, z0, z1, material, falten=9, tief=.05, seed=0):
+    u, v = np.meshgrid(np.linspace(0, 1, 26 * falten // 3), np.linspace(0, 1, 40))
+    r = np.random.default_rng(seed); ph = r.uniform(0, 6)
+    Y = y + tief * np.sin(u * falten * 2 * np.pi + .5 * np.sin(v * 3 + ph)) * (1 - .35 * v) + .02 * np.sin(v * 5 + u * 9 + ph)
+    X = x0 + (x1 - x0) * (u + .015 * np.sin(v * 4 + ph))
+    return tuch("vorhang", X, Y, z0 + (z1 - z0) * v, material)
+
+
+def decke(x0, x1, y0, y1, z, material, hoch, seed=1, n=70, falten=.035, rand=.06):
+    """Wolldecke über einer Höhe hoch(u, v): Falten, runde Ränder."""
+    u, v = np.meshgrid(np.linspace(0, 1, n), np.linspace(0, 1, n))
+    r1, r2 = rausch2(n, n, 16, seed), rausch2(n, n, 6, seed + 1)
+    X, Y = x0 + (x1 - x0) * u, y0 + (y1 - y0) * v
+    Z = z + hoch(u, v) + falten * (np.abs(np.sin((u * 5 + v * 7 + 2.5 * r1) * np.pi)) ** 1.5) * (.4 + r2) + rand * .3
+    return tuch("decke", X + .02 * r2, Y + .02 * r1, Z, material)
+
+
+def dielen(name="dielen", hell=.13, breite=.14, entlang="y"):
+    """Holzboden: Bretter mit eigener Helligkeit, Fugen, Maserung, Glanz."""
+    k = Knoten(name, .5)
+    x, y, z = k.xyz(False)
+    a, b = (x, y) if entlang == "y" else (y, x)
+    q = k.re("DIVIDE", a, breite)
+    nr = k.re("FLOOR", q)
+    l_ = k.re("ADD", k.re("DIVIDE", b, 1.9), k.re("MULTIPLY", zufall(k, nr, k.re("ADD", nr, 3.3)), 7.0))
+    h = zufall(k, nr, k.re("FLOOR", l_))
+    f = k.re("MINIMUM", k.bereich(k.re("ABSOLUTE", k.re("SUBTRACT", k.re("FRACT", q), .5)), .47, .495, 1, 0), k.bereich(k.re("ABSOLUTE", k.re("SUBTRACT", k.re("FRACT", l_), .5)), .496, .4995, 1, 0))
+    m = k.rauschen(2.4, 9, (9, 1, 9) if entlang == "y" else (1, 9, 9), lokal=False)
+    ma = k.bereich(k.re("SINE", k.re("MULTIPLY", m, 38)), -1, 1, .78, 1.10)
+    g = k.re("MULTIPLY", k.re("MULTIPLY", k.bereich(h, 0, 1, .70, 1.20), ma), k.re("MULTIPLY", k.bereich(f, 0, 1, .22, 1), hell))
+    k.l.new(k.grau(g), k.b.inputs["Base Color"])
+    k.setze("Roughness", k.bereich(k.rauschen(3, 6, lokal=False), .3, .7, .22, .46))
+    k.beule(k.re("ADD", f, k.re("MULTIPLY", ma, .12)), .3, .003)
+    return k.m
+
+
+def fliesen(name="fliesen", hell=.42, gross=.6, glanz=.12, fuge=.012):
+    k = Knoten(name, .5)
+    x, y, z = k.xyz(False)
+    fx, fy = k.re("DIVIDE", x, gross), k.re("DIVIDE", y, gross)
+    s = lambda q: k.bereich(k.re("ABSOLUTE", k.re("SUBTRACT", k.re("FRACT", q), .5)), .5 - fuge, .5 - fuge * .5, 1, 0)
+    f = k.re("MINIMUM", s(fx), s(fy))
+    h = zufall(k, k.re("FLOOR", fx), k.re("FLOOR", fy))
+    g = k.re("MULTIPLY", k.re("MULTIPLY", k.bereich(h, 0, 1, .86, 1.08), k.bereich(k.rauschen(1.4, 8, lokal=False), .3, .7, .8, 1.08)), k.re("MULTIPLY", k.bereich(f, 0, 1, .45, 1), hell))
+    k.l.new(k.grau(g), k.b.inputs["Base Color"])
+    k.setze("Roughness", k.bereich(k.rauschen(4, 8, lokal=False), .35, .65, glanz, glanz + .16))
+    k.beule(f, .2, .002)
+    return k.m
+
+
+def raufaser(name="raufaser", hell=.46, korn=70.0):
+    """Raufasertapete."""
+    k = Knoten(name, .25)
+    n = k.rauschen(korn, 4, lokal=False)
+    g = k.re("MULTIPLY", k.bereich(k.rauschen(.8, 6, lokal=False), .3, .7, .86, 1.05), hell)
+    k.l.new(k.grau(g), k.b.inputs["Base Color"])
+    k.setze("Roughness", .85)
+    k.beule(k.bereich(n, .50, .68, 0, 1), .5, .10 / korn)
+    return k.m
+
+
+def frost(name="frost", licht=.10):
+    """Fensterscheibe mit Eisblumen: am Rand zugefroren, in der Mitte klarer."""
+    k = Knoten(name, .7)
+    x, y, z = attr(k, "lok", True)
+    r = k.re("MAXIMUM", k.re("ABSOLUTE", x), k.re("ABSOLUTE", z))
+    n = k.rauschen(9, 12, lokal=False); n.node.inputs["Distortion"].default_value = 2.6
+    q = k.bereich(k.re("ADD", r, k.re("MULTIPLY", k.re("SUBTRACT", n, .5), .55)), .22, .46, 0, 1)
+    fe = k.re("MULTIPLY", q, k.bereich(n, .3, .7, .35, 1.0))
+    k.b.inputs["Base Color"].default_value = (.7, .7, .7, 1)
+    k.setze("Alpha", k.bereich(fe, 0, 1, .10, .96))
+    k.setze("Roughness", .5)
+    k.b.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+    k.setze("Emission Strength", k.re("MULTIPLY", fe, licht))
+    k.beule(n, .8, .01)
+    return k.m
