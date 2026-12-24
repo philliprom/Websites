@@ -127,7 +127,7 @@ SCHNITTE = [
     S("l06.23", "sturz", f((1.0, 1.06)), sturz=dict(film=("oben", 40, 1.0), gross=(1.06, .88), breite=(560, 260), dreh=(0, 130), ort=(.64, .52), wolken=((330, 520, .52),), wseed=9)),
     S("l06.27", "sturz", f((1.0, 1.0)), sturz=dict(breite=(260, 9), dreh=(130, 250), wolken=(), kranz=.8, wackeln=1.6)),
     # Der nächste Morgen
-    S("l07", "aufwachen", f((1.12, 1.03), .5, .5, dreh=(-5, 2)), fx=dict(strahlen=dict(staerke=.42, quelle=(.5, -.05)), unscharf=(34, 5), lider=True, blaetter=.7), flacker=0.0),
+    S("l07", "aufwachen", f((1.12, 1.03), .5, .5, dreh=(-5, 2)), fx=dict(strahlen=dict(staerke=.42, quelle=(.5, -.05)), unscharf=(34, 5), lider=True, blaetter=.7), flacker=1.25),               # der Aufprall: ein Lichtschlag, dann schwarz
     S("l07.4", "aufwachen", f((1.30, 1.50), (.5, .52), (.42, .38), dreh=(2, -2)), fx=dict(strahlen=dict(staerke=.42, quelle=(.5, -.05)), blaetter=1.0)),
     S("l07.8", "roentgen", f((1.08, 1.62), (.53, .72), (.46, .39), px=(-18, 18)), fx=dict(staub=.3)),
     S("l07.11", "kronen", f((1.30, 1.12), .5, .5, px=(28, -28)), fx=dict(blaetter=.8)),
@@ -269,7 +269,7 @@ def schnitte():
         t = 0.0 if not S_ else auf_beat(zeit(s["von"]) - .02)
         if S_ and t <= S_[-1]["t0"] + .30:                       # zu dicht am vorigen Schnitt: eine Achtel später
             t = S_[-1]["t0"] + ACHTEL * 2
-        S_.append(dict(s, t0=round(t, 4), fx=_sekunden(s.get("fx", {}), t)))
+        S_.append(dict(s, t0=round(round(t * 30) / 30, 6), fx=_sekunden(s.get("fx", {}), t)))
     for a, b in zip(S_, S_[1:]):
         a["t1"] = b["t0"]
     S_[-1]["t1"] = timeline()["dauer"]

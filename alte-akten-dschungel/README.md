@@ -96,3 +96,35 @@ Kartendaten: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei; Ber
 | `out/beschreibung.txt`, `out/kommentar.txt` | Texte für TikTok und den angepinnten Kommentar |
 
 Nicht im Repo: Videos, Modelle und die Einzelbilder der 3D-Filme (`raum/film/`, neu rechnen mit `raum/film.py <name> 20`).
+
+## Prüfung
+
+Gemessen am fertigen Video vom 24.12.2026, nicht an der Rohspur. Wiederholen mit
+`bash stimme/werkzeug/video_pruefen.sh <S> ../alte-akten-blackout <dessen mp4>` und `python technik.py`.
+
+**Bleibt die Stimme gleich, und klingt sie wie die Hörprobe?**
+
+| Messung | Ergebnis |
+|---|---|
+| Zeilen, die anders klingen als der Rest (ab 0,4 dB, `satzfarbe.py`) | keine von 15 |
+| Ähnlichkeit der Sprecherstimme mit der Hörprobe, in fünf Stücken | 0,96 / 0,95 / 0,93 / 0,93 / 0,94 (dieselbe Stimme liegt bei rund 0,95, verschiedene Stimmen höchstens bei 0,70) |
+| Ähnlichkeit innerhalb der Aufnahme | mindestens 0,92 (die alte Stimme in Fall 05: 0,88) |
+| Natürlichkeit (UTMOS, 1 bis 5), in fünf Stücken | 3,84 / 3,73 / 3,52 / 3,75 / 3,80; die Hörprobe hat 3,73 |
+| Tonhöhe und Sprachmelodie | 118 bis 123 Hz und 12,8 bis 13,8 Halbtöne; Hörprobe 122 Hz und 13,5 |
+| Schwankung der Tonhöhe von Zeile zu Zeile | 0,74 Halbtöne |
+| Sprechtempo | 6,4 Silben/s (Fall 05 mit der alten Stimme: 5,1) |
+
+**Aussprache und Technik**
+
+| Prüfung | Ergebnis |
+|---|---|
+| Whisper hört jede Zeile im Video | 13 von 15 exakt. In l02 schreibt es nur Ziffern statt Wörter. In l05 schreibt es „in einem Gewitter“; der Erkenner ohne Sprachmodell hört „mitten in ein gewitter“, wie es im Text steht |
+| Buchstaben-Erkenner ohne Sprachmodell | 8 kleine Abweichungen, zum Beispiel „bombons“ und „runtherum“ |
+| Laut-Erkenner ohne Sprachmodell | 16 kleine Abweichungen in 15 Zeilen |
+| Lautrest | Vor „Also“ (Zeile 10) stand noch ein gemurmeltes „aber“ aus der Verbindung zweier Abschnitte. Es ist entfernt (`weg` in `stimme/wahl.json`), dort ist jetzt Stille; alle drei Erkenner hören danach „Also läuft sie los“ |
+| Format | 1080×1920, 30 fps, 76,7 s, 80 MB |
+| Lautheit | −15,1 LUFS, höchste Spitze −1,5 dBTP (wie in der Hörprobe) |
+| Aufflackern | an allen 89 Schnitten. Bei 21 fehlte zuerst durch einen Rundungsfehler das hellste Bild; die Schnitte liegen jetzt genau auf dem Bildraster |
+| Stand- oder Schwarzbilder | keine |
+
+Nicht belegt: die Wortbetonung und wie natürlich die Stimme wirkt. Das entscheidet das Ohr.
