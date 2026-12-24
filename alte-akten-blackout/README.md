@@ -118,7 +118,7 @@ Gemessen am fertigen Video vom 24.12.2026, nicht an der Rohspur. Wiederholen mit
 | Sprechtempo | 5,08 Silben/s | 5,10 Silben/s |
 
 In Fall 04 begann bei Sekunde 27 eine neue Aufnahme. Fall 05 ist durchgehend eine Aufnahme. Ihre ersten beiden Sätze klangen
-trotzdem etwas dunkler als der Rest (1,1 und 1,6 dB) und sind mit einem Filter angeglichen (`stimme/farbe.json`).
+trotzdem etwas anders als der Rest (1,1 und 1,6 dB) und sind mit einem Filter angeglichen (`stimme/farbe.json`).
 
 **Aussprache und Technik**
 
