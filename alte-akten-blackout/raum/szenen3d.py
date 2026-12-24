@@ -997,15 +997,21 @@ def lupe(x, y, w=.6, r_=.62):
     staebe("griff", [(x + (r_ + .05) * math.cos(w), y + (r_ + .05) * math.sin(w), .15)], [(x + (r_ + .30) * math.cos(w), y + (r_ + .30) * math.sin(w), .14)], .055, me, 16); staebe("griff2", [(x + (r_ + .28) * math.cos(w), y + (r_ + .28) * math.sin(w), .14)], [(x + (r_ + 1.6) * math.cos(w), y + (r_ + 1.6) * math.sin(w), .12)], .10, T.holz("lupengriff", .10), 18, .13)
 
 
-def briefe():
+def briefe(zweites=True):
     """Zwei Schreiben im Lampenlicht: das Bekennerschreiben und das zweite, das alles bestreitet (geschwärzt)."""
     B.leer(); himmel(90, 20, .012, 0, .02, scheibe=0); schreibtisch(.085)
-    blatt("brief1", -.52, .55, .13, .015, seed=3); blatt("brief2", .62, -1.05, -.10, .065, seed=8, wellig=.07)
+    blatt("brief1", -.52, .55, .13, .015, seed=3)
+    if zweites: blatt("brief2", .62, -1.05, -.10, .065, seed=8, wellig=.07)
     kisten("umschlag", K_(-1.95, -1.75, .012, 2.2, 1.1, .02, .9), T.putz("umschlagpapier", .42, .25)); lupe(1.35, 1.30, .75)
     st = B.mat("kuli", .04, .25, .3); staebe("kuli", [(-1.9, -.35, .07), (-1.25, .85, .07)], [(-1.25, .85, .07), (-1.18, .98, .05)], [.062, .055], st, 16, [.055, .008]); kl = B.mat("klammer", .6, .2, .95)
     T.schlauch("bueroklammer", [(-1.45, 2.25, .10), (-1.45, 1.92, .10), (-1.36, 1.82, .10), (-1.27, 1.92, .10), (-1.27, 2.35, .10), (-1.39, 2.45, .10), (-1.51, 2.35, .10), (-1.51, 1.88, .10)], .012, kl, 70, 8)
     te = B.mat("tasse", .10, .2); T.drehkoerper("tasse", -1.85, 2.75, [(0, .30), (.04, .36), (.90, .41), (.92, .38), (.12, .33)], te, 48, 40); B.lampe((-3.2, 3.9, 5.2), (.1, -.1, 0), 1100, .5, art="SPOT", winkel=52, weich=.8); B.lampe((3.5, -3, 4), (0, 0, 0), 30, 3)
     PUNKTE.update(b1=(-.52, .9, .1), b2=(.62, -.6, .1)); B.kamera((.25, -4.0, 4.7), (.02, .12, .02), 37)
+
+
+def brief():
+    """Nur das erste Schreiben: Das zweite darf man erst sehen, wenn davon erzählt wird."""
+    briefe(False)
 
 
 def kalender():
@@ -1036,7 +1042,7 @@ def akte2():
     akte("deckel2")
 
 
-ALLE = "stadt strasse kreuzung bruecke bruecke_herbst zimmer heizkoerper handy steckdose markt klinik turnhalle block laeden karte litfass briefe kalender akte akte2".split()
+ALLE = "stadt strasse kreuzung bruecke bruecke_herbst zimmer heizkoerper handy steckdose markt klinik turnhalle block laeden karte litfass brief briefe kalender akte akte2".split()
 
 
 def ort_und_tiefe(pfad, b=540, h=960, fern=3000.0):

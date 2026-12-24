@@ -21,7 +21,7 @@ _3D = "3D-MODELL"
 BILDER = {}
 _ZWEI = "stadt strasse kreuzung zimmer markt klinik karte bruecke bruecke_herbst block laeden".split()      # Szenen mit und ohne Strom
 for _n, _l in (("stadt", 25), ("strasse", 28), ("kreuzung", 27), ("bruecke", 25), ("bruecke_herbst", 27), ("zimmer", 24), ("heizkoerper", 37), ("handy", 38), ("steckdose", 52),
-               ("markt", 24), ("klinik", 23), ("turnhalle", 26), ("block", 25), ("laeden", 26), ("litfass", 30), ("briefe", 37), ("kalender", 46), ("akte", 37), ("akte2", 37)):
+               ("markt", 24), ("klinik", 23), ("turnhalle", 26), ("block", 25), ("laeden", 26), ("litfass", 30), ("brief", 37), ("briefe", 37), ("kalender", 46), ("akte", 37), ("akte2", 37)):
     BILDER[_n] = dict(datei=f"raum/bild/{_n}.jpg", tiefe=f"raum/bild/{_n}.npz", linse=_l, skala=1.25, marke=_3D)
 BILDER["karte"] = dict(datei="raum/bild/karte.jpg", skala=1.5, marke="KARTE · VEREINFACHT", linse=31)
 for _n in _ZWEI:
@@ -159,9 +159,9 @@ SCHNITTE = [
     # Zwei Schreiben
     S("l17", "laptop", f((1.03, 1.17), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(staub=.5)),
     S("l17.2", "laptop", f((1.58, 1.44), (.44, .55), .46, px=(26, -26)), fx=dict(staub=.5)),
-    S("l17.4", "briefe", f((1.30, 1.62), (.40, .34), (.44, .37), px=(-.16, .10), dreh=(2, 5)), fx=dict(staub=.5)),
+    S("l17.4", "brief", f((1.30, 1.62), (.40, .34), (.44, .37), px=(-.16, .10), dreh=(2, 5)), fx=dict(staub=.5)),
     S("l17.6", "schatten", f((1.42, 1.28), .5, .44, px=(26, -26)), fx=dict(staub=.5, dunst=.10), dunkel=.80),
-    S("l17.8", "briefe", f((2.30, 2.05), (.30, .42), (.46, .47), px=(.10, -.10), dreh=(6, 5)), fx=dict(staub=.5), dunkel=.80),
+    S("l17.8", "brief", f((2.30, 2.05), (.30, .42), (.46, .47), px=(.10, -.10), dreh=(6, 5)), fx=dict(staub=.5), dunkel=.80),
     S("l17.10", "ermittler", f((1.02, 1.15), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(staub=.5, blitz=(.32,))),
     S("l17.12", "ermittler", f((1.58, 1.45), (.44, .55), .46, px=(26, -26)), fx=dict(staub=.5, blitz=(.10,))),
     S("l18", "briefe", f((1.16, 1.36), (.50, .60), (.48, .55), px=(-.20, .16), dreh=(0, -3)), fx=dict(staub=.5)),
@@ -176,7 +176,7 @@ SCHNITTE = [
     S("l20", "gericht", f((1.02, 1.15), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(schnee=.6, dunst=.10)),
     S("l20.2", "gericht", f((1.55, 1.42), (.46, .54), .42, px=(26, -26)), fx=dict(schnee=.6)),
     S("l20.3+0.02", "wand", f((1.22, 1.06), .5, .5, px=(30, -30)), fx=dict(staub=.5)),
-    S("l20.6", "litfass", f((1.30, 1.62), (.5, .49), (.50, .46), px=(.18, -.14)), fx=dict(schnee=.6)),
+    S("l20.6", "litfass", f((1.30, 1.62), (.5, .49), (.545, .500), px=(.18, -.14)), fx=dict(schnee=.6)),
     S("l20.9", "litfass", f((2.35, 2.15), .485, (.62, .60), px=(-.10, .10)), fx=dict(schnee=.6)),
     S("l20.10", "litfass", f((1.12, 1.02), (.52, .5), .5, px=(-.18, .18)), fx=dict(schnee=.6), dunkel=.58),
     # Keine Festnahme
