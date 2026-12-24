@@ -248,7 +248,33 @@ def schluesselbein_gebrochen(im):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = dict(roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+def stirnlampe(im):
+    """Am Baum schwebte eine Lampe mit Lichtkegel nach unten. Jetzt leuchtet die Stirnlampe nach oben zu den Fledermäusen."""
+    b8 = np.asarray(im, np.uint8).copy(); h, w = b8.shape[:2]
+    m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.int32([(348, 418), (388, 418), (390, 492), (346, 492)])], 255)
+    a = cv2.inpaint(b8, m, 9, cv2.INPAINT_TELEA).astype(np.float32)
+    rng = np.random.default_rng(8); korn = cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 1.1)[..., None] * 12
+    f = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 2)[..., None]; a += korn * f
+    glatt = cv2.GaussianBlur(a, (0, 0), 7); neu = a.copy()                                # alten Kegel zeilenweise auf die Helligkeit daneben ziehen
+    for y in range(440, 724):
+        l = int(max(8, 328 - max(0, y - 478) * .40)); r = int(min(w - 9, 402 + max(0, y - 478) * .30))
+        t = np.linspace(0, 1, r - l)[:, None]; soll = glatt[y, l] * (1 - t) + glatt[y, r] * t
+        k = np.minimum(1, (soll + 6) / (glatt[y, l:r] + 6)); u = np.clip((724 - y) / 60, 0, 1)
+        neu[y, l:r] = a[y, l:r] * (1 - u + u * k)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)                                        # neuer Kegel aus der Stirnlampe
+    px, py, wi = 375.0, 690.0, np.radians(7.5)
+    dx, dy = xx - px, py - yy; laengs = dx * np.sin(wi) + dy * np.cos(wi); quer = dx * np.cos(wi) - dy * np.sin(wi)
+    breit = 5 + np.maximum(laengs, 0) * .20
+    dunst = cv2.GaussianBlur(rng.normal(0, 1, (h, w)).astype(np.float32), (0, 0), 26); dunst = 1 + .22 * dunst / np.abs(dunst).max()
+    al = np.exp(-np.abs(quer / breit) ** 3.2) * (laengs > 0) * np.exp(-laengs / 300) * np.clip(laengs / 10, 0, 1) * dunst * .80
+    al = cv2.GaussianBlur(al, (0, 0), 2.2)[..., None]
+    hut = np.zeros((h, w), np.float32); cv2.fillPoly(hut, [np.int32([(300, 730), (322, 700), (345, 688), (372, 696), (402, 712), (398, 742), (330, 766)])], 1.0)
+    al *= 1 - cv2.GaussianBlur(hut, (0, 0), 1.5)[..., None]
+    neu = 255 - (255 - neu) * (1 - al * np.array([.80, .92, 1.0], np.float32))
+    return Image.fromarray(neu.clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(biologin=stirnlampe, roentgen=schluesselbein_gebrochen, hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):
