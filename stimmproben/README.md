@@ -13,3 +13,8 @@ Qwen3-TTS-Klon. Klingt deutlich natürlicher als Stimmen, die nur aus einer Besc
 Referenzen liegen in `sim-bundeslaender-test/voice/kommentator.*` und `techlupe-test/voice/thorsten.*` (Variante A, Kanalinhaber-Wahl). Variante B daneben als `*_b.*`.
 Hinweis: Dieselbe Stimme klingt dann auf beiden Kanälen gleich. Für Tech-Lupe wäre die eigene Stimme des Kanalinhabers
 (20–30 s Aufnahme genügen für den Klon) am glaubwürdigsten.
+
+## Erzählstimmen für „ALTE AKTEN“
+
+- `erzaehler/`: sieben Proben mit ZONOS3 (24.12.2026), abgelehnt, weil sie zu sehr nach KI klangen.
+- `neue-modelle/`: fünf Proben A bis E mit KugelAudio und Higgs TTS 2, dazu Stimmdateien und der ganze Ablauf.

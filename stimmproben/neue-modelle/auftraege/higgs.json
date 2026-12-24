@@ -1,0 +1,67 @@
+{
+ "samen": 21,
+ "temp": 0.7,
+ "max": 860,
+ "stapel": [
+  {
+   "szene": [
+    "Audio is recorded from a quiet room.",
+    "SPEAKER0: He is a native German speaker and hosts a true crime podcast. He tells the story naturally, like to a friend, in a low, warm voice, with tension and a quick, lively pace, and very clear audio."
+   ],
+   "vorlage": "stimmen/higgs_krimi.flac",
+   "vorlagentext": "Jahrelang jagt die Polizei ein Phantom: Einbrüche, Überfälle, sogar Mord, und immer wieder genau diese eine Spur. Bis jemand auf die Idee kommt, mal die Wattestäbchen zu testen. Und da war sie dann, die Täterin: eine Frau aus der Fabrik, die die Stäbchen verpackt hat.",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "hg_krimi_v1.wav"
+  },
+  {
+   "szene": [
+    "Audio is recorded from a quiet room.",
+    "SPEAKER0: He is a native German speaker and hosts a true crime podcast. He tells the story naturally, like to a friend, in a low, warm voice, with tension and a quick, lively pace, and very clear audio."
+   ],
+   "vorlage": "stimmen/higgs_krimi.flac",
+   "vorlagentext": "Jahrelang jagt die Polizei ein Phantom: Einbrüche, Überfälle, sogar Mord, und immer wieder genau diese eine Spur. Bis jemand auf die Idee kommt, mal die Wattestäbchen zu testen. Und da war sie dann, die Täterin: eine Frau aus der Fabrik, die die Stäbchen verpackt hat.",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "hg_krimi_v2.wav"
+  },
+  {
+   "szene": [
+    "Audio is recorded from a quiet room.",
+    "SPEAKER0: She is a native German speaker and hosts a true crime podcast. She tells the story naturally, like to a friend, in a calm, slightly low voice, with tension and a quick, lively pace, and very clear audio."
+   ],
+   "vorlage": "stimmen/higgs_frau.flac",
+   "vorlagentext": "Vierzig Tatorte, überall dieselbe DNA, und keiner hat diese Frau jemals gesehen. Jahrelang jagt die Polizei ein Phantom: Einbrüche, Überfälle, sogar Mord, und immer wieder genau diese eine Spur. Bis jemand auf die Idee kommt, mal die Wattestäbchen zu testen. Und da war sie dann, die Täterin.",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "hg_frau_v1.wav"
+  },
+  {
+   "szene": [
+    "Audio is recorded from a quiet room.",
+    "SPEAKER0: She is a native German speaker and hosts a true crime podcast. She tells the story naturally, like to a friend, in a calm, slightly low voice, with tension and a quick, lively pace, and very clear audio."
+   ],
+   "vorlage": "stimmen/higgs_frau.flac",
+   "vorlagentext": "Vierzig Tatorte, überall dieselbe DNA, und keiner hat diese Frau jemals gesehen. Jahrelang jagt die Polizei ein Phantom: Einbrüche, Überfälle, sogar Mord, und immer wieder genau diese eine Spur. Bis jemand auf die Idee kommt, mal die Wattestäbchen zu testen. Und da war sie dann, die Täterin.",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "hg_frau_v2.wav"
+  },
+  {
+   "szene": [
+    "Audio is recorded from a quiet room.",
+    "SPEAKER0: He is a native German speaker, a television documentary narrator. Deep, serious and gripping voice, natural intonation, quick speaking rate, and very clear audio."
+   ],
+   "vorlage": "stimmen/higgs_doku.flac",
+   "vorlagentext": "Jahrelang jagt die Polizei ein Phantom: Einbrüche, Überfälle, sogar Mord, und immer wieder genau diese eine Spur. Bis jemand auf die Idee kommt, mal die Wattestäbchen zu testen. Und da war sie dann, die Täterin: eine Frau aus der Fabrik, die die Stäbchen verpackt hat.",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "hg_doku_v1.wav"
+  },
+  {
+   "szene": [
+    "Audio is recorded from a quiet room.",
+    "SPEAKER0: He is a native German speaker, a television documentary narrator. Deep, serious and gripping voice, natural intonation, quick speaking rate, and very clear audio."
+   ],
+   "vorlage": "stimmen/higgs_doku.flac",
+   "vorlagentext": "Jahrelang jagt die Polizei ein Phantom: Einbrüche, Überfälle, sogar Mord, und immer wieder genau diese eine Spur. Bis jemand auf die Idee kommt, mal die Wattestäbchen zu testen. Und da war sie dann, die Täterin: eine Frau aus der Fabrik, die die Stäbchen verpackt hat.",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "hg_doku_v2.wav"
+  }
+ ]
+}

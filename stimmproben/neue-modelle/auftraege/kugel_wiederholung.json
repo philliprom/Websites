@@ -1,0 +1,26 @@
+{
+ "samen": 9,
+ "schritte": 15,
+ "cfg": 3.0,
+ "max": 130,
+ "stapel": [
+  {
+   "stimme": "eigen_km_5",
+   "samen": 900,
+   "text": "Okay, pass auf. Hunderttausend Menschen sitzen im Dunkeln, mitten im Winter, und keiner weiß, wann der Strom zurückkommt. Stell dir das mal vor: Dein Handy hat noch zwanzig Prozent, und jede Steckdose in deiner Wohnung ist tot. Kein Witz.",
+   "ziel": "kv_km_5.wav"
+  },
+  {
+   "stimme": "eigen_km_3",
+   "samen": 901,
+   "text": "Okay, pass auf. Hunderttausend Menschen sitzen im Dunkeln, mitten im Winter, und keiner weiß, wann der Strom zurückkommt. Stell dir das mal vor: Dein Handy hat noch zwanzig Prozent, und jede Steckdose in deiner Wohnung ist tot. Kein Witz.",
+   "ziel": "kv_km_3.wav"
+  },
+  {
+   "stimme": "eigen_km_2",
+   "samen": 902,
+   "text": "Okay, pass auf. Hunderttausend Menschen sitzen im Dunkeln, mitten im Winter, und keiner weiß, wann der Strom zurückkommt. Stell dir das mal vor: Dein Handy hat noch zwanzig Prozent, und jede Steckdose in deiner Wohnung ist tot. Kein Witz.",
+   "ziel": "kv_km_2.wav"
+  }
+ ]
+}

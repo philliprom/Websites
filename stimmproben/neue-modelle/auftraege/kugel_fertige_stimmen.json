@@ -1,0 +1,38 @@
+{
+ "samen": 3,
+ "schritte": 20,
+ "cfg": 3.0,
+ "max": 250,
+ "stapel": [
+  {
+   "stimme": "default",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "kg_default_a.wav"
+  },
+  {
+   "stimme": "default",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "kg_default_b.wav"
+  },
+  {
+   "stimme": "clear",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "kg_clear_a.wav"
+  },
+  {
+   "stimme": "clear",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "kg_clear_b.wav"
+  },
+  {
+   "stimme": "english_male",
+   "text": "Okay, pass auf. {TEXT}",
+   "ziel": "kg_english_male_a.wav"
+  },
+  {
+   "stimme": "default",
+   "text": "{TEXT}",
+   "ziel": "kg_default_c.wav"
+  }
+ ]
+}

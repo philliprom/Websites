@@ -3,7 +3,7 @@ import json, os, subprocess, sys
 import cv2, numpy as np, soundfile as sf
 P5 = "/home/user/Websites/alte-akten-blackout"; sys.path.insert(0, P5)
 import grafik as G
-H = os.environ["WERKZEUG"] + "/hoerproben"; FPS = 30; VOR, NACH = .55, .55; SR = 48000
+H = os.environ.get("ORDNER", os.environ["WERKZEUG"] + "/hoerproben"); FPS = 30; VOR, NACH = .55, .55; SR = 48000
 A = json.load(open(sys.argv[1], encoding="utf8")); X = A["stimmen"]; t = 0.0
 for a in X: a["ab"] = t; t += VOR + a["dauer"] + NACH
 GES = t; N = int(GES * FPS); PEGEL = {}
@@ -27,7 +27,7 @@ for i in LISTE[len(LISTE) * teil // teile:len(LISTE) * (teil + 1) // teile]:
     p = PEGEL[k]; b = grund(k); z = 1.0 + .05 * tau / (a["dauer"] + VOR + NACH); hb, wb = b.shape[:2]; cw, ch = G.BW / z, G.BH / z
     M = np.float32([[z, 0, -(wb - cw) / 2 * z], [0, z, -(hb - ch) / 2 * z]]); f = cv2.warpAffine(b, M, (G.BW, G.BH), flags=cv2.INTER_LINEAR) * VIG * 255
     l = G.Lage(f, None)
-    G.kreis(l, G.LINKS + 12, 316, 9, G.HELLROT, .9, -1, .5); l.setze(G.text("ALTE AKTEN · HÖRPROBEN", "mono", 27, G.CREME, 1.2), G.LINKS + 8, 316, 1, .92, "lm")
+    G.kreis(l, G.LINKS + 12, 316, 9, G.HELLROT, .9, -1, .5); l.setze(G.text(os.environ.get("TITEL", "ALTE AKTEN · HÖRPROBEN"), "mono", 27, G.CREME, 1.2), G.LINKS + 8, 316, 1, .92, "lm")
     l.setze(G.kasten("BISHER" if a["nr"] == 0 else "STIMME", 92, G.ROT), G.MITTE + 60, 430, 1, 1, "mm")
     s = 1 + .9 * (1 - G.ease_out(tau / G.SLAM)); l.setze(G.text(str(a["nr"]), "anton", 430, G.CREME, 1.0), G.MITTE + 60, 700, s, G.clip01(tau / .06), "mm")
     if tau > .22: l.setze(G.kasten(a["text"], G.passend("anton", 74, a["text"], 760)), G.MITTE + 60, 985, 1 + .12 * (1 - G.ease_out((tau - .22) / .1)), 1, "mm")

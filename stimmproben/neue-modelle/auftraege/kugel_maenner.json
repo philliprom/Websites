@@ -1,0 +1,44 @@
+{
+ "samen": 5,
+ "schritte": 15,
+ "cfg": 3.0,
+ "max": 235,
+ "stapel": [
+  {
+   "stimme": null,
+   "samen": 5001,
+   "text": "Willkommen zum Krimi-Podcast, ich bin Thomas. Okay, pass auf. {TEXT} Kein Witz.",
+   "ziel": "km_1.wav"
+  },
+  {
+   "stimme": null,
+   "samen": 5002,
+   "text": "Hallo, hier ist Markus. Okay, pass auf. {TEXT} Kein Witz.",
+   "ziel": "km_2.wav"
+  },
+  {
+   "stimme": null,
+   "samen": 5003,
+   "text": "Mein Name ist Stefan, und heute erzähle ich euch einen Fall. Okay, pass auf. {TEXT} Kein Witz.",
+   "ziel": "km_3.wav"
+  },
+  {
+   "stimme": null,
+   "samen": 5004,
+   "text": "Hi Leute, ich bin's, Jonas. Okay, pass auf. {TEXT} Kein Witz.",
+   "ziel": "km_4.wav"
+  },
+  {
+   "stimme": null,
+   "samen": 5005,
+   "text": "Guten Abend, ich bin Andreas. Okay, pass auf. {TEXT} Kein Witz.",
+   "ziel": "km_5.wav"
+  },
+  {
+   "stimme": null,
+   "samen": 5006,
+   "text": "Hier ist wieder euer Martin. Okay, pass auf. {TEXT} Kein Witz.",
+   "ziel": "km_6.wav"
+  }
+ ]
+}
