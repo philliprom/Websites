@@ -24,7 +24,7 @@ P = {
  "aufwachen": "View straight up from the floor of a dense dark rainforest to the far away tree crowns, bright sunbeams breaking through a hole in the canopy, mist, huge wet leaves and ferns at the edges of the frame, seen by someone lying on the ground.",
  "roentgen": "Medical X-ray image of a human shoulder and upper chest with a clearly broken collarbone, glowing white bones on a black background, light box, high contrast.",
  "brille": "Extreme close-up of broken old eyeglasses with a cracked lens lying on wet leaves and mud on the rainforest floor, water drops, a small beetle, one sunbeam from the side.",
- "schuh": "A single white leather sandal lying alone in the mud between big wet leaves on the dark rainforest floor, a line of ants, water drops, one sunbeam from above.",
+ "schuh": "A single old-fashioned white leather girl's sandal of the year 1971 with thin straps and a small metal buckle, lying alone on its side in the mud between big wet leaves on the dark rainforest floor, a line of ants, water drops, one sunbeam from above.",
  "urwald": "A tiny girl in a simple light knee-length dress seen from behind standing alone between gigantic rainforest trees with huge buttress roots, long hanging lianas, mist, a few sunbeams, overwhelming scale.",
  # Suche
  "suchflug": "Aerial view from high above over an endless dense rainforest canopy reaching to the horizon without any gap, one small old propeller search plane flying low above the tree tops seen from behind and above, mist between the crowns, low evening sun.",

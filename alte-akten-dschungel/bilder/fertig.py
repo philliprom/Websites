@@ -14,7 +14,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMEN = {}
-WAHL = {"verband": 12, "nacht": 12, "bonbons": 12}
+WAHL = {"verband": 12, "nacht": 12, "bonbons": 12, "schuh": 12}
 
 
 # ---------------------------------------------------------------- Retuschen (Bildpunkte im Rohbild)
