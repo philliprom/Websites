@@ -158,7 +158,37 @@ def motor_ohne_schrift(im):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = dict(boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+def maedchen_in_der_tuer(im):
+    """In der Tür stand der Umriss eines Mannes. Jetzt: ein schmales Mädchen mit langen Haaren und Kleid, vor demselben Licht."""
+    a = np.asarray(im, np.float32).copy()
+    x0, y0, k = 330, 570, 5                                                               # gezeichnet in fünffacher Größe
+    w, h = 180, 220
+
+    def feld(polys, linien=()):
+        m = np.zeros((h * k, w * k), np.float32)
+        for q in polys:
+            cv2.fillPoly(m, [np.int32(q)], 1.0, cv2.LINE_AA)
+        for q, d in linien:
+            cv2.polylines(m, [np.int32(q)], False, 1.0, d, cv2.LINE_AA)
+        return cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA)
+
+    hut = feld([[(130, 1010), (190, 960), (195, 880), (225, 825), (293, 812), (303, 742), (340, 700), (385, 675), (430, 660), (480, 656), (530, 675), (570, 710), (592, 760), (612, 828), (680, 850), (760, 885), (780, 920), (780, 1100), (130, 1100)]])
+    alt = feld([[(500, 278), (452, 292), (428, 380), (446, 430), (442, 470), (400, 492), (335, 530), (318, 600), (300, 760), (610, 840), (735, 890), (742, 760), (700, 620), (682, 536), (600, 492), (556, 468), (560, 420), (580, 380), (566, 296)]])
+    neu = feld([[(500, 300), (472, 305), (450, 326), (442, 366), (438, 410), (430, 460), (421, 520), (417, 575), (430, 604), (450, 590), (470, 612), (500, 598), (528, 614), (552, 592), (572, 604), (584, 575), (579, 520), (570, 460), (562, 410),
+                 (558, 366), (550, 326), (528, 305)],
+                [(410, 528), (440, 505), (560, 505), (590, 528), (594, 562), (566, 604), (556, 660), (572, 740), (606, 870), (394, 870), (428, 740), (444, 660), (434, 604), (406, 562)]],
+               [([(416, 540), (384, 650), (368, 760)], 25), ([(584, 540), (622, 660), (640, 770), (646, 850)], 25)])
+    alt = cv2.GaussianBlur(alt, (0, 0), 1.6) * (1 - hut)
+    neu = cv2.GaussianBlur(neu, (0, 0), .7) * (1 - cv2.GaussianBlur(hut, (0, 0), .5))
+    t = np.linspace(0, 1, h)[:, None, None]
+    f = a[y0:y0 + h, x0:x0 + w]
+    f = f * (1 - alt[..., None]) + np.array([247, 250, 252], np.float32) * alt[..., None]
+    ton = np.array([92, 116, 134], np.float32) * (1 - t) + np.array([150, 172, 186], np.float32) * t
+    a[y0:y0 + h, x0:x0 + w] = f * (1 - .94 * neu[..., None]) + ton * .94 * neu[..., None]
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = dict(arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):
