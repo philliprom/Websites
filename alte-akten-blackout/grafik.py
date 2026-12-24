@@ -609,6 +609,8 @@ def _symbol(art, b=268, h=268):
 
 
 def _kein(l, o, t, tau, s, P):
+    y = np.arange(BH, dtype=np.float32)[:, None, None]                    # hinter der Symbolreihe abdunkeln, damit Schrift im Bild nicht stört
+    l.p *= 1 - .78 * np.clip(tau / .10, 0, 1) * np.clip((y - (o["y"] - 130)) / 110, 0, 1) * np.clip((o["y"] + 500 - y) / 130, 0, 1)
     """Drei Kacheln: Strom, Heizung, Internet. Jede erscheint mit ihrem Wort und wird sofort durchgestrichen."""
     n, y, b = len(o["symbole"]), o.get("y", 392), 268
     lu = (RECHTS_OBEN - LINKS - n * b) // (n - 1)

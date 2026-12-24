@@ -32,7 +32,7 @@ for _n in KI:
     BILDER[_n] = dict(datei=f"bilder/fertig/{_n}.jpg", tiefe=f"bilder/fertig/{_n}_t.png")
 for _n in ("stadt", "block", "laeden", "markt", "kreuzung"):
     BILDER[_n]["mitte"] = .20
-for _n, _h in (("strasse", .60), ("block", .72), ("kreuzung", .80), ("laeden", 1.0), ("stadt", .90)):
+for _n, _h in (("strasse", .60), ("block", .72), ("kreuzung", .80), ("laeden", 1.35), ("stadt", .90)):
     BILDER[_n]["aus_hell"] = _h                                                      # ohne Strom darf es wirklich dunkel sein
 BILDER["karte"]["mitte"] = .13                                                       # Karte lebt vom Schwarz ringsum
 
@@ -94,7 +94,7 @@ SCHNITTE = [
     S("l02.7", "strasse", f((1.0, 1.12), .5, .5, px=(-.12, .12), pz=(0, 1.6)), strom="aus", fx=dict(schnee=.75, dunst=.10)),
     # Belohnung
     S("l03", "litfass", f((1.02, 1.45), (.5, .495), (.5, .47), px=(-.16, .16)), fx=dict(schnee=.6)),
-    S("l03.3-0.03", "litfass", f((2.15, 1.90), .485, (.44, .45), px=(.10, -.10)), fx=dict(schnee=.6)),
+    S("l03.3-0.03", "litfass", f((2.05, 1.86), .485, (.502, .507), px=(.10, -.10)), fx=dict(schnee=.6)),
     S("l03.4", "schatten", f((1.04, 1.18), .5, .5, px=(-34, 34)), fx=dict(staub=.5, dunst=.10)),
     S("l03.7", "handschellen", f((1.26, 1.06), .5, .5, px=(30, -30), dreh=(1.5, -1)), fx=dict(staub=.5)),
     S("l04", "akte", f((1.0, 1.12), .5, .5, px=(-.25, .15), dreh=(-1.5, .4)), fx=dict(staub=.5, kerzen=[(.045, .40)])),
@@ -212,14 +212,14 @@ TEXTE = [
     E("zahl", "l01-1", "l01.2-0.03", ziel=100000, label="MENSCHEN", y=520, gr=330, lgr=118),
     E("kein", "l01.2-0.03", "l02", symbole=_KREUZ, text=["STROM", "HEIZUNG", "INTERNET"], zeiten=["l01.2", "l01.4", "l01.6"], y=392),
     E("pin", "l02.2", "l02.4", ort="turm", text="BERLIN", klein="JANUAR 2026", dx=-60, dy=-250),
-    E("hud", "l02.4", "l02.7", text="SCHNEE · DAUERFROST"),
+    E("hud", "l02.4", "l02.7", text="SCHNEE UND FROST"),
     E("zahl", "l02.7", "l03", ziel=4, von=1, dauer=.55, roh=True, label="TAGE OHNE STROM", y=530, gr=350),
     E("stempel", "l03.7-0.03", "l04", text="KEINE FESTNAHME", y=600, gr=142, dreh=-6, x=540, wucht=28),
     E("stempel", "l04.4-0.05", "l05", text="UNGEKLÄRT", y=930, gr=168, dreh=-9, x=500, wucht=30),
     E("hud", "l05", "l05.3", text="BERLIN-SÜDWEST · SAMSTAG, 3.1.2026"),
     E("uhr", "l05.3", "l05.6", zeit="05:59", bis="06:00", ab=.20, dauer=.10, label="SAMSTAG · 3. JANUAR", y=500, gr=200, x=540),
     E("ziel", "l06.3", "l06.5", punkt="feuer", r=170, text="STROMKABEL", ty=-330, gr=104),
-    E("stempel", "l06.7-0.04", "l07", text="FEUER!", y=470, gr=230, dreh=-7, x=540, wucht=34),
+    E("stempel", "l06.7-0.04", "l07", text="FEUER!", y=560, gr=230, dreh=-7, x=540, wucht=34),
     E("pin", "l07", "l07.4-0.03", ort="feuer", text="LICHTERFELDE", klein="KABELBRÜCKE BRENNT", gr=100, dx=120, dy=-250),
     E("orte", "l07.4-0.03", "l07.6", orte=[("lichterfelde", "LICHTERFELDE", 160, 150), ("zehlendorf", "ZEHLENDORF", 60, -190), ("nikolassee", "NIKOLASSEE", -60, -300), ("wannsee", "WANNSEE", -40, 170)], nach=.11, gr=56),
     E("zahl", "l08", "l08.2", ziel=45000, dauer=1.05, label="HAUSHALTE", y=490, gr=300, lgr=92),
