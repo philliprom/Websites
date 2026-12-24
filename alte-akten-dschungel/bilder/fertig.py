@@ -14,7 +14,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMEN = {}
-WAHL = {}
+WAHL = {"verband": 12}
 
 
 # ---------------------------------------------------------------- Retuschen (Bildpunkte im Rohbild)
@@ -194,7 +194,13 @@ def kanister_ohne_schrift(im):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = dict(kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
+def lampe_ohne_kabel(im):
+    a = np.asarray(im, np.uint8).copy(); m = np.zeros(a.shape[:2], np.uint8)
+    cv2.polylines(m, [np.int32([(553, 1061), (588, 1073), (637, 1095), (672, 1110), (704, 1121)])], False, 255, 13)
+    return Image.fromarray(cv2.inpaint(a, m, 7, cv2.INPAINT_TELEA))
+
+
+RETUSCHE = dict(hund=lampe_ohne_kabel, kanister=kanister_ohne_schrift, arbeiter=maedchen_in_der_tuer, boot=motor_ohne_schrift, waten=waten, vaterkind=zwei_arme, gewitter=vier_motoren, urwald=blond, aufwachen=blatt_davor, fluegel=eigene_tragflaeche)
 
 
 def tiefe_von(im, P, M):
