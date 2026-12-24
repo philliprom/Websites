@@ -317,6 +317,9 @@ def einblendungen():
                 o[q] = zeit(e[q])
         if isinstance(o.get("text"), list):
             o["text"] = tuple(o["text"])
+        if "dauer" in e and o["t0"] >= 0:                                     # der Endwert eines Zählers steht mindestens 0,45 s, egal wie schnell gesprochen wird
+            ab = e.get("ab", 0)
+            o["dauer"] = min(e["dauer"], max(.25, o["t1"] - o["t0"] - (ab if isinstance(ab, (int, float)) else 0) - .45))
         out.append(o)
     return out
 
