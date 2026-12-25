@@ -80,6 +80,20 @@ def verschwinden(s, t, u, f, V):
 
 
 # ---------------------------------------------------------------- von einem Bild ins andere
+@functools.lru_cache(4)
+def _unterschied(a, b, V):
+    """Wo sich zwei deckungsgleiche Bilder unterscheiden (0…1), weich."""
+    d = cv2.GaussianBlur(np.abs(V.quelle(a)[0] - V.quelle(b)[0]), (0, 0), 5)
+    return _weich(d, .03, .12).astype(np.float32)
+
+
+@functools.lru_cache(3)
+def _form(ecken):
+    m = np.zeros((BH, BW), np.float32)
+    cv2.fillPoly(m, [np.int32(np.float32(ecken) * (BW, BH))], 1.0, cv2.LINE_AA)
+    return cv2.GaussianBlur(m, (0, 0), 9)
+
+
 @functools.lru_cache(3)
 def _reihenfolge(art, seed=5):
     """Wann ist welcher Bildpunkt dran (0…1)? brand: vom Erdgeschoss nach oben, ausgefranst."""
@@ -109,7 +123,10 @@ def mischen(name, e, t, V):
     w = 1.0 if d > .17 else (.85, .15, .95, .35, 1.0, 1.0)[int(d * 30)]
     L = A + (B - A) * w
     if d < .30:
-        L = L + _unterschied(name, e["mit"], V) * .9 * math.exp(-d / .06)
+        U = _unterschied(name, e["mit"], V)
+        if "form" in e:                                             # nur das Ding selbst blitzt auf, nicht die ganze Wand
+            U = np.maximum(.10 * U, _form(e["form"]))
+        L = L + U * .9 * math.exp(-d / .06)
     return L.astype(np.float32)
 
 

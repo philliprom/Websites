@@ -725,23 +725,21 @@ def _kindbild(k, b, weg):
 
 
 def _luecke(l, o, t, tau, s, P):
-    """Hier fehlt etwas: gestrichelter Umriss einer Leiter (Fuß, Spitze im Bild 0…1, halbe Breite in Pixeln)."""
-    a, b = (np.array(schirm(l.f, x * BW, y * BH)) for x, y in (o["fuss"], o["spitze"]))
-    v = (b - a) / np.hypot(*(b - a))
-    q = np.array([-v[1], v[0]]) * o.get("halb", 44) * l.f["z"]
+    """Hier fehlt etwas: gestrichelter Umriss der Leiter genau dort, wo sie stand. holme = (Fuß, Spitze) links und rechts (0…1 im Bild), sprossen = Lage auf dem Holm."""
+    H = [[np.array(schirm(l.f, x * BW, y * BH)) for x, y in h] for h in o["holme"]]
     u = ease_out(tau / .35)
     an = .62 + .38 * math.sin(t * 15)
     n = 15
-    for sg in (-1, 1):
-        for k in range(int(n * 2 * u)):
-            if k % 2 == 0:
-                p0, p1 = a + (b - a) * k / (2 * n) + sg * q, a + (b - a) * (k + 1.1) / (2 * n) + sg * q
-                linie(l, [p0, p1], SCHWARZ, 20, .75)
-                linie(l, [p0, p1], HELLROT, 11, an, .9)
-    for k in range(1, int(9 * u)):
-        m = a + (b - a) * k / 9
-        linie(l, [m - q, m + q], SCHWARZ, 16, .6)
-        linie(l, [m - q, m + q], HELLROT, 8, an * .85, .6)
+    for a, b in H:
+        for k in range(0, int(n * 2 * u), 2):
+            p0, p1 = a + (b - a) * k / (2 * n), a + (b - a) * (k + 1.1) / (2 * n)
+            linie(l, [p0, p1], SCHWARZ, 20, .75)
+            linie(l, [p0, p1], HELLROT, 11, an, .9)
+    for q in o["sprossen"]:
+        if q < u:
+            m = [a + (b - a) * q for a, b in H]
+            linie(l, m, SCHWARZ, 16, .6)
+            linie(l, m, HELLROT, 8, an * .85, .6)
 
 
 def _notiz(l, o, t, tau, s, P):

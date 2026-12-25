@@ -36,10 +36,11 @@ BILDER["tafel"] = dict(szene="schild", marke="NACHGESTELLT · KI")
 BILDER["abzug"] = dict(szene="foto", marke="NACHGESTELLT · KI")
 # Lage der Dinge in den Bildern (0…1), nach Augenmaß
 KINDER = ((.2785, .816, -.43), (.4138, .816, -.15), (.5598, .816, .39), (.6923, .816, .95))     # Grenzen zwischen den fünf Kindern: x, Fußhöhe, Neigung zwischen den Schatten
-TAFEL = ((.10, .30), (.90, .30), (.90, .56), (.10, .56))                   # Ecken der leeren Reklametafel
+TAFEL = ((.1296, .2949), (.8875, .3377), (.8989, .5697), (.1225, .5557))                   # Ecken der leeren Reklametafel: links oben, rechts oben, rechts unten, links unten
 TAFEL_W = TAFEL
 DACHWEG = [(.52, .34), (.66, .52), (.80, .68)]                             # Aufschlag … Traufe
-LEITER = dict(fuss=(.50, .82), spitze=(.52, .30), halb=52)
+LEITER = dict(holme=(((.312, .865), (.647, .101)), ((.470, .891), (.742, .056))),                   # die Holme der Leiter im Bild „leiter“, Fuß und Spitze
+              sprossen=(.088, .168, .25, .343, .438, .533, .616, .695, .775, .863, .935))
 ABZUG = (.195, .263, .805, .7596)                                             # nur das Bild ohne weißen Rand, aus „foto“
 
 
@@ -80,6 +81,7 @@ def S(von, bild, fahrt=None, **k):
 
 
 # ---------------------------------------------------------------- Einstellungen
+FIRST = (((.200, .392), (.245, .366), (.420, .352), (.485, .322), (.555, .352), (.800, .366), (.850, .392)), 540)      # Dachlinie des brennenden Hauses und Höhe der Flammen
 FE = dict(feuerlicht=.30)                                                  # Feuerschein auf Gesichtern und Metall
 SCHNITTE = [
     # Fünf Kinder verschwinden
@@ -113,8 +115,8 @@ SCHNITTE = [
     S("l04.14", "ball", f((1.42, 1.55), (.60, .68), (.50, .58)), ball=dict(knall="l04.10+0.04", rollt="l04.15-0.10", weg=DACHWEG, r=36, dauer=.62), fx=dict(schnee=.8)),
     # Feuer
     S("l05", "uhr_", f((1.14, 1.05), (.47, .52), .46), uhr=dict(von="01:00", bis="01:30", ab="l05+0.05", dauer=.55), fx=dict(staub=.4)),
-    S("l05.4", "haus", f((1.02, 1.14), .5, .48, px=(-26, 26)), wechsel=dict(mit="brand", ab="l05.5", dauer=.75, art="brand", brennt=1.0), fx=dict(schnee=.5), beben=.4),
-    S("l05.8", "brand", f((1.55, 1.36), (.52, .48), (.40, .42), px=(24, -24)), fx=dict(brennt=1.1, glut=[(.5, .52, 330, 760, 70)], **FE), beben=.6),
+    S("l05.4", "haus", f((1.02, 1.14), .5, .48, px=(-26, 26)), wechsel=dict(mit="brand", ab="l05.5", dauer=.75, art="brand", brennt=1.0), fx=dict(schnee=.5, first=FIRST, first_ab="l05.6+0.10"), beben=.4),
+    S("l05.8", "brand", f((1.55, 1.36), (.52, .48), (.40, .42), px=(24, -24)), fx=dict(brennt=1.1, first=FIRST, glut=[(.5, .52, 330, 760, 70)], **FE), beben=.6),
     # Fünf fehlen
     S("l06", "familie", f((1.03, 1.16), .5, .5, px=(-30, 30), pz=(0, .12)), fx=dict(brennt=1.0, glut=[(.5, .55, 420, 820, 60)], **FE)),
     S("l06.2", "hausmodell", f((1.0, 1.08), .5, .5)),
@@ -123,7 +125,7 @@ SCHNITTE = [
     # Die Leiter
     S("l07", "vater", f((1.03, 1.20), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(brennt=1.0, glut=[(.5, .55, 420, 820, 50)], **FE), beben=.5),
     S("l07.3", "fenster", f((1.05, 1.24), .5, (.48, .44), px=(-26, 26)), fx=dict(brennt=1.1, glut=[(.5, .5, 260, 700, 46)], **FE)),
-    S("l07.7", "leiter", f((1.03, 1.15), .5, .5, px=(-28, 28)), wechsel=dict(mit="leiter_weg", ab="l07.10+0.05"), fx=dict(schnee=.5)),
+    S("l07.7", "leiter", f((1.03, 1.15), .5, .5, px=(-28, 28)), wechsel=dict(mit="leiter_weg", ab="l07.10+0.05", form=((.300, .872), (.640, .095), (.755, .050), (.482, .897))), fx=dict(schnee=.5)),
     S("l07.12", "leiter_weg", f((1.30, 1.42), .5, (.56, .54), px=(-22, 22)), fx=dict(schnee=.6)),
     # Zwei Laster
     S("l08", "laster", f((1.02, 1.15), .5, .5, px=(-32, 32), pz=(0, .14)), fx=dict(schnee=.6, **FE)),
@@ -154,15 +156,15 @@ SCHNITTE = [
     S("l12", "drohung", f((1.03, 1.17), .5, .5, px=(-32, 32), pz=(0, .14)), fx=dict(blaetter=1.2, dunst=.10)),
     S("l12.5", "drohung", f((1.62, 1.48), (.5, .5), (.44, .46), px=(24, -24)), fx=dict(blaetter=1.2)),
     S("l12.10", "schatten", f((1.03, 1.16), .5, .5, px=(-24, 24)), fx=dict(blaetter=1.0, flackern=.3)),
-    S("l12.14", "brand", f((1.30, 1.46), .5, (.44, .42), px=(-22, 22)), fx=dict(brennt=1.1, glut=[(.5, .52, 330, 760, 60)], **FE), beben=.5),
+    S("l12.14", "brand", f((1.30, 1.46), .5, (.44, .42), px=(-22, 22)), fx=dict(brennt=1.1, first=FIRST, glut=[(.5, .52, 330, 760, 60)], **FE), beben=.5),
     S("l12.16", "schatten", f((1.45, 1.62), .5, (.42, .40), px=(-20, 20)), fx=dict(blaetter=1.0, flackern=.4)),
     # Das Schild
     S("l13", "alt", f((1.03, 1.17), .5, .5, px=(-30, 30), pz=(0, .12)), fx=dict(staub=.4)),
     S("l13.6", "alt", f((1.60, 1.46), (.5, .5), (.42, .44), px=(24, -24)), fx=dict(staub=.4)),
     S("l13.11", "tafel", f((1.0, 1.10), .5, .48), schild=dict(ecken=TAFEL), fx=dict(dunst=.10)),
-    S("l13.14", "tafel", f((1.42, 1.30), .5, (.43, .44)), schild=dict(ecken=TAFEL), fx=dict(dunst=.08)),
+    S("l13.14", "tafel", f((1.40, 1.28), .5, (.475, .48)), schild=dict(ecken=TAFEL), fx=dict(dunst=.08)),
     S("l13.19", "tafel", f((1.75, 1.62), (.42, .58), (.42, .42)), schild=dict(ecken=TAFEL)),
-    S("l13.21", "tafel", f((1.20, 1.36), .5, (.46, .47)), schild=dict(ecken=TAFEL), dunkel=.80),
+    S("l13.21", "tafel", f((1.13, 1.22), .5, (.457, .462)), schild=dict(ecken=TAFEL), dunkel=.80),
     S("l13.24", "tafel", f((1.02, 1.16), .5, .46), schild=dict(ecken=TAFEL, ecken_w=TAFEL_W, zeitraffer=("l13.25", "l13.30e"), jahre=6), fx=dict(schnee=.5)),
     # Der Brief
     S("l14", "brief", f((1.03, 1.18), .5, .5, px=(-28, 28)), fx=dict(staub=.5)),
@@ -178,7 +180,7 @@ SCHNITTE = [
     S("l15.8", "detektiv", f((1.30, 1.12), .5, .5, px=(22, -22)), fx=dict(nebel=(.22, 1.0))),
     # Und du?
     S("l16", "weg", f((1.0, 1.08), .5, .54), weg=dict(grenzen=KINDER, folge=(), zeiten=[]), fx=dict(schnee=.8), dunkel=.66),
-    S("l16.3", "brand", f((1.05, 1.20), .5, .46, px=(-24, 24)), fx=dict(brennt=1.0, glut=[(.5, .52, 330, 760, 60)], **FE), dunkel=.74),
+    S("l16.3", "brand", f((1.05, 1.20), .5, .46, px=(-24, 24)), fx=dict(brennt=1.0, first=FIRST, glut=[(.5, .52, 330, 760, 60)], **FE), dunkel=.74),
     S("l16.8", "spuren", f((1.03, 1.18), .5, .5, px=(-26, 26), pz=(0, .16)), fx=dict(schnee=.6), dunkel=.72),
     S("l16.12", "auto", f((1.05, 1.22), .5, .5, px=(-24, 24)), fx=dict(schnee=.7, dunst=.10), dunkel=.74),
     S("l16.13", "weg", f((1.0, 1.10), .5, .54), weg=dict(grenzen=KINDER, folge=(0, 1, 2, 3, 4), zeiten=["l16.14", "l16.15", "l16.16", "l16.16+0.20", "l16.17"]), fx=dict(schnee=.8), dunkel=.70),
@@ -230,7 +232,7 @@ TEXTE = [
     E("zitat", "l12.16", "l13", text=["DEINE KINDER", "WERDEN VERNICHTET"], wer="DROHUNG AN DEN VATER, 1945", y=440, gr=128),
     E("notiz", "l13+0.10", "l13.6", kopf="OFFIZIELL", text=["UNFALL,", "DEFEKTE LEITUNG"], gr=46),
     E("gross", "l13.9-0.05", "l13.11", text=["TOT?"], y=540, gr=300, farbe=(255, 74, 62), rand=6),
-    E("zahl", "l13.21", "l13.24", ziel=10000, von=0, dauer=.5, label="DOLLAR BELOHNUNG", y=500, gr=290, lgr=88),
+    E("zahl", "l13.21", "l13.24", ziel=10000, von=0, dauer=.5, label="DOLLAR BELOHNUNG", y=452, gr=206, lgr=66),
     E("zahl", "l13.25", "l14", ziel=1989, von=1952, dauer=1.45, roh=True, label="FAST 40 JAHRE", y=430, gr=210, lgr=74),
     E("stempel", "l14.5-0.02", "l14.7", text="OHNE ABSENDER", y=520, gr=160, dreh=-6, x=540, wucht=26),
     E("balken", "l14.20-0.05", "l15", text=["NAME IHRES SOHNES"], y=400, gr=112, rot=0),
@@ -262,6 +264,8 @@ def _tief(e):
 def _sekunden(e, t0):
     """Anker in fx (blitze, leuchten) durch Sekunden ersetzen; Zahlen zählen ab dem Schnitt."""
     e = dict(e)
+    if isinstance(e.get("first_ab"), str):
+        e["first_ab"] = zeit(e["first_ab"])
     for k in ("blitze", "leuchten"):
         if k in e:
             e[k] = tuple((zeit(q[0]) if isinstance(q[0], str) else t0 + q[0], *q[1:]) for q in e[k])

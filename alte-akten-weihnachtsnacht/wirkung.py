@@ -160,6 +160,29 @@ def flamme(L, t, x, y, b, h, ph=0.0, staerke=1.0, deck=None):
     q += staerke * (1.18 * I ** 1.15)
 
 
+def feuerwand(L, t, linie, hoehe, staerke=1.0):
+    """Feuer über einer Linie, zum Beispiel dem Dachfirst: eine ausgefranste Wand aus Flammenzungen. linie = [(x, y)…] und hoehe in Pixeln."""
+    if hoehe < 12:
+        return L
+    q = 3
+    xs, ys = np.float32(linie).T
+    X, Y = np.meshgrid(np.arange(0, BW, q, dtype=np.float32), np.arange(0, BH, q, dtype=np.float32))
+    yb = np.interp(X[0], xs, ys)[None].astype(np.float32)
+    innen = np.clip(np.minimum(X[0] - xs[0], xs[-1] - X[0]) / 130, 0, 1)[None]
+    v0 = np.clip((yb - Y) / hoehe, 0, 1.6)
+    W_ = X + 150 * (_hol(941, X * .055, Y * .05 + t * 62) - .5) * v0 + 46 * (_hol(946, X * .16 + 9, Y * .13 + t * 118) - .5) * v0
+    H = hoehe * (.62 + .85 * _hol(942, W_ * .17 + t * 9, np.full_like(X, 40 + t * 21))) * (.25 + .75 * innen)
+    v = (yb - Y) / H
+    n = .42 * _hol(943, W_ * .19, Y * .060 + t * 122) + .34 * _hol(944, W_ * .40, Y * .125 + t * 214) + .24 * _hol(945, W_ * .84, Y * .28 + t * 330)
+    I = np.clip(1.12 - v + (n - .50) * (1.0 + 2.4 * np.clip(v, 0, 1.2)), 0, 1)
+    fuss = np.clip((v + .16) / .30, 0, 1)
+    I = I * fuss * fuss * (3 - 2 * fuss) * np.clip(innen * 3, 0, 1)
+    hell = I ** 1.25 * (.30 + 1.15 * np.clip((n - .28) / .42, 0, 1)) * (1.10 - .45 * np.clip(v, 0, 1))
+    hell, I = (cv2.resize(k.astype(np.float32), (BW, BH), interpolation=cv2.INTER_LINEAR) for k in (hell, I))
+    hof = cv2.resize(cv2.GaussianBlur(cv2.resize(I, (BW // 8, BH // 8), interpolation=cv2.INTER_AREA), (0, 0), 9), (BW, BH))
+    return L * (1 - .72 * I) + staerke * hell + .16 * hof * (.25 + L)
+
+
 def rauch(L, t, x, y, b, h, dichte=.6, schein=.16):
     """Schwarzer Qualm steigt auf und zieht nach rechts weg, unten vom Feuer angeleuchtet."""
     st = 4

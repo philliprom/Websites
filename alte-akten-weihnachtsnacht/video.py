@@ -255,6 +255,10 @@ def einstellung(s, t, i):
         L = L.copy()
         for x, y, b, h, ph in fx["flammen"]:
             W.flamme(L, t, *ort(x, y), b * f["z"], h * f["z"] * (.80 + .42 * W._wabern(t, ph)), ph, .95)
+    if "first" in fx:                                               # Flammen schlagen aus dem Dach, auf Wunsch erst ab first_ab
+        wuchs = ease_out((t - fx["first_ab"]) / .50) if "first_ab" in fx else 1.0
+        linie, h = fx["first"]
+        L = W.feuerwand(L, t, [ort(x, y) for x, y in linie], h * f["z"] * wuchs)
     for x, y, b, h, n in fx.get("glut", ()):
         L = W.glut(L, t, *ort(x, y), b * f["z"], h * f["z"], n)
     if "feuerlicht" in fx:                                          # Widerschein: das ganze Bild atmet mit dem Feuer
