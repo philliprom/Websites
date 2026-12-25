@@ -24,6 +24,7 @@ for _n in KI:
     BILDER[_n] = dict(datei=f"bilder/fertig/{_n}.jpg", tiefe=f"bilder/fertig/{_n}_t.png")
 for _n, _q in (("kinder", "haus"), ("leiter_weg", "leiter"), ("schild_winter", "schild"), ("wohnzimmer_leer", "wohnzimmer"), ("kabel_ganz", "kabel")):       # gleiche Belichtung wie das Ausgangsbild
     BILDER[_n]["ton"] = _q
+BILDER["ruine"]["mitte"] = .115                                                                # grauer Morgen, trotzdem düster
 for _n in ("karte", "karte_nah"):
     BILDER[_n] = dict(datei=f"raum/bild/{_n}.jpg", skala=1.5, marke="KARTE · VEREINFACHT", mitte=.13)
 for _n in ("hausmodell", "tal"):
