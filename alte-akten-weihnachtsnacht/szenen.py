@@ -88,10 +88,10 @@ def _unterschied(a, b, V):
 
 
 @functools.lru_cache(3)
-def _form(ecken):
+def _form(ecken, weich=9):
     m = np.zeros((BH, BW), np.float32)
     cv2.fillPoly(m, [np.int32(np.float32(ecken) * (BW, BH))], 1.0, cv2.LINE_AA)
-    return cv2.GaussianBlur(m, (0, 0), 9)
+    return cv2.GaussianBlur(m, (0, 0), weich)
 
 
 @functools.lru_cache(3)
@@ -125,7 +125,7 @@ def mischen(name, e, t, V):
     if d < .30:
         U = _unterschied(name, e["mit"], V)
         if "form" in e:                                             # nur das Ding selbst blitzt auf, nicht die ganze Wand
-            U = np.maximum(.10 * U, _form(e["form"]))
+            U = np.maximum(.10 * U, _form(e["form"], e.get("weich", 9)))
         L = L + U * .9 * math.exp(-d / .06)
     return L.astype(np.float32)
 

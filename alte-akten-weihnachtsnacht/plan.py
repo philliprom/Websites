@@ -122,7 +122,7 @@ SCHNITTE = [
     S("l06", "familie", f((1.03, 1.16), .5, .5, px=(-30, 30), pz=(0, .12)), fx=dict(brennt=1.0, glut=[(.5, .55, 420, 820, 60)], **FE)),
     S("l06.2", "hausmodell", f((1.0, 1.08), .5, .5)),
     S("l06.8", "hausmodell", f((1.45, 1.62), (.5, .5), (.33, .31)), fx=dict(feuerlicht=.25)),
-    S("l06.12", "wohnzimmer", f((1.05, 1.20), .5, (.52, .54), px=(-28, 28)), wechsel=dict(mit="wohnzimmer_leer", ab="l06.12+0.12"), fx=dict(staub=.6)),
+    S("l06.12", "wohnzimmer", f((1.05, 1.20), .5, (.52, .54), px=(-28, 28)), wechsel=dict(mit="wohnzimmer_leer", ab="l06.12+0.12", weich=46, form=((.10, .80), (.15, .60), (.85, .59), (.92, .80), (.62, .85), (.24, .84))), fx=dict(staub=.6)),
     # Die Leiter
     S("l07", "vater", f((1.03, 1.20), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(brennt=1.0, glut=[(.5, .55, 420, 820, 50)], **FE), beben=.5),
     S("l07.3", "fenster", f((1.26, 1.46), (.5, .52), (.597, .61), px=(-26, 26)), fx=dict(brennt=1.1, glut=[(.5, .5, 260, 700, 46)], **FE)),
