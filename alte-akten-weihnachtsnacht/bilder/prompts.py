@@ -7,7 +7,7 @@ STIL = (" Photorealistic cinematic film still, dramatic low-key lighting, deep b
         " vertical composition. No text, no letters, no logos.")
 STIL_AUS = (" Keep the camera position, the framing and everything else in the picture exactly the same. Photorealistic cinematic film still,"
             " high contrast, fine detail. No text, no letters.")
-AUS = {"kinder": "haus", "brand": "haus", "ruine": "haus", "leiter_weg": "leiter", "wohnzimmer_leer": "wohnzimmer", "schild_winter": "schild"}
+AUS = {"kinder": "haus", "brand": "haus", "ruine": "haus", "leiter_weg": "leiter", "wohnzimmer_leer": "wohnzimmer", "schild_winter": "schild", "zug": "spielzeug"}
 P = {
  # ---------------------------------------------------------------- das Haus (Ausgangsbild für drei andere)
  "haus": "A large two-storey wooden farmhouse of the nineteen forties standing alone in the snow at night, seen from the front yard with a wide empty snowy ground in the foreground, front porch with a string of small Christmas lights, warm light in all windows, steep snow-covered roof with a brick chimney, bare trees left and right, dark forest hills and stars behind, light snowfall.",
@@ -43,7 +43,7 @@ P = {
  "feuerwehr": "An old fire engine of the nineteen forties standing in a dark wooden fire station at night, the big doors are half open and snow blows in, old helmets and heavy coats hang on hooks on the wall, one weak lamp, nobody around.",
  "anfahrt": "An old fire engine of the nineteen forties driving on a snowy mountain road at gray dawn toward the viewer, weak round headlights in the fog, bare trees left and right, deep tyre tracks in the snow.",
  "asche": "A fire chief with a long dark coat and an old leather fire helmet seen from behind standing at dawn in the middle of a big field of smoking gray ashes and searching the ashes with a long rake, burnt beams, a lonely brick chimney in the background, dirty snow.",
- "zug": "Extreme close-up of a burnt old tin toy train lying on its side in gray ash with a few small glowing embers, thin smoke, one beam of cold morning light, burnt wood behind.",
+ "zug": "The same place after a terrible fire. The toy steam locomotive stands in exactly the same position, but it is burnt, rusty, dented and covered with black soot and gray ash. The wooden floor is covered with thick gray ash and small pieces of charred wood. The Christmas tree, the lights, the teddy bear and all presents are completely burnt away, in their place there are only darkness, black charred beams and thin rising smoke.",
  "betten": "A small attic bedroom in an old wooden house at night with five empty children's beds standing in a row, blankets thrown back, cold moonlight through a small window, a doll on the floor, dust in the air, nobody around.",
  # ---------------------------------------------------------------- Leitung und Drohung
  "mast": "A telephone repairman with a leather tool belt and a cap seen from behind working high up on a wooden telephone pole in winter, many wires and glass insulators, gray cloudy sky, snow on the crossbars, seen from far below.",
