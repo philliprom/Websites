@@ -182,8 +182,8 @@ SCHNITTE = [
     # Und du?
     S("l16", "weg", f((1.0, 1.08), .5, .54), weg=dict(grenzen=KINDER, folge=(), zeiten=[]), fx=dict(schnee=.8), dunkel=.66),
     S("l16.3", "brand", f((1.05, 1.20), .5, .46, px=(-24, 24)), fx=dict(brennt=1.0, first=FIRST, glut=[(.5, .52, 330, 760, 60)], **FE), dunkel=.74),
-    S("l16.8", "spuren", f((1.03, 1.18), .5, .5, px=(-26, 26), pz=(0, .16)), fx=dict(schnee=.6), dunkel=.72),
-    S("l16.12", "auto", f((1.05, 1.22), .5, .5, px=(-24, 24)), fx=dict(schnee=.7, dunst=.10), dunkel=.74),
+    S("l16.8", "spuren", f((1.66, 1.80), .5, (.695, .70), px=(-18, 18), pz=(0, .10)), fx=dict(schnee=.6), dunkel=.72),
+    S("l16.12", "auto", f((1.08, 1.26), .5, (.525, .532), px=(-24, 24)), fx=dict(schnee=.7, dunst=.10), dunkel=.74),
     S("l16.13", "weg", f((1.0, 1.10), .5, .54), weg=dict(grenzen=KINDER, folge=(0, 1, 2, 3, 4), zeiten=["l16.14", "l16.15", "l16.16", "l16.16+0.20", "l16.17"]), fx=dict(schnee=.8), dunkel=.70),
 ]
 
