@@ -105,7 +105,7 @@ SCHNITTE = [
     S("l03.3", "telefon", f((1.44, 1.62), .49, (.660, .668), px=(-28, 28)), beben=.55, fx=dict(staub=.5)),
     S("l03.6", "fremde", f((1.03, 1.18), .5, .5, px=(-30, 30)), fx=dict(dunst=.14, staub=.4)),
     S("l03.9", "mutter", f((1.62, 1.54), .5, (.318, .328), px=(26, -26)), fx=dict(staub=.5)),
-    S("l03.13", "fremde", f((1.62, 1.78), .5, (.36, .34), px=(-22, 22)), fx=dict(dunst=.16)),
+    S("l03.13", "fremde", f((1.62, 1.78), (.47, .45), (.36, .36), px=(-22, 22)), fx=dict(dunst=.16)),
     S("l03.17", "lachen", f((1.16, 1.32), .5, (.46, .47), px=(-32, 32)), fx=dict(dunst=.10, flackern=.35)),
     S("l03.22", "lachen", f((1.86, 1.72), (.46, .54), (.455, .455), px=(26, -26)), fx=dict(dunst=.10, flackern=.5)),
     # Der Schlag auf dem Dach
@@ -124,7 +124,7 @@ SCHNITTE = [
     S("l06.12", "wohnzimmer", f((1.05, 1.20), .5, (.52, .54), px=(-28, 28)), wechsel=dict(mit="wohnzimmer_leer", ab="l06.12+0.12"), fx=dict(staub=.6)),
     # Die Leiter
     S("l07", "vater", f((1.03, 1.20), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(brennt=1.0, glut=[(.5, .55, 420, 820, 50)], **FE), beben=.5),
-    S("l07.3", "fenster", f((1.05, 1.24), .5, (.48, .44), px=(-26, 26)), fx=dict(brennt=1.1, glut=[(.5, .5, 260, 700, 46)], **FE)),
+    S("l07.3", "fenster", f((1.26, 1.46), (.5, .52), (.597, .61), px=(-26, 26)), fx=dict(brennt=1.1, glut=[(.5, .5, 260, 700, 46)], **FE)),
     S("l07.7", "leiter", f((1.03, 1.15), .5, .5, px=(-28, 28)), wechsel=dict(mit="leiter_weg", ab="l07.10+0.05", form=((.300, .872), (.640, .095), (.755, .050), (.482, .897))), fx=dict(schnee=.5)),
     S("l07.12", "leiter_weg", f((1.30, 1.42), .5, (.56, .54), px=(-22, 22)), fx=dict(schnee=.6)),
     # Zwei Laster
@@ -204,7 +204,7 @@ TEXTE = [
     E("klingel", "l03.3", "l03.6", ort=(.49, .640), r=250),
     E("uhr", "l03.3+0.10", "l03.6", zeit="00:30", label="NACHTS", y=470, gr=150),
     E("balken", "l03.9", "l03.13", text=["EIN NAME, DEN", "KEINER KENNT"], zeiten=["l03.9", "l03.10+0.10"], y=362, gr=98, rot=1),
-    E("gross", "l03.13", "l03.17", text=["?"], y=560, gr=420, farbe=(255, 74, 62), rand=7),
+    E("gross", "l03.13", "l03.17", text=["?"], x=640, y=640, gr=470, farbe=(255, 74, 62), rand=7),
     E("notiz", "l03.17+0.15", "l04", kopf="SPÄTER GEKLÄRT", text=["SIE HATTE SICH NUR", "VERWÄHLT"], gr=44, y=566),
     E("uhr", "l04.9", "l05", zeit="01:00", label="NACHTS", y=470, gr=150),
     E("stempel", "l05.8", "l06", text="IN FLAMMEN", y=520, gr=176, dreh=-6, x=540, wucht=30),
