@@ -19,10 +19,10 @@ MIT_BEAT = os.environ.get("MIT_BEAT") == "1"
 # ---------------------------------------------------------------- Bilder
 BILDER = {}
 KI = ("haus kinder brand ruine briefkasten foto stadt eltern wohnzimmer wohnzimmer_leer spielzeug telefon fremde lachen mutter dach familie fenster vater leiter leiter_weg "
-      "laster kabine zuendung feuerwehr anfahrt asche zug betten mast kabel drohung schatten alt schild schild_winter brief haende detektiv buero auto spuren").split()
+      "laster kabine zuendung feuerwehr anfahrt asche zug betten mast kabel kabel_ganz drohung schatten alt schild schild_winter brief haende detektiv buero auto spuren").split()
 for _n in KI:
     BILDER[_n] = dict(datei=f"bilder/fertig/{_n}.jpg", tiefe=f"bilder/fertig/{_n}_t.png")
-for _n, _q in (("kinder", "haus"), ("leiter_weg", "leiter"), ("schild_winter", "schild"), ("wohnzimmer_leer", "wohnzimmer")):       # gleiche Belichtung wie das Ausgangsbild
+for _n, _q in (("kinder", "haus"), ("leiter_weg", "leiter"), ("schild_winter", "schild"), ("wohnzimmer_leer", "wohnzimmer"), ("kabel_ganz", "kabel")):       # gleiche Belichtung wie das Ausgangsbild
     BILDER[_n]["ton"] = _q
 for _n in ("karte", "karte_nah"):
     BILDER[_n] = dict(datei=f"raum/bild/{_n}.jpg", skala=1.5, marke="KARTE · VEREINFACHT", mitte=.13)
@@ -149,10 +149,10 @@ SCHNITTE = [
     S("l10.21", "asche", f((1.03, 1.16), (.5, .5), (.50, .51), px=(-28, 28)), fx=dict(dunst=.16)),
     S("l10.24", "zug", f((1.70, 1.55), (.50, .52), (.56, .55), px=(22, -22)), fx=dict(staub=.5), dunkel=.80),
     # Die Leitung
-    S("l11", "mast", f((1.03, 1.18), .5, .5, px=(-28, 28), pz=(0, .14)), fx=dict(schnee=.7)),
-    S("l11.4", "mast", f((1.60, 1.48), (.46, .54), (.36, .38), px=(24, -24)), fx=dict(schnee=.8)),
-    S("l11.10", "kabel", f((1.03, 1.18), .5, .5, px=(-26, 26)), fx=dict(schnee=.7)),
-    S("l11.13", "kabel", f((1.62, 1.82), .5, (.56, .56), px=(-20, 20)), fx=dict(schnee=.8, funken=(.5, .55)), beben=.7),
+    S("l11", "mast", f((1.06, 1.24), .5, (.475, .445), px=(-28, 28), pz=(0, .14)), fx=dict(schnee=.7)),
+    S("l11.4", "mast", f((1.72, 1.58), (.48, .54), (.33, .35), px=(24, -24)), fx=dict(schnee=.8)),
+    S("l11.10", "kabel_ganz", f((1.20, 1.34), .5, (.575, .59), px=(-26, 26)), fx=dict(schnee=.7)),
+    S("l11.13", "kabel", f((1.66, 1.90), .52, (.60, .605), px=(-20, 20)), fx=dict(schnee=.8, funken=(.515, .560)), beben=.7),
     # Die Drohung
     S("l12", "drohung", f((1.03, 1.17), .5, .5, px=(-32, 32), pz=(0, .14)), fx=dict(blaetter=1.2, dunst=.10)),
     S("l12.5", "drohung", f((1.62, 1.48), (.5, .5), (.44, .46), px=(24, -24)), fx=dict(blaetter=1.2)),
