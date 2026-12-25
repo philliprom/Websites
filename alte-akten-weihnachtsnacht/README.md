@@ -15,7 +15,7 @@ Auftrag: „Mach bitte direkt ein neues Video mit Stimme B für morgen“. Von d
 | ein Guss | drei Abschnitte von 23 bis 28 Sekunden, jeder frisch angesetzt, zusammen in einem Zug in Ton umgewandelt |
 | Bearbeitung der Stimme | nur Hochpass bei 60 Hz, sanfter Pegelausgleich, −15 LUFS. Nicht schneller gemacht, nicht umgestimmt |
 | Einstieg | fünf Kinder stehen vor dem Haus und verschwinden eins nach dem anderen, die große Zahl zählt mit: 5, 4, 3, 2, 1, 0 |
-| neue Animationen | das Haus fängt Feuer, Flammen bewegen sich im Bild, ein Ball schlägt auf dem Dach auf und rollt herunter, die Leiter verschwindet, das Schild steht vierzig Jahre im Zeitraffer, das Foto dreht sich um |
+| neue Animationen | das Haus fängt Feuer und fällt zur Ruine zusammen, ein Ball schlägt auf dem Dach auf und rollt herunter, Leiter und Kinder verschwinden in einem Lichtblitz, die Scheinwerfer der Laster gehen aus, das Telefonkabel reißt, das Schild steht vierzig Jahre im Zeitraffer, das Foto dreht sich um |
 | neue 3D-Modelle | aufgeschnittenes Haus mit allen elf Personen als Punkten, verschneites Tal mit Feuerwache und Straße, Wanduhr, Karte der USA |
 | Beat und Soundeffekte | keine, wie gewünscht |
 
@@ -85,3 +85,35 @@ Kartendaten: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei. Han
 | `out/beschreibung.txt`, `out/kommentar.txt` | Texte für TikTok und den angepinnten Kommentar |
 
 Nicht im Repo: Videos und Modelle.
+
+## Prüfung
+
+Gemessen am fertigen Video vom 25.12.2026, nicht an der Rohspur. Wiederholen mit
+`bash stimme/werkzeug/video_pruefen.sh <S> ../alte-akten-dschungel <dessen mp4>` und `python technik.py`.
+
+**Bleibt die Stimme gleich, und klingt sie wie die Hörprobe?**
+
+| Messung | Ergebnis |
+|---|---|
+| Zeilen, die anders klingen als der Rest (ab 0,4 dB, `satzfarbe.py`) | keine von 16 |
+| Ähnlichkeit der Sprecherstimme mit der Hörprobe, in fünf Stücken | 0,94 / 0,94 / 0,94 / 0,95 / 0,95 (dieselbe Stimme liegt bei rund 0,95, verschiedene Stimmen höchstens bei 0,70) |
+| Ähnlichkeit innerhalb der Aufnahme | mindestens 0,94 |
+| Natürlichkeit (UTMOS, 1 bis 5), in fünf Stücken | 3,61 / 3,67 / 3,72 / 3,52 / 3,75; die Hörprobe hat 3,73 |
+| Tonhöhe je Zeile (`stimmbild.py`) | im Mittel 130 Hz, Streuung 0,88 Halbtöne (Fall 06: 120 Hz und 0,74; Fall 05 neu vertont: 122 Hz und 1,12). Übergang von Zeile 6 zu 7: 0,4 Halbtöne, von Zeile 11 zu 12 (Beginn der Drohung): 1,6 Halbtöne tiefer |
+| Sprechtempo | 6,6 Silben/s |
+| Wasserzeichen (`siegel_pruefen.py`) | im fertigen Video erkannt, 0,91 bis 0,98 je zehn Sekunden (letztes Stück 0,72); Gegenprobe ohne Zeichen 0,01 |
+
+**Aussprache und Technik**
+
+| Prüfung | Ergebnis |
+|---|---|
+| Whisper hört jede Zeile im Video | 15 von 16 exakt. In l02 schreibt es die Jahreszahl in Ziffern und „neue Spielzeug“; nach dem direkten Vergleich der Lesarten passt „neues Spielzeug“ am besten |
+| Buchstaben-Erkenner ohne Sprachmodell | 4 kleine Abweichungen, zum Beispiel „hausrand fahren“ statt „haus ranfahren“ |
+| Laut-Erkenner ohne Sprachmodell | 20 kleine Abweichungen in 16 Zeilen |
+| Format | 1080×1920, 30 fps, 77,1 s, 80 MB |
+| Lautheit | −15,1 LUFS, höchste Spitze −1,8 dBTP |
+| Aufflackern | an allen 83 Schnitten |
+| Stand- oder Schwarzbilder | keine |
+| Schrift | nichts unter den TikTok-Knöpfen, nichts läuft über einen Schnitt hinaus |
+
+Nicht belegt: die Wortbetonung und wie natürlich die Stimme wirkt. Das entscheidet das Ohr.
