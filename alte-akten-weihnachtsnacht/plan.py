@@ -168,9 +168,9 @@ SCHNITTE = [
     S("l13.21", "tafel", f((1.13, 1.22), .5, (.457, .462)), schild=dict(ecken=TAFEL), dunkel=.80),
     S("l13.24", "tafel", f((1.02, 1.16), .5, .46), schild=dict(ecken=TAFEL, ecken_w=TAFEL_W, zeitraffer=("l13.25", "l13.30e"), jahre=6), fx=dict(schnee=.5)),
     # Der Brief
-    S("l14", "brief", f((1.03, 1.18), .5, .5, px=(-28, 28)), fx=dict(staub=.5)),
-    S("l14.3", "brief", f((1.45, 1.60), .5, (.52, .52), px=(-22, 22)), fx=dict(staub=.5)),
-    S("l14.7", "haende", f((1.03, 1.18), .5, .5, px=(-28, 28)), fx=dict(staub=.4)),
+    S("l14", "brief", f((1.22, 1.38), .5, (.585, .625), px=(-26, 26)), fx=dict(staub=.5)),
+    S("l14.3", "brief", f((1.66, 1.82), (.50, .52), (.665, .675), px=(-22, 22)), fx=dict(staub=.5)),
+    S("l14.7", "haende", f((1.18, 1.46), (.50, .52), (.575, .555), px=(-24, 24)), fx=dict(staub=.4)),
     S("l14.10", "abzug", f((1.0, 1.10)), foto=dict(ausschnitt=ABZUG, schief=-5, gross=.98), fx=dict(staub=.4)),
     S("l14.12", "foto", f((1.55, 1.75), .5, (.40, .38), px=(-22, 22)), fx=dict(staub=.5)),
     S("l14.15", "abzug", f((1.0, 1.06)), foto=dict(ausschnitt=ABZUG, schief=3, gross=.98, dreht="l14.15+0.10", dauer=.42), fx=dict(staub=.4)),
@@ -178,7 +178,7 @@ SCHNITTE = [
     # Der Detektiv
     S("l15", "detektiv", f((1.03, 1.16), .5, .5, px=(-26, 26)), fx=dict(nebel=(.05, .18))),
     S("l15.4", "buero", f((1.03, 1.20), .5, .5, px=(-28, 28)), fx=dict(staub=.8, flackern=.4)),
-    S("l15.8", "detektiv", f((1.30, 1.12), .5, .5, px=(22, -22)), fx=dict(nebel=(.22, 1.0))),
+    S("l15.8", "detektiv", f((1.62, 1.40), .5, (.60, .57), px=(22, -22)), fx=dict(nebel=(.22, 1.0))),
     # Und du?
     S("l16", "weg", f((1.0, 1.08), .5, .54), weg=dict(grenzen=KINDER, folge=(), zeiten=[]), fx=dict(schnee=.8), dunkel=.66),
     S("l16.3", "brand", f((1.05, 1.20), .5, .46, px=(-24, 24)), fx=dict(brennt=1.0, first=FIRST, glut=[(.5, .52, 330, 760, 60)], **FE), dunkel=.74),
