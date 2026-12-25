@@ -12,7 +12,7 @@ Auftrag: „Mach bitte direkt ein neues Video mit Stimme B für morgen“. Von d
 | Punkt | Fall 07 |
 |---|---|
 | Stimme | **Stimme B** wie in Fall 05 und 06: KugelAudio-0-Open (MIT-Lizenz), eine künstliche Stimme ohne echtes Vorbild |
-| ein Guss | drei Abschnitte von 24 bis 27 Sekunden, jeder frisch angesetzt, zusammen in einem Zug in Ton umgewandelt |
+| ein Guss | drei Abschnitte von 23 bis 28 Sekunden, jeder frisch angesetzt, zusammen in einem Zug in Ton umgewandelt |
 | Bearbeitung der Stimme | nur Hochpass bei 60 Hz, sanfter Pegelausgleich, −15 LUFS. Nicht schneller gemacht, nicht umgestimmt |
 | Einstieg | fünf Kinder stehen vor dem Haus und verschwinden eins nach dem anderen, die große Zahl zählt mit: 5, 4, 3, 2, 1, 0 |
 | neue Animationen | das Haus fängt Feuer, Flammen bewegen sich im Bild, ein Ball schlägt auf dem Dach auf und rollt herunter, die Leiter verschwindet, das Schild steht vierzig Jahre im Zeitraffer, das Foto dreht sich um |

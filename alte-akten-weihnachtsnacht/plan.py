@@ -38,7 +38,7 @@ BILDER["abzug"] = dict(szene="foto", marke="NACHGESTELLT · KI")
 KINDER = ((.2785, .816, -.43), (.4138, .816, -.15), (.5598, .816, .39), (.6923, .816, .95))     # Grenzen zwischen den fünf Kindern: x, Fußhöhe, Neigung zwischen den Schatten
 TAFEL = ((.1296, .2949), (.8875, .3377), (.8989, .5697), (.1225, .5557))                   # Ecken der leeren Reklametafel: links oben, rechts oben, rechts unten, links unten
 TAFEL_W = TAFEL
-DACHWEG = [(.52, .34), (.66, .52), (.80, .68)]                             # Aufschlag … Traufe
+DACHWEG = [(.717, .413), (.417, .600), (.142, .830)]                           # Aufschlag … Traufe im Bild „dach“
 LEITER = dict(holme=(((.312, .865), (.647, .101)), ((.470, .891), (.742, .056))),                   # die Holme der Leiter im Bild „leiter“, Fuß und Spitze
               sprossen=(.088, .168, .25, .343, .438, .533, .616, .695, .775, .863, .935))
 ABZUG = (.195, .263, .805, .7596)                                             # nur das Bild ohne weißen Rand, aus „foto“
@@ -98,21 +98,21 @@ SCHNITTE = [
     S("l02.7", "eltern", f((1.03, 1.18), .5, .5, px=(-30, 30), pz=(0, .16)), fx=dict(staub=.5)),
     S("l02.11", "wohnzimmer", f((1.03, 1.17), .5, .5, px=(-32, 32), pz=(0, .14)), fx=dict(staub=.5)),
     S("l02.15", "wohnzimmer", f((1.60, 1.46), (.44, .54), (.56, .54), px=(26, -26)), fx=dict(staub=.5)),
-    S("l02.18", "spielzeug", f((1.03, 1.20), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(staub=.6)),
-    S("l02.21", "spielzeug", f((1.55, 1.70), (.52, .50), (.58, .56), px=(-24, 24)), fx=dict(staub=.6)),
+    S("l02.18", "spielzeug", f((1.10, 1.26), .5, (.54, .57), px=(-32, 32), pz=(0, .16)), fx=dict(staub=.6)),
+    S("l02.21", "spielzeug", f((1.72, 1.86), (.54, .52), (.695, .705), px=(-24, 24)), fx=dict(staub=.6)),
     # Der Anruf
     S("l03", "uhr_", f((1.0, 1.09), .5, .49), uhr=dict(von="22:10", bis="00:30", ab="l03+0.03", dauer=.50), fx=dict(staub=.4)),
-    S("l03.3", "telefon", f((1.06, 1.22), .5, (.52, .54), px=(-28, 28)), beben=.55, fx=dict(staub=.5)),
+    S("l03.3", "telefon", f((1.44, 1.62), .49, (.660, .668), px=(-28, 28)), beben=.55, fx=dict(staub=.5)),
     S("l03.6", "fremde", f((1.03, 1.18), .5, .5, px=(-30, 30)), fx=dict(dunst=.14, staub=.4)),
-    S("l03.9", "mutter", f((1.42, 1.28), .5, (.42, .44), px=(26, -26)), fx=dict(staub=.5)),
+    S("l03.9", "mutter", f((1.62, 1.54), .5, (.318, .328), px=(26, -26)), fx=dict(staub=.5)),
     S("l03.13", "fremde", f((1.62, 1.78), .5, (.36, .34), px=(-22, 22)), fx=dict(dunst=.16)),
-    S("l03.17", "lachen", f((1.03, 1.18), .5, .5, px=(-32, 32)), fx=dict(dunst=.10, flackern=.35)),
-    S("l03.22", "lachen", f((1.65, 1.50), (.46, .54), (.42, .44), px=(26, -26)), fx=dict(dunst=.10, flackern=.5)),
+    S("l03.17", "lachen", f((1.16, 1.32), .5, (.46, .47), px=(-32, 32)), fx=dict(dunst=.10, flackern=.35)),
+    S("l03.22", "lachen", f((1.86, 1.72), (.46, .54), (.455, .455), px=(26, -26)), fx=dict(dunst=.10, flackern=.5)),
     # Der Schlag auf dem Dach
     S("l04", "mutter", f((1.03, 1.16), .5, .5, px=(-30, 30)), fx=dict(staub=.5)),
     S("l04.4", "haus", f((1.36, 1.22), .5, (.44, .46), px=(28, -28)), fx=dict(schnee=.9), dunkel=.72),
     S("l04.9", "ball", f((1.06, 1.12), .5, .48), ball=dict(knall="l04.10+0.04", rollt="l04.15-0.10", weg=DACHWEG, r=36, dauer=.62), fx=dict(schnee=.7)),
-    S("l04.14", "ball", f((1.42, 1.55), (.60, .68), (.50, .58)), ball=dict(knall="l04.10+0.04", rollt="l04.15-0.10", weg=DACHWEG, r=36, dauer=.62), fx=dict(schnee=.8)),
+    S("l04.14", "ball", f((1.38, 1.52), (.50, .35), (.52, .65)), ball=dict(knall="l04.10+0.04", rollt="l04.15-0.10", weg=DACHWEG, r=36, dauer=.62), fx=dict(schnee=.8)),
     # Feuer
     S("l05", "uhr_", f((1.14, 1.05), (.47, .52), .46), uhr=dict(von="01:00", bis="01:30", ab="l05+0.05", dauer=.55), fx=dict(staub=.4)),
     S("l05.4", "haus", f((1.02, 1.14), .5, .48, px=(-26, 26)), wechsel=dict(mit="brand", ab="l05.5", dauer=.75, art="brand", brennt=1.0), fx=dict(schnee=.5, first=FIRST, first_ab="l05.6+0.10"), beben=.4),
@@ -140,7 +140,7 @@ SCHNITTE = [
     S("l09.8", "uhr_", f((1.0, 1.12), .5, .48), uhr=dict(von="01:00", bis="08:00", ab="l09.8+0.02", dauer=.62), fx=dict(staub=.4)),
     S("l09.12", "anfahrt", f((1.03, 1.22), .5, .5, px=(-28, 28), pz=(0, .18)), fx=dict(schnee=.7, dunst=.14)),
     # Asche
-    S("l10", "brand", f((1.03, 1.14), .5, .48, px=(-26, 26)), wechsel=dict(mit="ruine", ab="l10.2"), fx=dict(schnee=.4)),
+    S("l10", "brand", f((1.03, 1.14), .5, .48, px=(-26, 26)), wechsel=dict(mit="ruine", ab="l10.2", brannte=.9), fx=dict(schnee=.4, first=FIRST, first_bis="l10.2")),
     S("l10.5", "ruine", f((1.52, 1.40), (.46, .54), (.50, .50), px=(26, -26)), fx=dict(schnee=.5, rauch=[(.5, .60, 260, 700, .35, .10)])),
     S("l10.8", "zug", f((1.03, 1.20), .5, .5, px=(-28, 28)), fx=dict(staub=.6, glut=[(.5, .62, 300, 420, 22)])),
     S("l10.12", "asche", f((1.03, 1.15), .5, .5, px=(-30, 30)), fx=dict(dunst=.18), dunkel=.70),
@@ -201,11 +201,11 @@ TEXTE = [
     E("pin", "l02.5", "l02.7", ort="fayetteville", text="WEST VIRGINIA", klein="KLEINSTADT IN DEN USA", gr=104, dx=20, dy=-260),
     E("notiz", "l02.7+0.10", "l02.11", kopf="IM HAUS", text=["ELTERN + 9 KINDER"], gr=46),
     E("kinder", "l02.12", "l02.18", zeiten=["l02.12", "l02.12+0.10", "l02.13", "l02.13+0.10", "l02.14"], alter=["14", "12", "9", "8", "5"], y=500, b=176),
-    E("klingel", "l03.3", "l03.6", ort=(.5, .55), r=210),
+    E("klingel", "l03.3", "l03.6", ort=(.49, .640), r=250),
     E("uhr", "l03.3+0.10", "l03.6", zeit="00:30", label="NACHTS", y=470, gr=150),
-    E("balken", "l03.9", "l03.13", text=["EIN NAME, DEN", "KEINER KENNT"], zeiten=["l03.9", "l03.10+0.10"], y=420, gr=112, rot=1),
+    E("balken", "l03.9", "l03.13", text=["EIN NAME, DEN", "KEINER KENNT"], zeiten=["l03.9", "l03.10+0.10"], y=362, gr=98, rot=1),
     E("gross", "l03.13", "l03.17", text=["?"], y=560, gr=420, farbe=(255, 74, 62), rand=7),
-    E("notiz", "l03.17+0.15", "l04", kopf="SPÄTER GEKLÄRT", text=["SIE HATTE SICH NUR", "VERWÄHLT"], gr=42),
+    E("notiz", "l03.17+0.15", "l04", kopf="SPÄTER GEKLÄRT", text=["SIE HATTE SICH NUR", "VERWÄHLT"], gr=44, y=566),
     E("uhr", "l04.9", "l05", zeit="01:00", label="NACHTS", y=470, gr=150),
     E("stempel", "l05.8", "l06", text="IN FLAMMEN", y=520, gr=176, dreh=-6, x=540, wucht=30),
     E("modell", "l06.2", "l06.12", raus=[("vater", ["t_eltern"] + _AUS + ["a1"], "l06.2+0.02"), ("mutter", ["t_eltern"] + _AUS + ["a2"], "l06.2+0.12"), ("baby", ["t_eltern"] + _AUS + ["a3"], "l06.3"),
@@ -264,8 +264,9 @@ def _tief(e):
 def _sekunden(e, t0):
     """Anker in fx (blitze, leuchten) durch Sekunden ersetzen; Zahlen zählen ab dem Schnitt."""
     e = dict(e)
-    if isinstance(e.get("first_ab"), str):
-        e["first_ab"] = zeit(e["first_ab"])
+    for k in ("first_ab", "first_bis"):
+        if isinstance(e.get(k), str):
+            e[k] = zeit(e[k])
     for k in ("blitze", "leuchten"):
         if k in e:
             e[k] = tuple((zeit(q[0]) if isinstance(q[0], str) else t0 + q[0], *q[1:]) for q in e[k])

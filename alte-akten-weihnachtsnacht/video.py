@@ -255,7 +255,7 @@ def einstellung(s, t, i):
         L = L.copy()
         for x, y, b, h, ph in fx["flammen"]:
             W.flamme(L, t, *ort(x, y), b * f["z"], h * f["z"] * (.80 + .42 * W._wabern(t, ph)), ph, .95)
-    if "first" in fx:                                               # Flammen schlagen aus dem Dach, auf Wunsch erst ab first_ab
+    if "first" in fx and t < fx.get("first_bis", 1e9):              # Flammen schlagen aus dem Dach, auf Wunsch erst ab first_ab oder nur bis first_bis
         wuchs = ease_out((t - fx["first_ab"]) / .50) if "first_ab" in fx else 1.0
         linie, h = fx["first"]
         L = W.feuerwand(L, t, [ort(x, y) for x, y in linie], h * f["z"] * wuchs)

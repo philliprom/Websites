@@ -106,8 +106,8 @@ def _reihenfolge(art, seed=5):
 
 def mischen(name, e, t, V):
     """Bild name geht ab e["ab"] in e["mit"] über. art: blitz (ein Zucken), brand (Feuer frisst sich durch)."""
-    A = V.quelle(name)[0]
     d = t - e["ab"]
+    A = W.brennen(V.quelle(name)[0], t, name, e["brannte"]) if e.get("brannte") else V.quelle(name)[0]
     if e.get("brennt") and d > 0:
         B = W.brennen(V.quelle(e["mit"])[0], t, e["mit"], e["brennt"])
     else:
