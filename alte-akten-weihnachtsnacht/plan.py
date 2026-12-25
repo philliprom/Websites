@@ -89,9 +89,9 @@ SCHNITTE = [
     # Fünf Kinder verschwinden
     S("l01", "weg", f((1.0, 1.10), .5, (.52, .56)), weg=dict(grenzen=KINDER, folge=(4, 0, 3, 1, 2), zeiten=["l01.1+0.10", "l01.2", "l01.2+0.30", "l01.3+0.10", "l01.5"]), fx=dict(schnee=.8)),
     S("l01.6", "alt", f((1.50, 1.62), (.55, .56), (.336, .324), px=(-24, 24)), fx=dict(staub=.4)),
-    S("l01.11", "briefkasten", f((1.02, 1.22), .5, (.5, .46), px=(-30, 30)), fx=dict(schnee=.7)),
+    S("l01.11", "briefkasten", f((1.24, 1.60), (.51, .52), (.575, .60), px=(-24, 24)), fx=dict(schnee=.7)),
     S("l01.13", "foto", f((1.08, 1.30), .5, (.44, .42), px=(-26, 26)), fx=dict(staub=.6)),
-    S("l01.16", "briefkasten", f((1.70, 1.50), (.5, .5), (.42, .44), px=(26, -26)), fx=dict(schnee=.8)),
+    S("l01.16", "briefkasten", f((1.56, 1.08), (.515, .5), (.59, .535), px=(26, -26)), fx=dict(schnee=.8)),
     # Weihnachten 1945
     S("l02", "stadt", f((1.02, 1.14), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(schnee=.8, dunst=.10)),
     S("l02.1+0.55", "stadt", f((1.62, 1.48), (.42, .54), (.52, .50), px=(26, -26)), fx=dict(schnee=.9)),

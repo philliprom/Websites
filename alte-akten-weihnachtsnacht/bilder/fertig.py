@@ -82,7 +82,18 @@ def _zug(im):
     return Image.fromarray((a * np.maximum(fern, lok)).clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = {"foto": _foto, "zug": _zug}
+def _kasten(im):
+    """Licht fällt in den Briefkasten: das Foto hebt sich vom Dunkel ab, der Schattenriss bleibt schwarz."""
+    a = np.asarray(im, np.float32).copy()
+    ecken = np.float32([(254, 557), (445, 543), (477, 800), (286, 827)])
+    m, hof = _maske(a.shape, ecken, 1.2), _maske(a.shape, ecken, 42)
+    y = np.linspace(1.0, .72, a.shape[0])[:, None, None] ** 1.0
+    hell = np.clip(a * 2.35 * y - 14, 0, 236)
+    a = a * (1 - m) + hell * m + hof * (1 - m) * 26 * (a / 255 + .18)
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = {"foto": _foto, "zug": _zug, "briefkasten": _kasten}
 
 
 def tiefe_von(im, P, M):
