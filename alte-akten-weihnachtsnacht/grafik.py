@@ -473,6 +473,7 @@ def _kartenbild(kopf, zeilen, b, n):
 
 
 def _haken(l, o, t, tau, s, P):
+    """Liste mit Kreuz (Vorgabe) oder Haken hinter jeder Zeile: zeichen=["ja", "nein"]; ohne=True lässt die Zeichen weg."""
     y = o.get("y", 640)
     for k, (name, z) in enumerate(zip(o["text"], o["zeiten"])):
         ta = t - z
@@ -482,7 +483,13 @@ def _haken(l, o, t, tau, s, P):
         wisch(l, im, LINKS, y, ta)
         x = LINKS + im.width + 66
         v = ease_out((ta - .1) / .12)
-        if v > 0:
+        ja = o.get("zeichen", ())[k:k + 1] == ["ja"]
+        if v > 0 and ja:
+            m = y + im.height / 2
+            for farbe, dick, *glanz in ((SCHWARZ, 34), (CREME, 18, 1, .5)):
+                for a, b in (((-36, 2), (-9, 30)), ((-9, 30), (40, -34))):
+                    linie(l, [(x + a[0] * v, m + a[1] * v), (x + b[0] * v, m + b[1] * v)], farbe, dick, *glanz)
+        elif v > 0 and not o.get("ohne"):
             q = 34 * v
             for farbe, dick, *glanz in ((SCHWARZ, 34), (HELLROT, 18, 1, .5)):          # dunkle Kontur: hält sich auch vor hellen Bildern
                 linie(l, [(x - q, y + im.height / 2 - q), (x + q, y + im.height / 2 + q)], farbe, dick, *glanz)

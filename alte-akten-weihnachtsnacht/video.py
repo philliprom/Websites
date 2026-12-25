@@ -261,6 +261,8 @@ def einstellung(s, t, i):
         L = W.feuerwand(L, t, [ort(x, y) for x, y in linie], h * f["z"] * wuchs)
     for x, y, b, h, n in fx.get("glut", ()):
         L = W.glut(L, t, *ort(x, y), b * f["z"], h * f["z"], n)
+    if "lampen" in fx:                                              # Scheinwerfer gehen aus
+        L = W.lampen(L, t, [(*ort(x, y), r * f["z"]) for x, y, r in fx["lampen"]], fx["lampen_aus"])
     if "feuerlicht" in fx:                                          # Widerschein: das ganze Bild atmet mit dem Feuer
         L = L * (1 + fx["feuerlicht"] * 1.5 * (W._wabern(t, 1.3) - .5))
     if "unscharf" in fx:

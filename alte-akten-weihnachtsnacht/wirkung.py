@@ -215,6 +215,21 @@ def glut(L, t, x, y, b, h, n=60, seed=14, staerke=1.0):
     return L + staerke * cv2.resize(k, (BW, BH), interpolation=cv2.INTER_LINEAR)
 
 
+def lampen(L, t, orte, aus):
+    """Scheinwerfer flackern kurz und gehen bei aus aus, mit ihnen ihr Licht auf dem Schnee. orte = [(x, y, Radius)…] in Pixeln."""
+    d = t - aus
+    if d < -1 / 3:
+        return L
+    an = 0.0 if d >= 0 else (1, .25, 1, .9, .1, .85, 0, .5, .05, .3)[min(9, int((d + 1 / 3) * 30))]
+    y0, x0 = np.mgrid[0:BH // 8, 0:BW // 8].astype(np.float32) * 8 + 4
+    m = np.zeros_like(x0)
+    for x, y, r in orte:
+        m = np.maximum(m, 1.25 * np.exp(-((x0 - x) ** 2 + (y0 - y) ** 2) / (2 * (1.5 * r) ** 2)))
+        m = np.maximum(m, .86 * np.exp(-((x0 - x) / (6.5 * r)) ** 2 - ((y0 - y - 6.0 * r) / (5.2 * r)) ** 2))
+    m = cv2.resize(np.clip(m, 0, .94), (BW, BH), interpolation=cv2.INTER_LINEAR)
+    return L * (1 - (1 - an) * m)
+
+
 _BM = {}
 
 

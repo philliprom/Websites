@@ -38,6 +38,7 @@ BILDER["abzug"] = dict(szene="foto", marke="NACHGESTELLT · KI")
 KINDER = ((.2785, .816, -.43), (.4138, .816, -.15), (.5598, .816, .39), (.6923, .816, .95))     # Grenzen zwischen den fünf Kindern: x, Fußhöhe, Neigung zwischen den Schatten
 TAFEL = ((.1296, .2949), (.8875, .3377), (.8989, .5697), (.1225, .5557))                   # Ecken der leeren Reklametafel: links oben, rechts oben, rechts unten, links unten
 TAFEL_W = TAFEL
+LAMPEN = [(.072, .5725, 38), (.4285, .5665, 38), (.605, .5645, 38), (.9375, .5615, 38)]          # Scheinwerfer im Bild „laster“ und ihr Radius
 DACHWEG = [(.717, .413), (.417, .600), (.142, .830)]                           # Aufschlag … Traufe im Bild „dach“
 LEITER = dict(holme=(((.312, .865), (.647, .101)), ((.470, .891), (.742, .056))),                   # die Holme der Leiter im Bild „leiter“, Fuß und Spitze
               sprossen=(.088, .168, .25, .343, .438, .533, .616, .695, .775, .863, .935))
@@ -128,12 +129,12 @@ SCHNITTE = [
     S("l07.7", "leiter", f((1.03, 1.15), .5, .5, px=(-28, 28)), wechsel=dict(mit="leiter_weg", ab="l07.10+0.05", form=((.300, .872), (.640, .095), (.755, .050), (.482, .897))), fx=dict(schnee=.5)),
     S("l07.12", "leiter_weg", f((1.30, 1.42), .5, (.56, .54), px=(-22, 22)), fx=dict(schnee=.6)),
     # Zwei Laster
-    S("l08", "laster", f((1.02, 1.15), .5, .5, px=(-32, 32), pz=(0, .14)), fx=dict(schnee=.6, **FE)),
-    S("l08.4", "kabine", f((1.03, 1.18), .5, .5, px=(-28, 28)), fx=dict(brennt=.8, staub=.4, **FE)),
-    S("l08.9", "laster", f((1.55, 1.42), (.40, .58), (.50, .50), px=(26, -26)), fx=dict(schnee=.6, **FE)),
-    S("l08.13", "zuendung", f((1.05, 1.22), .5, .5, px=(-24, 24)), fx=dict(staub=.4, **FE), beben=.9),
-    S("l08.16", "kabine", f((1.55, 1.42), (.5, .5), (.44, .46), px=(24, -24)), fx=dict(brennt=.9, **FE), beben=.8),
-    S("l08.18", "laster", f((1.25, 1.10), .5, .5, px=(30, -30)), fx=dict(schnee=.8), dunkel=.80),
+    S("l08", "laster", f((1.04, 1.15), .5, (.525, .55), px=(-30, 30), pz=(0, .14)), fx=dict(schnee=.6, **FE)),
+    S("l08.4", "kabine", f((1.06, 1.26), (.50, .57), (.48, .44), px=(-28, 28)), fx=dict(brennt=.8, staub=.4, **FE)),
+    S("l08.9", "laster", f((1.62, 1.50), (.33, .64), (.60, .60), px=(26, -26)), fx=dict(schnee=.6, **FE)),
+    S("l08.13", "zuendung", f((1.22, 1.42), (.52, .55), (.585, .59), px=(-24, 24)), fx=dict(staub=.4, **FE), beben=.9),
+    S("l08.16", "kabine", f((1.66, 1.52), (.58, .56), (.415, .425), px=(24, -24)), fx=dict(brennt=.9, **FE), beben=.8),
+    S("l08.18", "laster", f((1.20, 1.09), .5, (.575, .545), px=(24, -24)), fx=dict(schnee=.8, lampen=LAMPEN, lampen_aus="l08.22+0.06"), dunkel=.86),
     # Sieben Stunden
     S("l09", "feuerwehr", f((1.03, 1.18), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(schnee=.5, staub=.4)),
     S("l09.3", "tal", f((1.0, 1.10), .5, .5), fx=dict(dunst=.06)),
@@ -217,7 +218,7 @@ TEXTE = [
     E("balken", "l07.14", "l08", text=["SONST IMMER HIER"], y=420, gr=116, rot=0),
     E("haken", "l08.11", "l08.13", text=["LASTER 1", "LASTER 2"], zeiten=["l08.11", "l08.12"], y=410, gr=128, ohne=True),
     E("stempel", "l08.15", "l08.18", text="SPRINGT NICHT AN", y=560, gr=122, dreh=-6, x=540, wucht=30),
-    E("haken", "l08.18", "l09", text=["LASTER 1", "LASTER 2"], zeiten=["l08.18", "l08.18+0.12"], y=410, gr=128),
+    E("haken", "l08.18", "l09", text=["GESTERN", "HEUTE"], zeichen=["ja", "nein"], zeiten=["l08.18+0.10", "l08.22+0.06"], y=400, gr=128),
     E("weg", "l09.3", "l09.8", km="4 KM", d1=(255, 4)),
     E("zahl", "l09.12", "l10", ziel=7, von=1, dauer=.5, label="STUNDEN SPÄTER", y=500, gr=360, lgr=88),
     E("uhr", "l10", "l10.5", zeit="08:00", label="MORGENS", y=470, gr=150),
@@ -264,7 +265,7 @@ def _tief(e):
 def _sekunden(e, t0):
     """Anker in fx (blitze, leuchten) durch Sekunden ersetzen; Zahlen zählen ab dem Schnitt."""
     e = dict(e)
-    for k in ("first_ab", "first_bis"):
+    for k in ("first_ab", "first_bis", "lampen_aus"):
         if isinstance(e.get(k), str):
             e[k] = zeit(e[k])
     for k in ("blitze", "leuchten"):
