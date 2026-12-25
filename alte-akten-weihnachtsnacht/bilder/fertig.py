@@ -48,7 +48,28 @@ def _schatten(*flaechen, stark=.80, weich=5):
     return tun
 
 
-RETUSCHE = {}
+def _foto(im):
+    """Im Foto ragen die Haare über den Rand, und hinter der Schulter steckt der Briefumschlag: beides weg."""
+    a = np.asarray(im, np.float32).copy()
+    x0, x1 = 262, 430                                                      # Haare: Zeile für Zeile von links nach rechts überbrücken
+    for y in range(262, 301):
+        q = np.linspace(0, 1, x1 - x0)[:, None]
+        a[y, x0:x1] = a[y, x0 - 9:x0].mean(0) * (1 - q) + a[y, x1:x1 + 9].mean(0) * q + np.random.default_rng(y).normal(0, 1.6, (x1 - x0, 1))
+    f = [(488, 404), (605, 404), (605, 719), (540, 687), (474, 657), (434, 628), (446, 588), (466, 548), (477, 500), (487, 455)]
+    m = np.zeros(a.shape[:2], np.uint8)
+    cv2.fillPoly(m, [np.int32(f)], 255)
+    links = cv2.resize(a[336:640, 97:196][:, ::-1], (170, 320), interpolation=cv2.INTER_CUBIC)      # Hintergrund der linken Seite, gespiegelt
+    F = a.copy()
+    hoch = a[394:403, 510:600].mean() / max(links[2:12, 73:163].mean(), 1)
+    F[402:722, 437:607] = links * (1 + (hoch - 1) * np.exp(-np.arange(320) / 70.0))[:, None, None]
+    kern = cv2.erode(m, np.ones((17, 17), np.uint8))                        # am Kopf nur abdunkeln, damit die Haarkante bleibt
+    r, k = (cv2.GaussianBlur(q.astype(np.float32) / 255, (0, 0), g)[..., None] for q, g in ((m, 1.2), (kern, 3.0)))
+    a = a * (1 - r) + np.minimum(a, F) * r
+    a = a * (1 - k) + F * k
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = {"foto": _foto}
 
 
 def tiefe_von(im, P, M):

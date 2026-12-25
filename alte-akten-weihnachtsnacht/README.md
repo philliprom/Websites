@@ -32,7 +32,7 @@ Grundlage sind Suchergebnisse und deren Zusammenfassungen; die Seiten selbst lie
 | Leiter weg, beide Laster springen nicht an, obwohl sie am Vortag liefen | Wikipedia, Smithsonian, Mental Floss, The Collector. Die Leiter fand sich später ein Stück entfernt; ein Angehöriger hielt abgesoffene Motoren für möglich |
 | Feuerwehr vier Kilometer weit weg (2,5 Meilen), Ankunft nach sieben Stunden | Smithsonian, The Collector, NPR |
 | Der Feuerwehrchef findet nichts, nicht mal Knochen | so sagte er es der Familie. Laut Mental Floss soll er doch etwas gefunden und es verschwiegen haben |
-| Telefonleitung durchgeschnitten, nicht verbrannt | Wikipedia. Ein Dieb gab den Schnitt zu und bestritt den Brand; das steht im Bild |
+| Telefonleitung durchgeschnitten, nicht verbrannt | Wikipedia. Ein Dieb gab den Schnitt zu (steht im Bild) und bestritt, mit dem Brand etwas zu tun zu haben |
 | Drohung im Herbst: Haus in Rauch, Kinder vernichtet | Wikipedia, Smithsonian, Legends of America. Der Wortlaut ist übersetzt |
 | Schild an der Straße, fünf Fotos, 10.000 Dollar, fast vierzig Jahre | Anfang der Fünfziger bis nach dem Tod der Mutter 1989; zuerst 5.000 Dollar. Wikipedia, Smithsonian, NPR |
 | Brief ohne Absender, Foto eines jungen Mannes, hinten der Name des Sohnes | 1967 oder 1968, je nach Quelle; deshalb sagt das Video „über zwanzig Jahre später“. Die vier Zeilen auf der Rückseite: Smithsonian, Wikipedia, All That's Interesting |
@@ -64,3 +64,23 @@ Quellen:
 [Stacy Horn](https://stacyhorn.com/2005/12/10/the-sodder-children/).
 Zum Kommentar (der Mann mit der Drohung saß in der Jury): Historic Mysteries und Legends of America; Smithsonian drückt es vorsichtiger aus.
 Kartendaten: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei. Handschrift: Homemade Apple (Apache-2.0).
+
+## Dateien
+
+| Datei | Zweck |
+|---|---|
+| `story.py` | Text in 16 Zeilen, drei Abschnitte für die Vertonung |
+| `stimme/aufnahmen/b_ganz.wav`, `stimme/wahl.json` | die gewählte Aufnahme samt Wortzeiten |
+| `stimme/werkzeug/` | Stimme B erzeugen, Wort für Wort prüfen, die gleichmäßigste Mischung wählen, Abschnitte zusammensetzen |
+| `zeit.py`, `ton.py` | Vor- und Nachsatz abschneiden, `timeline.json` schreiben; sanfte Bearbeitung der Stimme |
+| `plan.py` | Schnittliste, Einblendungen, Untertitel; Anker sind Wörter |
+| `video.py`, `wirkung.py` | Bilder 1080×1920 mit 30 fps: Tiefenfahrt, rote Farbkurve, Schnee, Flammen, Glut, Nebel, Aufflackern, Korn |
+| `szenen.py` | verschwindende Kinder, Ball auf dem Dach, Wanduhr, Schild im Zeitraffer, Foto, das sich umdreht |
+| `grafik.py` | Schrift und Grafik: Countdown, Umrisse, Notizzettel, Stempel, Balken, Weg der Feuerwehr, Personen im Haus |
+| `raum/` (`raum.sh` rechnet alles) | aufgeschnittenes Haus, Tal, Wanduhr und Karte der USA in Blender |
+| `bilder/prompts.py`, `ki_text.py`, `ki_bild.py`, `fertig.py` | Bildbeschreibungen, Erzeugung (FLUX.2-klein-4B, Apache-2.0), Zuschnitt und Tiefenkarten (Depth-Anything-V2-Small, Apache-2.0) |
+| `pruefen.py`, `technik.py`, `lautheit.py` | jede Zeile per Whisper, Format, Lautheit, Standbilder, Aufflackern an jedem Schnitt |
+| `machen.sh` (`bilder.sh`, `schnitt.sh`), `cover.py` | alles nach Vertonung und Bildern; Titelbild |
+| `out/beschreibung.txt`, `out/kommentar.txt` | Texte für TikTok und den angepinnten Kommentar |
+
+Nicht im Repo: Videos und Modelle.

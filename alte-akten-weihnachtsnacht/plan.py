@@ -35,12 +35,12 @@ BILDER["ball"] = dict(szene="dachball")
 BILDER["tafel"] = dict(szene="schild", marke="NACHGESTELLT · KI")
 BILDER["abzug"] = dict(szene="foto", marke="NACHGESTELLT · KI")
 # Lage der Dinge in den Bildern (0…1), nach Augenmaß
-KINDER = (.22, .38, .54, .70)                                              # Grenzen zwischen den fünf Kindern
+KINDER = ((.2785, .816, -.43), (.4138, .816, -.15), (.5598, .816, .39), (.6923, .816, .95))     # Grenzen zwischen den fünf Kindern: x, Fußhöhe, Neigung zwischen den Schatten
 TAFEL = ((.10, .30), (.90, .30), (.90, .56), (.10, .56))                   # Ecken der leeren Reklametafel
 TAFEL_W = TAFEL
 DACHWEG = [(.52, .34), (.66, .52), (.80, .68)]                             # Aufschlag … Traufe
 LEITER = dict(fuss=(.50, .82), spitze=(.52, .30), halb=52)
-ABZUG = (.22, .20, .78, .74)                                               # Ausschnitt des Fotos im Bild „foto“
+ABZUG = (.195, .263, .805, .7596)                                             # nur das Bild ohne weißen Rand, aus „foto“
 
 
 # ---------------------------------------------------------------- Zeit
@@ -87,7 +87,7 @@ SCHNITTE = [
     S("l01.6", "alt", f((1.10, 1.26), .5, .5, px=(-30, 30)), fx=dict(staub=.4)),
     S("l01.11", "briefkasten", f((1.02, 1.22), .5, (.5, .46), px=(-30, 30)), fx=dict(schnee=.7)),
     S("l01.13", "foto", f((1.08, 1.30), .5, (.44, .42), px=(-26, 26)), fx=dict(staub=.6)),
-    S("l01.15", "briefkasten", f((1.70, 1.50), (.5, .5), (.42, .44), px=(26, -26)), fx=dict(schnee=.8)),
+    S("l01.16", "briefkasten", f((1.70, 1.50), (.5, .5), (.42, .44), px=(26, -26)), fx=dict(schnee=.8)),
     # Weihnachten 1945
     S("l02", "stadt", f((1.02, 1.14), .5, .5, px=(-34, 34), pz=(0, .14)), fx=dict(schnee=.8, dunst=.10)),
     S("l02.1+0.55", "stadt", f((1.62, 1.48), (.42, .54), (.52, .50), px=(26, -26)), fx=dict(schnee=.9)),
@@ -135,7 +135,7 @@ SCHNITTE = [
     # Sieben Stunden
     S("l09", "feuerwehr", f((1.03, 1.18), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(schnee=.5, staub=.4)),
     S("l09.3", "tal", f((1.0, 1.10), .5, .5), fx=dict(dunst=.06)),
-    S("l09.8", "uhr_", f((1.0, 1.12), .5, .48), uhr=dict(von="01:00", bis="08:00", ab="l09.8+0.05", dauer=1.05), fx=dict(staub=.4)),
+    S("l09.8", "uhr_", f((1.0, 1.12), .5, .48), uhr=dict(von="01:00", bis="08:00", ab="l09.8+0.02", dauer=.62), fx=dict(staub=.4)),
     S("l09.12", "anfahrt", f((1.03, 1.22), .5, .5, px=(-28, 28), pz=(0, .18)), fx=dict(schnee=.7, dunst=.14)),
     # Asche
     S("l10", "brand", f((1.03, 1.14), .5, .48, px=(-26, 26)), wechsel=dict(mit="ruine", ab="l10.2"), fx=dict(schnee=.4)),
@@ -174,13 +174,13 @@ SCHNITTE = [
     S("l14.19", "abzug", f((1.36, 1.48)), foto=dict(ausschnitt=ABZUG, schief=2, gross=1.0, seite="hinten", ort=(.50, .655), kreis="l14.20-0.05"), fx=dict(staub=.4)),
     # Der Detektiv
     S("l15", "detektiv", f((1.03, 1.16), .5, .5, px=(-26, 26)), fx=dict(nebel=(.05, .18))),
-    S("l15.5", "buero", f((1.03, 1.20), .5, .5, px=(-28, 28)), fx=dict(staub=.8, flackern=.4)),
+    S("l15.4", "buero", f((1.03, 1.20), .5, .5, px=(-28, 28)), fx=dict(staub=.8, flackern=.4)),
     S("l15.8", "detektiv", f((1.30, 1.12), .5, .5, px=(22, -22)), fx=dict(nebel=(.22, 1.0))),
     # Und du?
     S("l16", "weg", f((1.0, 1.08), .5, .54), weg=dict(grenzen=KINDER, folge=(), zeiten=[]), fx=dict(schnee=.8), dunkel=.66),
     S("l16.3", "brand", f((1.05, 1.20), .5, .46, px=(-24, 24)), fx=dict(brennt=1.0, glut=[(.5, .52, 330, 760, 60)], **FE), dunkel=.74),
     S("l16.8", "spuren", f((1.03, 1.18), .5, .5, px=(-26, 26), pz=(0, .16)), fx=dict(schnee=.6), dunkel=.72),
-    S("l16.11", "auto", f((1.05, 1.22), .5, .5, px=(-24, 24)), fx=dict(schnee=.7, dunst=.10), dunkel=.74),
+    S("l16.12", "auto", f((1.05, 1.22), .5, .5, px=(-24, 24)), fx=dict(schnee=.7, dunst=.10), dunkel=.74),
     S("l16.13", "weg", f((1.0, 1.10), .5, .54), weg=dict(grenzen=KINDER, folge=(0, 1, 2, 3, 4), zeiten=["l16.14", "l16.15", "l16.16", "l16.16+0.20", "l16.17"]), fx=dict(schnee=.8), dunkel=.70),
 ]
 
@@ -194,7 +194,7 @@ _AUS = ["flur", "tuer"]
 TEXTE = [
     E("countdown", "l01-1", "l01.6", von=5, label="KINDER", zeiten=["l01.1+0.10", "l01.2", "l01.2+0.30", "l01.3+0.10", "l01.5"], y=490, gr=330, lgr=92),
     E("zahl", "l01.7", "l01.11", ziel=20, von=0, dauer=.45, fmt="ÜBER {}", label="JAHRE SPÄTER", y=490, gr=300, lgr=92),
-    E("gross", "l01.13", "l01.15", text=["WER IST DAS?"], y=1010, gr=150, rand=5, breite=830, x=480),
+    E("gross", "l01.13", "l01.16", text=["WER IST DAS?"], y=1010, gr=150, rand=5, breite=830, x=480),
     E("tafel", "l02", "l02.2", text=["24.12.1945", "HEILIGABEND"], y=430),
     E("pin", "l02.5", "l02.7", ort="fayetteville", text="WEST VIRGINIA", klein="KLEINSTADT IN DEN USA", gr=104, dx=20, dy=-260),
     E("notiz", "l02.7+0.10", "l02.11", kopf="IM HAUS", text=["ELTERN + 9 KINDER"], gr=46),
@@ -203,28 +203,28 @@ TEXTE = [
     E("uhr", "l03.3+0.10", "l03.6", zeit="00:30", label="NACHTS", y=470, gr=150),
     E("balken", "l03.9", "l03.13", text=["EIN NAME, DEN", "KEINER KENNT"], zeiten=["l03.9", "l03.10+0.10"], y=420, gr=112, rot=1),
     E("gross", "l03.13", "l03.17", text=["?"], y=560, gr=420, farbe=(255, 74, 62), rand=7),
-    E("notiz", "l03.17+0.15", "l04", kopf="JAHRE SPÄTER GEKLÄRT", text=["SIE HATTE SICH NUR", "VERWÄHLT"], gr=42),
+    E("notiz", "l03.17+0.15", "l04", kopf="SPÄTER GEKLÄRT", text=["SIE HATTE SICH NUR", "VERWÄHLT"], gr=42),
     E("uhr", "l04.9", "l05", zeit="01:00", label="NACHTS", y=470, gr=150),
     E("stempel", "l05.8", "l06", text="IN FLAMMEN", y=520, gr=176, dreh=-6, x=540, wucht=30),
     E("modell", "l06.2", "l06.12", raus=[("vater", ["t_eltern"] + _AUS + ["a1"], "l06.2+0.02"), ("mutter", ["t_eltern"] + _AUS + ["a2"], "l06.2+0.12"), ("baby", ["t_eltern"] + _AUS + ["a3"], "l06.3"),
                                         ("marion", ["t_wohn"] + _AUS + ["a4"], "l06.3+0.10"), ("john", ["t_brueder", "flur_o", "treppe_o", "treppe_u", "tuer", "a5"], "l06.4"), ("george", ["t_brueder", "flur_o", "treppe_o", "treppe_u", "tuer", "a6"], "l06.4+0.12")],
       fehlen=["k1", "k2", "k3", "k4", "k5"], rot_ab="l06.8", dauer=.62),
-    E("stempel", "l06.11", "l07", text="5 FEHLEN", y=880, gr=190, dreh=-6, x=500, wucht=32),
+    E("stempel", "l06.11-0.03", "l07", text="5 FEHLEN", y=880, gr=190, dreh=-6, x=500, wucht=32),
     E("luecke", "l07.10+0.10", "l08", **LEITER),
-    E("stempel", "l07.11-0.04", "l07.12", text="WEG!", y=560, gr=230, dreh=-7, x=540, wucht=28),
+    E("stempel", "l07.11-0.04", "l07.14-0.03", text="WEG!", y=560, gr=230, dreh=-7, x=540, wucht=28),
     E("balken", "l07.14", "l08", text=["SONST IMMER HIER"], y=420, gr=116, rot=0),
     E("haken", "l08.11", "l08.13", text=["LASTER 1", "LASTER 2"], zeiten=["l08.11", "l08.12"], y=410, gr=128, ohne=True),
-    E("stempel", "l08.15+0.10", "l08.18", text="SPRINGT NICHT AN", y=560, gr=122, dreh=-6, x=540, wucht=30),
+    E("stempel", "l08.15", "l08.18", text="SPRINGT NICHT AN", y=560, gr=122, dreh=-6, x=540, wucht=30),
     E("haken", "l08.18", "l09", text=["LASTER 1", "LASTER 2"], zeiten=["l08.18", "l08.18+0.12"], y=410, gr=128),
     E("weg", "l09.3", "l09.8", km="4 KM", d1=(255, 4)),
-    E("zahl", "l09.12", "l10", ziel=7, von=1, dauer=.5, label="STUNDEN ZU SPÄT", y=500, gr=360, lgr=88),
+    E("zahl", "l09.12", "l10", ziel=7, von=1, dauer=.5, label="STUNDEN SPÄTER", y=500, gr=360, lgr=88),
     E("uhr", "l10", "l10.5", zeit="08:00", label="MORGENS", y=470, gr=150),
     E("gross", "l10.12", "l10.17", text=["DAS VERSTEHT", "BIS HEUTE KEINER"], y=450, gr=150, nach=.18, rand=4),
     E("kinder", "l10.17", "l10.21", zeiten=["l10.17", "l10.17+0.06", "l10.17+0.12", "l10.18", "l10.18+0.06"], weg=["l10.19", "l10.19+0.10", "l10.19+0.20", "l10.20", "l10.20+0.10"], y=520, b=184),
     E("stempel", "l10.24-0.04", "l11", text="KEINE KNOCHEN", y=540, gr=150, dreh=-6, x=540, wucht=32),
     E("haken", "l11.6", "l11.10", text=["VERBRANNT"], zeiten=["l11.8-0.05"], y=410, gr=140),
     E("stempel", "l11.13-0.02", "l12", text="DURCHGESCHNITTEN", y=520, gr=120, dreh=-6, x=540, wucht=34),
-    E("notiz", "l11.13+0.22", "l12", kopf="SPÄTER", text=["EIN DIEB GAB DEN SCHNITT ZU.", "DAS FEUER NICHT."], gr=40),
+    E("notiz", "l11.13+0.05", "l12", kopf="SPÄTER", text=["EIN DIEB GAB DAS ZU"], gr=46),
     E("tafel", "l12", "l12.5", text=["OKTOBER", "1945"], y=430, rechts=766),
     E("zitat", "l12.10", "l12.14", text=["DEIN HAUS GEHT", "IN RAUCH AUF"], wer="DROHUNG AN DEN VATER, 1945", y=440, gr=128),
     E("zitat", "l12.16", "l13", text=["DEINE KINDER", "WERDEN VERNICHTET"], wer="DROHUNG AN DEN VATER, 1945", y=440, gr=128),
@@ -234,7 +234,7 @@ TEXTE = [
     E("zahl", "l13.25", "l14", ziel=1989, von=1952, dauer=1.45, roh=True, label="FAST 40 JAHRE", y=430, gr=210, lgr=74),
     E("stempel", "l14.5-0.02", "l14.7", text="OHNE ABSENDER", y=520, gr=160, dreh=-6, x=540, wucht=26),
     E("balken", "l14.20-0.05", "l15", text=["NAME IHRES SOHNES"], y=400, gr=112, rot=0),
-    E("balken", "l15.5", "l15.8", text=["KEIN ANRUF.", "KEIN BRIEF."], zeiten=["l15.5", "l15.6+0.10"], y=420, gr=128, rot=1),
+    E("balken", "l15.4", "l15.8", text=["KEIN ANRUF."], zeiten=["l15.4+0.06"], y=420, gr=128, rot=1),
     E("stempel", "l15.10-0.02", "l16", text="NIE WIEDER GEHÖRT", y=540, gr=116, dreh=-6, x=540, wucht=28),
     E("gross", "l16", "l16.3", text=["WAS GLAUBST DU?"], y=440, gr=170, rand=4),
     E("antwort", "l16.3", "l16.13", text=["FEUER", "ENTFÜHRT"], zeiten=["l16.6-0.05", "l16.12-0.05"], y=560),

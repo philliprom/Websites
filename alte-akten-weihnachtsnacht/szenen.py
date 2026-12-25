@@ -31,32 +31,38 @@ def _weich(x, a, b):
 
 
 # ---------------------------------------------------------------- fünf Kinder verschwinden
-KINDER = []                                    # je Kind: x-Mitte, halbe Breite, Kopf, Fuß (0…1 im Bild „kinder“); steht in plan.py (KINDER)
-
-
-@functools.lru_cache(8)
-def _kindmasken(bw, bh, grenzen):
-    """Senkrechte Streifen je Kind mit weichen Rändern; zusammen decken sie die ganze Breite ab."""
-    x = (np.arange(bw, dtype=np.float32) + .5) / bw
-    g = (-1.0,) + tuple(grenzen) + (2.0,)
-    return [(_weich(x, a - .008, a + .008) * (1 - _weich(x, b - .008, b + .008)))[None].astype(np.float32) for a, b in zip(g, g[1:])]
+P_FUSS = .820                                  # hier stehen die Schuhe im Bild „kinder“ (0…1)
 
 
 @functools.lru_cache(4)
-def _unterschied(a, b, V):
-    """Wo sich zwei deckungsgleiche Bilder unterscheiden (0…1), weich."""
+def _kindmasken(bw, bh, grenzen):
+    """Streifen je Kind mit weichen Rändern; zusammen decken sie das ganze Bild ab. grenzen: (x, Fußhöhe, Neigung) in 0…1 des Bildes
+    „kinder“, unterhalb der Füße laufen die Grenzen schräg zwischen den Schatten hindurch."""
+    x, y = np.arange(bw, dtype=np.float32)[None] + .5, np.arange(bh, dtype=np.float32)[:, None] + .5
+    k = [_weich(x - (gx * bw + neigung * np.maximum(0, y - gy * bh)), -8.0, 8.0) for gx, gy, neigung in grenzen]
+    k = [np.ones((bh, bw), np.float32)] + k + [np.zeros((bh, bw), np.float32)]
+    return [np.clip(a - b, 0, 1).astype(np.float32) for a, b in zip(k, k[1:])]
+
+
+@functools.lru_cache(2)
+def _gestalt(a, b, V):
+    """Umrisse der Kinder (0…1): sie stehen näher als alles hinter ihnen (Tiefenkarten); die Beine heben sich dunkel vom hellen Schnee ab."""
+    D = [cv2.imread(os.path.join(V.HERE, V.P.BILDER[n]["tiefe"]), cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255 for n in (a, b)]
+    d = cv2.resize(_weich(D[0] - D[1], .045, .085).astype(np.float32), (BW, BH), interpolation=cv2.INTER_CUBIC)
     A, B = V.quelle(a)[0], V.quelle(b)[0]
-    d = cv2.GaussianBlur(np.abs(A - B), (0, 0), 5)
-    return _weich(d, .03, .12).astype(np.float32)
+    fuss = P_FUSS * BH
+    y = np.arange(BH, dtype=np.float32)[:, None]
+    beine = _weich(cv2.GaussianBlur(B - A, (0, 0), 1.5), .05, .11) * _weich(y, .685 * BH, .70 * BH) * (1 - _weich(y, fuss - 14, fuss + 6))
+    return np.clip(cv2.GaussianBlur(np.maximum(d, beine), (0, 0), 2.2), 0, 1).astype(np.float32)
 
 
 def verschwinden(s, t, u, f, V):
     e = s["weg"]
     A, B = V.quelle(e.get("bild", "kinder"))[0], V.quelle(e.get("leer", "haus"))[0]
-    U = _unterschied(e.get("bild", "kinder"), e.get("leer", "haus"), V)
-    m = np.zeros((1, BW), np.float32)
-    leucht = np.zeros((1, BW), np.float32)
-    geist = np.zeros((1, BW), np.float32)
+    U = _gestalt(e.get("bild", "kinder"), e.get("leer", "haus"), V)
+    m = np.zeros((BH, BW), np.float32)
+    leucht = np.zeros((BH, BW), np.float32)
+    geist = np.zeros((BH, BW), np.float32)
     M = _kindmasken(BW, BH, tuple(e["grenzen"]))
     for k, ti in zip(e["folge"], e["zeiten"]):
         d = t - ti
@@ -67,7 +73,9 @@ def verschwinden(s, t, u, f, V):
             leucht = leucht + M[k] * math.exp(-d / .045)
             geist = geist + M[k] * math.exp(-d / .22)
     L = B + (A - B) * m
-    L = L + U * (1.25 * leucht + .30 * geist)
+    if leucht.any() or geist.any():                                   # das Kind glüht als heller Umriss nach, der Schein liegt kurz auf dem Schnee
+        hof = cv2.resize(cv2.GaussianBlur(cv2.resize(U * leucht, (BW // 4, BH // 4), interpolation=cv2.INTER_AREA), (0, 0), 16), (BW, BH))
+        L = L + U * (1.15 * leucht + .34 * geist) + .55 * hof * (.25 + L)
     return V.aufnahme(e.get("bild", "kinder"), f, statt=L.astype(np.float32))
 
 
