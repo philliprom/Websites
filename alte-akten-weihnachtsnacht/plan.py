@@ -246,7 +246,7 @@ TEXTE = [
     E("folgen", "l16.13", 1e9, y=720),
 ]
 OHNE_UT = ({("l01", 0), ("l01", 1), ("l02", 1), ("l06", 11), ("l06", 12), ("l07", 11), ("l11", 13), ("l14", 5), ("l14", 6)} | {("l01", k) for k in range(7, 11)}
-           | {("l12", k) for k in range(10, 21)} | {("l16", k) for k in (0, 1, 2, 6, 12, 13, 14, 15, 16, 17)})     # steht schon groß im Bild
+           | {("l12", k) for k in range(10, 21)} | {("l13", k) for k in (21, 22, 23, 28, 29, 30)} | {("l16", k) for k in (0, 1, 2, 6, 12, 13, 14, 15, 16, 17)})     # steht schon groß im Bild
 
 
 _ANKER = re.compile(r"l\d+(?:\.\d+e?)?(?:[+-][\d.]+)?")
