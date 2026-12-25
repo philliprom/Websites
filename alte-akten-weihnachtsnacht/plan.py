@@ -88,7 +88,7 @@ FE = dict(feuerlicht=.30)                                                  # Feu
 SCHNITTE = [
     # Fünf Kinder verschwinden
     S("l01", "weg", f((1.0, 1.10), .5, (.52, .56)), weg=dict(grenzen=KINDER, folge=(4, 0, 3, 1, 2), zeiten=["l01.1+0.10", "l01.2", "l01.2+0.30", "l01.3+0.10", "l01.5"]), fx=dict(schnee=.8)),
-    S("l01.6", "alt", f((1.10, 1.26), .5, .5, px=(-30, 30)), fx=dict(staub=.4)),
+    S("l01.6", "alt", f((1.50, 1.62), (.55, .56), (.336, .324), px=(-24, 24)), fx=dict(staub=.4)),
     S("l01.11", "briefkasten", f((1.02, 1.22), .5, (.5, .46), px=(-30, 30)), fx=dict(schnee=.7)),
     S("l01.13", "foto", f((1.08, 1.30), .5, (.44, .42), px=(-26, 26)), fx=dict(staub=.6)),
     S("l01.16", "briefkasten", f((1.70, 1.50), (.5, .5), (.42, .44), px=(26, -26)), fx=dict(schnee=.8)),
@@ -162,7 +162,7 @@ SCHNITTE = [
     S("l12.16", "schatten", f((1.45, 1.62), .5, (.42, .40), px=(-20, 20)), fx=dict(blaetter=1.0, flackern=.4)),
     # Das Schild
     S("l13", "alt", f((1.03, 1.17), .5, .5, px=(-30, 30), pz=(0, .12)), fx=dict(staub=.4)),
-    S("l13.6", "alt", f((1.60, 1.46), (.5, .5), (.42, .44), px=(24, -24)), fx=dict(staub=.4)),
+    S("l13.6", "alt", f((1.62, 1.52), (.55, .54), (.330, .338), px=(24, -24)), fx=dict(staub=.4)),
     S("l13.11", "tafel", f((1.0, 1.10), .5, .48), schild=dict(ecken=TAFEL), fx=dict(dunst=.10)),
     S("l13.14", "tafel", f((1.40, 1.28), .5, (.475, .48)), schild=dict(ecken=TAFEL), fx=dict(dunst=.08)),
     S("l13.19", "tafel", f((1.75, 1.62), (.42, .58), (.42, .42)), schild=dict(ecken=TAFEL)),
@@ -197,7 +197,7 @@ def E(art, a0, a1, **k):
 _AUS = ["flur", "tuer"]
 TEXTE = [
     E("countdown", "l01-1", "l01.6", von=5, label="KINDER", zeiten=["l01.1+0.10", "l01.2", "l01.2+0.30", "l01.3+0.10", "l01.5"], y=490, gr=330, lgr=92),
-    E("zahl", "l01.7", "l01.11", ziel=20, von=0, dauer=.45, fmt="ÜBER {}", label="JAHRE SPÄTER", y=490, gr=300, lgr=92),
+    E("zahl", "l01.7", "l01.11", ziel=20, von=0, dauer=.45, fmt="ÜBER {}", label="JAHRE SPÄTER", y=508, gr=284, lgr=90),
     E("gross", "l01.13", "l01.16", text=["WER IST DAS?"], y=1010, gr=150, rand=5, breite=830, x=480),
     E("tafel", "l02", "l02.2", text=["24.12.1945", "HEILIGABEND"], y=430),
     E("pin", "l02.5", "l02.7", ort="fayetteville", text="WEST VIRGINIA", klein="KLEINSTADT IN DEN USA", gr=104, dx=20, dy=-260),
