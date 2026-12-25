@@ -77,7 +77,7 @@ def weihnachtsbaum(x, y, z, h, m):
 
 def hausmodell():
     B.leer([(0, .012), (.5, .02), (1, .03)], 1.0)
-    W, D, H, DY, OB = 10.0, 6.4, 1.30, 5.9, 5.5                    # Breite, Tiefe, Wandhöhe, Versatz des oberen Stockwerks
+    W, D, H, DY, OB = 10.0, 6.4, 1.30, 4.6, 4.2                    # Breite, Tiefe, Wandhöhe, Versatz des oberen Stockwerks
     m = dict(holz=T.holz("moebel", .16), weiss=B.mat("laken", .80, .85), wand=T.putz("wand", .60, 1.4, .18), aussen=T.holz("schalung", .30, (1, 1, 12)), tanne=T.putz("tanne", .055, 4, .6),
              licht=B.mat("licht", .9, .3, leuchten=26), dunkel=B.mat("dunkel", .02, .5), metall=B.mat("metall", .35, .35, .8), stoff=[T.stoff(f"stoff{k}", h) for k, h in enumerate((.42, .22, .55, .30))])
     bo = [T.dielen("dielen_u", .20, .17, "x"), T.dielen("dielen_o", .17, .17, "x")]
@@ -154,7 +154,7 @@ def hausmodell():
                   k1=(*maedchen[0], z + zb), k2=(*maedchen[1], z + zb), k3=(*maedchen[2], z + zb), k4=(*jungen[0], z + zb), k5=(*jungen[1], z + zb), treppe_o=(0, t0 + .3, z + .1), treppe_u=(0, 2.6, .5), flur_o=(0, y0 + 1.2, z + .4),
                   tuer=(0, 0, .5), t_eltern=(1.35, 3.45, .5), t_wohn=(-1.35, 1.85, .5), t_brueder=(1.35, y0 + 1.15, z + .5), flur=(0, 1.4, .5), telefon=(3.35, .55, 1.0), baum=(-4.1, 2.75, 1.2),
                   a1=(-1.9, -1.3, 0), a2=(-1.15, -1.55, 0), a3=(-.4, -1.35, 0), a4=(.4, -1.6, 0), a5=(1.15, -1.35, 0), a6=(1.9, -1.55, 0), feuer=(0, 4.4, 1.6), feuer_o=(0, y0 + 4.0, z + .1), feuer_b=(3.3, .6, 1.0))
-    B.kamera((0, -24.0, 24.0), (0, 5.55, 2.05), 58)
+    B.kamera((0, -24.0, 22.8), (0, 5.55, -1.35), 51)
 
 
 # ================================================================== das Tal
@@ -165,12 +165,13 @@ def _mitte(y):
 def tal():
     B.leer([(0, .05), (.35, .025), (1, .012)], 1.0)
     n = 330
-    X, Y = np.meshgrid(np.linspace(-21, 21, n), np.linspace(-9, 62, int(n * 1.65)))
+    X, Y = np.meshgrid(np.linspace(-21, 21, n), np.linspace(-16, 62, int(n * 1.65)))
     q = np.abs(X - _mitte(Y))
     u = np.clip((q - 2.6) / 9.5, 0, 1)
     hang = u * u * (3 - 2 * u)
     ra = T.rausch2(*X.shape, 60, 3, 6)
-    ort = np.exp(-(((X - _mitte(1.0)) / 5.5) ** 2 + ((Y - 1.0) / 5.0) ** 2))
+    O_ = 12.0                                                      # Mitte des Ortes im Tal
+    ort = np.exp(-(((X - _mitte(O_)) / 5.5) ** 2 + ((Y - O_) / 5.0) ** 2))
     Z = hang * (3.0 + 6.2 * ra) * (1 - .85 * ort) + .10 * ra * np.clip((q - .5) / 1.2, 0, 1)
     k = B.Knoten("schneeland", .25)
     n1, n2 = k.rauschen(.55, 9, lokal=False), k.rauschen(7.0, 7, lokal=False)
@@ -178,14 +179,18 @@ def tal():
     k.setze("Roughness", .75); k.beule(k.re("ADD", n2, k.re("MULTIPLY", n1, .5)), .8, .12)
     T.tuch("land", X, Y, Z, k.m)
     from scipy.ndimage import map_coordinates
-    hoehe = lambda x, y: map_coordinates(Z, [(np.asarray(y, float) + 9) / 71 * (Z.shape[0] - 1), (np.asarray(x, float) + 21) / 42 * (Z.shape[1] - 1)], order=1, mode="nearest")
+
+    def hoehe(x, y):
+        """Höhe des Geländes an einem Punkt (Zahl) oder an vielen (Feld)."""
+        q = map_coordinates(Z, [(np.atleast_1d(np.asarray(y, float)) + 16) / 78 * (Z.shape[0] - 1), (np.atleast_1d(np.asarray(x, float)) + 21) / 42 * (Z.shape[1] - 1)], order=1, mode="nearest")
+        return q if np.ndim(x) else float(q[0])
     # Wald: Kegel auf den Hängen
     r = np.random.default_rng(6)
-    P = np.c_[r.uniform(-20.5, 20.5, 26000), r.uniform(-8.5, 61, 26000)]
+    P = np.c_[r.uniform(-20.5, 20.5, 28500), r.uniform(-15.5, 61, 28500)]
     qq = np.abs(P[:, 0] - _mitte(P[:, 1]))
-    dichte = np.clip((qq - 2.9) / 3.0, 0, 1) * (.35 + .75 * map_coordinates(ra, [(P[:, 1] + 9) / 71 * (Z.shape[0] - 1), (P[:, 0] + 21) / 42 * (Z.shape[1] - 1)], order=1))
+    dichte = np.clip((qq - 2.9) / 3.0, 0, 1) * (.35 + .75 * map_coordinates(ra, [(P[:, 1] + 16) / 78 * (Z.shape[0] - 1), (P[:, 0] + 21) / 42 * (Z.shape[1] - 1)], order=1))
     haus = np.array([_mitte(37.5) + 1.25, 37.5])
-    P = P[(r.random(len(P)) < dichte) & (np.hypot(P[:, 0] - _mitte(1.0), (P[:, 1] - 1.0)) > 5.2) & (np.hypot(*(P - haus).T) > 1.9)]
+    P = P[(r.random(len(P)) < dichte) & (np.hypot(P[:, 0] - _mitte(O_), (P[:, 1] - O_)) > 5.2) & (np.hypot(*(P - haus).T) > 1.9)]
     h = r.uniform(.45, .95, len(P))
     z0 = hoehe(P[:, 0], P[:, 1])
     fuss = np.c_[P, z0 - .05]
@@ -193,7 +198,7 @@ def tal():
     s_ = r.random(len(P)) < .7
     staebe("tannenschnee", fuss[s_] + np.c_[np.zeros((s_.sum(), 2)), h[s_] * .55], fuss[s_] + np.c_[np.zeros((s_.sum(), 2)), h[s_] * 1.03], .085 * h[s_] / .7 + .01, B.mat("tannenschnee", .62, .8), 7, .003, glatt=False)
     # Straße
-    y = np.linspace(-9, 60, 420)
+    y = np.linspace(-16, 60, 460)
     x = _mitte(y)
     w = .23
     t = np.c_[np.gradient(x), np.gradient(y)]; t /= np.hypot(*t.T)[:, None]
@@ -221,12 +226,12 @@ def tal():
             kisten("fenster", K_(f_[:, 0], f_[:, 1], f_[:, 2], .10, .02, .14, w_), fen)
         return z
     r = np.random.default_rng(11)
-    gesetzt = [np.array([_mitte(3.4) - 1.15, 3.4])]
+    gesetzt = [np.array([_mitte(O_ + 2.4) - 1.15, O_ + 2.4])]
     for _ in range(900):
         if len(gesetzt) > 46:
             break
-        p = np.array([_mitte(1.0) + r.normal(0, 2.9), 1.2 + r.normal(0, 2.9)])
-        if abs(p[0] - _mitte(p[1])) < .62 or min(np.hypot(*(p - g)) for g in gesetzt) < .92 or p[1] < -4.5:
+        p = np.array([_mitte(O_) + r.normal(0, 2.9), O_ + .2 + r.normal(0, 2.9)])
+        if abs(p[0] - _mitte(p[1])) < .62 or min(np.hypot(*(p - g)) for g in gesetzt) < .92 or p[1] < O_ - 5.5:
             continue
         gesetzt.append(p)
         haus_(*p, r.uniform(.46, .62), r.uniform(.5, .75), r.uniform(.32, .46), r.choice([0, math.pi / 2]) + r.normal(0, .12) + .1)
@@ -245,7 +250,7 @@ def tal():
     for i, a in enumerate(yw):
         PUNKTE[f"w{i:02d}"] = (float(_mitte(a)), float(a), float(hoehe(_mitte(a), a)) + .10)
     PUNKTE.update(feuerwehr=(fx, fy, float(hoehe(fx, fy)) + .6), haus=(*haus, hz + .7), haus_fuss=(*haus, hz + .5))
-    B.kamera((1.2, -23.5, 33.5), (.2, 18.6, 0), 36)
+    B.kamera((1.2, -23.5, 33.5), (.2, 17.4, 0), 36)
 
 
 # ================================================================== die Wanduhr
@@ -254,7 +259,7 @@ UM = (0.0, 0.0)
 
 def _uhr_grund():
     B.leer([(0, .02), (1, .03)], 1.0)
-    B.kamera((0, -7.2, .42), (0, 0, .42), 50)                      # Blick gerade auf die Wand (Wand liegt in x/z, y = 0); Uhr sitzt .42 unter der Bildmitte
+    B.kamera((0, -7.2, -.62), (0, 0, -.62), 50)                    # Blick gerade auf die Wand (Wand liegt in x/z, y = 0); die Uhr sitzt über der Bildmitte, darunter ist Platz für den Untertitel
     B.lampe((-3.4, -3.6, 3.2), (0, 0, 0), 330, .9)
     B.lampe((3.6, -4.6, -1.8), (0, 0, 0), 55, 2.4)
     PUNKTE.update(mitte=(0, 0, 0), rand=(1.0, 0, 0))

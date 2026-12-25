@@ -99,7 +99,7 @@ SCHNITTE = [
     S("l02.18", "spielzeug", f((1.03, 1.20), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(staub=.6)),
     S("l02.21", "spielzeug", f((1.55, 1.70), (.52, .50), (.58, .56), px=(-24, 24)), fx=dict(staub=.6)),
     # Der Anruf
-    S("l03", "uhr_", f((1.12, 1.24), .5, .42), uhr=dict(von="22:10", bis="00:30", ab="l03+0.03", dauer=.50), fx=dict(staub=.4)),
+    S("l03", "uhr_", f((1.0, 1.09), .5, .49), uhr=dict(von="22:10", bis="00:30", ab="l03+0.03", dauer=.50), fx=dict(staub=.4)),
     S("l03.3", "telefon", f((1.06, 1.22), .5, (.52, .54), px=(-28, 28)), beben=.55, fx=dict(staub=.5)),
     S("l03.6", "fremde", f((1.03, 1.18), .5, .5, px=(-30, 30)), fx=dict(dunst=.14, staub=.4)),
     S("l03.9", "mutter", f((1.42, 1.28), .5, (.42, .44), px=(26, -26)), fx=dict(staub=.5)),
@@ -112,7 +112,7 @@ SCHNITTE = [
     S("l04.9", "ball", f((1.06, 1.12), .5, .48), ball=dict(knall="l04.10+0.04", rollt="l04.15-0.10", weg=DACHWEG, r=36, dauer=.62), fx=dict(schnee=.7)),
     S("l04.14", "ball", f((1.42, 1.55), (.60, .68), (.50, .58)), ball=dict(knall="l04.10+0.04", rollt="l04.15-0.10", weg=DACHWEG, r=36, dauer=.62), fx=dict(schnee=.8)),
     # Feuer
-    S("l05", "uhr_", f((1.30, 1.18), .5, .42), uhr=dict(von="01:00", bis="01:30", ab="l05+0.05", dauer=.55), fx=dict(staub=.4)),
+    S("l05", "uhr_", f((1.14, 1.05), (.47, .52), .46), uhr=dict(von="01:00", bis="01:30", ab="l05+0.05", dauer=.55), fx=dict(staub=.4)),
     S("l05.4", "haus", f((1.02, 1.14), .5, .48, px=(-26, 26)), wechsel=dict(mit="brand", ab="l05.5", dauer=.75, art="brand", brennt=1.0), fx=dict(schnee=.5), beben=.4),
     S("l05.8", "brand", f((1.55, 1.36), (.52, .48), (.40, .42), px=(24, -24)), fx=dict(brennt=1.1, glut=[(.5, .52, 330, 760, 70)], **FE), beben=.6),
     # Fünf fehlen
@@ -135,7 +135,7 @@ SCHNITTE = [
     # Sieben Stunden
     S("l09", "feuerwehr", f((1.03, 1.18), .5, .5, px=(-32, 32), pz=(0, .16)), fx=dict(schnee=.5, staub=.4)),
     S("l09.3", "tal", f((1.0, 1.10), .5, .5), fx=dict(dunst=.06)),
-    S("l09.8", "uhr_", f((1.14, 1.28), .5, .42), uhr=dict(von="01:00", bis="08:00", ab="l09.8+0.05", dauer=1.05), fx=dict(staub=.4)),
+    S("l09.8", "uhr_", f((1.0, 1.12), .5, .48), uhr=dict(von="01:00", bis="08:00", ab="l09.8+0.05", dauer=1.05), fx=dict(staub=.4)),
     S("l09.12", "anfahrt", f((1.03, 1.22), .5, .5, px=(-28, 28), pz=(0, .18)), fx=dict(schnee=.7, dunst=.14)),
     # Asche
     S("l10", "brand", f((1.03, 1.14), .5, .48, px=(-26, 26)), wechsel=dict(mit="ruine", ab="l10.2"), fx=dict(schnee=.4)),
@@ -216,7 +216,7 @@ TEXTE = [
     E("haken", "l08.11", "l08.13", text=["LASTER 1", "LASTER 2"], zeiten=["l08.11", "l08.12"], y=410, gr=128, ohne=True),
     E("stempel", "l08.15+0.10", "l08.18", text="SPRINGT NICHT AN", y=560, gr=122, dreh=-6, x=540, wucht=30),
     E("haken", "l08.18", "l09", text=["LASTER 1", "LASTER 2"], zeiten=["l08.18", "l08.18+0.12"], y=410, gr=128),
-    E("weg", "l09.3", "l09.8", km="4 KM"),
+    E("weg", "l09.3", "l09.8", km="4 KM", d1=(255, 4)),
     E("zahl", "l09.12", "l10", ziel=7, von=1, dauer=.5, label="STUNDEN ZU SPÄT", y=500, gr=360, lgr=88),
     E("uhr", "l10", "l10.5", zeit="08:00", label="MORGENS", y=470, gr=150),
     E("gross", "l10.12", "l10.17", text=["DAS VERSTEHT", "BIS HEUTE KEINER"], y=450, gr=150, nach=.18, rand=4),
