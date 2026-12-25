@@ -93,7 +93,18 @@ def _kasten(im):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = {"foto": _foto, "zug": _zug, "briefkasten": _kasten}
+def _ohne_rohr(im):
+    """Das Auspuffrohr neben dem Führerhaus sah unter der großen 7 wie eine kleine 1 aus: Himmel darüber."""
+    a = np.asarray(im, np.float32).copy(); F = a.copy(); x0, x1 = 249, 281
+    q = np.linspace(0, 1, x1 - x0)[:, None]
+    for y in range(374, 466):
+        z = slice(max(0, y - 2), y + 3)
+        F[y, x0:x1] = a[z, x0 - 5:x0].mean((0, 1)) * (1 - q) + a[min(y, 450), x1:x1 + 5].mean(0) * q + np.random.default_rng(y).normal(0, 1.5, (x1 - x0, 1))
+    m = _maske(a.shape, [(250, 379), (280, 379), (280, 453), (270, 455), (257, 458), (250, 461)], 1.0)
+    return Image.fromarray((a * (1 - m) + F * m).clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = {"foto": _foto, "zug": _zug, "briefkasten": _kasten, "anfahrt": _ohne_rohr}
 
 
 def tiefe_von(im, P, M):

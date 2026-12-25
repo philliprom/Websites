@@ -99,9 +99,16 @@ def _reihenfolge(art, seed=5):
     """Wann ist welcher Bildpunkt dran (0…1)? brand: vom Erdgeschoss nach oben, ausgefranst."""
     n = .60 * cv2.resize(W._kachel(seed), (BW, BW), interpolation=cv2.INTER_CUBIC)
     n = np.vstack([n, n[::-1]])[:BH] + .40 * np.tile(cv2.resize(W._kachel(seed + 1), (360, 360), interpolation=cv2.INTER_CUBIC), (6, 3))[:BH]
-    o = .62 * np.clip((.60 - _yy) / .42, 0, 1) + .38 * np.clip(np.abs(_xx - .5) * 1.5, 0, 1)
+    o = .62 * np.clip((.70 - _yy) / .44, 0, 1) + .38 * np.clip(np.abs(_xx - .5) * 1.5, 0, 1)
     o = .60 * o + .40 * n
     return ((o - o.min()) / (o.max() - o.min())).astype(np.float32)
+
+
+@functools.lru_cache(1)
+def _hauswand():
+    m = np.zeros((BH, BW), np.float32)                              # Umriss des Hauses im Bild „haus“
+    cv2.fillPoly(m, [np.int32(np.float32([(.10, .70), (.10, .56), (.15, .43), (.22, .36), (.40, .36), (.50, .31), (.60, .36), (.85, .36), (.92, .44), (.92, .56), (.95, .70)]) * (BW, BH))], 1.0)
+    return cv2.GaussianBlur(m, (0, 0), 14)
 
 
 def mischen(name, e, t, V):
@@ -118,7 +125,7 @@ def mischen(name, e, t, V):
         q = clip01(d / e.get("dauer", .8)) * 1.25 - .12
         o = _reihenfolge("brand")
         w = _weich(q - o, -.02, .10)
-        saum = np.exp(-((q - o) / .035) ** 2) * (1 - clip01(d / e.get("dauer", .8)))
+        saum = np.exp(-((q - o) / .035) ** 2) * (1 - clip01(d / e.get("dauer", .8))) * _hauswand()          # Glut nur am Haus, nicht im Schnee
         return (A * (1 - w) + B * w + .75 * saum).astype(np.float32)
     w = 1.0 if d > .17 else (.85, .15, .95, .35, 1.0, 1.0)[int(d * 30)]
     L = A + (B - A) * w
