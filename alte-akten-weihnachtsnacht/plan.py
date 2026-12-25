@@ -151,7 +151,7 @@ SCHNITTE = [
     S("l10.24", "zug", f((1.70, 1.55), (.50, .52), (.56, .55), px=(22, -22)), fx=dict(staub=.5), dunkel=.80),
     # Die Leitung
     S("l11", "mast", f((1.06, 1.24), .5, (.475, .445), px=(-28, 28), pz=(0, .14)), fx=dict(schnee=.7)),
-    S("l11.4", "mast", f((1.72, 1.58), (.48, .54), (.33, .35), px=(24, -24)), fx=dict(schnee=.8)),
+    S("l11.4", "mast", f((1.90, 1.74), (.48, .53), (.290, .300), px=(24, -24)), fx=dict(schnee=.8)),
     S("l11.10", "kabel_ganz", f((1.20, 1.34), .5, (.575, .59), px=(-26, 26)), fx=dict(schnee=.7)),
     S("l11.13", "kabel", f((1.66, 1.90), .52, (.60, .605), px=(-20, 20)), fx=dict(schnee=.8, funken=(.515, .560)), beben=.7),
     # Die Drohung
@@ -166,8 +166,8 @@ SCHNITTE = [
     S("l13.11", "tafel", f((1.0, 1.10), .5, .48), schild=dict(ecken=TAFEL), fx=dict(dunst=.10)),
     S("l13.14", "tafel", f((1.40, 1.28), .5, (.475, .48)), schild=dict(ecken=TAFEL), fx=dict(dunst=.08)),
     S("l13.19", "tafel", f((1.75, 1.62), (.42, .58), (.42, .42)), schild=dict(ecken=TAFEL)),
-    S("l13.21", "tafel", f((1.13, 1.22), .5, (.457, .462)), schild=dict(ecken=TAFEL), dunkel=.80),
-    S("l13.24", "tafel", f((1.02, 1.16), .5, .46), schild=dict(ecken=TAFEL, ecken_w=TAFEL_W, zeitraffer=("l13.25", "l13.30e"), jahre=6), fx=dict(schnee=.5)),
+    S("l13.21", "tafel", f((1.0, 1.05), .5, .5), schild=dict(ecken=TAFEL), dunkel=.80),
+    S("l13.24", "tafel", f((1.05, 1.0), .5, .5), schild=dict(ecken=TAFEL, ecken_w=TAFEL_W, zeitraffer=("l13.25", "l13.30e"), jahre=6), fx=dict(schnee=.5)),
     # Der Brief
     S("l14", "brief", f((1.22, 1.38), .5, (.585, .625), px=(-26, 26)), fx=dict(staub=.5)),
     S("l14.3", "brief", f((1.66, 1.82), (.50, .52), (.665, .675), px=(-22, 22)), fx=dict(staub=.5)),
@@ -234,8 +234,8 @@ TEXTE = [
     E("zitat", "l12.16", "l13", text=["DEINE KINDER", "WERDEN VERNICHTET"], wer="DROHUNG AN DEN VATER, 1945", y=440, gr=102),
     E("notiz", "l13+0.10", "l13.6", kopf="OFFIZIELL", text=["UNFALL,", "DEFEKTE LEITUNG"], gr=46),
     E("gross", "l13.9-0.05", "l13.11", text=["TOT?"], y=540, gr=300, farbe=(255, 74, 62), rand=6),
-    E("zahl", "l13.21", "l13.24", ziel=10000, von=0, dauer=.5, label="DOLLAR BELOHNUNG", y=452, gr=206, lgr=66),
-    E("zahl", "l13.25", "l14", ziel=1989, von=1952, dauer=1.45, roh=True, label="FAST 40 JAHRE", y=430, gr=210, lgr=74),
+    E("zahl", "l13.21", "l13.24", ziel=10000, von=0, dauer=.5, label="DOLLAR BELOHNUNG", y=424, gr=184, lgr=60),
+    E("zahl", "l13.25", "l14", ziel=1989, von=1952, dauer=1.45, roh=True, label="FAST 40 JAHRE", y=424, gr=184, lgr=60),
     E("stempel", "l14.5-0.02", "l14.7", text="OHNE ABSENDER", y=520, gr=142, dreh=-6, x=540, wucht=26),
     E("balken", "l14.20-0.05", "l15", text=["NAME IHRES SOHNES"], y=400, gr=112, rot=0),
     E("balken", "l15.4", "l15.8", text=["KEIN ANRUF."], zeiten=["l15.4+0.06"], y=420, gr=128, rot=1),
