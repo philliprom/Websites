@@ -75,8 +75,9 @@ Kartendaten: [Natural Earth](https://www.naturalearthdata.com/), gemeinfrei. Han
 | `zeit.py`, `ton.py` | Vor- und Nachsatz abschneiden, `timeline.json` schreiben; sanfte Bearbeitung der Stimme |
 | `plan.py` | Schnittliste, Einblendungen, Untertitel; Anker sind Wörter |
 | `video.py`, `wirkung.py` | Bilder 1080×1920 mit 30 fps: Tiefenfahrt, rote Farbkurve, Schnee, Flammen, Glut, Nebel, Aufflackern, Korn |
-| `szenen.py` | verschwindende Kinder, Ball auf dem Dach, Wanduhr, Schild im Zeitraffer, Foto, das sich umdreht |
+| `szenen.py` | verschwindende Kinder, Leiter und Wohnzimmer (Blitz, dann leer), Ball auf dem Dach, Wanduhr, Schild im Zeitraffer, Foto, das sich umdreht |
 | `grafik.py` | Schrift und Grafik: Countdown, Umrisse, Notizzettel, Stempel, Balken, Weg der Feuerwehr, Personen im Haus |
+| `bilder/kabel_ganz.py`, `bilder/haende_foto.py` | zwei Bildmontagen: das Telefonkabel vor dem Schnitt, das nachgestellte Foto in den Händen der Mutter |
 | `raum/` (`raum.sh` rechnet alles) | aufgeschnittenes Haus, Tal, Wanduhr und Karte der USA in Blender |
 | `bilder/prompts.py`, `ki_text.py`, `ki_bild.py`, `fertig.py` | Bildbeschreibungen, Erzeugung (FLUX.2-klein-4B, Apache-2.0), Zuschnitt und Tiefenkarten (Depth-Anything-V2-Small, Apache-2.0) |
 | `pruefen.py`, `technik.py`, `lautheit.py` | jede Zeile per Whisper, Format, Lautheit, Standbilder, Aufflackern an jedem Schnitt |
