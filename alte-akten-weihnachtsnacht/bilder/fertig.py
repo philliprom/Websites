@@ -69,7 +69,20 @@ def _foto(im):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
-RETUSCHE = {"foto": _foto}
+def _zug(im):
+    """Nach dem Brand leuchtet keine Lichterkette mehr, und der Teddy dahinter ist nur noch ein Schatten; die Lok bleibt im Licht."""
+    a = np.asarray(im, np.float32).copy()
+    oben = _maske(a.shape, [(0, 0), (704, 0), (704, 610), (0, 610)], 14)
+    glatt = cv2.medianBlur(cv2.medianBlur(a.clip(0, 255).astype(np.uint8), 31), 31).astype(np.float32)
+    licht = cv2.GaussianBlur((a.max(2) - glatt.max(2) > 34).astype(np.float32), (0, 0), 5)[..., None].clip(0, .25) * 4      # nur die Lämpchen, der Balken bleibt scharf
+    a = a * (1 - oben * licht) + glatt * oben * licht
+    lok = _maske(a.shape, [(246, 1000), (246, 836), (258, 812), (276, 792), (298, 796), (308, 756), (362, 756), (354, 800), (372, 806), (428, 782), (436, 768), (520, 760), (534, 784), (540, 1000)], 3.5)
+    y = np.arange(a.shape[0], dtype=np.float32)[:, None, None]
+    fern = .17 + .83 * np.clip((y - 742) / 100, 0, 1) ** 1.4
+    return Image.fromarray((a * np.maximum(fern, lok)).clip(0, 255).astype(np.uint8))
+
+
+RETUSCHE = {"foto": _foto, "zug": _zug}
 
 
 def tiefe_von(im, P, M):
