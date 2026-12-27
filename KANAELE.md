@@ -313,7 +313,7 @@ Auftrag: genauer suchen, Englisch mit Deutsch vergleichen, Nischen finden, die a
 - Schon verbraucht (nicht nacherzählen): Krebsdorf Türkei, Nagoro, Sinhung, Lippenteller Äthiopien, Buenos Aires, Madagaskar,
   Italien, Bulgarien, Japan.
 - Deutsche Fassung: mehrere Suchen ohne Treffer. Das ist ein Hinweis, kein Beweis. Ein Konto @so.geboren ist nicht abrufbar.
-- **Eigene Folgen, Fakten geprüft:** Rüterberg an der Elbe (ringsum eingezäuntes DDR-Dorf, Tor um 23 Uhr zu, wer zu spät kam, schlief draußen; am 8.11.1989 zur
+- **Eigene Folgen** (Fakten bisher nur aus Suchauszügen, die Quellseiten waren von hier nicht lesbar; vor dem Bau absichern): Rüterberg an der Elbe (ringsum eingezäuntes DDR-Dorf, Tor um 23 Uhr zu, wer zu spät kam, schlief draußen; am 8.11.1989 zur
   „Dorfrepublik“ erklärt, einen Tag vor dem Mauerfall; Quellen bpb, taz, planet-wissen). Centralia, USA (Kohlebrand unter der Stadt
   seit 1962, 1981 bricht ein Zwölfjähriger im Garten der Großmutter ein; keinen Namen nennen). Longyearbyen (kein Verbot, aber
   Schwangere müssen zur Geburt aufs Festland, Beerdigungen gehen wegen Permafrost nicht).
@@ -328,7 +328,7 @@ Auftrag: genauer suchen, Englisch mit Deutsch vergleichen, Nischen finden, die a
 - @nightmarewhisper2 (36.200 Follower), Rauhnacht-Geschichten mit stehenden KI-Fotos: 1.202 bis 4.324 (ein älteres Video 124.900).
 - Aufbau des Treffers: Regel in den ersten 12 s („klingt er weit weg, steht er hinter dir“) → Steckbrief mit Gefahrenstufe → drei
   Gegenstände an der Tür → Vorgeschichte als Schattenspiel → die Nacht → letzte Zeile bringt die Gefahr zurück.
-- **Eigene Folgen, Sagen geprüft:**
+- **Eigene Folgen** (Sagen ebenfalls nur aus Suchauszügen, vor dem Bau absichern):
   - „Häng zwischen den Jahren NIEMALS Wäsche auf.“ Wilde Jagd, läuft bis 6.1. Der Volksglaube sagt, das Laken wird zum Leichentuch.
     Belegter Spruch aus der Sammlung von Emil Sommer: „Hast du geholfen jagen, mußt du auch helfen nagen.“
   - „Geh um Mitternacht NIEMALS in den Stall.“ Die Tiere sprechen; Kärntner Sage: der Bauer lauscht, am Morgen liegt er tot da.
@@ -348,7 +348,7 @@ Auftrag: genauer suchen, Englisch mit Deutsch vergleichen, Nischen finden, die a
 - Englisch: @mountainsageoffical, elf gemessene Videos vom 15. bis 27.12., **alle über 150.000**, Spitze 6,8 Mio. (Tanzwut) und
   5,3 Mio. Fast nur Text und Musik. @bizzarehistory.tv Radium Girls 15,4 Mio.
 - Deutsch: @horror.jackpot (19.800 Follower) Schlafdorf in Kasachstan 199.100, ebenfalls fast nur Text.
-- Unsere roten Akten erzählen auch Wahres und lagen bei 706 bis 2.155: Das Thema allein trägt nicht, es braucht den grellen Look.
+- Unsere roten Akten erzählen auch Wahres und lagen bei 706 bis 855: Das Thema allein trägt nicht, es braucht den grellen Look.
 - Eigene Folge: Erfurt 1237, Kinder tanzen aus der Stadt bis nach Arnstadt (Überlieferung, u. a. Bechstein).
 
 ### Aussortiert
