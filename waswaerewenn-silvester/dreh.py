@@ -48,16 +48,19 @@ elif art == "punkte":
     json.dump(pk, open(f"{sys.argv[3]}/punkte_{welt}_alle.json", "w")); print(len(pk), "Bilder mit Punkten", flush=True)
 else:
     # SCHRITT=2 VERSATZ=0 rechnet nur jedes zweite Bild (15 je Sekunde), VERSATZ=1 danach die Zwischenbilder; NUR=e01,e04 beschränkt auf diese Bilder
-    ordner = sys.argv[3]; br = int(sys.argv[4]) if len(sys.argv) > 4 else 810; k, n = map(int, (sys.argv[5] if len(sys.argv) > 5 else "0/1").split("/")); os.makedirs(ordner, exist_ok=True); B.einrichten(br, int(os.environ.get("PROBEN", 6)), F); W = R.WELTEN[welt](); P = json.load(open(HIER + "/build/plan.json")); fps = P["fps"]
+    ordner = sys.argv[3]; br = int(sys.argv[4]) if len(sys.argv) > 4 else 810; k, n = map(int, (sys.argv[5] if len(sys.argv) > 5 else "0/1").split("/")); os.makedirs(ordner, exist_ok=True); P = json.load(open(HIER + "/build/plan.json")); fps = P["fps"]
     st, ve, nur = int(os.environ.get("SCHRITT", 2)), int(os.environ.get("VERSATZ", 0)), [q for q in os.environ.get("NUR", "").split(",") if q]
-    pf = f"{ordner}/punkte_{welt}_{ve}_{k}.json"; pk = {int(q): v for q, v in json.load(open(pf)).items()} if os.path.exists(pf) else {}     # frühere Punkte behalten, wenn nur einzelne Bilder neu gerechnet werden
-    A = [(sid, i, a, e) for sid, w, a, e in P["bilder"] if w == welt and (not nur or sid in nur) for i in range(a + ve, e, st)]; A = A[len(A) * k // n:len(A) * (k + 1) // n]; neu = 0
+    pf = f"{ordner}/punkte_{welt}_{ve}_{k}{os.environ.get('SPUR', '')}.json"; pk = {int(q): v for q, v in json.load(open(pf)).items()} if os.path.exists(pf) else {}     # frühere Punkte behalten, wenn nur einzelne Bilder neu gerechnet werden
+    A = [(sid, i, a, e) for sid, w, a, e in P["bilder"] if w == welt and (not nur or sid in nur) for i in range(a + ve, e, st)]; A = A[len(A) * k // n:len(A) * (k + 1) // n][::-1 if os.environ.get("RUECK") else 1]; neu = 0
+    if not any(not os.path.exists(f"{ordner}/f_{q[1]:05d}.jpg") and not os.path.exists(f"{ordner}/f_{q[1]:05d}.jpg.sperre") for q in A): print("nichts offen:", welt); sys.exit()     # Kulisse gar nicht erst aufbauen
+    B.einrichten(br, int(os.environ.get("PROBEN", 6)), F); W = R.WELTEN[welt]()
     for z, (sid, i, a, e) in enumerate(A):
         ziel = f"{ordner}/f_{i:05d}.jpg"; t = (i - a) / fps; da = os.path.exists(ziel) and os.path.getsize(ziel) > 5000
         if da: continue
+        try: os.close(os.open(ziel + ".sperre", os.O_CREAT | os.O_EXCL))     # mehrere Spuren dürfen dieselbe Kulisse rechnen: Wer das Bild zuerst sperrt, rechnet es
+        except FileExistsError: continue
         r = stelle(W, sid, t, (i - a) / max(1, e - a - 1), i / fps)
         if r: pk[i] = {q: punkt(v) for q, v in r.items()}; json.dump(pk, open(pf, "w"))
-        if da: continue
-        B.bild(ziel + ".neu.jpg"); os.replace(ziel + ".neu.jpg", ziel); neu += 1
+        B.bild(ziel + ".neu.jpg"); os.replace(ziel + ".neu.jpg", ziel); os.remove(ziel + ".sperre"); neu += 1
         if z % 10 == 0: print(sid, i, f"{z + 1}/{len(A)}", round((time.time() - t0) / max(1, neu), 2), "s je Bild", flush=True)
 print("FERTIG", welt, round(time.time() - t0), "s", flush=True)
