@@ -167,7 +167,7 @@ class Figur:
 
     # ---------------------------------------------------------------- Pose
     def pose(s, ort=(0, 0, 0), dreh=0., lehn=0., seit=0., stauch=1., kopf=(0, 0, 0), kopf_ort=(0, 0, 0), blick=(0, 0), lid=.22, lid_r=None, wut=0., braue=0., mund=None, backe=None, hand_l=None, hand_r=None, form_l="offen", form_r="offen",
-             richt_l=None, richt_r=None, flaeche_l=None, flaeche_r=None, ellbogen=(1., .35, -.8), fuesse=None, hut=None, pupille=1., schau=None, kopf_zu=None, kloss=None):
+             richt_l=None, richt_r=None, flaeche_l=None, flaeche_r=None, ellbogen=(1., .35, -.8), fuesse=None, hut=None, pupille=1., schau=None, kopf_zu=None, kloss=None, knie=None):
         q = s.sp; s.wurzel.location = ort; s.wurzel.rotation_euler = (0, 0, math.radians(dreh)); s.W, s.R = s._m(ort, dreh, lehn, seit, stauch); h = q["hoch"]
         s.rumpf.location = (0, 0, q["hueft"] * h); s.rumpf.rotation_euler = (math.radians(lehn), math.radians(seit), 0); s.rumpf.scale = (h / math.sqrt(stauch), h / math.sqrt(stauch), h * stauch)
         if kopf_zu is not None:                                                  # Kopf dreht sich zum Punkt (Anteil kopf_zu[3], Vorgabe .8), kopf = Zugabe
@@ -202,7 +202,10 @@ class Figur:
         kl = min(1., h * 1.06)                                                   # Kinder haben schmalere Beine, sonst steht die Hose über den Pullisaum
         for x, t, u in s.beine:
             A = np.array(s.R @ Vector((x * .092, 0, .03))); Z = np.array((fuesse[0 if x < 0 else 1]) if fuesse else s.W @ Vector((x * .10 * kl, 0, 0))); K = (A + Z) / 2 + np.array(s.W.to_3x3() @ Vector((0, -1, 0))) * max(0., .23 - np.linalg.norm(A - Z) * .5) * 1.6
-            B.rohr_neu(t, B.bogen(A, K, Z + (0, 0, .07 * kl), 14), np.linspace(.084, .066, 14) * kl, 18); u.matrix_world = Matrix.Translation(Z) @ s.W.to_3x3().to_4x4() @ Matrix.Diagonal(((1 + kl) / 2,) * 3 + (1,))
+            
+            if knie: Kn = np.array(knie[0 if x < 0 else 1]); P = np.concatenate([np.linspace(A, Kn, 8), np.linspace(Kn, Z + (0, 0, .07 * kl), 7)[1:]]); P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4; P[1:-1] = (P[:-2] + 2 * P[1:-1] + P[2:]) / 4     # Sitzen: Oberschenkel bis zum Knie, dann hinunter zum Fuß
+            else: P = B.bogen(A, K, Z + (0, 0, .07 * kl), 14)
+            B.rohr_neu(t, P, np.linspace(.084, .066, 14) * kl, 18); u.matrix_world = Matrix.Translation(Z) @ s.W.to_3x3().to_4x4() @ Matrix.Diagonal(((1 + kl) / 2,) * 3 + (1,))
         for a, ob in s.huete.items():
             for o in ob: o.hide_render = not (getattr(s, "sichtbar", True) and (hut == a or hut is True))
 

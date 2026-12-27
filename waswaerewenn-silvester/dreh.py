@@ -62,6 +62,6 @@ else:
         except FileExistsError: continue
         r = stelle(W, sid, t, (i - a) / max(1, e - a - 1), i / fps)
         if r: pk[i] = {q: punkt(v) for q, v in r.items()}; json.dump(pk, open(pf, "w"))
-        B.bild(ziel + ".neu.jpg"); os.replace(ziel + ".neu.jpg", ziel); os.remove(ziel + ".sperre"); neu += 1
+        B.bild(ziel + ".neu.jpg"); os.replace(ziel + ".neu.jpg", ziel); os.path.exists(ziel + ".sperre") and os.remove(ziel + ".sperre"); neu += 1
         if z % 10 == 0: print(sid, i, f"{z + 1}/{len(A)}", round((time.time() - t0) / max(1, neu), 2), "s je Bild", flush=True)
 print("FERTIG", welt, round(time.time() - t0), "s", flush=True)

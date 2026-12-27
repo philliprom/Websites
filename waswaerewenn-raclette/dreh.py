@@ -60,6 +60,6 @@ else:
         if da: continue
         try: os.close(os.open(ziel + ".sperre", os.O_CREAT | os.O_EXCL))     # mehrere Spuren dürfen dieselbe Kulisse rechnen: Wer das Bild zuerst sperrt, rechnet es
         except FileExistsError: continue
-        B.bild(ziel + ".neu.jpg"); os.replace(ziel + ".neu.jpg", ziel); os.remove(ziel + ".sperre"); neu += 1
+        B.bild(ziel + ".neu.jpg"); os.replace(ziel + ".neu.jpg", ziel); os.path.exists(ziel + ".sperre") and os.remove(ziel + ".sperre"); neu += 1
         if z % 10 == 0: print(sid, i, f"{z + 1}/{len(A)}", round((time.time() - t0) / max(1, neu), 2), "s je Bild", flush=True)
 print("FERTIG", welt, round(time.time() - t0), "s", flush=True)
