@@ -130,7 +130,10 @@ def gehen(f, x, y, t, dreh=0, tempo=1.7, z=0., **w):
 
 def zehen(f, grad=34):
     """nach pose(): Füße auf die Spitzen stellen"""
-    for _, _, u in f.beine: u.matrix_world = u.matrix_world @ Matrix.Translation((0, -.10, .02)) @ Matrix.Rotation(math.radians(grad), 4, "X") @ Matrix.Translation((0, .10, -.02))
+    for _, t, u in f.beine:
+        alt = u.matrix_world @ Vector((0, 0, .07)); u.matrix_world = u.matrix_world @ Matrix.Translation((0, -.10, .02)) @ Matrix.Rotation(math.radians(grad), 4, "X") @ Matrix.Translation((0, .10, -.02))
+        weg_ = np.array(u.matrix_world @ Vector((0, .012, .066)) - alt); V_ = np.empty(len(t.data.vertices) * 3, np.float32); t.data.vertices.foreach_get("co", V_); V_ = V_.reshape(-1, 3)     # das Hosenbein folgt dem Knöchel
+        w = np.minimum(np.arange(len(V_)) // 18, 13) / 13.; t.data.vertices.foreach_set("co", (V_ + weg_[None] * (w ** 2)[:, None]).astype(np.float32).ravel()); t.data.update()
 
 
 def helmhut(f, k, farben=("#e2a21f", "#d65b8d")):
@@ -339,7 +342,7 @@ def fotohalter(W, t, s, a=1.):
 
 def b12(W, t, u, T):
     """und ein Foto von dir"""
-    W.da("du", "foto", "blumen", "kerze"); licht_buero(W, .74); gedenken(W, (-.17, .60, 6), (.34, .52), (-.50, .72)); fotohalter(W, t, weich(von(t, .50, .68)), aus(von(t, -.10, .26))); B.kamera(mixv((.02, -.26, 1.20), (.03, -.12, 1.19), u), (.03, 1.1, 1.10), 38)
+    W.da("du", "foto", "blumen", "kerze"); licht_buero(W, .74); gedenken(W, (-.17, .60, 6), (.34, .52), (-.50, .72)); fotohalter(W, t, weich(von(t, .50, .68)), aus(von(t, -.10, .26))); B.kamera(mixv((-.03, -.38, 1.21), (-.02, -.26, 1.20), u), (-.03, 1.1, 1.10), 36.5)
 
 
 def cover(W, t, u, T):
@@ -466,7 +469,7 @@ def h06(W, t, u, T):
     """„Sie haben jetzt was vor!“ – und zack, Hütchen auf"""
     W.da("sofa", "kissen", "du", "decke", "sek1", "sek2", "ballon"); schweben(W, t); dimm(W, .85); W.R["warm"].data.energy = 14; L = laut(T); h = t > .42; hw = .09 * math.exp(-9 * max(0, t - .42)) * h
     for o in W.R["kreuz"]: o.hide_render = True
-    du = couch(W, t, CP + V(0, 0, -.02 * L - hw * .4), decke=1., hut="party" if h else None, lid=.0, braue=1.15, pupille=.62, blick=(.8 * S(t * 8), .2), mund=dict(b=.034, o=.010, k=-.010), kopf=(0, 0, 4 * S(t * 19) * L), stauch=1 - hw, hand_l=V(.17, 1.13, .90), hand_r=V(-.17, 1.13, .90), form_l="faust", form_r="faust", richt_l=(-.5, .2, .4), richt_r=(.5, .2, .4)); K = du.kopfpunkt(0, 0, 0); s1, s2 = W.f["sek1"], W.f["sek2"]; q = dict(lid=.05, braue=.6, mund=dict(b=.072, o=.026 + .060 * L, k=.010, zahn=True, zunge=True), hut="helm"); s1.pose(ort=(-.47, 1.74, .22), dreh=12, lehn=10 + 5 * L, schau=K, kopf_zu=(.0, .7, 1.2, .75), hand_l=V(-.08, 1.36, 1.44) if .16 < t < .60 else V(-.26, 1.56, 1.00), form_l="faust", hand_r=V(-.66, 1.56, 1.00), **q); s2.pose(ort=(.47, 1.74, .22), dreh=-12, lehn=10 + 5 * L, schau=K, kopf_zu=(.0, .7, 1.2, .75), hand_r=V(.30, 1.34, 1.13), form_r="zeigen", richt_r=(-1, -.25, -.1), hand_l=V(.66, 1.56, 1.00), **q); B.kamera(mixv((0, -.80, 1.32), (0, -.60, 1.30), aus(u)), (0, 1.3, 1.16), 33, 1.3 * S(t * 23) * math.exp(-4 * t))
+    du = couch(W, t, CP + V(0, 0, -.02 * L - hw * .4), decke=1., hut="party" if h else None, lid=.0, braue=1.15, pupille=.62, blick=(.8 * S(t * 8), .2), mund=dict(b=.034, o=.010, k=-.010), kopf=(0, 0, 4 * S(t * 19) * L), stauch=1 - hw, hand_l=V(.17, 1.13, .90), hand_r=V(-.17, 1.13, .90), form_l="faust", form_r="faust", richt_l=(-.5, .2, .4), richt_r=(.5, .2, .4)); K = du.kopfpunkt(0, 0, 0); s1, s2 = W.f["sek1"], W.f["sek2"]; q = dict(lid=.05, braue=.6, mund=dict(b=.072, o=.026 + .060 * L, k=.010, zahn=True, zunge=True), hut="helm"); s1.pose(ort=(-.49, 1.95, .24), dreh=12, lehn=10 + 5 * L, schau=K, kopf_zu=(.0, .7, 1.2, .75), hand_l=V(-.08, 1.36, 1.44) if .16 < t < .60 else V(-.26, 1.56, 1.00), form_l="faust", hand_r=V(-.66, 1.56, 1.00), **q); s2.pose(ort=(.49, 1.95, .24), dreh=-12, lehn=10 + 5 * L, schau=K, kopf_zu=(.0, .7, 1.2, .75), hand_r=V(.30, 1.34, 1.13), form_r="zeigen", richt_r=(-1, -.25, -.1), hand_l=V(.66, 1.56, 1.00), **q); B.kamera(mixv((0, -.80, 1.32), (0, -.60, 1.30), aus(u)), (0, 1.3, 1.16), 33, 1.3 * S(t * 23) * math.exp(-4 * t))
 
 
 def h07(W, t, u, T):
@@ -541,10 +544,10 @@ def p01(W, t, u, T):
 
 def p02(W, t, u, T):
     """Kinder schlachten ihr Sparschwein: beide hinter dem Tisch, der Hammer kommt von oben"""
-    k = max(.45, min(TW("l14", 7) - TA("p02") + .16, 1.1)); d = max(0., t - k); W.da("kind1", "kind2", "tisch", "hammer", "schwein" if d <= 0 else "scherben", *(("muenzen",) if d > 0 else ())); g_grund(W, t); W.d["tisch"].location = (0, .10, -.10); W.d["schwein"].location = (.03, .06, .441); W.d["schwein"].scale = (1.20,) * 3; hoch = weich(von(t, 0, k * .62)); hau = ein(von(t, k * .72, k), 2); w = mix(10, -34, hoch) + 112 * hau; H = mixv((-.34, .28, .98), (-.30, .34, 1.22), hoch); H = mixv(H, (-.25, .12, .74), hau)
+    k = max(.45, min(TW("l14", 7) - TA("p02") + .16, 1.1)); d = max(0., t - k); d_ = d + .055 * (d > 0); W.da("kind1", "kind2", "tisch", "hammer", "schwein" if d <= 0 else "scherben", *(("muenzen",) if d > 0 else ())); g_grund(W, t); W.d["tisch"].location = (0, .10, -.10); W.d["schwein"].location = (.03, .06, .441); W.d["schwein"].scale = (1.20,) * 3; hoch = weich(von(t, 0, k * .62)); hau = ein(von(t, k * .72, k), 2); w = mix(10, -34, hoch) + 112 * hau; H = mixv((-.34, .28, .98), (-.30, .34, 1.22), hoch); H = mixv(H, (-.25, .12, .74), hau)
     f = W.f["kind1"]; f.pose(ort=(-.36, .62, .06), dreh=22, lehn=2 + 16 * hau, schau=(0, .0, .70), lid=.05, wut=.7, braue=.2, mund=dict(b=.060, o=.034, k=.014, zahn=True, zunge=True), hand_r=H + V(-.03, .0, 0), hand_l=H + V(.02, .03, .05), form_l="faust", form_r="faust", hut=None); W.d["hammer"].matrix_world = Matrix.Translation(H) @ Matrix.Rotation(math.radians(w), 4, "Y") @ Matrix.Rotation(math.radians(20), 4, "Z"); g = W.f["kind2"]; j = .10 * abs(S(d * 9)) if d > 0 else 0; g.pose(ort=(.36, .64, .02 + j), dreh=-16, schau=(0, .0, .7) if d <= 0 else (0, -1., 1.3), lid=.02 if d > 0 else .10, braue=1., mund=OFFEN if d <= 0 else LACH, hand_l=V(.56, .46, 1.12 + j) if d > 0 else V(.47, .36, .92), hand_r=V(.20, .44, 1.12 + j) if d > 0 else V(.27, .36, .92), richt_l=(0, -.2, 1), richt_r=(0, -.2, 1), hut=None)
-    for o, v, r in W.R["muenzen"]: o.location = V(0, .06, .58) + v * d + V(0, 0, -4.4 * d * d); o.rotation_euler = tuple(r * d); o.hide_render = d <= 0 or o.location.z < .02
-    for o, v, r in W.R["scherben"]: o.location = V(0, .06, .56) + v * d * .8 + V(0, 0, -4.4 * d * d); o.rotation_euler = tuple(r * d); o.hide_render = d <= 0 or o.location.z < .02
+    for o, v, r in W.R["muenzen"]: o.location = V(0, .06, .56) + v * d_ + V(0, 0, -4.4 * d_ * d_); o.rotation_euler = tuple(r * d_); o.hide_render = d <= 0 or o.location.z < .02
+    for o, v, r in W.R["scherben"]: o.location = V(0, .06, .54) + v * d_ * .8 + V(0, 0, -4.4 * d_ * d_); o.rotation_euler = tuple(r * d_); o.hide_render = d <= 0 or o.location.z < .02
     B.kamera(mixv((.04, -1.62, 1.12), (.02, -1.40, 1.08), u), (0, .3, .84), 32, 1.8 * S(d * 40) * math.exp(-7 * d) if d > 0 else 0)
 
 
@@ -724,8 +727,8 @@ def nacht(W, a):
 
 def o15(W, t, u, T):
     """deine Mutter deckt dich zu: über die Lehne gebeugt, Kopf neben deinem"""
-    W.da("sofa", "du", "decke", "teppich", "mutter"); nacht(W, .72); a = weich(von(t, .08, .62)); q = schlaf(t); q["mund"] = mix_mund(q["mund"], LAECHELN, a); d = o_couch(W, t, decke=mix(.80, 1.02, a), hand_l=V(.17, -.29, .74), hand_r=V(-.17, -.29, .74), **q); K = d.kopfpunkt(-.02, -.05, .05); m = W.f["mutter"]
-    m.pose(ort=(-.52, .66, .24), dreh=16, lehn=mix(12, 19, a), seit=-8, schau=K, kopf=(4, 14, 10), lid=.58, wut=-.8, braue=.6, mund=dict(b=.05, o=0, k=.022), hand_l=V(.24, -.12, mix(.72, .92, a)), hand_r=V(-.30, -.12, mix(.72, .92, a)), form_l="faust", form_r="faust", richt_l=(-.1, -1, 0), richt_r=(.1, -1, 0), hut="party", stauch=atem(t)); B.kamera(mixv((-.10, -1.72, 1.42), (-.12, -1.46, 1.36), u), (-.13, .2, 1.15), 36)
+    W.da("sofa", "du", "decke", "teppich", "mutter"); nacht(W, .72); a = weich(von(t, .08, .62)); h_ = weich(von(t, .03, .15)); q = schlaf(t); q["mund"] = mix_mund(q["mund"], LAECHELN, a); d = o_couch(W, t, decke=mix(.80, 1.02, a), hand_l=V(.17, mix(-.29, -.13, h_), mix(.74, .60, h_)), hand_r=V(-.17, mix(-.29, -.13, h_), mix(.74, .60, h_)), **q); K = d.kopfpunkt(-.02, -.05, .05); m = W.f["mutter"]
+    m.pose(ort=(-.52, .66, .24), dreh=16, lehn=mix(12, 19, a), seit=-8, schau=K, kopf=(4, 14, 10), lid=.58, wut=-.8, braue=.6, mund=dict(b=.05, o=0, k=.022), hand_l=V(.24, -.12, mix(.72, .92, a)), hand_r=V(-.30, -.12, mix(.72, .92, a)), form_l="faust", form_r="faust", richt_l=(-.1, -1, -.3), richt_r=(.1, -1, -.3), ueber=mix(.50, .18, a), hut="party", stauch=atem(t)); B.kamera(mixv((-.10, -1.72, 1.42), (-.12, -1.46, 1.36), u), (-.13, .2, 1.15), 36)
 
 
 MOND = V(-.34, .95, 3.02)

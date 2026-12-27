@@ -167,7 +167,7 @@ class Figur:
 
     # ---------------------------------------------------------------- Pose
     def pose(s, ort=(0, 0, 0), dreh=0., lehn=0., seit=0., stauch=1., kopf=(0, 0, 0), kopf_ort=(0, 0, 0), blick=(0, 0), lid=.22, lid_r=None, wut=0., braue=0., mund=None, backe=None, hand_l=None, hand_r=None, form_l="offen", form_r="offen",
-             richt_l=None, richt_r=None, flaeche_l=None, flaeche_r=None, ellbogen=(1., .35, -.8), fuesse=None, hut=None, pupille=1., schau=None, kopf_zu=None, kloss=None, knie=None):
+             richt_l=None, richt_r=None, flaeche_l=None, flaeche_r=None, ellbogen=(1., .35, -.8), fuesse=None, hut=None, pupille=1., schau=None, kopf_zu=None, kloss=None, knie=None, ueber=0.):
         q = s.sp; s.wurzel.location = ort; s.wurzel.rotation_euler = (0, 0, math.radians(dreh)); s.W, s.R = s._m(ort, dreh, lehn, seit, stauch); h = q["hoch"]
         s.rumpf.location = (0, 0, q["hueft"] * h); s.rumpf.rotation_euler = (math.radians(lehn), math.radians(seit), 0); s.rumpf.scale = (h / math.sqrt(stauch), h / math.sqrt(stauch), h * stauch)
         if kopf_zu is not None:                                                  # Kopf dreht sich zum Punkt (Anteil kopf_zu[3], Vorgabe .8), kopf = Zugabe
@@ -195,7 +195,7 @@ class Figur:
         for (x, S), (_, t, man, hd, F_) in zip(s.schulter, s.arme):
             zi, fo, ri, fl = (hand_l, form_l, richt_l, flaeche_l) if x > 0 else (hand_r, form_r, richt_r, flaeche_r); A = np.array(s.R @ S); Z = np.array(zi if zi is not None else s.R @ Vector((x * (q["breite"] + .10), -.03, .02))); L = .235 * h
             d = Z - A; D = np.linalg.norm(d) + 1e-9; D2 = min(D, 2 * L * .999); hh = math.sqrt(max(0., L * L - D2 * D2 / 4)); aus = np.array(s.W.to_3x3() @ Vector((x * ellbogen[0], ellbogen[1], ellbogen[2]))); aus -= d / D * (aus @ d / D); aus /= np.linalg.norm(aus) + 1e-9
-            E = (A + Z) / 2 + aus * hh * 1.5; P = B.bogen(A, E, Z, 16); ar = q["arm"] * h; B.rohr_neu(t, P, np.linspace(ar * 1.18, ar * .92, 16), 18); T = P[-1] - P[-3]; T /= np.linalg.norm(T); B.rohr_neu(man, np.linspace(Z - T * .012, Z + T * .016, 4), ar * np.array([.94, 1.06, 1.06, .94]), 18)
+            E = (A + Z) / 2 + aus * hh * 1.5 + np.array((0, 0, ueber)); P = B.bogen(A, E, Z, 16); ar = q["arm"] * h; B.rohr_neu(t, P, np.linspace(ar * 1.18, ar * .92, 16), 18); T = P[-1] - P[-3]; T /= np.linalg.norm(T); B.rohr_neu(man, np.linspace(Z - T * .012, Z + T * .016, 4), ar * np.array([.94, 1.06, 1.06, .94]), 18)
             r = Vector(ri).normalized() if ri is not None else Vector(T); fa = Vector(fl) if fl is not None else s.W.to_3x3() @ Vector((-x * .8, -.3, -.2)); fa = (fa - r * fa.dot(r)); fa = fa.normalized() if fa.length > 1e-4 else Vector((0, -1, 0)).cross(r).normalized(); ya, za = -fa, -r; xa = ya.cross(za)
             hd.matrix_world = Matrix.Translation(Z) @ Matrix((xa, ya, za)).transposed().to_4x4() @ Matrix.Diagonal((h, h, h, 1))
             for a, ob in F_.items(): ob.hide_render = a != fo or not getattr(s, "sichtbar", True)
