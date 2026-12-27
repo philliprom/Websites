@@ -242,8 +242,8 @@ def du_sitzt(W, t, **w):
 
 def kollegen(W, t, hoch=1., K=(0, 1.3, 1.1), mund=None, **w):
     """vier Köpfe schießen hinter den Trennwänden hoch"""
-    for i, (k, x) in enumerate((("koll1", -1.86), ("koll2", -1.12), ("koll4", 1.14), ("koll3", 1.88))):
-        a = feder(max(0., t - .06 - .11 * i), 2., 6) if hoch is None else hoch; z = mix(-.62, .03, a); W.f[k].pose(ort=(x, 2.30, z), schau=K, kopf_zu=(*K, .85), lid=.03, braue=.8, mund=mund or OFFEN, hand_l=V(x + .15, 2.02, max(.7, 1.13 + z)), hand_r=V(x - .15, 2.02, max(.7, 1.13 + z)), richt_l=(0, -1, .1), richt_r=(0, -1, .1), flaeche_l=(0, 0, -1), flaeche_r=(0, 0, -1), **w)
+    for i, (k, x) in enumerate((("koll1", -1.90), ("koll2", -1.20), ("koll4", 1.22), ("koll3", 1.92))):
+        a = feder(max(0., t - .06 - .11 * i), 2., 6) if hoch is None else hoch; z = mix(-.62, .03, a); hy = mix(2.30, 2.02, weich((z + .07) / .09)); W.f[k].pose(ort=(x, 2.30, z), schau=K, kopf_zu=(*K, .85), lid=.03, braue=.8, mund=mund or OFFEN, hand_l=V(x + .17, hy, max(.7, 1.10 + min(z, .03))), hand_r=V(x - .17, hy, max(.7, 1.10 + min(z, .03))), richt_l=(0, -1, .1), richt_r=(0, -1, .1), flaeche_l=(0, 0, -1), flaeche_r=(0, 0, -1), ellbogen=(.1, .5, -1.4), **w)
 
 
 def jens_nah(W, t, T, a, y0=.70, y1=.02, x=0., mug="becher", **w):
@@ -278,7 +278,7 @@ def b04(W, t, u, T):
         a = r.uniform(0, 2 * PI); v, w, k = r.uniform(.5, 1.5), r.uniform(1.2, 2.9), r.uniform(.0, .10)
         if d <= 0: s = i / 34; p = V(-.03 + .05 * S(i * 2.4) * q, -.06 + .04 * math.cos(i * 1.7) * q, z + .10 + (.10 + .34 * s) * q); o.location = p; o.scale = (1, 1, 1.5)
         else: o.location = V(-.03 + math.cos(a) * v * (d + .04), -.06 + S(a) * v * (d + .04), max(.012, .03 + w * d - 4.9 * d * d)); o.scale = (1, 1, 1) if o.location.z > .02 else (1.6, 1.6, .4)
-    g = max(.02, aus(d / .5, 2)); W.d["lache"][0].location = (-.02, -.06, .008); W.d["lache"][0].scale = (g, g, 1.); B.kamera(mixv((.10, -1.30, .30), (.04, -1.12, .30), u), mixv((-.02, .1, .62), (0, .1, .22), weich(von(t, .05, f))), 32, 1.4 * S(t * 34) * math.exp(-7 * d) if d > 0 else 0)
+    g = max(.02, aus(d / .5, 2)); W.d["lache"][0].location = (-.02, -.06, .008 if d > 0 else -.6); W.d["lache"][0].scale = (g, g, 1.); B.kamera(mixv((.10, -1.30, .30), (.04, -1.12, .30), u), mixv((-.02, .1, .62), (0, .1, .22), weich(von(t, .05, f))), 32, 1.4 * S(t * 34) * math.exp(-7 * d) if d > 0 else 0)
 
 
 def b05(W, t, u, T):
@@ -359,7 +359,7 @@ def steth(W, arzt, Z):
 
 def n01(W, t, u, T):
     """der Notarzt hört dich ab, du sagst: wirklich nur auf die Couch"""
-    W.da("du", "arzt", "gold", "steth", "koll1", "koll2", "chefin"); licht_buero(W); K = V(.5, 1.0, 1.2); du = du_sitzt(W, t, schau=(.3, .0, 1.15), kopf_zu=(.3, .0, 1.15, .4), kopf=(0, 0, 3 * S(t * 4)), lid=.12, braue=.5 + .3 * S(t * 6), mund=red(T, .050, .044), hand_l=V(.20, 1.10, .90 + .03 * S(t * 7)), hand_r=V(-.22, 1.10, .92 + .03 * S(t * 7 + 1)), richt_l=(.3, -.8, .5), richt_r=(-.3, -.8, .5), flaeche_l=(0, -.2, 1), flaeche_r=(0, -.2, 1)); kollegen(W, t, 1., (0, 1.3, 1.1), WEIN); Z = du.R @ V(.05, -.165, .27); a = W.f["arzt"]; a.pose(ort=(.56, 1.24, 0), dreh=-58, lehn=10, schau=du.kopfpunkt(0, -.1, 0), kopf_zu=(*du.kopfpunkt(0, 0, 0), .5), lid=.18, wut=-.7, braue=.4, mund=SCHMOLL, hand_r=Z + V(.05, -.03, .0), form_r="zeigen", richt_r=(-1, .3, 0), hand_l=V(.62, .98, .74)); steth(W, a, Z); K = V(0, 1.3, 1.1); W.f["chefin"].pose(ort=(-.62, 1.55, 0), dreh=30, schau=K, kopf_zu=(*K, .6), lid=.2, wut=-1., braue=.6, mund=WEIN, hand_l=V(-.42, 1.25, 1.0), hand_r=V(-.60, 1.22, 1.0)); B.kamera(mixv((.10, -.74, 1.25), (.10, -.52, 1.22), u), (.12, 1.35, 1.03), 35)
+    W.da("du", "arzt", "gold", "steth", "koll1", "koll2", "chefin"); licht_buero(W); W.baum(False); K = V(.5, 1.0, 1.2); du = du_sitzt(W, t, schau=(.3, .0, 1.15), kopf_zu=(.3, .0, 1.15, .4), kopf=(0, 0, 3 * S(t * 4)), lid=.12, braue=.5 + .3 * S(t * 6), mund=red(T, .050, .044), hand_l=V(.20, 1.10, .90 + .03 * S(t * 7)), hand_r=V(-.22, 1.10, .92 + .03 * S(t * 7 + 1)), richt_l=(.3, -.8, .5), richt_r=(-.3, -.8, .5), flaeche_l=(0, -.2, 1), flaeche_r=(0, -.2, 1)); kollegen(W, t, 1., (0, 1.3, 1.1), WEIN); Z = du.R @ V(.05, -.170, .27); a = W.f["arzt"]; a.pose(ort=(.55, 1.22, 0), dreh=-52, lehn=10, schau=du.kopfpunkt(0, -.1, 0), kopf_zu=(*du.kopfpunkt(0, 0, 0), .5), lid=.18, wut=-.7, braue=.4, mund=SCHMOLL, hand_l=Z + V(.065, -.035, .0), form_l="zeigen", richt_l=(-1, .3, 0), flaeche_l=(0, 1, 0), ellbogen=(.5, -.2, -1.), hand_r=V(.26, 1.62, .80)); steth(W, a, Z); K = V(0, 1.3, 1.1); W.f["chefin"].pose(ort=(-.62, 1.55, 0), dreh=30, schau=K, kopf_zu=(*K, .6), lid=.2, wut=-1., braue=.6, mund=WEIN, hand_l=V(-.42, 1.25, 1.0), hand_r=V(-.60, 1.22, 1.0)); B.kamera(mixv((.10, -.74, 1.25), (.10, -.52, 1.22), u), (.12, 1.35, 1.03), 35)
 
 
 def n02(W, t, u, T):
@@ -411,7 +411,7 @@ def c01(W, t, u, T):
 
 def c02(W, t, u, T):
     """Decke drüber"""
-    W.da("sofa", "kissen", "du", "decke", "glitz"); dimm(W, .30, 380); glitzer(W, t + .7, (0, 1.15, 1.15), (.80, .30, .40)); a = ein(von(t, .0, .30), 2); f = feder(max(0, t - .30), 2.4, 8) if t > .30 else 0; couch(W, t, lid=mix(.25, .95, weich(von(t, .26, .5))), braue=.5, mund=LAECHELN, kopf=(-3, 0, 5 * S(t * 3)), hand_l=V(.20, 1.02, .68), hand_r=V(-.20, 1.02, .68)); W.d["decke"].location = V(CP.x, CP.y, .02 + .95 * (1 - a)); W.d["decke"].scale = (mix(1.15, 1, a), 1, mix(.75, 1, a) * (1 - .10 * (1 - f) * (t > .30))); B.kamera(mixv((.05, -.62, 1.22), (.0, -.48, 1.18), u), (0, 1.3, .95), 36)
+    W.da("sofa", "kissen", "du", "decke", "glitz"); dimm(W, .30, 380); glitzer(W, t + .7, (0, 1.15, 1.15), (.80, .30, .40)); a = ein(von(t, .0, .30), 2); f = feder(max(0, t - .30), 2.4, 8) if t > .30 else 0; da = t > .30; sz = mix(.75, 1, a) * (1 - .10 * (1 - f) * da); H = lambda s: V(s * .20, 1.12, .02 + .91 * sz) if da else V(s * .20, 1.02, .68); fo = "faust" if da else "offen"; ri = lambda s: (-.5 * s, .2, .4) if da else None; couch(W, t, lid=mix(.25, .95, weich(von(t, .26, .5))), braue=.5, mund=LAECHELN, kopf=(-3, 0, 5 * S(t * 3)), hand_l=H(1), hand_r=H(-1), form_l=fo, form_r=fo, richt_l=ri(1), richt_r=ri(-1)); W.d["decke"].location = V(CP.x, CP.y, .02 + .95 * (1 - a)); W.d["decke"].scale = (mix(1.15, 1, a), 1, sz); B.kamera(mixv((.05, -.62, 1.22), (.0, -.48, 1.18), u), (0, 1.3, .95), 36)
 
 
 def c03(W, t, u, T):
