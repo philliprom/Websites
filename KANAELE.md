@@ -252,6 +252,9 @@ Abfragen zugleich liefen; danach nur noch einzelne Seiten.
 | @comicalstories_ „thinks he's Brazilian“ (USA, 3D-Trickfilm) | 70.600 | 8,1 Mio. | 1,5 Mio. | 270.500 | 81 s | 21.12. |
 | @bizzarehistory.tv „Radium Girls“ (USA, animierte Geschichte) | 460.300 | 14,7 Mio. | 2,0 Mio. | 154.400 | 67 s | 10.12. |
 
+Nachgelesen am 27.12., 04:44 UTC: @what_if567 123.200 Aufrufe (354 Follower), @elclassicano 523.900, @warmap.de 476.200,
+@kunstkamera.tt.de 771.500, @comicalstories_ 8,2 Mio. Alle fünf laufen also weiter.
+
 **Der wichtigste Fund:** @what_if567 kommt mit 332 Followern auf 120.100 Aufrufe. Andere Videos dort: 220 bis 14.900, der
 Stoff entscheidet also stark. Gemessen am Treffer:
 - 226 Wörter in 56 s (242 je Minute), 68 Bilder, im Mittel alle 0,82 s ein Schnitt, fast keine Pausen, leise Musik.
