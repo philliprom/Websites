@@ -21,3 +21,16 @@ Baukasten, Werkzeuge und Reihenfolge der Befehle sind dieselben wie in `../waswa
 | `cast.py`, `figur.py` | neue Figuren und die Schaffnermütze |
 | `regie.py`, `einstellungen.py` | 61 Einstellungen, an Wörter gebunden |
 | `video.py` | Titel, Untertitel, Nachrichtengrafik (erfundener Sender „GLOTZE 24“), Bauchbinden, Countdown |
+
+## Endkontrolle (27.12.2026)
+
+`out/waswaerewenn_silvester.mp4`: 68,9 s, 1080×1920, 30 Bilder je Sekunde, 2.066 Bilder, 61 Einstellungen (im Schnitt alle 1,13 s ein neues
+Bild), −15,1 LUFS, Spitze −1,9 dBTP. Kein Schwarzbild, kein Standbild, alle 60 Schnitte sitzen. Stimme: 24 von 27 Zeilen exakt erkannt, der
+Rest ist nur Schreibweise; das Stimmbild bleibt gleich, nur der empörte Nachbar klingt mit Absicht anders. Wasserzeichen der Stimme überall
+nachweisbar.
+
+## Zum Posten
+
+- Beschreibung: „Schick das der Person, die an Silvester einfach nur schlafen will. 🛋️ #silvester #introvertiert #waswärewenn #animation #comedy“
+- Kommentar zum Anpinnen: „Und, was machst DU an Silvester? 👇“
+- Zeitpunkt: zwischen 28. und 30.12., danach ist das Thema vorbei. „KI-generierte Inhalte“ einschalten.

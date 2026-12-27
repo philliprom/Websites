@@ -277,6 +277,9 @@ Bester Wert bleibt S1F4 „Heiligabend“ mit 152.600: Das Thema passte genau zu
 **Zweites Video im selben Format:** `waswaerewenn-silvester/` („Was wäre, wenn du an Silvester einfach nichts machst?“). Figuren,
 Requisiten und Skripte stammen aus dem Raclette-Projekt, neu sind Text, sieben Kulissen und die Einstellungen.
 
+**Stand 27.12.:** Beide Videos sind fertig, geprüft und übergeben. Raclette ist für den 27.12. gedacht, Silvester für 28. bis 30.12.
+Texte zum Posten stehen in den beiden README-Dateien.
+
 **Weitere eigene Ideen in diesem Format (noch nicht gebaut):**
 - „… du Oma ehrlich sagst, dass dir der Pulli nicht gefällt?“ (27. bis 30.12., Umtauschzeit)
 - „… du am 1. Januar ins Fitnessstudio gehst?“ (1. bis 5.1., Vorsätze; alle anderen hatten dieselbe Idee)

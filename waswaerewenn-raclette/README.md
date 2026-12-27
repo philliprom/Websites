@@ -36,3 +36,9 @@ bash schnitt.sh $S && $S/vx/bin/python technik.py
 
 Rechenzeit: rund 4 s je Bild bei 810×1440 und vier Kernen. Den Ausschlag gab `use_light_tree = False` mit 6 statt 12 Strahlen je
 Bildpunkt: dreimal so schnell, kein sichtbarer Unterschied.
+
+## Zum Posten
+
+- Beschreibung: „Ananas im Pfännchen: ja oder zwölf Jahre? 🍍🧀 #raclette #silvester #waswärewenn #animation #comedy“
+- Kommentar zum Anpinnen: „Ehrlich: Wer klaut bei euch immer das Pfännchen? 👀“
+- Zeitpunkt: 27.12. „KI-generierte Inhalte“ einschalten.
