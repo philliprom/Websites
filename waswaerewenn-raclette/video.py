@@ -209,7 +209,7 @@ def bild(n):
     if sid == "s03": nachrichten(B, t, T, "PFÄNNCHEN WILL ANONYM BLEIBEN", False)
     if sid == "e07": stoppuhr(B, t, d, "BERNDS WARTEZEIT")
     if sid == "t07": stoppuhr(B, t, d, "UMARMUNG")
-    if sid == "t01": q = clip01((t - .10) / .2); setze(B, kasten("12 JAHRE SPÄTER", ANTON, 74, SCHWARZ, GELB, 30, 12, 18), 540, 470, .7 + .3 * feder(q), 0, clip01(q * 3))
+    if sid == "t01": q = clip01((t - .10) / .2); setze(B, kasten("12 JAHRE SPÄTER", ANTON, 74, SCHWARZ, GELB, 30, 12, 18), 540, 392, .7 + .3 * feder(q), 0, clip01(q * 3))
     if sid == "j04":
         w = TL["l16"]["woerter"][2][1] + .10; q = clip01((T - w) / .11)
         if T >= w: setze(B, _stempel("12 JAHRE"), 500, 1118, 2.4 - 1.4 * aus(q, 2), 7, clip01(q * 2.5))

@@ -325,7 +325,7 @@ def b10(W, t, u, T):
 
 def b11(W, t, u, T):
     """eine Kerze"""
-    W.da("du", "kerze"); licht_buero(W, .55); gedenken(W); P = V(.16, .56, .82); du_sitzt(W, t, ort=(.24, 1.40, -.05), lehn=9, schau=P, kopf_zu=(*P, .5), lid=.0, braue=.9, mund=dict(b=.03, o=.010, k=-.004)); B.kamera(mixv((.10, -.10, .92), (.11, .0, .90), u), (.16, .60, .82), 42, 2)
+    W.da("du", "kerze"); licht_buero(W, .55); gedenken(W); P = V(.16, .56, .82); du_sitzt(W, t, ort=(.24, 1.40, -.05), lehn=9, schau=P, kopf_zu=(*P, .5), lid=.0, braue=.9, mund=dict(b=.03, o=.010, k=-.004), hand_l=V(.31, 1.10, .86), richt_l=V(-1, -.1, .35)); B.kamera(mixv((.10, -.10, .92), (.11, .0, .90), u), (.16, .60, .82), 42, 2)
 
 
 def fotohalter(W, t, s, a=1.):
