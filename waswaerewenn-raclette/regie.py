@@ -219,7 +219,7 @@ def e01(W, t, u, T):
     W.da("du", "oma", "bernd", "gabi", "pf", "faden", "gabel_o"); z = aus(von(t, .12, .62), 3); schreck = von(t, .30, .42)
     M, h = essen(W, t, (-.03 - .03 * z, 1.00, .875)); du = sitzt(W, "du", t, mund=dict(b=.034, o=.012 + .004 * S(t * 9), k=-.004, z=-.117), backe=.95, lid=.0 if schreck > .5 else .20, braue=.2 + .9 * schreck, blick=(0, 0) if t < .75 else (.95 * S((t - .75) * 9), .05), kopf=(4 - 3 * schreck, 0, 0), **h)
     D.faden(W.d["faden"], du.mundpunkt(), M @ V(.0, .01, .015), .030, .0075); K = du.kopfpunkt(0, -.17, .03); n = aus(von(t, .22, .50))
-    sitzt(W, "oma", t, schau=K, kopf_zu=(*K, .2 + .7 * n), lid=.18, braue=.5, mund=STRICH, wut=.35, lehn=9 * n, ort=(-.52, 1.24, 0)); sitzt(W, "bernd", t, schau=K, kopf_zu=(*K, .2 + .7 * n), lid=.26, wut=.9, mund=STRICH, lehn=9 * n, ort=(.60, 1.26, 0)); sitzt(W, "gabi", t, schau=K, kopf_zu=(*K, .9), lid=.12, mund=OFFEN, braue=.8)
+    sitzt(W, "oma", t, blick=(.74 * n, .05), kopf_zu=(*K, .1 + .38 * n), lid=.14, braue=.3, mund=STRICH, wut=.6, lehn=9 * n, ort=(-.50, 1.22, .06)); sitzt(W, "bernd", t, blick=(-.74 * n, -.08), kopf_zu=(*K, .1 + .40 * n), lid=.20, wut=1.1, mund=dict(b=.058, o=.0, k=-.026), lehn=9 * n, ort=(.58, 1.24, 0)); sitzt(W, "gabi", t, schau=K, kopf_zu=(*K, .9), lid=.12, mund=OFFEN, braue=.8)
     setz(W.d["gabel_o"], (-.44, .92, .640), 20); dimm(W, 1 - .55 * schreck, 150 * schreck)
     B.kamera(mixv((0, .50, 1.045), (0, -.50, 1.20), z) + V(0, .10 * u, 0), mixv((0, 1.2, 1.02), (.02, 1.25, 1.07), z), mix(52, 31, z), .8 * S(t * 2))
 
@@ -234,7 +234,7 @@ def cover(W, t, u, T):
 def e02(W, t, u, T):
     """Totale: alles eingefroren, nur ein Maiskorn fällt"""
     W.da("du", "oma", "bernd", "gabi", "pf", "faden", "gabel_o", "mais"); M, h = essen(W, 0); du = sitzt(W, "du", 0, mund=dict(b=.036, o=.010, k=-.004, z=-.117), backe=.95, lid=.02, braue=.9, blick=(.9 * (1 if (t * 1.6) % 1 < .5 else -1), 0), **h); D.faden(W.d["faden"], du.mundpunkt(), M @ V(.0, .01, .015), .035); K = du.kopfpunkt(0, -.17, .03)
-    H = V(-.36, 1.00, .86); sitzt(W, "oma", 0, schau=K, kopf_zu=(*K, .8), lid=.10, braue=.4, mund=OFFEN, hand_l=H, form_l="faust", richt_l=(.4, -.6, 0)); setz(W.d["gabel_o"], H + V(.03, -.07, .03), 205, 30); sitzt(W, "bernd", 0, schau=K, kopf_zu=(*K, .8), lid=.24, wut=.8, mund=STRICH); sitzt(W, "gabi", 0, schau=K, kopf_zu=(*K, .8), lid=.04, braue=.9, mund=OFFEN)
+    H = V(-.36, 1.00, .86); sitzt(W, "oma", 0, schau=K, kopf_zu=(*K, .8), lid=.10, braue=.4, mund=OFFEN, hand_l=H, form_l="faust", richt_l=(.4, -.6, 0)); setz(W.d["gabel_o"], H + V(.03, -.07, .03), 205, 30); sitzt(W, "bernd", 0, blick=(-.74, -.05), kopf_zu=(*K, .45), lid=.20, wut=1.1, mund=STRICH); sitzt(W, "gabi", 0, blick=(-.6, 0), kopf_zu=(*K, .55), lid=.04, braue=.9, mund=OFFEN)
     y = von(t, .25, .60); W.d["mais"].location = V(-.30, .88, max(.634, .84 - 1.1 * (y * .35) ** 2 * 1.6 * 2)) + V(0, -.10 * von(t, .55, 1.1), .02 * abs(S(von(t, .55, 1.) * PI))); dimm(W, 1.)
     B.kamera(mixv((0, -2.45, 1.62), (0, -2.15, 1.52), u), (0, .85, .98), 30)
 
@@ -509,8 +509,9 @@ def z08(W, t, u, T):
 def t_grund(W, t, gegen=False, auf=1.):
     R = W.R; Q.schneit(R["schnee"], t + 2)
     for s, h in R["tuer"]: h.rotation_euler = (0, 0, s * 1.45 * auf)
-    R["hoflicht"].data.energy = 60 * auf; R["gegen"].data.energy, R["gegen2"].data.energy = (60, 34) if gegen else (0, 0); bpy.data.objects["t_L1"].data.energy = 22 if gegen else 80; bpy.data.objects["t_L2"].data.energy = 14 if gegen else 40
+    R["hoflicht"].data.energy = 60 * auf; bpy.data.objects["t_L8"].data.energy = 0; R["gegen"].data.energy, R["gegen2"].data.energy = (60, 34) if gegen else (0, 0); bpy.data.objects["t_L1"].data.energy = 22 if gegen else 80; bpy.data.objects["t_L2"].data.energy = 14 if gegen else 40
     for h in W.hauben: h.scale = (.01,) * 3
+    for i, (s, h, c) in enumerate(R["winker"]): h.rotation_euler = (0, s * (.30 * S(t * 9.5 + i * 1.7) - .10), .10 * S(t * 4.1 + i)); c.data.vertices.foreach_set("co", Q.tuch(-s, t, i).astype(np.float32).ravel()); c.data.update()      # Arme winken zum Abschied
 
 
 def rauch(W, P, t, g=1.):
@@ -519,7 +520,7 @@ def rauch(W, P, t, g=1.):
 
 def t01(W, t, u, T):
     """das Tor geht auf"""
-    W.da("alt", "sack"); a = aus(von(t, .05, .75), 2); t_grund(W, t, auf=a); f = W.f["alt"]; y = mix(2.35, 1.55, weich(von(t, .25, 1.6))); H = V(.26, y - .02, .56); gehen(f, 0, y, t, tempo=1.1, schau=(0, -2, 1.2), lid=.5 - .4 * a, braue=.5, mund=STRICH, hand_l=H, form_l="faust", richt_l=(0, 0, -1), hand_r=V(-.12, y - .24, 1.18) if t < 1.0 else None, richt_r=(1, -.2, .3), flaeche_r=(0, -1, 0)); setz(W.d["sack"], H + V(0, 0, -.21)); B.kamera(mixv((0, -1.35, 1.12), (0, -1.05, 1.12), u), (0, 1.7, 1.20), 32)
+    W.da("alt", "sack"); a = aus(von(t, .05, .75), 2); t_grund(W, t, auf=a); bpy.data.objects["t_L8"].data.energy = 34 * a; f = W.f["alt"]; y = mix(2.35, 1.55, weich(von(t, .25, 1.6))); H = V(.26, y - .02, .56); gehen(f, 0, y, t, tempo=1.1, schau=(0, -2, 1.2), lid=.5 - .4 * a, braue=.5, mund=STRICH, hand_l=H, form_l="faust", richt_l=(0, 0, -1), hand_r=V(-.12, y - .24, 1.18) if t < 1.0 else None, richt_r=(1, -.2, .3), flaeche_r=(0, -1, 0)); setz(W.d["sack"], H + V(0, 0, -.21)); B.kamera(mixv((0, -1.35, 1.12), (0, -1.05, 1.12), u), (0, 1.7, 1.20), 32)
 
 
 def bernd_steht(W, t, T, ort=(-.22, -.75, 0), **w):

@@ -118,7 +118,7 @@ def esszimmer(jahr="2027", gaeste=4, licht=1.):
         t = (i + .5) / len(W); x = -1.02 + 2.04 * t; z = 2.62 - .07 * 4 * t * (1 - t)
         if c != " ": B.objekt(f"e_wim{i}", [(x - .075, 1.98, z), (x + .075, 1.98, z), (x + .05, 1.978, z - .15), (x - .05, 1.978, z - .15)], [(0, 1, 2, 3)], mat(F[i % 5], .8, .1), weich=False); B.schrift(f"e_wb{i}", c, mat("#26262a" if i % 5 in (0, 2) else "#fff7e8", .7, 0), .115, (x, 1.970, z - .074), (90, 0, 0), None, .001, D.ANTON)
     lichterkette("e_lk1", (-2.25, 2.02, 2.60), (-1.05, 1.95, 2.66), .16, 9); lichterkette("e_lk2", (1.05, 1.95, 2.66), (2.25, 2.02, 2.60), .16, 9); lichterkette("e_lk3", (-2.25, 1.9, 2.62), (-2.25, -1.6, 2.62), .22, 16); lichterkette("e_lk4", (2.25, 1.9, 2.62), (2.25, -1.6, 2.62), .22, 16)
-    for i, c in enumerate(jahr): B.schrift(f"e_jahr{i}", c, mat("#f0b93a", .15, 0, glanz=1.), .36, (1.16 + (i % 2) * .26, 1.93, 2.20 - (i // 2) * .35), (90, 0, (i % 2) * -4 + 2), None, .035, D.ANTON)
+    for i, c in enumerate(jahr): B.schrift(f"e_jahr{i}", c, mat("#f0b93a", .15, 0, glanz=1.), .32, (1.065 + (i % 2) * .165, 1.93, 2.19 - (i // 2) * .31), (90, 0, (i % 2) * -4 + 2), None, .035, D.ANTON)
     for i, (x, y, z, f) in enumerate(((-1.18, 1.85, 2.28, "#d65b8d"), (-1.42, 1.88, 2.08, "#e2a21f"), (-1.12, 1.88, 1.98, "#3f8fbf"), (2.05, 1.5, 2.2, "#c23a2e"), (-2.05, .4, 2.2, "#e2a21f"), (2.1, -.2, 2.25, "#3f8fbf"))): D.ballon(f"e_bal{i}", (x, y, z), f, None, .6)
     baum("e_baum", (-1.78, 1.55, 0)); 
     for i, (x, y, b, h, f, f2) in enumerate(((-1.45, 1.20, .24, .18, "#c23a2e", "#f3ead7"), (-1.95, 1.05, .30, .22, "#3f8fbf", "#e2a21f"), (-1.62, .95, .18, .14, "#e2a21f", "#c23a2e"))): B.kasten(f"e_ges{i}", (b, b * .8, h), mat(f, .5, .1), (x, y, h / 2), .012); B.kasten(f"e_gb{i}", (b * 1.02, .035, h * 1.02), mat(f2, .4, 0), (x, y, h / 2), .004)
@@ -242,14 +242,41 @@ def zelle(karten=12):
 
 
 # ================================================================== 7. Gefängnistor im Schnee
+def tuch(d, t, p, n=9, g=.23):
+    """Taschentuch, an einer Ecke gehalten, weht dem winkenden Arm nach"""
+    a, b = np.meshgrid(np.linspace(0, 1, n), np.linspace(0, 1, n), indexing="ij"); q = -.35 + .55 * math.cos(t * 9.5 + p * 1.7); w = (a + b) / 2
+    x = a * math.cos(q) + b * math.cos(q - 1.45); z = a * math.sin(q) + b * math.sin(q - 1.45); return np.stack([d * (.335 + g * x + .012 * np.sin(6 * b + t * 11)), -.075 + .045 * w * np.sin(7 * a + 5 * b - t * 13 + p), .215 + g * z + .022 * w * np.sin(8 * a - t * 12 + p)], -1).reshape(-1, 3)
+
+
+def flur():
+    """Zellengang hinter dem offenen Tor; aus den Zellen winken Arme mit Taschentüchern. Rückgabe: Drehpunkte der Arme"""
+    un, ob, li = mat("#6f9a86", .6, .12, 30), mat("#e8dcbd", .85, .15, 30), mat("#4b6d5f", .5, .05); x, y0, y1, h = 1.02, 1.93, 5.2, 3.1; me = mat("#59646b", .4, .05, glanz=.4); boden("t_fb", -x, x, 1.62, y1, mat("#a9b0a0", .35, 0, bild=T + "beton.png", glanz=.35), .6); boden("t_fd", -x, x, y0, y1, ob, 1., h)
+    for s in (-1, 1):
+        for i, (a, b) in enumerate(((y0, 2.72), (3.42, 3.92), (4.62, y1))): seite(f"t_fu{s}{i}", s * x, a, b, 0, 1.12, un); seite(f"t_fo{s}{i}", s * x, a, b, 1.12, h, ob)
+        for i, y in enumerate((3.07, 4.27)):
+            seite(f"t_ft{s}{i}", s * x, y - .35, y + .35, 2.12, h, ob); flaeche(f"t_fz{s}{i}", [(s * (x + .30), y - .5, 0), (s * (x + .30), y + .5, 0), (s * (x + .30), y + .5, 2.3), (s * (x + .30), y - .5, 2.3)], mat("#20262b", .9, 0)); [B.zyl(f"t_fs{s}{i}{k}", .016, 2.12, me, (s * x, y - .30 + .10 * k, 0), n=10) for k in range(7)]; [B.kasten(f"t_fq{s}{i}{k}", (.05, .72, .05), me, (s * x, y, z), .012) for k, z in enumerate((.72, 1.62, 2.12))]
+            B.kasten(f"t_fn{s}{i}", (.02, .22, .14), mat("#f3ead2", .5, .05), (s * (x - .012), y - .52, 1.62), .006)
+        B.kasten(f"t_fl{s}", (.012, y1 - y0, .035), li, (s * (x - .008), (y0 + y1) / 2, 1.12), .004)
+    flaeche("t_fw0", [(-x, y1, 0), (x, y1, 0), (x, y1, 1.12), (-x, y1, 1.12)], un); flaeche("t_fw1", [(-x, y1, 1.12), (x, y1, 1.12), (x, y1, h), (-x, y1, h)], ob); B.kasten("t_fe", (.96, .06, 2.06), mat("#7d5233", .5, .12, 40), (0, y1 - .03, 1.03), .02); B.kasten("t_ff", (.34, .03, .34), licht_mat("#ffe6b0", 2.2), (0, y1 - .065, 1.62), .02); [B.zyl(f"t_fg{k}", .012, .34, me, (-.10 + .10 * k, y1 - .09, 1.45), n=8) for k in range(3)]
+    for i, y in enumerate((2.45, 3.25, 4.45)): B.kasten(f"t_fk{i}", (.90, .16, .06), me, (0, y, h - .05), .02); B.kasten(f"t_fr{i}", (.84, .11, .05), licht_mat("#fff3d6", 5.5), (0, y, h - .095), .02)
+    # Tafel an Ketten: zwölf Jahre sind 4.383 Tage
+    B.kasten("t_ta", (1.34, .05, .60), mat("#1d5a41", .6, .08), (0, 3.62, 2.24), .03); B.kasten("t_tb", (1.26, .02, .30), mat("#efe6cf", .7, .05), (0, 3.585, 2.12), .015); B.schrift("t_tt", "TAGE OHNE ANANAS", mat("#fff6df", .6, 0), .19, (0, 3.588, 2.40), (90, 0, 0), None, .002, D.ANTON, breit=1.20); B.schrift("t_tn", "4383", mat("#a5140d", .7, 0), .34, (0, 3.570, 2.12), (90, 0, 0), None, .002, D.ANTON); [B.rohr(f"t_tk{s}", [(s * .52, 3.62, 2.52), (s * .52, 3.62, h)], .010, me, n=6) for s in (-1, 1)]
+    W = []; tu = mat("#fbfaf4", .9, .5, 26)
+    for i, (s, y, z, hf, ae) in enumerate(((-1, 2.98, 1.28, "#e8a57c", "#d9772b"), (1, 3.14, 1.40, "#9a6242", "#d9772b"), (-1, 4.18, 1.44, "#c98a62", "#d9772b"), (1, 4.32, 1.22, "#f0b48f", "#d9772b"))):
+        e = B.leer(f"t_wi{i}", (s * (x + .04), y, z)); d = -s; B.rohr(f"t_wa{i}", [(0, 0, 0), (d * .14, -.02, .05), (d * .28, -.05, .16)], [.055, .052, .050], mat(ae, .8, .2, 40), e, 12); B.kugel(f"t_wb{i}", .058, mat("#f3ead2", .8, .2, 40), (d * .285, -.05, .165), e, 14, (1, 1, .55)); B.kugel(f"t_wh{i}", .062, mat(hf, .6, .2), (d * .325, -.055, .225), e, 16, (.95, .7, 1.12)); B.kugel(f"t_wd{i}", .024, mat(hf, .6, .2), (d * .285, -.085, .250), e, 10, (1, .9, 1.4))
+        n = 9; q = np.arange((n - 1) * n).reshape(n - 1, n)[:, :-1].ravel(); c = B.objekt(f"t_wt{i}", tuch(d, 0, i, n), np.stack([q, q + n, q + n + 1, q + 1], 1), tu, e); W.append((s, e, c))
+    B.lampe("t_L8", "AREA", (.25, -.35, 2.0), 0, "#ffe9cc", .7, (0, 1.9, 1.25))      # Licht aufs Gesicht, nur wenn er herauskommt
+    B.lampe("t_L6", "AREA", (0, 2.35, h - .16), 42, "#fff0d0", .9, (0, 2.6, 0)); B.lampe("t_L7", "AREA", (0, 4.45, h - .16), 34, "#fff0d0", .8, (0, 4.5, 0)); return W
+
+
 def tor():
     R = {}; zi = mat("#8d9298", .9, 0, bild=T + "ziegel_grau.png"); sn = mat("#eaf1ff", .7, .35, 30); knete("t_schnee", beulig(kas((0, -.6, -.06), (3.6, 2.9, .08), .03), .022, .7, 4), sn, .05); wand("t_w", -3.4, 3.4, 0, 2.7, 1.8, zi, .6, (-.72, .72, 0, 2.12)); B.kasten("t_kr", (6.8, .34, .14), mat("#6a6f76", .8, .2), (0, 1.9, 2.76), .02); knete("t_ks", beulig(kap((-3.2, 1.86, 2.85), (3.2, 1.86, 2.85), .075), .02, .4, 3), sn, .025)
     me = mat("#4c5a63", .4, .06, glanz=.4)
     for i in range(2): z = 3.02 + .13 * i; B.rohr(f"t_dr{i}", [(-3.2 + .0185 * k + .075 * math.cos(k * .62), 1.9 + .05 * math.sin(k * .62), z + .085 * math.sin(k * .62)) for k in range(346)], .006, mat("#9aa3a8", .3, 0, glanz=.5), n=6)
-    [B.kasten(f"t_p{x}", (.20, .30, 2.24), mat("#6a6f76", .8, .2), (x, 1.80, 1.12), .02) for x in (-.82, .82)]; B.kasten("t_st", (1.84, .30, .20), mat("#6a6f76", .8, .2), (0, 1.80, 2.22), .02); B.kasten("t_sch", (.86, .03, .24), mat("#efe7d6", .5, .05), (0, 1.63, 2.42), .012); B.schrift("t_jva", "GEFÄNGNIS", mat("#23262c", .7, 0), .17, (0, 1.61, 2.42), (90, 0, 0), None, .002, D.ANTON, breit=.76); R["tuer"] = []
+    [B.kasten(f"t_p{x}", (.20, .29, 2.13), mat("#6a6f76", .8, .2), (x, 1.80, 1.06), .02) for x in (-.82, .82)]; B.kasten("t_st", (1.84, .30, .20), mat("#6a6f76", .8, .2), (0, 1.80, 2.22), .02); B.kasten("t_sch", (.86, .03, .24), mat("#efe7d6", .5, .05), (0, 1.63, 2.42), .012); B.schrift("t_jva", "GEFÄNGNIS", mat("#23262c", .7, 0), .17, (0, 1.61, 2.42), (90, 0, 0), None, .002, D.ANTON, breit=.76); R["tuer"] = []
     for s in (-1, 1):
         h = B.leer(f"t_t{s}", (s * .72, 1.80, 0)); B.kasten(f"t_tb{s}", (.71, .07, 2.08), me, (-s * .36, 0, 1.06), .015, h); [B.kasten(f"t_tr{s}{k}", (.60, .03, .07), mat("#3d4950", .4, .06), (-s * .36, -.045, z), .012, h) for k, z in enumerate((.35, 1.05, 1.75))]; [B.kugel(f"t_ni{s}{k}", .017, mat("#9aa3a8", .3, 0, glanz=.6), (-s * (.12 + .16 * (k % 4)), -.065, (.35, 1.05, 1.75)[k // 4]), h, 10) for k in range(12)]; R["tuer"].append((s, h))
-    R["hof"] = flaeche("t_hof", [(-1.8, 3.3, 0), (1.8, 3.3, 0), (1.8, 3.3, 3.6), (-1.8, 3.3, 3.6)], licht_mat("#ffe2ae", 1.3)); flaeche("t_hb", [(-1.4, 1.85, .025), (1.4, 1.85, .025), (1.4, 3.3, .025), (-1.4, 3.3, .025)], sn)
+    R["winker"] = flur()
     # Laterne, Klapptisch, Grill, Kabel
     B.zyl("t_lm", .03, 2.0, me, (-1.35, 1.05, 0), n=16); knete("t_lk", zus(.02, kas((-1.35, 1.05, 2.12), (.10, .10, .13), .02)), licht_mat("#ffd98a", 7.), .010); B.kasten("t_ld", (.28, .28, .05), me, (-1.35, 1.05, 2.28), .02); knete("t_ls", beulig(ell((-1.35, 1.05, 2.32), (.15, .15, .05)), .006, .1, 1), sn, .010); B.lampe("t_L0", "POINT", (-1.30, .90, 1.98), 26, "#ffcf80", .12)
     R["tisch"] = B.leer("t_tisch", (0, 0, 0)); ho = mat("#8a5632", .5, .15, 50); B.kasten("t_tp", (.92, .52, .04), ho, (0, 0, .54), .015, R["tisch"]); [B.rohr(f"t_be{x}{y}", [(x * .38, y * .20, 0), (x * .30, y * .20, .27), (x * .22, y * .20, .53)], .018, me, R["tisch"], 8) for x in (-1, 1) for y in (-1, 1)]; R["grill"], R["pf"] = D.grill("t_grill", (0, 0, .56), (0, 0, 90), ohne=(1,), kabel=False, eltern=R["tisch"]); R["kabel"] = B.rohr("t_kab", [(x * 1., math.sin(x * 2.2) * .10, 0) for x in np.linspace(0, 1, 24)], .012, mat("#e77e2c", .5, 0), n=8)

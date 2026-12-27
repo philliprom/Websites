@@ -1,6 +1,6 @@
 """wie mix8, zusätzlich: Sätze dürfen nicht ineinanderlaufen (Lücke unter .08 s oder lauter als −22 dB kostet), in Abschnitt 2 bis zu zwei Wechsel"""
 import os
-S = os.environ["WERKZEUG"]; q = open(S + "/f8/mix8.py").read().rsplit('\nif __name__ == "__main__":', 1)[0]; exec(compile(q, "m", "exec"))
+S = os.environ["WERKZEUG"]; q = open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "mischen.py")).read().rsplit('\nif __name__ == "__main__":', 1)[0]; exec(compile(q, "m", "exec"))
 import soundfile as sf
 _G = {}
 def fuge(t, v, z):

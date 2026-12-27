@@ -27,8 +27,13 @@ PAUSE_ZEILE = {"l01": 0.24, "l02": 0.30}                # im Einstieg enger: Sti
 # {(Zeile, Wort): s} Sätze, die ohne Atempause aneinanderstoßen, bekommen Luft; nur dort, wo das Original fast still ist.
 # BLENDE {(Zeile, Wort): (aus, ein)}: Ausklang und Einsatz an einer Stelle anders als 30/12 ms.
 LUFT = {("l01", 4): .18, ("l09", 7): .10, ("l11", 3): .14, ("l11", 4): .24,      # Spannung vor „Ananas“, dann braucht der Kommissar einen Moment
-        ("l21", 8): .12, ("l22", 7): .10, ("l23", 5): .10, ("l25", 14): .16}      # kurzer Atem vor der Pointe
+        ("l21", 8): .12, ("l22", 7): .10, ("l23", 5): .10, ("l25", 14): .16,      # kurzer Atem vor der Pointe
+        # Vielfache von 1/15 s: So behalten alle übrigen Einstellungen ihre Länge, fertig gerechnete Bilder werden nur umnummeriert (umziehen.py)
+        ("l04", 4): 2 / 15, ("l09", 5): 1 / 15, ("l13", 5): 2 / 15, ("l15", 12): 2 / 15, ("l16", 1): 3 / 15, ("l17", 5): 1 / 15,
+        ("l19", 18): 3 / 15, ("l21", 5): 3 / 15, ("l22", 3): 2 / 15}
 BLENDE = {}
+# STELLE {(Zeile, Wort): Abstand zum Wortende in s}, wo die leiseste Stelle falsch läge (Verschluss vor dem t, Rest vom f)
+STELLE = {("l17", 5): .018, ("l19", 18): .074}
 NACHLAUF = 0.98                                         # nach dem letzten Wort: Schild „RICHTERIN“, dann Schleife zum Anfang
 
 
@@ -78,7 +83,7 @@ def luft_geben(x, W, erstes):
         e, _ = huelle(x)
         g = uniform_filter1d(e, 3)
         a, b = int(W[k][2] * 100) - 1, int(W[k + 1][1] * 100) + 2
-        m = int((a + np.argmin(g[a:b])) * SR / 100)
+        m = int((W[k][2] + STELLE[zeile, nr]) * SR) if (zeile, nr) in STELLE else int((a + np.argmin(g[a:b])) * SR / 100)
         q = np.cumsum(np.r_[0, x ** 2])
         s = min(range(0, len(x) - n, 240), key=lambda i: q[i + n] - q[i] if (q[i + n] - q[i]) / n > 1e-9 else np.inf)
         ruhe = x[s:s + n].copy()
