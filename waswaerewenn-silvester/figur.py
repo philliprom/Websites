@@ -85,8 +85,8 @@ class Figur:
         # ---- Augen: Kugel, Pupille (Kappe), Ober- und Unterlid (halbe Schalen)
         s.augen = []; r = q["auge"]; weiss, schwarz = mat("#f7f4ec", .18, 0, glanz=.6), mat(q["iris"], .12, 0, glanz=1.); ld = mat(q["lidfarbe"] or q["haut"], .5, .08, 60); wk = np.linspace(0, np.pi / 2, 12)
         for x in (-1, 1):
-            e = B.leer(f"{name}_auge{x}", (x * q["auge_x"], -k[1] * .80, q["auge_z"]), s.kopf); B.kugel(f"{name}_weiss{x}", r, weiss, eltern=e, n=32)
-            p = B.leer(f"{name}_blick{x}", (0, 0, 0), e); w = np.linspace(0, .50, 9); B.dreh(f"{name}_pupille{x}", [(max(0, r * 1.012 * math.sin(a)), r * 1.012 * math.cos(a)) for a in w], schwarz, eltern=p, rot=(90, 0, 0), n=28, zu=False)
+            e = B.leer(f"{name}_auge{x}", (x * q["auge_x"], -k[1] * .80, q["auge_z"]), s.kopf); B.kugel(f"{name}_weiss{x}", r, weiss, eltern=e, n=56)
+            p = B.leer(f"{name}_blick{x}", (0, 0, 0), e); w = np.linspace(0, .50, 13); B.dreh(f"{name}_pupille{x}", [(max(0, r * 1.012 * math.sin(a)), r * 1.012 * math.cos(a)) for a in w], schwarz, eltern=p, rot=(90, 0, 0), n=72, zu=False)     # rund, auch wenn die Kamera ganz nah ist
             L = []
             for ob in (1, -1):                                                   # halbe Schale, Drehachse x durch die Augenmitte
                 d = B.leer(f"{name}_lid{x}{ob}", (0, 0, 0), e); P = [(r * 1.09 * math.cos(a), ob * r * 1.09 * math.sin(a)) for a in wk] ; P = [(r * 1.0, 0)] + P[:-1] + [(0, ob * r * 1.09)]
@@ -226,8 +226,9 @@ def _hut(s, art, farbe):
 def brille(farbe="#2a2320", r=.068, dick=.0065):
     def f(s):
         q = s.sp; y = -q["kopf"][1] * .80 - q["auge"] * .98; m = mat(farbe, .3, 0, glanz=.6)
-        for x in (-1, 1): knete(f"{s.name}_glas{x}", ring((x * q["auge_x"], y, q["auge_z"] - .004), r, dick, (90, 0, 0)), m, .0045, s.kopf); B.rohr(f"{s.name}_buegel{x}", B.bogen((x * (q["auge_x"] + r), y + .004, q["auge_z"]), (x * .2, y + .06, q["auge_z"]), (x * .195, .02, .03), 8), dick * .8, m, s.kopf, 8)
-        B.rohr(f"{s.name}_steg", B.bogen((-(q["auge_x"] - r) - .002, y, q["auge_z"] + .012), (0, y - .012, q["auge_z"] + .03), (q["auge_x"] - r + .002, y, q["auge_z"] + .012), 8), dick * .85, m, s.kopf, 8)
+        for x in (-1, 1): knete(f"{s.name}_glas{x}", ring((x * q["auge_x"], y, q["auge_z"] - .004), r, dick, (90, 0, 0)), m, .0032, s.kopf); B.rohr(f"{s.name}_buegel{x}", B.bogen((x * (q["auge_x"] + r), y + .004, q["auge_z"]), (x * .2, y + .06, q["auge_z"]), (x * .195, .02, .03), 8), dick * .8, m, s.kopf, 8)
+        if q["auge_x"] - r < .006: knete(f"{s.name}_steg", kap((-.013, y - .002, q["auge_z"] + .026), (.013, y - .002, q["auge_z"] + .026), dick), m, .0026, s.kopf)     # Gläser berühren sich: kurzer glatter Steg darüber
+        else: B.rohr(f"{s.name}_steg", B.bogen((-(q["auge_x"] - r) - .002, y, q["auge_z"] + .012), (0, y - .012, q["auge_z"] + .03), (q["auge_x"] - r + .002, y, q["auge_z"] + .012), 8), dick * .85, m, s.kopf, 8)
     return f
 
 
