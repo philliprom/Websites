@@ -257,7 +257,7 @@ def jens_nah(W, t, T, a, y0=.70, y1=.02, x=0., mug="becher", **w):
 
 def b01(W, t, u, T):
     """Haken: Jens klatscht mit dem Gesicht fast an die Linse"""
-    W.da("jens", "becher", "koll2", "koll4"); a = aus(von(t, -.02, .20), 3); jens_nah(W, t, T, a); kollegen(W, t, 1., (0, -2, 1.1), LAECHELN); B.kamera(mixv((0, -.88, 1.13), (0, -.80, 1.13), u), (0, .1, 1.145), 25, 2.2 * S(t * 2.3))
+    W.da("jens", "becher", "koll2", "koll4"); a = aus(von(t, -.02, .20), 3); jens_nah(W, t, T, a, y0=.17); kollegen(W, t, 1., (0, -2, 1.1), LAECHELN); B.kamera(mixv((0, -.88, 1.13), (0, -.80, 1.13), u) - V(0, .46 * (1 - a), -.02 * (1 - a)), (0, .1, 1.145), 25, 2.2 * S(t * 2.3))     # Jens steht vor dem Tisch, den Satz nach vorn macht die Kamera
 
 
 def b02(W, t, u, T):
