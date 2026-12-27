@@ -130,7 +130,7 @@ def _wort(w, gr, farbe, rand):
 
 
 def titel(B, t):
-    a, e = .22, 3.05
+    a, e = -.16, 3.05                                                            # steht schon im ersten Bild: wer vorbeiwischt, soll die Frage sofort lesen
     if not a <= t < e: return
     ab = clip01((e - t) / .16)
     for i, (z, pf, gr, f, g, y) in enumerate((("WAS WÄRE, WENN …", ANTON, 62, SCHWARZ, GELB, 338), ("du an Silvester einfach", NUNITO, 56, SCHWARZ, WEISS, 428), ("nichts machst?", NUNITO, 56, SCHWARZ, WEISS, 508))):
