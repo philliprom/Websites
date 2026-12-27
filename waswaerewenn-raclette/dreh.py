@@ -15,6 +15,7 @@ def punkt(p):
 def stelle(W, sid, t, u, T):
     W.T = T; R.grund(W); r = getattr(R, sid)(W, t, u, T)
     a, b = getattr(R, "HUB", {}).get(sid, (0, 0)); bpy.context.scene.camera.data.shift_y = -(a + (b - a) * min(1., max(0., u)) ** .7) / 1920
+    if W.name in ("strasse", "gericht", "tor"): S = W.R["schnee"]; R.Q.schneit(S, *S["letzt"], linse=bpy.context.scene.camera.location)
     if hasattr(W, "konf"):                                                       # Konfetti nicht direkt vor der Linse
         c = bpy.context.scene.camera.matrix_world.translation
         for o, *_ in W.konf:

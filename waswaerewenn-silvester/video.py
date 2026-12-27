@@ -149,7 +149,9 @@ def _laufband():
 
 def nachrichten(B, t, T, zeile, neu, band=True):
     """erfundener Sender „GLOTZE 24“: Eilmeldung, Schlagzeile, Laufband, Bildzeilen"""
-    B[::4] *= .90; q = aus(t / .20) if neu else 1.; y0, x1 = 1006, BW; dy = (1 - q) * 60
+    B[::4] *= .90
+    if not band: setze(B, kasten("LIVE", ANTON, 40, WEISS, ROT, 18, 6, 8), 118, 330, 1, 0, 1 if (T * 1.5) % 1 < .75 else .55); setze(B, kasten("GLOTZE 24", ANTON, 40, SCHWARZ, GELB, 18, 6, 8), 810, 330); return
+    q = aus(t / .20) if neu else 1.; y0, x1 = 1006, BW; dy = (1 - q) * 60
     def flaeche(a, b, f, x=0, w=BW): B[int(a + dy):int(b + dy), x:x + w] = np.array(f, np.float32) * q + B[int(a + dy):int(b + dy), x:x + w] * (1 - q)
     flaeche(y0, y0 + 56, ROT, 0, 420); flaeche(y0 + 56, y0 + 166, (246, 246, 248)); flaeche(y0 + 166, y0 + 220, (24, 24, 30)); setze(B, text("EILMELDUNG", ANTON, 38, WEISS, 0, SCHWARZ, False), 206, y0 + 28 + dy, 1, 0, q); z = clip01(t / .16); gr = passt(ANTON, 66, zeile, 830); im = text(zeile, ANTON, gr, SCHWARZ, 0, SCHWARZ, False); setze(B, im, 56 + im.shape[1] / 2 + (1 - aus(z)) * 40, y0 + 111 + dy, 1, 0, z * q)
     L = _laufband(); o = int(T * 210) % L.shape[1]; s = np.concatenate([L, L], 1)[:, o:o + BW]; a = int(y0 + 166 + dy); B[a:a + 54] = s * q + B[a:a + 54] * (1 - q)

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 PLAN = json.load(open(os.path.join(HERE, "build", "plan.json")))
 
-V = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out", "waswaerewenn_raclette.mp4")
+V = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out", "waswaerewenn_silvester.mp4")
 B, H = 135, 240
 
 

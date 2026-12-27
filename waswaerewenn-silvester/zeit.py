@@ -23,18 +23,14 @@ import story as ST  # noqa: E402
 SR = 48000
 START = 0.08                                            # erste Silbe
 PAUSE = float(os.environ.get("PAUSE", ".36"))           # höchste Stille am Stück (in der Hörprobe .45; Comedy braucht Tempo)
-PAUSE_ZEILE = {"l01": 0.24, "l02": 0.30}                # im Einstieg enger: Stille in dieser Zeile und direkt davor
+PAUSE_ZEILE = {}                                        # {Zeile: s} engere Stille in einer Zeile und direkt davor
 # {(Zeile, Wort): s} Sätze, die ohne Atempause aneinanderstoßen, bekommen Luft; nur dort, wo das Original fast still ist.
 # BLENDE {(Zeile, Wort): (aus, ein)}: Ausklang und Einsatz an einer Stelle anders als 30/12 ms.
-LUFT = {("l01", 4): .18, ("l09", 7): .10, ("l11", 3): .14, ("l11", 4): .24,      # Spannung vor „Ananas“, dann braucht der Kommissar einen Moment
-        ("l21", 8): .12, ("l22", 7): .10, ("l23", 5): .10, ("l25", 14): .16,      # kurzer Atem vor der Pointe
-        # Vielfache von 1/15 s: So behalten alle übrigen Einstellungen ihre Länge, fertig gerechnete Bilder werden nur umnummeriert (umziehen.py)
-        ("l04", 4): 2 / 15, ("l09", 5): 1 / 15, ("l13", 5): 2 / 15, ("l15", 12): 2 / 15, ("l16", 1): 3 / 15, ("l17", 5): 1 / 15,
-        ("l19", 18): 3 / 15, ("l21", 5): 3 / 15, ("l22", 3): 2 / 15}
+LUFT = {}
 BLENDE = {}
 # STELLE {(Zeile, Wort): Abstand zum Wortende in s}, wo die leiseste Stelle falsch läge (Verschluss vor dem t, Rest vom f)
-STELLE = {("l17", 5): .018, ("l19", 18): .074}
-NACHLAUF = 0.98                                         # nach dem letzten Wort: Schild „RICHTERIN“, dann Schleife zum Anfang
+STELLE = {}
+NACHLAUF = 0.90                                         # nach dem letzten Wort: dein Gesicht, dann Schleife zum Anfang
 
 
 def laden(p):

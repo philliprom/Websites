@@ -1,6 +1,6 @@
 # Was wäre, wenn … du beim Raclette das falsche Pfännchen nimmst?
 
-3D-Komödie im Knet-Look, 64 s, 9:16. Eigene Geschichte im Format der „Was wäre, wenn“-Videos, die Ende Dezember 2026 viral gingen
+3D-Komödie im Knet-Look, 66 s, 9:16. Eigene Geschichte im Format der „Was wäre, wenn“-Videos, die Ende Dezember 2026 viral gingen
 (Analyse in `../KANAELE.md`, Abschnitt „Was gerade viral geht“). Ein Erzähler (Stimme B), kein Beat, keine Effekte.
 
 **Ablauf der Geschichte:** falsches Pfännchen → Onkel Bernd hat elf Minuten gewartet → Tante Gabi ruft die Polizei → SEK durchs
@@ -15,7 +15,7 @@ Der letzte Satz läuft in den ersten zurück.
 | `story.py` | Text (26 Zeilen, 251 Wörter) und Sprechfassung |
 | `stimme/` | Aufnahme aus den besten Takes (`wahl.json`, `aufnahmen/b_ganz.wav` mit Wasserzeichen) |
 | `zeit.py` → `timeline.json` | Pausen, Wortzeiten |
-| `einstellungen.py`, `schnittplan.py` → `build/plan.json` | 61 Einstellungen, an Wörter gebunden, im Mittel 1,05 s |
+| `einstellungen.py`, `schnittplan.py` → `build/plan.json` | 61 Einstellungen, an Wörter gebunden, im Mittel 1,08 s |
 | `bau.py`, `figur.py`, `cast.py`, `dinge.py`, `kulissen.py`, `bilder.py` | Baukasten: Knetformen, bewegliche Figuren, Requisiten, acht Kulissen, gezeichnete Bilder |
 | `regie.py` | Was in jeder Einstellung passiert; `HUB` hebt das Bild an, damit Münder über den Untertiteln stehen |
 | `dreh.py`, `rechnen.sh` | Probebilder und alle Bilder rechnen (Blender/Cycles auf der CPU) |

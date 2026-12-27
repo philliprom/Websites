@@ -47,8 +47,9 @@ def schnee(name, n=220, x=(-2, 2), y=(-1.5, 2.5), z=(0, 3), r=.011, s=1, eltern=
     V = (P[:, None] + O[None] * G[:, None, None]).reshape(-1, 3); Q = (D8[None] + 12 * np.arange(n)[:, None, None]).reshape(-1, 3); o = B.objekt(name, V, Q, licht_mat("#eef4ff", 1.1), eltern); return dict(o=o, P=P, G=G, O=O, z=z, v=q.uniform(.55, 1., n), w=q.uniform(0, 6.28, n))
 
 
-def schneit(S, t, tempo=.75, wind=.12):
-    P = S["P"].copy(); z0, z1 = S["z"]; P[:, 2] = z0 + (P[:, 2] - z0 - t * tempo * S["v"]) % (z1 - z0); P[:, 0] += np.sin(t * 1.3 + S["w"]) * .05 + wind * np.sin(t * .4 + S["w"] * .3); S["o"].data.vertices.foreach_set("co", (P[:, None] + S["O"][None] * S["G"][:, None, None]).astype(np.float32).ravel()); S["o"].data.update()
+def schneit(S, t, tempo=.75, wind=.12, linse=None):
+    """linse = Ort der Kamera: Flocken direkt davor bleiben weg, sonst sind sie groß und eckig"""
+    S["letzt"] = (t, tempo, wind); P = S["P"].copy(); z0, z1 = S["z"]; P[:, 2] = z0 + (P[:, 2] - z0 - t * tempo * S["v"]) % (z1 - z0); P[:, 0] += np.sin(t * 1.3 + S["w"]) * .05 + wind * np.sin(t * .4 + S["w"] * .3); S["o"].data.vertices.foreach_set("co", (P[:, None] + S["O"][None] * (S["G"] * (1 if linse is None else np.clip((np.linalg.norm(P - np.array(linse), axis=1) - .55) / .25, 0, 1)))[:, None, None]).astype(np.float32).ravel()); S["o"].data.update()
 
 
 def baum(name, ort, h=1.55, farben=("#e2a21f", "#c23a2e", "#d65b8d", "#f3ead7"), eltern=None):

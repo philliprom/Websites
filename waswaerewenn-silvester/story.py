@@ -13,7 +13,7 @@ ZEILE = {
     "l10": "Da weint auch der Notarzt.",
     "l11": "Abends kommt es in den Nachrichten: Mann hat an Silvester nichts vor.",
     "l12": "Dein Nachbar ist fassungslos: Er hat doch immer so nett gegrüßt!",
-    "l13": "Im Bundestag gibt es eine Schweigeminute.",
+    "l13": "Der Bundestag legt eine Schweigeminute ein.",
     "l14": "Es gibt eine Spendengala. Kinder schlachten ihr Sparschwein. Am Ende sind es vier Millionen Euro und ein Raclettegrill.",
     "l15": "Du rufst an: Ich will doch nur schlafen! Der Moderator kann nicht mehr.",
     "l16": "Dann ist Silvester. Couch. Decke. Endlich Ruhe.",
