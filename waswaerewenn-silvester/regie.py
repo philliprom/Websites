@@ -347,6 +347,8 @@ def b12(W, t, u, T):
 
 def cover(W, t, u, T):
     """Titelbild: du mit deinem eigenen Foto samt Trauerflor, davor die Kerze"""
+    for o in bpy.data.objects:                                                    # Tafel leer: die Schrift käme sonst hinter dem Titelschild hervor
+        if o.name.startswith(("b_tt", "b_tk", "b_tx", "b_tp", "b_ac")): o.hide_render = True
     W.T = .2; W.da("du", "foto", "blumen", "kerze", "koll1", "koll3"); licht_buero(W, .84); gedenken(W, (-.20, .62, 7), (.09, .56), (-.40, .60)); kollegen(W, 0, 1., (0, 1.2, .8), WEIN); fotohalter(W, 0, 1.); B.kamera((.0, -.34, 1.14), (.0, 1.1, 1.00), 37)
 
 
