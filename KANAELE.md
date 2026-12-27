@@ -271,5 +271,15 @@ wie bei den Treffern, Geschichte, Figuren und Bilder sind eigene.
 2.562 bis 6.432 Aufrufe, die letzten zwei Folgen dieser Art aber nur 611 und 1.098. Die roten Akten 706 bis 855.
 Bester Wert bleibt S1F4 „Heiligabend“ mit 152.600: Das Thema passte genau zum Tag.
 
-**Noch nicht umgesetzt:** „Und, was machst du an Silvester?“ (eine vage Antwort, am Ende feiert das ganze Land im Wohnzimmer);
-„Guten Rutsch“, und dann gehen beide in dieselbe Richtung.
+**Zweites Video im selben Format:** `waswaerewenn-silvester/` („Was wäre, wenn du an Silvester einfach nichts machst?“). Figuren,
+Requisiten und Skripte stammen aus dem Raclette-Projekt, neu sind Text, sieben Kulissen und die Einstellungen.
+
+**Weitere eigene Ideen in diesem Format (noch nicht gebaut):**
+- „… du Oma ehrlich sagst, dass dir der Pulli nicht gefällt?“ (27. bis 30.12., Umtauschzeit)
+- „… du am 1. Januar ins Fitnessstudio gehst?“ (1. bis 5.1., Vorsätze; alle anderen hatten dieselbe Idee)
+- „… du am 20. Januar noch ‚Frohes Neues‘ sagst?“ (Mitte Januar)
+- „Guten Rutsch“, und dann gehen beide in dieselbe Richtung (30. und 31.12.)
+
+**Bauplan für die Texte:** Peinlichkeit, die jeder kennt → jemand nimmt sie viel zu ernst → Polizei, Nachrichten, Gericht oder
+Bundestag → Zeitsprung → gespielt rührendes Wiedersehen → Pointe, die alles zusammenführt und in den ersten Satz zurückläuft.
+Rund 250 Wörter, 60 Einstellungen, eine früh gezeigte Sache kommt mindestens zweimal wieder.
