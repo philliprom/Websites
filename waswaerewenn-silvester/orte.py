@@ -144,7 +144,7 @@ def lampe_steh(name, ort, farbe="#e2a21f"):
 
 def wecker(name, std=22, mi=0):
     """runder Wecker, Zifferblatt nach −y, Ursprung unten"""
-    o = B.leer(name); r = .085; m = mat("#c23a2e", .3, .05, glanz=.7); B.zyl(name + "_g", r, .06, m, (0, .03, r + .02), o, (90, 0, 0), .012, 34); B.zyl(name + "_z", r * .88, .004, mat("#fdf8ea", .5, 0), (0, -.028, r + .02), o, (90, 0, 0), .001, 32); [B.kugel(f"{name}_b{s}", .034, m, (s * .048, 0, 2 * r + .028), o, 16, (1, 1, .75)) for s in (-1, 1)]; [B.rohr(f"{name}_f{s}", [(s * .045, 0, .04), (s * .062, 0, .0)], .009, m, o, 8) for s in (-1, 1)]
+    o = B.leer(name); r = .085; m = mat("#c23a2e", .3, .05, glanz=.7); B.zyl(name + "_g", r, .06, m, (0, .03, r + .02), o, (90, 0, 0), .012, 96); B.zyl(name + "_z", r * .88, .004, mat("#fdf8ea", .5, 0), (0, -.028, r + .02), o, (90, 0, 0), .001, 96); [B.kugel(f"{name}_b{s}", .034, m, (s * .048, 0, 2 * r + .028), o, 48, (1, 1, .75)) for s in (-1, 1)]; [B.rohr(f"{name}_f{s}", [(s * .045, 0, .04), (s * .062, 0, .0)], .009, m, o, 18) for s in (-1, 1)]
     for i in range(12): a = math.radians(i * 30); B.kasten(f"{name}_t{i}", (.004, .002, .014 if i % 3 else .020), mat("#23262c", .6, 0), (math.sin(a) * r * .72, -.0335, r + .02 + math.cos(a) * r * .72), 0, o, (0, math.degrees(a), 0))
     for l, w, d in ((.040, (std % 12 + mi / 60) * 30, .0045), (.060, mi * 6, .003)): g = B.leer(f"{name}_h{l}", (0, -.036, r + .02), o, (0, w, 0)); B.kasten(f"{name}_hh{l}", (d * 2, .003, l), mat("#23262c", .5, 0), (0, 0, l / 2), .001, g)
     return o
@@ -367,8 +367,8 @@ def skyline(name, y, x0, x1, wand_, dach, fenster, s=4, an=.6):
 
 def mond(name, r=.55):
     """Mond mit Kratern an einer Zugschnur; Rückgabe (Gruppe, Körper, Schnur, Knauf)"""
-    o = B.leer(name); q = np.random.default_rng(12); f = ell((0, 0, 0), (r, r, r)); K = []
-    for i in range(9): a = q.uniform(math.radians(200), math.radians(340)); h = q.uniform(-.75, .75); c = np.array((math.cos(a) * math.sqrt(1 - h * h), math.sin(a) * math.sqrt(1 - h * h), h)); g = q.uniform(.13, .27) * r; K.append(ell(c * (r + g * .45), (g,) * 3))
+    o = B.leer(name); f = ell((0, 0, 0), (r, r, r)); K = []                       # Krater nur auf der Scheibe, am Rand würden sie den Umriss anschneiden
+    for x, z, g in ((-.40, .27, .26), (.27, .42, .17), (.06, -.03, .12), (.45, -.10, .22), (-.16, -.48, .20), (-.60, -.15, .12), (.24, -.54, .13), (-.06, .62, .11)): c = np.array((x, -math.sqrt(1 - x * x - z * z), z)); g *= r; K.append(ell(c * (r + g * .45), (g,) * 3))
     k = knete(name + "_k", weg(.03 * r, f, *K), mat("#ffe39a", .85, .30, 12, leucht=.62), .028 * r, o); return o, k
 
 
@@ -391,7 +391,7 @@ def platz(morgen=False):
         u = B.leer("o_uhr", (0, 6.4, 0)); B.kasten("o_uw", (3.5, .16, 1.5), mat("#0c0f1e", .3, 0, glanz=.6), (0, 0, 3.55), .05, u); B.kasten("o_ur", (3.66, .10, 1.66), licht_mat("#ffcf5a", 2.4), (0, .05, 3.55), .06, u); [B.kasten(f"o_um{s}", (.12, .12, 3.0), mat("#2a2f45", .5, 0, glanz=.4), (s * 1.5, .04, 1.5), .02, u) for s in (-1, 1)]; R["zeit"] = B.schrift("o_uz", "23:59:57", licht_mat("#ffffff", 3.4), .86, (0, -.09, 3.66), (90, 0, 0), u, .003, D.ANTON); R["zeit"].scale = (.93,) * 3; B.schrift("o_ut", "NUR FÜR DICH", licht_mat("#ffcf5a", 3.), .27, (0, -.09, 3.02), (90, 0, 0), u, .002, D.ANTON); R["uhr"] = u
         # Anzeigetafel der Bahn
         a = B.leer("o_tafel", (0, 0, 0)); B.kasten("o_ta", (1.46, .10, .92), mat("#16234a", .35, 0, glanz=.5), (0, 0, 1.62), .03, a); B.kasten("o_tb", (1.54, .06, 1.0), mat("#e8ecf4", .4, 0, glanz=.5), (0, .03, 1.62), .035, a); B.zyl("o_tm", .045, 1.2, mat("#8f98a8", .3, 0, glanz=.6), (0, .05, 0), a, n=16)
-        [B.schrift(f"o_t{i}{k}", z, licht_mat(f, 2.6), .105, (x, -.056, 1.94 - .165 * i), (90, 0, 0), a, .001, D.ANTON, mitte=False) for i, (l, r_, o_) in enumerate((("ZUG", "ZIEL", "ANKUNFT"), ("ICE 1", "DEINE COUCH", "PÜNKTLICH"), ("ICE 2", "DEINE COUCH", "PÜNKTLICH"), ("RE 5", "DEINE COUCH", "PÜNKTLICH"), ("S 8", "DEINE COUCH", "PÜNKTLICH"))) for k, (z, x, f) in enumerate(((l, -.68, "#ffffff"), (r_, -.42, "#ffffff"), (o_, .17, "#ffffff" if i == 0 else "#8dff9a")))]; R["tafel"] = a
+        [B.schrift(f"o_t{i}{k}", z, licht_mat(f, 2.6), .138, (x, -.056, 1.94 - .165 * i), (90, 0, 0), a, .001, D.ANTON, mitte=False) for i, (l, r_, o_) in enumerate((("ZUG", "ZIEL", "ANKUNFT"), ("107", "DEINE COUCH", "PÜNKTLICH"), ("212", "DEINE COUCH", "PÜNKTLICH"), ("31", "DEINE COUCH", "PÜNKTLICH"), ("8", "DEINE COUCH", "PÜNKTLICH"))) for k, (z, x, f) in enumerate(((l, -.68, "#ffffff"), (r_, -.42, "#ffffff"), (o_, .17, "#ffffff" if i == 0 else "#8dff9a")))]; R["tafel"] = a
         # Mond, Schnur, Leiter
         R["mond"], R["mondk"] = mond("o_mo", .62); R["schnur"] = B.rohr("o_mos", [(0, 0, 0), (0, 0, -.5), (0, 0, -1.)], .009, mat("#f3ead7", .7, .1), n=8); R["knauf"] = knete("o_mok", zus(.01, ell((0, 0, 0), (.035, .035, .045)), kap((0, 0, 0), (0, 0, .06), .014)), mat("#c23a2e", .3, .05, glanz=.6), .005); R["leiter"] = leiter("o_lei", 2.7)
         R["l1"] = B.lampe("o_L1", "AREA", (-1.8, -2.8, 2.9), 88, "#dbe2ff", 1.4, (0, .4, .8)); R["l2"] = B.lampe("o_L2", "AREA", (1.9, -2.2, 1.9), 44, "#ffcf9a", 1.1, (0, .4, .8)); R["l3"] = B.lampe("o_L3", "AREA", (0, 2.4, 3.2), 60, "#ffd89a", 1.8, (0, .3, .6)); R["sonne"] = B.lampe("o_S", "SUN", (0, -6, 9), 1.25, "#c2cdff", 8, (0, 8, 0)); R["nacht"] = B.lampe("o_N", "POINT", (.9, -.5, 1.0), 0, "#ffb866", .12)

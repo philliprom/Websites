@@ -74,7 +74,7 @@ class Figur:
         # ---- Kopf
         k, j = q["kopf"], q["kinn"]; n, nl = q["nase"]; o = q["ohr"]; b = q["backen"]
         G = [ell((0, 0, .02), k), ell((0, -.02, -.10), j), *[ell((x * .098, -.105, -.065), (b, b * .8, b * .85)) for x in (-1, 1)]]
-        kopf = zus(.045, *G); kopf = zus(.016, kopf, *[ell((x * (k[0] + .004), .012, -.005), (.026 * o, .042 * o, .056 * o)) for x in (-1, 1)], kap((0, .012, -.14), (0, .012, -.27), q["hals"], q["hals"] * 1.08))
+        kopf = zus(.045, *G); kopf = zus(.016, kopf, *[ell((x * (k[0] + .004), .012, -.005), (.026 * o, .042 * o, .056 * o)) for x in (-1, 1)], kap((0, .012, -.14), (0, .012, -.27), q["hals"], q["hals"] * (.80 if q["kragen"] else 1.08)))
         kopf = beulig(kopf, .0022, .12, 3); s.kopfnetz = knete(name + "_haut", kopf, H, fein, s.kopf); s.weich = [s.kopfnetz]; V, Q = B.netz(kopf, .012); flaechen = [V, Q]
         nase = B.knete(name + "_nase", ell((0, 0, 0), (n, nl * .8, n * .92)), mat("#d9604f" if q["nase_rot"] else q["haut"], .42, .08, 60), fein * .8, s.kopf, (0, -k[1] - nl * .28, -.022))
         if q["haare"]: knete(name + "_haare", beulig(_haare(q["haare"]), .003, .05, 5), mat(hc, .5, .35, 38), fein, s.kopf)
@@ -113,7 +113,7 @@ class Figur:
         if q["pullibild"]:
             u = s.leib.data.uv_layers.new(name="UVMap"); co = np.empty(len(s.leib.data.vertices) * 3, np.float32); s.leib.data.vertices.foreach_get("co", co); co = co.reshape(-1, 3); li = np.empty(len(s.leib.data.loops), np.int32); s.leib.data.loops.foreach_get("vertex_index", li)
             w = np.arctan2(co[li, 0], -co[li, 1]) / (2 * np.pi) + .5; u.data.foreach_set("uv", np.stack([w, co[li, 2] / .55], 1).astype(np.float32).ravel())
-        if q["kragen"]: knete(name + "_kragen", ring((0, .008, .462), q["hals"] + .018, .026), mat(q["kragen"], .8, 0, strick=q["strick"]), .006, s.rumpf)
+        if q["kragen"]: knete(name + "_kragen", zus(.010, ring((0, .008, .462), q["hals"] + .018, .026), kap((0, .003, .395), (0, .007, .452), q["hals"] * 1.08 + .014)), mat(q["kragen"], .8, 0, strick=q["strick"]), .006, s.rumpf)
         s.schulter = [(x, Vector((x * (br * .72 + .045), 0, .392))) for x in (-1, 1)]; ar = q["arm"]; A = mat(q["armfarbe"], .8, 0, strick=q["strick"]) if q["armfarbe"] else (S if not q["pullibild"] else mat(q["pulli"], .85, 0, strick=95.)); s.arme = []; HM = mat(q["hand"], .55, .1, 60) if q["hand"] else H
         for x, _ in s.schulter:
             t = B.rohr(f"{name}_arm{x}", np.linspace((0, 0, 0), (0, 0, -.4), 16), np.linspace(ar * 1.18, ar * .92, 16), A, n=18); man = B.rohr(f"{name}_bund{x}", np.linspace((0, 0, 0), (0, 0, -.03), 4), ar, mat(q["manschette"], .8, 0, strick=140.) if q["manschette"] else A, n=18)
@@ -199,9 +199,10 @@ class Figur:
             r = Vector(ri).normalized() if ri is not None else Vector(T); fa = Vector(fl) if fl is not None else s.W.to_3x3() @ Vector((-x * .8, -.3, -.2)); fa = (fa - r * fa.dot(r)); fa = fa.normalized() if fa.length > 1e-4 else Vector((0, -1, 0)).cross(r).normalized(); ya, za = -fa, -r; xa = ya.cross(za)
             hd.matrix_world = Matrix.Translation(Z) @ Matrix((xa, ya, za)).transposed().to_4x4() @ Matrix.Diagonal((h, h, h, 1))
             for a, ob in F_.items(): ob.hide_render = a != fo or not getattr(s, "sichtbar", True)
+        kl = min(1., h * 1.06)                                                   # Kinder haben schmalere Beine, sonst steht die Hose über den Pullisaum
         for x, t, u in s.beine:
-            A = np.array(s.R @ Vector((x * .092, 0, .03))); Z = np.array((fuesse[0 if x < 0 else 1]) if fuesse else s.W @ Vector((x * .10, 0, 0))); K = (A + Z) / 2 + np.array(s.W.to_3x3() @ Vector((0, -1, 0))) * max(0., .23 - np.linalg.norm(A - Z) * .5) * 1.6
-            B.rohr_neu(t, B.bogen(A, K, Z + (0, 0, .07), 14), np.linspace(.084, .066, 14), 18); u.matrix_world = Matrix.Translation(Z) @ s.W.to_3x3().to_4x4()
+            A = np.array(s.R @ Vector((x * .092, 0, .03))); Z = np.array((fuesse[0 if x < 0 else 1]) if fuesse else s.W @ Vector((x * .10 * kl, 0, 0))); K = (A + Z) / 2 + np.array(s.W.to_3x3() @ Vector((0, -1, 0))) * max(0., .23 - np.linalg.norm(A - Z) * .5) * 1.6
+            B.rohr_neu(t, B.bogen(A, K, Z + (0, 0, .07 * kl), 14), np.linspace(.084, .066, 14) * kl, 18); u.matrix_world = Matrix.Translation(Z) @ s.W.to_3x3().to_4x4() @ Matrix.Diagonal(((1 + kl) / 2,) * 3 + (1,))
         for a, ob in s.huete.items():
             for o in ob: o.hide_render = not (getattr(s, "sichtbar", True) and (hut == a or hut is True))
 

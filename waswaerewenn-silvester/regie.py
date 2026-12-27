@@ -104,14 +104,17 @@ HUB = {"o07": (150, 150), "o08": (150, 150), "p01": (130, 150), "p03": (120, 130
 
 
 # ================================================================== Hilfen
-def tropfen(name="x_tr", n=8): return [B.kugel(f"{name}{i}", .0125, mat("#bfe6ff", .08, 0, glanz=1., klar=.35), n=14, mass=(1, .7, 1.4)) for i in range(n)]
+def tropfen(name="x_tr", n=8, r=.0125):
+    """Tränen in Tropfenform: unten rund, oben spitz, kräftig hellblau (durchsichtige Kugeln wirken wie Seifenblasen)"""
+    P = [(max(0., a * r), b * r) for a, b in ((0, -1), (.38, -.92), (.71, -.71), (.92, -.38), (1, 0), (.93, .42), (.74, .86), (.50, 1.28), (.26, 1.66), (.08, 1.95), (0, 2.05))]
+    return [B.dreh(f"{name}{i}", P, mat("#6fc4ff", .06, 0, glanz=1., leucht=.25), n=24, zu=False) for i in range(n)]
 
 
 def weint(W, f, t, n=4, spritz=0, k="traene", x=.085):
     """Tränen: n laufen über die Backen, spritz fliegen im Bogen zur Seite weg"""
     for i, o in enumerate(W.d[k]):
         s = -1 if i % 2 else 1
-        if i < n: p = (t * .75 + i * .27) % 1.; o.location = f.kopfpunkt(s * (x + .012 * S(i)), -.168 + .03 * p, .00 - .16 * p); o.scale = (1, .7, 1.4)
+        if i < n: p = (t * .75 + i * .27) % 1.; o.location = f.mundpunkt(s * (x + .012 * S(i)), -.030 - .135 * p, .007); o.scale = (1.1, .75, 1.15)
         elif i < n + spritz: p = (t * 1.9 + i * .31) % 1.; o.location = f.kopfpunkt(s * (.13 + .22 * p), -.13 - .05 * p, .06 + .22 * p - .52 * p * p); o.scale = (1.1, 1.1, 1.1)
         else: o.scale = (.01,) * 3
 
