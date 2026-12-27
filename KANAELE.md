@@ -282,10 +282,83 @@ Texte zum Posten stehen in den beiden README-Dateien.
 
 **Weitere eigene Ideen in diesem Format (noch nicht gebaut):**
 - „… du Oma ehrlich sagst, dass dir der Pulli nicht gefällt?“ (27. bis 30.12., Umtauschzeit)
-- „… du am 1. Januar ins Fitnessstudio gehst?“ (1. bis 5.1., Vorsätze; alle anderen hatten dieselbe Idee)
+- ~~„… du am 1. Januar ins Fitnessstudio gehst?“~~ (27.12. abgelehnt: zu langweilig, nicht wieder vorschlagen)
 - „… du am 20. Januar noch ‚Frohes Neues‘ sagst?“ (Mitte Januar)
 - „Guten Rutsch“, und dann gehen beide in dieselbe Richtung (30. und 31.12.)
 
 **Bauplan für die Texte:** Peinlichkeit, die jeder kennt → jemand nimmt sie viel zu ernst → Polizei, Nachrichten, Gericht oder
 Bundestag → Zeitsprung → gespielt rührendes Wiedersehen → Pointe, die alles zusammenführt und in den ersten Satz zurückläuft.
 Rund 250 Wörter, 60 Einstellungen, eine früh gezeigte Sache kommt mindestens zweimal wieder.
+
+## Englischer Raum gegen deutschen Raum: Nischen zum Übersetzen (27.12.2026, abends)
+
+Auftrag: genauer suchen, Englisch mit Deutsch vergleichen, Nischen finden, die auf Deutsch fehlen. Alle Zahlen stammen von
+öffentlichen Videoseiten, gelesen am 27.12. zwischen 21:10 und 21:35 UTC. **Gebaut wird erst nach der Auswahl.**
+
+### 1. „Wo wirst du geboren?“ (düstere wahre Orte, Du-Form, Trickfilm): auf Deutsch nicht gefunden
+
+| Video | Follower | Aufrufe | Likes | nach |
+|---|---|---|---|---|
+| @gnosisexplains Türkei | 1.648 | 347.800 | 33.700 | 6,5 h |
+| @worstspawn Nagoro (Puppendorf) | 2.416 | 236.800 | 22.600 | 9 h |
+| @random_spawn1 Äthiopien | 26.300 | 226.000 | 17.700 | 42 h |
+| @worstspawn Nordkorea | 2.416 | 132.100 | 12.900 | 4,8 h |
+| @histoirederue__ Madagaskar | 870 | 56.400 | 5.477 | 9,3 h |
+| @gnosisexplains Italien / Bulgarien / Japan | 1.649 | 53.900 / 27.800 / 23.900 | 5.055 / 2.430 / 2.426 | 1,8 bis 3,3 h |
+
+- Welle läuft erst seit 23.12. @worstspawn hat überhaupt nur zwei Videos.
+- Aufbau: Weltkugel dreht sich, Nadel fällt („Where will you be born this time?“) → Land → Alter und Schock im selben Satz →
+  Rätsel mit Hinweisen → Wendung → „Und das Schlimmste: Das ist echt.“ → wahre Zahlen → „Such selbst danach“. 63 bis 86 s,
+  rund 250 Wörter, neues Bild alle 1,5 bis 3 s, fast schwarz-weiß mit einer Farbe, große starre Augen.
+- Schon verbraucht (nicht nacherzählen): Krebsdorf Türkei, Nagoro, Sinhung, Lippenteller Äthiopien, Buenos Aires, Madagaskar,
+  Italien, Bulgarien, Japan.
+- Deutsche Fassung: mehrere Suchen ohne Treffer. Das ist ein Hinweis, kein Beweis. Ein Konto @so.geboren ist nicht abrufbar.
+- **Eigene Folgen, Fakten geprüft:** Rüterberg an der Elbe (ringsum eingezäuntes DDR-Dorf, Tor um 23 Uhr zu; am 8.11.1989 zur
+  „Dorfrepublik“ erklärt, einen Tag vor dem Mauerfall; Quellen bpb, taz, planet-wissen). Centralia, USA (Kohlebrand unter der Stadt
+  seit 1962, 1981 bricht ein Zwölfjähriger im Garten der Großmutter ein; keinen Namen nennen). Longyearbyen (kein Verbot, aber
+  Schwangere müssen zur Geburt aufs Festland, Beerdigungen gehen wegen Permafrost nicht).
+
+### 2. Sagen-Monster (Volkssagen als Horror-Trickfilm): Nachfrage auf Deutsch belegt, deutsche Monster fehlen
+
+- Englisch: @dreadarchives1 El Silbón **35,3 Mio.** Aufrufe (20.12.). Zwölf gemessene Folgen: 143.300 (nach 5,5 h) bis 35,3 Mio.,
+  Mitte rund 1 Mio. @sontungmck4 (42.900 Follower) 4,6 Mio. mit Krampus und El Silbón.
+- Deutsch: @bestienarchiv hat El Silbón Szene für Szene nachgebaut, **1,0 Mio. Aufrufe mit 3.840 Followern** (22.12.). Seine nächsten
+  Folgen: 17.400 und 5.113 (nach knapp 4 h). Spätere deutsche El-Silbón-Videos anderer Konten: 354 und 1.371. Schnell sein zählt.
+- @scarrylab (6.805 Follower): „Bin ich schön?“ 391.500; Aberglaube „Tu das NIEMALS“ 102.300, 79.700, 17.300, 11.700, 7.078, 2.457.
+- @nightmarewhisper2 (36.200 Follower), Rauhnacht-Geschichten mit stehenden KI-Fotos: 1.202 bis 4.324 (ein älteres Video 124.900).
+- Aufbau des Treffers: Regel in den ersten 12 s („klingt er weit weg, steht er hinter dir“) → Steckbrief mit Gefahrenstufe → drei
+  Gegenstände an der Tür → Vorgeschichte als Schattenspiel → die Nacht → letzte Zeile bringt die Gefahr zurück.
+- **Eigene Folgen, Sagen geprüft:**
+  - „Häng zwischen den Jahren NIEMALS Wäsche auf.“ Wilde Jagd, läuft bis 6.1. Der Volksglaube sagt, das Laken wird zum Leichentuch.
+    Belegter Spruch aus der Sammlung von Emil Sommer: „Hast du geholfen jagen, mußt du auch helfen nagen.“
+  - „Geh um Mitternacht NIEMALS in den Stall.“ Die Tiere sprechen; Kärntner Sage: der Bauer lauscht, am Morgen liegt er tot da.
+  - „Gib ihm NIEMALS die Hand.“ Der Gonger von Sylt und Amrum, die Hand wird schwarz und fällt ab (Landesportal Schleswig-Holstein).
+  - Der Aufhocker: springt nachts auf den Rücken und wird mit jedem Schritt schwerer, bis Glocken oder Licht ihn vertreiben.
+
+### 3. Überlebens-Simulation aus der Ich-Sicht (3D)
+
+- Englisch: @simulator_universe Kreuzfahrtschiff 31,4 Mio., @blocky.animations2 4,1 Mio., @thewhatifstudio 2,6 Mio.,
+  @whatif.physics3d 2,1 Mio., @butwhatwouldhappen Aufzug 1,5 Mio., @whatif.thishappenes 165.000 mit 135 Followern.
+- Deutsch gibt es Anfänge: @wasdannpassiert4 ICE mit 1.000 km/h 18.900 (118 Follower), @stelldirvordu_ 9.717.
+- Haken: Der größte Treffer hat kein gesprochenes Wort und lebt vom Ton. Wir bauen zurzeit ohne Geräusche.
+- Eigene Folge: „Du brichst auf einem zugefrorenen See ein“ mit laufender Uhr und Puls. Die Zeiten noch belegen.
+
+### 4. Verrückt, aber wahr (Geschichte als greller Trickfilm)
+
+- Englisch: @mountainsageoffical, elf gemessene Videos vom 15. bis 27.12., **alle über 150.000**, Spitze 6,8 Mio. (Tanzwut) und
+  5,3 Mio. Fast nur Text und Musik. @bizzarehistory.tv Radium Girls 15,4 Mio.
+- Deutsch: @horror.jackpot (19.800 Follower) Schlafdorf in Kasachstan 199.100, ebenfalls fast nur Text.
+- Unsere roten Akten erzählen auch Wahres und lagen bei 706 bis 2.155: Das Thema allein trägt nicht, es braucht den grellen Look.
+- Eigene Folge: Erfurt 1237, Kinder tanzen aus der Stadt bis nach Arnstadt (Überlieferung, u. a. Bechstein).
+
+### Aussortiert
+
+Monster-Roulette (auf Deutsch schon @scarrylab und zwei YouTube-Kanäle), Versteck-Challenge (@elclassicano, 716.600; ein englisches
+Original war nicht zu finden), Roblox-Geschichten („In dieser Stadt“ ist abgegrast), wortlose Alltagsclips (nichts zu übersetzen),
+Geschichten von vier bis fünf Minuten.
+
+**Reihenfolge der Empfehlung:** erst „Wo wirst du geboren?“ mit Rüterberg, weil dort das Tempo zählt, direkt danach die Wilde Jagd
+(Thema passt bis 6.1. zum Tag, wie bei unserem besten Video „Heiligabend“ mit 152.600).
+
+**Zum Lesen der Zahlen:** Themenseiten (`/discover/`, `/tag/`) zeigen eine Bot-Prüfung, nicht mehr aufrufen. Einzelne Videoseiten
+nacheinander gehen. Die Einbett-Seiten von Profilen antworten nach etwa sechs Abrufen mit Fehler 429, dann Pause machen.
