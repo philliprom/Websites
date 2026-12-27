@@ -399,10 +399,12 @@ def platz(morgen=False):
         for i in range(90): B.objekt(f"o_ko{i}", [(-.018, -.012, 0), (.018, -.012, 0), (.018, .012, 0), (-.018, .012, 0)], [(0, 1, 2, 3)], mat(("#e2a21f", "#c23a2e", "#3f8fbf", "#d65b8d", "#4a9b57")[i % 5], .6, 0), None, (q.uniform(-2.6, 2.6), q.uniform(-1.6, 6.), .024), weich=False)
         for i, (x, y, w, f) in enumerate(((-1.5, 1.5, 70, "#e23b3b"), (1.35, 2.1, -80, "#3f8fbf"), (-2.3, 3.2, 95, "#f6c53a"), (2.4, 4.4, 60, "#4a9b57"), (.4, 3.6, -95, "#d65b8d"), (-.9, 5.4, 85, "#3f8fbf"))): g = B.leer(f"o_hu{i}", (x, y, .11), None, (0, w, 20 * i)); [B.dreh(f"o_hu{i}{k}", [(.115 * (1 - k / 5), .25 * k / 5), (.115 * (1 - (k + 1) / 5) + 1e-4, .25 * (k + 1) / 5)], mat(f if k % 2 else "#f7d04a", .5, .1), eltern=g, n=28, zu=False) for k in range(5)]
         R["l1"] = B.lampe("o_L1", "AREA", (-2.2, -2.4, 2.4), 70, "#ffdcb0", 1.4, (0, .4, .8)); R["sonne"] = B.lampe("o_S", "SUN", (8, -5, 5), 3.4, "#ffd7a0", 4, (0, 1, .4)); R["l3"] = B.lampe("o_L3", "AREA", (1.6, 1.8, 2.4), 30, "#fff0d8", 1.4, (0, .2, .7))
-    # Fußspuren im Schnee
-    sp = mat("#a9b7dd" if not morgen else "#cfd8ee", .9, 0); V_, F_ = [], []; e = np.linspace(0, 2 * np.pi, 10, endpoint=False)
-    for i in range(900): x, y, w = q.uniform(-9, 9), q.uniform(-3, 16), q.uniform(-.7, .7) + (math.pi if i % 2 else 0); n = len(V_) * 10; P = np.stack([np.cos(e) * .045, np.sin(e) * .11], 1) @ np.array([(math.cos(w), math.sin(w)), (-math.sin(w), math.cos(w))]); V_.append(np.c_[P + (x, y), np.full(10, .0185)]); F_.append(np.arange(n, n + 10))
-    R["spuren"] = B.objekt("o_spu", np.concatenate(V_), np.array(F_), sp, weich=False); return R
+    # Fußspuren im Schnee: Sohle und Absatz, flach und ohne eigenen Schatten (sonst wirken sie wie schwebende Scheiben)
+    sp = mat("#aab6d8" if not morgen else "#cfd8ee", .95, 0); V_, F_ = [], []; e = np.linspace(0, 2 * np.pi, 20, endpoint=False)
+    for i in range(900):
+        x, y, w = q.uniform(-9, 9), q.uniform(-3, 16), q.uniform(-.7, .7) + (math.pi if i % 2 else 0); M_ = np.array([(math.cos(w), math.sin(w)), (-math.sin(w), math.cos(w))])
+        for a, b, m in ((.044, .072, .046), (.034, .036, -.078)): P = np.stack([np.cos(e) * a * (1 + .14 * np.sin(e)), np.sin(e) * b + m], 1) @ M_; F_.append(np.arange(20) + 20 * len(V_)); V_.append(np.c_[P + (x, y), np.full(20, .0185 if abs(x) < 4.1 and -2. < y < 3.8 else -.009)])
+    R["spuren"] = B.objekt("o_spu", np.concatenate(V_), np.array(F_), sp, weich=False); R["spuren"].visible_shadow = False; return R
 
 
 def volk(R, arten=8, dichte=.62, y0=3.1, y1=31.):
