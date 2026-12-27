@@ -16,6 +16,41 @@ WEISS = "#f3ead7"
 
 
 # ================================================================== Requisiten
+def grossfeuerwerk(name, y, raketen, kraft):
+    """Feuerwerk über dem Platz. Je Rakete zwei Netze: außen ein doppelter Kranz mit Schweifen und Kugeln, innen ein Stern in einer zweiten Farbe.
+    raketen: (x, z, Radius, Farbe außen, Farbe innen). Jede Rakete hat eigene Leuchtmaterialien, damit sie einzeln verglühen kann (siehe funkeln)."""
+    ico = np.array([(0, 0, 1), (1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0), (0, 0, -1)], float); T3 = [(0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 1), (5, 2, 1), (5, 3, 2), (5, 4, 3), (5, 1, 4)]
+    V2, T2 = list(ico), []
+    for a, b, c in T3:                                   # einmal verfeinert: runde Köpfe
+        m = [(ico[i] + ico[j]) / np.linalg.norm(ico[i] + ico[j]) for i, j in ((a, b), (b, c), (c, a))]; n = len(V2); V2 += m; T2 += [(a, n, n + 2), (n, b, n + 1), (n + 2, n + 1, c), (n, n + 1, n + 2)]
+    V2 = np.array(V2); G = []
+
+    def netz(strahlen, koepfe):
+        V, F = [], []
+        for w, r0, r1, d in strahlen:                    # Schweif: innen spitz, außen dick
+            c, q = np.array((math.cos(w), 0, math.sin(w))), np.array((-math.sin(w), 0, math.cos(w))); n = len(V); V += [c * r0, c * r1 + q * d, c * r1 - q * d, c * r1 + np.array((0, -d, 0))]; F += [(n, n + 1, n + 3), (n, n + 3, n + 2), (n, n + 2, n + 1)]
+        for w, r, d in koepfe: n = len(V); V += list(V2 * d + np.array((math.cos(w) * r, 0, math.sin(w) * r))); F += [(a + n, b + n, c + n) for a, b, c in T2]
+        return V, F
+    for i, (x, z, r, f1, f2) in enumerate(raketen):
+        g = B.leer(f"{name}{i}", (x, y, z)); w0 = i * .7; zz = np.random.default_rng(40 + i); aussen, kopf, stern, skopf = [], [], [], []
+        for k in range(26): w = w0 + k * 2 * math.pi / 26; rr = r * (1. if k % 2 == 0 else .76) * zz.uniform(.95, 1.03); aussen.append((w, rr * .42, rr * .95, .013 * r)); kopf.append((w, rr, (.026 if k % 2 == 0 else .019) * r))
+        for k in range(12): w = w0 + .13 + k * 2 * math.pi / 12; rr = r * .46 * zz.uniform(.92, 1.08); stern.append((w, rr * .25, rr * .92, .011 * r)); skopf.append((w, rr, .018 * r))
+        teile = []
+        for t, (a, b, f) in enumerate(((aussen, kopf, f1), (stern, skopf, f2))):
+            m = B.licht_mat(f, kraft + .001 * i + .0001 * t); teile.append((B.objekt(f"{name}{i}_{t}", *netz(a, b), m, g), m))
+        g["kraft"] = kraft; G.append(g)
+    return G
+
+
+def funkeln(G, i, p):
+    """Rakete i beim Fortschritt p (0…1, None = aus): platzt auf, sinkt ein wenig und verglüht"""
+    g = G[i]; g.scale = (1e-4,) * 3 if p is None else ((.12 + .94 * (1 - (1 - min(1., p * 1.7)) ** 3)),) * 3
+    if p is None: return
+    if "z0" not in g: g["z0"] = g.location.z
+    g.location.z = g["z0"] - 1.3 * p * p; k = g["kraft"] * (1 + 1.2 * math.exp(-p / .06)) * (1. if p < .45 else max(.02, 1 - (p - .45) / .55) ** 1.4)
+    for c in g.children: next(n for n in c.data.materials[0].node_tree.nodes if n.type == "EMISSION").inputs["Strength"].default_value = k
+
+
 def becher(name, farbe="#f3ead7", kaffee=True, g=1.):
     """Kaffeebecher: Ursprung unten in der Mitte, Henkel nach +x"""
     o = B.leer(name); m = mat(farbe, .3, .05, glanz=.6); B.dreh(name + "_b", [(0, .004), (.030, .004), (.037, .012), (.041, .10), (.044, .104), (.037, .104), (.034, .02), (0, .014)], m, eltern=o, n=32, zu=False); knete(name + "_h", ring((.052, 0, .055), .027, .008, (90, 0, 0)), m, .0035, o)
@@ -349,8 +384,9 @@ def platz(morgen=False):
         R["schnee"] = schnee("o_fl", 420, (-3.4, 3.4), (-2.6, 7.), (0, 4.4), .013)
         # Lichterketten über der Menge, an Masten
         ma = mat("#2a2f45", .5, 0, glanz=.4)
-        for i, (y, h) in enumerate(((3.6, 3.7), (7.5, 4.3), (13, 5.2))): [B.zyl(f"o_ma{i}{s}", .05, h + .1, ma, (s * (2.9 + y * .42), y, 0), n=12) for s in (-1, 1)]; lichterkette(f"o_lk{i}", (-(2.9 + y * .42), y, h), (2.9 + y * .42, y, h), .55, 22 + 6 * i, ("#ffd27a", "#ff7a6a", "#7ac8ff", "#9dff9a"), 9., .040 + .012 * i)
-        R["feuer"] = Q.feuerwerk("o_fw", 34, ((-6.5, 14.5, 4.2), (5.5, 17.5, 5.0), (0, 13.0, 3.6), (9.0, 12.5, 3.4), (-10.5, 18.0, 3.8), (2.4, 20.5, 4.0)), ("#ffd23a", "#ff6a7c", "#6fd0ff", "#a6ff8a", "#ff9df0", "#ffb347"))
+        for i, (y, h) in enumerate(((3.6, 3.7), (7.5, 4.3), (13, 5.2))): [B.zyl(f"o_ma{i}{s}", .05, h + .1, ma, (s * (2.9 + y * .42), y, 0), n=12) for s in (-1, 1)]; lichterkette(f"o_lk{i}", (-(2.9 + y * .42), y, h), (2.9 + y * .42, y, h), .55, 22 + 6 * i, ("#ffb53a", "#ff4a48", "#3f9dff", "#4fe070"), 2.0, .040 + .012 * i)
+        R["feuer"] = grossfeuerwerk("o_fw", 34, ((-7.2, 17.5, 6.4, "#ffc21a", "#ff4d5e"), (6.6, 20.5, 7.2, "#ff3b58", "#ffd23a"), (-.4, 13.6, 4.4, "#3fb4ff", "#ffffff"), (10.6, 13.4, 4.4, "#5dff6a", "#ffe07a"), (-11.0, 25.5, 5.4, "#ff5ae0", "#7ad0ff"),
+                                                (1.6, 28.0, 6.2, "#ff8a1f", "#fff0b0"), (-3.4, 23.6, 4.4, "#9a6bff", "#ff9df0"), (11.6, 27.5, 5.0, "#2fe6d2", "#ffffff"), (-11.4, 12.4, 3.8, "#ff6a3a", "#ffd23a"), (4.8, 12.2, 3.4, "#ffe07a", "#ff6a7c")), 1.6)
         # Uhr auf der Videowand
         u = B.leer("o_uhr", (0, 6.4, 0)); B.kasten("o_uw", (3.5, .16, 1.5), mat("#0c0f1e", .3, 0, glanz=.6), (0, 0, 3.55), .05, u); B.kasten("o_ur", (3.66, .10, 1.66), licht_mat("#ffcf5a", 2.4), (0, .05, 3.55), .06, u); [B.kasten(f"o_um{s}", (.12, .12, 3.0), mat("#2a2f45", .5, 0, glanz=.4), (s * 1.5, .04, 1.5), .02, u) for s in (-1, 1)]; R["zeit"] = B.schrift("o_uz", "23:59:57", licht_mat("#ffffff", 3.4), .86, (0, -.09, 3.66), (90, 0, 0), u, .003, D.ANTON); R["zeit"].scale = (.93,) * 3; B.schrift("o_ut", "NUR FÜR DICH", licht_mat("#ffcf5a", 3.), .27, (0, -.09, 3.02), (90, 0, 0), u, .002, D.ANTON); R["uhr"] = u
         # Anzeigetafel der Bahn

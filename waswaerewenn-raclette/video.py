@@ -201,6 +201,7 @@ def bild(n):
     if pk and sid in ("s02", "s03"): (x, y), (rx, ry) = ort(pk["kopf"]), ort(pk["rand"]); verpixeln(B, x, y, math.hypot(rx - x, ry - y) * 1.04)
     # Licht: nur wo die Szene einen Grund liefert
     if sid == "e13": B += 235 * math.exp(-max(0, t - .13) / .05) * (t >= .13)
+    if sid == "z05": B *= (93 / max(40., float(R.mean()))) ** .35                       # Tag und Nacht im Zeitraffer, aber ohne hartes Blinken
     if sid == "v01" and t < .34: B *= (.12, 1.15, .25, 1.1, .5, 1., .8, 1., 1., 1., 1.)[int(t * FPS)]
     if sid in ("z05", "t01", "f01"): B += (250 - B) * .85 * math.exp(-t / .06)
     if sid in ("f10", "f11"): B *= 1 + .10 * math.exp(-((t * 1.9) % 1) / .18)

@@ -113,7 +113,7 @@ UT = _gruppen()
 # ------------------------------------------------------------------ Einblendungen
 def untertitel(B, t, sid):
     g = next((g for g in UT if g["a"] <= t < g["e"]), None)
-    if not g: return
+    if not g or OHNE.get(sid) == 0: return
     b = _bild_bei(g["w"][0][1] + .02)[0]
     if b in OHNE and g["w"][0][3] >= OHNE[b]: return
     gross = g["z"] in GROSS or (g["z"], g["w"][-1][0]) in GROSS_WORT; W = [w[0] for w in g["w"]]; gr = passt(NUNITO, 124 if gross else 98, " ".join(W), BREIT - 30); r = max(9, gr // 9); q = clip01((t - g["a"]) / .14); s = .80 + .20 * feder(q); y = HOCH.get(sid, UNTEN); luecke = F(NUNITO, gr).getlength(" ") * .92 + 2; L = [F(NUNITO, gr).getlength(w) for w in W]; x = MITTE - (sum(L) + luecke * (len(W) - 1)) * s / 2
@@ -196,12 +196,19 @@ def farbe(b):
     b = b * (1 / 255.); g = b @ np.array([.30, .59, .11], np.float32); b = g[..., None] + (b - g[..., None]) * 1.13; b = np.clip(b, 0, 1.2) ** .93; return np.clip(b + .055 * np.sin((np.clip(b, 0, 1) - .5) * 2 * np.pi) * -1 * -1 * .9, 0, 1.05) * 255.
 
 
+def gluehen(B, k):
+    """Lichtschein um kleine helle Dinge vor dunklem Himmel (Feuerwerk, Lichterketten); große helle Flächen bleiben, wie sie sind"""
+    q = cv2.resize(B, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); h = np.clip(q - cv2.GaussianBlur(q, (0, 0), 11) - 52, 0, 255); g = cv2.GaussianBlur(h, (0, 0), 3.2) * .9 + cv2.GaussianBlur(h, (0, 0), 11) * 1.3
+    return B + cv2.resize(g, (B.shape[1], B.shape[0]), interpolation=cv2.INTER_LINEAR) * k
+
+
 def bild(n):
     sid, welt, a, e = next(b for b in BILDER if b[2] <= n < b[3]); t, u, T, d = (n - a) / FPS, (n - a) / max(1, e - a - 1), n / FPS, (e - a) / FPS; R = _roh(n)
     if R is None: R = np.full((1280, 720, 3), 90, np.uint8)
     s = BW / R.shape[1] * (1 + .014 * u + STOSS.get(sid, 0) * math.exp(-t / .055)); cx, cy = R.shape[1] / 2, R.shape[0] * .46; M = np.float32([[s, 0, BW / 2 - s * cx], [0, s, BH * .46 - s * cy]]); B = cv2.warpAffine(R, M, (BW, BH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     B += (B - cv2.GaussianBlur(B, (0, 0), 1.6)) * .55; B = farbe(np.clip(B, 0, 255)) * VIG; ort = lambda p: (M[0, 0] * p[0] * R.shape[1] + M[0, 2], M[1, 1] * p[1] * R.shape[0] + M[1, 2])
     pk = PUNKTE.get(n) or PUNKTE.get(n - n % 2)
+    if welt == "platz": B = gluehen(B, 1.2 if sid in ("o09", "o10") else .6)
     # Licht: nur wo die Szene einen Grund liefert
     if sid == "b04" and t > .40: B += 70 * math.exp(-(t - .40) / .05)
     if sid == "h05": B += 235 * math.exp(-max(0, t - .20) / .05) * (t >= .20)

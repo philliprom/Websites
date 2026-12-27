@@ -1,6 +1,6 @@
 # Was wäre, wenn … du an Silvester einfach nichts machst?
 
-3D-Komödie im Knet-Look, 9:16. Zweite eigene Geschichte im Format der „Was wäre, wenn“-Videos, die Ende Dezember 2026 viral gingen
+3D-Komödie im Knet-Look, 69 s, 9:16. Zweite eigene Geschichte im Format der „Was wäre, wenn“-Videos, die Ende Dezember 2026 viral gingen
 (Analyse in `../KANAELE.md`, Abschnitt „Was gerade viral geht“). Ein Erzähler (Stimme B), kein Beat, keine Effekte.
 
 **Ablauf der Geschichte:** Kollege Jens fragt, was du an Silvester machst → „Nichts“ → der Kaffee fällt, der Drucker hört auf → Kerze und

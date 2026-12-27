@@ -569,7 +569,7 @@ def platz_grund(W, T):
     R = W.R
     for k, e in (("l1", 88), ("l2", 44), ("l3", 60), ("sonne", 1.25), ("nacht", 0)): R[k].data.energy = e
     R["himmel"].inputs[1].default_value = .75; W.mondl.data.energy = 0; R["mondk"].data.materials[0] = mat("#ffe39a", .85, .30, 12, leucht=.62); R["sterne2"].hide_render = True; R["spuren"].hide_render = False
-    for i in range(6): Q.funkt(R["feuer"], i, None)
+    for i in range(len(R["feuer"])): O.funkeln(R["feuer"], i, None)
     for k, M in W.schuhm.items():
         for (_, _, u), m in zip(W.f[k].beine, M): u.children[0].data.materials[0] = m
 
@@ -579,7 +579,7 @@ def jubel(W, t, k="volk", hoch=.10, tempo=1.35):
 
 
 def salut(W, t, an=True):
-    for i, (a, d) in enumerate(((0., .95), (.30, .9), (.55, 1.), (.72, .85), (.15, .9), (.42, 1.))): p = (t * .95 + a) % 1.2; Q.funkt(W.R["feuer"], i, p / d if an and p < d else None)
+    for i, (a, d) in enumerate(((.0, 1.), (.07, 1.05), (.16, .9), (.22, .9), (.30, 1.), (.36, 1.1), (.12, .9), (.44, 1.), (.40, .8), (.05, .8))): p = (t - a) % 1.5 if t >= a else 9; O.funkeln(W.R["feuer"], i, p / d if an and p < d else None)
     if an: W.R["l3"].data.energy = 60 + 60 * max(0, S(t * 13)); W.R["l1"].data.energy = 88 + 22 * S(t * 17)
 
 
@@ -638,9 +638,10 @@ def o06(W, t, u, T):
     W.da("uhr", "volk", "konf"); jubel(W, t, hoch=.13, tempo=1.6); konfetti(W, W.konf, t + 1.5); d = max(.6, TD("o06")); uhr(W, f"23:59:{54 + min(2, int(3 * t / d)):02d}"); B.kamera(mixv((0, -.95, 1.45), (0, -.35, 1.62), u), mixv((0, 6.4, 2.45), (0, 6.4, 2.85), u), 33, 1.5 * S(t * 2))
 
 
-def zaehl(W, t, T, wer, cam, ziel, mm, roll=0.):
-    jubel(W, t, hoch=.14, tempo=1.7); konfetti(W, W.konf, t + 2)
-    for k, x, y in wer: held(W, k, t, x, y, 1., schau=(0, -2, 1.7), kopf=(-5, 0, 5 * S(t * 7 + x * 5)), lid=.02, braue=1., mund=red(T, .066, .070, .006))
+def zaehl(W, t, T, wer, cam, ziel, mm, roll=0., froh=9.):
+    """froh: ab dieser Sekunde jubeln alle mit offenem Mund weiter, auch wenn der Erzähler schweigt"""
+    jubel(W, t, hoch=.14, tempo=1.7); konfetti(W, W.konf, t + 2); f = weich(von(t, froh, froh + .16))
+    for k, x, y in wer: m = red(T, .066, .070, .006); m["o"] = max(m.get("o", 0), f * (.040 + .010 * S(t * 9 + x * 4))); m["k"] = mix(m.get("k", 0), .020, f); held(W, k, t, x, y, 1., schau=(0, -2, 1.7), kopf=(-5, 0, 5 * S(t * 7 + x * 5)), lid=.02, braue=1., mund=m)
     B.kamera(cam, ziel, mm, roll)
 
 
@@ -650,12 +651,12 @@ def o08(W, t, u, T): W.da("sek1", "sek2", "sek3", "volk", "konf"); zaehl(W, t, T
 
 def o09(W, t, u, T):
     """eins! – Feuerwerk"""
-    W.da("volk", "konf", "feuer", "jens", "mutter", "nachbar"); salut(W, t + .12); zaehl(W, t, T, (("jens", -.62, 1.25), ("mutter", .02, 1.05), ("nachbar", .70, 1.30)), mixv((0, -1.5, 1.05), (0, -1.75, 1.15), aus(u)), (0, 4.0, 2.35), 27, 0)
+    W.da("volk", "konf", "feuer", "jens", "mutter", "nachbar"); salut(W, t + .12); zaehl(W, t, T, (("jens", -.62, 1.25), ("mutter", .02, 1.05), ("nachbar", .70, 1.30)), mixv((0, -1.5, 1.05), (0, -1.75, 1.15), aus(u)), (0, 4.0, 2.35), 27, 0, .24)
 
 
 def o10(W, t, u, T):
     """und du? – alle erstarren und schauen zur Couch"""
-    W.da("sofa", "du", "decke", "volk", "teppich", "jens", "mutter", "sek1", "sek2", "feuer"); jubel(W, .37); [Q.funkt(W.R["feuer"], i, p) for i, p in enumerate((.5, .35, .62, None, .44, .55))]; d = o_couch(W, t, **schlaf(t)); K = d.kopfpunkt(0, 0, .05); n = aus(von(t, .10, .32))
+    W.da("sofa", "du", "decke", "volk", "teppich", "jens", "mutter", "sek1", "sek2", "feuer"); jubel(W, .37); [O.funkeln(W.R["feuer"], i, p) for i, p in enumerate((.42, .34, .50, .30, .46, .38, .54, .28, .36, .48))]; d = o_couch(W, t, **schlaf(t)); K = d.kopfpunkt(0, 0, .05); n = aus(von(t, .10, .32))
     for k, x, y, z in (("jens", -.70, .80, .10), ("mutter", .66, .74, .06), ("sek1", -1.30, .62, .0), ("sek2", 1.32, .60, .08)): r = W.f[k].sp["hoch"]; held(W, k, 0, x, y, 0, schau=K, kopf_zu=(*K, .75 * n), lid=.0, braue=1., mund=OFFEN, hand_l=V(x + .27, y - .10, 1.28 * r), hand_r=V(x - .27, y - .10, 1.28 * r), richt_l=(.1, -.1, 1), richt_r=(-.1, -.1, 1))
     B.kamera(mixv((0, -2.60, 1.62), (0, -1.75, 1.36), weich(u)), mixv((0, .4, 1.20), (0, .1, 1.05), u), 31)
 
