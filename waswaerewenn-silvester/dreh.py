@@ -52,6 +52,7 @@ else:
     st, ve, nur = int(os.environ.get("SCHRITT", 2)), int(os.environ.get("VERSATZ", 0)), [q for q in os.environ.get("NUR", "").split(",") if q]
     pf = f"{ordner}/punkte_{welt}_{ve}_{k}{os.environ.get('SPUR', '')}.json"; pk = {int(q): v for q, v in json.load(open(pf)).items()} if os.path.exists(pf) else {}     # frühere Punkte behalten, wenn nur einzelne Bilder neu gerechnet werden
     A = [(sid, i, a, e) for sid, w, a, e in P["bilder"] if w == welt and (not nur or sid in nur) for i in range(a + ve, e, st)]; A = A[len(A) * k // n:len(A) * (k + 1) // n][::-1 if os.environ.get("RUECK") else 1]; neu = 0
+    if os.environ.get("MITTE"): m = {q[0]: q[2] + (q[3] - q[2]) // 2 // st * st + ve for q in A}; A = [q for q in A if q[1] == m[q[0]]]     # erst ein Bild je Einstellung, zum Prüfen in voller Größe
     if not any(not os.path.exists(f"{ordner}/f_{q[1]:05d}.jpg") and not os.path.exists(f"{ordner}/f_{q[1]:05d}.jpg.sperre") for q in A): print("nichts offen:", welt); sys.exit()     # Kulisse gar nicht erst aufbauen
     B.einrichten(br, int(os.environ.get("PROBEN", 6)), F); W = R.WELTEN[welt]()
     for z, (sid, i, a, e) in enumerate(A):
