@@ -235,3 +235,41 @@ TikTok-Hashtagseite).
 
 Gelernt: Die Top-3-Creator im Creative Center sind oft zufällige Konten, die den Hashtag benutzt haben. Erst das
 Profil zeigt, ob es Geschichte, Werbung oder Reupload ist.
+
+## Was gerade viral geht (26.12.2026)
+
+Gelesen auf öffentlichen Themenseiten und Videoseiten, ohne Konto. Fünf Themenseiten zeigten eine Bot-Prüfung, als mehrere
+Abfragen zugleich liefen; danach nur noch einzelne Seiten.
+
+| Video | Follower | Aufrufe | Likes | Geteilt | Länge | Datum |
+|---|---|---|---|---|---|---|
+| @what_if567 „Danke, gleichfalls“ (3D-Komödie, „Was wäre, wenn …“) | 332 | 120.100 | 15.000 | 6.369 | 56 s | 24.12. |
+| @elclassicano „100.000 Euro, wenn dich 30 Leute nicht finden“ | 15.800 | 479.900 in etwa 13 h | 13.300 | 117 | 102 s | 26.12. |
+| @warmap.de „Deutschland greift die Schweiz an“ | 2.655 | 471.900 | 13.700 | 672 | 61 s | 24.12. |
+| @kunstkamera.tt.de „mit einem echten Russen zusammen“ | 16.700 | 769.900 | 70.300 | 10.800 | 108 s | 20.12. |
+| @turbobeagle_de „jedes Auto wird zum LKW“ | 3.312 | 107.100 | 7.550 | 1.404 | 62 s | 16.12. |
+| @moldinho7 Familien-Sketch | 11.100 | 392.500 | 39.900 | 8.641 | 47 s | 25.12. |
+| @comicalstories_ „thinks he's Brazilian“ (USA, 3D-Trickfilm) | 70.600 | 8,1 Mio. | 1,5 Mio. | 270.500 | 81 s | 21.12. |
+| @bizzarehistory.tv „Radium Girls“ (USA, animierte Geschichte) | 460.300 | 14,7 Mio. | 2,0 Mio. | 154.400 | 67 s | 10.12. |
+
+**Der wichtigste Fund:** @what_if567 kommt mit 332 Followern auf 120.100 Aufrufe. Andere Videos dort: 220 bis 14.900, der
+Stoff entscheidet also stark. Gemessen am Treffer:
+- 226 Wörter in 56 s (242 je Minute), 68 Bilder, im Mittel alle 0,82 s ein Schnitt, fast keine Pausen, leise Musik.
+- Zweite Person, ein Erzähler spricht alle Rollen. Einstieg mitten in einer Peinlichkeit, die jeder kennt.
+- Jeder Schritt nimmt den vorigen wörtlich und dreht ihn weiter. Früh gezeigte Dinge kehren am Ende zurück.
+- Letztes Drittel gespielt rührend, die Schlusspointe führt alles zusammen. Kein Aufruf zum Folgen.
+
+@comicalstories_ (8,1 Mio.) hat 245 Wörter in 81 s, 26 Bilder und **gar keine Musik**; der letzte Satz greift ein frühes Wort auf.
+
+Die großen deutschen Hashtags der Woche waren heiligabend, merrychristmas, ferien und vierteradvent. Die laufenden Memes
+(„In my hood“, „Harry“) brauchen echte Menschen vor der Kamera.
+
+**Daraus gebaut:** `waswaerewenn-raclette/` („Was wäre, wenn du beim Raclette das falsche Pfännchen nimmst?“). Aufbau und Tempo
+wie bei den Treffern, Geschichte, Figuren und Bilder sind eigene.
+
+**Eigene Zahlen (26.12., 23:31 UTC):** 1.006 Follower, 40.500 Likes, 45 Videos. Nach der Länge zugeordnet: SO HIGH Staffel 2
+2.562 bis 6.432 Aufrufe, die letzten zwei Folgen dieser Art aber nur 611 und 1.098. Die roten Akten 706 bis 855.
+Bester Wert bleibt S1F4 „Heiligabend“ mit 152.600: Das Thema passte genau zum Tag.
+
+**Noch nicht umgesetzt:** „Und, was machst du an Silvester?“ (eine vage Antwort, am Ende feiert das ganze Land im Wohnzimmer);
+„Guten Rutsch“, und dann gehen beide in dieselbe Richtung.
