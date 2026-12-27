@@ -369,7 +369,7 @@ def n01(W, t, u, T):
 
 def n02(W, t, u, T):
     """da weint auch der Notarzt"""
-    W.da("du", "arzt", "gold", "steth", "traene", "tuch"); licht_buero(W); p = S(t * 15); W.baum(False); du_sitzt(W, t, ort=(-.10, 1.42, 0), schau=(.5, 1.1, 1.25), kopf_zu=(.5, 1.1, 1.25, .5), lid=.42, braue=.0, mund=STRICH); a = W.f["arzt"]; q = dict(ort=(.46, 1.08, 0), dreh=-14, lehn=3 + 1.5 * p, kopf=(-6 + 3 * p, 0, 6), lid=.72, braue=.7, wut=-1.2, mund=dict(b=.056, o=.034 + .012 * p, k=-.030, zahn=True, zunge=True), stauch=1 + .022 * p); a.pose(**q); E = a.kopfpunkt(.115, -.245, .015); a.pose(**q, hand_l=E + V(.01, -.02, -.03), form_l="faust", richt_l=(-.2, .6, .8), hand_r=V(.12, .86, .82)); W.d["tuch"].location = E + V(-.02, -.035, -.005); weint(W, a, t, 3, 5); steth(W, a, V(.40, .86, .84)); B.kamera(mixv((.24, -.10, 1.25), (.27, .06, 1.25), u), (.36, 1.08, 1.19), 42, 3)
+    W.da("du", "arzt", "gold", "steth", "traene", "tuch"); licht_buero(W); p = S(t * 15); W.baum(False); du_sitzt(W, t, ort=(-.10, 1.42, 0), schau=(.5, 1.1, 1.25), kopf_zu=(.5, 1.1, 1.25, .5), lid=.42, braue=.0, mund=STRICH); a = W.f["arzt"]; q = dict(ort=(.46, 1.08, 0), dreh=-14, lehn=3 + 1.5 * p, kopf=(-1.5 + 3 * p, 0, 6), lid=.72, braue=.7, wut=-1.2, mund=dict(b=.056, o=.034 + .012 * p, k=-.030, zahn=True, zunge=True), stauch=1 + .022 * p); a.pose(**q); E = a.kopfpunkt(.115, -.245, .015); a.pose(**q, hand_l=E + V(.01, -.02, -.03), form_l="faust", richt_l=(-.2, .6, .8), hand_r=V(.12, .86, .82)); W.d["tuch"].location = E + V(-.02, -.035, -.005); weint(W, a, t, 3, 5); steth(W, a, V(.40, .86, .84)); B.kamera(mixv((.24, -.10, 1.25), (.27, .06, 1.25), u), (.36, 1.08, 1.19), 42, 3)
 
 
 # ================================================================== Mutters Küche
