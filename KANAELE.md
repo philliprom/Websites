@@ -313,7 +313,7 @@ Auftrag: genauer suchen, Englisch mit Deutsch vergleichen, Nischen finden, die a
 - Schon verbraucht (nicht nacherzählen): Krebsdorf Türkei, Nagoro, Sinhung, Lippenteller Äthiopien, Buenos Aires, Madagaskar,
   Italien, Bulgarien, Japan.
 - Deutsche Fassung: mehrere Suchen ohne Treffer. Das ist ein Hinweis, kein Beweis. Ein Konto @so.geboren ist nicht abrufbar.
-- **Eigene Folgen, Fakten geprüft:** Rüterberg an der Elbe (ringsum eingezäuntes DDR-Dorf, Tor um 23 Uhr zu; am 8.11.1989 zur
+- **Eigene Folgen, Fakten geprüft:** Rüterberg an der Elbe (ringsum eingezäuntes DDR-Dorf, Tor um 23 Uhr zu, wer zu spät kam, schlief draußen; am 8.11.1989 zur
   „Dorfrepublik“ erklärt, einen Tag vor dem Mauerfall; Quellen bpb, taz, planet-wissen). Centralia, USA (Kohlebrand unter der Stadt
   seit 1962, 1981 bricht ein Zwölfjähriger im Garten der Großmutter ein; keinen Namen nennen). Longyearbyen (kein Verbot, aber
   Schwangere müssen zur Geburt aufs Festland, Beerdigungen gehen wegen Permafrost nicht).
