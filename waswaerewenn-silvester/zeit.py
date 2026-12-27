@@ -26,10 +26,16 @@ PAUSE = float(os.environ.get("PAUSE", ".36"))           # höchste Stille am St�
 PAUSE_ZEILE = {}                                        # {Zeile: s} engere Stille in einer Zeile und direkt davor
 # {(Zeile, Wort): s} Sätze, die ohne Atempause aneinanderstoßen, bekommen Luft; nur dort, wo das Original fast still ist.
 # BLENDE {(Zeile, Wort): (aus, ein)}: Ausklang und Einsatz an einer Stelle anders als 30/12 ms.
-LUFT = {}
-BLENDE = {}
+LUFT = {("l02", 1): .12, ("l02", 2): .08, ("l05", 4): .07, ("l05", 9): .10, ("l07", 13): .10, ("l08", 5): .07, ("l09", 14): .17, ("l10", 4): .07,
+        ("l13", 5): .30, ("l14", 17): .10, ("l15", 12): .10, ("l16", 2): .10, ("l16", 3): .10, ("l16", 4): .12, ("l16", 6): .35,     # Schweigeminute; Ruhe vor dem SEK
+        ("l17", 5): .10, ("l19", 6): .15, ("l20", 4): .07, ("l20", 11): .05, ("l20", 16): .20, ("l21", 6): .15, ("l21", 9): .40,       # nach „eins!“ knallt es, dann du
+        ("l22", 1): .20, ("l22", 3): .30, ("l23", 13): .10, ("l24", 4): .05, ("l24", 13): .30, ("l25", 6): .20,                        # Mond aus, kurz dunkel
+        ("l26", 4): .12, ("l26", 8): .15, ("l26", 10): .15}
+BLENDE = {k: (.030, .030) for k in (("l02", 2), ("l05", 9), ("l07", 13), ("l13", 5), ("l14", 17), ("l15", 12), ("l16", 6), ("l21", 9), ("l22", 3), ("l25", 6), ("l26", 10))}
 # STELLE {(Zeile, Wort): Abstand zum Wortende in s}, wo die leiseste Stelle falsch läge (Verschluss vor dem t, Rest vom f)
-STELLE = {}
+# Vor einem hörbaren Einatmen sitzt die Pause gleich hinter dem Wort: Wort, Stille, Atem, nächster Satz.
+STELLE = {("l02", 2): .075, ("l05", 9): .105, ("l07", 13): .080, ("l13", 5): .045, ("l14", 17): .065, ("l15", 12): .070, ("l16", 6): .085,
+          ("l21", 9): .045, ("l22", 3): .065, ("l25", 6): .085, ("l26", 10): .130}
 NACHLAUF = 0.90                                         # nach dem letzten Wort: dein Gesicht, dann Schleife zum Anfang
 
 
