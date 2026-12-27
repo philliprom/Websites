@@ -108,7 +108,7 @@ def esszimmer(jahr="2027", gaeste=4, licht=1.):
     for li, u in zip(range(4), ((0, 0), (1, 0), (1, .75), (0, .75))): R["himmel"].data.uv_layers[0].data[li].uv = u
     x0, x1, z0, z1 = FE; fr = []
     for i, (w, h, x, z) in enumerate(((1.32, .075, 0, z1 + .03), (1.42, .06, 0, z0 - .03), (.075, 1.06, x0 - .03, 1.66), (.075, 1.06, x1 + .03, 1.66))): B.kasten(f"e_fr{i}", (w, .12, h), we, (x, 2.08, z), .015)
-    for i, (w, h, x, z) in enumerate(((.045, 1.0, 0, 1.66), (1.2, .045, 0, 1.74))): fr.append(B.kasten(f"e_kreuz{i}", (w, .05, h), we, (x, 2.09, z), .012))
+    for i, (w, h, x, z) in enumerate(((.045, 1.0, 0, 1.66), (1.2, .045, 0, 1.74))): fr.append(B.kasten(f"e_kreuz{i}", (w, .05 - .006 * i, h), we, (x, 2.09, z), .012))     # ungleich tief, sonst schwarzer Punkt am Kreuz
     knete("e_fschnee", beulig(kap((-.58, 2.2, 1.175), (.58, 2.2, 1.175), .045), .012, .2, 2), mat("#f2f6ff", .7, .3, 50), .012); R["kreuz"] = fr
     vorhang("e_vl", -.98, -.60, 2.0, .86, 2.34, "#b0392f"); vorhang("e_vr", .60, .98, 2.0, .86, 2.34, "#b0392f"); B.rohr("e_stange", [(-1.1, 2.0, 2.36), (0, 2.0, 2.36), (1.1, 2.0, 2.36)], .016, mat("#d9a441", .3, 0, glanz=.6), n=10)
     R["schnee"] = schnee("e_flocken", 130, (-1.1, 1.1), (2.35, 3.8), (.9, 2.6), .013); R["feuer"] = feuerwerk("e_feuer", 4.2, ((-.62, 2.32, .40), (.60, 2.45, .44), (.02, 2.62, .36), (.9, 2.0, .3), (-.98, 1.95, .28)), ("#ff5a6e", "#ffd23a", "#6fe0ff", "#b18cff", "#7dff9a"))
