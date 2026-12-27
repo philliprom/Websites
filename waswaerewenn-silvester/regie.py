@@ -730,7 +730,7 @@ def nacht(W, a):
 def o15(W, t, u, T):
     """deine Mutter deckt dich zu: über die Lehne gebeugt, Kopf neben deinem"""
     W.da("sofa", "du", "decke", "teppich", "mutter"); nacht(W, .72); a = weich(von(t, .08, .62)); h_ = weich(von(t, .03, .15)); q = schlaf(t); q["mund"] = mix_mund(q["mund"], LAECHELN, a); d = o_couch(W, t, decke=mix(.80, 1.02, a), hand_l=V(.17, mix(-.29, -.13, h_), mix(.74, .60, h_)), hand_r=V(-.17, mix(-.29, -.13, h_), mix(.74, .60, h_)), **q); K = d.kopfpunkt(-.02, -.05, .05); m = W.f["mutter"]
-    m.pose(ort=(-.52, .66, .24), dreh=16, lehn=mix(12, 19, a), seit=-8, schau=K, kopf=(4, 14, 10), lid=.58, wut=-.8, braue=.6, mund=dict(b=.05, o=0, k=.022), hand_l=V(.24, -.12, mix(.72, .92, a)), hand_r=V(-.30, -.12, mix(.72, .92, a)), form_l="faust", form_r="faust", richt_l=(-.1, -1, -.3), richt_r=(.1, -1, -.3), ueber=mix(.50, .18, a), hut="party", stauch=atem(t)); B.kamera(mixv((-.10, -1.72, 1.42), (-.12, -1.46, 1.36), u), (-.13, .2, 1.15), 36)
+    m.pose(ort=(-.52, .66, .24), dreh=16, lehn=mix(12, 19, a), seit=-8, schau=K, kopf=(4, 14, 10), lid=.58, wut=-.8, braue=.6, mund=dict(b=.05, o=0, k=.022), hand_l=V(.24, -.12, mix(.72, .92, a)), hand_r=V(-.30, -.12, mix(.72, .92, a)), form_l="faust", form_r="faust", richt_l=(-.1, -1, -.3), richt_r=(.1, -1, -.3), ueber=mix(.50, .18, a), hut="party", stauch=atem(t)); B.kamera(mixv((-.10, -1.72, 1.32), (-.12, -1.46, 1.26), u), (-.13, .2, 1.045), 36)
 
 
 MOND = V(-.34, .95, 3.02)
@@ -753,7 +753,7 @@ def o16(W, t, u, T):
 
 def o17(W, t, u, T):
     """den Mond aus"""
-    k = max(.18, TW("l24", 13) - TA("o17") + .10); W.da("mond", "leiter", "schnur", "knauf", "sek2"); z = weich(von(t, k - .16, k)) * (1 - .8 * weich(von(t, k + .08, k + .35))); an = t < k; nacht(W, .60 if an else .0); W.R["nacht"].data.energy = 0; E = mond_da(W, t, z, an); W.R["l1"].data.energy = 53 if an else 26; leiter_sek(W, t, E, lid=.12 if an else .30); B.kamera(mixv((-.08, -1.95, 2.05), (-.08, -1.75, 2.10), u), (.0, .7, 2.52), 35)
+    k = max(.18, TW("l24", 13) - TA("o17") + .10); W.da("mond", "leiter", "schnur", "knauf", "sek2"); z = weich(von(t, k - .16, k)) * (1 - .8 * weich(von(t, k + .08, k + .35))); an = t < k; nacht(W, .60 if an else .0); W.R["nacht"].data.energy = 0; E = mond_da(W, t, z, an); W.R["l1"].data.energy = 53 if an else 26; leiter_sek(W, t, E, lid=.12 if an else .30); B.kamera(mixv((-.08, -1.95, 1.91), (-.08, -1.75, 1.96), u), (.0, .7, 2.37), 35)
 
 
 def o18(W, t, u, T):
