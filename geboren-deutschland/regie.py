@@ -46,6 +46,7 @@ def grund(W):
     if "reiter" in R:
         for g in R["reiter"] + R["hunde"]: lauf(g, 0, False)
     if W.name == "hof":
+        so = bpy.data.objects["ta"]; so.data.angle, so.rotation_euler = W.__dict__.setdefault("sonne", (so.data.angle, so.rotation_euler.copy())); [setattr(o, "visible_camera", True) for o in R["gestalt"].children_recursive]
         zeig(False, R["mond"], R["laken"].o, R["klein"].o, R["buegel"].o, R["druck"].o, R["gestalt"], R["korb"], R["tag"], *R["blaetter"], *R["blattk"]); zeig(True, R["nacht"], *R["klammern"], *R["pfosten"], R["leine"]); W.fig["kind"].zeig(False)
         for i, o in enumerate(R["rauch"]): p = (W.T * .16 + i / 8) % 1; x = -2.9 + 1.25; o.location = (x + 1.5 * p ** 1.4 + .16 * math.sin(p * 9 + i), 10.4, 6.5 + 2.7 * p); o.scale = ((.7 + 2.4 * p) * (1 - .25 * p),) * 3; o.hide_render = False
         klammern(W); bpy.data.objects["leinef-1"].hide_render = bpy.data.objects["leinef1"].hide_render = False; R["nacht"].location = (0, 24, 13.6); R["nacht"].scale = (1, 1, 1)
@@ -165,8 +166,11 @@ def h09(W, t, u, T):
 
 
 def h10(W, t, u, T):
-    """unberührter Schnee"""
-    W.licht(tag=.9); R = W.R; zeig(True, R["tag"]); zeig(False, R["nacht"]); klammern(W, (-.90, .90), T, .6); a = st(u); fuell(W, (-5., 1.5, 1.6), (0, .5, 0), 130, .6); B.kamera(mi((.25, -4.9, 2.55), (.10, -4.0, 1.75), a), mi((0, .2, .35), (0, 1.6, .55), a), 31); return dict(palette=MORGEN, kraft=1., vig=.5)
+    """unberührter Schnee von oben; mit „keine einzige Spur“ kriecht ein Schatten mit Geweih und Krallen herein, die Gestalt selbst sieht man nicht"""
+    W.licht(tag=.9); R = W.R; zeig(True, R["tag"]); zeig(False, R["nacht"]); klammern(W, (-.90, .90), T, .6); a = st(u); fuell(W, (-5., 1.5, 1.6), (0, .5, 0), 110, .6)
+    so = bpy.data.objects["ta"]; so.data.angle = math.radians(.3); so.rotation_euler = V((.13, 1, -.47)).to_track_quat("-Z", "Y").to_euler()          # tiefe, scharfe Sonne im Rücken
+    g = R["gestalt"]; s = st(u, .20, .68); zeig(True, g); [setattr(o, "visible_camera", False) for o in g.children_recursive]; g.location = (-.55 + .05 * math.sin(T * 2.1), mi(-9.6, -4.45, s) + .55 * max(0., u - .45), 1.90); g.rotation_euler = (0, math.radians(2.5 * math.sin(T * 2.3)), math.radians(-7 + 5 * math.sin(T * 1.7))); g.scale = (1.25,) * 3
+    B.kamera(mi((.15, -5.3, 3.35), (.05, -4.7, 3.05), a), mi((0, .9, .2), (0, 1.0, .2), a), 31); return dict(palette=MORGEN, kraft=1.3, vig=.5)
 
 
 def h11(W, t, u, T):

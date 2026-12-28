@@ -23,7 +23,7 @@ BW, BH, FPS = 1080, 1920, 30
 WEISS, SCHWARZ, ROT = (250, 246, 236), (14, 11, 14), (236, 50, 40)                                     # wie im Bild: Papierweiß, Tusche, ein einziges Rot
 SCHRIFT, TITEL = (os.path.join(HIER, "assets", "fonts", n) for n in ("Vollkorn.ttf", "Fell-SC.ttf"))
 MITTE, BREIT, UNTEN = 500, 790, 1130                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = dict(k03=335, x01=430, k09=335, c01=318, m01=420, m04=420, m03=335, m02=1195)          # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
+HOCH = dict(h10=335, k03=335, x01=430, k09=335, c01=318, m01=420, m04=420, m03=335, m02=1195)          # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
 STUMM = {("l01", 0), ("l02", 0)}                                         # Häppchen ohne Untertitel (steht schon groß als Titel da)
 # Schlüsselwörter je Zeile (Nummern der Wörter)
 SCHLUESSEL = dict(l02=(4,), l03=(2, 9), l04=(3,), l05=(6, 7), l06=(3,), l07=(5,), l08=(4, 11), l09=(5, 8, 9), l10=(4, 5, 6), l11=(4, 5, 11), l12=(7, 12), l13=(1,), l14=(0, 1), l15=(2, 3, 9, 10), l16=(3,), l17=(5, 6, 12, 13), l18=(5, 6),
