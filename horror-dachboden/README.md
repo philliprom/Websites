@@ -37,3 +37,20 @@ $S/vx/bin/python zeit.py; $S/vx/bin/python schnittplan.py; $S/vx/bin/python ton.
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/horror_dachboden.mp4
 ```
 
+
+## Endkontrolle (28.12.2026)
+
+- 63,4 s, 1080×1920, 30 Bilder je Sekunde, 1.902 Bilder, 43 Einstellungen, kein schwarzes Bild, an jedem geplanten Schnitt wechselt das Bild.
+- Ton −15,1 LUFS, Spitze −1,9 dBTP. Wasserzeichen des Sprachmodells in allen sieben Abschnitten gefunden.
+- Whisper versteht alle 25 Zeilen richtig („sage ich“ klingt umgangssprachlich wie „sag ich“).
+- Klangfarbe je Satz: beim Erzähler weicht kein Satz mehr messbar ab. Ähnlichkeit zur Hörprobe der Stimme B 0,90 bis 0,93, Natürlichkeit
+  (UTMOS) 3,3 bis 3,8, wie bei den letzten beiden Videos.
+- Nach der Bildkontrolle geändert: Braut auf dem Hochzeitsfoto (vorher spitzer Schleier), Lakenseil am Dachfenster, Schriftfarbe auf orangen Bildern.
+
+## Zum Posten
+
+- Beschreibung: „Auf meinem Dachboden wohnt ein fremder Mann. Er glaubt, ich weiß es nicht. 🍰 #horror #gruselgeschichte #horrorstory #animation #schwarzerhumor“
+- Kommentar zum Anpinnen: „Isst du gern Torte? 👇“
+- „KI-generierte Inhalte“ einschalten. Für den Vergleich mit Video A am Tag danach zur selben Uhrzeit posten.
+- Das Vorbild hat leise, dunkle Musik in den Sprechpausen, dieses Video nur Stimme (Wunsch des Nutzers). Wenn es damit nicht zündet, ist das
+  die erste Stellschraube.
