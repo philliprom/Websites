@@ -24,7 +24,7 @@ danach, aber sieh vorher nach, was bei dir noch hängt.
 | Datei | Zweck |
 |---|---|
 | `story.py` | Text (24 Zeilen, 212 Wörter) |
-| `stimme/` | Aufnahme, Wortzeiten, `farbe.json` (Klangausgleich für drei Sätze); Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/` |
+| `stimme/` | Aufnahme, Wortzeiten, `farbe.json` (Klangausgleich für vier Zeilen); Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/` |
 | `zeit.py` → `timeline.json` | Zeitleiste mit den gesetzten Atempausen |
 | `einstellungen.py`, `schnittplan.py` | 40 Einstellungen, an Wörter gebunden, und die 2D-Kamerafahrten |
 | `malen.py` | Globuskarte, Buch mit Stich der Wilden Jagd, Kalender, Wald, Stadt, Handy (`build/tex/`) |
@@ -45,3 +45,19 @@ $S/vx/bin/python zeit.py; $S/vx/bin/python schnittplan.py; $S/vx/bin/python ton.
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/geboren_deutschland.mp4
 ```
 
+## Endkontrolle (28.12.2026)
+
+- 62,1 s, 1080×1920, 30 Bilder je Sekunde, 1.862 Bilder, 40 Einstellungen, kein schwarzes Bild, an jedem geplanten Schnitt wechselt das Bild.
+- Ton −15,1 LUFS, Spitze −1,8 dBTP. Wasserzeichen des Sprachmodells in allen sieben Abschnitten gefunden.
+- Whisper versteht alle 24 Zeilen richtig (es schreibt nur „6.“ statt „sechsten“).
+- Klangfarbe: Weder eine ganze Zeile noch ein einzelner Satz weicht messbar ab.
+- Nach der Bildkontrolle geändert: Bei „keine einzige Spur“ kriecht jetzt der Schatten mit Geweih und Krallen über den leeren Schnee (die Gestalt
+  steht für die Kamera unsichtbar im Bild, nur ihr Schatten zählt); Mamas Schürze ist durchgehend.
+
+## Zum Posten
+
+- Beschreibung: „Häng zwischen den Jahren bloß keine Bettlaken auf. 🌕 Glaubst du an die Rauhnächte? #rauhnächte #wildejagd #gruselgeschichte #aberglaube #animation“
+- Kommentar zum Anpinnen: „Wo willst du als Nächstes geboren werden? 👇“
+- „KI-generierte Inhalte“ einschalten. Muss vor Silvester raus, weil die Rauhnächte gerade laufen (bis 6. Januar).
+- Vergleich mit Video B (`../horror-dachboden/`): beide zur selben Uhrzeit an zwei Tagen, nach je 24 Stunden Wiedergabedauer, „vollständig
+  angesehen“, Aufrufe und neue Follower nebeneinanderlegen.

@@ -30,7 +30,7 @@ def rock(s, m, z0=-.02, z1=-.72, weit=.20, nr=15, name="rock", falten=1.):
 
 def schuerze(s, m, band, breit=.135, unten=-.52, latz=True):
     g = s.rumpf
-    if latz: knete(s.n + "_latz", nur(s.shell(.022), kas((0, -.25, .24), (.092, .25, .130), .01)), m, .006, g).pass_index = s.nr + 18
+    if latz: knete(s.n + "_latz", nur(s.shell(.022), kas((0, -.25, .185), (.092, .25, .185), .01)), m, .006, g).pass_index = s.nr + 18
     X = np.linspace(-breit - .05, breit + .05, 17); Z = np.linspace(unten, .02, 11); y = lambda x, z: -(.150 + .062 * (.02 - z) / .55 + .010 * math.sin(x * 70 + z * 3) * (.3 - z)) * math.sqrt(max(.05, 1 - (x / .27) ** 2)) - .010
     o = B.objekt(s.n + "_schuerze", [(x, y(x, z), z) for z in Z for x in X], [(j * 17 + i, j * 17 + i + 1, (j + 1) * 17 + i + 1, (j + 1) * 17 + i) for j in range(10) for i in range(16)], m, g); o.pass_index = s.nr + 18; d = o.modifiers.new("d", "SOLIDIFY"); d.thickness = .006
     knete(s.n + "_schuerzeg", nur(s.shell(.028), kas((0, 0, -.002), (.5, .5, .016), .005)), band, .005, g).pass_index = s.nr + 14
