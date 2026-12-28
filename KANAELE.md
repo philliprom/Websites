@@ -382,7 +382,8 @@ nacheinander gehen. Die Einbett-Seiten von Profilen antworten nach etwa sechs Ab
 - **Bild:** 3D mit dicken Tuschelinien und harten Schatten, eine kräftige Farbe je Ort, extreme Blickwinkel, Nahaufnahmen, neues Bild
   alle 1,5 bis 5 s. Zwei Figuren, wenige Orte. Runde fette Untertitel mit zwei bis vier Wörtern und farbigem Schlüsselwort.
 - **Kommentare:** nur 58, die Reichweite kommt vom Anschauen und Teilen, nicht vom Streiten.
-- Nicht geprüft: wie viel Musik und Geräusche zu den Pausen beitragen.
+- **Ton:** 12 Pausen über 0,45 s, zusammen 28 s von 72 s, und darin liegen leise, tiefe Töne (vor allem 60 bis 300 Hz) knapp unter Sprachpegel:
+  dunkle Musik trägt die Pausen. Unsere beiden Videos haben nur Stimme und deshalb kurze Pausen; das ist der größte Unterschied zum Fund.
 
 ### Vergleichstest A gegen B
 

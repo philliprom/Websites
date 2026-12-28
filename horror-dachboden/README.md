@@ -16,7 +16,7 @@ Gezeigt wird nichts Blutiges: Der Schrecken steckt in Augen, Händen und der Tü
 | Datei | Zweck |
 |---|---|
 | `story.py` | Text (25 Zeilen, 215 Wörter), Zeilen des Fremden in `FREMD` |
-| `stimme/` | zwei Aufnahmen mit Wortzeiten; Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/` |
+| `stimme/` | Aufnahmen mit Wortzeiten: Erzähler, Fremder und `leiter` (nur Zeile l08, weil „knarrt“ sonst wie „knacht“ klang), `farbe.json` (Klangausgleich für vier Sätze); Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/` |
 | `zeit.py` → `timeline.json` | Zeitleiste, setzt beide Stimmen ineinander |
 | `einstellungen.py`, `schnittplan.py` | 43 Einstellungen, an Wörter gebunden, und die 2D-Kamerafahrten |
 | `bilder.py` | Tapeten, Holz, Zeitung, Hochzeitsfoto, Nachthimmel (`build/tex/`) |

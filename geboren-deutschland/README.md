@@ -24,7 +24,7 @@ danach, aber sieh vorher nach, was bei dir noch hängt.
 | Datei | Zweck |
 |---|---|
 | `story.py` | Text (24 Zeilen, 212 Wörter) |
-| `stimme/` | Aufnahme und Wortzeiten; Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/` |
+| `stimme/` | Aufnahme, Wortzeiten, `farbe.json` (Klangausgleich für drei Sätze); Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/` |
 | `zeit.py` → `timeline.json` | Zeitleiste mit den gesetzten Atempausen |
 | `einstellungen.py`, `schnittplan.py` | 40 Einstellungen, an Wörter gebunden, und die 2D-Kamerafahrten |
 | `malen.py` | Globuskarte, Buch mit Stich der Wilden Jagd, Kalender, Wald, Stadt, Handy (`build/tex/`) |
