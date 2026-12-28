@@ -360,5 +360,14 @@ Geschichten von vier bis fünf Minuten.
 **Reihenfolge der Empfehlung:** erst „Wo wirst du geboren?“ mit Rüterberg, weil dort das Tempo zählt, direkt danach die Wilde Jagd
 (Thema passt bis 6.1. zum Tag, wie bei unserem besten Video „Heiligabend“ mit 152.600).
 
+**Nachgelesen am 28.12., 00:02 UTC (2,5 h später):** „Wo wirst du geboren?“ zieht weiter an: Türkei 516.100 (vorher 347.800), Nagoro
+311.900 (236.800), Nordkorea 194.400 (132.100), Italien 129.700 (53.900). @bestienarchiv steht dagegen: El Silbón 1,0 Mio., danach
+17.600 und 5.325. Reine Monster-Geschichten sind auf Deutsch also wackliger, als die Million vermuten lässt.
+
+**Empfehlung danach (28.12.):** beides verbinden. Rahmen von „Wo wirst du geboren?“ (Weltkugel, Du-Form, Kind, „such selbst danach“),
+Stoff ist das Wäscheverbot der Rauhnächte. Einstieg: „Wo wirst du geboren? Deutschland. Und deine Mutter hängt gerade dein
+Todesurteil auf.“ Schluss: „Was hängt gerade bei dir?“ Echt ist das Verbot, die Geister bleiben erkennbar Volksglaube. Muss vor
+Silvester raus. Rüterberg wird Folge 2.
+
 **Zum Lesen der Zahlen:** Themenseiten (`/discover/`, `/tag/`) zeigen eine Bot-Prüfung, nicht mehr aufrufen. Einzelne Videoseiten
 nacheinander gehen. Die Einbett-Seiten von Profilen antworten nach etwa sechs Abrufen mit Fehler 429, dann Pause machen.
