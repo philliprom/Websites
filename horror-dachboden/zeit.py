@@ -155,8 +155,44 @@ def pegel(x):
     return np.sqrt(np.mean(x[e > .15 * np.percentile(e, 98)] ** 2))
 
 
+def ersatz(y, W, name, zeile, wort):
+    """Tauscht eine Zeile gegen dieselbe Zeile aus einer anderen Aufnahme. Das genannte Wort liegt danach genau da, wo es vorher lag,
+    alles davor und dahinter bleibt unverändert; dazwischen steht die leiseste Stelle der Aufnahme."""
+    z, V = strecke(name)
+    z = z * pegel(y) / pegel(z)
+    i, j = ([k for k, w in enumerate(q) if w[0] == zeile] for q in (W, V))
+    nr = [w.strip(".,!?") for w in ST.SAY[zeile].split()].index(wort)
+    d = W[i[nr]][2] - V[j[nr]][2]
+    (ey, _), (ez, _) = huelle(y), huelle(z)
+    a = leiseste(ey, W[i[0] - 1][3], W[i[0]][2], False)
+    b = leiseste(ey, W[i[-1]][3], W[i[-1] + 1][2], True)
+    u = leiseste(ez, V[j[0] - 1][3], V[j[0]][2], True)
+    v = leiseste(ez, V[j[-1]][3], V[j[-1] + 1][2], False)
+    assert a < u + d and v + d < b, (a, u + d, v + d, b)
+    q = np.cumsum(np.r_[0, y ** 2])
+    f = int(.015 * SR)
+    r = np.linspace(0, 1, f)
+
+    def stille(s):
+        n = int(s * SR) + 2 * f
+        k = min(range(0, len(y) - n, 240), key=lambda k: q[k + n] - q[k] if (q[k + n] - q[k]) / n > 1e-9 else np.inf)
+        return y[k:k + n].copy()
+    aus = y[:int(a * SR)].copy()
+    for t in (stille(u + d - a), z[int(u * SR):int(v * SR)].copy(), stille(b - v - d), y[int(b * SR):]):
+        aus[-f:] = aus[-f:] * np.sqrt(1 - r) + t[:f] * np.sqrt(r)
+        aus = np.r_[aus, t[f:]]
+    n = len(aus) - len(y)                                 # Rundung und Blenden: höchstens wenige Millisekunden
+    assert abs(n) < .03 * SR, n / SR
+    W = [list(w) for w in W]
+    for k, m in zip(i, j):
+        W[k][2:] = [V[m][2] + d, V[m][3] + d]
+    print(f"{zeile} aus „{name}“, {d:+.2f} s, Rest um {n / SR * 1000:+.0f} ms verschoben")
+    return aus, W
+
+
 def main():
     y, W = strecke("erzaehler")
+    y, W = ersatz(y, W, "leiter", "l08", "Jetzt")                       # „knarrt“ klang in der ersten Aufnahme wie „knacht“
     z, V = strecke("fremder")
     z = z * pegel(y) / pegel(z) * float(os.environ.get("FREMD", "1.0"))
     e, _ = huelle(y)

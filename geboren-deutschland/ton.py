@@ -39,10 +39,14 @@ def klang(x):
     J, Z = json.load(open(p)), json.load(open(os.path.join(HERE, "timeline.json")))["zeilen"]
     y = x.copy()
     for q, k in J["zeilen"].items():
+        zeile, _, nr = q.partition("/")                  # „l10“ ganze Zeile, „l10/2“ nur ihr zweiter Satz
+        W = Z[zeile]["woerter"]
+        n = [sum(w[0][-1] in ".!?" for w in W[:i]) + 1 for i in range(len(W))]
+        W = [w for w, m in zip(W, n) if not nr or m == int(nr)]
         f = np.r_[0, J["mitte"], 9500, SR / 2]
         h = firwin2(2049, f, db(np.clip(np.r_[k[0], k, k[-1], k[-1] * .5], -4, 4)), fs=SR)
         t = np.arange(len(x)) / SR
-        m = np.clip((t - Z[q]["start"] + .05) / .04, 0, 1) * np.clip((Z[q]["ende"] + .09 - t) / .04, 0, 1)
+        m = np.clip((t - W[0][1] + .05) / .04, 0, 1) * np.clip((W[-1][2] + .09 - t) / .04, 0, 1)
         y += (fftconvolve(x, h, "same") - x) * m
     return y
 
