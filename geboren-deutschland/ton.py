@@ -1,7 +1,9 @@
 """Ton: Erzähler (Stimme B), bearbeitet wie in der Hörprobe, die gefallen hat (stimmproben/neue-modelle/werkzeug/sanft.py).
 
   vx/bin/python ton.py     -> build/mix_ohne_beat.wav (−15 LUFS, Spitze höchstens −1,5 dBTP)
-Tiefen unter 60 Hz weg, sehr langsamer Pegelausgleich (±2 dB). Kein Aufhellen, kein Entzischen, keine Geräusche, kein Beat."""
+Tiefen unter 60 Hz weg, sehr langsamer Pegelausgleich (±2 dB). Kein Aufhellen, kein Entzischen, keine Geräusche, kein Beat.
+Sätze, die messbar dunkler oder heller klingen als der Rest, gleicht stimme/farbe.json an (satzfarbe.py --angleichen)."""
+import json
 import os
 import re
 import subprocess
@@ -9,7 +11,7 @@ import subprocess
 import numpy as np
 import soundfile as sf
 from scipy.ndimage import uniform_filter1d
-from scipy.signal import butter, sosfiltfilt
+from scipy.signal import butter, fftconvolve, firwin2, sosfiltfilt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR, ZIEL, AGC = 48000, float(os.environ.get("ZIEL", "-15")), float(os.environ.get("AGC", "2"))
@@ -29,9 +31,25 @@ def lufs(p):
     return float(re.search(r"I:\s+(-?[\d.]+)", r)[1]), float(re.search(r"Peak:\s+(-?[\d.]+)", r)[1])
 
 
+def klang(x):
+    """leichter Klangregler für einzelne Sätze, damit die Stimme überall gleich klingt; weiche Übergänge in den Pausen"""
+    p = os.path.join(HERE, "stimme", "farbe.json")
+    if not os.path.exists(p):
+        return x
+    J, Z = json.load(open(p)), json.load(open(os.path.join(HERE, "timeline.json")))["zeilen"]
+    y = x.copy()
+    for q, k in J["zeilen"].items():
+        f = np.r_[0, J["mitte"], 9500, SR / 2]
+        h = firwin2(2049, f, db(np.clip(np.r_[k[0], k, k[-1], k[-1] * .5], -4, 4)), fs=SR)
+        t = np.arange(len(x)) / SR
+        m = np.clip((t - Z[q]["start"] + .05) / .04, 0, 1) * np.clip((Z[q]["ende"] + .09 - t) / .04, 0, 1)
+        y += (fftconvolve(x, h, "same") - x) * m
+    return y
+
+
 def main():
     x, _ = sf.read(os.path.join(HERE, "build", "stimme.wav"))
-    x = sosfiltfilt(butter(2, 60, "highpass", fs=SR, output="sos"), x)
+    x = klang(sosfiltfilt(butter(2, 60, "highpass", fs=SR, output="sos"), x))
     env = np.sqrt(np.maximum(uniform_filter1d(x ** 2, int(1.2 * SR), mode="constant"), 0))
     m = np.sqrt(np.mean(x[env > .2 * env.max()] ** 2))
     g = np.clip(m / (env + 1e-6), db(-AGC), db(AGC))

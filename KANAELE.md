@@ -371,3 +371,27 @@ Silvester raus. Rüterberg wird Folge 2.
 
 **Zum Lesen der Zahlen:** Themenseiten (`/discover/`, `/tag/`) zeigen eine Bot-Prüfung, nicht mehr aufrufen. Einzelne Videoseiten
 nacheinander gehen. Die Einbett-Seiten von Profilen antworten nach etwa sechs Abrufen mit Fehler 429, dann Pause machen.
+
+## Fund des Nutzers: „Horror mit guter Geschichte“ (28.12.2026)
+
+[„Er vergiftet seine eigene Suppe. Drei Tropfen“](https://www.tiktok.com/@storiesde.du/video/7722981827547254049) von @storiesde.du
+(19.900 Follower), gepostet am 24.12.: **863.200 Aufrufe**, 39.600 Likes, 58 Kommentare, 4.025 mal geteilt, 3.446 mal gespeichert, 72 s.
+
+- **Einstieg:** Der erste Satz ist zugleich Schock und Plan. Danach zwei Sätze Erklärung, dann läuft der Plan.
+- **Erzählweise:** innerer Monolog, 124 Wörter (rund 103 je Minute), Sätze aus drei bis acht Wörtern, alle 5 bis 10 s kippt die Lage.
+- **Bild:** 3D mit dicken Tuschelinien und harten Schatten, eine kräftige Farbe je Ort, extreme Blickwinkel, Nahaufnahmen, neues Bild
+  alle 1,5 bis 5 s. Zwei Figuren, wenige Orte. Runde fette Untertitel mit zwei bis vier Wörtern und farbigem Schlüsselwort.
+- **Kommentare:** nur 58, die Reichweite kommt vom Anschauen und Teilen, nicht vom Streiten.
+- Nicht geprüft: wie viel Musik und Geräusche zu den Pausen beitragen.
+
+### Vergleichstest A gegen B
+
+| | A „Wo wirst du geboren? Deutschland“ | B „Der Mann auf dem Dachboden“ |
+|---|---|---|
+| Ordner | `geboren-deutschland/` | `horror-dachboden/` |
+| Idee | Vorschlag aus dem Nischenvergleich: echte Regel der Rauhnächte | eigener Stoff in der Machart des Fundes |
+| Bild | fast schwarz-weiß wie ein alter Stich, nur Rot leuchtet | kräftige Farben, Haus im Querschnitt |
+| Frist | vor Silvester, spätestens bis 6.1. | keine |
+
+Fair vergleichen heißt: gleiche Uhrzeit an zwei Tagen hintereinander, beide mit „KI-generierte Inhalte“, Zahlen jeweils nach 24 h ablesen.
+Wichtiger als die Aufrufe sind dabei die durchschnittliche Wiedergabezeit und der Anteil, der ganz zu Ende schaut.

@@ -242,11 +242,25 @@ def kalender():
         W, H = 640, 860; s, c = blatt(W, H, .9); papier(c, W, H, 30 + i, .90); c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 170), P(.14)); text(c, m, W / 2, 118, schrift("Vollkorn.ttf", 92), .95); letzt = (m, d) == ("JANUAR", "6"); text(c, d, W / 2, 640, schrift("Fell.ttf", 520), ROT if letzt else .07); c.drawRect(skia.Rect.MakeXYWH(26, 196, W - 52, H - 222), P(.1, 255, 4)); text(c, "Rauhnacht" if 0 < i < 12 else "Weihnachten" if i == 0 else "Dreikönig", W / 2, 790, schrift("Fell.ttf", 72), .12); sichern(s, f"kal_{i:02d}")
 
 
+def _vorschau(c, x, y, b, h):
+    """drei dunkle Bildtreffer nebeneinander: Mond mit Reitern, Laken auf der Leine, verschneites Haus"""
+    q = (b - 40) / 3
+    for i in range(3):
+        c.save(); c.translate(x + i * (q + 20), y); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeWH(q, h), 26, 26), True); himmel_mond(c, q, h, q * (.5, .82, .25)[i], h * (.42, .22, .25)[i], q * (.26, .10, .12)[i], 50 + i, horizont=.95)
+        if i == 0:
+            for u, v, k in ((.52, .44, .19), (.80, .72, .15), (.22, .74, .14)): c.save(); c.translate(q * u, h * v); c.rotate(-7); c.scale(k, k); reiter_bild(c, u, 0); c.restore()
+        if i == 1: c.drawLine(0, h * .30, q, h * .26, P(.05, 255, 6)); c.drawPath(weg([(q * .16, h * .29), (q * .74, h * .27), (q * .70, h * .80), (q * .44, h * .84), (q * .20, h * .80)], True), P(.93)); [c.drawLine(q * a, h * .22, q * a, h * .36, P(ROT, 255, 12)) for a in (.22, .67)]
+        if i == 2: c.drawRect(skia.Rect.MakeLTRB(0, h * .86, q, h), P(.88)); c.drawRect(skia.Rect.MakeLTRB(q * .38, h * .56, q * .86, h * .90), P(.10)); c.drawPath(weg([(q * .32, h * .58), (q * .62, h * .28), (q * .92, h * .58)], True), P(.90)); [c.drawRect(skia.Rect.MakeXYWH(q * a, h * .66, 24, 28), P(.95)) for a in (.47, .69)]
+        c.restore()
+
+
 def handy():
     W, H = 900, 1900; s, c = blatt(W, H, .95); g = lambda n: schrift("Vollkorn.ttf", n); c.drawRect(skia.Rect.MakeXYWH(0, 0, W, 100), P(.90)); text(c, "23:58", 110, 68, g(44), .1); c.drawRoundRect(skia.Rect.MakeXYWH(W - 150, 34, 84, 40), 9, 9, P(.15, 255, 5)); c.drawRect(skia.Rect.MakeXYWH(W - 142, 42, 30, 24), P(ROT))
     c.drawRoundRect(skia.Rect.MakeXYWH(50, 170, W - 100, 150), 75, 75, P(1.)); c.drawRoundRect(skia.Rect.MakeXYWH(50, 170, W - 100, 150), 75, 75, P(.25, 255, 7)); c.drawCircle(128, 238, 24, P(.2, 255, 8)); c.drawLine(146, 256, 166, 276, P(.2, 255, 9)); r = np.random.default_rng(3)
     for i, (t, u) in enumerate((("Keine Wäsche zwischen den Jahren?", "Woher der alte Brauch kommt"), ("Rauhnächte: Was man nicht tun soll", "Weiße Laken bleiben im Schrank"), ("Die Wilde Jagd", "Wer nachts über die Dächer zieht"), ("Leichentuch auf der Leine", "Was Großmütter erzählen"))):
-        y = 430 + i * 350; c.drawRoundRect(skia.Rect.MakeXYWH(50, y, W - 100, 310), 26, 26, P(.86)); text(c, t, 90, y + 84, g(45), .08, False); text(c, u, 90, y + 146, g(36), .36, False); [c.drawRoundRect(skia.Rect.MakeXYWH(90, y + 184 + 38 * k, (W - 220) * r.uniform(.6, 1), 17), 8, 8, P(.62)) for k in range(3)]
+        y = 430 + i * 350
+        if i == 1: _vorschau(c, 50, y, W - 100, 310); continue
+        c.drawRoundRect(skia.Rect.MakeXYWH(50, y, W - 100, 310), 26, 26, P(.86)); text(c, t, 90, y + 84, g(45), .08, False); text(c, u, 90, y + 146, g(36), .36, False); [c.drawRoundRect(skia.Rect.MakeXYWH(90, y + 184 + 38 * k, (W - 220) * r.uniform(.6, 1), 17), 8, 8, P(.62)) for k in range(3)]
     sichern(s, "handy")
     wort = "rauhnächte wäsche"
     for n in range(len(wort) + 1): s, c = blatt(620, 120, 1.); text(c, wort[:n], 6, 80, g(64), .06, False); x = 10 + g(64).measureText(wort[:n]); c.drawRect(skia.Rect.MakeXYWH(x, 24, 5, 74), P(ROT)); sichern(s, f"tipp_{n:02d}")

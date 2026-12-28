@@ -98,7 +98,7 @@ def g02(W, t, u, T):
 
 def m01(W, t, u, T):
     """das alte Buch: „Die Zwölf Nächte“"""
-    W.licht(kerze=.9, oben=1., kante=.6); zeig(True, W.R["buch"]); B.kamera(mi((-.40, -.95, .68), (-.31, -.82, .60), st(u)), mi((-.275, -.17, .08), (-.282, -.185, .08), u), 41, mi(4, 1.5, u)); return dict(palette=KERZE, unscharf=.35, scharf=.72, kraft=1.35)
+    W.licht(kerze=.9, oben=1., kante=.6); zeig(True, W.R["buch"]); B.kamera(mi((-.40, -.95, .68), (-.31, -.82, .62), st(u)), mi((-.283, -.17, .08), (-.289, -.185, .08), u), 43, mi(4, 1.5, u)); return dict(palette=KERZE, unscharf=.35, scharf=.72, kraft=1.35)
 
 
 def m04(W, t, u, T):
@@ -149,7 +149,7 @@ def h06(W, t, u, T):
 
 def h07(W, t, u, T):
     """Geisterhunde springen über den Dachfirst, schwarz vor dem riesigen Mond"""
-    W.licht(mond=1., fenster=.8, vorn=.3); R = W.R; zeig(False, *R["rauch"], *R["klammern"], *R["pfosten"], R["leine"], bpy.data.objects["leinef-1"], bpy.data.objects["leinef1"]); zeig(True, R["mond"]); R["mond"].scale = (4.7,) * 3; R["mond"].location = (-5.35, 21.5, 14.6); k = 1.65; R["nacht"].scale = (k, 1, k); R["nacht"].location = (-4.9 - 1.8 * k, 24, 16.6 + 2.55 * k)
+    W.licht(mond=1., fenster=.8, vorn=.3); R = W.R; zeig(False, *R["rauch"], *R["klammern"], *R["pfosten"], R["leine"], bpy.data.objects["leinef-1"], bpy.data.objects["leinef1"]); zeig(True, R["mond"]); R["mond"].scale = (4.7,) * 3; R["mond"].location = (-5.35, 21.5, 14.6); k = 1.65; R["nacht"].scale = (k, k, 1); R["nacht"].location = (-4.9 - 1.8 * k, 24, 16.6 + 2.55 * k)
     for i, g in enumerate(R["hunde"][:5]): p = t * .72 + .40 - .27 * i; lauf(g, T * 2.6 + i * .37, -.25 < p < 1.35); g.location = (-10.2 + 14. * p, 12 + .25 * i, 9.2 - 3.0 * p + 1.6 * math.sin(math.pi * min(1, max(0, p))) + .60 * (i % 2)); g.scale = (2.9 - .20 * i,) * 3; g.rotation_euler = (0, math.radians(15 - 13 * math.sin(math.pi * min(1, max(0, p)) + .9)), 0)
     B.kamera((-.75, -1.1, .72), (-1.95, 8.2, 5.05), 27, -4); return dict(palette=NACHT, vig=.6, kraft=1.25)
 
@@ -359,3 +359,9 @@ def z01(W, t, u, T):
     if u > .22: fuell(W, k + V((-.62, -1.05, .62)), k, 20. * st(u, .22, .50), .2, "#dfe8ff"); fuell(W, k + V((.45, -.95, -.75)), k, 3.2 * st(u, .22, .50), .2, "#ff4028")
     if h > 0: z = V((.34, .30, .92)).lerp(V((.17, -1.10, 1.22)), h) + zitter(T, .006); knochenarm(W, z, (-.10, -1, .22 + .1 * h), (0, .15, -1) if h < .5 else (0, -.55, -.8), "kralle", z + V((.20, .52, -.40)), 1.35); fuell(W, (-.35, -1.75, 1.75), z, 5., .25, "#dfe8ff")
     B.kamera(mi((.10, -2.40, 1.34), (.06, -1.72, 1.36), st(u)), (.05, .7, mi(.98, 1.36, st(u, .1, .66))), 34); return dict(palette=NACHT, kraft=1.55, vig=.8)
+
+
+def cover(W, t, u, T):
+    """Titelbild: Hinter dem Laken richtet sich der Anführer der Wilden Jagd vor dem Mond auf, davor du mit der roten Mütze"""
+    W.licht(mond=.9, hinten=.5, vorn=.55, fenster=.7); R = W.R; zeig(False, *R["rauch"]); waesche(W, .4, .25); g = R["gestalt"]; zeig(True, g, R["mond"]); R["mond"].scale = (4.5,) * 3; R["mond"].location = (.2, 21.5, 11.4); g.location = (.02, .42, 2.36); g.rotation_euler = (math.radians(10), 0, 0); g.scale = (1.22,) * 3
+    fuell(W, (-.9, -1.9, 2.7), (.02, .42, 2.36), 60, .3, "#dfe8ff"); fuell(W, (.8, -1.4, 1.5), (.02, .42, 2.3), 9, .2, "#ff4028"); K = W.fig["kind"]; K.zeig(True); K.pose(ort=(.10, -1.35, 0), dreh=178, kopf=(-24, 0, 0)); B.kamera((.0, -5.3, .95), (.0, .0, 2.33), 42); return dict(palette=NACHT, kraft=1.5, vig=.55)

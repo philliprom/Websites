@@ -1,0 +1,47 @@
+# Wo wirst du geboren? Deutschland
+
+Gezeichneter Grusel-Trickfilm im Stich-Look, 62 s, 9:16. Eigene Geschichte im Format „Where will you be born?“, das seit dem 23.12.2026 auf
+Englisch viral geht und auf Deutsch nicht zu finden war (Analyse in `../KANAELE.md`, Abschnitt „Englischer Raum gegen deutschen Raum“).
+Video A im Vergleichstest mit `../horror-dachboden/`. Ein Erzähler (Stimme B), kein Beat, keine Effekte.
+
+**Ablauf:** Eine Knochenhand dreht den Globus, die Nadel fällt auf Deutschland → du bist acht, Mama hängt ein Bettlaken raus → Oma lässt die
+Teller fallen: „Nicht in diesen Nächten“ → nachts bellen Hunde über dem Dach → am Morgen ist das Laken weg, keine Spur im Schnee → Oma nimmt
+einen Teller vom Tisch: Die bringen es wieder, als Leichentuch, für einen aus diesem Haus → Papa hustet → am 6. Januar hängt es wieder da,
+aber kleiner → Papa zu kurz, Mama zu kurz, dann drehen sich alle zu dir um → und das Schlimmste: Die Regel gibt es wirklich → such selbst
+danach, aber sieh vorher nach, was bei dir noch hängt.
+
+## Was belegt ist und was erfunden
+
+- **Echt:** der Brauch, zwischen Weihnachten und dem 6. Januar keine Wäsche aufzuhängen; dass manche Familien sich bis heute daran halten;
+  die Vorstellung von der Wilden Jagd als Geisterheer in den zwölf Nächten; das weiße Laken, das zum Leichentuch wird.
+- **Volksglaube bleibt Volksglaube:** Im Video steht „heißt es“, auf der Buchseite „so heißt es“. Regional ist der Brauch verschieden.
+- **Erfunden:** die Familie, die Hunde über dem Dach, das Laken, das kleiner zurückkommt.
+- Quellen (Suchauszüge, mehrere gleichlautend): inFranken, Berliner Zeitung, Berliner Kurier, Stuttgarter Zeitung, Salzburg24, Sonntagsblatt,
+  Mimikama, Nordkurier, evangelisch.de. Die Seiten selbst waren von hier aus nicht zu öffnen.
+
+## Dateien
+
+| Datei | Zweck |
+|---|---|
+| `story.py` | Text (24 Zeilen, 212 Wörter) |
+| `stimme/` | Aufnahme und Wortzeiten; Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/` |
+| `zeit.py` → `timeline.json` | Zeitleiste mit den gesetzten Atempausen |
+| `einstellungen.py`, `schnittplan.py` | 40 Einstellungen, an Wörter gebunden, und die 2D-Kamerafahrten |
+| `malen.py` | Globuskarte, Buch mit Stich der Wilden Jagd, Kalender, Wald, Stadt, Handy (`build/tex/`) |
+| `kulissen.py`, `bauteile.py` | fünf Schauplätze: Schreibtisch, Hof, Stube, Himmel, Wohnung von heute |
+| `figuren.py`, `mensch.py`, `kopf.py`, `skelett.py` | Kind, Mama, Oma, Papa, der Anführer mit dem Geweih, Hunde und Reiter |
+| `regie.py`, `dreh.py`, `comic.py` | Spiel und Kamera je Einstellung, Rechnen, Zeichenlook (Linien, Schraffur, nur Rot bleibt bunt) |
+| `video.py`, `ton.py`, `schnitt.sh` | Titel, Untertitel, Beben; Ton auf −15 LUFS; fertiges Video |
+| `cover.py` | Titelbild |
+
+## Bauen
+
+```
+S=<Werkzeugordner>
+$S/bl/bin/python malen.py                 # Bildtafeln
+$S/vx/bin/python zeit.py; $S/vx/bin/python schnittplan.py; $S/vx/bin/python ton.py
+./rechnen.sh $S                           # jedes zweite Bild, zwei Spuren
+./schnitt.sh $S                           # Untertitel, Kamera, Ton → out/geboren_deutschland.mp4
+QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/geboren_deutschland.mp4
+```
+

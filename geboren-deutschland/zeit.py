@@ -25,13 +25,13 @@ START = 0.08                                            # erste Silbe
 PAUSE = float(os.environ.get("PAUSE", "1.2"))           # höchste Stille am Stück (die Atempausen unten bleiben ganz)
 PAUSE_ZEILE = {}                                        # {Zeile: s} engere Stille in einer Zeile und direkt davor
 # zusätzliche Ruhe nach einem Wort, wo das Bild einen Moment braucht
-RUHE = dict(l01=(("geboren", .10),), l02=(("Deutschland", .10), ("Waldrand", .10)), l03=(("acht", .14), ("auf", .30)), l04=(("Bettlaken", .10),), l05=(("fallen", .25),), l06=(("sie", .10),), l07=(("lacht", .10), ("Wäsche", .25)),
-            l08=(("Hof", .15), ("Dach", .45)), l09=(("weg", .15), ("noch", .15)), l10=(("Spur", .35),), l11=(("Tisch", .12), ("weg", .15)), l12=(("Haus", .35),), l13=(("an", .40),), l14=(("nichts", .15),), l15=(("da", .15), ("Gebügelt", .15)),
-            l16=(("geworden", .30),), l17=(("kurz", .10),), l18=(("um", .45),), l19=(("wirklich", .10),), l20=(("auf", .10),), l21=(("Toten", .25),), l22=(("auf", .25),), l23=(("nicht", .10), ("Wäsche", .10)))
+RUHE = dict(l01=(("geboren", .10),), l02=(("Deutschland", .10), ("Waldrand", .10)), l03=(("acht", .14), ("auf", .38)), l04=(("Bettlaken", .10),), l05=(("fallen", .30),), l06=(("sie", .10),), l07=(("lacht", .10), ("Wäsche", .25)),
+            l08=(("Hof", .15), ("Dach", .52)), l09=(("weg", .15), ("noch", .15)), l10=(("Spur", .42),), l11=(("Tisch", .12), ("weg", .15)), l12=(("Haus", .35),), l13=(("an", .50),), l14=(("nichts", .15),), l15=(("da", .25), ("Gebügelt", .15)),
+            l16=(("geworden", .36),), l17=(("kurz", .10),), l18=(("um", .56),), l19=(("wirklich", .10),), l20=(("auf", .10),), l21=(("Toten", .25),), l22=(("auf", .25),), l23=(("nicht", .10), ("Wäsche", .10)))
 LUFT = {(z, [w.strip(".,!?") for w in ST.SAY[z].split()].index(w)): s for z, q in RUHE.items() for w, s in q}
 LUFT["l17", len(ST.SAY["l17"].split()) - 1] = .20        # hinter dem zweiten „Zu kurz.“
 BLENDE, STELLE = {}, {}                                  # {(Zeile, Wort): (aus, ein)} Blenden, {(…): s} Schnitt nach dem Wortende
-NACHLAUF = 0.85                                         # nach dem letzten Wort: die Knochenhand greift zu, dann Schleife zum Globus
+NACHLAUF = 1.10                                         # nach dem letzten Wort: die Knochenhand greift zu, dann Schleife zum Globus
 
 
 def laden(p):

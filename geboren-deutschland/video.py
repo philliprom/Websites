@@ -23,7 +23,7 @@ BW, BH, FPS = 1080, 1920, 30
 WEISS, SCHWARZ, ROT = (250, 246, 236), (14, 11, 14), (236, 50, 40)                                     # wie im Bild: Papierweiß, Tusche, ein einziges Rot
 SCHRIFT, TITEL = (os.path.join(HIER, "assets", "fonts", n) for n in ("Vollkorn.ttf", "Fell-SC.ttf"))
 MITTE, BREIT, UNTEN = 500, 790, 1130                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = dict(k03=335, x01=430, k08=320, k09=335, c01=318, m01=420, m04=420, m03=335, m02=1195)          # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
+HOCH = dict(k03=335, x01=430, k09=335, c01=318, m01=420, m04=420, m03=335, m02=1195)          # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
 STUMM = {("l01", 0), ("l02", 0)}                                         # Häppchen ohne Untertitel (steht schon groß als Titel da)
 # Schlüsselwörter je Zeile (Nummern der Wörter)
 SCHLUESSEL = dict(l02=(4,), l03=(2, 9), l04=(3,), l05=(6, 7), l06=(3,), l07=(5,), l08=(4, 11), l09=(5, 8, 9), l10=(4, 5, 6), l11=(4, 5, 11), l12=(7, 12), l13=(1,), l14=(0, 1), l15=(2, 3, 9, 10), l16=(3,), l17=(5, 6, 12, 13), l18=(5, 6),
@@ -75,18 +75,31 @@ def _bild_bei(t):
     n = int(t * FPS + 1e-6); return next((b for b in BILDER if b[2] <= n < b[3]), BILDER[-1])
 
 
+KLEIN = {"der", "die", "das", "dein", "deine", "ein", "eine", "einen", "in", "im", "am", "an", "und", "aus", "zu", "dem", "den", "zwischen", "über", "keine", "manche", "nur", "ist", "als", "für", "bei", "nach", "wer", "aber", "dann", "diesen", "diesem", "zwei"}
+
+
+def _teile(W):
+    """beste Aufteilung eines Satzteils in Häppchen von ein bis vier Wörtern, möglichst ausgewogen"""
+    n = len(W); K = [0.] + [1e9] * n; V_ = [0] * (n + 1)
+    for j in range(1, n + 1):
+        for i in range(max(0, j - 4), j):
+            l = len(" ".join(W[i:j]))
+            if l > 21 and j - i > 1: continue
+            k = K[i] + .55 + .40 * max(0, l - 16) + (1.6 if j - i == 1 and l < 7 and n > 1 else 0) + (1.3 if j < n and W[j - 1].lower() in KLEIN else 0)
+            if k < K[j]: K[j], V_[j] = k, i
+    out, j = [], n
+    while j: out.insert(0, (V_[j], j)); j = V_[j]
+    return out
+
+
 def _gruppen():
-    """Untertitel in Häppchen von zwei bis drei Wörtern; Satzzeichen trennen; keine kleinen Wörter am Ende"""
-    G, KLEIN = [], {"der", "die", "das", "dein", "deine", "ein", "eine", "einen", "in", "im", "am", "an", "und", "sie", "es", "aus", "zu", "dem", "den", "zwischen", "über", "keine", "manche", "nur", "ist", "als", "für", "bei", "nach", "wer", "aber", "dann", "diesen", "diesem"}
+    """Untertitel in Häppchen; Satzzeichen trennen immer"""
+    G = []
     for z in sorted(TL):
-        W = TL[z]["woerter"]; T = ST.ZEILE[z].split(); assert len(W) == len(T), z; g = []
-        for k, (w, (_, a, e)) in enumerate(zip(T, W)):
-            if g and (re.search(r"[.,:!?]$", g[-1][0]) or len(g) >= 4 or len(" ".join(x[0] for x in g)) + 1 + len(w) > 17):
-                rest = []
-                while len(g) > 1 and not re.search(r"[.,:!?]$", g[-1][0]) and g[-1][0].lower() in KLEIN and len(rest) < 2: rest.insert(0, g.pop())
-                G.append((z, g)); g = rest
-            g.append((w, a, e, k))
-        G.append((z, g))
+        W = TL[z]["woerter"]; T = ST.ZEILE[z].split(); assert len(W) == len(T), z; los = 0
+        for k, w in enumerate(T):
+            if re.search(r"[.,:!?]$", w) or k == len(T) - 1:
+                G += [(z, [(T[los + q], W[los + q][1], W[los + q][2], los + q) for q in range(i, j)]) for i, j in _teile(T[los:k + 1])]; los = k + 1
     out = []
     for i, (z, g) in enumerate(G):
         a = g[0][1] - .05; n = G[i + 1][1][0][1] - .05 if i + 1 < len(G) else 1e9; out.append(dict(z=z, w=g, a=max(0, a), e=min(n, g[-1][2] + .45)))
@@ -109,7 +122,7 @@ def _wort(w, gr, farbe, rand, pfad=SCHRIFT, weit=0):
 def untertitel(B, t):
     g = next((g for g in UT if g["a"] <= t < g["e"]), None)
     if not g or (g["z"], g["w"][0][3]) in STUMM: return
-    sid = _bild_bei(g["w"][0][1] + .02)[0]; W = [w[0] for w in g["w"]]; gr = passt(SCHRIFT, 98, " ".join(W), BREIT - 30); r = max(10, gr // 7); q = clip01((t - g["a"]) / .13); s = .86 + .14 * feder(q); y = HOCH.get(sid, UNTEN); luecke = F(SCHRIFT, gr).getlength(" ") * .95 + 4; L = [F(SCHRIFT, gr).getlength(w) for w in W]; x = MITTE - (sum(L) + luecke * (len(W) - 1)) * s / 2
+    sid = _bild_bei(g["w"][0][1] + .02)[0]; W = [w[0] for w in g["w"]]; gr = passt(SCHRIFT, 112, " ".join(W), BREIT - 30); r = max(10, gr // 7); q = clip01((t - g["a"]) / .13); s = .86 + .14 * feder(q); y = HOCH.get(sid, UNTEN); luecke = F(SCHRIFT, gr).getlength(" ") * .95 + 4; L = [F(SCHRIFT, gr).getlength(w) for w in W]; x = MITTE - (sum(L) + luecke * (len(W) - 1)) * s / 2
     for (w, a, e, k), l in zip(g["w"], L): im = _wort(w, gr, ROT if k in SCHLUESSEL.get(g["z"], ()) else WEISS, r); setze(B, im, x + l * s / 2, y, s * (1 + .05 * math.sin(clip01((t - a + .04) / .18) * math.pi)), 0, clip01(q * 3)); x += (l + luecke) * s
 
 
@@ -132,7 +145,7 @@ def pfeil(B, P, t, a, e, farbe=ROT, dick=13):
 
 
 def beschriftung(B, t):
-    a, b = _zt("l02"), _zt("l02", 1); stempel(B, "WO WIRST DU", 540, 318, 118, t, -1, a - .05); stempel(B, "GEBOREN?", 540, 446, 150, t, -1, a - .05, ROT); stempel(B, "DEUTSCHLAND", 540, 392, 132, t, a + .06, b - .03)
+    a, b = _zt("l02"), _zt("l02", 1); stempel(B, "WO WIRST DU", 540, 318, 118, t, -1, a - .05); stempel(B, "GEBOREN?", 540, 446, 150, t, -1, a - .05, ROT); stempel(B, "DEUTSCHLAND", 520, 392, 104, t, a + .06, b - .03)
     q = P["start"]["h02"], P["start"]["h02"] + P["dauer"]["h02"]; stempel(B, "DU", 232, 372, 150, t, q[0] + .06, q[1], ROT); pfeil(B, ((330, 392), (420, 330), (446, 420)), t, q[0] + .14, q[1])
     q = P["start"]["h11"], P["start"]["h11"] + P["dauer"]["h11"]; stempel(B, "6. JANUAR", 540, 345, 118, t, q[0] + .10, q[1])
 

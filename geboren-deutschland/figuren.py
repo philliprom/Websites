@@ -15,8 +15,8 @@ def stiefel(farbe="#2a2422", hoch=.20):
     return f
 
 
-def schal(s, m, r=.034, zipfel=1):
-    g = s.rumpf; w = np.linspace(-.4, 2 * math.pi - .4, 17); R = [(math.cos(a) * .098, .018 + math.sin(a) * .098, .478 + .016 * math.sin(a * 2)) for a in w]; o = knete(s.n + "_schal", zus(.02, *[kap(a, b, r) for a, b in zip(R, R[1:])]), m, .007, g); o.pass_index = s.nr + 21
+def schal(s, m, r=.034, zipfel=1, weit=1., hoch=0.):
+    g = s.rumpf; w = np.linspace(-.4, 2 * math.pi - .4, 17); R = [(math.cos(a) * .098 * weit, .018 + math.sin(a) * .098 * weit, .478 + hoch + .016 * math.sin(a * 2)) for a in w]; o = knete(s.n + "_schal", zus(.02, *[kap(a, b, r) for a, b in zip(R, R[1:])]), m, .007, g); o.pass_index = s.nr + 21
     if zipfel: o = knete(s.n + "_schalz", zus(.02, kap((.045, -.095, .465), (.060, -.165, .33), .030, .034), kap((.060, -.165, .33), (.058, -.168, .20), .034, .036)), m, .007, g); o.pass_index = s.nr + 22
 
 
@@ -41,7 +41,7 @@ def kind_kleid(s):
     """dicker Wintermantel mit Knebeln, heller Schal, Fäustlinge, Stiefel"""
     g = s.rumpf; m = stoff("#5a6670", .5, 13.); knete(s.n + "_mantel", s.shell(.030), m, .008, g).pass_index = s.nr + 16; rock(s, m, .085, -.235, .222, name="saum", falten=.35); knete(s.n + "_leiste", nur(s.shell(.036), kas((0, -.3, .27), (.018, .3, .21), .004)), stoff("#47525c", .1), .005, g).pass_index = s.nr + 19
     for i, z in enumerate((.33, .20, .07)): B.zyl(f"{s.n}_knebel{i}", .012, .075, mat("#e6dcc4", .4, .1), (-.037, -.166 - .008 * i, z), g, (0, 90, 0), .006, 14).pass_index = s.nr + 23
-    schal(s, mat("#d8d4c8", .95, 0, strick=22.), .036); s.aermel, s.bund, s.hose, s.schuh, s.armdick = m, stoff("#d8d4c8", .3, 40.), stoff("#3a3632"), stiefel("#2c2624", .17), .058
+    schal(s, mat("#d8d4c8", .95, 0, strick=22.), .040, 0, 1.10, .026); s.aermel, s.bund, s.hose, s.schuh, s.armdick = m, stoff("#d8d4c8", .3, 40.), stoff("#3a3632"), stiefel("#2c2624", .17), .058
 
 
 def mama_kleid(s):

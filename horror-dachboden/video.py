@@ -23,7 +23,8 @@ BW, BH, FPS = 1080, 1920, 30
 WEISS, SCHWARZ, ORANGE, EIS = (255, 255, 255), (12, 8, 16), (255, 172, 38), (120, 226, 255)          # Erzähler: Schlüsselwort orange; der Fremde: eisblau
 NUNITO = os.path.join(HIER, "assets", "fonts", "Nunito-Black.ttf")
 MITTE, BREIT, UNTEN = 500, 790, 1130                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = {}                                                                # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
+HOCH = dict(s03=1190, s16=1198, s19=335, s25=1190, s35=690)               # {Bild: andere Höhe}, wo sonst Mund oder Schild verdeckt wären
+HELL, GELB = {"s14", "s24", "s26", "s31"}, (255, 241, 130)               # Bilder mit viel Orange: Schlüsselwort hellgelb
 # Schlüsselwörter je Zeile (Nummern der Wörter)
 SCHLUESSEL = dict(l01=(2, 5, 6, 8, 9), l02=(3,), l03=(2, 7), l04=(7, 8, 11, 12), l05=(3, 6), l06=(7, 8, 9), l07=(6,), l08=(4, 7, 9, 11), l09=(4, 5, 6), l10=(4, 5, 9), l11=(5, 8), l15=(1, 11), l16=(8, 9), l17=(0, 1, 10), l18=(5, 6, 12), l19=(4,), l20=(4,), l21=(5,), l22=(3, 4), l23=(0, 3), l24=(4, 5), l25=(3,))
 STOSS = dict(s02=.05, s37=.03, s07=.03, s10=.05, s11=.05, s12=.07, s38=.04, s39=.07, s14=.05, s16=.04, s19=.10, s20=.04, s41=.07, s21=.08, s26=.05, s28=.08, s43=.06, s30=.07, s31=.06, s32=.10, s44=.03, s33=.03, s35=.05)
@@ -78,7 +79,7 @@ def _gruppen():
         G.append((z, g))
     out = []
     for i, (z, g) in enumerate(G):
-        a = g[0][1] - .05; n = G[i + 1][1][0][1] - .05 if i + 1 < len(G) else 1e9; out.append(dict(z=z, w=g, a=max(0, a), e=min(n, g[-1][2] + .45)))
+        a = g[0][1] - .05; n = G[i + 1][1][0][1] - .05 if i + 1 < len(G) else 1e9; out.append(dict(z=z, w=g, a=max(0, a) if i else -1., e=min(n, g[-1][2] + .45)))
     return out
 
 
@@ -95,7 +96,7 @@ def untertitel(B, t):
     if not g: return
     sid = _bild_bei(g["w"][0][1] + .02)[0]; fremd = g["z"] in ST.FREMD; W = [w[0] for w in g["w"]]; gr = passt(NUNITO, 100, " ".join(W), BREIT - 30); r = max(10, gr // 7); q = clip01((t - g["a"]) / .13); s = .84 + .16 * feder(q); y = HOCH.get(sid, UNTEN); luecke = F(NUNITO, gr).getlength(" ") * .95 + 4; L = [F(NUNITO, gr).getlength(w) for w in W]; x = MITTE - (sum(L) + luecke * (len(W) - 1)) * s / 2; z = 4 * math.sin(t * 90) * math.exp(-5 * (t - g["a"])) if fremd else 0
     for (w, a, e, k), l in zip(g["w"], L):
-        f = EIS if fremd else ORANGE if k in SCHLUESSEL.get(g["z"], ()) else WEISS; im = _wort(w, gr, f, r); setze(B, im, x + l * s / 2 + z, y, s * (1 + .05 * math.sin(clip01((t - a + .04) / .18) * math.pi)), 0, clip01(q * 3)); x += (l + luecke) * s
+        f = EIS if fremd else (GELB if sid in HELL else ORANGE) if k in SCHLUESSEL.get(g["z"], ()) else WEISS; im = _wort(w, gr, f, r); setze(B, im, x + l * s / 2 + z, y, s * (1 + .05 * math.sin(clip01((t - a + .04) / .18) * math.pi)), 0, clip01(q * 3)); x += (l + luecke) * s
 
 
 # ------------------------------------------------------------------ Bild
