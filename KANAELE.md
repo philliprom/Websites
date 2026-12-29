@@ -405,7 +405,7 @@ trotzdem nicht so das, was mich begeistert“, bei beiden: „vor allem achte au
 | A, Fassung 1 | 17 % | 0,78 s | 6 | 209 |
 | B, Fassung 1 | 23 % | 0,76 s | 5 | 207 |
 | A, Fassung 2 | 3,0 % | 0,32 s | 0 | 246 |
-| B, Fassung 2 | 3,4 % | 0,24 s | 0 | 242 |
+| B, Fassung 2 | 3,6 % | 0,23 s | 0 | 242 |
 
 Fassung 2 beider Videos: neuer, durchgehend erzählter Text; eine kurze Atempause (mindestens 0,15 s) kommt nur dort dazu, wo die Stimme zwei Sätze
 aneinandergeklebt hat; bei B nur noch eine Stimme und eine neue, bösere Geschichte.
@@ -415,6 +415,9 @@ Sekunde, und nur etwa jedes zwanzigste Stück ist schneller als 8; schnellere S�
 zur Kontrolle (`tonlage.py`): Wörtliche Rede spricht das Modell gern verstellt, in den Videos, die gefielen, springt die Stimme höchstens für zwei Wörter so hoch.
 Dazu hört die Spracherkennung jede Zeile einzeln und ohne Zusammenhang: Was sie falsch versteht, versteht auch jemand, der nur halb zuhört. So fielen
 „reichst dir“ statt „reichst ihr“ und „verschreckt“ statt „vor Schreck“ auf. Und kein Satz darf mitten im Laut abbrechen (`ausklang.py`, `deutlicher.py`).
+
+Beim Bild prüfe ich seitdem jede Sekunde des fertigen Videos statt nur drei Stichproben je Einstellung: So fiel erst am Ende auf, dass bei „Da tut er mir
+fast ein bisschen leid“ der Kopf abgeschnitten war. Bilder müssen zum gesprochenen Wort passen („kreidebleich“ heißt: Das Gesicht wird blass).
 
 Fair vergleichen heißt: gleiche Uhrzeit an zwei Tagen hintereinander, beide mit „KI-generierte Inhalte“, Zahlen jeweils nach 24 h ablesen.
 Wichtiger als die Aufrufe sind dabei die durchschnittliche Wiedergabezeit und der Anteil, der ganz zu Ende schaut.

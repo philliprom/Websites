@@ -53,16 +53,23 @@ Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/`, Reihenfolge wie in `../
 - `stimme/farbe.json`: Klangausgleich für drei Sätze; unter `anlaute` das F von „Finger“, das sonst wie „Singer“ klingt.
 - `ausklang.py`: Das letzte Wort war abgehackt, sein letzter Vokal klingt jetzt aus. Dasselbe bei „gerufen“ mitten im Text (Zusatz `eng`, weil der
   nächste Satz direkt daran klebte).
+- `zeichen_zuletzt.sh`: setzt das unhörbare KI-Wasserzeichen als letzten Schritt auf die fertige Mischung (braucht die Aufnahme ohne Zeichen). Sonst geht
+  es beim Begrenzen stellenweise verloren (Prüfung: `siegel_pruefen.py`, jeder Abschnitt über 0,5).
 - Die Torten-Pointe ist einzeln aufgenommen („Aber ich, ich habe ihm lieber eine Torte gebacken“), vorher war sie mit 11 Silben je Sekunde zu schnell.
 
-## Endkontrolle (28.12.2026)
+## Endkontrolle (29.12.2026, Fassung 2)
 
-- 63,4 s, 1080×1920, 30 Bilder je Sekunde, 1.902 Bilder, 43 Einstellungen, kein schwarzes Bild, an jedem geplanten Schnitt wechselt das Bild.
-- Ton −15,1 LUFS, Spitze −1,9 dBTP. Wasserzeichen des Sprachmodells in allen sieben Abschnitten gefunden.
-- Whisper versteht alle 25 Zeilen richtig („sage ich“ klingt umgangssprachlich wie „sag ich“).
-- Klangfarbe je Satz: beim Erzähler weicht kein Satz mehr messbar ab. Ähnlichkeit zur Hörprobe der Stimme B 0,90 bis 0,93, Natürlichkeit
-  (UTMOS) 3,3 bis 3,8, wie bei den letzten beiden Videos.
-- Nach der Bildkontrolle geändert: Braut auf dem Hochzeitsfoto (vorher spitzer Schleier), Lakenseil am Dachfenster, Schriftfarbe auf orangen Bildern.
+- 74,6 s, 1080×1920, 30 Bilder je Sekunde, 2.238 Bilder, 43 Einstellungen, kein schwarzes Bild, an jedem geplanten Schnitt wechselt das Bild.
+- Ton −15,1 LUFS, Spitze −1,8 dBTP.
+- Pausen im fertigen Video: 3,6 % Stille, längste 0,23 s (Fassung 1: 23 % und 0,76 s), 242 Wörter je Minute, erste Silbe nach 0,09 s.
+- Whisper versteht 25 von 26 Zeilen wortgenau, die letzte bis auf „hab“ statt „habe“.
+- Klangfarbe: kein Satz weicht messbar ab. Ähnlichkeit zur Hörprobe der Stimme B 0,91 bis 0,95, Natürlichkeit (UTMOS) 3,1 bis 3,9; am niedrigsten in
+  der aufgeregten Szene am Bett.
+- Wasserzeichen des Sprachmodells: Der Begrenzer in `ton.py` hatte es in zwei Abschnitten fast gelöscht (0,13 und 0,24). Es wird jetzt erst auf die
+  fertige Mischung gesetzt (`zeichen_zuletzt.sh`) und ist überall da (0,99 bis 1,00).
+- Nach der Bildkontrolle geändert: Beim Wort „kreidebleich“ weicht die Farbe aus dem Gesicht; bei „tut er mir fast ein bisschen leid“ sieht man sein
+  Gesicht (vorher war der Kopf abgeschnitten); Torte in den Pupillen groß und hell; Schild „Vertreter für Diäten“ lesbar und frei von den TikTok-Knöpfen;
+  Untertitel verdecken weder das Vorhängeschloss noch den Zeitungswitz.
 
 ## Zum Posten
 

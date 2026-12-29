@@ -262,8 +262,9 @@ def s21(W, t, u, T):
 
 
 def s22(W, t, u, T):
-    """zitternde Hände, das Licht der Taschenlampe tanzt"""
-    W.licht(mond=.8, flur=.7); zeig(True, W.R["gegenwand"]); z = zitter(T, .018); F = besucher(W, T, ort=(.70, .05, 0), dreh=195, lehn=4, hand_l=(V((.47, .40, 1.22)) + zitter(T + .3, .020), (-.15, .25, 1), (.2, 1, -.2), "offen"), hand_r=(V((.80, .42, 1.12)) + z, (-.45, .35, .5), (-.6, .8, 0), "greif")); taschenlicht(W, F); B.kamera((.30, 1.26, 1.30), (.64, .36, 1.22), 46); return dict(NACHT, kraft=1.5, unscharf=.6, scharf=.92)
+    """„tut er mir fast ein bisschen leid“: ein Häufchen Elend, Hände und Taschenlampe zittern, der Blick bettelt"""
+    W.licht(mond=.8, flur=.7); zeig(True, W.R["gegenwand"]); z = zitter(T, .014); a = st(u, .1, .7); F = besucher(W, T, ort=(.70, .05, 0), dreh=200, lehn=7, hand_l=(V((.44, .36, 1.16)) + zitter(T + .3, .016), (-.15, .25, 1), (.2, 1, -.2), "offen"), hand_r=(V((.86, .36, 1.06)) + z, (-.45, .35, .5), (-.6, .8, 0), "greif"), kopf=(6 + 4 * a, 2 * math.sin(T * 9), 7 * a), schau=(.10, 1.35, 1.22), gesicht=dict(lid=.02, lid_u=0., braue=1.05, wut=-1., pupille=1.25, mund=dict(o=.003 + .002 * math.sin(T * 31), k=-.009, b=.022))); taschenlicht(W, F); bleich(F, .45)
+    k = F.weltkopf(0, -.05, -.02); fuell(W, (.05, 1.00, 1.20), k, 9, "#dfe4ff", .28); B.kamera(mi((.19, 1.52, 1.365), (.25, 1.34, 1.385), st(u)), (.66, .20, 1.36), 41); return dict(NACHT, kraft=1.5, unscharf=.45, scharf=1.25)
 
 
 def s23(W, t, u, T):
