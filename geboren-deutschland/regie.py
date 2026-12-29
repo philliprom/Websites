@@ -45,6 +45,9 @@ def fuell(W, ort, ziel, watt, gr=.45, farbe="#ffffff"):
     o = next(o for o in W.R["fuell"] if o.hide_render); o.hide_render = False; o.data.energy = watt; o.data.color = B.rgb(farbe); o.data.size = gr; o.location = ort; o.rotation_euler = (V(ziel) - V(ort)).to_track_quat("-Z", "Y").to_euler()
 
 
+def TANNEN(): return [bpy.data.objects[f"ta{i}"] for i in range(6)]
+
+
 def grund(W):
     W.nur_figuren(); R = W.R; c = bpy.context.scene.camera
     if c: c.data.shift_y = c.data.shift_x = 0.
@@ -53,11 +56,12 @@ def grund(W):
         for g in R["reiter"] + R["hunde"]: lauf(g, 0, False)
     if W.name == "hof":
         so = bpy.data.objects["ta"]; so.data.angle, so.rotation_euler = W.__dict__.setdefault("sonne", (so.data.angle, so.rotation_euler.copy())); [setattr(o, "visible_camera", True) for o in R["gestalt"].children_recursive]
-        zeig(False, R["mond"], R["laken"].o, R["klein"].o, R["buegel"].o, R["druck"].o, R["gestalt"], R["korb"], R["tag"], *R["blaetter"], *R["blattk"], *R["handk"]); zeig(True, R["nacht"], *R["klammern"], *R["pfosten"], R["leine"]); W.fig["kind"].zeig(False)
+        zeig(False, R["mond"], R["laken"].o, R["klein"].o, R["buegel"].o, R["druck"].o, R["gestalt"], R["korb"], R["tag"], *R["blaetter"], *R["blattk"], *R["handk"]); zeig(True, R["nacht"], *R["klammern"], *R["pfosten"], R["leine"], *TANNEN()); W.fig["kind"].zeig(False)
         for i, o in enumerate(R["rauch"]): p = (W.T * .16 + i / 8) % 1; x = -2.9 + 1.25; o.location = (x + 1.5 * p ** 1.4 + .16 * math.sin(p * 9 + i), 10.4, 6.5 + 2.7 * p); o.scale = ((.7 + 2.4 * p) * (1 - .25 * p),) * 3; o.hide_render = False
         klammern(W); bpy.data.objects["leinef-1"].hide_render = bpy.data.objects["leinef1"].hide_render = False; R["nacht"].location = (0, 24, 13.6); R["nacht"].scale = (1, 1, 1)
     if W.name == "stube":
-        zeig(True, R["tisch"], *R["stuehle"], *R["teller"], *R["loeffel"], R["becher"], R["brot"], R["kerze"], R["lampe"], R["tuer"], R["kalender"]); zeig(False, *R["flug"], R["klein"].o, R["ueber"].o, R["bahre"], R["kammer"], R["gegenwand"], R["draussen"], *[g for g, _ in R["scherben"]], *R["stapel"]); flackern(R["kerze"], W.T); R["arm"].zeig(False); R["pendel"].rotation_euler.y = math.radians(9 * math.sin(W.T * 4.2))
+        if "n3_dunkel" not in R: R["n3_dunkel"] = B.kasten("n3_dunkel", (1.8, .02, 1.22), B.mat("#050404", 1, 0), (0, -.10, .61))      # hinter den drei Schatten: kein Licht zwischen den Kleidern
+        zeig(False, R["n3_dunkel"]); zeig(True, R["tisch"], *R["stuehle"], *R["teller"], *R["loeffel"], R["becher"], R["brot"], R["kerze"], R["lampe"], R["tuer"], R["kalender"]); zeig(False, *R["flug"], R["klein"].o, R["ueber"].o, R["bahre"], R["kammer"], R["gegenwand"], R["draussen"], *[g for g, _ in R["scherben"]], *R["stapel"]); flackern(R["kerze"], W.T); R["arm"].zeig(False); R["pendel"].rotation_euler.y = math.radians(9 * math.sin(W.T * 4.2))
         for z, w in zip(R["zeiger"], (22, 200)): z.rotation_euler.y = math.radians(w)
         for g, o in zip(R["teller"], TELLER): g.location = o; g.rotation_euler = (0, 0, 0)
         for g, (o, w) in zip(R["loeffel"], LOEFFEL): g.location = o; g.rotation_euler = (0, 0, math.radians(w))
@@ -206,7 +210,7 @@ def h13(W, t, u, T):
 
 def m02(W, t, u, T):
     """die Kalenderblätter vom 25. Dezember bis 6. Januar hängen wie Wäsche an der Leine"""
-    W.licht(tag=.75, vorn=.4); R = W.R; zeig(True, R["tag"], *R["blaetter"], *R["blattk"]); zeig(False, R["nacht"], *R["klammern"], *R["pfosten"], R["leine"]); zeig(True, R["leine"]); a = st(u, .02, .90)
+    W.licht(tag=.75, vorn=.4); R = W.R; zeig(True, R["tag"], *R["blaetter"], *R["blattk"]); zeig(False, R["nacht"], *R["klammern"], *R["pfosten"], R["leine"]); zeig(True, R["leine"]); zeig(False, *TANNEN()); a = st(u, .02, .90)
     for i, (o, k) in enumerate(zip(R["blaetter"], R["blattk"])): x = -1.50 + .25 * i; w = math.radians(5 * math.sin(T * 2.6 + i * .8)); z = leine_z(max(-1.6, min(1.6, x))); o.rotation_euler = (math.radians(90) + w, 0, math.radians(3 * math.sin(T * 1.9 + i))); o.location = (x, .17 * math.sin(w), z - .158); k.scale = (1.15,) * 3; k.location = (x, -.004, z); k.rotation_euler = (w, 0, 0)
     x = mi(-1.32, 1.34, a); B.kamera((x - .14, -1.12, 1.66), (x, 0, 1.690), 39, -2); return dict(palette=NEBEL, kraft=1.15, unscharf=.7, scharf=1.13)
 
@@ -354,7 +358,7 @@ def n2(W, t, u, T):
 
 def n3(W, t, u, T):
     """unter dem Leichentuch: Das Tuch senkt sich über deine Augen, dahinter beugen sich drei Schatten über dich"""
-    W.licht(abend=.10); R = W.R; ohne_tisch(W); zeig(False, R["lampe"]); O, A, P = W.fig["oma"], W.fig["mama"], W.fig["papa"]; [f.zeig(True) for f in (O, A, P)]; L = R["ueber"]; zeig(True, L.o); e = st(u, 0, 1.); y = mi(-1.05, -1.30, e); L.haengt((0, y, 2.02), T, .30, sack=.02, falten=.9); v = .05 * math.sin(T * 1.7)
+    W.licht(abend=.10); R = W.R; ohne_tisch(W); zeig(False, R["lampe"]); O, A, P = W.fig["oma"], W.fig["mama"], W.fig["papa"]; [f.zeig(True) for f in (O, A, P)]; L = R["ueber"]; zeig(True, L.o, R["n3_dunkel"]); e = st(u, 0, 1.); y = mi(-1.05, -1.30, e); L.haengt((0, y, 2.02), T, .30, sack=.02, falten=.9); v = .05 * math.sin(T * 1.7)
     P.pose(ort=(-.31, -.24 - .18 * e, 0), dreh=14, lehn=mi(14, 26, e), hand_l=None, hand_r=None, kopf=(4, 4 * math.sin(T * 1.3), -6)); A.pose(ort=(.27, -.24 - .18 * e, 0), dreh=-14, lehn=mi(12, 24, e), hand_l=None, hand_r=None, kopf=(4, -5 * math.sin(T * 1.1), 8)); O.pose(ort=(0, -.42 - .20 * e, 0), dreh=0, lehn=mi(16, 26, e), hand_l=((.22 + v, y + .10, 1.12), (.25, .1, 1), (0, -1, 0), "offen"), hand_r=((-.22 + v, y + .10, 1.15), (-.25, .1, 1), (0, -1, 0), "offen"), kopf=(6, 3 * math.sin(T * 1.6), 3))
     fuell(W, (.0, 1.78, 2.05), (0, -1.1, 1.05), 300, .08, "#fff0d8"); B.kamera((0, -2.45, 1.10), (0, -1.1, 1.24), 24); return dict(palette=KERZE, kraft=2.2, vig=.8, innen=.6)
 
