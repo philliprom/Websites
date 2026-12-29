@@ -55,7 +55,7 @@
   },
   "l02": {
    "start": 2.915,
-   "ende": 4.305,
+   "ende": 4.347,
    "text": "und du reichst ihr auch noch die Klammern.",
    "woerter": [
     [
@@ -71,32 +71,32 @@
     [
      "reichst",
      3.115,
-     3.44
+     3.461
     ],
     [
      "ihr",
-     3.44,
-     3.53
+     3.461,
+     3.572
     ],
     [
      "auch",
-     3.53,
-     3.67
+     3.572,
+     3.712
     ],
     [
      "noch",
-     3.67,
-     3.79
+     3.712,
+     3.832
     ],
     [
      "die",
-     3.79,
-     3.9
+     3.832,
+     3.942
     ],
     [
      "Klammern.",
-     3.9,
-     4.305
+     3.942,
+     4.347
     ]
    ]
   },
@@ -221,7 +221,7 @@
   },
   "l05": {
    "start": 9.395,
-   "ende": 12.17,
+   "ende": 12.193,
    "text": "Aber als deine Oma das sieht, lässt sie vor Schreck die Teller fallen",
    "woerter": [
     [
@@ -267,44 +267,44 @@
     [
      "vor",
      11.115,
-     11.26
+     11.283
     ],
     [
      "Schreck",
-     11.26,
-     11.51
+     11.283,
+     11.533
     ],
     [
      "die",
-     11.51,
-     11.625
+     11.533,
+     11.648
     ],
     [
      "Teller",
-     11.635,
-     11.905
+     11.658,
+     11.928
     ],
     [
      "fallen",
-     11.935,
-     12.17
+     11.958,
+     12.193
     ]
    ]
   },
   "l06": {
-   "start": 12.17,
+   "start": 12.193,
    "ende": 14.265,
    "text": "und flüstert: Doch nicht in diesen Nächten!",
    "woerter": [
     [
      "und",
-     12.17,
-     12.28
+     12.193,
+     12.303
     ],
     [
      "flüstert:",
-     12.28,
-     12.705
+     12.303,
+     12.728
     ],
     [
      "Doch",
@@ -1375,7 +1375,7 @@
   },
   "l22": {
    "start": 60.785,
-   "ende": 62.895,
+   "ende": 62.955,
    "text": "Wenn du mir nicht glaubst, such mal nach Raunächte und Wäsche.",
    "woerter": [
     [
@@ -1431,7 +1431,7 @@
     [
      "Wäsche.",
      62.62,
-     62.895
+     62.955
     ]
    ]
   },
