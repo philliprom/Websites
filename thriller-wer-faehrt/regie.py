@@ -156,10 +156,10 @@ def _becher_hand(F, x=1): p = an_hand(F, x, (.006, -.040, -.072)); return p
 
 
 def b02(W, t, u, T):
-    """Blick über den Automaten: Der Becher läuft voll, der Ärmel ist viel zu lang, an der Brust steht HUBER"""
-    W.licht(an=1, mond=.8); F = W.fig["er"]; F.zeig(True); R = W.R; a = R["auslauf"]; c = V((a.x, a.y, a.z - .085)); F.pose(ort=(.38, 1.64, 0), dreh=104, lehn=9, kopf=(12, 6, 0), gesicht=dict(KALT, blick=(0, -.5), lid=.4, mund=dict(k=.005, b=.029)), hand_l=((c.x - .035, c.y + .030, c.z - .020), (.75, -.65, .05), (.6, .7, 0), "greif"), hand_r=((.70, 1.36, 1.075), (.9, .2, -.1), (0, 0, -1), "ruhe"))
+    """Nahaufnahme am Automaten: Der Becher läuft voll, der Ärmel um seine Hand ist viel zu weit"""
+    W.licht(an=1, mond=.8); F = W.fig["er"]; F.zeig(True); R = W.R; a = R["auslauf"]; c = V((a.x, a.y, a.z - .085)); F.aermel_lang = .004; F.pose(ort=(.36, 1.62, 0), dreh=100, lehn=16, kopf=(10, 6, 0), kopf_ort=(0, -.030, -.006), gesicht=dict(KALT, blick=(0, -.5), lid=.35, mund=dict(k=.010, b=.030)), hand_r=((c.x - .062, c.y - .052, c.z - .032), (.75, .65, .10), (.6, -.7, 0), "greif"), hand_l=((.34, 2.02, .92), (0, .1, -1), (1, 0, 0), "ruhe")); F.aermel_lang = AERMEL
     zeig(True, R["becher"], *R["strahl"]); R["becher"].matrix_world = Matrix.Translation(c); k = bpy.data.objects["be_kaffee"]; k.location.z = mi(-.03, .036, u); k.scale = (mi(.80, 1., u),) * 2 + (1,)
-    B.kamera(V(mi((.84, 2.66, 1.52), (.80, 2.54, 1.49), u)), (.705, 1.70, 1.345), 25); fuell(W, (.75, 2.6, 1.9), (.6, 1.7, 1.3), 11, "#ffe0b0", .4); return dict(WARM, unscharf=.30, scharf=.75, kraft=1.5)
+    B.kamera(V(mi((.67, 2.08, 1.435), (.69, 2.00, 1.415), u)), (.815, 1.70, 1.178), 24, -5); fuell(W, (.50, 2.4, 1.75), (.8, 1.7, 1.25), 3.6, "#ffe0b0", .35); return dict(WARM, unscharf=.22, scharf=.50, kraft=1.5)
 
 
 def b03(W, t, u, T):
