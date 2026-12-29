@@ -144,12 +144,12 @@ ER_B, ICH_B = V((.40, 1.72, 0)), V((-.12, 2.50, 0))
 
 
 def b01(W, t, u, T):
-    """Der Lokführer am Kaffeeautomaten, der Schaffner daneben; hinten läuft der Fahndungsaufruf"""
-    W.licht(an=1, mond=1); F, I = W.fig["er"], W.fig["ich"]; F.zeig(True); I.zeig(True); zeig(True, W.R["becher"]); wi = .012 * math.sin(T * 5)
-    a = W.R["auslauf"]; b = st(u, .45, .7); F.pose(ort=ER_B, dreh=62, lehn=5, kopf_zu=(*mi((1., 1.6, 1.34), (-.1, 2.4, 1.6), b), .8), kopf_ort=(0, -.092 * (1 - b), -.022 * (1 - b)), gesicht=dict(KALT, blick=(0, -.35 * (1 - b)), lid=.25 + .7 * blinzel(t, .5)), hand_l=((a.x - .02, a.y - .055, a.z - .115), (.9, .5, .1), (0, 1, 0), "greif"), hand_r=((ER_B.x + .20, 1.33, 1.075), (.9, .2, -.1), (0, 0, -1), "leg" if "leg" in F.formen else "ruhe"))
+    """Der „Lokführer“ am Kaffeeautomaten, gleich mit Gesicht: Er lächelt fast in die Kamera und schielt bei „neben mir“ zum Schaffner"""
+    W.licht(an=1, mond=1); F, I = W.fig["er"], W.fig["ich"]; F.zeig(True); I.zeig(True); zeig(True, W.R["becher"]); wi = .012 * math.sin(T * 5); ic = V((.00, 2.44, 0))
+    a = W.R["auslauf"]; b = st(T, wt("l02", 4) + .02, wt("l02", 4) + .16); F.pose(ort=ER_B, dreh=20, lehn=4, kopf_zu=(-.86, .92, 1.60, .85), kopf=(0, 0, -7 * st(u, .10, .80)), gesicht=dict(KALT, blick=(.80 * b, -.15 * b), lid=.24 + .7 * blinzel(t, .52), mund=dict(k=.012 + .004 * st(u, .2, .7), b=.030)), hand_l=((a.x - .02, a.y - .055, a.z - .115), (.9, .5, .1), (0, 1, 0), "greif"), hand_r=((ER_B.x - .27, 1.66, .93), (0, -.2, -1), (1, 0, 0), "ruhe"))
     W.R["becher"].matrix_world = Matrix.Translation((a.x, a.y, a.z - .085)); zeig(True, *W.R["strahl"])
-    I.pose(ort=ICH_B, dreh=-6, lehn=1, seit=wi * 60, kopf_zu=(*F.weltkopf(0, -.1, 0), .85), gesicht=dict(lid=.12 + .8 * blinzel(t, .9), braue=.4, mund=dict(o=.002, b=.028, k=.004)), hand_l=((ICH_B.x + .20, 2.24, 1.06), (-.3, -.9, .2), (-1, 0, 0), "greif"), hand_r=((ICH_B.x - .24, 2.42, .92), (0, -.2, -1), (1, 0, 0), "ruhe"))
-    B.kamera(V(mi((-1.18, .12, 1.52), (-1.0, .30, 1.50), u)), (.12, 2.0, 1.28), 25); return dict(WARM, unscharf=.25, scharf=2.4, kraft=1.5)
+    I.pose(ort=ic, dreh=10, lehn=1, seit=wi * 60, kopf_zu=(*F.weltkopf(0, -.1, 0), .85), gesicht=dict(lid=.12 + .8 * blinzel(t, .9), braue=.4, mund=dict(o=.002, b=.028, k=.004)), hand_l=((ic.x + .20, 2.18, 1.06), (-.3, -.9, .2), (-1, 0, 0), "greif"), hand_r=((ic.x - .25, 2.36, .92), (0, -.2, -1), (1, 0, 0), "ruhe"))
+    B.kamera(V(mi((-.64, .66, 1.55), (-.52, .82, 1.54), u)), (.24, 2.01, 1.445), 24, -2); fuell(W, (-.3, .9, 1.9), (.4, 1.7, 1.6), 5, "#ffe0b0", .4); return dict(WARM, unscharf=.22, scharf=1.4, kraft=1.5)
 
 
 def _becher_hand(F, x=1): p = an_hand(F, x, (.006, -.040, -.072)); return p
