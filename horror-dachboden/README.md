@@ -38,7 +38,7 @@ Gezeigt wird nichts Blutiges: Der Schrecken steckt in Augen, Händen und der Tü
 S=<Werkzeugordner>
 $S/bl/bin/python bilder.py                # Bildtafeln
 $S/vx/bin/python zeit.py; $S/vx/bin/python schnittplan.py; $S/vx/bin/python ton.py
-./rechnen.sh $S                           # jedes zweite Bild, zwei Spuren
+./rechnen.sh $S                           # jedes zweite Bild, vier Spuren
 ./schnitt.sh $S                           # Untertitel, Kamera, Ton → out/horror_dachboden.mp4
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/horror_dachboden.mp4
 ```
@@ -57,6 +57,6 @@ QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/horror_dachb
 
 - Beschreibung: „Auf meinem Dachboden wohnt ein fremder Mann. Er glaubt, ich weiß es nicht. 🍰 #horror #gruselgeschichte #horrorstory #animation #schwarzerhumor“
 - Kommentar zum Anpinnen: „Isst du gern Torte? 👇“
-- „KI-generierte Inhalte“ einschalten. Für den Vergleich mit Video A am Tag danach zur selben Uhrzeit posten.
+- „KI-generierte Inhalte“ einschalten. Für den Vergleich mit Video A am Tag danach zur selben Uhrzeit posten (30.12.).
 - Das Vorbild hat leise, dunkle Musik in den Sprechpausen, dieses Video nur Stimme (Wunsch des Nutzers). Wenn es damit nicht zündet, ist das
   die erste Stellschraube.

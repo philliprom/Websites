@@ -407,7 +407,8 @@ trotzdem nicht so das, was mich begeistert“, bei beiden: „vor allem achte au
 | A, Fassung 2 | @A@ |
 | B, Fassung 2 | @B@ |
 
-Fassung 2 beider Videos: neuer, durchgehend erzählter Text, keine eingefügte Stille, bei B nur noch eine Stimme und eine neue, bösere Geschichte.
+Fassung 2 beider Videos: neuer, durchgehend erzählter Text; eine kurze Atempause (mindestens 0,15 s) kommt nur dort dazu, wo die Stimme zwei Sätze
+aneinandergeklebt hat; bei B nur noch eine Stimme und eine neue, bösere Geschichte.
 Die Pausen gehören seitdem zur Endkontrolle: höchstens 7 % Stille, kein Loch über 0,40 s, mindestens 220 Wörter je Minute.
 
 Fair vergleichen heißt: gleiche Uhrzeit an zwei Tagen hintereinander, beide mit „KI-generierte Inhalte“, Zahlen jeweils nach 24 h ablesen.

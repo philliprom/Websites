@@ -45,7 +45,7 @@ vorher nach, was bei dir noch auf dem Balkon hängt.
 S=<Werkzeugordner>
 $S/bl/bin/python malen.py                 # Bildtafeln
 $S/vx/bin/python zeit.py; $S/vx/bin/python schnittplan.py; $S/vx/bin/python ton.py
-./rechnen.sh $S                           # jedes zweite Bild, zwei Spuren
+./rechnen.sh $S                           # jedes zweite Bild, vier Spuren
 ./schnitt.sh $S                           # Untertitel, Kamera, Ton → out/geboren_deutschland.mp4
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/geboren_deutschland.mp4
 ```
@@ -63,6 +63,6 @@ QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/geboren_deut
 
 - Beschreibung: „Häng zwischen den Jahren bloß keine Bettlaken auf. 🌕 Glaubst du an die Rauhnächte? #rauhnächte #wildejagd #gruselgeschichte #aberglaube #animation“
 - Kommentar zum Anpinnen: „Wo willst du als Nächstes geboren werden? 👇“
-- „KI-generierte Inhalte“ einschalten. Muss vor Silvester raus, weil die Rauhnächte gerade laufen (bis 6. Januar).
-- Vergleich mit Video B (`../horror-dachboden/`): beide zur selben Uhrzeit an zwei Tagen, nach je 24 Stunden Wiedergabedauer, „vollständig
+- „KI-generierte Inhalte“ einschalten. Am besten gleich am 29.12. abends: Die Rauhnächte laufen gerade (bis 6. Januar).
+- Vergleich mit Video B (`../horror-dachboden/`): am nächsten Tag zur selben Uhrzeit, nach je 24 Stunden Wiedergabedauer, „vollständig
   angesehen“, Aufrufe und neue Follower nebeneinanderlegen.
