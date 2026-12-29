@@ -234,13 +234,21 @@ def welt_an(W, T_, art="frei", gegen=0):
 LW = 14.6; UE = 2.7                                                             # Länge des Wagens, Länge des Übergangs
 
 
+def reisetasche(n, farbe):
+    """weiche Sporttasche: Rolle mit Gurten, Henkeln, abgesetzten Enden und Reißverschluss"""
+    o = knete(n, kap((-.16, 0, 0), (.16, 0, 0), .135), LE.stoff(farbe, .5, 14.), .010); d = LE.stoff("#33203a", .3)
+    for i, x in enumerate((-.10, .10)): knete(f"{n}_gurt{i}", B.ring((x, 0, 0), .134, .014, (0, 90, 0)), d, .006, o); knete(f"{n}_naht{i}", B.ring((2.1 * x, 0, 0), .122, .008, (0, 90, 0)), d, .005, o)
+    for i, y in enumerate((-.055, .055)): B.rohr(f"{n}_henkel{i}", B.bogen((-.10, y, .118), (0, y * 1.5, .40), (.10, y, .118), 16), .013, d, o, 10)
+    kasten(f"{n}_zip", (.30, .016, .010), mat("#f0e8d8", .4, .02), (0, 0, .134), .003, o); return o
+
+
 def wagen():
     W = Welt("wagen"); R = W.R; alt = set(bpy.data.objects); lm = R["leuchte"] = [wagenteil("g", LW)]; G, t, an = stirnwand("sv", 0, 1); R["tuer_v"], R["led_v"] = t, an; G, t2, an2 = stirnwand("sh", LW, -1); R["tuer_h"], R["led_h"] = t2, an2; bew = set(t.children_recursive) | {t}
     fest = [o for o in bpy.data.objects if o not in alt and o not in bew]; c = bpy.data.collections.new("wagen_fest"); [c.objects.link(o) for o in fest]
     for i, y in enumerate((-LW - UE,)): o = bpy.data.objects.new(f"naechster{i}", None); o.instance_type = "COLLECTION"; o.instance_collection = c; o.location = (0, y, 0); bpy.context.scene.collection.objects.link(o)
     R["platten"] = uebergang("ue", -UE, -.03); draussen(W, -10., 24.)
     R["griff"], R["notschild"] = notbremse("nb", (1.53, .47, 1.42)); R["getraenke"] = getraenkewagen("gw"); R["koffer"] = [koffer(f"fk{i}", ((.44, .24, .64), (.38, .22, .54), (.58, .26, .40), (.34, .20, .48), (.50, .24, .36))[i], FARBEN[(3 * i) % 10], (0, 0, -5), art=(0, 1, 0, 1, 0)[i]) for i in range(5)]
-    R["tasche"] = knete("ft", zus(.05, ell((0, 0, 0), (.24, .15, .16)), kap((-.10, 0, .10), (.10, 0, .10), .05)), LE.stoff("#d86a9a", .6, 14.), .012); R["papier"] = [kasten(f"fp{i}", (.21, .29, .002), mat("#f6f0e0", .8, .02), (0, 0, -5), 0) for i in range(7)]; R["dosen"] = [zyl(f"fd{i}", .030, .11, mat(FARBEN[i], .3, .04, glanz=.6), (0, 0, -5), None, n=18) for i in range(5)]
+    R["tasche"] = reisetasche("ft", "#c94f86"); R["papier"] = [kasten(f"fp{i}", (.21, .29, .002), mat("#f6f0e0", .8, .02), (0, 0, -5), 0) for i in range(7)]; R["dosen"] = [zyl(f"fd{i}", .030, .11, mat(FARBEN[i], .3, .04, glanz=.6), (0, 0, -5), None, n=18) for i in range(5)]
     for n in ("ich", "er", "frau", "oma", "anzug", "teen"): W.fig[n] = LE.wer(n)
     L = B.lampe; W.lampen("an", *[L(f"l_an{i}", "AREA", (0, y, 2.22), 80, "#ffe3bc", .9, (0, y, 0)) for i, y in enumerate((1.6, 5.2, 8.8, 12.4))]); W.lampen("vorraum", L("l_vor", "AREA", (0, -.8, 2.2), 22, "#cfe0ff", .5, (0, -.8, 0))); W.lampen("naechster", L("l_n", "AREA", (0, -8, 2.2), 60, "#ffe3bc", 1.5, (0, -8, 0)))
     W.lampen("not", *[L(f"l_not{i}", "POINT", (x, y, 2.05), 16, "#ff2414", .06) for i, (x, y) in enumerate(((0, .35), (0, 6.5), (0, 13.6)))]); W.lampen("mond", *[lichtband(f"l_mond{s}", (s * 2.0, 6.5, 1.75), 90, "#5a78ff", 16., 1.1, (0, 6.5, .9)) for s in (-1, 1)])

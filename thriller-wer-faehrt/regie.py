@@ -34,6 +34,7 @@ def rot(*g): return Euler([math.radians(a) for a in g]).to_matrix().to_4x4()
 def an_hand(F, x, off=(.010, -.036, -.080)): return hand(F, x).matrix_world @ V(off)
 
 
+AERMEL = .085      # so weit hängt der Ärmel über die Hand; wo es auf die Hand ankommt, ist er zurückgerutscht
 WARM = dict(schatten=(.30, .09, .20), ton=(1.03, 1., .95)); NACHT = dict(schatten=(.09, .12, .42), ton=(.98, 1.01, 1.08)); ROT = dict(schatten=(.24, .03, .17), ton=(1.06, .96, .95)); LILA = dict(schatten=(.19, .08, .38)); BLAU = dict(schatten=(.06, .14, .38), ton=(.97, 1.02, 1.07)); TUNNEL = dict(schatten=(.13, .05, .30), ton=(1.03, .98, 1.02), vig=.72)
 ANGST = dict(lid=.0, lid_u=.0, braue=1., wut=-.9, pupille=.62); WUT = dict(lid=.10, lid_u=.10, braue=.1, wut=.95); KALT = dict(lid=.34, lid_u=.34, braue=-.10, wut=.25)
 
@@ -145,7 +146,7 @@ ER_B, ICH_B = V((.40, 1.72, 0)), V((-.12, 2.50, 0))
 def b01(W, t, u, T):
     """Der Lokführer am Kaffeeautomaten, der Schaffner daneben; hinten läuft der Fahndungsaufruf"""
     W.licht(an=1, mond=1); F, I = W.fig["er"], W.fig["ich"]; F.zeig(True); I.zeig(True); zeig(True, W.R["becher"]); wi = .012 * math.sin(T * 5)
-    a = W.R["auslauf"]; F.pose(ort=ER_B, dreh=62, lehn=5, kopf_zu=(*mi((1., 1.6, 1.2), (-.1, 2.4, 1.6), st(u, .45, .7)), .8), gesicht=dict(KALT, blick=(0, 0), lid=.25 + .7 * blinzel(t, .5)), hand_l=((a.x - .02, a.y - .055, a.z - .115), (.9, .5, .1), (0, 1, 0), "greif"), hand_r=((ER_B.x + .20, 1.33, 1.075), (.9, .2, -.1), (0, 0, -1), "leg" if "leg" in F.formen else "ruhe"))
+    a = W.R["auslauf"]; b = st(u, .45, .7); F.pose(ort=ER_B, dreh=62, lehn=5, kopf_zu=(*mi((1., 1.6, 1.34), (-.1, 2.4, 1.6), b), .8), kopf_ort=(0, -.092 * (1 - b), -.022 * (1 - b)), gesicht=dict(KALT, blick=(0, -.35 * (1 - b)), lid=.25 + .7 * blinzel(t, .5)), hand_l=((a.x - .02, a.y - .055, a.z - .115), (.9, .5, .1), (0, 1, 0), "greif"), hand_r=((ER_B.x + .20, 1.33, 1.075), (.9, .2, -.1), (0, 0, -1), "leg" if "leg" in F.formen else "ruhe"))
     W.R["becher"].matrix_world = Matrix.Translation((a.x, a.y, a.z - .085)); zeig(True, *W.R["strahl"])
     I.pose(ort=ICH_B, dreh=-6, lehn=1, seit=wi * 60, kopf_zu=(*F.weltkopf(0, -.1, 0), .85), gesicht=dict(lid=.12 + .8 * blinzel(t, .9), braue=.4, mund=dict(o=.002, b=.028, k=.004)), hand_l=((ICH_B.x + .20, 2.24, 1.06), (-.3, -.9, .2), (-1, 0, 0), "greif"), hand_r=((ICH_B.x - .24, 2.42, .92), (0, -.2, -1), (1, 0, 0), "ruhe"))
     B.kamera(V(mi((-1.18, .12, 1.52), (-1.0, .30, 1.50), u)), (.12, 2.0, 1.28), 25); return dict(WARM, unscharf=.25, scharf=2.4, kraft=1.5)
@@ -221,7 +222,7 @@ def b08(W, t, u, T):
 
 def b09(W, t, u, T):
     """Gesicht an Gesicht, er brüllt"""
-    W.licht(an=.8, mond=1); F = W.fig["er"]; F.zeig(True); m = ruck(t, wt("l07", 5, sonst=9.) - T + t - .03, .12) if ZEIT else st(u, .7, .8); F.pose(ort=(-.15, 1.70, 0), dreh=0, lehn=20, kopf=(-15 - 5 * m, 5 * math.sin(T * 9), 6 * m), gesicht=dict(WUT, wut=.95 - .5 * m, braue=.1 + .8 * m, lid=.06, mund=sprich(T, .042, .031)), hand_r=((-.46, 1.22, 1.28), (-.1, -.5, .8), (.8, -.3, .2), "zeig"), hand_l=((.22, 1.45, 1.08), (-.3, -.6, .5), (-1, 0, 0), "faust"))
+    W.licht(an=.8, mond=1); F = W.fig["er"]; F.zeig(True); m = ruck(t, wt("l07", 5, sonst=9.) - T + t - .03, .12) if ZEIT else st(u, .7, .8); F.pose(ort=(-.15, 1.70, 0), dreh=0, lehn=20, kopf=(-15 - 5 * m, 5 * math.sin(T * 9), 6 * m), kopf_ort=(.02 * m, .052 + .022 * m, .004), gesicht=dict(WUT, wut=.95 - .5 * m, braue=.1 + .8 * m, lid=.06, mund=sprich(T, .042, .031)), hand_r=((-.46, 1.22, 1.28), (-.1, -.5, .8), (.8, -.3, .2), "zeig"), hand_l=((.22, 1.45, 1.08), (-.3, -.6, .5), (-1, 0, 0), "faust"))
     k = F.weltkopf(0, 0, 0); B.kamera(V((k.x + .10, k.y - mi(.62, .50, u), k.z - .02)) + zitter(T, .007), (k.x - .005, k.y, k.z - .100), 24, 7 * math.sin(t * 4 + 1)); fuell(W, (-.6, .9, 1.35), k, 7, "#ff9a5a", .3); fuell(W, (.6, 1.2, 2.0), k, 7, "#8a9aff", .3); return dict(ROT, unscharf=.5, scharf=.55, kraft=1.55)
 
 
@@ -335,13 +336,13 @@ def w13(W, t, u, T):
     """Er reißt ihr die Hand weg"""
     _tunnel(W, T); a = ruck(t, .04, .12); b = ruck(t, .26, .20); g = BR + V((-.100, .045, .020)); h = g.lerp(V((.52, .52, 1.50)), b) + zitter(T, .008); F = W.fig["er"]
     _frau(W, t, T, h, "offen" if b > .1 else "kralle", lehn=11 - 16 * b, dreh=44 - 40 * b, schau=mi((1.46, .47, 1.44), (.1, .5, 1.65), b), gesicht=dict(ANGST, mund=dict(o=.012 + .020 * b, b=.025, zahn=b > .4)))
-    F.zeig(True); hg = V((.55, .95, 1.35)).lerp(h + V((-.055, .045, -.010)), a); F.pose(ort=(.22, 1.02, 0), dreh=52 - 14 * b, lehn=13 - 9 * b, schau=(1.0, .8, 1.55), gesicht=dict(WUT, mund=dict(o=.014, b=.031, zahn=True)), hand_r=(hg, (.80, -.35, .15), (.2, -.9, -.1), "greif"), hand_l=((.30, 1.42, 1.12), (.6, -.3, .3), (1, 0, 0), "faust"))
+    F.zeig(True); hg = V((.55, .95, 1.35)).lerp(h + V((-.055, .045, -.010)), a); F.aermel_lang = .018; F.pose(ort=(.22, 1.02, 0), dreh=52 - 14 * b, lehn=13 - 9 * b, schau=(1.0, .8, 1.55), gesicht=dict(WUT, mund=dict(o=.014, b=.031, zahn=True)), hand_r=(hg, (.80, -.35, .15), (.2, -.9, -.1), "greif"), hand_l=((.30, 1.42, 1.12), (.6, -.3, .3), (1, 0, 0), "faust")); F.aermel_lang = AERMEL
     B.kamera(V((-.95, .13, 1.56)) + zitter(T, .012) * b, (.80, .72, 1.40), 25, 4); fuell(W, (-.2, .15, 2.0), (.8, .8, 1.4), 18, "#ffb080", .4); fuell(W, (.3, 2.1, 1.6), (.4, .9, 1.5), 9, "#8a9aff", .4); return dict(TUNNEL, kraft=1.6, unscharf=.10, scharf=1.9)
 
 
 def w14(W, t, u, T):
     """sein Gesicht im vorbeiwischenden Tunnellicht"""
-    _tunnel(W, T, seite=.5, rot_=.8); F = W.fig["er"]; F.zeig(True); F.pose(ort=(.05, 5.0, 0), dreh=0, lehn=20, kopf=(-15, 4 * math.sin(T * 11), 5), gesicht=dict(WUT, lid=.02, mund=sprich(T, .040, .031)), hand_r=((-.34, 4.45, 1.36), (0, -.7, .6), (.3, -.7, 0), "zeig")); k = F.weltkopf(0, 0, 0); s = math.sin(T * 14.)
+    _tunnel(W, T, seite=.5, rot_=.8); F = W.fig["er"]; F.zeig(True); F.pose(ort=(.05, 5.0, 0), dreh=0, lehn=20, kopf=(-15, 4 * math.sin(T * 11), 5), kopf_ort=(.015, .052, .004), gesicht=dict(WUT, lid=.02, mund=sprich(T, .040, .031)), hand_r=((-.34, 4.45, 1.36), (0, -.7, .6), (.3, -.7, 0), "zeig")); k = F.weltkopf(0, 0, 0); s = math.sin(T * 14.)
     B.kamera(V((k.x - .10, k.y - mi(.60, .46, u), k.z - .06)) + zitter(T, .008), (k.x + .005, k.y, k.z - .10), 24, -7); fuell(W, (k.x + .8 * s, k.y - .35, k.z + .25), k, 5 + 4 * abs(s), "#ffc27a", .2); fuell(W, (k.x - .3, k.y - .4, k.z - .7), k, 4, "#ff3a20", .3); return dict(TUNNEL, kraft=1.6, unscharf=.45, scharf=.55, vig=.85)
 
 
@@ -401,7 +402,7 @@ def k02(W, t, u, T):
     B.kamera(V((.16, mi(2.02, 1.86, u), 1.58)) + zitter(T, .005), (k.x + .05, k.y, k.z - .10), 25, 5); fuell(W, (.7, 1.8, 1.2), k, 7, "#ff8a4a", .3); fuell(W, (-.8, 1.5, 2.0), k, 7, "#ffe0b8", .3); return dict(ROT, kraft=1.55, unscharf=.25, scharf=1.1)
 
 
-SCHL = V((-.29, .045, .945)); AERMEL = .085      # so weit hängt der Ärmel über die Hand; wo es auf die Hand ankommt, ist er zurückgerutscht
+SCHL = V((-.29, .045, .945))
 
 
 def k03(W, t, u, T):
@@ -419,7 +420,7 @@ def k04(W, t, u, T):
 
 def k05(W, t, u, T):
     """Seine Hand holt den Schlüssel, ganz ohne Eile"""
-    W.licht(an=1., **{"not": .8}); F = W.fig["er"]; F.zeig(True); a = st(t, .0, .42); b = st(t, .52, 1.05); p = V((-.02, .52, .030)); h = V((-.16, .74, .36)).lerp(p + V((-.02, .060, .055)), a).lerp(V((-.12, .62, .62)), b); F.pose(ort=(-.22, 1.10, 0), dreh=8, hueft=mi(.52, .66, b), lehn=mi(52, 40, b), kopf=(-34, 0, 0), schau=(0, .4, .3), gesicht=dict(KALT, lid=.36, mund=dict(k=.003, b=.029)), hand_l=(h, (-.1, -.75, -.65), (0, .6, -.8), "greif"), hand_r=((-.50, .82, .55), (0, -.5, -.8), (1, 0, 0), "ruhe"), fuss_l=(-.02, .95, 0), fuss_r=(-.44, 1.35, 0))
+    W.licht(an=1., **{"not": .8}); F = W.fig["er"]; F.zeig(True); a = st(t, .0, .42); b = st(t, .52, 1.05); p = V((-.02, .52, .030)); h = V((-.16, .74, .36)).lerp(p + V((-.02, .060, .055)), a).lerp(V((-.12, .62, .62)), b); F.aermel_lang = .022; F.pose(ort=(-.22, 1.10, 0), dreh=8, hueft=mi(.52, .66, b), lehn=mi(52, 40, b), kopf=(-28, 0, 0), kopf_ort=(0, .092, -.006), schau=(0, .4, .3), gesicht=dict(KALT, lid=.36, mund=dict(k=.003, b=.029)), hand_l=(h, (-.1, -.75, -.65), (0, .6, -.8), "greif"), hand_r=((-.50, .82, .55), (0, -.5, -.8), (1, 0, 0), "ruhe"), fuss_l=(-.02, .95, 0), fuss_r=(-.44, 1.35, 0)); F.aermel_lang = AERMEL
     q = p if a < .98 and b == 0 else an_hand(F, 1, (-.010, -.030, -.088)); _bund(W, q, (278, 150, 200) if a < .98 and b == 0 else (90 - 80 * b, 0, 65)); B.kamera((1.24, .34, .34), (-.12, .74, .215), 16, 3); fuell(W, (.4, .1, .9), (-.1, .8, .5), 7, "#ffb070", .4); fuell(W, (.40, .30, .45), (-.02, .52, .04), 5, "#ffe0a8", .25); return dict(ROT, kraft=1.5, unscharf=.12, scharf=.75)
 
 
@@ -491,7 +492,7 @@ def k14(W, t, u, T):
 
 def k15(W, t, u, T):
     """Hinter seinem Rücken dreht seine Hand den Riegel zu"""
-    _drin(W, T, .7); W.licht(innen=1.5, mond=1); B.welt("#8a86c0", .60); kl = wt("l30", 3, sonst=T - t + .75) - (T - t); d = ruck(t, max(.15, kl - .02), .14); R = W.R; R["riegel"].rotation_euler.y = math.radians(90 * d); R["bolzen"].location.x = -.735 - .055 * d; F = _er_innen(W, T, ort=(-.10, -.40, 0), dreh=0, hand_r=(V((-.272, -.222, .940)), (-.08, .98, -.05), (.5 - .9 * d, 0, -.6 - .3 * d), "ruhe"), ellbogen=(1.2, .1, -.5), hand_l=((.16, -.52, .88), (0, -.2, -1), (-1, 0, 0), "ruhe"))
+    _drin(W, T, .7); W.licht(innen=1.5, mond=1); B.welt("#8a86c0", .60); kl = wt("l30", 3, sonst=T - t + .75) - (T - t); d = ruck(t, max(.15, kl - .02), .14); R = W.R; R["riegel"].rotation_euler.y = math.radians(90 * d); R["bolzen"].location.x = -.735 - .055 * d; W.fig["er"].aermel_lang = .022; F = _er_innen(W, T, ort=(-.10, -.40, 0), dreh=0, hand_r=(V((-.272, -.222, .940)), (-.08, .98, -.05), (.5 - .9 * d, 0, -.6 - .3 * d), "greif"), ellbogen=(1.2, .1, -.5), hand_l=((.16, -.52, .88), (0, -.2, -1), (-1, 0, 0), "ruhe")); F.aermel_lang = AERMEL
     B.kamera(V(mi((-.86, -.62, 1.16), (-.74, -.52, 1.08), st(u))), (-.24, -.12, .96), 30, 5); fuell(W, (-.8, -.9, 1.5), (-.25, -.1, .95), 15, "#ffb088", .3); fuell(W, (.3, -1.2, 1.7), (-.2, -.3, 1.0), 9, "#8a9aff", .4); return dict(ROT, kraft=1.5, unscharf=.40, scharf=.62, vig=.8)
 
 

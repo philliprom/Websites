@@ -109,7 +109,7 @@ def hemd_huber(s):
 def mantel(farbe="#c0282c", schal="#e8d8b0"):
     """knielanger Mantel mit Knopfleiste, Gürtel und Schal"""
     def f(s):
-        g = s.rumpf; w = zus(.05, s.kern, kas((0, .012, -.12), (.186, .142, .13), .08), kas((0, .014, -.32), (.226, .176, .10), .09)); st_ = stoff(farbe, .4, 12.); knete(s.n + "_mantel", nur(P.F_schale(w, .016), kas((0, 0, .075), (.6, .6, .43), .02)), st_, .008, g).pass_index = s.nr + 16
+        g = s.rumpf; w = zus(.05, s.kern, kas((0, .004, -.12), (.184, .130, .13), .08), kas((0, -.014, -.32), (.214, .140, .10), .08)); st_ = stoff(farbe, .4, 12.); knete(s.n + "_mantel", nur(P.F_schale(w, .016), kas((0, 0, .075), (.6, .6, .43), .02)), st_, .008, g).pass_index = s.nr + 16
         knete(s.n + "_mguertel", nur(P.F_schale(w, .023), kas((0, 0, .055), (.6, .6, .020), .004)), stoff("#7a1a1e", .2), .006, g).pass_index = s.nr + 17; kasten(s.n + "_mschnalle", (.046, .010, .046), mat("#e0b850", .3, .05, glanz=.5), (0, rand_y(w, 0, .055, False, .024) - .003, .055), .006, g).pass_index = s.nr + 18
         for i, z in enumerate((.31, .22, .13, -.05, -.15)): kugel(f"{s.n}_mknopf{i}", .0125, mat("#2a1418", .4, .05), (.022, rand_y(w, .022, z, False, .016), z), g, 16, (1, .45, 1)).pass_index = s.nr + 18
         knete(s.n + "_schal", zus(.018, *[ring((0, .018 - .008 * i, .452 + .024 * i), .084 - .006 * i, .023, (10 - 4 * i, 5 * i, 0)) for i in range(3)]), stoff(schal, .5, 26.), .006, g).pass_index = s.nr + 19; s.aermel, s.bund, s.hose, s.schuh, s.armdick = st_, stoff("#7a1a1e", .2), stoff("#2a2434"), pantoffel("#3a1a20"), .056
