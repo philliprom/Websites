@@ -319,11 +319,18 @@ def s31_zurueck(W): k = bpy.data.objects.get("dick_knopf2"); k and "k0" in W.R a
 def s32(W, t, u, T):
     """die Augen: In beiden Pupillen steht eine Torte"""
     W.licht(mond=.6, kerze=.9, flur=.4); F = W.fig["dick"]; F.zeig(True); a, a2 = ruck(T, wt("l22", 3), .18), ruck(T, wt("l22", 6), .20); F.pose(ort=(.0, -.60, 0), dreh=0, lehn=0, gesicht=dict(blick=(0, 0), lid=mi(.18, -.06, a), lid_u=mi(.2, -.02, a), braue=mi(.2, 1.1, a), wut=-.5 * a, pupille=1 + .55 * a, mund=dict(o=.006 + .022 * a, b=.022))); k = F.weltkopf(0, -.09, .012); T_ = W.R.get("spiegel") or spiegel(W)
-    for x, o in zip((-1, 1), T_): p = F.weltkopf(x * F.K.ax, F.K.ay - F.K.r * 1.03, F.K.az); o.matrix_world = Matrix.Translation(p + V((0, 0, -.0066 * a2))) @ rot(-8, 0, 0) @ Matrix.Scale(max(.001, .050 * a2), 4); zeig(a2 > .02, o)
+    for x, o in zip((-1, 1), T_): p = F.weltkopf(x * F.K.ax, F.K.ay - F.K.r * 1.03, F.K.az); o.matrix_world = Matrix.Translation(p + V((0, -.0015, -.0068 * a2))) @ Matrix.Diagonal((1, .16, 1, 1)) @ rot(24, 0, -52) @ Matrix.Scale(max(.001, .052 * a2), 4); zeig(a2 > .02, o)
     B.kamera(k + V((0, -.52, .0)), k + V((0, 0, -.004)), 74); return dict(ROT, unscharf=.0, kraft=1.5, schatten=(.18, .04, .24))
 
 
-def spiegel(W): W.R["spiegel"] = [H.torte(f"sp{x}", (0, 0, 0)) for x in (-1, 1)]; [setattr(o, "pass_index", 290) for t in W.R["spiegel"] for o in t.children_recursive]; return W.R["spiegel"]
+def spiegel(W):
+    """zwei kleine leuchtende Tortenstücke für die Pupillen, von der Seite gesehen"""
+    W.R["spiegel"] = [H.torte(f"sp{x}", (0, 0, 0)) for x in (-1, 1)]; br, cr, ro = H.licht_mat("#9a5228", .8), H.licht_mat("#fff0d2", 1.1), H.licht_mat("#ff2418", 1.1); art = dict(l0=br, l1=cr, l2=br, l3=ro, l4=cr, l5=br, l6=cr, haube=cr, kirsche=ro)
+    for g in W.R["spiegel"]:
+        for o in g.children_recursive:
+            o.pass_index = 290; m = art.get(o.name.split("_")[-1])
+            if m and o.type == "MESH": o.data.materials.clear(); o.data.materials.append(m)
+    return W.R["spiegel"]
 
 
 def s33(W, t, u, T):
