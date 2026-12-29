@@ -51,7 +51,8 @@ Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/`, Reihenfolge wie in `../
 
 - `dehn_satz.py` (Vorgabe `ART=vokal`): dehnt in Sätzen über 7 Silben je Sekunde nur die Vokale, Konsonanten und Pausen bleiben unberührt.
 - `stimme/farbe.json`: Klangausgleich für drei Sätze; unter `anlaute` das F von „Finger“, das sonst wie „Singer“ klingt.
-- `ausklang.py`: Das letzte Wort war abgehackt, sein letzter Vokal klingt jetzt aus.
+- `ausklang.py`: Das letzte Wort war abgehackt, sein letzter Vokal klingt jetzt aus. Dasselbe bei „gerufen“ mitten im Text (Zusatz `eng`, weil der
+  nächste Satz direkt daran klebte).
 - Die Torten-Pointe ist einzeln aufgenommen („Aber ich, ich habe ihm lieber eine Torte gebacken“), vorher war sie mit 11 Silben je Sekunde zu schnell.
 
 ## Endkontrolle (28.12.2026)

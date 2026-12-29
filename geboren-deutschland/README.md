@@ -60,6 +60,9 @@ Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/`; Reihenfolge: `kugel.py`
 - `tonlage.py`: Tonhöhe je Zeile. Fand den Satz der Oma, den alle sieben Aufnahmen eine Oktave höher (verstellt) sprachen; jetzt liegt er in der
   normalen Erzählstimme. Dafür im Sprechtext Komma statt Doppelpunkt und Ausrufezeichen, sonst spielt das Modell eine Rolle.
 - `einpassen.py`: setzt eine neu aufgenommene Stelle zeitgleich ein, damit fertige Bilder gültig bleiben.
+- `ausklang.py`: lässt ein hart abgehacktes Wort weich ausklingen (am Ende der Aufnahme oder mit `eng` mitten im Text).
+- `deutlicher.py`: macht ein einzelnes Wort klarer (Stimmabsatz vor einem Vokal, längeres Wort); der Platz kommt aus der nächsten Pause, alle
+  anderen Wörter bleiben auf ihrer Zeit, die Bilder bleiben gültig.
 
 ## Endkontrolle (29.12.2026, Fassung 2)
 

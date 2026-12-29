@@ -413,6 +413,8 @@ Die Pausen gehören seitdem zur Endkontrolle: höchstens 7 % Stille, kein Loch �
 Ohne die künstlichen Pausen sprach das Modell stellenweise gehetzt (bis 12 Silben je Sekunde). Die Videos, die gefielen, liegen im Mittel bei 6,7 bis 6,8 Silben je
 Sekunde, und nur etwa jedes zwanzigste Stück ist schneller als 8; schnellere Sätze werden seitdem beruhigt (`dehn_satz.py`). Auch die Tonhöhe je Zeile gehört
 zur Kontrolle (`tonlage.py`): Wörtliche Rede spricht das Modell gern verstellt, in den Videos, die gefielen, springt die Stimme höchstens für zwei Wörter so hoch.
+Dazu hört die Spracherkennung jede Zeile einzeln und ohne Zusammenhang: Was sie falsch versteht, versteht auch jemand, der nur halb zuhört. So fielen
+„reichst dir“ statt „reichst ihr“ und „verschreckt“ statt „vor Schreck“ auf. Und kein Satz darf mitten im Laut abbrechen (`ausklang.py`, `deutlicher.py`).
 
 Fair vergleichen heißt: gleiche Uhrzeit an zwei Tagen hintereinander, beide mit „KI-generierte Inhalte“, Zahlen jeweils nach 24 h ablesen.
 Wichtiger als die Aufrufe sind dabei die durchschnittliche Wiedergabezeit und der Anteil, der ganz zu Ende schaut.
