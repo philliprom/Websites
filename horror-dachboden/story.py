@@ -8,7 +8,7 @@ ZEILE = {
     "l04": "Nur um die Kellertür macht er einen großen Bogen, und das ist auch besser so.",
     "l05": "Einmal stand er sogar an meinem Bett und wollte sehen, ob ich schlafe.",
     "l06": "Also habe ich einfach ein bisschen geschnarcht.",
-    "l07": "Jeder andere hätte längst die Polizei gerufen. Aber ich habe ihm lieber eine Torte gebacken.",
+    "l07": "Jeder andere hätte längst die Polizei gerufen. Aber ich, ich habe ihm lieber eine Torte gebacken.",
     "l08": "Seitdem koche ich jeden Abend ein bisschen mehr,",
     "l09": "und mittlerweile stöhnt schon die Leiter, wenn er runterkommt.",
     "l10": "Ich habe sogar in der Zeitung nachgesehen, ob ihn jemand vermisst.",
