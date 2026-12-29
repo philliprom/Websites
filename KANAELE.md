@@ -354,7 +354,7 @@ Auftrag: genauer suchen, Englisch mit Deutsch vergleichen, Nischen finden, die a
 ### Aussortiert
 
 Monster-Roulette (auf Deutsch schon @scarrylab und zwei YouTube-Kanäle), Versteck-Challenge (@elclassicano, 716.600; ein englisches
-Original war nicht zu finden), Roblox-Geschichten („In dieser Stadt“ ist abgegrast), wortlose Alltagsclips (nichts zu übersetzen),
+Original war nicht zu finden), Roblox-Geschichten (damals als „abgegrast“ notiert; **das war falsch**, siehe 29.12. abends), wortlose Alltagsclips (nichts zu übersetzen),
 Geschichten von vier bis fünf Minuten.
 
 **Reihenfolge der Empfehlung:** erst „Wo wirst du geboren?“ mit Rüterberg, weil dort das Tempo zählt, direkt danach die Wilde Jagd
@@ -421,3 +421,79 @@ fast ein bisschen leid“ der Kopf abgeschnitten war. Bilder müssen zum gesproc
 
 Fair vergleichen heißt: gleiche Uhrzeit an zwei Tagen hintereinander, beide mit „KI-generierte Inhalte“, Zahlen jeweils nach 24 h ablesen.
 Wichtiger als die Aufrufe sind dabei die durchschnittliche Wiedergabezeit und der Anteil, der ganz zu Ende schaut.
+
+## Was gerade läuft (29.12.2026, abends)
+
+Anlass: „die ganzen neuen Videos, die performen nicht“, dazu die Frage, ob der Roblox-Stil noch aktuell ist. Alle Zahlen von öffentlichen
+Seiten, gelesen am 29.12. zwischen 18:26 und 18:48 UTC. Gebaut wird erst nach der Auswahl.
+
+### Eigener Kanal
+
+- „Wäscheleine“ (29.12., 13:01 Uhr): 838 Aufrufe nach 6,4 h, 843 nach 6,8 h, steht also. 7,0 % Likes, 0,24 % geteilt, 0,83 % gespeichert.
+- Diese Quoten sind so gut wie bei den Treffern der anderen („Taxi“: 6,2 / 0,12 / 0,67 %). Wer es sieht, mag es, es sehen nur zu wenige. Vorsicht: kleine
+  Zahl, und Follower liken lieber. Entscheidend wäre die Wiedergabezeit, die steht nur im Studio.
+- Seit 20.12. endet jedes Video bei 600 bis 1.100, egal ob SO HIGH, rot oder schwarz-weiß. Davor 2.569 bis 6.452, bestes 152.600.
+- „Dachboden“, Raclette und Silvester sind öffentlich nicht zu sehen; „Dachboden“ ist für den 30.12. geplant.
+
+### Roblox / „In this town“: aktuell, aber fast nur auf Englisch groß
+
+- TikTok Creative Center, Deutschland: #inthistown steht am 26. und 27.12. auf dem Höchstwert 100. In 90 Tagen 49.529 Videos und 288,4 Mio. Aufrufe, am
+  20.12. waren es 32.354 und 208,3 Mio. Das sind im Schnitt rund 4.700 Aufrufe je neuem Video.
+- Englisch: @synelite1 (sitzt in Deutschland) 744.400 nach 24 h, @husslarp 1,1 Mio., @talesbyyoshi 1,8 Mio. Der Erfinder @larpniverse fällt von 122,4 Mio.
+  auf 37.000 bis 76.000 je Video.
+- Düstere Fassung: @bellhollow.stories (Konto seit 20.11., 168.000 Follower), täglich eine Horrorgeschichte von rund acht Minuten, 259 Wörter je
+  Minute. Die letzten zehn: 29.800 bis 804.700.
+- Deutsch: @weltohnelogik einmal 131.300 (düstere Engel-Geschichte), sonst 1.390 bis 21.700. @storyhausen (21.200 Follower) 309 und 304.
+
+### Auf Deutsch stark
+
+| Format | Kanal | Aufrufe | Konto |
+|---|---|---|---|
+| Thriller mit Wendung | @storiesde.du | 941.200 · 908.300 (nach 9 h) · 364.300, ein Flop mit 14.500 | seit 16.11., 15 Videos, 22.000 Follower |
+| Weltall („Was passiert, wenn …“) | @weltallalarm | 1,9 Mio. · 636.800 · 567.300, sonst 3.600 bis 151.200 | seit 29.11., 48.000 Follower |
+| Autos und Dorfdisko, gleicher 3D-Look wie SO HIGH | @turbobeagle_de | 162.800 · 147.200 · 133.600 · 113.800 | seit 18.03., 3.434 Follower |
+| Alltags-Simulation | @what_if567 | 120.100 · 79.900 · 70.100, sonst 200 bis 6.900 | seit 16.12., 607 Follower |
+
+- **Auf Werbung prüfen:** Vier der zehn letzten Videos von @turbobeagle_de sind als Werbung markiert (darunter 244.300 und 135.900), oben stehen nur die
+  anderen. Bei den übrigen geprüften Treffern fehlt die Markierung. `engine/trends/zahlen.py` zeigt sie jetzt an.
+- **Gemeinsam ist den Kanälen genau ein Format**, nicht das Alter: Viele sind wenige Wochen alt, @angenommen_de ist aber von 2020.
+- @storiesde.du arbeitet laut Profiltext mit Claude. Vor dem ersten Treffer standen dort nur vier Videos. Teil 1 trägt die Reichweite, jeder weitere Teil verliert.
+- **Ein neues Konto allein hilft nicht:** Unsere „Nachtschicht“ (langsam, ohne Wendung) hatte im November 61 Aufrufe auf @monsterdoener und 275 hier.
+
+### Machart der Treffer, gemessen
+
+| | Länge | Wörter je Minute | Schnitt alle | Klang in den Pausen, unter der Stimme |
+|---|---|---|---|---|
+| „Taxi“ | 97 s | 127 | 1,7 s | 12 dB leiser, dunkle Musik |
+| „Tatort“ | 91 s | 112 | 1,7 s | 9 dB leiser, dunkle Musik |
+| „Dorfdisko 2006“ | 63 s | 172 | 1,6 s | 5 dB leiser |
+| „Kratzer in der Felge“ (Werbung) | 63 s | 187 | 1,5 s | 9 dB leiser |
+| „Flache Erde“ (@weltallalarm) | 88 s | 151 | eine Kamerafahrt | 8 dB leiser |
+| Huss (englisch) | 60 s | 277 | 1,1 s | 8 dB leiser |
+| Bell Hollow (englisch) | 478 s | 259 | 1,6 s | 15 dB leiser |
+| unser „Dachboden“ | 75 s | 242 | 1,7 s | **still**, nur Stimme |
+
+- **In allen sieben Treffern liegt Musik oder Atmosphäre unter der Stimme, bei uns ist es still.** Das ist ein Muster, kein Beweis. „Taxi“ und „Tatort“ haben außerdem
+  mehrere Stimmen im Dialog.
+- Gemeinsam: Die Idee passt in einen Satz mit einem Widerspruch („Ich putze einen Tatort. Tatzeit: morgen.“) und ist in den ersten Sekunden zu sehen. Dann falsche
+  Fährte, Wendung im letzten Viertel, harter letzter Satz.
+- Leise Musik und eine zweite Stimme brauchen das Ja des Nutzers („erstmal ohne beat“).
+- „Dorfdisko“: Uhrzeiten als Gerüst, jede Station lauter als die vorige, der Nörgler gewinnt am Ende, letzte Zeile ist eine Frage zum Mitreden.
+
+### Vorschlag: „Allein im Nachtdienst, und eine Zahl stimmt nicht“
+
+Abgeschlossene Thriller, der Titel ist immer die Zahl, die es nicht geben darf. Eigene Ideen; je eine Websuche fand keine gleiche Geschichte.
+
+1. **Nummer 41** (Wachsfigurenkabinett): „Ich zähle jede Nacht vierzig Wachsfiguren. Heute sind es einundvierzig.“ Die Neue atmet und flüstert: „Zähl weiter. Nummer
+   sieben atmet auch.“ Er zählt weiter bis zur Tür und schließt von außen ab. Letzter Satz: „Die Polizei zählt nach. Vierzig. Neununddreißig davon sind aus Wachs.“
+   Zuerst bauen: Die Figuren stehen still, dafür viele Details, und man kann zurückspulen und sehen, dass Nummer sieben sich von Anfang an bewegt. Keine echten
+   Personen als Figuren.
+2. **Zimmer 12** (Nachtportier): „Um drei ruft Zimmer zwölf an. Wir haben nur elf.“ Am Telefon ist der Vorgänger, eingesperrt hinter dem Schrank von Zimmer elf.
+   Letzter Satz: „Jetzt sind wir zu zweit in Zimmer zwölf.“
+3. **Gondel 23** (Seilbahn, Winter): „Zweiundzwanzig Gondeln fahren hoch, dreiundzwanzig kommen runter. In der letzten sitzt mein Kollege. Der steht seit zehn Minuten
+   neben mir.“ Neben ihm steht einer mit Schal und Skibrille, der noch kein Wort gesagt hat.
+
+Nicht aus „Taxi“ übernehmen: „nicht umdrehen“, „der hinter Ihnen“, Verdächtiger als Beschützer.
+
+**Entscheidungsregel:** erst die 24-Stunden-Zahlen von „Dachboden“ abwarten. Bleibt auch der bei rund 800, kommt der nächste Thriller auf ein frisches Konto nur für dieses
+Format. Läuft er, bleibt es bei diesem Konto.
