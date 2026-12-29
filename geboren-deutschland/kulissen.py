@@ -209,7 +209,7 @@ def stube():
     for i in range(3): bpy.data.objects[f"gw_k{i}"].parent = ge
     R["stapel"] = [teller(f"stp{i}", (0, 0, 0), .13) for i in range(4)]; R["arm"] = Fleischarm("omaarm", "#dcb69c", mat("#2c2a32", .9, .5, 12)); R["draussen"] = B.leer("draussen")
     # Tuch, Totenbett
-    R["klein"] = Laken("klein", .72, 1.16, 60, 80, nr=61); R["ueber"] = Laken("ueber", 1.70, 2.10, 70, 86, nr=62); R["bahre"] = _bahre(); R["kammer"] = _kammer(W); W.fig = FG.familie("kind", "mama", "oma", "papa"); L = B.lampe
+    R["klein"] = Laken("klein", .72, 1.16, 60, 80, nr=61); R["ueber"] = Laken("ueber", 1.70, 2.10, 70, 86, nr=62); R["ueber"].o.modifiers.clear(); R["bahre"] = _bahre(); R["kammer"] = _kammer(W); W.fig = FG.familie("kind", "mama", "oma", "papa"); L = B.lampe
     W.lampen("abend", L("ab", "POINT", (0, -.36, 1.62), 34, "#ffc070", .05), L("ab2", "AREA", (-1.3, -3.2, 2.1), 60, "#ffb880", 1.2, (0, .1, 1.1))); W.lampen("kerze", L("ke", "POINT", (.02, -.38, 1.00), 11, "#ff9a48", .02)); W.lampen("nacht", L("na", "AREA", (-.55, 1.5, 1.6), 30, "#90b0ff", .8, (0, -.6, .8)), L("na2", "AREA", (1.6, -3.0, 2.0), 22, "#7090d8", 1.5, (0, 0, 1.))); W.lampen("morgen", L("mg", "AREA", (-.55, 1.45, 1.75), 90, "#f0f4ff", .9, (.1, -.9, .6)), L("mg2", "AREA", (.6, -3.6, 2.2), 95, "#e8ecf8", 2., (0, 0, 1.))); W.lampen("ofen", L("ofl", "POINT", (1.45, .78, .50), 9, "#ff6a28", .06)); W.nummern(); return W
 
 

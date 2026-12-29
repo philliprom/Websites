@@ -305,8 +305,8 @@ def s31(W, t, u, T):
 
 def n09(W, t, u, T):
     """von der Seite: Er hält sich den Bauch, die Füße sieht er längst nicht mehr, und der mittlere Knopf schießt davon"""
-    W.licht(abend=1., nacht=.35); F = W.fig["dick"]; F.zeig(True); zeig(False, W.R["tisch"], bpy.data.objects["k_stuhl"]); o = V((-.30, -.20, 0)); q = max(0., T - wt("l21", 12) + .02); r = ruck(q, 0, .14); at = .06 + .035 * math.sin(T * 7) + .03 * r; z = zitter(T, .006); k = bpy.data.objects["dick_knopf2"]; k0 = V(W.R.setdefault("k0", tuple(k.location)))
-    F.pose(ort=o, dreh=4, atem=at, lehn=-4, kopf=(mi(30, 36, u), 0, 0), hand_l=(o + V((.27, -.22, .92 + .02 * r)) + z, (-.40, -.9, .10), (-.35, .1, 1), "offen"), hand_r=(o + V((-.27, -.22, .92 + .02 * r)) - z, (.40, -.9, .10), (.35, .1, 1), "offen"), gesicht=dict(lid=.12, lid_u=.1, blick=(0, -1.), braue=1., wut=-.6, pupille=.7, mund=dict(o=.010 + .010 * r, b=.022, k=-.004)))
+    W.licht(abend=1., nacht=.35); F = W.fig["dick"]; F.zeig(True, ohne=("dick_guertel", "dick_sn", "dick_loch")); zeig(False, W.R["tisch"], bpy.data.objects["k_stuhl"]); o = V((-.30, -.20, 0)); q = max(0., T - wt("l21", 12) + .02); r = ruck(q, 0, .14); at = .06 + .035 * math.sin(T * 7) + .03 * r; z = zitter(T, .006); k = bpy.data.objects["dick_knopf2"]; k0 = V(W.R.setdefault("k0", tuple(k.location)))
+    F.pose(ort=o, dreh=4, atem=at, lehn=-4, kopf=(mi(30, 36, u), 0, 0), hand_l=(o + V((.27, -.22, .92 + .02 * r)) + z, (-.40, -.9, .10), (-.35, .1, 1), "offen"), hand_r=(o + V((-.07, -.13, 1.315 + .02 * r)) - z, (.10, -1, -.30), (0, -.25, -1), "offen"), gesicht=dict(lid=.12, lid_u=.1, blick=(0, -1.), braue=1., wut=-.6, pupille=.7, mund=dict(o=.010 + .010 * r, b=.022, k=-.004)))
     k.location = k0 + V((.04 * q, -1.7 * q, .75 * q - 1.6 * q * q)); k.rotation_euler = (math.radians(90) + 13 * q, 8 * q, 0); B.kamera(mi((1.16, -.62, 1.24), (1.06, -.58, 1.22), st(u)), (-.28, -.37, 1.21), 41, 3); return dict(ROT, unscharf=.25, scharf=1.38, schatten=(.26, .06, .22), kraft=1.45)
 
 

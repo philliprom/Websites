@@ -355,8 +355,8 @@ def n2(W, t, u, T):
 def n3(W, t, u, T):
     """unter dem Leichentuch: Das Tuch senkt sich über deine Augen, dahinter beugen sich drei Schatten über dich"""
     W.licht(abend=.10); R = W.R; ohne_tisch(W); zeig(False, R["lampe"]); O, A, P = W.fig["oma"], W.fig["mama"], W.fig["papa"]; [f.zeig(True) for f in (O, A, P)]; L = R["ueber"]; zeig(True, L.o); e = st(u, 0, 1.); y = mi(-1.05, -1.30, e); L.haengt((0, y, 2.02), T, .30, sack=.02, falten=.9); v = .05 * math.sin(T * 1.7)
-    P.pose(ort=(-.33, -.24 - .18 * e, 0), dreh=14, lehn=mi(14, 26, e), hand_l=None, hand_r=None, kopf=(4, 4 * math.sin(T * 1.3), -6)); A.pose(ort=(.33, -.24 - .18 * e, 0), dreh=-14, lehn=mi(12, 24, e), hand_l=None, hand_r=None, kopf=(4, -5 * math.sin(T * 1.1), 8)); O.pose(ort=(0, -.42 - .20 * e, 0), dreh=0, lehn=mi(16, 26, e), hand_l=((.20 + v, y + .06, 1.10), (.1, -.5, 1), (0, -1, 0), "offen"), hand_r=((-.20 + v, y + .06, 1.13), (-.1, -.5, 1), (0, -1, 0), "offen"), kopf=(6, 3 * math.sin(T * 1.6), 3))
-    fuell(W, (.0, 1.78, 2.05), (0, -1.1, 1.05), 2600, .08, "#fff0d8"); B.kamera((0, -2.45, 1.10), (0, -1.1, 1.24), 24); return dict(palette=KERZE, kraft=1.9, vig=.8, innen=.6)
+    P.pose(ort=(-.31, -.24 - .18 * e, 0), dreh=14, lehn=mi(14, 26, e), hand_l=None, hand_r=None, kopf=(4, 4 * math.sin(T * 1.3), -6)); A.pose(ort=(.27, -.24 - .18 * e, 0), dreh=-14, lehn=mi(12, 24, e), hand_l=None, hand_r=None, kopf=(4, -5 * math.sin(T * 1.1), 8)); O.pose(ort=(0, -.42 - .20 * e, 0), dreh=0, lehn=mi(16, 26, e), hand_l=((.22 + v, y + .10, 1.12), (.25, .1, 1), (0, -1, 0), "offen"), hand_r=((-.22 + v, y + .10, 1.15), (-.25, .1, 1), (0, -1, 0), "offen"), kopf=(6, 3 * math.sin(T * 1.6), 3))
+    fuell(W, (.0, 1.78, 2.05), (0, -1.1, 1.05), 300, .08, "#fff0d8"); B.kamera((0, -2.45, 1.10), (0, -1.1, 1.24), 24); return dict(palette=KERZE, kraft=2.2, vig=.8, innen=.6)
 
 
 # ------------------------------------------------------------------ Himmel
