@@ -452,7 +452,7 @@ Seiten, gelesen am 29.12. zwischen 18:26 und 18:48 UTC. Gebaut wird erst nach de
 | Thriller mit Wendung | @storiesde.du | 941.200 · 908.300 (nach 9 h) · 364.300, ein Flop mit 14.500 | seit 16.11., 15 Videos, 22.000 Follower |
 | Weltall („Was passiert, wenn …“) | @weltallalarm | 1,9 Mio. · 636.800 · 567.300, sonst 3.600 bis 151.200 | seit 29.11., 48.000 Follower |
 | Autos und Dorfdisko, gleicher 3D-Look wie SO HIGH | @turbobeagle_de | 162.800 · 147.200 · 133.600 · 113.800 | seit 18.03., 3.434 Follower |
-| Alltags-Simulation | @what_if567 | 120.100 · 79.900 · 70.100, sonst 200 bis 6.900 | seit 16.12., 607 Follower |
+| Alltags-Simulation | @what_if567 | 123.200 (27.12.) · 79.900 · 70.100, sonst 200 bis 14.900 | seit 16.12., 607 Follower |
 
 - **Auf Werbung prüfen:** Vier der zehn letzten Videos von @turbobeagle_de sind als Werbung markiert (darunter 244.300 und 135.900), oben stehen nur die
   anderen. Bei den übrigen geprüften Treffern fehlt die Markierung. `engine/trends/zahlen.py` zeigt sie jetzt an.
