@@ -51,6 +51,7 @@ def grund(W):
     W.nur_figuren(); R = W.R; c = bpy.context.scene.camera
     if c: c.data.shift_y = 0.
     for o in R.get("fuell", ()): o.hide_render = True
+    if W.fig["dick"].K.hautmat.node_tree.nodes.get("bleich"): bleich(W.fig["dick"], 0.)
     if W.name == "haus":
         zeig(False, R["h_suppe"], R["h_kloss"], R["h_torte"], *R["h_kruemel"], R["h_stelle"], R["t_torte"], R["kelle"], R["schluessel"], R["gabel"], R["messer"], R["loeffel"], R["zeitung"], R["gegenwand"], R["spirale"], R["seil"], R["rucksack"], R["schild"], R["ordentlich"], *R["schatten_tuer"], *R["blasen"], R["besen"], R["biegt"], *R["staub"], R["letzter"], R["ganztorte"], R["kirsche"], *R["mehr"], *R["gummi"]); zeig(True, bpy.data.objects["k_stuhl"], R["brotkasten"], *R["sprossen"], R["t_teller"], R["t_suppe"], R["t_brot"]); R["frau"].pose(); R["kellertuer"].rotation_euler.z = 0; R["kellertuer"].location = (-1.88, YH - .055, 0)
         R["h_stelle"].rotation_euler = (0, 0, 0); R["h_stelle"].location = (-1.02, -1.22, 0); la = R["laib"]; R.setdefault("laib0", la.matrix_basis.copy()); la.parent = R["brotkasten"]; la.matrix_parent_inverse = Matrix(); la.matrix_basis = R["laib0"]
@@ -231,8 +232,15 @@ def s18(W, t, u, T, f="dick"):
 
 
 def s19(W, t, u, T):
-    """„Wachen Sie auf!“ Gesicht dicht vor uns, Taschenlampe von unten"""
-    W.licht(mond=.5, flur=.6, lampe=1.); z = zitter(T, .005); zeig(True, W.R["gegenwand"]); F = besucher(W, T, ort=(.56, .10, 0), dreh=212, schau=(.03, 1.05, 1.02), kopf=(6 + 3 * math.sin(T * 13), 4 * math.sin(T * 9), 3 * math.sin(T * 7)), gesicht=dict(lid=0., lid_u=.0, braue=.9, wut=-.8, pupille=.62, mund=sprich(T, .036, .027))); k = F.weltkopf(0, -.05, -.02); taschenlicht(W, F); B.kamera((.06, .98, 1.26), k, 38, -5); return dict(NACHT, kraft=1.35, unscharf=.5, scharf=.80, schatten=(.06, .06, .30))
+    """Gesicht dicht vor uns, Taschenlampe von unten; beim Wort „kreidebleich“ weicht die Farbe aus seinem Gesicht"""
+    W.licht(mond=.5, flur=.6, lampe=1.); z = zitter(T, .005); zeig(True, W.R["gegenwand"]); F = besucher(W, T, ort=(.56, .10, 0), dreh=212, schau=(.03, 1.05, 1.02), kopf=(6 + 3 * math.sin(T * 13), 4 * math.sin(T * 9), 3 * math.sin(T * 7)), gesicht=dict(lid=0., lid_u=.0, braue=.9, wut=-.8, pupille=.62, mund=sprich(T, .036, .027))); k = F.weltkopf(0, -.05, -.02); taschenlicht(W, F); bleich(F, .84 * st(T, wt("l12", 12) + .04, wt("l12", 12) + .34)); fuell(W, (.02, .80, 1.02), k, 6, "#e4ebff", .20); B.kamera((.06, .98, 1.26), k, 38, -5); return dict(NACHT, kraft=1.35, unscharf=.5, scharf=.80, schatten=(.06, .06, .30))
+
+
+def bleich(F, wie=1.):
+    """die ganze Haut des Kopfs entfärben und aufhellen („kreidebleich“); 0 = wieder normal"""
+    m = F.K.hautmat; N, L = m.node_tree.nodes, m.node_tree.links; h = N.get("bleich")
+    if not h: b = N["Principled BSDF"].inputs["Base Color"]; q = b.links[0].from_socket; h = N.new("ShaderNodeHueSaturation"); h.name = "bleich"; L.new(q, h.inputs["Color"]); L.new(h.outputs["Color"], b)
+    h.inputs["Saturation"].default_value = 1 - .72 * wie; h.inputs["Value"].default_value = 1 + .45 * wie
 
 
 def taschenlicht(W, F):
@@ -243,7 +251,7 @@ def taschenlicht(W, F):
 
 def s20(W, t, u, T):
     """er flüstert und zeigt nach unten; Opa sitzt daneben und hört zu"""
-    W.licht(mond=.7, flur=.8); a = ruck(t, .15, .25); F = besucher(W, T, ort=(.86, .30, 0), dreh=262, lehn=14, kopf=(8, 22, 0), schau=mi((.0, .95, 1.2), (.4, -.6, .2), a * (1 - ruck(u, .75, .2))), gesicht=dict(lid=.0, lid_u=0, braue=.8, wut=-.7, mund=sprich(T, .028, .025)), hand_l=((.60, -.10, 1.02), (-.15, -.25, -1), (0, -1, 0), "leg")); taschenlicht(W, F); im_bett(W, True, kopf=(2, 34, 0), schau=(.72, .35, 1.5), gesicht=dict(lid=.18, braue=.35, mund=dict(o=.002, k=.002))); fuell(W, (-.8, -1.0, 1.9), (.3, .7, 1.2), 26, "#9ab4ff"); B.kamera((.10, -1.30, 1.42), (.42, .72, 1.26), 38); return dict(NACHT, kraft=1.6, unscharf=.2, scharf=2.0)
+    W.licht(mond=.7, flur=.8); a = ruck(t, .15, .25); F = besucher(W, T, ort=(.86, .30, 0), dreh=262, lehn=14, kopf=(8, 22, 0), schau=mi((.0, .95, 1.2), (.4, -.6, .2), a * (1 - ruck(u, .75, .2))), gesicht=dict(lid=.0, lid_u=0, braue=.8, wut=-.7, mund=sprich(T, .028, .025)), hand_l=((.60, -.10, 1.02), (-.15, -.25, -1), (0, -1, 0), "leg")); taschenlicht(W, F); bleich(F, .7); im_bett(W, True, kopf=(2, 34, 0), schau=(.72, .35, 1.5), gesicht=dict(lid=.18, braue=.35, mund=dict(o=.002, k=.002))); fuell(W, (-.8, -1.0, 1.9), (.3, .7, 1.2), 26, "#9ab4ff"); B.kamera((.10, -1.30, 1.42), (.42, .72, 1.26), 38); return dict(NACHT, kraft=1.6, unscharf=.2, scharf=2.0)
 
 
 def s21(W, t, u, T):
