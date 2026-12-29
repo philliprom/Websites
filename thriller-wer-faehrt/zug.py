@@ -185,7 +185,7 @@ def wagenteil(n, L):
 def notbremse(n, ort):
     """roter Kasten mit Griff an der Wand x > 0; zurück: Griffgruppe"""
     x, y, z = ort; kasten(n + "_k", (.05, .24, .32), mat("#e8e2d2", .5, .05), (x - .025, y, z), .02); kasten(n + "_r", (.03, .17, .20), mat("#b81616", .4, .05), (x - .050, y, z + .03), .02); g = B.leer(n + "_griff", (x - .070, y, z + .055)); m = mat("#ff2a1c", .3, .05, glanz=.6, leucht=.25)
-    knete(n + "_g", zus(.012, kap((0, 0, 0), (-.050, 0, -.012), .013), kap((-.058, -.066, -.016), (-.058, .066, -.016), .0175)), m, .0045, g); o = tafel(n + "_schild", .20, .246, lauf_mat("schild_not", .85), (x - .012, y, z + .33), (90, 0, -90)); return g, o
+    knete(n + "_g", zus(.012, kap((0, 0, 0), (-.050, 0, -.012), .013), kap((-.058, -.066, -.016), (-.058, .066, -.016), .0175)), m, .0045, g); o = tafel(n + "_schild", .272, .085, lauf_mat("schild_not", .85), (x - .012, y, z + .218), (90, 0, -90)); tafel(n + "_hinweis", .200, .0475, lauf_mat("schild_gefahr", .60), (x - .0515, y, z - .112), (90, 0, -90)); return g, o
 
 
 def getraenkewagen(n):

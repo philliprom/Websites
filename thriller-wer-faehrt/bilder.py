@@ -175,8 +175,9 @@ def schild_fahrer():
 
 
 def schild_not():
-    w, h = 520, 640; s, c = blatt(w, h, "#d41c1c"); c.drawRect(skia.Rect.MakeXYWH(0, 0, w, h), P("#fff2e0", 255, 26)); anton(c, "NOT-", w / 2, 170, 150, "#ffffff", breit=430); anton(c, "BREMSE", w / 2, 320, 150, "#ffffff", breit=440)
-    c.drawPath(weg([(w / 2 - 70, 370), (w / 2 + 70, 370), (w / 2 + 70, 470), (w / 2 + 130, 470), (w / 2, 590), (w / 2 - 130, 470), (w / 2 - 70, 470)], True), P("#ffffff")); sichern(s, "schild_not")
+    """quer, damit es zwischen Bremskasten und Gepäckablage passt; dazu der kleine Hinweis auf dem Kasten"""
+    w, h = 960, 300; s, c = blatt(w, h, "#d81e1a"); c.drawRect(skia.Rect.MakeXYWH(0, 0, w, h), P("#f8ecd8", 255, 26)); anton(c, "NOTBREMSE", w / 2, 236, 226, "#ffffff", breit=820); sichern(s, "schild_not")
+    w, h = 800, 190; s, c = blatt(w, h, "#f2ead8"); anton(c, "NUR BEI GEFAHR", w / 2, 146, 142, "#a01410", breit=720); sichern(s, "schild_gefahr")
 
 
 def karte():

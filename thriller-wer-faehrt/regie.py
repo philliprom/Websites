@@ -336,11 +336,12 @@ def w12(W, t, u, T):
 
 
 def w13(W, t, u, T):
-    """Er reißt ihr die Hand weg"""
-    _tunnel(W, T); a = ruck(t, .04, .12); b = ruck(t, .26, .20); g = BR + V((-.100, .045, .020)); h = g.lerp(V((.52, .52, 1.50)), b) + zitter(T, .008); F = W.fig["er"]
-    _frau(W, t, T, h, "offen" if b > .1 else "kralle", lehn=11 - 16 * b, dreh=44 - 40 * b, schau=mi((1.46, .47, 1.44), (.1, .5, 1.65), b), gesicht=dict(ANGST, mund=dict(o=.012 + .020 * b, b=.025, zahn=b > .4)))
-    F.zeig(True); hg = V((.55, .95, 1.35)).lerp(h + V((-.055, .045, -.010)), a); F.aermel_lang = .018; F.pose(ort=(.22, 1.02, 0), dreh=52 - 14 * b, lehn=13 - 9 * b, schau=(1.0, .8, 1.55), gesicht=dict(WUT, mund=dict(o=.014, b=.031, zahn=True)), hand_r=(hg, (.80, -.35, .15), (.2, -.9, -.1), "greif"), hand_l=((.30, 1.42, 1.12), (.6, -.3, .3), (1, 0, 0), "faust")); F.aermel_lang = AERMEL
-    B.kamera(V((-.95, .13, 1.56)) + zitter(T, .012) * b, (.80, .72, 1.40), 25, 4); fuell(W, (-.2, .15, 2.0), (.8, .8, 1.4), 18, "#ffb080", .4); fuell(W, (.3, 2.1, 1.6), (.4, .9, 1.5), 9, "#8a9aff", .4); return dict(TUNNEL, kraft=1.6, unscharf=.10, scharf=1.9)
+    """Nahaufnahme am Griff: sie will ziehen, seine Hand packt ihr Handgelenk und reißt es weg; sie greift noch einmal hin, er zieht sie ganz weg"""
+    _tunnel(W, T); z = lambda k: wt("l16", k); a = ruck(T, z(6) - .10, .17); b = ruck(T, z(8) - .02, .17); c = st(T, z(9), z(11) + .06) * (1 - ruck(T, z(12) - .05, .10)); d = ruck(T, z(12) - .05, .15); g = BR + V((-.100, .045, .020))
+    h = g.lerp(V((1.20, .735, 1.455)), b).lerp(g, .50 * c).lerp(V((1.13, .765, 1.375)), d) + zitter(T, .004 + .010 * max(a - b, c)); W.R["griff"].rotation_euler = (0, -math.radians(16 * st(t, .0, .16) * (1 - ruck(T, z(8) - .02, .05))), 0)
+    _frau(W, t, T, h, "offen" if b > .1 else "kralle", ort=(.93, 1.06, 0), lehn=11 - 4 * b)
+    F = W.fig["er"]; F.zeig(True); hg = V((.92, .72, 1.12)).lerp(h + V((-.075, .062, -.045)), a); F.aermel_lang = .012; F.pose(ort=(.72, 1.05, 0), dreh=62, lehn=12, schau=(1.4, .5, 1.5), gesicht=dict(WUT), hand_r=(hg, mi((.7, -.5, .3), (.50, -.45, .74), a), (.72, -.10, -.35), "greif"), hand_l=((.50, 1.42, 1.05), (.6, -.3, .3), (1, 0, 0), "faust")); F.aermel_lang = AERMEL
+    B.kamera(V((mi(.52, .57, u), .60, 1.47)) + zitter(T, .012) * max(a - b, c, d * (1 - d) * 4), (1.46, .605, 1.375), 27, 5); fuell(W, (.45, .30, 1.95), (1.3, .60, 1.45), 9, "#ffb080", .3); fuell(W, (.60, 1.0, 1.0), (1.3, .6, 1.4), 3, "#8a9aff", .3); return dict(TUNNEL, kraft=1.55, unscharf=.10, scharf=.85)
 
 
 def w14(W, t, u, T):
