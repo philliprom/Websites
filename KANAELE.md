@@ -517,3 +517,11 @@ Die Frage vom Anfang beantwortet der letzte Satz.
    „Die Bergstation bin ich!“
 
 Zu „Wer fährt?“ fand eine Websuche keine gleiche Geschichte.
+
+### „Wer fährt?“ (gebaut 29./30.12., Ordner `thriller-wer-faehrt`)
+
+Vom Nutzer ausgesucht („das mit dem Zug klingt nicht schlecht. Mach das einfach mal, dann schauen wir mal“). Damit sind für dieses Video leise, treibende Musik und zwei eigene
+Stimmen für die beiden anderen Männer freigegeben. Erster Versuch nach der neuen Regel: läuft live, Uhr im Bild, Gegner handelt, 51 Einstellungen in 66 s.
+
+- **Womit vergleichen:** „Wäscheleine“ hatte nach 6,8 Stunden 843 Aufrufe. Im Studio zählt zuerst die durchschnittliche Wiedergabezeit, dann wie viele es ganz ansehen.
+- **Danach entscheiden:** Bleibt auch dieses bei rund 800, kommt der nächste Thriller auf ein eigenes Konto nur für dieses Format.
