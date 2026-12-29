@@ -133,6 +133,11 @@ def h03(W, t, u, T):
     A.pose(ort=(-.74, -.42, 0), dreh=166, lehn=-2, hand_l=((-.64, -.07, 1.86 + z), (.1, .5, 1), (0, 1, 0), "zart"), hand_r=((-.82, -.07, 1.85 + z), (0, .5, 1), (0, 1, 0), "zart"), kopf=(-16, 4, 0)); K.pose(ort=(.62, -.95, 0), dreh=172 + 6 * math.sin(T), kopf=(-12, 0, 0)); B.kamera(mi((.0, -4.60, 1.12), (.0, -4.25, 1.12), st(u)), (.0, .0, 1.04), 41); return dict(palette=NACHT, kraft=1.5, vig=.6)
 
 
+def h05(W, t, u, T):
+    """„Todesurteil“: näher dran, der Schatten schießt hoch, Geweih und Krallen ragen über die Leine"""
+    r = h03(W, t, u, T); a = ruck(T, wt("l01", 5) - .06, .35); g = W.R["gestalt"]; g.location = (.10 + .03 * math.sin(T * 2.3), .70 - .14 * u, mi(1.17, 1.40, a) + .04 * u); g.rotation_euler = (math.radians(5 * u), math.radians(3 * math.sin(T * 2.1)), math.radians(9 * math.sin(T * 1.7))); g.scale = (.96,) * 3; W.fig["kind"].pose(ort=(.42, -.95, 0), dreh=176, kopf=(-22, 0, 0)); B.kamera(mi((.10, -2.72, 1.20), (.10, -2.45, 1.23), st(u)), (.06, 0, 1.36), 41, -4); return r
+
+
 def n1(W, t, u, T):
     """du reichst der Mutter strahlend die roten Klammern hoch; auf dem Laken über dir senkt sich die Krallenhand"""
     W.licht(hinten=1.1, vorn=.70, fenster=.5, mond=.4); R = W.R; waesche(W, T, .45); A, K = W.fig["mama"], W.fig["kind"]; A.zeig(True); K.zeig(True); g = R["gestalt"]; zeig(True, g); e = st(u, .0, .85); g.location = (.62 - .10 * e, .95 - .30 * e, mi(1.36, 1.10, e)); g.rotation_euler = (0, math.radians(3 * math.sin(T * 2.3)), math.radians(-12 + 6 * math.sin(T * 1.6))); g.scale = (.95,) * 3; h = ruck(t, .10, .45); w = .010 * math.sin(T * 11)
@@ -224,6 +229,11 @@ def h14(W, t, u, T):
     """ein Gesicht und zwei Hände drücken sich durch das Laken"""
     W.licht(vorn=.10, hinten=.05, mond=.25, fenster=.4); L = W.R["druck"]; zeig(True, L.o); a = st(T, wt("l21", 2), wt("l21", 6)); m = st(T, wt("l21", 8), wt("l21", 10) + .15); z = leine_z(.72); Y, D_ = _druck(L, a, m, T); L.setze((2 * L.u - 1) * L.b / 2, Y, z - L.h * L.v - .08 * (1 - (2 * L.u - 1) ** 2) * (1 - L.v)); f = np.ones((D_.size, 4), np.float32); f[:, :3] = (.90 * (1 - .93 * D_.ravel()))[:, None]; L.o.data.color_attributes["farbe"].data.foreach_set("color", f.ravel()); klammern(W, (-.70, .70), T, .2)
     fuell(W, (-1.15, -1.55, 2.35), (0, 0, 1.22), 34, .55); fuell(W, (1.7, -1.3, .5), (0, 0, 1.2), 4.0, .6); B.kamera(mi((.0, -2.50, 1.20), (.0, -1.85, 1.20), st(u)), (0, 0, 1.17), 45); bpy.context.scene.camera.data.shift_y = -.13; return dict(palette=NACHT, kraft=1.35, vig=.9, innen=.35)
+
+
+def h15(W, t, u, T):
+    """dasselbe Gesicht im Stoff, ganz nah und schräg: Man sieht, wie weit es schon herausragt"""
+    r = h14(W, t, u, T); B.kamera(mi((-.62, -1.60, 1.04), (-.52, -1.34, 1.06), st(u)), (.03, -.06, 1.20), 45, -4); bpy.context.scene.camera.data.shift_y = 0; return r
 
 
 # ------------------------------------------------------------------ Stube
@@ -383,12 +393,27 @@ def m03(W, t, u, T):
     W.licht(tag=.9, nacht=.8); s = W.R["schild"]; zeig(True, s); s.location = (.05, .455, 1.012); s.rotation_euler = (math.radians(2 * math.sin(T * 1.9)), 0, 0); fuell(W, (1.5, -1.6, 2.2), (0, .7, .8), 44, .5); fuell(W, (-1.6, -1.2, 1.5), (0, .5, .9), 14, .4, "#ffd8a0"); B.kamera(mi((.62, -2.15, 1.42), (.36, -1.55, 1.24), st(u)), mi((.04, .6, .98), (.05, .5, .90), st(u)), 34); return dict(palette=NACHT, kraft=1.35, vig=.55, unscharf=.15, scharf=2.3)
 
 
-def z01(W, t, u, T):
-    """bei dir hängt noch etwas: Auf dem Laken wächst ein Geweihschatten, dahinter hebt sich der Anführer, eine Knochenhand packt nach dir"""
-    e_ = wt("l23", 13, True); a, n = st(T, wt("l23", 0), wt("l23", 9)), st(T, wt("l23", 6), e_); W.licht(nacht=.6, hinten=1.1); R = W.R; L = R["laken"]; zeig(True, L.o, R["gestalt"]); L.haengt((.05, .485, 1.03), T, .22, sack=.0, falten=.6); G = R["gestalt"]; G.scale = (1.12,) * 3; G.location = (.05, 1.24 - .44 * n, mi(-.28, 1.60, a) + .010 * math.sin(T * 6)); G.rotation_euler = (math.radians(mi(12, 9, n)), 0, math.radians(5 * math.sin(T * 1.5))); R["gestk"].rotation_euler.x = math.radians(2 + 20 * st(T, wt("l23", 11), e_)); h = ruck(T, e_ - .05, .45); k = V(G.location); [setattr(o, "scale", (1.7,) * 3) for o in R["augen"]]
+def m05(W, t, u, T):
+    """ganz nah am Pappschild"""
+    r = m03(W, t, u, T); B.kamera(mi((.30, -.74, .99), (.20, -.56, .93), st(u)), (.05, .45, .815), 30, 3); return r
+
+
+def _balkon(W, T, ende):
+    """Auf dem Laken wächst ein Geweihschatten, dahinter hebt sich der Anführer, am Ende packt eine Knochenhand nach dir (ende = wohin)"""
+    e_ = wt("l23", 13, True); u = min(1., max(0., (T - wt("l23", 0)) / (e_ - wt("l23", 0)))); a, n = st(T, wt("l23", 0), wt("l23", 9)), st(T, wt("l23", 6), e_); W.licht(nacht=.6, hinten=1.1); R = W.R; L = R["laken"]; zeig(True, L.o, R["gestalt"]); L.haengt((.05, .485, 1.03), T, .22, sack=.0, falten=.6); G = R["gestalt"]; G.scale = (1.12,) * 3; G.location = (.05, 1.24 - .44 * n, mi(-.28, 1.60, a) + .010 * math.sin(T * 6)); G.rotation_euler = (math.radians(mi(12, 9, n)), 0, math.radians(5 * math.sin(T * 1.5))); R["gestk"].rotation_euler.x = math.radians(2 + 20 * st(T, wt("l23", 11), e_)); h = ruck(T, e_ - .05, .45); k = V(G.location); [setattr(o, "scale", (1.7,) * 3) for o in R["augen"]]
     if u > .22: fuell(W, k + V((-.62, -1.05, .62)), k, 20. * st(u, .22, .50), .2, "#dfe8ff"); fuell(W, k + V((.45, -.95, -.75)), k, 3.2 * st(u, .22, .50), .2, "#ff4028")
-    if h > 0: z = V((.34, .30, .92)).lerp(V((.17, -1.10, 1.22)), h) + zitter(T, .006); knochenarm(W, z, (-.10, -1, .22 + .1 * h), (0, .15, -1) if h < .5 else (0, -.55, -.8), "kralle", z + V((.20, .52, -.40)), 1.35); fuell(W, (-.35, -1.75, 1.75), z, 5., .25, "#dfe8ff")
-    B.kamera(mi((.10, -2.40, 1.34), (.06, -1.72, 1.36), st(u)), (.05, .7, mi(.98, 1.36, a)), 34); return dict(palette=NACHT, kraft=1.55, vig=.8)
+    if h > 0: z = V((.34, .30, .92)).lerp(V(ende), h) + zitter(T, .006); knochenarm(W, z, (-.10, -1, .22 + .1 * h), (0, .15, -1) if h < .5 else (0, -.55, -.8), "kralle", z + V((.20, .52, -.40)), 1.35); fuell(W, (-.35, -1.75, 1.75), z, 5., .25, "#dfe8ff")
+    return a, dict(palette=NACHT, kraft=1.55, vig=.8)
+
+
+def z01(W, t, u, T):
+    """bei dir hängt noch etwas"""
+    a, r = _balkon(W, T, (.17, -1.10, 1.22)); B.kamera(mi((.10, -2.40, 1.34), (.08, -2.05, 1.35), st(u)), (.05, .7, mi(.98, 1.36, a)), 34); return r
+
+
+def z02(W, t, u, T):
+    """von schräg unten: Er steht hinter dem Laken, dann die Hand"""
+    a, r = _balkon(W, T, (.22, -1.14, 1.03)); B.kamera(mi((.40, -1.95, .80), (.34, -1.85, .82), st(u)), (.05, .6, 1.34), 38, 4); return r
 
 
 def cover(W, t, u, T):

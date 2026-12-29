@@ -3,8 +3,10 @@
   vx/bin/python zeit.py
 Das Modell hält nur rund 55 s am Stück durch, deshalb sprach es in drei Abschnitten, und alle Klangrahmen werden in einem Zug in Ton
 umgewandelt (Werkzeuge: ../alte-akten-dschungel/stimme/werkzeug/zusammen.py).
-Hier kommt KEINE Stille dazu (daran krankte die erste Fassung: bis zu 23 % Stille, Löcher bis 0,8 s). Weg kommen nur Vorsatz und Nachsatz
-und das Zuviel in stillen Pausen über PAUSE; Atem und Ausklang bleiben stehen. Gedehnt oder umgestimmt wird nichts.
+Weg kommen Vorsatz und Nachsatz und das Zuviel in stillen Pausen über PAUSE; Atem und Ausklang bleiben stehen. Gedehnt oder umgestimmt wird
+nichts. Umgekehrt klebt das Modell manchmal zwei Sätze ohne Luft aneinander: ST.SATZ ist der Mindestabstand an einem Satzende, ST.LUFT der vor
+einem bestimmten Wort. Fehlt etwas, kommt an der leisesten Stelle dazwischen eigene Raumruhe der Aufnahme hinein, höchstens so viel wie in einer
+natürlichen Sprechpause (die erste Fassung krankte an 17–23 % Stille mit Löchern bis 0,8 s; Grenze jetzt 7 % und 0,40 s).
 „weg“ in stimme/wahl.json nennt Stellen, an denen ein Rest des Klangrahmens zu hören war; dort steht dann die eigene Stille der Aufnahme.
 """
 import json
@@ -62,6 +64,16 @@ def rest_weg(x, c, d):
     return y
 
 
+def raumruhe(x, dauer):
+    """Eine leise Stelle der Aufnahme mit dieser Länge (s); ist keine so lang, läuft die leiseste vor und zurück."""
+    n, k = int(dauer * SR), int(.10 * SR)
+    q = np.cumsum(np.r_[0, x ** 2])
+    P = [(i, (q[i + k] - q[i]) / k) for i in range(0, len(x) - k, 240)]
+    s = min(P, key=lambda w: w[1] if w[1] > 1e-10 else np.inf)[0]
+    r = x[s:s + k]
+    return np.resize(np.r_[r, r[::-1]], n)
+
+
 def main():
     wahl = json.load(open(os.path.join(HERE, "stimme", "wahl.json")))
     p = os.path.join(HERE, "stimme", wahl["aufnahme"])
@@ -92,12 +104,30 @@ def main():
         if v - u > g + .02 and u > a + .05:
             weg.append((u + g * .6, v - g * .4))
         i = j
-    teile, los = [], a
-    for c, d in weg + [(b, None)]:
-        teile.append(x[int(los * SR):int(c * SR)].copy())
-        los = d
+    # zu enge Stellen: Mindestabstand am Satzende (ST.SATZ) oder vor einem bestimmten Wort (ST.LUFT)
+    dazu = {}
+    for q in range(1, len(T)):
+        soll = ST.LUFT.get((lid[q], nr[q]), ST.SATZ if T[q - 1][0].rstrip("“\"")[-1] in ".!?:" else 0)
+        if not soll:
+            continue
+        i, j = int((T[q - 1][2] - .03) * 100), int((T[q][1] + .03) * 100) + 1
+        m = i + int(np.argmin(uniform_filter1d(e, 3)[i:j]))
+        u, v = m, m
+        while u > i - 12 and e[u - 1] < .06 * np.percentile(e, 95):
+            u -= 1
+        while v < j + 12 and e[v + 1] < .06 * np.percentile(e, 95):
+            v += 1
+        ist = (v - u) / 100
+        if ist < soll - .02:
+            dazu[q] = ((u + v) / 200 if v - u > 2 else m / 100, soll - ist, ist, e[m] / np.percentile(e, 95))
     f = int(.015 * SR)                                   # weiche Übergänge an den Schnitten (mitten in der Stille)
     r = np.linspace(0, 1, f)
+    teile, los = [], a
+    for c, d, n_ in sorted([(c, d, 0) for c, d in weg] + [(m, m, n) for m, n, _, _ in dazu.values()]) + [(b, None, 0)]:
+        teile.append(x[int(los * SR):int(c * SR)].copy())
+        if n_:
+            teile.append(raumruhe(x, n_ + .030))
+        los = d
     y = teile[0]
     for t in teile[1:]:
         y[-f:] = y[-f:] * np.sqrt(1 - r) + t[:f] * np.sqrt(r)
@@ -108,14 +138,19 @@ def main():
 
     def neu(t):
         k = sum(min(t, d) - c for c, d in weg if t > c)
-        return t - a - k - sum(.015 for c, d in weg if t > d)
+        return t - a - k - sum(.015 for c, d in weg if t > d) + sum(n for m, n, _, _ in dazu.values() if t > m)
     v0 = START - max(0.0, neu(T[0][1] - .035))
     zeilen = {}
     for q, (w, u, v) in enumerate(T):
         i_ = lid[q]
         u, v = neu(max(a, u - .035)) + v0, neu(v + .055) + v0
         z = zeilen.setdefault(i_, dict(start=round(u, 3), ende=0, text=ST.SAY[i_], woerter=[]))
-        if q and T[q - 1][2] + .055 > T[q][1] - .035:    # Nachbarwörter teilen sich die Lücke
+        if q in dazu:                                    # Luft dazwischen: Wort davor endet, Wort danach beginnt an der Einfügung
+            m = dazu[q][0]
+            u = neu(max(T[q][1] - .035, m + 1e-4)) + v0
+            alt = zeilen[lid[q - 1]]["woerter"][-1]
+            alt[2] = round(neu(min(T[q - 1][2] + .055, m)) + v0, 3)
+        elif q and T[q - 1][2] + .055 > T[q][1] - .035:  # Nachbarwörter teilen sich die Lücke
             m = neu((T[q - 1][2] + .010 + T[q][1] + .010) / 2) + v0
             u = m
             alt = zeilen[lid[q - 1]]["woerter"][-1]
@@ -137,7 +172,10 @@ def main():
     json.dump(dict(dauer=round(float(dauer), 3), zeilen=zeilen), open(os.path.join(HERE, "timeline.json"), "w"), ensure_ascii=False, indent=1)
     Z = list(zeilen.values())
     luecken = [round(q["start"] - p_["ende"], 2) for p_, q in zip(Z, Z[1:])]
-    print(f"Dauer {dauer:.2f} s, {len(T)} Wörter; {len(weg)} Pausen zusammen um {sum(d - c for c, d in weg):.2f} s gekürzt; Abstand zwischen den Zeilen {luecken}")
+    print(f"Dauer {dauer:.2f} s, {len(T)} Wörter; {len(weg)} Pausen zusammen um {sum(d - c for c, d in weg):.2f} s gekürzt; an {len(dazu)} engen Stellen "
+          f"zusammen {sum(n for _, n, _, _ in dazu.values()):.2f} s Luft; Abstand zwischen den Zeilen {[float(q) for q in luecken]}")
+    for q, (m, n, ist, tief) in dazu.items():
+        print(f"   {T[q - 1][0]} | {T[q][0]}: {ist:.2f} s da, {n:.2f} s dazu" + ("   ACHTUNG, dort klingt noch Stimme" if tief > .10 else ""))
 
 
 if __name__ == "__main__":

@@ -23,13 +23,13 @@ BW, BH, FPS = 1080, 1920, 30
 WEISS, SCHWARZ, ROT = (250, 246, 236), (14, 11, 14), (236, 50, 40)                                     # wie im Bild: Papierweiß, Tusche, ein einziges Rot
 SCHRIFT, TITEL = (os.path.join(HIER, "assets", "fonts", n) for n in ("Vollkorn.ttf", "Fell-SC.ttf"))
 MITTE, BREIT, UNTEN = 500, 790, 1130                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = dict(n2=1200, h10=335, k03=335, x01=430, c01=318, m01=420, m03=335, m02=1195)                          # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
+HOCH = dict(h15=335, m05=335, n2=1200, h10=335, k03=335, x01=430, c01=318, m01=420, m03=335, m02=1195)                          # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
 STUMM = {("l03", k) for k in range(5, 12)}                               # Häppchen ohne Untertitel (steht schon groß als Titel da)
 # Schlüsselwörter je Zeile (Nummern der Wörter)
 SCHLUESSEL = dict(l01=(5,), l02=(7,), l03=(2, 3, 4), l04=(8,), l05=(3, 11, 12), l06=(3, 5, 6), l07=(8,), l08=(7, 8, 18), l09=(7, 15, 16), l10=(4, 5, 6), l11=(5, 11, 13), l12=(7, 11, 12), l13=(0, 1), l14=(2, 3, 8, 9, 13), l15=(5, 6), l16=(5, 6, 11, 12), l17=(5, 6, 8),
                   l18=(4, 9), l19=(1, 4, 5, 13, 14), l20=(10, 11, 17, 19), l21=(4, 5, 10), l22=(8, 10), l23=(7, 12))
-STOSS = dict(n1=.04, g01=.05, g02=.10, h04=.03, k01=.05, k02=.09, k03=.05, n2=.05, h06=.04, h07=.07, h09=.05, k06=.04, x01=.05, h11=.07, h12=.05, h13=.03, k12=.05, k13=.05, n3=.09, m01=.03, j02=.05, j03=.10, h14=.07, z01=.03)
-BLITZ = {"j03": .55, "h14": .35}                                         # {Bild: Stärke} kurzes Mondlicht beim Schnitt, nur wo die Szene es hergibt
+STOSS = dict(h05=.10, h15=.06, m05=.04, z02=.05, n1=.04, g01=.05, g02=.10, h04=.03, k01=.05, k02=.09, k03=.05, n2=.05, h06=.04, h07=.07, h09=.05, k06=.04, x01=.05, h11=.07, h12=.05, h13=.03, k12=.05, k13=.05, n3=.09, m01=.03, j02=.05, j03=.10, h14=.07, z01=.03)
+BLITZ = {"h05": .30, "j03": .55, "h14": .35}                                         # {Bild: Stärke} kurzes Mondlicht beim Schnitt, nur wo die Szene es hergibt
 
 
 def clip01(x): return min(1., max(0., x))

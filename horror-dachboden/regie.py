@@ -200,6 +200,11 @@ def s14(W, t, u, T):
 
 
 def s15(W, t, u, T):
+    """Opa steht am Morgen in der Küche und sucht die Zeitung ab"""
+    r = n08(W, t, u, T); W.fig["opa"].zeig(True); B.kamera(mi((1.04, -2.60, 1.82), (.94, -2.42, 1.79), st(u)), (.16, -.95, 1.36), 34); return dict(r, scharf=1.9)
+
+
+def n08(W, t, u, T):
     """Blick in die Zeitung: im Kasten VERMISST steht niemand"""
     W.licht(morgen=1., abend=.5); R = W.R; F = W.fig["opa"]; F.zeig(True, ohne=("opa_k",)); z = .006 * math.sin(T * 2.2); m = Matrix.Translation((.12, -.52, 1.33 + z)) @ rot(-16, 0, 2 * math.sin(T * 1.4)); R["zeitung"].matrix_world = m; zeig(True, R["zeitung"]); R["zeitblatt"].data.materials[0] = H.tx("zeitung")
     F.pose(ort=(.12, -1.28, 0), dreh=180, lehn=4, hand_l=(m @ V((-.20, -.035, -.27)), (.12, .25, 1), (.9, .5, 0), "greif"), hand_r=(m @ V((.20, -.035, -.27)), (-.12, .25, 1), (-.9, .5, 0), "greif"), ellbogen=(1., .3, -.9)); B.kamera((.12, -1.24, 1.57), (.12, -.52, 1.345), 34); return dict(MORGEN, unscharf=.5, scharf=.76)
