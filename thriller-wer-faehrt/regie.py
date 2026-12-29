@@ -401,7 +401,7 @@ def k02(W, t, u, T):
     B.kamera(V((.16, mi(2.02, 1.86, u), 1.58)) + zitter(T, .005), (k.x + .05, k.y, k.z - .10), 25, 5); fuell(W, (.7, 1.8, 1.2), k, 7, "#ff8a4a", .3); fuell(W, (-.8, 1.5, 2.0), k, 7, "#ffe0b8", .3); return dict(ROT, kraft=1.55, unscharf=.25, scharf=1.1)
 
 
-SCHL = V((-.29, .045, .945))
+SCHL = V((-.29, .045, .945)); AERMEL = .085      # so weit hängt der Ärmel über die Hand; wo es auf die Hand ankommt, ist er zurückgerutscht
 
 
 def k03(W, t, u, T):
@@ -426,14 +426,14 @@ def k05(W, t, u, T):
 def k06(W, t, u, T):
     """Seine Hand ist völlig ruhig, dahinter zittert der Schaffner"""
     W.licht(an=1., **{"not": .8}); F, I = W.fig["er"], W.fig["ich"]; F.zeig(True); I.zeig(True); z = zitter(T, .030, .8); I.pose(ort=(.42, .74, 0), dreh=-64, lehn=6, kopf=(8, 0, 0), schau=(-.1, 1.1, 1.3), gesicht=dict(ANGST, mund=dict(o=.006, b=.022)), hand_r=(V((.10, .98, 1.16)) + z, (-.8, .2, .4), (0, .3, 1), "offen"), hand_l=(V((.14, .52, 1.12)) - z, (-.8, .1, .4), (0, .3, 1), "offen"))
-    F.pose(ort=(-.60, 1.28, 0), dreh=62, lehn=4, kopf=(0, 0, 0), schau=(.3, .8, 1.5), gesicht=dict(KALT, lid=.34, mund=dict(k=.007, b=.031)), hand_l=((-.14, 1.24, 1.38), (.72, -.45, .42), (.3, .9, 0), "greif")); p = an_hand(F, 1, (-.006, -.034, -.092)); _bund(W, p + V((0, 0, .0)), (6, 0, 64))
+    F.aermel_lang = .022; F.pose(ort=(-.60, 1.28, 0), dreh=62, lehn=4, kopf=(0, 0, 0), schau=(.3, .8, 1.5), gesicht=dict(KALT, lid=.34, mund=dict(k=.007, b=.031)), hand_r=((-.20, 1.20, 1.37), (.96, .06, .20), (.20, .12, -1), "greif")); F.aermel_lang = AERMEL; p = an_hand(F, -1, (.004, -.034, -.092)); _bund(W, p + V((0, 0, .0)), (6, 0, 14))
     B.kamera(V(mi((-.30, 1.92, 1.42), (-.22, 1.78, 1.38), st(u))), (-.04, 1.16, 1.365), 34, -3); fuell(W, (-.4, 2.0, 1.9), (-.1, 1.2, 1.3), 8, "#ffe0b8", .3); return dict(ROT, kraft=1.5, unscharf=.40, scharf=.72, vig=.8)
 
 
 def k07(W, t, u, T):
     """Der Schlüssel dreht sich im Schloss"""
     W.licht(an=1., **{"not": .8}); F = W.fig["er"]; F.zeig(True); a = st(t, .0, .20); d = st(t, .34, .74); W.R["schloss"].rotation_euler.y = math.radians(-92 * d); y = mi(.215, .150, a); w = math.radians(6 * math.sin(T * 9))
-    F.pose(ort=(-.60, .52, 0), dreh=30, lehn=6, kopf=(10, 0, 0), gesicht=dict(KALT), hand_l=(V((-.312, y + .118, .950)), (.10, -.98, -.06), (.80 - 1.0 * d, .1, -.50 - .4 * d), "ruhe"))
+    F.aermel_lang = .022; F.pose(ort=(-.60, .52, 0), dreh=30, lehn=6, kopf=(10, 0, 0), gesicht=dict(KALT), hand_l=(V((-.312, y + .118, .950)), (.10, -.98, -.06), (.80 - 1.0 * d, .1, -.50 - .4 * d), "greif")); F.aermel_lang = AERMEL
     zeig(True, W.R["bund"]); W.R["bund"].matrix_world = Matrix.Translation((SCHL.x, y, .930)) @ Matrix.Rotation(w, 4, "Y") @ Matrix.Diagonal((1.75, 1.75, 1.75, 1)); k = bpy.data.objects["kk__a"]; k.rotation_euler = Euler((math.radians(-90), 0, 0)); k.matrix_basis = Matrix.Translation((0, -.002, .0086)) @ Matrix.Rotation(math.radians(92 * d), 4, "Y") @ rot(-90, 0, 0)
     B.kamera(V(mi((-.02, .50, 1.12), (-.07, .44, 1.08), u)), (-.29, .08, .950), 35, -5); fuell(W, (.2, .7, 1.5), (-.3, .1, .95), 5, "#ffd8a8", .3); return dict(ROT, kraft=1.5, unscharf=.40, scharf=.50)
 

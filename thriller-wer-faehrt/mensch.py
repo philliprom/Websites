@@ -59,6 +59,16 @@ def hand_form(pose, lang=1., dick=1., naegel=False):
     N.append((e2, d2, np.array((.5, .6, 0)), .0085 * dick)); return zus(.006, zus(.012, *G), *Fi) if pose != "faust" else zus(.004, zus(.010, *G), *Fi), N
 
 
+# weiter Ärmel: außen vor, an der Kante umgeschlagen und innen zurück (Abstand zur Kante in m, Radius als Anteil der Armdicke)
+MANSCHETTE = ((-.052, .88), (-.044, 1.00), (-.008, 1.04), (.006, 1.03), (.012, .97), (.007, .90), (-.010, .86), (-.030, .84), (-.032, .80))
+
+
+def manschette(o, Z, D, w, h):
+    """offenes Ärmelende um den Punkt Z in Richtung D"""
+    u = np.cross(D, (0, 0, 1.)); u = np.cross(D, (0, 1., 0)) if np.linalg.norm(u) < 1e-3 else u; u /= np.linalg.norm(u); b = np.cross(D, u); c = np.arange(16) * 2 * np.pi / 16; ring_ = np.outer(np.cos(c), u) + np.outer(np.sin(c), b)
+    V = np.concatenate([Z + D * z * h + w * r * ring_ for z, r in MANSCHETTE] + [[Z + D * MANSCHETTE[0][0] * h], [Z + D * MANSCHETTE[-1][0] * h]]); o.data.vertices.foreach_set("co", V.astype(np.float32).ravel()); o.data.update()
+
+
 class Mensch:
     def __init__(s, name, kopf, kleid, nr=20, hoch=1., bauch=0., haende=None, haut=None, posen=("ruhe", "greif", "offen", "faust"), beine=True, breit=1., muetze=None):
         s.n, s.h, s.ba, s.kl, s.nr = name, hoch, bauch, kleid, nr; s.wurzel = B.leer(name); s.rumpf = B.leer(name + "_rumpf", (0, 0, 0)); s.kopfhalter = B.leer(name + "_kh", (0, 0, .69), s.rumpf); s.kopfhalter.rotation_mode = "YXZ"; b = bauch; br = breit
@@ -70,7 +80,7 @@ class Mensch:
             if not o.pass_index: o.pass_index = nr + 9
         s.schulter = [(x, Vector((x * .176 * br, .012, .432))) for x in (-1, 1)]; s.arme = []; am = s.aermel; ab = s.bund; HF = haende or {}; s.formen = posen
         for x, _ in s.schulter:
-            t = B.rohr(f"{name}_arm{x}", np.linspace((0, 0, 0), (0, 0, -.5), 22), .05, am, n=16); t.pass_index = nr + 9; s.kurz_an(t, H); m = B.rohr(f"{name}_bund{x}", np.linspace((0, 0, 0), (0, 0, -.04), 5), .04, ab, n=16); m.pass_index = nr + 12; h = B.leer(f"{name}_hand{x}"); D = {}
+            t = B.rohr(f"{name}_arm{x}", np.linspace((0, 0, 0), (0, 0, -.5), 22), .05, am, n=16); t.pass_index = nr + 9; s.kurz_an(t, H); m = B.rohr(f"{name}_bund{x}", np.linspace((0, 0, 0), (0, 0, -.04), len(MANSCHETTE) if getattr(s, "aermel_lang", 0) else 5), .04, ab, n=16); m.pass_index = nr + 12; s.innen_dunkel(m); h = B.leer(f"{name}_hand{x}"); D = {}
             for p in posen:
                 f, N = hand_form(p, HF.get("lang", 1.), HF.get("dick", 1.)); o = knete(f"{name}_h{x}{p}", f, H, .0036, h); o.scale.x = -x; o.pass_index = nr + 13; D[p] = [o]
                 if HF.get("naegel"):
@@ -80,6 +90,11 @@ class Mensch:
         if beine:
             for x in (-1, 1): t = B.rohr(f"{name}_bein{x}", np.linspace((0, 0, 0), (0, 0, -.8), 20), .07, s.hose, n=16); t.pass_index = nr + 15; u = B.leer(f"{name}_fuss{x}"); s.schuh(s, x, u); s.beine.append((x, t, u))
         s.alle = [o for o in bpy.data.objects if o.name == name or o.name.startswith(name + "_")]; s.sicht = True; s.pose()
+
+    def innen_dunkel(s, m):
+        """weiter Ärmel: die Innenseite der Manschette ist fast schwarz, damit man die Öffnung sieht"""
+        if not getattr(s, "aermel_lang", 0): return
+        m.data.materials.append(mat("#0a0f1e", .9, .1)); n = len(m.data.polygons); k = len(MANSCHETTE); i = np.arange(n); r = i // 16; m.data.polygons.foreach_set("material_index", (((r >= 5) & (r < k - 1)) | (i >= n - 16)).astype(np.int32)); m.data.update()
 
     def kurz_an(s, t, haut):
         k = getattr(s, "kurz", None)
@@ -109,10 +124,11 @@ class Mensch:
             d = Z - A; dl = np.linalg.norm(d) + 1e-9; dl2 = min(dl, (L1 + L2) * .995); 
             if dl > dl2: Z = A + d / dl * dl2; d = Z - A
             u = d / (np.linalg.norm(d) + 1e-9); c = (L1 ** 2 + dl2 ** 2 - L2 ** 2) / (2 * dl2); hh = math.sqrt(max(0., L1 ** 2 - c * c)); aus = np.array(R.to_3x3() @ Vector((x * ellbogen[0], ellbogen[1], ellbogen[2]))); aus -= u * (aus @ u); aus /= np.linalg.norm(aus) + 1e-9; E = A + u * c + aus * hh
-            al = getattr(s, "aermel_lang", 0.) * h; T0 = (Z - E) / (np.linalg.norm(Z - E) + 1e-9); D0 = T0 if zi[1] is None or not al else (lambda q: q / np.linalg.norm(q))(T0 * .7 + np.array(Vector(zi[1]).normalized())); Zs = Z + D0 * al; a = np.linspace(0, 1, 11)[:, None]; pf = np.concatenate([A + (E - A) * a, E + (Z - E) * a[1:]]); pf[-3:] += D0 * al * np.array([[.15], [.5], [1.]]); pf2 = pf.copy()
+            al = getattr(s, "aermel_lang", 0.) * (.45 if zi[3] in ("offen", "zeig", "kralle") else 1.) * h; ae = al - .036 * h if al else 0.; T0 = (Z - E) / (np.linalg.norm(Z - E) + 1e-9); D0 = T0 if zi[1] is None or not al else (lambda q: q / np.linalg.norm(q))(T0 * .7 + np.array(Vector(zi[1]).normalized())); Zs = Z + D0 * al; a = np.linspace(0, 1, 11)[:, None]; pf = np.concatenate([A + (E - A) * a, E + (Z - E) * a[1:]]); pf[-3:] += D0 * ae * np.array([[.15], [.5], [1.]]); pf2 = pf.copy()
             for _i in range(2): pf2[1:-1] = (pf2[:-2] + 2 * pf2[1:-1] + pf2[2:]) / 4
             pf = np.concatenate([pf2, pf2[-1:] + D0 * .004]); w = s.armdick * h; r = np.interp(np.linspace(0, 1, len(pf)), (0, .12, .45, .52, .62, .95, 1.), (1.12, 1.1, .92, .96, .92, .72, .72) if not al else (1.10, 1.1, 1.02, 1.08, 1.0, .92, .90)) * w; ku = getattr(s, "kurz", None); r = r if ku is None else np.where(np.arange(len(r)) >= ku * 21, r * np.interp(np.arange(len(r)), (ku * 21, 21), (.80, .86)), r * 1.06); B.rohr_neu(t, pf, r, 16)
-            T = Z - E; T /= np.linalg.norm(T); (B.rohr_neu(bu, np.linspace(Zs - D0 * .036 * h, Zs + D0 * .010 * h, 5), w * np.array([.88, .98, 1.0, .98, .86]), 16) if al else B.rohr_neu(bu, np.linspace(Z - T * .030 * h, Z + T * .012 * h, 5), w * np.array([.72, .80, .82, .80, .70]), 16) if ku is None else B.rohr_neu(bu, pf[int(ku * 21) - 1:int(ku * 21) + 4][:5], w * np.array([.92, 1.10, 1.14, 1.10, .92]), 16)); ri = Vector(zi[1]).normalized() if zi[1] is not None else Vector(T); fa = Vector(zi[2]) if zi[2] is not None else R.to_3x3() @ Vector((-x * .8, -.2, 0)); fa = fa - ri * fa.dot(ri); fa = fa.normalized() if fa.length > 1e-4 else ri.orthogonal().normalized(); ya, za = -fa, -ri; xa = ya.cross(za)
+            if al: t.data.vertices[-1].co = pf[-1]                      # flaches Ende, verdeckt von der Manschette
+            T = Z - E; T /= np.linalg.norm(T); (manschette(bu, Zs, D0, w, h) if al else B.rohr_neu(bu, np.linspace(Z - T * .030 * h, Z + T * .012 * h, 5), w * np.array([.72, .80, .82, .80, .70]), 16) if ku is None else B.rohr_neu(bu, pf[int(ku * 21) - 1:int(ku * 21) + 4][:5], w * np.array([.92, 1.10, 1.14, 1.10, .92]), 16)); ri = Vector(zi[1]).normalized() if zi[1] is not None else Vector(T); fa = Vector(zi[2]) if zi[2] is not None else R.to_3x3() @ Vector((-x * .8, -.2, 0)); fa = fa - ri * fa.dot(ri); fa = fa.normalized() if fa.length > 1e-4 else ri.orthogonal().normalized(); ya, za = -fa, -ri; xa = ya.cross(za)
             hd.matrix_world = Matrix.Translation(Z) @ Matrix((xa, ya, za)).transposed().to_4x4() @ Matrix.Diagonal((h, h, h, 1)); fo = zi[3] or s.formen[0]
             for p, O in D.items():
                 for o in O: o.hide_render = p != fo or not s.sicht
