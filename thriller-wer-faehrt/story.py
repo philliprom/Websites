@@ -31,7 +31,7 @@ ZEILE = {
     "l26": "Dann geht die Tür auf, und da sitzt ein Mann im Hemd und fährt, ganz ruhig.",
     "l27": "Er dreht sich um und fragt:",
     "l28": "Hat einer von euch meine Jacke gesehen?",
-    "l29": "Dem mit dem Kaffee ist sie drei Nummern zu groß.",
+    "l29": "Dem mit dem Kaffee ist die drei Nummern zu groß.",
     "l30": "Und hinter uns klickt das Schloss.",
     "l31": "Danke. Ab hier fahre ich.",
 }
@@ -40,6 +40,6 @@ WER = {**{z: "er" for z in ("l05", "l07", "l08", "l14", "l17", "l22", "l31")}, "
 FREMD = tuple(sorted(WER))
 IDS = sorted(ZEILE)
 ABSCHNITTE = {"G": ("l01", "l31")}
-UHR = dict(ab=("l08", 0), dreissig="l18", fuenfzehn="l25", null=("l31", 4))   # die Leuchtanzeige läuft in Echtzeit und muss zu diesen Sätzen passen
+UHR = dict(ab=("l08", 0), dreissig="l18", fuenfzehn="l25")                     # die Leuchtanzeige muss zu diesen Sätzen passen; 0:00 steht erst in den letzten Bildern
 PAUSE, ENG, NACHLAUF = .34, {}, .55                                    # höchste Stille am Stück (s), engere Stellen {(Zeile, Wort): s}, Bild nach dem letzten Wort
-SATZ, LUFT = .10, {}                                                   # Mindestluft am Satzende (s) und vor einzelnen Wörtern {(Zeile, Wort): s}
+SATZ, LUFT = .10, {("l13", 2): 0., ("l26", 5): .20, ("l31", 1): .30}    # Mindestluft am Satzende (s) und vor einzelnen Wörtern {(Zeile, Wort): s}

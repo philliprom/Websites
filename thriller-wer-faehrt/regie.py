@@ -222,7 +222,7 @@ def b08(W, t, u, T):
 def b09(W, t, u, T):
     """Gesicht an Gesicht, er brüllt"""
     W.licht(an=.8, mond=1); F = W.fig["er"]; F.zeig(True); m = ruck(t, wt("l07", 5, sonst=9.) - T + t - .03, .12) if ZEIT else st(u, .7, .8); F.pose(ort=(-.15, 1.70, 0), dreh=0, lehn=20, kopf=(-15 - 5 * m, 5 * math.sin(T * 9), 6 * m), gesicht=dict(WUT, wut=.95 - .5 * m, braue=.1 + .8 * m, lid=.06, mund=sprich(T, .042, .031)), hand_r=((-.46, 1.22, 1.28), (-.1, -.5, .8), (.8, -.3, .2), "zeig"), hand_l=((.22, 1.45, 1.08), (-.3, -.6, .5), (-1, 0, 0), "faust"))
-    k = F.weltkopf(0, 0, 0); B.kamera(V((k.x + .10, k.y - mi(.62, .50, u), k.z - .02)) + zitter(T, .007), (k.x - .005, k.y, k.z - .025), 24, 7 * math.sin(t * 4 + 1)); fuell(W, (-.6, .9, 1.35), k, 7, "#ff9a5a", .3); fuell(W, (.6, 1.2, 2.0), k, 7, "#8a9aff", .3); return dict(ROT, unscharf=.5, scharf=.55, kraft=1.55)
+    k = F.weltkopf(0, 0, 0); B.kamera(V((k.x + .10, k.y - mi(.62, .50, u), k.z - .02)) + zitter(T, .007), (k.x - .005, k.y, k.z - .100), 24, 7 * math.sin(t * 4 + 1)); fuell(W, (-.6, .9, 1.35), k, 7, "#ff9a5a", .3); fuell(W, (.6, 1.2, 2.0), k, 7, "#8a9aff", .3); return dict(ROT, unscharf=.5, scharf=.55, kraft=1.55)
 
 
 def b10(W, t, u, T):
@@ -342,7 +342,7 @@ def w13(W, t, u, T):
 def w14(W, t, u, T):
     """sein Gesicht im vorbeiwischenden Tunnellicht"""
     _tunnel(W, T, seite=.5, rot_=.8); F = W.fig["er"]; F.zeig(True); F.pose(ort=(.05, 5.0, 0), dreh=0, lehn=20, kopf=(-15, 4 * math.sin(T * 11), 5), gesicht=dict(WUT, lid=.02, mund=sprich(T, .040, .031)), hand_r=((-.34, 4.45, 1.36), (0, -.7, .6), (.3, -.7, 0), "zeig")); k = F.weltkopf(0, 0, 0); s = math.sin(T * 14.)
-    B.kamera(V((k.x - .10, k.y - mi(.60, .46, u), k.z - .06)) + zitter(T, .008), (k.x + .005, k.y, k.z - .085), 24, -7); fuell(W, (k.x + .8 * s, k.y - .35, k.z + .25), k, 5 + 4 * abs(s), "#ffc27a", .2); fuell(W, (k.x - .3, k.y - .4, k.z - .7), k, 4, "#ff3a20", .3); return dict(TUNNEL, kraft=1.6, unscharf=.45, scharf=.55, vig=.85)
+    B.kamera(V((k.x - .10, k.y - mi(.60, .46, u), k.z - .06)) + zitter(T, .008), (k.x + .005, k.y, k.z - .10), 24, -7); fuell(W, (k.x + .8 * s, k.y - .35, k.z + .25), k, 5 + 4 * abs(s), "#ffc27a", .2); fuell(W, (k.x - .3, k.y - .4, k.z - .7), k, 4, "#ff3a20", .3); return dict(TUNNEL, kraft=1.6, unscharf=.45, scharf=.55, vig=.85)
 
 
 def w15(W, t, u, T):
@@ -414,20 +414,20 @@ def k04(W, t, u, T):
     """Der Schlüssel fällt, sie starren ihm nach"""
     W.licht(an=1., **{"not": .8}); F, I = W.fig["er"], W.fig["ich"]; F.zeig(True); I.zeig(True); d = wt("l23", 8, sonst=T - t + .9) - (T - t); q = max(0., t - max(.05, d - .28)); f = min(1., q / .62); z0 = 1.0; b = 0. if f < 1 else .10 * abs(math.sin((q - .62) * 11)) * math.exp(-(q - .62) * 5); z = max(.028, z0 - (z0 - .028) * f ** 1.8) + b; ho = V((-.02, .62, 1.02))
     _bund(W, (-.02, .52, z), (260 * f + 18, 150 * f, 200 * f)); s = zitter(T, .012); I.pose(ort=(.16, 1.02, 0), dreh=6, lehn=14, kopf=(24, 0, 0), schau=(0, .5, z), gesicht=dict(ANGST, mund=dict(o=.018, b=.022)), hand_r=(ho + s + V((-.02, .04, .06)), (-.2, -.9, .1), (.2, 0, -1), "offen"), hand_l=(ho + s + V((.15, .08, .10)), (-.3, -.8, .3), (-.2, 0, -1), "offen"))
-    F.pose(ort=(-.46, .98, 0), dreh=20, lehn=8, kopf=(20, 14, 0), schau=(0, .5, z), gesicht=dict(KALT, lid=.2)); B.kamera(V((.06, -.34 + .42, .16)), (-.06, .86, mi(.86, .62, st(u, .2, .8))), 22, -4); fuell(W, (.3, .3, .3), (0, .9, 1.1), 7, "#ff9a5a", .4); return dict(ROT, kraft=1.5)
+    F.pose(ort=(-.46, .98, 0), dreh=20, lehn=8, kopf=(20, 14, 0), schau=(0, .5, z), gesicht=dict(KALT, lid=.2)); B.kamera(V((.06, .08, .16)) + V((0, 0, .015 * math.sin(T * 31) * (f >= 1))), (-.06, .86, mi(1.16, -.10, f ** 1.6)), 22, -4); fuell(W, (.3, .3, .3), (0, .9, 1.1), 7, "#ff9a5a", .4); fuell(W, (.35, .10, .55), (0, .55, .05), 5, "#ffd9a0", .3); return dict(ROT, kraft=1.5)
 
 
 def k05(W, t, u, T):
     """Seine Hand holt den Schlüssel, ganz ohne Eile"""
     W.licht(an=1., **{"not": .8}); F = W.fig["er"]; F.zeig(True); a = st(t, .0, .42); b = st(t, .52, 1.05); p = V((-.02, .52, .030)); h = V((-.16, .74, .36)).lerp(p + V((-.02, .060, .055)), a).lerp(V((-.12, .62, .62)), b); F.pose(ort=(-.22, 1.10, 0), dreh=8, hueft=mi(.52, .66, b), lehn=mi(52, 40, b), kopf=(-34, 0, 0), schau=(0, .4, .3), gesicht=dict(KALT, lid=.36, mund=dict(k=.003, b=.029)), hand_l=(h, (-.1, -.75, -.65), (0, .6, -.8), "greif"), hand_r=((-.50, .82, .55), (0, -.5, -.8), (1, 0, 0), "ruhe"), fuss_l=(-.02, .95, 0), fuss_r=(-.44, 1.35, 0))
-    q = p if a < .98 and b == 0 else an_hand(F, 1, (-.010, -.030, -.088)); _bund(W, q, (90 - 80 * b, 0, 25)); B.kamera((.30, .07, .24), (-.12, .84, .56), 21, 4); fuell(W, (.4, .1, .9), (-.1, .8, .5), 7, "#ffb070", .4); return dict(ROT, kraft=1.5, unscharf=.12, scharf=.75)
+    q = p if a < .98 and b == 0 else an_hand(F, 1, (-.010, -.030, -.088)); _bund(W, q, (278, 150, 200) if a < .98 and b == 0 else (90 - 80 * b, 0, 65)); B.kamera((1.24, .34, .34), (-.12, .74, .215), 16, 3); fuell(W, (.4, .1, .9), (-.1, .8, .5), 7, "#ffb070", .4); fuell(W, (.40, .30, .45), (-.02, .52, .04), 5, "#ffe0a8", .25); return dict(ROT, kraft=1.5, unscharf=.12, scharf=.75)
 
 
 def k06(W, t, u, T):
     """Seine Hand ist völlig ruhig, dahinter zittert der Schaffner"""
     W.licht(an=1., **{"not": .8}); F, I = W.fig["er"], W.fig["ich"]; F.zeig(True); I.zeig(True); z = zitter(T, .030, .8); I.pose(ort=(.42, .74, 0), dreh=-64, lehn=6, kopf=(8, 0, 0), schau=(-.1, 1.1, 1.3), gesicht=dict(ANGST, mund=dict(o=.006, b=.022)), hand_r=(V((.10, .98, 1.16)) + z, (-.8, .2, .4), (0, .3, 1), "offen"), hand_l=(V((.14, .52, 1.12)) - z, (-.8, .1, .4), (0, .3, 1), "offen"))
-    F.pose(ort=(-.60, 1.28, 0), dreh=62, lehn=4, kopf=(0, 0, 0), schau=(.3, .8, 1.5), gesicht=dict(KALT, lid=.34, mund=dict(k=.007, b=.031)), hand_l=((-.14, 1.24, 1.30), (.72, -.45, .42), (.3, .9, 0), "greif")); p = an_hand(F, 1, (-.006, -.034, -.092)); _bund(W, p + V((0, 0, .0)), (6, 0, 64))
-    B.kamera(V(mi((-.30, 1.92, 1.42), (-.22, 1.78, 1.38), st(u))), (-.04, 1.16, 1.30), 34, -3); fuell(W, (-.4, 2.0, 1.9), (-.1, 1.2, 1.3), 8, "#ffe0b8", .3); return dict(ROT, kraft=1.5, unscharf=.40, scharf=.72, vig=.8)
+    F.pose(ort=(-.60, 1.28, 0), dreh=62, lehn=4, kopf=(0, 0, 0), schau=(.3, .8, 1.5), gesicht=dict(KALT, lid=.34, mund=dict(k=.007, b=.031)), hand_l=((-.14, 1.24, 1.38), (.72, -.45, .42), (.3, .9, 0), "greif")); p = an_hand(F, 1, (-.006, -.034, -.092)); _bund(W, p + V((0, 0, .0)), (6, 0, 64))
+    B.kamera(V(mi((-.30, 1.92, 1.42), (-.22, 1.78, 1.38), st(u))), (-.04, 1.16, 1.365), 34, -3); fuell(W, (-.4, 2.0, 1.9), (-.1, 1.2, 1.3), 8, "#ffe0b8", .3); return dict(ROT, kraft=1.5, unscharf=.40, scharf=.72, vig=.8)
 
 
 def k07(W, t, u, T):
@@ -498,4 +498,11 @@ def k15(W, t, u, T):
 def k16(W, t, u, T):
     """Danke. Ab hier fahre ich."""
     _drin(W, T, .35); W.licht(innen=.30, mond=.8); e = st(u); F = _er_innen(W, T, ort=(-.06, -.52, 0), dreh=0, lehn=mi(3, 9, e), kopf=(mi(6, 10, e), 0, mi(0, 5, e)), schau=(.02, -1.6, 1.52), gesicht=dict(lid=.30 + .6 * blinzel(t, .62), lid_u=.36, braue=-.05, wut=.42, blick=(0, .1), mund=sprich(T, .018, .033, k=mi(.004, .016, st(u, .15, .8)))), hand_l=((.24, -.62, .92), (0, -.2, -1), (-1, 0, 0), "ruhe")); k = F.weltkopf(0, 0, 0)
-    B.kamera(V((k.x + .06, k.y - mi(.92, .56, e), k.z - .02)), (k.x, k.y, k.z - mi(.07, .035, e)), 29, mi(-3, 4, e)); fuell(W, (k.x + .35, k.y - .55, k.z - .75), k, 7, "#ff4a2a", .3); fuell(W, (k.x - .75, k.y - .35, k.z + .25), k, 7, "#5a8aff", .25); fuell(W, (k.x + .9, k.y + .25, k.z + .2), k, 5, "#8fb4ff", .2); return dict(ROT, schatten=(.16, .03, .22), kraft=1.55, unscharf=.35, scharf=.8, vig=.95)
+    B.kamera(V((k.x + .06, k.y - mi(.92, .60, e), k.z - .02)), (k.x, k.y, k.z - mi(.10, .112, e)), 29, mi(-3, 4, e)); fuell(W, (k.x + .35, k.y - .55, k.z - .75), k, 7, "#ff4a2a", .3); fuell(W, (k.x - .75, k.y - .35, k.z + .25), k, 7, "#5a8aff", .25); fuell(W, (k.x + .9, k.y + .25, k.z + .2), k, 5, "#8fb4ff", .2); return dict(ROT, schatten=(.16, .03, .22), kraft=1.55, unscharf=.35, scharf=.8, vig=.95)
+
+
+def tit(W, t, u, T):
+    """nur fürs Titelbild: Er hat den Kaffee in der Hand und sieht dich an, hinter ihm der entsetzte Schaffner und die Anzeige mit 200"""
+    W.licht(an=.75, mond=1); F = W.fig["er"]; F.zeig(True); I = W.fig["ich"]; I.zeig(True); F.pose(ort=(.12, 2.30, 0), dreh=2, lehn=6, kopf=(8, 0, 6), schau=(.12, .9, 1.52), gesicht=dict(lid=.16, lid_u=.24, wut=.38, braue=-.05, mund=dict(k=.012, b=.034)), hand_l=((.30, 1.86, 1.40), (-.55, -.45, .60), (-.6, .6, 0), "greif"), hand_r=((-.20, 2.26, .92), (0, -.3, -1), (1, 0, 0), "ruhe"))
+    p = _becher_hand(F); zeig(True, W.R["becher"]); W.R["becher"].matrix_world = Matrix.Translation(p); I.pose(ort=(-.42, 3.10, 0), dreh=12, lehn=2, kopf=(0, 0, 8), schau=(.10, 2.2, 1.6), gesicht=dict(ANGST, lid=0, lid_u=0, braue=1., mund=dict(o=.040, b=.024)), hand_l=((-.10, 2.78, 1.30), (.4, -.6, .7), (-.3, -.6, .5), "offen"), hand_r=((-.66, 2.86, 1.62), (.3, .1, 1), (1, 0, 0), "offen"))
+    k = F.weltkopf(0, 0, 0); B.kamera(V((k.x + .0, k.y - 1.04, k.z - .10)), (k.x + .02, k.y, k.z - .01), 27, -4); fuell(W, (k.x + .7, k.y - .8, k.z - .5), k, 9, "#ff9a4a", .3); fuell(W, (k.x - .8, k.y - .4, k.z + .3), k, 8, "#7a9aff", .3); fuell(W, (-.4, 2.4, 1.9), (-.42, 3.1, 1.6), 9, "#ffd0a0", .3); return dict(WARM, unscharf=.22, scharf=1.1, kraft=1.6, vig=.85)

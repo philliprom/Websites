@@ -26,7 +26,7 @@ WEISS, SCHWARZ, ORANGE = (255, 255, 255), (12, 8, 16), (255, 172, 38)           
 ROLLE = dict(er=(120, 226, 255), huber=(168, 240, 140))                                              # der Mann mit dem Kaffee: eisblau; der Lokführer: hellgrün
 NUNITO = os.path.join(HIER, "assets", "fonts", "Nunito-Black.ttf")
 MITTE, BREIT, UNTEN = 500, 790, 1130                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = dict()                                                            # {Bild: andere Höhe}, wo sonst Mund, Hand oder Schild verdeckt wären
+HOCH = dict(w14=1165, b09=1165, k05=1190, k11=1190, k16=1180)                                                            # {Bild: andere Höhe}, wo sonst Mund, Hand oder Schild verdeckt wären
 HELL, GELB = set(), (255, 241, 130)                                      # Bilder mit viel Orange: Schlüsselwort hellgelb
 # Schlüsselwörter je Zeile (Nummern der Wörter)
 SCHLUESSEL = dict(l01=(2, 4), l02=(2, 10), l03=(1, 2, 3), l04=(4,), l06=(4, 6), l09=(1, 4, 5), l10=(0, 5), l11=(3, 9), l12=(8, 10, 12), l13=(4, 6, 7), l15=(3, 9, 10), l16=(5, 8, 12), l18=(1, 2), l19=(3, 5, 7), l20=(5, 9), l21=(4,), l23=(1, 8), l24=(7, 8, 9),
@@ -158,7 +158,7 @@ def _kasten():
 @functools.lru_cache(1)
 def _uhr():
     """Stützstellen (Zeit, Restsekunden). Vor „dreißig“ läuft die Uhr höchstens 12 % schneller als echt, damit sie zu „in einer Minute“ passt."""
-    W = lambda z, k: TL[z]["woerter"][k]; ab = W(*ST.UHR["ab"])[1] - .05; d, f = (W(ST.UHR[q], 1)[1] - .10 for q in ("dreissig", "fuenfzehn")); return (ab, min(59., 30 + 1.12 * (d - ab))), (d, 30.), (f, 15.), (W(*ST.UHR["null"])[2], 0.)
+    W = lambda z, k: TL[z]["woerter"][k]; ab = W(*ST.UHR["ab"])[1] - .05; d, f = W(ST.UHR["dreissig"], 1)[1] - .10, W(ST.UHR["fuenfzehn"], 0)[1] - .05; return (ab, min(59., 30 + 1.12 * (d - ab))), (d, 30.), (f, 15.), (ENDE / FPS - .20, 0.)
 
 
 def anzeige(B, t):

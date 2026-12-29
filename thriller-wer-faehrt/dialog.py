@@ -2,7 +2,7 @@
 
   WERKZEUG=<ordner> PROJEKT=<dieser ordner> zn/bin/python dialog.py <plan.json> <aus.wav>
   … dialog.py worte <aufnahme.wav> "<gesprochener Text>"      -> <aufnahme>.json mit den Wortzeiten (für dehn_satz.py)
-plan.json: {"erzaehler": {"datei": "n.wav", "vorsatz": "…", "nachsatz": "…"}, "er": {"datei": "er.wav", "text": "…"}, "huber": {"datei": "h.wav", "text": "…"}}
+plan.json: {"erzaehler": {"datei": "n.wav", "vorsatz": "…", "dazwischen": {"l05": "vom Erzähler mitgesprochene fremde Zeile, fällt weg", …}, "nachsatz": "…"}, "er": {"datei": "er.wav", "text": "…"}, "huber": {"datei": "h.wav", "text": "…"}}
 Geschnitten wird nur in den Sprechpausen. LUECKE ist die Stille zwischen zwei Sprechern: im Streit fallen sie sich fast ins Wort, vor den Wendungen steht ein Atemzug.
 Jede fremde Zeile bekommt den Pegel des Erzählers (er: 1 dB mehr, weil er schreit). Die Stimmen selbst bleiben unverändert.
 """
@@ -20,7 +20,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "alte-akten-dschungel", "stimme",
 import story as ST  # noqa: E402
 
 SR = 48000
-LUECKE = dict(l05=.14, l06=.17, l07=.12, l08=.22, l09=.15, l14=.15, l15=.20, l17=.10, l18=.18, l22=.13, l23=.15, l28=.17, l29=.28, l31=.27)     # Stille vor dieser Zeile (s)
+LUECKE = dict(l05=.12, l06=.17, l07=.12, l08=.21, l09=.16, l14=.14, l15=.19, l17=.09, l18=.18, l22=.13, l23=.16, l28=.19, l29=.27, l31=.29)     # Stille vor dieser Zeile (s)
 PEGEL = dict(er=1., huber=0.)                                                                                                              # dB gegen den Erzähler
 
 
@@ -30,12 +30,14 @@ def laden(p):
 
 def pegel(x):
     """K-bewerteter Pegel der gesprochenen Stellen (dB)"""
-    y = sosfilt(butter(2, 90, "highpass", fs=SR, output="sos"), x); y = y + .58 * sosfilt(butter(1, 1800, "highpass", fs=SR, output="sos"), y); e = uniform_filter1d(y ** 2, int(.2 * SR), mode="constant")[::480]; return 10 * np.log10(np.mean(e[e > .06 * e.max()]))
+    y = sosfilt(butter(2, 90, "highpass", fs=SR, output="sos"), x); y = y + .58 * sosfilt(butter(1, 1800, "highpass", fs=SR, output="sos"), y); e = np.maximum(uniform_filter1d(y ** 2, int(.2 * SR), mode="constant"), 0)[::480]; return 10 * np.log10(np.mean(e[e > .06 * e.max()]))
 
 
 def grenzen(x, a, b, davor, danach):
-    """Anfang und Ende so weit nach außen, bis wirklich Stille ist, höchstens bis zur Mitte der Nachbarpause (davor, danach: Zeiten der Nachbarlaute)"""
-    e = np.sqrt(uniform_filter1d(x ** 2, 960, mode="constant"))[::240]; g = .022 * np.percentile(e, 97); i, j = int(a * 200), int(b * 200); u, v = int(max(davor, a - .16) * 200), int(min(danach, b + .30) * 200)
+    """Anfang und Ende so weit nach außen, bis wirklich Stille ist, höchstens bis zum leisesten Punkt der Nachbarpause (davor, danach: Zeiten der Nachbarlaute)"""
+    e = np.sqrt(np.maximum(uniform_filter1d(x ** 2, 960, mode="constant"), 0))[::240]; g = .022 * np.percentile(e, 97); i, j = int(a * 200), int(b * 200); u, v = int(max(davor, a - .30) * 200), int(min(danach, b + .40) * 200)
+    if i > u: u += int(np.argmin(e[u:i + 1]))
+    if v > j: v = j + int(np.argmin(e[j:v + 1]))
     while i > u and (e[max(0, i - 5):i] > g).any(): i -= 1
     while j < v and j < len(e) - 1 and (e[j:j + 6] > g).any(): j += 1
     return i / 200, j / 200
@@ -62,9 +64,12 @@ def main():
     P = Pruefer()
     if sys.argv[1] == "worte": json.dump(dict(art="laute", woerter=zeiten(P, laden(sys.argv[2]), sys.argv[3])), open(os.path.splitext(sys.argv[2])[0] + ".json", "w"), ensure_ascii=False); return
     plan = json.load(open(sys.argv[1], encoding="utf8")); basis = os.path.dirname(os.path.abspath(sys.argv[1])); pf = lambda p: p if os.path.isabs(p) else os.path.join(basis, p); NZ = [i for i in ST.IDS if i not in ST.FREMD]
-    E = plan["erzaehler"]; n = laden(pf(E["datei"])); vor, nach = len(E["vorsatz"].split()), len(E["nachsatz"].split()); W = zeiten(P, n, " ".join([E["vorsatz"], *(ST.SAY[i] for i in NZ), E["nachsatz"]])); soll = pegel(n)
+    E = plan["erzaehler"]; n = laden(pf(E["datei"])); vor, nach = len(E["vorsatz"].split()), len(E["nachsatz"].split()); M = E.get("dazwischen", {}); T_ = [(i, ST.SAY[i] if i in NZ else M[i]) for i in ST.IDS if i in NZ or i in M]; W = zeiten(P, n, " ".join([E["vorsatz"], *(t for _, t in T_), E["nachsatz"]])); soll = pegel(n)
     Q = {}; k = vor
-    for i in NZ: c = len(ST.SAY[i].split()); Q[i] = (n, W[k:k + c], W[k - 1][2], W[k + c][1], 0.); k += c
+    for i, t_ in T_:
+        c = len(t_.split())
+        if i in NZ: Q[i] = (n, W[k:k + c], W[k - 1][2], W[k + c][1], 0.)
+        k += c
     for r in ("er", "huber"):
         R = plan[r]; x = laden(pf(R["datei"])); w = zeiten(P, x, R["text"]); los = 0
         for z in [i for i in ST.IDS if ST.WER.get(i) == r]:

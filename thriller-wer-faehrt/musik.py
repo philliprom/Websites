@@ -86,7 +86,7 @@ def main():
     AK = [(38, (50, 57, 62, 65)), (38, (50, 57, 62, 65)), (34, (46, 53, 62, 65)), (33, (45, 52, 61, 64))]; ak = lambda q: AK[((q - q0) // 32) % 4] if T(q) < stopp else AK[0]
     M = (0, 0, 12, 0, 0, 12, 0, 0, 10, 0, 0, 12, 0, 3, 0, 12); G = (1, .55, .8, .55, .75, .85, .55, .7, .9, .55, .7, .85, .55, .75, .6, .8)
     P_ = [(T(q), s16, ak(q)[0] + M[(q - q0) % 16], G[(q - q0) % 16]) for q in Q if an(T(q))]
-    grenz = linie(n, (0, 520), (ab - .1, 640), (ab, 900), (tunnel - .3, 1150), (tunnel + .2, 480), (dreissig - .3, 620), (dreissig, 1000), (tuer - .2, 1700), (tuer + .3, 640), (stopp, 980), (jacke, 330), (schluss, 620), (dauer, 900)); pu = puls(P_, n, grenz) * linie(n, (0, 1), (stopp, 1), (stopp + .02, .55), (schluss, .85), (dauer, 1))
+    grenz = linie(n, (0, 760), (ab - .1, 900), (ab, 1250), (tunnel - .3, 1600), (tunnel + .2, 600), (dreissig - .3, 800), (dreissig, 1350), (tuer - .2, 2200), (tuer + .3, 850), (stopp, 1300), (jacke, 420), (schluss, 820), (dauer, 1200)); pu = puls(P_, n, grenz) * linie(n, (0, 1), (stopp, 1), (stopp + .02, .55), (schluss, .85), (dauer, 1))
     k_, r_, h_, ti = (np.zeros(n) for _ in range(4)); K, H, C = trommel(), hut(), tick()
     for q in Q:
         x, s = T(q), (q - q0) % 16
@@ -110,7 +110,7 @@ def main():
         if (q - q0) % 4 == 0 and an(x) and (ab - .02 <= x < tuer or x >= schluss - .02): i = max(0, int(x * SR)); l = np.arange(min(int(.2 * SR), n - i)) / SR; pump[i:i + len(l)] = np.minimum(pump[i:i + len(l)], 1 - .45 * np.exp(-l / .06))
     m_ = pu * .80 * pump + k_ * .62 + r_ * .42 + an_; send = pu * .16 + r_ * .5 + ti * .5 + k_ * .05; E = [fftconvolve(send, hall(1.3, 4.4, k))[:n] * .30 for k in (1, 2)]
     L, R = m_ + L * .85 * pump + E[0] + h_ * .34 + ti * .20, m_ + R * .85 * pump + E[1] + h_ * .38 + ti * .24; aus = []
-    for x in (L, R): x = hp(x, 45); x = x - .45 * lp(x, 95) + .30 * bp(x, 180, 520); aus.append(x - .42 * bp(x, 1500, 4200))                                                # unter 95 Hz weniger (hört am Handy keiner), 180–520 Hz mehr, 1,5–4,2 kHz Platz für die Stimme
+    for x in (L, R): x = hp(x, 45); x = x - .62 * lp(x, 120) - .30 * bp(x, 95, 230) + 1.25 * bp(x, 380, 1500); aus.append(x - .25 * bp(x, 2200, 4200))                         # unter 230 Hz weniger (hört am Handy keiner), 380–1500 Hz mehr, 2,2–4,2 kHz Platz für die Stimme
     X = np.stack(aus, 1)
     # gleichmäßiger Pegel: langsamer Ausgleich je Abschnitt, der Abriss bleibt leise
     e = np.sqrt(np.maximum(sosfiltfilt(butter(1, .45, fs=SR / 480, output="sos"), (X[::480] ** 2).mean(1)), 1e-9)); te = np.arange(len(e)) * 480 / SR; ref = np.median(e[(te > 1) & (te < stopp - .5)]); g = np.clip(ref / e, .62, 1.6); g[(te > stopp - .3)] = np.clip(g[(te > stopp - .3)], None, 1.); X *= np.interp(t, te, g)[:, None]
