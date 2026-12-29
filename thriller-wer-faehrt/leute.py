@@ -75,7 +75,7 @@ def brille(s, farbe="#6a2a3a"):
 def schaffner(s):
     """hellblaues Hemd, dunkelblaue Weste, rote Krawatte, rote Mütze, Schlüsselbund am Gürtel"""
     g = s.rumpf; hemd = stoff("#cfe0f0", .3); knete(s.n + "_hemd", s.shell(.004), hemd, .008, g).pass_index = s.nr + 16; F_ = s.shell(.016)
-    knete(s.n + "_weste", weg(.004, nur(F_, kas((0, 0, .190), (.142, .5, .270), .03)), keil(.012, .082, .13, .47), s.shell(.004)), stoff("#22386a", .35, 14.), .006, g).pass_index = s.nr + 17; kragen(s, .021, stoff("#e8f0fa", .1), s.nr + 25, .405); krawatte(s, "#d0302c", s.kern, .010)
+    knete(s.n + "_weste", weg(.004, nur(F_, zus(.05, kas((0, 0, .190), (.142, .5, .270), .03), kas((0, 0, .055), (.6, .5, .135), .03))), keil(.012, .082, .13, .47), s.shell(.004)), stoff("#22386a", .35, 14.), .006, g).pass_index = s.nr + 17; kragen(s, .021, stoff("#e8f0fa", .1), s.nr + 25, .405); krawatte(s, "#d0302c", s.kern, .010)
     M.knoepfe(s, (.105, .045, -.010), "#d8b050", .016, .016, .009); kasten(s.n + "_name", (.050, .004, .017), mat("#f0ead8", .5, .02), (.078, rand_y(s.kern, .078, .300, False, .018) - .001, .300), .002, g, (0, 0, 18)).pass_index = s.nr + 18
     hosenbund(s, "#1c2748"); guertel(s); s.aermel, s.bund, s.hose, s.schuh, s.armdick = hemd, stoff("#e8f0fa", .1), stoff("#1c2748"), pantoffel("#20181c", "#0e0a0e"), .053
     k = s.K; q = k.wurzel; rot = stoff("#b8242c", .15, 20.); dunkel = mat("#1a1c30", .5, .06)

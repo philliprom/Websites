@@ -136,7 +136,7 @@ def a05(W, t, u, T):
     """Der Tunnel verschluckt den Zug"""
     R = W.R; zeig(False, R["zug"], R["kurve"]); zeig(True, R["portal"], R["strecke"]); e = u ** 1.7; y = mi(-46, 4., e); R["portal"].location.y = y; W.licht(mond=1, portal=1.5)
     for o, _ in W.L["portal"]: o.location.y = y + 9
-    B.kamera(V((0, 2.2, 2.7)) + zitter(T, .02), (0, -20, 3.0), 23, 3 * math.sin(T * 5)); return dict(_aussen(W, T, 46.), **NACHT, kraft=1.5)
+    B.kamera(V((0, 2.2, 2.7)) + zitter(T, .02), (0, -20, 3.0), 23, 3 * math.sin(T * 5)); r = _aussen(W, T, 46.); s = r["sturm"]; r["sturm"] = s[s[:, 6] < 2.2 - y]; return dict(r, **NACHT, kraft=1.5)     # im Tunnel schneit es nicht
 
 
 # ------------------------------------------------------------------ Bordbistro
@@ -233,7 +233,10 @@ def b10(W, t, u, T):
 
 
 # ------------------------------------------------------------------ Wagen
-def _wagen(W, T, art="frei", gegen=0, led="led_7"): Z.welt_an(W, T, art, gegen); bild_neu(W.R["led_v"], led); bild_neu(W.R["led_h"], led)
+def _glanz(W, an): zeig(an, *[o for o in W.R["tuer_v"].children if "_glanz" in o.name])          # Spiegelstriche im Türglas; ganz nah sehen sie wie Stäbe aus
+
+
+def _wagen(W, T, art="frei", gegen=0, led="led_7"): Z.welt_an(W, T, art, gegen); _glanz(W, True); bild_neu(W.R["led_v"], led); bild_neu(W.R["led_h"], led)
 
 
 def _tunnel(W, T, led="led_2", seite=1.5, rot_=.9, gegen=0):
@@ -353,7 +356,7 @@ def w15(W, t, u, T):
 
 def w16(W, t, u, T):
     """Die Tür klemmt: durch die Scheibe gesehen, beide zerren daran"""
-    _tunnel(W, T, "led_1", 1.5, 1.); R = W.R; z = .012 * math.sin(T * 34); R["tuer_v"].matrix_world = Matrix.Translation((z, 0, 0)); F, I = W.fig["er"], W.fig["ich"]; F.zeig(True); I.zeig(True); g = V((.33 + z, .06, .98)); zug = 6 * math.sin(T * 17)
+    _tunnel(W, T, "led_1", 1.5, 1.); _glanz(W, False); R = W.R; z = .012 * math.sin(T * 34); R["tuer_v"].matrix_world = Matrix.Translation((z, 0, 0)); F, I = W.fig["er"], W.fig["ich"]; F.zeig(True); I.zeig(True); g = V((.33 + z, .06, .98)); zug = 6 * math.sin(T * 17)
     F.pose(ort=(-.20, .52, 0), dreh=20, lehn=-3 + zug * .5, seit=-3, kopf=(2, 0, 6), gesicht=dict(WUT, wut=.6, mund=dict(o=.018, b=.031, zahn=True)), hand_l=(g + V((-.04, .02, .08)), (.7, -.7, 0), (.2, -.2, -1), "greif"), hand_r=((-.31, .07, 1.62), (.1, -.3, .9), (0, -1, 0), "offen")); s = max(0., math.sin(T * 13)) ** 2
     I.pose(ort=(.27, .80, 0), dreh=-8, lehn=9, kopf=(-2, 0, -5), gesicht=dict(ANGST, mund=dict(o=.022, b=.026, zahn=True)), hand_l=((.34, .075 + .14 * s, 1.72), (0, -.6, .7), (0, -1, 0), "faust"), hand_r=(g + V((.0, .03, -.06)), (.6, -.7, 0), (.2, -.2, -1), "greif"))
     B.kamera(V((-.02, -1.18, 1.52)) + zitter(T, .006), (.01, .4, 1.50), 27, 4 * math.sin(t * 6)); fuell(W, (-.4, -.9, 1.9), (0, .5, 1.5), 12, "#c8d0ff", .4); fuell(W, (.1, .10, 2.05), (.05, .6, 1.5), 10, "#ff8a5a", .3); return dict(TUNNEL, kraft=1.6, unscharf=.10, scharf=1.7)
@@ -361,7 +364,7 @@ def w16(W, t, u, T):
 
 def w17(W, t, u, T):
     """Er tritt die Tür auf, sie kracht der Kamera entgegen"""
-    _tunnel(W, T, "led_1", 1.5, 1.); R = W.R; I, F = W.fig["ich"], W.fig["er"]; F.zeig(True); I.zeig(True); hol = st(t, .02, .22); tr = ruck(t, .26, .10); auf = ruck(t, .32, .22); f = V((-.10, .85, 0)).lerp(V((.0, .78, .55)), hol).lerp(V((.03, -.34, 1.02)), tr)
+    _tunnel(W, T, "led_1", 1.5, 1.); _glanz(W, False); R = W.R; I, F = W.fig["ich"], W.fig["er"]; F.zeig(True); I.zeig(True); hol = st(t, .02, .22); tr = ruck(t, .26, .10); auf = ruck(t, .32, .22); f = V((-.10, .85, 0)).lerp(V((.0, .78, .55)), hol).lerp(V((.03, -.34, 1.02)), tr)
     R["tuer_v"].matrix_world = Matrix.Translation((.42, 0, 0)) @ Matrix.Rotation(math.radians(100 * auf + 6 * math.sin(T * 30) * math.exp(-max(0, t - .5) / .12) * (t > .5)), 4, "Z") @ Matrix.Translation((-.42, 0, 0))
     I.pose(ort=(.06, .74 - .12 * tr, 0), dreh=0, lehn=-15 * tr - 4, kopf=(12 * tr, 0, 0), gesicht=dict(WUT, wut=.7, mund=dict(o=.028, b=.031, zahn=True, zunge=True)), fuss_r=f, knie=(0, -1, .7), hand_l=((.46, .66, 1.15), (.5, -.3, .5), (0, -1, 0), "faust"), hand_r=((-.42, .60, 1.20), (-.5, -.3, .5), (0, -1, 0), "faust")); F.pose(ort=(-.36, 1.30, 0), dreh=10, lehn=4, gesicht=dict(KALT, lid=.1))
     B.kamera(V((-.22, -1.36, .86)) + zitter(T, .02) * tr, (.03, .45, 1.24), 24, -6); fuell(W, (-.5, -.9, 1.8), (0, .5, 1.2), 24, "#ffe6d0", .4); fuell(W, (0, 1.9, 2.0), (0, .8, 1.3), 12, "#ff6a3a", .4); return dict(TUNNEL, kraft=1.6)
