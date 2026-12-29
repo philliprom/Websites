@@ -48,11 +48,11 @@ def klang(x):
         t = np.arange(len(x)) / SR
         m = np.clip((t - W[0][1] + .05) / .04, 0, 1) * np.clip((W[-1][2] + .09 - t) / .04, 0, 1)
         y += (fftconvolve(x, h, "same") - x) * m
-    for zeile, wort, d in J.get("anlaute", []):              # ein F, das wie S klingt: nur in diesem Anlaut (0,12 s) die Höhen ab 5 kHz um d dB ändern
+    for zeile, wort, d in J.get("anlaute", []):              # ein F, das wie S klingt: nur in diesem Anlaut (0,13 s) die Höhen ab 5 kHz um d dB ändern
         a = next(w[1] for w in Z[zeile]["woerter"] if w[0].strip(".,!?:") == wort)
         h = firwin2(2049, [0, 3500, 5500, SR / 2], [1, 1, db(d), db(d)], fs=SR)
         t = np.arange(len(x)) / SR
-        y += (fftconvolve(y, h, "same") - y) * np.clip((t - a + .09) / .01, 0, 1) * np.clip((a + .03 - t) / .015, 0, 1)
+        y += (fftconvolve(y, h, "same") - y) * np.clip((t - a + .07) / .01, 0, 1) * np.clip((a + .065 - t) / .015, 0, 1)
     return y
 
 
