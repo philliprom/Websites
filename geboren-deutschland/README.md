@@ -1,12 +1,13 @@
 # Wo wirst du geboren? Deutschland
 
-Gezeichneter Grusel-Trickfilm im Stich-Look, @DAUER@ s, 9:16. Eigene Geschichte im Format „Where will you be born?“, das seit dem 23.12.2026 auf
+Gezeichneter Grusel-Trickfilm im Stich-Look, 67 s, 9:16. Eigene Geschichte im Format „Where will you be born?“, das seit dem 23.12.2026 auf
 Englisch viral geht und auf Deutsch nicht zu finden war (Analyse in `../KANAELE.md`, Abschnitt „Englischer Raum gegen deutschen Raum“).
 Video A im Vergleichstest mit `../horror-dachboden/`. Ein Erzähler (Stimme B), kein Beat, keine Effekte.
 
 **Fassung 2 (29.12.2026).** Der Nutzer zu Fassung 1: „eine Vollkatastrophe von den Pausen her“. Ursache: Text aus Mini-Sätzen und dazu
 künstlich eingefügte Stille (zusammen 17 % des Videos, längstes Loch 0,78 s). Jetzt ist es eine durchgehende Erzählung in ganzen Sätzen; Pausen
-gibt es nur an Satzenden, so kurz wie beim natürlichen Sprechen, und jede wird im fertigen Ton nachgemessen.
+gibt es nur an Satzenden, so kurz wie beim natürlichen Sprechen, und jede wird im fertigen Ton nachgemessen. Gehetzte Sätze sind beruhigt
+(246 Wörter je Minute, wie bei den Videos, die gefallen haben), und der Satz der Oma ist nicht mehr verstellt gesprochen.
 
 **Ablauf:** Mama hängt „dein Todesurteil“ an die Wäscheleine, und du reichst ihr die Klammern → du bist acht, geboren auf einem alten Hof in
 Deutschland, und für dich ist das nur ein Bettlaken → Oma lässt vor Schreck die Teller fallen: „Doch nicht in diesen Nächten!“ → nachts bellen
@@ -49,6 +50,16 @@ $S/vx/bin/python zeit.py; $S/vx/bin/python schnittplan.py; $S/vx/bin/python ton.
 ./schnitt.sh $S                           # Untertitel, Kamera, Ton → out/geboren_deutschland.mp4
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/geboren_deutschland.mp4
 ```
+
+## Sprache
+
+Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/`; Reihenfolge: `kugel.py` (aufnehmen) → `teil_pruefen.py` → `zusammen.py` → `dehn_satz.py` →
+`siegel.py` → `lautzeiten.py` → `zeit.py` → `ton.py`.
+
+- `dehn_satz.py`: Sätze über 7 Silben je Sekunde werden grundtongenau gedehnt, Tonhöhe und Klang bleiben.
+- `tonlage.py`: Tonhöhe je Zeile. Fand den Satz der Oma, den alle sieben Aufnahmen eine Oktave höher (verstellt) sprachen; jetzt liegt er in der
+  normalen Erzählstimme. Dafür im Sprechtext Komma statt Doppelpunkt und Ausrufezeichen, sonst spielt das Modell eine Rolle.
+- `einpassen.py`: setzt eine neu aufgenommene Stelle zeitgleich ein, damit fertige Bilder gültig bleiben.
 
 ## Endkontrolle (28.12.2026)
 

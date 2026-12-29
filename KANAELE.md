@@ -404,12 +404,15 @@ trotzdem nicht so das, was mich begeistert“, bei beiden: „vor allem achte au
 | Raclette, Silvester | 6–10 % | 0,31–0,34 s | 0 | 228–234 |
 | A, Fassung 1 | 17 % | 0,78 s | 6 | 209 |
 | B, Fassung 1 | 23 % | 0,76 s | 5 | 207 |
-| A, Fassung 2 | @A@ |
-| B, Fassung 2 | @B@ |
+| A, Fassung 2 | 3,3 % | 0,32 s | 0 | 246 |
+| B, Fassung 2 | 3,4 % | 0,24 s | 0 | 242 |
 
 Fassung 2 beider Videos: neuer, durchgehend erzählter Text; eine kurze Atempause (mindestens 0,15 s) kommt nur dort dazu, wo die Stimme zwei Sätze
 aneinandergeklebt hat; bei B nur noch eine Stimme und eine neue, bösere Geschichte.
 Die Pausen gehören seitdem zur Endkontrolle: höchstens 7 % Stille, kein Loch über 0,40 s, mindestens 220 Wörter je Minute.
+Ohne die künstlichen Pausen sprach das Modell stellenweise gehetzt (bis 12 Silben je Sekunde). Die Videos, die gefielen, liegen im Mittel bei 6,7 bis 6,8 Silben je
+Sekunde, und nur etwa jedes zwanzigste Stück ist schneller als 8; schnellere Sätze werden seitdem beruhigt (`dehn_satz.py`). Auch die Tonhöhe je Zeile gehört
+zur Kontrolle (`tonlage.py`): Wörtliche Rede spricht das Modell gern verstellt, in den Videos, die gefielen, springt die Stimme höchstens für zwei Wörter so hoch.
 
 Fair vergleichen heißt: gleiche Uhrzeit an zwei Tagen hintereinander, beide mit „KI-generierte Inhalte“, Zahlen jeweils nach 24 h ablesen.
 Wichtiger als die Aufrufe sind dabei die durchschnittliche Wiedergabezeit und der Anteil, der ganz zu Ende schaut.
