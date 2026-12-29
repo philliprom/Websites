@@ -52,7 +52,7 @@ def grund(W):
     if c: c.data.shift_y = 0.
     for o in R.get("fuell", ()): o.hide_render = True
     if W.name == "haus":
-        zeig(False, R["h_suppe"], R["h_kloss"], R["h_torte"], *R["h_kruemel"], R["h_stelle"], R["t_torte"], R["kelle"], R["schluessel"], R["gabel"], R["messer"], R["loeffel"], R["zeitung"], R["gegenwand"], R["seil"], R["rucksack"], R["schild"], R["ordentlich"], *R["schatten_tuer"], *R["blasen"], R["besen"], R["biegt"], *R["staub"], R["letzter"], R["ganztorte"], R["kirsche"], *R["mehr"], *R["gummi"]); zeig(True, bpy.data.objects["k_stuhl"], *R["sprossen"], R["t_teller"], R["t_suppe"], R["t_brot"]); R["frau"].pose(); R["kellertuer"].rotation_euler.z = 0; R["kellertuer"].location = (-1.88, YH - .055, 0)
+        zeig(False, R["h_suppe"], R["h_kloss"], R["h_torte"], *R["h_kruemel"], R["h_stelle"], R["t_torte"], R["kelle"], R["schluessel"], R["gabel"], R["messer"], R["loeffel"], R["zeitung"], R["gegenwand"], R["spirale"], R["seil"], R["rucksack"], R["schild"], R["ordentlich"], *R["schatten_tuer"], *R["blasen"], R["besen"], R["biegt"], *R["staub"], R["letzter"], R["ganztorte"], R["kirsche"], *R["mehr"], *R["gummi"]); zeig(True, bpy.data.objects["k_stuhl"], R["brotkasten"], *R["sprossen"], R["t_teller"], R["t_suppe"], R["t_brot"]); R["frau"].pose(); R["kellertuer"].rotation_euler.z = 0; R["kellertuer"].location = (-1.88, YH - .055, 0)
         R["h_stelle"].rotation_euler = (0, 0, 0); R["h_stelle"].location = (-1.02, -1.22, 0); la = R["laib"]; R.setdefault("laib0", la.matrix_basis.copy()); la.parent = R["brotkasten"]; la.matrix_parent_inverse = Matrix(); la.matrix_basis = R["laib0"]
         for o, m in R.pop("farb0", ()): o.data.materials[0] = m
         for s in R["riegel"]: s.location.x = 0
@@ -154,9 +154,12 @@ def s06(W, t, u, T):
 
 
 def s07(W, t, u, T):
-    """die Hand schwebt über dem Telefon und zieht sich wieder zurück"""
-    W.licht(abend=.9, kocht=.35); R = W.R; F = W.fig["opa"]; F.zeig(True); a = ruck(t, .0, .28) * (1 - ruck(T, wt("l07", 6), .24)); z = V((.62, .86, 1.24)).lerp(V((.365, 1.045, 1.100)), a) + zitter(T, .0012 * a); f = "greif" if a > .6 else "offen" if False else "ruhe"
-    F.pose(ort=(.74, .80, 0), dreh=222, lehn=27, hand_l=(z, (-.65, .62, -.18), (-.2, 0, -1), f), hand_r=None, kopf_zu=(.32, 1.2, 1.0, .6), gesicht=dict(lid=.3, blick=(0, -.3))); B.kamera((-.12, .12, 1.52), (.37, 1.20, 1.06), 44); return dict(WARM, unscharf=.6, scharf=1.25)
+    """Opa hat den roten Hörer schon am Ohr, lauscht noch einmal nach oben, nimmt ihn wieder weg und schmunzelt in die Kamera"""
+    W.licht(abend=1.05, kocht=.35); R = W.R; F = W.fig["opa"]; F.zeig(True); zeig(True, R["spirale"]); K = V((-.10, -.95, 1.50)); hoch = st(T, wt("l07", 2), wt("l07", 3)); weg_ = ruck(T, wt("l07", 6) - .04, .30); b = st(T, wt("l07", 6) + .10, wt("l07", 6) + .34); ge = dict(lid=mi(.06, .40, b), lid_u=.42 * b, braue=mi(.75, .70, b), mund=dict(k=mi(-.002, .020, b), b=mi(.022, .050, b), o=.003))
+    lage = dict(ort=(.20, .12, 0), dreh=-6, lehn=5, kopf=(mi(2, -7, hoch) + 9 * b, mi(0, 5, hoch) * (1 - b), mi(-6, 5, b)), schau=V((-.9, -.9, 1.62)).lerp(V((.62, -1.1, 2.06)), hoch).lerp(K, b), gesicht=ge); F.pose(hand_l=None, hand_r=None, **lage)
+    o = F.weltkopf(0, 0, 0); ex, ey, ez = (F.weltkopf(*q) - o for q in ((1, 0, 0), (0, 1, 0), (0, 0, 1))); [q.normalize() for q in (ex, ey, ez)]; m = F.weltkopf(.112, -.045, -.045) + V((.13, -.10, -.62)) * weg_; lang = (ez * -1 + ey * -.55).normalized().lerp(V((.10, -.35, -.93)).normalized(), weg_).normalized(); aus = ex.lerp(V((1., -.3, 0)), weg_); aus = (aus - lang * aus.dot(lang)).normalized(); quer = aus.cross(lang)
+    M_ = Matrix((lang, quer, aus)).transposed().to_4x4(); M_.translation = m; R["hoerer"].matrix_world = M_; g = m + aus * .030 + zitter(T, .001)
+    F.pose(hand_l=(g + V((.055, .020, -.075)), (-.45, -.25, .85), -aus, "greif"), hand_r=None, **lage); B.kamera(K + V((0, -.05 * st(u), 0)), (.21, .05, 1.47), 47, -3); return dict(WARM, unscharf=.35, scharf=.98)
 
 
 def s08(W, t, u, T):
@@ -306,7 +309,7 @@ def s31(W, t, u, T):
 def n09(W, t, u, T):
     """von der Seite: Er hält sich den Bauch, die Füße sieht er längst nicht mehr, und der mittlere Knopf schießt davon"""
     W.licht(abend=1., nacht=.35); F = W.fig["dick"]; F.zeig(True, ohne=("dick_guertel", "dick_sn", "dick_loch")); zeig(False, W.R["tisch"], bpy.data.objects["k_stuhl"]); o = V((-.30, -.20, 0)); q = max(0., T - wt("l21", 12) + .02); r = ruck(q, 0, .14); at = .06 + .035 * math.sin(T * 7) + .03 * r; z = zitter(T, .006); k = bpy.data.objects["dick_knopf2"]; k0 = V(W.R.setdefault("k0", tuple(k.location)))
-    F.pose(ort=o, dreh=4, atem=at, lehn=-4, kopf=(mi(30, 36, u), 0, 0), hand_l=(o + V((.27, -.22, .92 + .02 * r)) + z, (-.40, -.9, .10), (-.35, .1, 1), "offen"), hand_r=(o + V((-.07, -.13, 1.315 + .02 * r)) - z, (.10, -1, -.30), (0, -.25, -1), "offen"), gesicht=dict(lid=.12, lid_u=.1, blick=(0, -1.), braue=1., wut=-.6, pupille=.7, mund=dict(o=.010 + .010 * r, b=.022, k=-.004)))
+    F.pose(ort=o, dreh=4, atem=at, lehn=-4, kopf=(mi(30, 36, u), 0, 0), hand_l=(o + V((.335 + .03 * r, -.12, 1.03 + .02 * r)) + z, (-.10, -.78, .60), (-1, -.05, .05), "offen"), hand_r=(o + V((-.335 - .03 * r, -.12, 1.03 + .02 * r)) - z, (.10, -.78, .60), (1, -.05, .05), "offen"), gesicht=dict(lid=.12, lid_u=.1, blick=(0, -1.), braue=1., wut=-.6, pupille=.7, mund=dict(o=.010 + .010 * r, b=.022, k=-.004)))
     k.location = k0 + V((.04 * q, -1.7 * q, .75 * q - 1.6 * q * q)); k.rotation_euler = (math.radians(90) + 13 * q, 8 * q, 0); B.kamera(mi((1.16, -.62, 1.24), (1.06, -.58, 1.22), st(u)), (-.28, -.37, 1.21), 41, 3); return dict(ROT, unscharf=.25, scharf=1.38, schatten=(.26, .06, .22), kraft=1.45)
 
 
