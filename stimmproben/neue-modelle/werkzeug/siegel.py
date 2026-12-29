@@ -1,4 +1,5 @@
 """siegel.py <wav>… : setzt das unhörbare AudioSeal-Wasserzeichen des KugelAudio-Projekts (gleicher Ablauf wie dort: 16 kHz, Generator ohne Botschaft, Zeichen zurück auf die Rate der Datei addiert).
+Stereo: Das Zeichen wird aus der Mitte (Mittel beider Kanäle) berechnet und auf beide Kanäle gleich addiert.
 Die Gewichtsdatei wird mit einer festen Liste harmloser Datenklassen geöffnet, alles andere bricht ab."""
 import os, pickle, sys
 from math import gcd
@@ -21,6 +22,6 @@ def um(x, a, b): g = gcd(a, b); return resample_poly(x, b // g, a // g)
 if __name__ == "__main__":
     torch.set_num_threads(int(os.environ.get("FAEDEN", "2"))); G = L.AudioSeal.load_generator("audioseal_wm_16bits").eval()
     for p in sys.argv[1:]:
-        x, sr = sf.read(p, dtype="float32"); y = torch.from_numpy(um(x, sr, 16000).astype(np.float32))[None, None]
+        x, sr = sf.read(p, dtype="float32"); y = torch.from_numpy(um(x if x.ndim == 1 else x.mean(1), sr, 16000).astype(np.float32))[None, None]
         with torch.no_grad(): w = G.get_watermark(y, 16000)[0, 0].numpy()
-        w = um(w, 16000, sr)[:len(x)]; w = np.pad(w, (0, len(x) - len(w))); z = x + w; m = np.abs(z).max(); z = z * (.95 / m) if m > 1 else z; sf.write(p, z.astype(np.float32), sr, subtype="FLOAT"); print(os.path.basename(p), f"Wasserzeichen {20 * np.log10(np.sqrt(np.mean(w ** 2)) / np.sqrt(np.mean(x ** 2))):.1f} dB unter der Stimme", flush=True)
+        w = um(w, 16000, sr)[:len(x)]; w = np.pad(w, (0, len(x) - len(w))); z = x + (w if x.ndim == 1 else w[:, None]); m = np.abs(z).max(); z = z * (.95 / m) if m > 1 else z; sf.write(p, z.astype(np.float32), sr, subtype="FLOAT"); print(os.path.basename(p), f"Wasserzeichen {20 * np.log10(np.sqrt(np.mean(w ** 2)) / np.sqrt(np.mean(x ** 2))):.1f} dB unter der Stimme", flush=True)

@@ -133,6 +133,7 @@ PUNKTE = {k: v.split() for k, v in {"A": "01110 10001 10001 11111 10001 10001 10
           "N": "10001 11001 10101 10011 10001 10001 10001", "R": "11110 10001 10001 11110 10100 10010 10001", "U": "10001 10001 10001 10001 10001 10001 01110", "V": "10001 10001 10001 10001 10001 01010 00100", "W": "10001 10001 10001 10101 10101 11011 10001",
           "0": "01110 10001 10001 10001 10001 10001 01110", "1": "00100 01100 00100 00100 00100 00100 01110", "2": "01110 10001 00001 00010 00100 01000 11111", "3": "11110 00001 00001 01110 00001 00001 11110", "4": "00010 00110 01010 10010 11111 00010 00010",
           "5": "11111 10000 11110 00001 00001 10001 01110", "6": "00110 01000 10000 11110 10001 10001 01110", "7": "11111 00001 00010 00100 01000 01000 01000", "8": "01110 10001 10001 01110 10001 10001 01110", "9": "01110 10001 10001 01111 00001 00010 01100",
+          "F": "11111 10000 10000 11110 10000 10000 10000", "L": "10000 10000 10000 10000 10000 10000 11111", "O": "01110 10001 10001 10001 10001 10001 01110", "T": "11111 00100 00100 00100 00100 00100 00100", "?": "01110 10001 00001 00010 00100 00000 00100",
           "M": "10001 11011 10101 10101 10001 10001 10001", "H": "10001 10001 10001 11111 10001 10001 10001", "/": "00001 00001 00010 00100 01000 10000 10000", ":": "0 1 1 0 1 1 0", " ": "00 00 00 00 00 00 00"}.items()}
 AMBER, ALARM = (255, 170, 48), (255, 74, 48); AX0, AX1, AY0, AY1 = 128, 872, 294, 394          # Fläche der Anzeige
 
@@ -140,18 +141,18 @@ AMBER, ALARM = (255, 170, 48), (255, 74, 48); AX0, AX1, AY0, AY1 = 128, 872, 294
 @functools.lru_cache(400)
 def _punkte(text, p, farbe):
     """Schrift aus leuchtenden Punkten, p = Punktabstand in Bildpunkten; mit weichem Schein"""
-    Q = [PUNKTE[c] for c in text]; b = sum(len(q[0]) + 1 for q in Q) - 1; r = 14; f = 4; im = Image.new("L", ((b * p + 2 * r) * f, (7 * p + 2 * r) * f), 0); d = ImageDraw.Draw(im); x = 0
-    for q in Q:
-        for j, z in enumerate(q):
+    grund = {"Ä": "A", "Ü": "U"}; Q = [PUNKTE[grund.get(c, c)] for c in text]; b = sum(len(q[0]) + 1 for q in Q) - 1; r = 14; o = r + (2 * p if set(text) & set(grund) else 0); f = 4; im = Image.new("L", ((b * p + 2 * r) * f, (7 * p + 2 * o) * f), 0); d = ImageDraw.Draw(im); x = 0
+    for q, g in zip(Q, text):
+        for j, z in ([(-1.7, "01010")] if g in grund else []) + list(enumerate(q)):      # Umlautpunkte über dem Großbuchstaben
             for i, c in enumerate(z):
-                if c == "1": u, v = (r + (x + i + .5) * p) * f, (r + (j + .5) * p) * f; d.ellipse([u - .47 * p * f, v - .47 * p * f, u + .47 * p * f, v + .47 * p * f], fill=255)
+                if c == "1": u, v = (r + (x + i + .5) * p) * f, (o + (j + .5) * p) * f; d.ellipse([u - .47 * p * f, v - .47 * p * f, u + .47 * p * f, v + .47 * p * f], fill=255)
         x += len(q[0]) + 1
     k = im.resize((im.width // f, im.height // f), Image.LANCZOS); g = np.asarray(k.filter(ImageFilter.GaussianBlur(p * 1.1)), np.float32) / 255; k = np.asarray(k, np.float32) / 255; a = np.zeros(k.shape + (4,), np.float32); a[..., :3] = np.array(farbe) / 255 * (k + .55 * g)[..., None]; a[..., 3] = np.clip(k, 0, 1); return a
 
 
-@functools.lru_cache(2)
-def _kasten():
-    f = 2; w, h = AX1 - AX0, AY1 - AY0; im = Image.new("RGBA", ((w + 24) * f, (h + 24) * f), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle([12 * f, 12 * f, (12 + w) * f, (12 + h) * f], 16 * f, fill=(16, 12, 20, 236), outline=(6, 4, 10, 255), width=6 * f); d.rounded_rectangle([17 * f, 17 * f, (7 + w) * f, (7 + h) * f], 12 * f, outline=(96, 84, 120, 255), width=2 * f)
+@functools.lru_cache(4)
+def _kasten(w=AX1 - AX0, h=AY1 - AY0):
+    f = 2; im = Image.new("RGBA", ((w + 24) * f, (h + 24) * f), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle([12 * f, 12 * f, (12 + w) * f, (12 + h) * f], 16 * f, fill=(16, 12, 20, 236), outline=(6, 4, 10, 255), width=6 * f); d.rounded_rectangle([17 * f, 17 * f, (7 + w) * f, (7 + h) * f], 12 * f, outline=(96, 84, 120, 255), width=2 * f)
     im = im.resize((w + 24, h + 24), Image.LANCZOS); return _vor(im)
 
 
@@ -161,12 +162,22 @@ def _uhr():
     W = lambda z, k: TL[z]["woerter"][k]; ab = W(*ST.UHR["ab"])[1] - .05; d, f = W(ST.UHR["dreissig"], 1)[1] - .10, W(ST.UHR["fuenfzehn"], 0)[1] - .05; return (ab, min(59., 30 + 1.12 * (d - ab))), (d, 30.), (f, 15.), (ENDE / FPS - .20, 0.)
 
 
+TITEL = ("LOKFÜHRER HOLT KAFFEE", "WER FÄHRT?"); TITEL_BIS = "b01"      # steht ab dem ersten Bild und bis zum Ende dieser Einstellung
+
+
+def titel(B, t):
+    """Der Widerspruch der Geschichte auf einer Anzeige wie im Zug, damit man ihn auch ohne Ton in der ersten Sekunde versteht"""
+    ende = next(b[3] for b in BILDER if b[0] == TITEL_BIS) / FPS
+    if t >= ende: return
+    q = clip01((ende - t) / .14); cx, cy = (AX0 + AX1) / 2, AY0 + 108 - (1 - q) ** 2 * 130; setze(B, _kasten(800, 216), cx, cy, 1, 0, q); setze(B, _punkte(TITEL[0], 6, AMBER), cx, cy - 59, 1, 0, q); setze(B, _punkte(TITEL[1], 13, (255, 88, 44)), cx, cy + 41, 1 + .02 * math.exp(-(t % .957) * 6), 0, q)
+
+
 def anzeige(B, t):
     U = _uhr(); ab = U[0][0]
     if t < ab: return
     rest = float(np.interp(t, [u[0] for u in U], [u[1] for u in U])); z = int(math.ceil(rest - 1e-6)); q = clip01((t - ab) / .22); dy = (1 - feder(q)) * -90; cx, cy = (AX0 + AX1) / 2, (AY0 + AY1) / 2 + dy; setze(B, _kasten(), cx, cy, 1, 0, clip01(q * 3))
     b = next(b for b in BILDER[::-1] if b[2] / FPS <= t); n = next((WAGEN[c[0]] for c in BILDER[::-1] if c[2] <= b[2] and c[0] in WAGEN), 8); knapp = z <= 15; puls = 1 + (.06 * math.exp(-(1 - rest % 1.) * 7) if knapp and z else 0)
-    setze(B, _punkte("KURVE IN", 5, AMBER), AX0 + 130, cy, 1, 0, q); setze(B, _punkte(f"0:{z:02d}", 9, ALARM if knapp else AMBER), cx + 14, cy, puls, 0, q); setze(B, _punkte(f"WAGEN {n}" if b[0] in WAGEN else "200 KM/H", 5, AMBER), AX1 - 118, cy, 1, 0, q)
+    setze(B, _punkte("KURVE IN", 5, AMBER), AX0 + 130, cy, 1, 0, q); setze(B, _punkte(f"0:{z:02d}", 9, ALARM if knapp else AMBER), cx + 14, cy, puls, 0, q); setze(B, _punkte(f"WAGEN {n}" if b[0] in WAGEN else "200 KM/H", 5, AMBER), AX1 - 132, cy, 1, 0, q)
 
 
 # ------------------------------------------------------------------ Bild
@@ -187,7 +198,7 @@ def bild(n):
     sid, _, a, e = next(b for b in BILDER if b[2] <= n < b[3]); t, u, T = (n - a) / FPS, (n - a) / max(1, e - a - 1), n / FPS; R = _roh(n)
     if R is None: R = np.full((BH, BW, 3), 60, np.uint8)
     z0, z1, x0, x1, y0, y1, b = FAHRT.get(sid, (1.02, 1.06, 0, 0, 0, 0, 0)); w = u * u * (3 - 2 * u); s = z0 + (z1 - z0) * w + STOSS.get(sid, 0) * math.exp(-t / .06); bx, by = beben(T, b); rand = (s - 1) * .5 * BW - 1; bx, by = max(-rand, min(rand, bx + (x0 + (x1 - x0) * w) * BW)), max(-rand, min(rand, by + (y0 + (y1 - y0) * w) * BH)); k = BW / R.shape[1] * s; cx, cy = R.shape[1] / 2, R.shape[0] * .46
-    M = np.float32([[k, 0, BW / 2 - k * cx + bx], [0, k, BH * .46 - k * cy + by]]); B = cv2.warpAffine(R, M, (BW, BH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); anzeige(B, T); untertitel(B, T); return np.clip(B, 0, 255).astype(np.uint8)
+    M = np.float32([[k, 0, BW / 2 - k * cx + bx], [0, k, BH * .46 - k * cy + by]]); B = cv2.warpAffine(R, M, (BW, BH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); titel(B, T); anzeige(B, T); untertitel(B, T); return np.clip(B, 0, 255).astype(np.uint8)
 
 
 def main():

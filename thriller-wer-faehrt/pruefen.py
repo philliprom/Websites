@@ -1,6 +1,6 @@
 """Endkontrolle: jede Zeile im fertigen Video per Whisper prüfen.
 
-  QA_WHISPER=<whisper-medium> vx/bin/python pruefen.py out/horror_dachboden.mp4 [l01 l11 …]
+  QA_WHISPER=<whisper-medium> vx/bin/python pruefen.py out/wer_faehrt.mp4 [l01 l11 …]
 """
 import json
 import os
