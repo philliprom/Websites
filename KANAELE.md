@@ -404,7 +404,7 @@ trotzdem nicht so das, was mich begeistert“, bei beiden: „vor allem achte au
 | Raclette, Silvester | 6–10 % | 0,31–0,34 s | 0 | 228–234 |
 | A, Fassung 1 | 17 % | 0,78 s | 6 | 209 |
 | B, Fassung 1 | 23 % | 0,76 s | 5 | 207 |
-| A, Fassung 2 | 3,3 % | 0,32 s | 0 | 246 |
+| A, Fassung 2 | 3,0 % | 0,32 s | 0 | 246 |
 | B, Fassung 2 | 3,4 % | 0,24 s | 0 | 242 |
 
 Fassung 2 beider Videos: neuer, durchgehend erzählter Text; eine kurze Atempause (mindestens 0,15 s) kommt nur dort dazu, wo die Stimme zwei Sätze

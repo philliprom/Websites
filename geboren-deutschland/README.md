@@ -61,14 +61,17 @@ Werkzeuge in `../alte-akten-dschungel/stimme/werkzeug/`; Reihenfolge: `kugel.py`
   normalen Erzählstimme. Dafür im Sprechtext Komma statt Doppelpunkt und Ausrufezeichen, sonst spielt das Modell eine Rolle.
 - `einpassen.py`: setzt eine neu aufgenommene Stelle zeitgleich ein, damit fertige Bilder gültig bleiben.
 
-## Endkontrolle (28.12.2026)
+## Endkontrolle (29.12.2026, Fassung 2)
 
-- 62,1 s, 1080×1920, 30 Bilder je Sekunde, 1.862 Bilder, 40 Einstellungen, kein schwarzes Bild, an jedem geplanten Schnitt wechselt das Bild.
-- Ton −15,1 LUFS, Spitze −1,8 dBTP. Wasserzeichen des Sprachmodells in allen sieben Abschnitten gefunden.
-- Whisper versteht alle 24 Zeilen richtig (es schreibt nur „6.“ statt „sechsten“).
-- Klangfarbe: Weder eine ganze Zeile noch ein einzelner Satz weicht messbar ab.
-- Nach der Bildkontrolle geändert: Bei „keine einzige Spur“ kriecht jetzt der Schatten mit Geweih und Krallen über den leeren Schnee (die Gestalt
-  steht für die Kamera unsichtbar im Bild, nur ihr Schatten zählt); Mamas Schürze ist durchgehend.
+- 67,1 s, 1080×1920, 30 Bilder je Sekunde, 2.012 Bilder, 43 Einstellungen, kein schwarzes Bild, an jedem geplanten Schnitt wechselt das Bild.
+- Ton −15,1 LUFS, Spitze −1,7 dBTP. Wasserzeichen des Sprachmodells in allen sieben Abschnitten gefunden.
+- Pausen im fertigen Video: 3,0 % Stille, längste 0,32 s (Fassung 1: 17 % und 0,78 s), 246 Wörter je Minute, erste Silbe nach 0,10 s.
+- Whisper hört jede Zeile einzeln und ohne Zusammenhang. Zwei echte Verhörer, beide mit `deutlicher.py` behoben, ohne dass sich ein anderes Wort
+  verschiebt: „reichst ihr“ klang wie „reichst dir“ (jetzt mit kleinem Stimmabsatz), „vor Schreck“ wie „verschreckt“ („vor“ ist jetzt länger).
+  „Wäsche.“ in l22 brach hart ab und klingt jetzt aus (`ausklang.py … eng`).
+- Klangfarbe: kein Satz weicht messbar ab. Ähnlichkeit zur Hörprobe der Stimme B 0,93 bis 0,94, Natürlichkeit (UTMOS) 3,6 bis 3,8.
+- Nach der Bildkontrolle geändert: Tannenspitzen hinter dem Kalender weg (sahen aus wie Spitzhauben), Lichtspalt hinter den drei Schatten zu,
+  Untertitel in der Bettszene über der Mütze statt über den Augen.
 
 ## Zum Posten
 
