@@ -23,7 +23,7 @@ BW, BH, FPS = 1080, 1920, 30
 WEISS, SCHWARZ, ORANGE, EIS = (255, 255, 255), (12, 8, 16), (255, 172, 38), (120, 226, 255)          # Erzähler: Schlüsselwort orange; der Fremde: eisblau
 NUNITO, BANGERS = (os.path.join(HIER, "assets", "fonts", f) for f in ("Nunito-Black.ttf", "Bangers-Regular.ttf"))
 MITTE, BREIT, UNTEN = 500, 790, 1130                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = dict(s03=1190, s16=1198, s19=335, s25=1190, s35=690, n02=1195, n04=1195, n05=430)     # {Bild: andere Höhe}, wo sonst Mund, Torte oder Schild verdeckt wären
+HOCH = dict(s03=1190, s16=1198, s19=335, s25=1190, s35=690, n02=1195, n04=1195, n05=430, n09=690)     # {Bild: andere Höhe}, wo sonst Mund, Torte oder Schild verdeckt wären
 HELL, GELB = {"s24", "s26", "s31", "n09", "n05"}, (255, 241, 130)        # Bilder mit viel Orange: Schlüsselwort hellgelb
 # Schlüsselwörter je Zeile (Nummern der Wörter)
 SCHLUESSEL = dict(l01=(2, 5, 6, 8, 9), l02=(8, 9), l03=(0, 4, 11, 12), l04=(3, 7, 8), l05=(6, 12), l06=(6,), l07=(5, 13), l08=(6, 7), l09=(2, 5), l10=(5, 10), l11=(3, 6), l12=(2, 9, 10, 12), l13=(3, 4, 7, 11), l14=(5,), l15=(5, 10, 11), l16=(7,), l17=(8, 9),

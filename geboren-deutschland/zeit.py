@@ -123,7 +123,7 @@ def main():
             c -= 1
         while d < j + 45 and (e[d + 1:d + 8] < .12 * np.percentile(e, 95)).any():
             d += 1
-        if (d - c - 8) / 100 >= soll + .06:
+        if (d - c - 8) / 100 >= soll - .02:
             continue
         if ist < soll - .02:
             dazu[q] = ((u + v) / 200 if v - u > 2 else m / 100, soll - ist, ist, e[m] / np.percentile(e, 95))
