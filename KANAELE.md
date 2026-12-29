@@ -497,3 +497,23 @@ Nicht aus „Taxi“ übernehmen: „nicht umdrehen“, „der hinter Ihnen“, 
 
 **Entscheidungsregel:** erst die 24-Stunden-Zahlen von „Dachboden“ abwarten. Bleibt auch der bei rund 800, kommt der nächste Thriller auf ein frisches Konto nur für dieses
 Format. Läuft er, bleibt es bei diesem Konto.
+
+### Rückmeldung des Nutzers (29.12., abends): „zu langweilig, die Story … keine Action dahinter“
+
+Nachgesehen: Im „Dachboden“ passiert die ersten 31 Sekunden nichts live, der Alte fasst drei Wochen zusammen und ist selbst nie in Gefahr. Bei „Taxi“ steckt die Frau
+ab dem ersten Satz in der Klemme, alles läuft in Echtzeit. „Nummer 41“ hätte denselben Fehler, „Dachboden“ und „Nummer 41“ sind damit raus.
+
+**Regel für jede Geschichte ab jetzt:** Sie läuft live. Gefahr im ersten Satz. Eine Uhr tickt. Ein Gegner handelt. Alle fünf bis acht Sekunden passiert etwas, das man sieht.
+Die Frage vom Anfang beantwortet der letzte Satz.
+
+1. **Wer fährt?** (Zug, empfohlen): Der Zugbegleiter erzählt. Der Zug rast mit zweihundert, der Lokführer steht neben ihm und holt sich Kaffee. „Und wer fährt dann?“ Die Tür
+   vorne sei zugefallen, niemand sitze dort. Beide rennen durch acht Wagen. Der Mann verhindert den Anruf nach vorne („Wen willst du denn anrufen? Mich?“) und die Notbremse
+   („Nicht im Tunnel!“). Der Zugbegleiter schließt auf: Vorne fährt ein Mann im Hemd, ganz ruhig. „Hat einer von euch meine Jacke gesehen?“ Hinter ihnen klickt das Schloss:
+   „Danke. Ab hier fahre ich.“ Spuren zum Zurückspulen: Jacke zu groß, fremdes Namensschild, Anruf und Notbremse verhindert, und der Zug bremst nicht von allein, obwohl er das
+   ohne Fahrer müsste (Sicherheitsfahrschaltung). Kein Bahnunternehmen nennen, keine Waffen.
+2. **Achterbahn:** „Ich wache nachts in einer Achterbahn auf. Sie fährt schon. Und da vorne fehlt ein Stück Schiene.“ Drei Runden, drei Fragen aus dem Lautsprecher, bei jeder
+   Lüge geht der Bügel ein Stück auf. Er hat die Bahn geprüft und trotz kaputter Schraube unterschrieben. Schluss: Hinter ihm wacht sein Chef auf.
+3. **Achtzig Meter:** Eine Gondel bleibt nachts hängen, auf dem Dach läuft einer. Am Nottelefon sagt die Bergstation: „Bloß nicht aufmachen!“ Da brüllt der auf dem Dach:
+   „Die Bergstation bin ich!“
+
+Zu „Wer fährt?“ fand eine Websuche keine gleiche Geschichte.
