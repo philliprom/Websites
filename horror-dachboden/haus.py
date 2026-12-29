@@ -319,7 +319,7 @@ def zusatz(W):
     for x in (-1, 1): E, Z = (x * .245, -.10, .235), (x * .20, -.30, .275 if x > 0 else .28); SK.knochen(f"u_lo{x}", (x * .165, .02, .43), E, .0125, m, g); SK.knochen(f"u_lu{x}", E, Z, .0105, m, g); h = SK.Hand(f"u_lh{x}", x, ("leg",), m); h.pose((0, 0, 0), (0, -.9, -.35), (0, 0, -1), "leg"); h.w.parent = g; h.w.matrix_basis = Matrix.Translation(Z) @ h.w.matrix_world.to_3x3().to_4x4(); [setattr(o, "hide_render", True) for o in h.arm]
     ko = B.leer("u_lkoffer", (.45, -.26, -.115), g, (0, 0, -9)); kasten("u_lko", (.46, .15, .34), mat("#7a4a2c", .55, .25, 20), (0, 0, .17), .02, ko); [kasten(f"u_lkb{x}", (.03, .156, .345), mat("#4a2c1a", .5, .1), (x * .14, 0, .17), .004, ko) for x in (-1, 1)]; rohr("u_lkg", bogen((-.07, 0, .335), (0, 0, .43), (.07, 0, .335), 10), .010, mat("#2a2024", .4, 0), ko, 8); sc = B.leer("u_lschi", (0, -.088, .170), ko); kasten("u_lsc", (.35, .006, .19), mat("#e6dcc0", .8, 0), (0, 0, 0), .003, sc).pass_index = 291
     for i, (tt, z) in enumerate((("VERTRETER", .042), ("FÜR DIÄTEN", -.042))): o = B.schrift(f"u_lst{i}", tt, mat("#2a1a18", .8, 0), .088, (-.045, -.0045, z), eltern=sc, breit=.31, tief=.001, datei=SCHRIFTD); o.pass_index = 291          # gleiche Nummer = keine Konturen in der Schrift
-    zt = teller("u_lteller", (-.40, -.62, -.100), .15, g); R["l_torte"] = torte("u_ltorte", (-.40, -.62, -.085), g); W.R["letzter_alles"] = [o for o in bpy.data.objects if o.name.startswith("u_l") and o.type in ("MESH", "FONT")]
+    zt = teller("u_lteller", (-.33, -.62, -.100), .13, g); R["l_torte"] = torte("u_ltorte", (-.33, -.62, -.085), g); W.R["letzter_alles"] = [o for o in bpy.data.objects if o.name.startswith("u_l") and o.type in ("MESH", "FONT")]
 
 
 def kelle(W):

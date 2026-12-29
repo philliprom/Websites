@@ -56,6 +56,7 @@ def grund(W):
         zeig(False, R["h_suppe"], R["h_kloss"], R["h_torte"], *R["h_kruemel"], R["h_stelle"], R["t_torte"], R["kelle"], R["schluessel"], R["gabel"], R["messer"], R["loeffel"], R["zeitung"], R["gegenwand"], R["spirale"], R["seil"], R["rucksack"], R["schild"], R["ordentlich"], *R["schatten_tuer"], *R["blasen"], R["besen"], R["biegt"], *R["staub"], R["letzter"], R["ganztorte"], R["kirsche"], *R["mehr"], *R["gummi"]); zeig(True, bpy.data.objects["k_stuhl"], R["brotkasten"], *R["sprossen"], R["t_teller"], R["t_suppe"], R["t_brot"]); R["frau"].pose(); R["kellertuer"].rotation_euler.z = 0; R["kellertuer"].location = (-1.88, YH - .055, 0)
         R["h_stelle"].rotation_euler = (0, 0, 0); R["h_stelle"].location = (-1.02, -1.22, 0); la = R["laib"]; R.setdefault("laib0", la.matrix_basis.copy()); la.parent = R["brotkasten"]; la.matrix_parent_inverse = Matrix(); la.matrix_basis = R["laib0"]
         for o, m in R.pop("farb0", ()): o.data.materials[0] = m
+        for o, h in R.pop("tisch_weg", ()): o.hide_render = h
         for s in R["riegel"]: s.location.x = 0
         for z, w in zip(R["zeiger"], (-80, 18)): z.rotation_euler.y = math.radians(w)
         R["himmel"].data.materials[0] = H.tx("himmel_nacht", leucht=1.); R["hoerer"].location = (0, .020, .140); R["hoerer"].rotation_euler = (0, 0, 0); flackern(R["u_kerze"], W.T); R["brotdeckel"].rotation_euler.x = math.radians(78); R["h_teller"].scale = (1, 1, 1); zeig(True, *[bpy.data.objects[n] for n in ("d_kissen", "d_decke")])
@@ -398,7 +399,7 @@ def s42(W, t, u, T):
 
 def s43(W, t, u, T):
     """„Der Letzte war ihr zu dünn“: ein Vertreter für Diäten, die Torte vor ihm unberührt; beim Wort „dünn“ klappt der Kiefer auf"""
-    W.licht(keller=.55, kellerweit=.8); R = W.R; zeig(True, R["letzter"]); q = max(0., T - wt("l19", 14)); a = ruck(q, 0, .14); b = .20 * a + .05 * math.exp(-q * 7) * math.sin(q * 48); R["l_kiefer"].rotation_euler.x = b; R["l_schaedel"].rotation_euler.x = math.radians(9 + 7 * a); fuell(W, (-.1, -.5, KELL + 1.6), (-.66, 1.1, KELL + .5), 44, "#d8f0b0", .3); fuell(W, (-1.6, .2, KELL + .4), (-.6, 1.1, KELL + .6), 9, "#ff8a50", .3); c = mi((-.62, -1.10, KELL + .74), (-.63, -.72, KELL + .72), st(u)); B.kamera(c, (-.63, 1.1, KELL + .52), 33, -3); return dict(GRUEN, unscharf=.2, scharf=1.9, kraft=1.5, vig=.75)
+    W.licht(keller=.55, kellerweit=.8); R = W.R; zeig(True, R["letzter"]); q = max(0., T - wt("l19", 14)); R["tisch_weg"] = [(o, o.hide_render) for o in R["u_tisch"].children_recursive if o.type != "LIGHT"]; [setattr(o, "hide_render", True) for o, _ in R["tisch_weg"]]; a = ruck(q, 0, .14); b = .20 * a + .05 * math.exp(-q * 7) * math.sin(q * 48); R["l_kiefer"].rotation_euler.x = b; R["l_schaedel"].rotation_euler.x = math.radians(9 + 7 * a); fuell(W, (-.1, -.5, KELL + 1.6), (-.66, 1.1, KELL + .5), 44, "#d8f0b0", .3); fuell(W, (-1.6, .2, KELL + .4), (-.6, 1.1, KELL + .6), 9, "#ff8a50", .3); c = mi((-.53, -1.10, KELL + .74), (-.54, -.72, KELL + .72), st(u)); B.kamera(c, (-.54, 1.1, KELL + .52), 33, -3); return dict(GRUEN, unscharf=.2, scharf=1.9, kraft=1.5, vig=.75)
 
 
 def s44(W, t, u, T):
