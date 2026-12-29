@@ -139,7 +139,7 @@ def n1(W, t, u, T):
     z = V((.17, -.62, .95)).lerp(V((.02, -.60, 1.36)), h) + V((0, 0, w)); K.pose(ort=(.34, -.80, 0), dreh=-118, kopf=(-20, 6, 4), schau=(-.35, -.42, 1.62), gesicht=dict(lid=.05 + .9 * blinzel(t, .8), lid_u=.35, braue=.55, mund=dict(o=.012, b=.034, k=.016, zahn=True)), hand_r=(z, (-.35, .10, 1), (0, 1, .1), "greif") if "greif" in K.formen else (z, (-.35, .10, 1), (0, 1, .1), K.formen[0]), hand_l=None)
     A.pose(ort=(-.62, -.46, 0), dreh=128, lehn=12, hand_r=((-.52, -.10, 1.80), (0, .5, 1), (0, 1, 0), "zart"), hand_l=((-.16, -.55, mi(1.80, 1.57, h) + w), (.55, -.10, -.80), (.2, .9, -.2), "zart"), kopf=(12, 8, 0)); hd = hand(K, -1)
     for i, q in enumerate(R["handk"][:2]): zeig(True, q); q.matrix_world = Matrix.Translation(hd.matrix_world @ V((.012 + .020 * (i - .5), -.034, -.092 - .010 * i))) @ rot(178, 20 * (i - .5), -30 + 36 * i) @ Matrix.Scale(1.7, 4)
-    B.kamera(mi((.42, -2.42, 1.16), (.36, -2.16, 1.18), st(u)), (.06, -.45, 1.30), 45); return dict(palette=NACHT, kraft=1.5, vig=.6, unscharf=.25, scharf=1.8)
+    B.kamera(mi((.42, -2.45, 1.08), (.36, -2.25, 1.08), st(u)), (.14, -.60, 1.06), 36); return dict(palette=NACHT, kraft=1.5, vig=.6, unscharf=.25, scharf=1.8)
 
 
 def h04(W, t, u, T):
@@ -339,7 +339,7 @@ def n2(W, t, u, T):
     W.licht(); R = W.R; o = V((0, 60, 0)); g = R["kammer"]; zeig(True, g); K = W.fig["kind"]; K.zeig(True); zi = zitter(T, .004)
     for i, h in enumerate(R["km_hunde"]): p = t * .95 + .30 - .34 * i; an = -.05 < p < 1.1; lauf(h, T * 2.3 + i * .37, an); h.location = (mi(1.15, -1.15, p), 1.278 - .003 * i, (2.02, 1.72, 2.16, 1.60)[i] + .05 * math.sin(T * 9 + i)); h.scale = ((1., .86, .92, 1.)[i],) * 3; h.rotation_euler = (0, 0, math.radians(180))
     x = max(-1., min(1., math.sin(t * 3.1 + .6))); K.pose(ort=o + V((0, .78, .50)) + zi, dreh=0, hueft=.03, lehn=-8, beinlos=True, kopf=(-2, 10 * x, 2 * math.sin(T * 3)), hand_l=(o + V((.17, .36, 1.005)) + zi, (-.25, -.45, -.85), (0, .9, -.3), "greif"), hand_r=(o + V((-.17, .36, 1.005)) + zi, (.25, -.45, -.85), (0, .9, -.3), "greif"), gesicht=dict(lid=-.03 + .95 * blinzel(t, 1.25), lid_u=0., blick=(.85 * x, .45), braue=.9, wut=-.8, pupille=.62, mund=dict(o=.004, b=.02)))
-    fuell(W, o + V((-1.1, -1.3, 2.3)), o + V((0, .7, 1.0)), 34, .5, "#c8d8ff"); fuell(W, o + V((1.2, -.9, 1.2)), o + V((0, .7, 1.0)), 7, .5, "#9ab4ff"); B.kamera(o + V(mi((.10, -1.55, 1.30), (.05, -1.25, 1.30), st(u))), o + V((0, .9, 1.36)), 33); return dict(palette=NACHT, kraft=1.5, vig=.6)
+    fuell(W, o + V((-1.1, -1.3, 2.3)), o + V((0, .7, 1.0)), 34, .5, "#c8d8ff"); fuell(W, o + V((1.2, -.9, 1.2)), o + V((0, .7, 1.0)), 7, .5, "#9ab4ff"); B.kamera(o + V(mi((.08, -1.45, 1.36), (.05, -1.15, 1.36), st(u))), o + V((0, .9, 1.20)), 33); return dict(palette=NACHT, kraft=1.5, vig=.6)
 
 
 def n3(W, t, u, T):

@@ -17,7 +17,7 @@ HIER = os.path.dirname(os.path.abspath(__file__)); art, welt = sys.argv[1:3]; F 
 
 
 def stelle(W, sid, t, u, T):
-    W.T = T; hasattr(R, "s31_zurueck") and W.name == "haus" and sid != "s31" and R.s31_zurueck(W); R.grund(W); return getattr(R, sid)(W, t, u, T) or {}
+    W.T = T; hasattr(R, "s31_zurueck") and W.name == "haus" and R.s31_zurueck(W); R.grund(W); return getattr(R, sid)(W, t, u, T) or {}
 
 
 def rechne(W, sid, t, u, T, nr, ziel, groesse):

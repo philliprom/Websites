@@ -23,7 +23,7 @@ BW, BH, FPS = 1080, 1920, 30
 WEISS, SCHWARZ, ORANGE, EIS = (255, 255, 255), (12, 8, 16), (255, 172, 38), (120, 226, 255)          # Erzähler: Schlüsselwort orange; der Fremde: eisblau
 NUNITO, BANGERS = (os.path.join(HIER, "assets", "fonts", f) for f in ("Nunito-Black.ttf", "Bangers-Regular.ttf"))
 MITTE, BREIT, UNTEN = 500, 790, 1130                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = dict(s03=1190, s16=1198, s19=335, s25=1190, s35=690, n04=335)     # {Bild: andere Höhe}, wo sonst Mund, Torte oder Schild verdeckt wären
+HOCH = dict(s03=1190, s16=1198, s19=335, s25=1190, s35=690, n02=1195, n04=740, n05=430)     # {Bild: andere Höhe}, wo sonst Mund, Torte oder Schild verdeckt wären
 HELL, GELB = {"s24", "s26", "s31", "n09", "n05"}, (255, 241, 130)        # Bilder mit viel Orange: Schlüsselwort hellgelb
 # Schlüsselwörter je Zeile (Nummern der Wörter)
 SCHLUESSEL = dict(l01=(2, 5, 6, 8, 9), l02=(8, 9), l03=(0, 4, 11, 12), l04=(3, 7, 8), l05=(6, 12), l06=(6,), l07=(5, 13), l08=(6, 7), l09=(2, 5), l10=(5, 10), l11=(3, 6), l12=(2, 9, 10, 12), l13=(3, 4, 7, 11), l14=(5,), l15=(5, 10, 11), l16=(7,), l17=(8, 9),
@@ -69,15 +69,39 @@ def _bild_bei(t):
     n = int(t * FPS + 1e-6); return next((b for b in BILDER if b[2] <= n < b[3]), BILDER[-1])
 
 
+KLEIN = set("der die das den dem des ein eine einen einem einer mein meine meinen meinem meiner dein deine deinem seine seinen ihre ihrem keine einzige in im an am auf aus bei beim mit nach von vom zu zum zur über unter vor für um seit ob als wie und oder aber denn dass wenn was wer nur ganz so sehr noch schon auch viel jede jeden diese diesen manche drei vierzig zwei acht elf bis doch ins bloß".split())
+KURZ = set("ich du er sie es wir man mich dich ihn ihm mir dir sich auf an raus runter weg um wieder da durch".split())
+
+
+def _teilen(T):
+    """bester Umbruch für einen Satz: Sinneinheiten bleiben zusammen (kein Artikel oder Verhältniswort am Ende, kein loses Fürwort am Anfang), Kommas trennen gern"""
+    n = len(T); rein = lambda w: re.sub(r"[^A-Za-zÄÖÜäöüß]", "", w); K = [0.] + [1e9] * n; V_ = [0] * (n + 1)
+    for j in range(1, n + 1):
+        for i in range(max(0, j - 5), j):
+            g = T[i:j]; c = len(" ".join(g))
+            if c > 21 or K[i] > 1e8: continue
+            k = .34 + .5 * ((c - 13) / 8) ** 2 + 1.1 * sum(w[-1] in ",:" for w in g[:-1])
+            if len(g) == 1: k += .2 if c >= 10 else .8 if c >= 7 else 1.7
+            if j < n and g[-1][-1] not in ",:;":
+                w, m = rein(g[-1]), rein(T[j]); k += .25 + 1.3 * (w.lower() in KLEIN) + .8 * (m in KURZ) + .7 * (m[:1].isupper() and w[:1].islower() and re.search(r"(e|en|er|es|em)$", w) is not None)
+            if K[i] + k < K[j]: K[j], V_[j] = K[i] + k, i
+    A, j = [], n
+    while j: A.append((V_[j], j)); j = V_[j]
+    return A[::-1]
+
+
+# von Hand gesetzt, wo der Umbruch sonst eine Wendung zerreißt: {Zeile: erstes Wort jedes Häppchens}
+BRUCH = dict(l01=(0, 2, 4, 7), l02=(0, 3, 4, 7), l07=(0, 2, 4, 7, 11, 14), l10=(0, 3, 6, 7, 10), l14=(0, 3, 5), l15=(0, 3, 5, 7, 10), l17=(0, 2, 4, 7), l20=(0, 3, 5, 9, 10), l23=(0, 3, 6, 10, 13, 14), l24=(0, 3, 6))
+
+
 def _gruppen():
-    """Untertitel in Häppchen von zwei bis vier Wörtern; Satzzeichen trennen; keine einzelnen kleinen Wörter am Ende"""
+    """Untertitel in Häppchen von meist zwei bis vier Wörtern, umbrochen nach Sinneinheiten"""
     G = []
     for z in sorted(TL):
-        W = TL[z]["woerter"]; T = ST.ZEILE[z].split(); assert len(W) == len(T), z; g = []
-        for k, (w, (_, a, e)) in enumerate(zip(T, W)):
-            if g and (len(g) >= 4 or len(" ".join(x[0] for x in g)) + 1 + len(w) > 18 or re.search(r"[.,:!?]$", g[-1][0])): G.append((z, g)); g = []
-            g.append((w, a, e, k))
-        G.append((z, g))
+        W = TL[z]["woerter"]; T = ST.ZEILE[z].split(); assert len(W) == len(T), z; i = 0
+        if z in BRUCH: b = BRUCH[z] + (len(T),); G += [(z, [(T[q], W[q][1], W[q][2], q) for q in range(u, v)]) for u, v in zip(b, b[1:])]; continue
+        for k in range(len(T)):
+            if T[k][-1] in ".!?:" or k + 1 == len(T): G += [(z, [(T[q], W[q][1], W[q][2], q) for q in range(i + a, i + b)]) for a, b in _teilen(T[i:k + 1])]; i = k + 1
     out = []
     for i, (z, g) in enumerate(G):
         a = g[0][1] - .05; n = G[i + 1][1][0][1] - .05 if i + 1 < len(G) else 1e9; out.append(dict(z=z, w=g, a=max(0, a) if i else -1., e=min(n, g[-1][2] + .45)))

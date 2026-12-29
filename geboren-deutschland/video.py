@@ -23,7 +23,7 @@ BW, BH, FPS = 1080, 1920, 30
 WEISS, SCHWARZ, ROT = (250, 246, 236), (14, 11, 14), (236, 50, 40)                                     # wie im Bild: Papierweiß, Tusche, ein einziges Rot
 SCHRIFT, TITEL = (os.path.join(HIER, "assets", "fonts", n) for n in ("Vollkorn.ttf", "Fell-SC.ttf"))
 MITTE, BREIT, UNTEN = 500, 790, 1130                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = dict(h10=335, k03=335, x01=430, c01=318, m01=420, m03=335, m02=1195)                          # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
+HOCH = dict(n2=1200, h10=335, k03=335, x01=430, c01=318, m01=420, m03=335, m02=1195)                          # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
 STUMM = {("l03", k) for k in range(5, 12)}                               # Häppchen ohne Untertitel (steht schon groß als Titel da)
 # Schlüsselwörter je Zeile (Nummern der Wörter)
 SCHLUESSEL = dict(l01=(5,), l02=(7,), l03=(2, 3, 4), l04=(8,), l05=(3, 11, 12), l06=(3, 5, 6), l07=(8,), l08=(7, 8, 18), l09=(7, 15, 16), l10=(4, 5, 6), l11=(5, 11, 13), l12=(7, 11, 12), l13=(0, 1), l14=(2, 3, 8, 9, 13), l15=(5, 6), l16=(5, 6, 11, 12), l17=(5, 6, 8),
@@ -78,28 +78,39 @@ def _bild_bei(t):
 KLEIN = {"der", "die", "das", "dein", "deine", "ein", "eine", "einen", "in", "im", "am", "an", "und", "aus", "zu", "dem", "den", "zwischen", "über", "keine", "manche", "nur", "ist", "als", "für", "bei", "nach", "wer", "aber", "dann", "diesen", "diesem", "zwei"}
 
 
-def _teile(W):
-    """beste Aufteilung eines Satzteils in Häppchen von ein bis vier Wörtern, möglichst ausgewogen"""
-    n = len(W); K = [0.] + [1e9] * n; V_ = [0] * (n + 1)
+KLEIN = set("der die das den dem des ein eine einen einem einer mein meine meinen meinem meiner dein deine deinem seine seinen ihre ihrem keine einzige in im an am auf aus bei beim mit nach von vom zu zum zur über unter vor für um seit ob als wie und oder aber denn dass wenn was wer nur ganz so sehr noch schon auch viel jede jeden diese diesen manche drei vierzig zwei acht elf bis doch ins bloß".split())
+KURZ = set("ich du er sie es wir man mich dich ihn ihm mir dir sich auf an raus runter weg um wieder da durch".split())
+
+
+def _teilen(T):
+    """bester Umbruch für einen Satz: Sinneinheiten bleiben zusammen (kein Artikel oder Verhältniswort am Ende, kein loses Fürwort am Anfang), Kommas trennen gern"""
+    n = len(T); rein = lambda w: re.sub(r"[^A-Za-zÄÖÜäöüß]", "", w); K = [0.] + [1e9] * n; V_ = [0] * (n + 1)
     for j in range(1, n + 1):
-        for i in range(max(0, j - 4), j):
-            l = len(" ".join(W[i:j]))
-            if l > 21 and j - i > 1: continue
-            k = K[i] + .55 + .40 * max(0, l - 16) + (1.6 if j - i == 1 and l < 7 and n > 1 else 0) + (1.3 if j < n and W[j - 1].lower() in KLEIN else 0)
-            if k < K[j]: K[j], V_[j] = k, i
-    out, j = [], n
-    while j: out.insert(0, (V_[j], j)); j = V_[j]
-    return out
+        for i in range(max(0, j - 5), j):
+            g = T[i:j]; c = len(" ".join(g))
+            if c > 21 or K[i] > 1e8: continue
+            k = .34 + .5 * ((c - 13) / 8) ** 2 + 1.1 * sum(w[-1] in ",:" for w in g[:-1])
+            if len(g) == 1: k += .2 if c >= 10 else .8 if c >= 7 else 1.7
+            if j < n and g[-1][-1] not in ",:;":
+                w, m = rein(g[-1]), rein(T[j]); k += .25 + 1.3 * (w.lower() in KLEIN) + .8 * (m in KURZ) + .7 * (m[:1].isupper() and w[:1].islower() and re.search(r"(e|en|er|es|em)$", w) is not None)
+            if K[i] + k < K[j]: K[j], V_[j] = K[i] + k, i
+    A, j = [], n
+    while j: A.append((V_[j], j)); j = V_[j]
+    return A[::-1]
+
+
+# von Hand gesetzt, wo der Umbruch sonst eine Wendung zerreißt: {Zeile: erstes Wort jedes Häppchens}
+BRUCH = dict(l06=(0, 2, 4), l07=(0, 3, 5), l08=(0, 4, 7, 9, 11, 14, 16), l09=(0, 2, 4, 8, 11, 14), l12=(0, 2, 4, 6, 8, 10), l13=(0, 3, 4), l14=(0, 2, 4, 7, 10, 12), l19=(0, 2, 4, 6, 9, 11, 13), l20=(0, 4, 8, 12, 15, 18), l23=(0, 3, 5, 8, 10))
 
 
 def _gruppen():
-    """Untertitel in Häppchen; Satzzeichen trennen immer"""
+    """Untertitel in Häppchen von meist zwei bis vier Wörtern, umbrochen nach Sinneinheiten"""
     G = []
     for z in sorted(TL):
-        W = TL[z]["woerter"]; T = ST.ZEILE[z].split(); assert len(W) == len(T), z; los = 0
-        for k, w in enumerate(T):
-            if re.search(r"[.,:!?]$", w) or k == len(T) - 1:
-                G += [(z, [(T[los + q], W[los + q][1], W[los + q][2], los + q) for q in range(i, j)]) for i, j in _teile(T[los:k + 1])]; los = k + 1
+        W = TL[z]["woerter"]; T = ST.ZEILE[z].split(); assert len(W) == len(T), z; i = 0
+        if z in BRUCH: b = BRUCH[z] + (len(T),); G += [(z, [(T[q], W[q][1], W[q][2], q) for q in range(u, v)]) for u, v in zip(b, b[1:])]; continue
+        for k in range(len(T)):
+            if T[k][-1] in ".!?:" or k + 1 == len(T): G += [(z, [(T[q], W[q][1], W[q][2], q) for q in range(i + a, i + b)]) for a, b in _teilen(T[i:k + 1])]; i = k + 1
     out = []
     for i, (z, g) in enumerate(G):
         a = g[0][1] - .05; n = G[i + 1][1][0][1] - .05 if i + 1 < len(G) else 1e9; out.append(dict(z=z, w=g, a=max(0, a), e=min(n, g[-1][2] + .45)))
