@@ -1,11 +1,10 @@
 {
- "dauer": 63.367,
+ "dauer": 73.867,
  "zeilen": {
   "l01": {
    "start": 0.08,
-   "ende": 2.37,
-   "text": "Auf meinem Dachboden wohnt seit drei Wochen ein fremder Mann.",
-   "wer": "erzaehler",
+   "ende": 2.41,
+   "text": "Auf meinem Dachboden wohnt seit drei Wochen ein fremder Mann,",
    "woerter": [
     [
      "Auf",
@@ -15,1264 +14,1647 @@
     [
      "meinem",
      0.215,
-     0.435
+     0.445
     ],
     [
      "Dachboden",
-     0.435,
-     0.875
+     0.445,
+     0.915
     ],
     [
      "wohnt",
-     0.875,
-     1.055
+     0.915,
+     1.105
     ],
     [
      "seit",
-     1.055,
-     1.225
+     1.105,
+     1.255
     ],
     [
      "drei",
-     1.225,
-     1.41
+     1.255,
+     1.43
     ],
     [
      "Wochen",
      1.46,
-     1.705
+     1.725
     ],
     [
      "ein",
-     1.705,
-     1.825
+     1.725,
+     1.85
     ],
     [
      "fremder",
-     1.825,
-     2.145
+     1.86,
+     2.185
     ],
     [
-     "Mann.",
-     2.145,
-     2.37
+     "Mann,",
+     2.185,
+     2.41
     ]
    ]
   },
   "l02": {
-   "start": 2.77,
-   "ende": 3.84,
-   "text": "Er glaubt, ich weiß es nicht.",
-   "wer": "erzaehler",
+   "start": 2.44,
+   "ende": 4.45,
+   "text": "und er glaubt wirklich, ich hätte das noch nicht gemerkt.",
    "woerter": [
     [
-     "Er",
-     2.77,
-     2.875
+     "und",
+     2.44,
+     2.565
     ],
     [
-     "glaubt,",
-     2.875,
-     3.195
+     "er",
+     2.565,
+     2.635
+    ],
+    [
+     "glaubt",
+     2.635,
+     2.925
+    ],
+    [
+     "wirklich,",
+     2.925,
+     3.35
     ],
     [
      "ich",
-     3.195,
-     3.285
+     3.36,
+     3.465
     ],
     [
-     "weiß",
-     3.285,
-     3.515
+     "hätte",
+     3.465,
+     3.635
     ],
     [
-     "es",
-     3.515,
-     3.605
+     "das",
+     3.635,
+     3.775
     ],
     [
-     "nicht.",
-     3.605,
-     3.84
+     "noch",
+     3.775,
+     3.885
+    ],
+    [
+     "nicht",
+     3.885,
+     4.035
+    ],
+    [
+     "gemerkt.",
+     4.035,
+     4.45
     ]
    ]
   },
   "l03": {
-   "start": 4.38,
-   "ende": 5.93,
-   "text": "Durch die Ritze schaut er mir beim Essen zu.",
-   "wer": "erzaehler",
+   "start": 4.72,
+   "ende": 7.47,
+   "text": "Nachts schleicht er die Leiter runter und isst in der Küche meine Reste auf.",
    "woerter": [
     [
-     "Durch",
-     4.38,
-     4.555
+     "Nachts",
+     4.72,
+     5.015
     ],
     [
-     "die",
-     4.555,
-     4.665
-    ],
-    [
-     "Ritze",
-     4.665,
-     4.95
-    ],
-    [
-     "schaut",
-     4.96,
-     5.165
+     "schleicht",
+     5.015,
+     5.285
     ],
     [
      "er",
-     5.165,
-     5.235
-    ],
-    [
-     "mir",
-     5.235,
+     5.285,
      5.345
     ],
     [
-     "beim",
+     "die",
      5.345,
-     5.505
+     5.445
     ],
     [
-     "Essen",
-     5.505,
-     5.75
+     "Leiter",
+     5.445,
+     5.705
     ],
     [
-     "zu.",
-     5.78,
-     5.93
+     "runter",
+     5.705,
+     5.99
+    ],
+    [
+     "und",
+     6.02,
+     6.165
+    ],
+    [
+     "isst",
+     6.165,
+     6.325
+    ],
+    [
+     "in",
+     6.325,
+     6.395
+    ],
+    [
+     "der",
+     6.395,
+     6.485
+    ],
+    [
+     "Küche",
+     6.485,
+     6.735
+    ],
+    [
+     "meine",
+     6.735,
+     6.915
+    ],
+    [
+     "Reste",
+     6.915,
+     7.23
+    ],
+    [
+     "auf.",
+     7.24,
+     7.47
     ]
    ]
   },
   "l04": {
-   "start": 6.6,
-   "ende": 9.58,
-   "text": "Nachts schleicht er in meine Küche und klaut Brot. Ich höre jede Stufe.",
-   "wer": "erzaehler",
+   "start": 7.76,
+   "ende": 10.89,
+   "text": "Nur um die Kellertür macht er einen großen Bogen, und das ist auch besser so.",
    "woerter": [
     [
-     "Nachts",
-     6.6,
-     6.895
+     "Nur",
+     7.76,
+     7.985
     ],
     [
-     "schleicht",
-     6.895,
-     7.165
+     "um",
+     7.985,
+     8.105
+    ],
+    [
+     "die",
+     8.105,
+     8.21
+    ],
+    [
+     "Kellertür",
+     8.22,
+     8.695
+    ],
+    [
+     "macht",
+     8.695,
+     8.875
     ],
     [
      "er",
-     7.165,
-     7.225
+     8.875,
+     8.945
     ],
     [
-     "in",
-     7.225,
-     7.295
+     "einen",
+     8.945,
+     9.115
     ],
     [
-     "meine",
-     7.295,
-     7.47
+     "großen",
+     9.115,
+     9.49
     ],
     [
-     "Küche",
-     7.48,
-     7.735
+     "Bogen,",
+     9.5,
+     9.83
     ],
     [
      "und",
-     7.735,
-     7.845
+     9.86,
+     9.985
     ],
     [
-     "klaut",
-     7.845,
-     8.115
+     "das",
+     9.985,
+     10.145
     ],
     [
-     "Brot.",
-     8.115,
-     8.43
+     "ist",
+     10.145,
+     10.275
     ],
     [
-     "Ich",
-     8.63,
-     8.745
+     "auch",
+     10.275,
+     10.41
     ],
     [
-     "höre",
-     8.745,
-     8.975
+     "besser",
+     10.42,
+     10.71
     ],
     [
-     "jede",
-     8.975,
-     9.195
-    ],
-    [
-     "Stufe.",
-     9.195,
-     9.58
+     "so.",
+     10.74,
+     10.89
     ]
    ]
   },
   "l05": {
-   "start": 10.12,
-   "ende": 12.02,
-   "text": "Andere würden die Polizei rufen. Ich koche.",
-   "wer": "erzaehler",
+   "start": 11.24,
+   "ende": 14.07,
+   "text": "Einmal stand er sogar an meinem Bett und wollte sehen, ob ich schlafe.",
    "woerter": [
     [
-     "Andere",
-     10.12,
-     10.395
+     "Einmal",
+     11.24,
+     11.57
     ],
     [
-     "würden",
-     10.395,
-     10.585
+     "stand",
+     11.58,
+     11.845
     ],
     [
-     "die",
-     10.585,
-     10.665
+     "er",
+     11.845,
+     11.925
     ],
     [
-     "Polizei",
-     10.665,
-     11.05
+     "sogar",
+     11.925,
+     12.175
     ],
     [
-     "rufen.",
-     11.1,
-     11.35
+     "an",
+     12.175,
+     12.275
     ],
     [
-     "Ich",
-     11.59,
-     11.715
+     "meinem",
+     12.275,
+     12.53
     ],
     [
-     "koche.",
-     11.715,
-     12.02
+     "Bett",
+     12.54,
+     12.765
+    ],
+    [
+     "und",
+     12.765,
+     12.905
+    ],
+    [
+     "wollte",
+     12.905,
+     13.17
+    ],
+    [
+     "sehen,",
+     13.18,
+     13.425
+    ],
+    [
+     "ob",
+     13.425,
+     13.565
+    ],
+    [
+     "ich",
+     13.565,
+     13.665
+    ],
+    [
+     "schlafe.",
+     13.665,
+     14.07
     ]
    ]
   },
   "l06": {
-   "start": 12.55,
-   "ende": 15.4,
-   "text": "Jeden Abend stelle ich ihm was hin. Suppe. Klöße. Torte.",
-   "wer": "erzaehler",
+   "start": 14.36,
+   "ende": 16.13,
+   "text": "Also habe ich einfach ein bisschen geschnarcht.",
    "woerter": [
     [
-     "Jeden",
-     12.55,
-     12.82
+     "Also",
+     14.36,
+     14.625
     ],
     [
-     "Abend",
-     12.83,
-     13.045
-    ],
-    [
-     "stelle",
-     13.045,
-     13.255
+     "habe",
+     14.625,
+     14.785
     ],
     [
      "ich",
-     13.255,
-     13.355
+     14.785,
+     14.89
     ],
     [
-     "ihm",
-     13.355,
-     13.455
+     "einfach",
+     14.9,
+     15.205
     ],
     [
-     "was",
-     13.455,
-     13.605
+     "ein",
+     15.205,
+     15.275
     ],
     [
-     "hin.",
-     13.605,
-     13.8
+     "bisschen",
+     15.275,
+     15.565
     ],
     [
-     "Suppe.",
-     14.09,
-     14.38
-    ],
-    [
-     "Klöße.",
-     14.53,
-     14.94
-    ],
-    [
-     "Torte.",
-     15.05,
-     15.4
+     "geschnarcht.",
+     15.565,
+     16.13
     ]
    ]
   },
   "l07": {
-   "start": 15.86,
-   "ende": 17.15,
-   "text": "Und jeden Morgen ist der Teller leer.",
-   "wer": "erzaehler",
+   "start": 16.36,
+   "ende": 20.48,
+   "text": "Jeder andere hätte längst die Polizei gerufen. Aber ich habe ihm lieber eine Torte gebacken.",
    "woerter": [
     [
-     "Und",
-     15.86,
-     15.985
+     "Jeder",
+     16.36,
+     16.63
     ],
     [
-     "jeden",
-     15.985,
-     16.215
+     "andere",
+     16.66,
+     16.955
     ],
     [
-     "Morgen",
-     16.215,
-     16.485
+     "hätte",
+     16.955,
+     17.165
     ],
     [
-     "ist",
-     16.485,
-     16.625
+     "längst",
+     17.165,
+     17.415
     ],
     [
-     "der",
-     16.625,
-     16.705
+     "die",
+     17.415,
+     17.53
     ],
     [
-     "Teller",
-     16.705,
-     16.91
+     "Polizei",
+     17.54,
+     17.95
     ],
     [
-     "leer.",
-     16.94,
-     17.15
+     "gerufen.",
+     17.98,
+     18.39
+    ],
+    [
+     "Aber",
+     18.55,
+     18.735
+    ],
+    [
+     "ich",
+     18.735,
+     18.855
+    ],
+    [
+     "habe",
+     18.855,
+     19.025
+    ],
+    [
+     "ihm",
+     19.025,
+     19.18
+    ],
+    [
+     "lieber",
+     19.19,
+     19.46
+    ],
+    [
+     "eine",
+     19.47,
+     19.66
+    ],
+    [
+     "Torte",
+     19.69,
+     20.025
+    ],
+    [
+     "gebacken.",
+     20.025,
+     20.48
     ]
    ]
   },
   "l08": {
-   "start": 17.77,
-   "ende": 20.67,
-   "text": "Am Anfang war er dünn wie ein Besen. Jetzt knarrt die Leiter, wenn er kommt.",
-   "wer": "erzaehler",
+   "start": 20.73,
+   "ende": 22.66,
+   "text": "Seitdem koche ich jeden Abend ein bisschen mehr,",
    "woerter": [
     [
-     "Am",
-     17.77,
-     17.915
+     "Seitdem",
+     20.73,
+     21.1
     ],
     [
-     "Anfang",
-     17.915,
-     18.185
+     "koche",
+     21.11,
+     21.345
     ],
     [
-     "war",
-     18.185,
-     18.295
+     "ich",
+     21.345,
+     21.48
     ],
     [
-     "er",
-     18.295,
-     18.4
+     "jeden",
+     21.49,
+     21.78
     ],
     [
-     "dünn",
-     18.41,
-     18.595
-    ],
-    [
-     "wie",
-     18.595,
-     18.695
+     "Abend",
+     21.79,
+     22.045
     ],
     [
      "ein",
-     18.695,
-     18.835
+     22.045,
+     22.165
     ],
     [
-     "Besen.",
-     18.835,
-     19.14
+     "bisschen",
+     22.165,
+     22.445
     ],
     [
-     "Jetzt",
-     19.38,
-     19.615
-    ],
-    [
-     "knarrt",
-     19.615,
-     19.875
-    ],
-    [
-     "die",
-     19.875,
-     19.945
-    ],
-    [
-     "Leiter,",
-     19.945,
-     20.195
-    ],
-    [
-     "wenn",
-     20.195,
-     20.325
-    ],
-    [
-     "er",
-     20.325,
-     20.405
-    ],
-    [
-     "kommt.",
-     20.405,
-     20.67
+     "mehr,",
+     22.445,
+     22.66
     ]
    ]
   },
   "l09": {
-   "start": 21.21,
-   "ende": 22.54,
-   "text": "Sein Gürtel hat schon zwei neue Löcher.",
-   "wer": "erzaehler",
+   "start": 22.67,
+   "ende": 24.98,
+   "text": "und mittlerweile stöhnt schon die Leiter, wenn er runterkommt.",
    "woerter": [
     [
-     "Sein",
-     21.21,
-     21.375
+     "und",
+     22.67,
+     22.805
     ],
     [
-     "Gürtel",
-     21.375,
-     21.595
+     "mittlerweile",
+     22.805,
+     23.28
     ],
     [
-     "hat",
-     21.595,
-     21.725
+     "stöhnt",
+     23.29,
+     23.635
     ],
     [
      "schon",
-     21.725,
-     21.86
+     23.635,
+     23.775
     ],
     [
-     "zwei",
-     21.87,
-     22.06
+     "die",
+     23.775,
+     23.875
     ],
     [
-     "neue",
-     22.09,
-     22.295
+     "Leiter,",
+     23.875,
+     24.175
     ],
     [
-     "Löcher.",
-     22.295,
-     22.54
+     "wenn",
+     24.175,
+     24.315
+    ],
+    [
+     "er",
+     24.315,
+     24.375
+    ],
+    [
+     "runterkommt.",
+     24.375,
+     24.98
     ]
    ]
   },
   "l10": {
-   "start": 23.01,
-   "ende": 26.0,
-   "text": "In der Zeitung steht nichts. Niemand sucht ihn. Das beruhigt mich.",
-   "wer": "erzaehler",
+   "start": 25.17,
+   "ende": 27.9,
+   "text": "Ich habe sogar in der Zeitung nachgesehen, ob ihn jemand vermisst.",
    "woerter": [
     [
-     "In",
-     23.01,
-     23.085
+     "Ich",
+     25.17,
+     25.275
+    ],
+    [
+     "habe",
+     25.275,
+     25.465
+    ],
+    [
+     "sogar",
+     25.465,
+     25.675
+    ],
+    [
+     "in",
+     25.675,
+     25.755
     ],
     [
      "der",
-     23.085,
-     23.195
+     25.755,
+     25.88
     ],
     [
      "Zeitung",
-     23.195,
-     23.485
+     25.91,
+     26.275
     ],
     [
-     "steht",
-     23.485,
-     23.705
+     "nachgesehen,",
+     26.275,
+     26.88
     ],
     [
-     "nichts.",
-     23.705,
-     23.94
+     "ob",
+     26.95,
+     27.105
     ],
     [
-     "Niemand",
-     24.32,
-     24.595
+     "ihn",
+     27.105,
+     27.215
     ],
     [
-     "sucht",
-     24.595,
-     24.835
+     "jemand",
+     27.215,
+     27.475
     ],
     [
-     "ihn.",
-     24.835,
-     24.97
-    ],
-    [
-     "Das",
-     25.29,
-     25.455
-    ],
-    [
-     "beruhigt",
-     25.455,
-     25.805
-    ],
-    [
-     "mich.",
-     25.805,
-     26.0
+     "vermisst.",
+     27.475,
+     27.9
     ]
    ]
   },
   "l11": {
-   "start": 26.5,
-   "ende": 28.17,
-   "text": "Aber heute Nacht steht er plötzlich an meinem Bett.",
-   "wer": "erzaehler",
+   "start": 28.11,
+   "ende": 29.92,
+   "text": "Aber da steht nichts, und das beruhigt mich sehr.",
    "woerter": [
     [
      "Aber",
-     26.5,
-     26.655
+     28.11,
+     28.255
     ],
     [
-     "heute",
-     26.655,
-     26.875
-    ],
-    [
-     "Nacht",
-     26.875,
-     27.085
+     "da",
+     28.255,
+     28.36
     ],
     [
      "steht",
-     27.085,
-     27.265
+     28.37,
+     28.665
     ],
     [
-     "er",
-     27.265,
-     27.335
+     "nichts,",
+     28.665,
+     28.915
     ],
     [
-     "plötzlich",
-     27.335,
-     27.665
+     "und",
+     28.915,
+     29.045
     ],
     [
-     "an",
-     27.665,
-     27.745
+     "das",
+     29.045,
+     29.195
     ],
     [
-     "meinem",
-     27.745,
-     27.955
+     "beruhigt",
+     29.195,
+     29.525
     ],
     [
-     "Bett.",
-     27.955,
-     28.17
+     "mich",
+     29.525,
+     29.675
+    ],
+    [
+     "sehr.",
+     29.675,
+     29.92
     ]
    ]
   },
   "l12": {
-   "start": 28.33,
-   "ende": 30.12,
-   "text": "Wachen Sie auf! Sie müssen hier raus!",
-   "wer": "fremder",
+   "start": 30.31,
+   "ende": 33.7,
+   "text": "Und dann rüttelt er mich mitten in der Nacht plötzlich wach, ist kreidebleich und flüstert:",
    "woerter": [
     [
-     "Wachen",
-     28.33,
-     28.605
+     "Und",
+     30.31,
+     30.415
     ],
     [
-     "Sie",
-     28.605,
-     28.72
+     "dann",
+     30.415,
+     30.575
     ],
     [
-     "auf!",
-     28.75,
-     29.1
+     "rüttelt",
+     30.575,
+     30.875
     ],
     [
-     "Sie",
-     29.25,
-     29.385
+     "er",
+     30.875,
+     30.945
     ],
     [
-     "müssen",
-     29.385,
-     29.615
+     "mich",
+     30.945,
+     31.12
     ],
     [
-     "hier",
-     29.615,
-     29.725
+     "mitten",
+     31.13,
+     31.375
     ],
     [
-     "raus!",
-     29.725,
-     30.12
+     "in",
+     31.375,
+     31.465
+    ],
+    [
+     "der",
+     31.465,
+     31.565
+    ],
+    [
+     "Nacht",
+     31.565,
+     31.795
+    ],
+    [
+     "plötzlich",
+     31.795,
+     32.195
+    ],
+    [
+     "wach,",
+     32.195,
+     32.42
+    ],
+    [
+     "ist",
+     32.45,
+     32.615
+    ],
+    [
+     "kreidebleich",
+     32.615,
+     33.165
+    ],
+    [
+     "und",
+     33.165,
+     33.295
+    ],
+    [
+     "flüstert:",
+     33.295,
+     33.7
     ]
    ]
   },
   "l13": {
-   "start": 30.35,
-   "ende": 33.72,
-   "text": "In Ihrem Keller ist jemand! Es kratzt an der Tür. Jede Nacht.",
-   "wer": "fremder",
+   "start": 33.93,
+   "ende": 37.7,
+   "text": "Sie müssen hier sofort raus. In Ihrem Keller ist jemand, da kratzt es jede Nacht an der Tür,",
    "woerter": [
     [
+     "Sie",
+     33.93,
+     34.035
+    ],
+    [
+     "müssen",
+     34.035,
+     34.285
+    ],
+    [
+     "hier",
+     34.285,
+     34.395
+    ],
+    [
+     "sofort",
+     34.395,
+     34.715
+    ],
+    [
+     "raus.",
+     34.715,
+     35.02
+    ],
+    [
      "In",
-     30.35,
-     30.465
+     35.19,
+     35.335
     ],
     [
      "Ihrem",
-     30.465,
-     30.68
+     35.335,
+     35.52
     ],
     [
      "Keller",
-     30.69,
-     30.935
+     35.53,
+     35.795
     ],
     [
      "ist",
-     30.935,
-     31.095
+     35.795,
+     35.935
     ],
     [
-     "jemand!",
-     31.095,
-     31.46
+     "jemand,",
+     35.935,
+     36.205
     ],
     [
-     "Es",
-     31.76,
-     31.925
+     "da",
+     36.205,
+     36.32
     ],
     [
      "kratzt",
-     31.925,
-     32.275
+     36.33,
+     36.675
+    ],
+    [
+     "es",
+     36.675,
+     36.805
+    ],
+    [
+     "jede",
+     36.805,
+     37.015
+    ],
+    [
+     "Nacht",
+     37.015,
+     37.235
     ],
     [
      "an",
-     32.275,
-     32.365
+     37.235,
+     37.325
     ],
     [
      "der",
-     32.365,
-     32.485
+     37.325,
+     37.44
     ],
     [
-     "Tür.",
-     32.485,
-     32.77
-    ],
-    [
-     "Jede",
-     33.13,
-     33.395
-    ],
-    [
-     "Nacht.",
-     33.395,
-     33.72
+     "Tür,",
+     37.45,
+     37.7
     ]
    ]
   },
   "l14": {
-   "start": 34.15,
-   "ende": 35.86,
-   "text": "Und heute kamen Finger unter der Tür durch!",
-   "wer": "fremder",
+   "start": 37.73,
+   "ende": 39.66,
+   "text": "und gerade eben kamen unten Finger durch!",
    "woerter": [
     [
-     "Und",
-     34.15,
-     34.275
+     "und",
+     37.73,
+     37.875
     ],
     [
-     "heute",
-     34.275,
-     34.525
+     "gerade",
+     37.875,
+     38.24
+    ],
+    [
+     "eben",
+     38.27,
+     38.48
     ],
     [
      "kamen",
-     34.525,
-     34.8
+     38.49,
+     38.835
+    ],
+    [
+     "unten",
+     38.835,
+     39.08
     ],
     [
      "Finger",
-     34.81,
-     35.04
-    ],
-    [
-     "unter",
-     35.05,
-     35.225
-    ],
-    [
-     "der",
-     35.225,
-     35.355
-    ],
-    [
-     "Tür",
-     35.355,
-     35.555
+     39.13,
+     39.38
     ],
     [
      "durch!",
-     35.555,
-     35.86
+     39.39,
+     39.66
     ]
    ]
   },
   "l15": {
-   "start": 36.61,
-   "ende": 39.48,
-   "text": "Er zittert. Er hätte längst abhauen können. Aber er wollte mich retten.",
-   "wer": "erzaehler",
+   "start": 39.85,
+   "ende": 42.82,
+   "text": "Der arme Kerl hätte einfach abhauen können, aber er will mich retten.",
    "woerter": [
     [
-     "Er",
-     36.61,
-     36.72
+     "Der",
+     39.85,
+     39.98
     ],
     [
-     "zittert.",
-     36.77,
-     37.14
+     "arme",
+     40.01,
+     40.24
     ],
     [
-     "Er",
-     37.47,
-     37.555
+     "Kerl",
+     40.25,
+     40.505
     ],
     [
      "hätte",
-     37.555,
-     37.755
+     40.505,
+     40.72
     ],
     [
-     "längst",
-     37.755,
-     38.035
+     "einfach",
+     40.73,
+     41.04
     ],
     [
      "abhauen",
-     38.035,
-     38.365
+     41.05,
+     41.435
     ],
     [
-     "können.",
-     38.365,
-     38.585
+     "können,",
+     41.435,
+     41.74
     ],
     [
-     "Aber",
-     38.585,
-     38.725
+     "aber",
+     41.85,
+     42.035
     ],
     [
      "er",
-     38.725,
-     38.805
+     42.035,
+     42.135
     ],
     [
-     "wollte",
-     38.805,
-     39.045
+     "will",
+     42.135,
+     42.295
     ],
     [
      "mich",
-     39.045,
-     39.195
+     42.295,
+     42.48
     ],
     [
      "retten.",
-     39.195,
-     39.48
+     42.49,
+     42.82
     ]
    ]
   },
   "l16": {
-   "start": 40.07,
-   "ende": 41.92,
-   "text": "Ach, Junge, sage ich. Das ist doch nur meine Frau.",
-   "wer": "erzaehler",
+   "start": 43.07,
+   "ende": 44.44,
+   "text": "Da tut er mir fast ein bisschen leid.",
    "woerter": [
     [
-     "Ach,",
-     40.07,
-     40.26
+     "Da",
+     43.07,
+     43.2
     ],
     [
-     "Junge,",
-     40.27,
-     40.515
+     "tut",
+     43.21,
+     43.385
     ],
     [
-     "sage",
-     40.515,
-     40.725
+     "er",
+     43.385,
+     43.445
     ],
     [
-     "ich.",
-     40.725,
-     40.86
+     "mir",
+     43.445,
+     43.575
     ],
     [
-     "Das",
-     41.07,
-     41.215
+     "fast",
+     43.575,
+     43.815
     ],
     [
-     "ist",
-     41.215,
-     41.345
+     "ein",
+     43.815,
+     43.875
     ],
     [
-     "doch",
-     41.345,
-     41.435
+     "bisschen",
+     43.875,
+     44.155
     ],
     [
-     "nur",
-     41.435,
-     41.525
-    ],
-    [
-     "meine",
-     41.525,
-     41.715
-    ],
-    [
-     "Frau.",
-     41.715,
-     41.92
+     "leid.",
+     44.155,
+     44.44
     ]
    ]
   },
   "l17": {
-   "start": 42.74,
-   "ende": 45.48,
-   "text": "Vierzig Jahre sind wir verheiratet. Nur beim Essen ist sie schwierig.",
-   "wer": "erzaehler",
+   "start": 44.73,
+   "ende": 46.74,
+   "text": "Ach, Junge, sage ich, das ist doch nur meine Frau.",
    "woerter": [
     [
-     "Vierzig",
-     42.74,
-     43.055
+     "Ach,",
+     44.73,
+     44.9
     ],
     [
-     "Jahre",
-     43.055,
-     43.285
+     "Junge,",
+     44.93,
+     45.2
     ],
     [
-     "sind",
-     43.285,
-     43.405
+     "sage",
+     45.21,
+     45.475
     ],
     [
-     "wir",
-     43.405,
-     43.515
+     "ich,",
+     45.475,
+     45.635
     ],
     [
-     "verheiratet.",
-     43.515,
-     44.07
-    ],
-    [
-     "Nur",
-     44.37,
-     44.515
-    ],
-    [
-     "beim",
-     44.515,
-     44.675
-    ],
-    [
-     "Essen",
-     44.675,
-     44.885
+     "das",
+     45.755,
+     45.915
     ],
     [
      "ist",
-     44.885,
-     45.015
+     45.915,
+     46.025
     ],
     [
-     "sie",
-     45.015,
-     45.095
+     "doch",
+     46.025,
+     46.155
     ],
     [
-     "schwierig.",
-     45.095,
-     45.48
+     "nur",
+     46.155,
+     46.275
+    ],
+    [
+     "meine",
+     46.275,
+     46.5
+    ],
+    [
+     "Frau.",
+     46.53,
+     46.74
     ]
    ]
   },
   "l18": {
-   "start": 45.89,
-   "ende": 48.6,
-   "text": "Seit drei Wochen hat sie nichts gegessen. Der Letzte war ihr zu dünn.",
-   "wer": "erzaehler",
+   "start": 47.01,
+   "ende": 50.16,
+   "text": "Wir sind seit vierzig Jahren verheiratet, und sie ist wirklich eine ganz Liebe.",
    "woerter": [
     [
-     "Seit",
-     45.89,
-     46.055
+     "Wir",
+     47.01,
+     47.165
     ],
     [
-     "drei",
-     46.055,
-     46.22
+     "sind",
+     47.165,
+     47.325
     ],
     [
-     "Wochen",
-     46.25,
-     46.485
+     "seit",
+     47.325,
+     47.515
     ],
     [
-     "hat",
-     46.485,
-     46.605
+     "vierzig",
+     47.515,
+     47.845
+    ],
+    [
+     "Jahren",
+     47.845,
+     48.065
+    ],
+    [
+     "verheiratet,",
+     48.065,
+     48.645
+    ],
+    [
+     "und",
+     48.645,
+     48.765
     ],
     [
      "sie",
-     46.605,
-     46.675
+     48.765,
+     48.875
     ],
     [
-     "nichts",
-     46.675,
-     46.875
+     "ist",
+     48.875,
+     49.055
     ],
     [
-     "gegessen.",
-     46.875,
-     47.28
+     "wirklich",
+     49.055,
+     49.395
     ],
     [
-     "Der",
-     47.59,
-     47.725
+     "eine",
+     49.395,
+     49.56
     ],
     [
-     "Letzte",
-     47.725,
-     48.005
+     "ganz",
+     49.57,
+     49.875
     ],
     [
-     "war",
-     48.005,
-     48.145
-    ],
-    [
-     "ihr",
-     48.145,
-     48.235
-    ],
-    [
-     "zu",
-     48.235,
-     48.36
-    ],
-    [
-     "dünn.",
-     48.37,
-     48.6
+     "Liebe.",
+     49.875,
+     50.16
     ]
    ]
   },
   "l19": {
-   "start": 49.32,
-   "ende": 51.11,
-   "text": "Er schaut zur Haustür. Abgeschlossen.",
-   "wer": "erzaehler",
+   "start": 50.4,
+   "ende": 53.9,
+   "text": "Nur beim Essen ist sie furchtbar wählerisch. Der Letzte war ihr zum Beispiel zu dünn.",
    "woerter": [
     [
-     "Er",
-     49.32,
-     49.425
+     "Nur",
+     50.4,
+     50.585
     ],
     [
-     "schaut",
-     49.425,
-     49.645
+     "beim",
+     50.585,
+     50.77
     ],
     [
-     "zur",
-     49.645,
-     49.735
+     "Essen",
+     50.78,
+     51.015
     ],
     [
-     "Haustür.",
-     49.735,
-     50.13
+     "ist",
+     51.015,
+     51.135
     ],
     [
-     "Abgeschlossen.",
-     50.52,
-     51.11
+     "sie",
+     51.135,
+     51.21
+    ],
+    [
+     "furchtbar",
+     51.24,
+     51.625
+    ],
+    [
+     "wählerisch.",
+     51.625,
+     52.07
+    ],
+    [
+     "Der",
+     52.385,
+     52.505
+    ],
+    [
+     "Letzte",
+     52.505,
+     52.825
+    ],
+    [
+     "war",
+     52.825,
+     52.975
+    ],
+    [
+     "ihr",
+     52.975,
+     53.075
+    ],
+    [
+     "zum",
+     53.075,
+     53.215
+    ],
+    [
+     "Beispiel",
+     53.215,
+     53.52
+    ],
+    [
+     "zu",
+     53.53,
+     53.66
+    ],
+    [
+     "dünn.",
+     53.67,
+     53.9
     ]
    ]
   },
   "l20": {
-   "start": 51.59,
-   "ende": 52.48,
-   "text": "Er schaut auf seinen Bauch.",
-   "wer": "erzaehler",
+   "start": 54.29,
+   "ende": 56.99,
+   "text": "Da rennt er zur Haustür, aber die habe ich natürlich abgeschlossen.",
    "woerter": [
     [
-     "Er",
-     51.59,
-     51.695
+     "Da",
+     54.29,
+     54.41
     ],
     [
-     "schaut",
-     51.695,
-     51.895
+     "rennt",
+     54.44,
+     54.675
     ],
     [
-     "auf",
-     51.895,
-     51.985
+     "er",
+     54.675,
+     54.77
     ],
     [
-     "seinen",
-     51.985,
-     52.195
+     "zur",
+     54.78,
+     54.935
     ],
     [
-     "Bauch.",
-     52.195,
-     52.48
+     "Haustür,",
+     54.935,
+     55.385
+    ],
+    [
+     "aber",
+     55.385,
+     55.55
+    ],
+    [
+     "die",
+     55.58,
+     55.71
+    ],
+    [
+     "habe",
+     55.72,
+     55.875
+    ],
+    [
+     "ich",
+     55.875,
+     55.975
+    ],
+    [
+     "natürlich",
+     55.975,
+     56.35
+    ],
+    [
+     "abgeschlossen.",
+     56.36,
+     56.99
     ]
    ]
   },
   "l21": {
-   "start": 53.05,
-   "ende": 55.21,
-   "text": "Und dann versteht er die Torte. Kluger Junge.",
-   "wer": "erzaehler",
+   "start": 57.22,
+   "ende": 59.99,
+   "text": "Und dann schaut er ganz langsam an sich runter, auf seinen dicken Bauch,",
    "woerter": [
     [
      "Und",
-     53.05,
-     53.175
+     57.22,
+     57.355
     ],
     [
      "dann",
-     53.175,
-     53.325
+     57.355,
+     57.505
     ],
     [
-     "versteht",
-     53.325,
-     53.645
+     "schaut",
+     57.505,
+     57.735
     ],
     [
      "er",
-     53.645,
-     53.715
+     57.735,
+     57.83
     ],
     [
-     "die",
-     53.715,
-     53.8
+     "ganz",
+     57.84,
+     58.165
     ],
     [
-     "Torte.",
-     53.81,
-     54.14
+     "langsam",
+     58.165,
+     58.515
     ],
     [
-     "Kluger",
-     54.64,
-     54.965
+     "an",
+     58.515,
+     58.625
     ],
     [
-     "Junge.",
-     54.965,
-     55.21
+     "sich",
+     58.625,
+     58.785
+    ],
+    [
+     "runter,",
+     58.785,
+     59.07
+    ],
+    [
+     "auf",
+     59.08,
+     59.215
+    ],
+    [
+     "seinen",
+     59.215,
+     59.425
+    ],
+    [
+     "dicken",
+     59.425,
+     59.685
+    ],
+    [
+     "Bauch,",
+     59.685,
+     59.99
     ]
    ]
   },
   "l22": {
-   "start": 55.71,
-   "ende": 56.84,
-   "text": "Ich schiebe die drei Riegel auf.",
-   "wer": "erzaehler",
+   "start": 60.16,
+   "ende": 62.03,
+   "text": "und auf einmal versteht er die Sache mit der Torte.",
    "woerter": [
     [
-     "Ich",
-     55.71,
-     55.835
+     "und",
+     60.16,
+     60.285
     ],
     [
-     "schiebe",
-     55.835,
-     56.055
+     "auf",
+     60.285,
+     60.41
+    ],
+    [
+     "einmal",
+     60.42,
+     60.665
+    ],
+    [
+     "versteht",
+     60.665,
+     61.025
+    ],
+    [
+     "er",
+     61.025,
+     61.095
     ],
     [
      "die",
-     56.055,
-     56.145
+     61.095,
+     61.19
     ],
     [
-     "drei",
-     56.145,
-     56.32
+     "Sache",
+     61.2,
+     61.435
     ],
     [
-     "Riegel",
-     56.35,
-     56.615
+     "mit",
+     61.435,
+     61.545
     ],
     [
-     "auf.",
-     56.615,
-     56.84
+     "der",
+     61.545,
+     61.665
+    ],
+    [
+     "Torte.",
+     61.665,
+     62.03
     ]
    ]
   },
   "l23": {
-   "start": 57.41,
-   "ende": 58.99,
-   "text": "Schatz? Essen ist fertig!",
-   "wer": "erzaehler",
+   "start": 62.44,
+   "ende": 66.73,
+   "text": "Also schiebe ich an der Kellertür die drei Riegel auf und rufe runter: Schatz, Essen ist fertig!",
    "woerter": [
     [
-     "Schatz?",
-     57.41,
-     57.74
+     "Also",
+     62.44,
+     62.65
+    ],
+    [
+     "schiebe",
+     62.66,
+     62.925
+    ],
+    [
+     "ich",
+     62.925,
+     63.035
+    ],
+    [
+     "an",
+     63.035,
+     63.135
+    ],
+    [
+     "der",
+     63.135,
+     63.245
+    ],
+    [
+     "Kellertür",
+     63.245,
+     63.695
+    ],
+    [
+     "die",
+     63.695,
+     63.805
+    ],
+    [
+     "drei",
+     63.805,
+     64.01
+    ],
+    [
+     "Riegel",
+     64.08,
+     64.39
+    ],
+    [
+     "auf",
+     64.44,
+     64.635
+    ],
+    [
+     "und",
+     64.635,
+     64.755
+    ],
+    [
+     "rufe",
+     64.755,
+     64.985
+    ],
+    [
+     "runter:",
+     64.985,
+     65.27
+    ],
+    [
+     "Schatz,",
+     65.58,
+     65.89
     ],
     [
      "Essen",
-     58.16,
-     58.415
+     65.98,
+     66.205
     ],
     [
      "ist",
-     58.415,
-     58.575
+     66.205,
+     66.345
     ],
     [
      "fertig!",
-     58.575,
-     58.99
+     66.345,
+     66.73
     ]
    ]
   },
   "l24": {
-   "start": 59.76,
-   "ende": 61.05,
-   "text": "Der Dachboden ist übrigens wieder frei.",
-   "wer": "erzaehler",
+   "start": 67.06,
+   "ende": 68.955,
+   "text": "Jetzt ist es auf dem Dachboden wieder schön ruhig.",
    "woerter": [
     [
-     "Der",
-     59.76,
-     59.895
-    ],
-    [
-     "Dachboden",
-     59.895,
-     60.315
+     "Jetzt",
+     67.06,
+     67.295
     ],
     [
      "ist",
-     60.315,
-     60.415
+     67.295,
+     67.425
     ],
     [
-     "übrigens",
-     60.415,
-     60.685
+     "es",
+     67.425,
+     67.525
+    ],
+    [
+     "auf",
+     67.525,
+     67.635
+    ],
+    [
+     "dem",
+     67.635,
+     67.735
+    ],
+    [
+     "Dachboden",
+     67.735,
+     68.195
     ],
     [
      "wieder",
-     60.685,
-     60.85
+     68.195,
+     68.39
     ],
     [
-     "frei.",
-     60.86,
-     61.05
+     "schön",
+     68.4,
+     68.645
+    ],
+    [
+     "ruhig.",
+     68.645,
+     68.955
     ]
    ]
   },
   "l25": {
-   "start": 61.62,
-   "ende": 62.35,
-   "text": "Isst du gern Torte?",
-   "wer": "erzaehler",
+   "start": 69.11,
+   "ende": 71.06,
+   "text": "Nur gestern Nacht, da hat die Leiter wieder geknarrt.",
    "woerter": [
     [
-     "Isst",
-     61.62,
-     61.785
+     "Nur",
+     69.11,
+     69.26
     ],
     [
-     "du",
-     61.785,
-     61.845
+     "gestern",
+     69.27,
+     69.635
     ],
     [
-     "gern",
-     61.845,
-     62.035
+     "Nacht,",
+     69.635,
+     69.855
     ],
     [
-     "Torte?",
-     62.035,
-     62.35
+     "da",
+     69.855,
+     69.915
+    ],
+    [
+     "hat",
+     69.915,
+     70.035
+    ],
+    [
+     "die",
+     70.035,
+     70.135
+    ],
+    [
+     "Leiter",
+     70.135,
+     70.395
+    ],
+    [
+     "wieder",
+     70.395,
+     70.575
+    ],
+    [
+     "geknarrt.",
+     70.575,
+     71.06
+    ]
+   ]
+  },
+  "l26": {
+   "start": 71.27,
+   "ende": 72.86,
+   "text": "Ich glaube, ich backe mal eine Torte.",
+   "woerter": [
+    [
+     "Ich",
+     71.27,
+     71.4
+    ],
+    [
+     "glaube,",
+     71.41,
+     71.705
+    ],
+    [
+     "ich",
+     71.705,
+     71.82
+    ],
+    [
+     "backe",
+     71.85,
+     72.075
+    ],
+    [
+     "mal",
+     72.075,
+     72.275
+    ],
+    [
+     "eine",
+     72.275,
+     72.46
+    ],
+    [
+     "Torte.",
+     72.47,
+     72.86
     ]
    ]
   }
