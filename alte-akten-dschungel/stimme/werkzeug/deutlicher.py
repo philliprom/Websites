@@ -3,8 +3,8 @@
   vx/bin/python deutlicher.py <ein.wav> <ein.json> <aus.wav> <aus.json> <stelle> …
 
 Eine Stelle ist entweder
-  absatz:<wort davor>:<wort>:<ms>[:puls]     kleiner Stimmabsatz vor einem Wort mit Vokal am Anfang („reichst ihr“ klang wie „reichst dir“);
-                                             mit „puls“ geht dem Vokal ein leiser Knarrpuls voraus, so wie beim echten Knacklaut
+  absatz:<wort davor>:<wort>:<ms>            kleiner Stimmabsatz vor einem Wort mit Vokal am Anfang („reichst ihr“ klang wie „reichst dir“):
+                                             Lücke, ein leiser Knarrpuls wie beim echten Knacklaut, harter Einsatz, der Vokal ein Drittel länger
   laenger:<wort davor>:<wort>:<faktor>       der stimmhafte Teil des Wortes wird gedehnt („vor Schreck“ klang wie „verschreckt“)
 Den Platz dafür gibt die nächste ruhige Stelle von mindestens 0,12 s her, danach stimmen alle Wortzeiten wieder. Das Wasserzeichen bleibt erhalten.
 """
@@ -30,25 +30,26 @@ def main():
     W = K["woerter"]
     laenge = len(x)
     for stelle in sys.argv[5:]:
-        art, davor, wort, mass, *rest = stelle.split(":")
+        art, davor, wort, mass = stelle.split(":")
         i = next(k for k in range(1, len(W)) if rein(W[k][0]) == rein(wort) and rein(W[k - 1][0]) == rein(davor))
         p = parselmouth.Sound(x[int((W[i][1] - .3) * sr):int((W[i][2] + .3) * sr)].astype("float64"), sr).to_pitch_ac(.002, 65, voicing_threshold=.3, pitch_ceiling=300)
         T, F = p.xs() + W[i][1] - .3, p.selected_array["frequency"]
         if art == "absatz":
-            an = next(t for t, f in zip(T, F) if f > 0 and t >= W[i][1] - .035)             # hier setzt der Vokal ein
-            c, n = int((an + .003) * sr), int(float(mass) / 1000 * sr)
-            links, rechts = x[:c - int(.004 * sr)].copy(), x[c:].copy()
-            f = int(.004 * sr)
+            c = int(next(t for t, f in zip(T, F) if f > 0 and t >= W[i][1] - .035) * sr)      # hier setzt der Vokal ein
+            links = x[:c - int(.003 * sr)].copy()
+            f, m = int(.004 * sr), int(.002 * sr)
             links[-f:] *= np.linspace(1, 0, f)
-            rechts[:int(.002 * sr)] *= np.linspace(0, 1, int(.002 * sr))
-            luecke = np.random.default_rng(5).normal(0, 10 ** (-62 / 20), n + int(.004 * sr)).astype("f")
-            if rest and rest[0] == "puls":
-                T0 = int(sr / max(80, F[np.argmin(abs(T - an - .02))]))
-                a = c + int(.012 * sr)
-                q = x[a:a + T0] * np.hanning(T0) * .45
-                o = len(luecke) - int(1.9 * T0)
-                luecke[max(0, o):max(0, o) + T0] += q[:len(luecke) - max(0, o)]
-            y = np.concatenate([links, luecke, rechts])
+            e_ = int((W[i][2] + .027) * sr)
+            v = x[c + int(.016 * sr):e_].copy()                                         # weicher Anlauf weg
+            z = D.dehnen(np.concatenate([np.zeros(2400, "f"), v, x[e_:e_ + 2400]]), sr, 1.3)
+            q = z[3120:3120 + int(len(v) * 1.3)].copy()
+            q[-f:] = q[-f:] * np.linspace(1, 0, f) + v[-f:] * np.linspace(0, 1, f)
+            q[:m] *= np.linspace(0, 1, m)
+            luecke = np.random.default_rng(5).normal(0, 10 ** (-62 / 20), int(float(mass) / 1000 * sr)).astype("f")
+            T0, a = int(sr / max(80, F[np.argmin(abs(T - c / sr - .02))])), c + int(.030 * sr)
+            o = len(luecke) - int(1.9 * T0)
+            luecke[o:o + T0] += x[a:a + T0] * np.hanning(T0) * .6                        # Knarrpuls
+            y = np.concatenate([links, luecke, q, x[e_:]])
             grenze, dazu = c, len(y) - len(x)
         else:
             m = [t for t, f in zip(T, F) if f > 0 and W[i][1] - .02 <= t <= W[i][2] + .03]
