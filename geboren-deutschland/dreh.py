@@ -24,7 +24,7 @@ def rechne(W, sid, t, u, T, nr, ziel, groesse):
     look = {"schnee": T + 4., **stelle(W, sid, t, u, T)}; S = K.rechnen(EXR); P = K.panel(S, look, nr, groesse); cv2.imwrite(ziel, P[..., ::-1], [1, 95])
 
 
-B.leeren()
+cv2.setNumThreads(F); B.leeren()
 if art == "probe":
     ids, ant, ordner = sys.argv[3:6]; br = int(sys.argv[6]) if len(sys.argv) > 6 else 405; os.makedirs(ordner, exist_ok=True); K.einrichten(br, PR, F); W = R.WELTEN[welt](); print(welt, "gebaut", round(time.time() - t0, 1), flush=True); L = [p[0] for p in R.PLAN if p[1] == welt] if ids == "alle" else ids.split(","); D = json.load(open(HIER + "/build/plan.json")) if os.path.exists(HIER + "/build/plan.json") else {}
     for sid in L:

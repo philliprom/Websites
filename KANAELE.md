@@ -383,7 +383,8 @@ nacheinander gehen. Die Einbett-Seiten von Profilen antworten nach etwa sechs Ab
   alle 1,5 bis 5 s. Zwei Figuren, wenige Orte. Runde fette Untertitel mit zwei bis vier Wörtern und farbigem Schlüsselwort.
 - **Kommentare:** nur 58, die Reichweite kommt vom Anschauen und Teilen, nicht vom Streiten.
 - **Ton:** 12 Pausen über 0,45 s, zusammen 28 s von 72 s, und darin liegen leise, tiefe Töne (vor allem 60 bis 300 Hz) knapp unter Sprachpegel:
-  dunkle Musik trägt die Pausen. Unsere beiden Videos haben nur Stimme und deshalb kurze Pausen; das ist der größte Unterschied zum Fund.
+  dunkle Musik trägt die Pausen. Unsere beiden Videos haben nur Stimme. **Gelernt am 29.12.:** Ohne Musik wirkt jede Pause wie ein Loch; Mini-Sätze mit Pausen dazwischen
+  lassen sich nur mit Musikteppich nachbauen. Reine Stimme braucht eine durchgehende Erzählung (siehe unten).
 
 ### Vergleichstest A gegen B
 
@@ -393,6 +394,21 @@ nacheinander gehen. Die Einbett-Seiten von Profilen antworten nach etwa sechs Ab
 | Idee | Vorschlag aus dem Nischenvergleich: echte Regel der Rauhnächte | eigener Stoff in der Machart des Fundes |
 | Bild | fast schwarz-weiß wie ein alter Stich, nur Rot leuchtet | kräftige Farben, Haus im Querschnitt |
 | Frist | vor Silvester, spätestens bis 6.1. | keine |
+
+**Rückmeldung des Nutzers zu Fassung 1 (29.12.):** A „eine Vollkatastrophe von den Pausen her“, B „ganz in Ordnung vom Videostil her, aber
+trotzdem nicht so das, was mich begeistert“, bei beiden: „vor allem achte auf die Sprache“. Nachgemessen (Stille ab 0,12 s im fertigen Ton):
+
+| | Stille | längste | Pausen über 0,45 s | Wörter je Minute |
+|---|---|---|---|---|
+| Rote Akten mit Stimme B (gefielen) | 1–5 % | 0,16–0,25 s | 0 | 212–247 |
+| Raclette, Silvester | 6–10 % | 0,31–0,34 s | 0 | 228–234 |
+| A, Fassung 1 | 17 % | 0,78 s | 6 | 209 |
+| B, Fassung 1 | 23 % | 0,76 s | 5 | 207 |
+| A, Fassung 2 | @A@ |
+| B, Fassung 2 | @B@ |
+
+Fassung 2 beider Videos: neuer, durchgehend erzählter Text, keine eingefügte Stille, bei B nur noch eine Stimme und eine neue, bösere Geschichte.
+Die Pausen gehören seitdem zur Endkontrolle: höchstens 7 % Stille, kein Loch über 0,40 s, mindestens 220 Wörter je Minute.
 
 Fair vergleichen heißt: gleiche Uhrzeit an zwei Tagen hintereinander, beide mit „KI-generierte Inhalte“, Zahlen jeweils nach 24 h ablesen.
 Wichtiger als die Aufrufe sind dabei die durchschnittliche Wiedergabezeit und der Anteil, der ganz zu Ende schaut.

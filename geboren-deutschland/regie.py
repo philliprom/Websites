@@ -133,7 +133,7 @@ def h03(W, t, u, T):
     A.pose(ort=(-.74, -.42, 0), dreh=166, lehn=-2, hand_l=((-.64, -.07, 1.86 + z), (.1, .5, 1), (0, 1, 0), "zart"), hand_r=((-.82, -.07, 1.85 + z), (0, .5, 1), (0, 1, 0), "zart"), kopf=(-16, 4, 0)); K.pose(ort=(.62, -.95, 0), dreh=172 + 6 * math.sin(T), kopf=(-12, 0, 0)); B.kamera(mi((.0, -4.60, 1.12), (.0, -4.25, 1.12), st(u)), (.0, .0, 1.04), 41); return dict(palette=NACHT, kraft=1.5, vig=.6)
 
 
-def h05(W, t, u, T):
+def h17(W, t, u, T):
     """„Todesurteil“: näher dran, der Schatten schießt hoch, Geweih und Krallen ragen über die Leine"""
     r = h03(W, t, u, T); a = ruck(T, wt("l01", 5) - .06, .35); g = W.R["gestalt"]; g.location = (.10 + .03 * math.sin(T * 2.3), .70 - .14 * u, mi(1.17, 1.40, a) + .04 * u); g.rotation_euler = (math.radians(5 * u), math.radians(3 * math.sin(T * 2.1)), math.radians(9 * math.sin(T * 1.7))); g.scale = (.96,) * 3; W.fig["kind"].pose(ort=(.42, -.95, 0), dreh=176, kopf=(-22, 0, 0)); B.kamera(mi((.10, -2.72, 1.20), (.10, -2.45, 1.23), st(u)), (.06, 0, 1.36), 41, -4); return r
 
@@ -228,7 +228,7 @@ def _druck(L, a, m, T):
 def h14(W, t, u, T):
     """ein Gesicht und zwei Hände drücken sich durch das Laken"""
     W.licht(vorn=.10, hinten=.05, mond=.25, fenster=.4); L = W.R["druck"]; zeig(True, L.o); a = st(T, wt("l21", 2), wt("l21", 6)); m = st(T, wt("l21", 8), wt("l21", 10) + .15); z = leine_z(.72); Y, D_ = _druck(L, a, m, T); L.setze((2 * L.u - 1) * L.b / 2, Y, z - L.h * L.v - .08 * (1 - (2 * L.u - 1) ** 2) * (1 - L.v)); f = np.ones((D_.size, 4), np.float32); f[:, :3] = (.90 * (1 - .93 * D_.ravel()))[:, None]; L.o.data.color_attributes["farbe"].data.foreach_set("color", f.ravel()); klammern(W, (-.70, .70), T, .2)
-    fuell(W, (-1.15, -1.55, 2.35), (0, 0, 1.22), 34, .55); fuell(W, (1.7, -1.3, .5), (0, 0, 1.2), 4.0, .6); B.kamera(mi((.0, -2.50, 1.20), (.0, -1.85, 1.20), st(u)), (0, 0, 1.17), 45); bpy.context.scene.camera.data.shift_y = -.13; return dict(palette=NACHT, kraft=1.35, vig=.9, innen=.35)
+    fuell(W, (-.95, -1.75, 2.45), (0, 0, 1.22), 36, .75); fuell(W, (1.7, -1.3, .5), (0, 0, 1.2), 4.0, .6); B.kamera(mi((.0, -2.50, 1.20), (.0, -1.85, 1.20), st(u)), (0, 0, 1.17), 45); bpy.context.scene.camera.data.shift_y = -.13; return dict(palette=NACHT, kraft=1.35, vig=.9, innen=.35)
 
 
 def h15(W, t, u, T):
@@ -354,9 +354,9 @@ def n2(W, t, u, T):
 
 def n3(W, t, u, T):
     """unter dem Leichentuch: Das Tuch senkt sich über deine Augen, dahinter beugen sich drei Schatten über dich"""
-    W.licht(abend=.10); R = W.R; ohne_tisch(W); zeig(False, R["lampe"]); O, A, P = W.fig["oma"], W.fig["mama"], W.fig["papa"]; [f.zeig(True) for f in (O, A, P)]; L = R["ueber"]; zeig(True, L.o); e = st(u, 0, 1.); y = mi(-1.05, -1.42, e); L.haengt((0, y, 2.02), T, .30, sack=.02, falten=.9); v = .05 * math.sin(T * 1.7)
-    P.pose(ort=(-.42, -.30 - .18 * e, 0), dreh=14, lehn=mi(14, 26, e), hand_l=None, hand_r=None, kopf=(4, 4 * math.sin(T * 1.3), -6)); A.pose(ort=(.42, -.30 - .18 * e, 0), dreh=-14, lehn=mi(12, 24, e), hand_l=None, hand_r=None, kopf=(4, -5 * math.sin(T * 1.1), 8)); O.pose(ort=(0, -.42 - .20 * e, 0), dreh=0, lehn=mi(16, 26, e), hand_l=((.20 + v, y + .06, 1.10), (.1, -.5, 1), (0, -1, 0), "offen"), hand_r=((-.20 + v, y + .06, 1.13), (-.1, -.5, 1), (0, -1, 0), "offen"), kopf=(6, 3 * math.sin(T * 1.6), 3))
-    fuell(W, (.0, 1.78, 2.05), (0, -1.1, 1.05), 300, .10, "#fff0d8"); B.kamera((0, -2.35, .98), (0, -1.1, 1.16), 30); return dict(palette=KERZE, kraft=1.5, vig=.9, innen=.6)
+    W.licht(abend=.10); R = W.R; ohne_tisch(W); zeig(False, R["lampe"]); O, A, P = W.fig["oma"], W.fig["mama"], W.fig["papa"]; [f.zeig(True) for f in (O, A, P)]; L = R["ueber"]; zeig(True, L.o); e = st(u, 0, 1.); y = mi(-1.05, -1.30, e); L.haengt((0, y, 2.02), T, .30, sack=.02, falten=.9); v = .05 * math.sin(T * 1.7)
+    P.pose(ort=(-.33, -.24 - .18 * e, 0), dreh=14, lehn=mi(14, 26, e), hand_l=None, hand_r=None, kopf=(4, 4 * math.sin(T * 1.3), -6)); A.pose(ort=(.33, -.24 - .18 * e, 0), dreh=-14, lehn=mi(12, 24, e), hand_l=None, hand_r=None, kopf=(4, -5 * math.sin(T * 1.1), 8)); O.pose(ort=(0, -.42 - .20 * e, 0), dreh=0, lehn=mi(16, 26, e), hand_l=((.20 + v, y + .06, 1.10), (.1, -.5, 1), (0, -1, 0), "offen"), hand_r=((-.20 + v, y + .06, 1.13), (-.1, -.5, 1), (0, -1, 0), "offen"), kopf=(6, 3 * math.sin(T * 1.6), 3))
+    fuell(W, (.0, 1.78, 2.05), (0, -1.1, 1.05), 2600, .08, "#fff0d8"); B.kamera((0, -2.45, 1.10), (0, -1.1, 1.24), 24); return dict(palette=KERZE, kraft=1.9, vig=.8, innen=.6)
 
 
 # ------------------------------------------------------------------ Himmel

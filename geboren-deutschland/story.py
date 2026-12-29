@@ -33,4 +33,5 @@ ABSCHNITTE = {"G": ("l01", "l23")}                                     # am Ende
 TEILE = (("l01", "l08"), ("l09", "l17"), ("l18", "l23"))               # so wird gesprochen; Teil 2 und 3 beginnen mit dem Satz davor als Anlauf
 VORSATZ, NACHSATZ = "Okay, pass auf.", "Kein Witz."                    # wird weggeschnitten, gibt der Stimme Anlauf und Ausklang
 PAUSE, ENG, NACHLAUF = .36, {}, 1.0                                     # höchste Stille am Stück (s), engere Stellen {(Zeile, Wort): s}, Bild nach dem letzten Wort
-SATZ, LUFT = .22, {("l08", 0): .26, ("l11", 0): .26, ("l13", 0): .28, ("l17", 0): .20, ("l18", 0): .32, ("l18", 5): .26, ("l22", 0): .28}  # Mindestluft am Satzende (s) und vor einzelnen Wörtern {(Zeile, Wort): s}; nur wo das Modell zwei Sätze aneinanderklebt
+SATZ, LUFT = .15, {("l08", 0): .20, ("l11", 0): .20, ("l13", 0): .22, ("l17", 0): .15, ("l18", 0): .26, ("l18", 5): .20, ("l22", 0): .22}  # Mindestluft am Satzende (s) und vor einzelnen Wörtern {(Zeile, Wort): s}; nur wo das Modell zwei Sätze aneinanderklebt.
+                       # Maß: die gelungenen Videos mit Stimme B lassen an Satzenden im Mittel 0,14 s (0,09 bis 0,20)
