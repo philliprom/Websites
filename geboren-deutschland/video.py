@@ -23,12 +23,12 @@ BW, BH, FPS = 1080, 1920, 30
 WEISS, SCHWARZ, ROT = (250, 246, 236), (14, 11, 14), (236, 50, 40)                                     # wie im Bild: Papierweiß, Tusche, ein einziges Rot
 SCHRIFT, TITEL = (os.path.join(HIER, "assets", "fonts", n) for n in ("Vollkorn.ttf", "Fell-SC.ttf"))
 MITTE, BREIT, UNTEN = 500, 790, 1130                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = dict(h10=335, k03=335, x01=430, k09=335, c01=318, m01=420, m04=420, m03=335, m02=1195)          # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
-STUMM = {("l01", 0), ("l02", 0)}                                         # Häppchen ohne Untertitel (steht schon groß als Titel da)
+HOCH = dict(h10=335, k03=335, x01=430, c01=318, m01=420, m03=335, m02=1195)                          # {Bild: andere Höhe}, wo unten etwas Wichtiges steht
+STUMM = {("l03", k) for k in range(5, 12)}                               # Häppchen ohne Untertitel (steht schon groß als Titel da)
 # Schlüsselwörter je Zeile (Nummern der Wörter)
-SCHLUESSEL = dict(l02=(4,), l03=(2, 9), l04=(3,), l05=(6, 7), l06=(3,), l07=(5,), l08=(4, 11), l09=(5, 8, 9), l10=(4, 5, 6), l11=(4, 5, 11), l12=(7, 12), l13=(1,), l14=(0, 1), l15=(2, 3, 9, 10), l16=(3,), l17=(5, 6, 12, 13), l18=(5, 6),
-                  l19=(2, 7), l20=(1, 4, 5, 11, 12), l21=(8, 9, 14, 16), l22=(2, 6), l23=(5, 7), l24=(3, 7, 8))
-STOSS = dict(g02=.10, h03=.04, k01=.05, k02=.09, k03=.05, h06=.04, h07=.07, h09=.05, k06=.04, x01=.05, k10=.09, h11=.07, h12=.05, k12=.05, k13=.08, m04=.04, j02=.05, j03=.10, h14=.07, z01=.03)
+SCHLUESSEL = dict(l01=(5,), l02=(7,), l03=(2, 3, 4), l04=(8,), l05=(3, 11, 12), l06=(3, 5, 6), l07=(8,), l08=(7, 8, 18), l09=(7, 15, 16), l10=(4, 5, 6), l11=(5, 11, 13), l12=(7, 11, 12), l13=(0, 1), l14=(2, 3, 8, 9, 13), l15=(5, 6), l16=(5, 6, 11, 12), l17=(5, 6, 8),
+                  l18=(4, 9), l19=(1, 4, 5, 13, 14), l20=(10, 11, 17, 19), l21=(4, 5, 10), l22=(8, 10), l23=(7, 12))
+STOSS = dict(n1=.04, g01=.05, g02=.10, h04=.03, k01=.05, k02=.09, k03=.05, n2=.05, h06=.04, h07=.07, h09=.05, k06=.04, x01=.05, h11=.07, h12=.05, h13=.03, k12=.05, k13=.05, n3=.09, m01=.03, j02=.05, j03=.10, h14=.07, z01=.03)
 BLITZ = {"j03": .55, "h14": .35}                                         # {Bild: Stärke} kurzes Mondlicht beim Schnitt, nur wo die Szene es hergibt
 
 
@@ -145,9 +145,11 @@ def pfeil(B, P, t, a, e, farbe=ROT, dick=13):
 
 
 def beschriftung(B, t):
-    a, b = _zt("l02"), _zt("l02", 1); stempel(B, "WO WIRST DU", 540, 318, 118, t, -1, a - .05); stempel(B, "GEBOREN?", 540, 446, 150, t, -1, a - .05, ROT); stempel(B, "DEUTSCHLAND", 520, 392, 104, t, a + .06, b - .03)
-    q = P["start"]["h02"], P["start"]["h02"] + P["dauer"]["h02"]; stempel(B, "DU", 232, 372, 150, t, q[0] + .06, q[1], ROT); pfeil(B, ((330, 392), (420, 330), (446, 420)), t, q[0] + .14, q[1])
-    q = P["start"]["h11"], P["start"]["h11"] + P["dauer"]["h11"]; stempel(B, "6. JANUAR", 540, 345, 118, t, q[0] + .10, q[1])
+    S, D = P["start"], P["dauer"]; ab = lambda b: (S[b], S[b] + D[b])
+    a, e = ab("h02"); stempel(B, "DU", 232, 372, 150, t, a + .06, e, ROT); pfeil(B, ((330, 392), (420, 330), (446, 420)), t, a + .14, e)
+    a, e = ab("g01"); stempel(B, "WO WIRST DU", 540, 318, 118, t, a + .03, e - .02); stempel(B, "GEBOREN?", 540, 446, 150, t, a + .16, e - .02, ROT)
+    a, e = ab("g02"); stempel(B, "DEUTSCHLAND", 520, 392, 104, t, max(a + .06, _zt("l03", 11) - .05), e)
+    a, e = ab("h11"); stempel(B, "6. JANUAR", 540, 345, 118, t, _zt("l14", 2) - .04, e)
 
 
 # ------------------------------------------------------------------ Bild

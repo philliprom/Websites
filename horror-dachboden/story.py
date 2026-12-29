@@ -1,36 +1,38 @@
-"""DER MANN AUF DEM DACHBODEN: eigene Horrorgeschichte, erzählt vom Hausbesitzer (Stimme B); fünf kurze Sätze spricht der Fremde.
-Eine Zeile = ein Gedanke. ZEILE ist, was der Zuschauer liest; SAY ist, was gesprochen wird; WER = wer spricht (sonst der Erzähler)."""
+"""DER MANN AUF DEM DACHBODEN: eigene Horrorgeschichte, von Anfang bis Ende erzählt vom Hausbesitzer (Stimme B), auch die Worte des Fremden.
+Fassung 2 (29.12.): eine durchgehende Erzählung statt lauter Mini-Sätze, die Kellertür kommt früh ins Spiel, das Ende führt zurück zum Anfang.
+Eine Zeile = ein Gedanke (für Bilder und Untertitel), gesprochen wird über die Zeilen hinweg. ZEILE ist, was der Zuschauer liest; SAY, was gesprochen wird."""
 ZEILE = {
-    "l01": "Auf meinem Dachboden wohnt seit drei Wochen ein fremder Mann.",
-    "l02": "Er glaubt, ich weiß es nicht.",
-    "l03": "Durch die Ritze schaut er mir beim Essen zu.",
-    "l04": "Nachts schleicht er in meine Küche und klaut Brot. Ich höre jede Stufe.",
-    "l05": "Andere würden die Polizei rufen. Ich koche.",
-    "l06": "Jeden Abend stelle ich ihm was hin. Suppe. Klöße. Torte.",
-    "l07": "Und jeden Morgen ist der Teller leer.",
-    "l08": "Am Anfang war er dünn wie ein Besen. Jetzt knarrt die Leiter, wenn er kommt.",
-    "l09": "Sein Gürtel hat schon zwei neue Löcher.",
-    "l10": "In der Zeitung steht nichts. Niemand sucht ihn. Das beruhigt mich.",
-    "l11": "Aber heute Nacht steht er plötzlich an meinem Bett.",
-    "l12": "Wachen Sie auf! Sie müssen hier raus!",
-    "l13": "In Ihrem Keller ist jemand! Es kratzt an der Tür. Jede Nacht.",
-    "l14": "Und heute kamen Finger unter der Tür durch!",
-    "l15": "Er zittert. Er hätte längst abhauen können. Aber er wollte mich retten.",
-    "l16": "Ach, Junge, sage ich. Das ist doch nur meine Frau.",
-    "l17": "Vierzig Jahre sind wir verheiratet. Nur beim Essen ist sie schwierig.",
-    "l18": "Seit drei Wochen hat sie nichts gegessen. Der Letzte war ihr zu dünn.",
-    "l19": "Er schaut zur Haustür. Abgeschlossen.",
-    "l20": "Er schaut auf seinen Bauch.",
-    "l21": "Und dann versteht er die Torte. Kluger Junge.",
-    "l22": "Ich schiebe die drei Riegel auf.",
-    "l23": "Schatz? Essen ist fertig!",
-    "l24": "Der Dachboden ist übrigens wieder frei.",
-    "l25": "Isst du gern Torte?",
+    "l01": "Auf meinem Dachboden wohnt seit drei Wochen ein fremder Mann,",
+    "l02": "und er glaubt wirklich, ich hätte das noch nicht gemerkt.",
+    "l03": "Nachts schleicht er die Leiter runter und isst in der Küche meine Reste auf,",
+    "l04": "nur um die Kellertür macht er einen großen Bogen, und das ist auch besser so.",
+    "l05": "Einmal stand er sogar an meinem Bett und wollte sehen, ob ich schlafe,",
+    "l06": "also habe ich einfach ein bisschen geschnarcht.",
+    "l07": "Jeder andere hätte längst die Polizei gerufen, aber ich habe ihm lieber eine Torte gebacken.",
+    "l08": "Seitdem koche ich jeden Abend ein bisschen mehr,",
+    "l09": "und mittlerweile stöhnt schon die Leiter, wenn er runterkommt.",
+    "l10": "Ich habe sogar in der Zeitung nachgesehen, ob ihn jemand vermisst,",
+    "l11": "aber da steht nichts, und das beruhigt mich sehr.",
+    "l12": "Und dann rüttelt er mich mitten in der Nacht plötzlich wach, ist kreidebleich und flüstert:",
+    "l13": "Sie müssen hier sofort raus, in Ihrem Keller ist jemand, da kratzt es jede Nacht an der Tür,",
+    "l14": "und gerade eben kamen unten Finger durch!",
+    "l15": "Der arme Kerl hätte einfach abhauen können, aber er will mich retten,",
+    "l16": "da tut er mir fast ein bisschen leid.",
+    "l17": "Ach, Junge, sage ich, das ist doch nur meine Frau.",
+    "l18": "Wir sind seit vierzig Jahren verheiratet, und sie ist wirklich eine ganz Liebe,",
+    "l19": "nur beim Essen ist sie furchtbar wählerisch. Der Letzte war ihr zum Beispiel zu dünn.",
+    "l20": "Da rennt er zur Haustür, aber die habe ich natürlich abgeschlossen.",
+    "l21": "Und dann schaut er ganz langsam an sich runter, auf seinen dicken Bauch,",
+    "l22": "und auf einmal versteht er die Sache mit der Torte.",
+    "l23": "Also schiebe ich an der Kellertür die drei Riegel auf und rufe runter: Schatz, Essen ist fertig!",
+    "l24": "Jetzt ist es auf dem Dachboden wieder schön ruhig.",
+    "l25": "Nur gestern Nacht, da hat die Leiter wieder geknarrt.",
+    "l26": "Ich glaube, ich backe mal eine Torte.",
 }
 SAY = dict(ZEILE)
-WER = {"l12": "fremder", "l13": "fremder", "l14": "fremder"}
-FREMD = tuple(WER)
+WER, FREMD = {}, ()                                                    # niemand sonst spricht
 IDS = sorted(ZEILE)
-ABSCHNITTE = {"G": ("l01", "l25")}
-TEILE = (("l01", "l11"), ("l15", "l25"))                               # Erzähler; der Fremde wird für sich gesprochen
+ABSCHNITTE = {"G": ("l01", "l26")}
+TEILE = (("l01", "l09"), ("l10", "l17"), ("l18", "l26"))               # so wird gesprochen; Teil 2 und 3 beginnen mit dem Satz davor als Anlauf
 VORSATZ, NACHSATZ = "Okay, pass auf.", "Kein Witz."                    # wird weggeschnitten, gibt der Stimme Anlauf und Ausklang
+PAUSE, ENG, NACHLAUF = .36, {}, 1.0                                     # höchste Stille am Stück (s), engere Stellen {(Zeile, Wort): s}, Bild nach dem letzten Wort

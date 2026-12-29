@@ -14,7 +14,12 @@ from einstellungen import PLAN
 from haus import DACH, KELL, SPALT, WELTEN, YH, YV, flackern, zeig
 
 HIER = os.path.dirname(os.path.abspath(__file__)); _p = HIER + "/build/laut.npy"; LAUT = np.load(_p) if os.path.exists(_p) else None
-V = Vector
+V = Vector; _t = HIER + "/timeline.json"; ZEIT = json.load(open(_t))["zeilen"] if os.path.exists(_t) else {}
+
+
+def wt(z, k=0, ende=False):
+    """Zeit im Video, zu der Wort Nummer k der Zeile z beginnt (oder endet): so sitzen Bewegungen auf dem Wort, egal wie schnell gesprochen wird"""
+    return ZEIT[z]["woerter"][k][2 if ende else 1]
 
 
 def st(x, a=0., b=1.): x = min(1., max(0., (x - a) / (b - a))) if b != a else float(x >= a); return x * x * (3 - 2 * x)
@@ -47,14 +52,15 @@ def grund(W):
     if c: c.data.shift_y = 0.
     for o in R.get("fuell", ()): o.hide_render = True
     if W.name == "haus":
-        zeig(False, R["h_suppe"], R["h_kloss"], R["h_torte"], *R["h_kruemel"], R["h_stelle"], R["t_torte"], R["kelle"], R["schluessel"], R["gabel"], R["messer"], R["loeffel"], R["zeitung"], R["gegenwand"], R["seil"], R["rucksack"], R["schild"], R["ordentlich"], *R["schatten_tuer"], *R["blasen"], R["besen"], R["biegt"], *R["staub"], R["letzter"]); zeig(True, *R["sprossen"], R["t_teller"], R["t_suppe"], R["t_brot"]); R["frau"].pose(); R["kellertuer"].rotation_euler.z = 0; R["kellertuer"].location = (-1.88, YH - .055, 0)
-        R["h_stelle"].rotation_euler = (0, 0, 0)
+        zeig(False, R["h_suppe"], R["h_kloss"], R["h_torte"], *R["h_kruemel"], R["h_stelle"], R["t_torte"], R["kelle"], R["schluessel"], R["gabel"], R["messer"], R["loeffel"], R["zeitung"], R["gegenwand"], R["seil"], R["rucksack"], R["schild"], R["ordentlich"], *R["schatten_tuer"], *R["blasen"], R["besen"], R["biegt"], *R["staub"], R["letzter"], R["ganztorte"], R["kirsche"], *R["mehr"], *R["gummi"]); zeig(True, bpy.data.objects["k_stuhl"], *R["sprossen"], R["t_teller"], R["t_suppe"], R["t_brot"]); R["frau"].pose(); R["kellertuer"].rotation_euler.z = 0; R["kellertuer"].location = (-1.88, YH - .055, 0)
+        R["h_stelle"].rotation_euler = (0, 0, 0); R["h_stelle"].location = (-1.02, -1.22, 0); la = R["laib"]; R.setdefault("laib0", la.matrix_basis.copy()); la.parent = R["brotkasten"]; la.matrix_parent_inverse = Matrix(); la.matrix_basis = R["laib0"]
+        for o, m in R.pop("farb0", ()): o.data.materials[0] = m
         for s in R["riegel"]: s.location.x = 0
         for z, w in zip(R["zeiger"], (-80, 18)): z.rotation_euler.y = math.radians(w)
         R["himmel"].data.materials[0] = H.tx("himmel_nacht", leucht=1.); R["hoerer"].location = (0, .020, .140); R["hoerer"].rotation_euler = (0, 0, 0); flackern(R["u_kerze"], W.T); R["brotdeckel"].rotation_euler.x = math.radians(78); R["h_teller"].scale = (1, 1, 1); zeig(True, *[bpy.data.objects[n] for n in ("d_kissen", "d_decke")])
     if W.name == "schlaf" and "foto0" in R and R["foto"].parent is None: R["foto"].parent = bpy.data.objects["s_nacht"]; R["foto"].matrix_parent_inverse = Matrix(); R["foto"].matrix_basis = R["foto0"]
     if W.name == "schlaf": zeig(False, R["taschenlampe"], R["gegenwand"]); zeig(True, R["wecker"]); flackern(R["kerze"], W.T); zeig(True, R["deckel"]); zeig(False, R["decksitz"])
-    if W.name == "treppe": zeig(False, R["schluessel"], R["gabel"], R["messer"], R["loeffel"], R["kelle"]); R["frau"].pose()
+    if W.name == "treppe": zeig(False, R["schluessel"], R["gabel"], R["messer"], R["loeffel"], R["kelle"]); R["frau"].pose(); R["t_tuer"].rotation_euler.z = math.radians(100); R["t_tuer"].location.z = R["oben"][2]
 
 
 # ------------------------------------------------------------------ Bausteine
@@ -87,6 +93,25 @@ def besucher(W, T, ort=(.86, .12, 0), dreh=220, lampe=True, kinn=True, **k):
     return F
 
 
+def gang(pos, s, seit=.075, hub=.16):
+    """Gehen: pos(a) = (Ort, Richtung) nach a Schritten. Liefert Körpermitte, Richtung, linken und rechten Fuß und den Anteil des Schritts"""
+    k = math.floor(s); e = st(s - k, .05, .95); A = []
+    for j, x in ((0, 1), (1, -1)):
+        steht = (k + j) % 2 == 0; p, d = pos(k if steht else k - 1 + 2 * e); A.append(p + V((-d.y, d.x, 0)) * x * seit + V((0, 0, 0 if steht else hub * math.sin(math.pi * e))))
+    p, d = pos(k - .5 + e); return p, d, A[0], A[1], e
+
+
+def richtung(d): return math.degrees(math.atan2(d.x, -d.y))
+
+
+def klettert(F, s, hueft=.86, lehn=8, dicker=0.):
+    """rückwärts die Leiter hinunter; s = Sprosse als Kommazahl"""
+    sp = lambda i: V((0, -1.02 + .267 * (.24 + .285 * i) - .03, .9636 * (.24 + .285 * i) + .018)); k = int(math.floor(s)); f = s - k
+    def fuss(seite):                                                              # abwechselnd zwei Sprossen tiefer
+        los = (k + seite) % 2; i = k + 2 if los else k + 1; z = i - 2 * st(f, .15, .95) if los else i; a, b = sp(math.floor(z)), sp(math.floor(z) + 1); q = a.lerp(b, z - math.floor(z)); return q + V((-1.66 + (.11 if seite else -.11), -.10 * math.sin(math.pi * st(f, .15, .95)) if los else 0, 0))
+    y = sp(s).y - .16 - dicker; z = sp(s).z; F.pose(ort=(-1.66, y, z), dreh=180, hueft=hueft, lehn=lehn, fuss_l=fuss(0), fuss_r=fuss(1), hand_l=((-1.92, y + .30 + dicker, z + 1.45), (0, .6, 1), (1, 0, 0), "greif"), hand_r=((-1.40, y + .30 + dicker, z + 1.30), (0, .6, 1), (-1, 0, 0), "greif"), knie=(0, -1, .5)); return y, z
+
+
 # ------------------------------------------------------------------ Einstellungen
 def s01(W, t, u, T):
     """Hook: ein aufgerissenes, rotes Auge in der Ritze der Zimmerdecke"""
@@ -102,7 +127,7 @@ def s02(W, t, u, T):
 
 def s03(W, t, u, T):
     """Opa löffelt Suppe; bei „weiß“ gehen die Augen nach oben, dann das Lächeln"""
-    W.licht(abend=1.); a = ruck(u, .42, .12); F, h = opa_tisch(W, t + .25 if a < .5 else .02, T, 1.); g = dict(blick=mi((0, -.55), (.05, 1.), a), lid=mi(.42, .06, a) + .5 * blinzel(t, .25), braue=mi(0, .85, a), mund=dict(k=.004 + .016 * a, b=.030 + .014 * a, o=.001, z=-.083 - .006 * a)); opa_tisch(W, t + .25 if a < .5 else .02, T, 1., kopf=(mi(9, -3, a), 0, mi(0, 5, a)), gesicht=g)
+    W.licht(abend=1.); a = ruck(T, wt("l02", 7) - .06, .20); F, h = opa_tisch(W, t + .25 if a < .5 else .02, T, 1.); g = dict(blick=mi((0, -.55), (.05, 1.), a), lid=mi(.42, .06, a) + .5 * blinzel(t, .25), braue=mi(0, .85, a), mund=dict(k=.004 + .016 * a, b=.030 + .014 * a, o=.001, z=-.083 - .006 * a)); opa_tisch(W, t + .25 if a < .5 else .02, T, 1., kopf=(mi(9, -3, a), 0, mi(0, 5, a)), gesicht=g)
     B.kamera((-.10, -1.42, 1.33), (.11, .30, 1.19), 52); return dict(WARM, unscharf=.9, scharf=1.62)
 
 
@@ -116,10 +141,11 @@ def s04(W, t, u, T):
 
 
 def s05(W, t, u, T):
-    """mit dem Brot in der Hand; hinter ihm die Kellertür, unter der etwas vorbeihuscht"""
-    W.licht(nacht=1.); R = W.R; F = W.fig["duenn"]; F.zeig(True); a = ruck(t, .02, .30); d = ruck(t, .62, .16); br = V((-.30, .98, 1.02)).lerp(V((-.30, .42, 1.14)), a); b_ = R["laib"]; b_.parent = None; b_.matrix_world = Matrix.Translation(br) @ rot(0, 0, 20) @ Matrix.Translation((-.02, .01, -.085))
-    F.pose(ort=(-.62, .60, 0), dreh=62, lehn=9, hand_l=(br + V((.05, .10, -.06)), (.1, -.7, .3), (-.3, 0, 1), "greif"), hand_r=(br + V((-.10, -.14, -.05)), (.7, .3, .2), (.1, .5, 1), "greif"), kopf=(4, -56 * d + 14 * (1 - d), 5 * d), gesicht=dict(lid=.0 if d > .3 else .2, blick=(-.62 * d, -.05), braue=.8 * d, mund=dict(o=.010 * d, b=.022)))
-    x = -1.80 + .75 * st(t, .35, 1.0); zeig(True, *R["schatten_tuer"]); [setattr(o.location, "x", x + .16 * i) for i, o in enumerate(R["schatten_tuer"])]; R["brotdeckel"].rotation_euler.x = math.radians(20); fuell(W, (.6, -.9, 1.9), (-.6, .6, 1.3), 34, "#9ab0ff"); B.kamera((.34, -1.22, 1.36), (-.80, .95, 1.14), 35); return dict(NACHT, unscharf=.25, scharf=2.2, kraft=1.8)
+    """er schlingt das Brot; dann hält er inne: hinter ihm huscht etwas unter der Kellertür vorbei"""
+    W.licht(nacht=1.); R = W.R; F = W.fig["duenn"]; F.zeig(True); d = ruck(T, wt("l03", 11), .18); k_ = dict(ort=(-.62, .60, 0), dreh=62, lehn=mi(12, 6, d)); beiss = (1 - d) * (.5 + .5 * math.sin(T * 13)); ko = (mi(10 + 7 * beiss, 3, d), -56 * d + 6 * (1 - d), 5 * d); F.pose(**k_, kopf=(10, 6, 0)); vo = V((math.sin(math.radians(62)), -math.cos(math.radians(62)), 0)); m = F.weltkopf(0, -.13, -.085)
+    br = (m + vo * (.13 - .035 * beiss) + V((0, 0, -.02 - .015 * beiss))).lerp(V((-.27, .40, 1.17)), d); b_ = R["laib"]; b_.parent = None; b_.matrix_world = Matrix.Translation(br) @ rot(0, 0, -28) @ Matrix.Translation((-.02, .01, -.085)); s_ = V((vo.y * -1, vo.x, 0))
+    F.pose(**k_, hand_l=(br + s_ * .115 + V((0, 0, -.055)) - vo * .02, (vo.x * .8 - s_.x * .5, vo.y * .8 - s_.y * .5, .35), (-s_.x, -s_.y, .7), "greif"), hand_r=(br - s_ * .115 + V((0, 0, -.055)) - vo * .02, (vo.x * .8 + s_.x * .5, vo.y * .8 + s_.y * .5, .35), (s_.x, s_.y, .7), "greif"), kopf=ko, gesicht=dict(lid=.0 if d > .3 else .55, blick=(-.62 * d, -.05 - .3 * (1 - d)), braue=.8 * d, wut=-.3 * d, mund=dict(o=.010 * d + .020 * beiss, b=.026 - .004 * d, zahn=beiss > .5)))
+    x = -1.80 + .75 * st(T, wt("l03", 10), wt("l03", 13, True) + .1); zeig(True, *R["schatten_tuer"]); [setattr(o.location, "x", x + .16 * i) for i, o in enumerate(R["schatten_tuer"])]; R["brotdeckel"].rotation_euler.x = math.radians(20); fuell(W, (.6, -.9, 1.9), (-.6, .6, 1.3), 34, "#9ab0ff"); B.kamera((.34, -1.22, 1.44), (-.80, .95, 1.22), 35); return dict(NACHT, unscharf=.25, scharf=2.2, kraft=1.8)
 
 
 def s06(W, t, u, T):
@@ -129,7 +155,7 @@ def s06(W, t, u, T):
 
 def s07(W, t, u, T):
     """die Hand schwebt über dem Telefon und zieht sich wieder zurück"""
-    W.licht(abend=.9, kocht=.35); R = W.R; F = W.fig["opa"]; F.zeig(True); a = ruck(t, .0, .28) * (1 - ruck(u, .60, .22)); z = V((.62, .86, 1.24)).lerp(V((.365, 1.045, 1.100)), a) + zitter(T, .0012 * a); f = "greif" if a > .6 else "offen" if False else "ruhe"
+    W.licht(abend=.9, kocht=.35); R = W.R; F = W.fig["opa"]; F.zeig(True); a = ruck(t, .0, .28) * (1 - ruck(T, wt("l07", 6), .24)); z = V((.62, .86, 1.24)).lerp(V((.365, 1.045, 1.100)), a) + zitter(T, .0012 * a); f = "greif" if a > .6 else "offen" if False else "ruhe"
     F.pose(ort=(.74, .80, 0), dreh=222, lehn=27, hand_l=(z, (-.65, .62, -.18), (-.2, 0, -1), f), hand_r=None, kopf_zu=(.32, 1.2, 1.0, .6), gesicht=dict(lid=.3, blick=(0, -.3))); B.kamera((-.12, .12, 1.52), (.37, 1.20, 1.06), 44); return dict(WARM, unscharf=.6, scharf=1.25)
 
 
@@ -181,7 +207,7 @@ def s15(W, t, u, T):
 
 def s16(W, t, u, T):
     """über dem Zeitungsrand: zufriedene Augen, ein Blick zur Decke"""
-    W.licht(morgen=1., abend=.8); R = W.R; a = ruck(u, .38, .14); m = Matrix.Translation((.12, -.10, .905 - .03 * a)) @ rot(9, 0, 0); R["zeitung"].matrix_world = m; zeig(True, R["zeitung"]); R["zeitblatt"].data.materials[0] = H.tx("zeitung2"); F = W.fig["opa"]; F.zeig(True)
+    W.licht(morgen=1., abend=.8); R = W.R; a = ruck(T, wt("l11", 5) - .05, .20); m = Matrix.Translation((.12, -.10, .905 - .03 * a)) @ rot(9, 0, 0); R["zeitung"].matrix_world = m; zeig(True, R["zeitung"]); R["zeitblatt"].data.materials[0] = H.tx("zeitung2"); F = W.fig["opa"]; F.zeig(True)
     F.pose(ort=(.12, .40, 0), hueft=.50, lehn=3, fuss_l=(.24, -.05, 0), fuss_r=(0, -.05, 0), hand_l=(m @ V((.225, .035, -.05)), (-.25, .1, 1), (-.8, -1, 0), "greif"), hand_r=(m @ V((-.225, .035, -.05)), (.25, .1, 1), (.8, -1, 0), "greif"), kopf=(4 - 5 * a, 0, 4 * a), gesicht=dict(lid=mi(.35, .30, a), lid_u=.62 * a, blick=mi((0, -.5), (.1, 1.), a), braue=mi(.0, .7, a), mund=dict(k=.014, b=.036))); B.kamera((.0, -1.45, 1.26), (.12, .15, 1.13), 50); return dict(WARM, unscharf=.7, scharf=1.62)
 
 
@@ -190,9 +216,10 @@ def s17(W, t, u, T):
     W.licht(mond=.75, flur=.2); at = math.sin(T * 2.6); F = W.fig["dick"]; F.zeig(True); x = mi(1.95, 1.02, st(u, .0, .95)); fuell(W, (1.95, -2.35, 1.62), (.1, 1.1, .85), 95, "#ffb46a", .09); F.pose(ort=(x, -.75, 0), dreh=222, lehn=8, hand_l=None, hand_r=None, gesicht=dict(lid=.0)); im_bett(W, kopf=(24, -34, -4), atem=.02 * at, gesicht=dict(lid=1., lid_u=.1, braue=-.1, mund=dict(o=.006 + .004 * at, b=.020))); fuell(W, (-1.0, .4, 1.6), (0, 1.2, .75), 12, "#9ab4ff"); B.kamera((-.98, .16, 1.24), (.10, 1.16, .80), 40); return dict(NACHT, unscharf=.3, scharf=1.45, kraft=1.7)
 
 
-def s18(W, t, u, T):
-    """aus dem Kissen gesehen: der dunkle Umriss über dem Bett, nur das Weiß der Augen"""
-    W.licht(mond=.45, flur=1.); zeig(True, W.R["gegenwand"]); fuell(W, (1.2, -2.6, 1.9), (.8, -.2, 1.5), 60, "#ff9a4a", .8); F = W.fig["dick"]; F.zeig(True); a = ruck(t, .0, .5); F.pose(ort=(.66, -.12, 0), dreh=208, lehn=mi(6, 20, a), kopf=(8, 0, 4 * math.sin(T * 3)), schau=(.02, 1.02, .90), gesicht=dict(lid=.0, lid_u=0., pupille=.8, mund=dict(o=.008, b=.022)), hand_l=((.42, .22, 1.18), (-.5, .7, .3), (0, 0, -1), "offen"), hand_r=((.80, .24, 1.10), (-.2, .8, .3), (0, 0, -1), "offen")); fuell(W, (-.4, .9, .7), (.7, -.2, 1.6), 5, "#7a8cff"); B.kamera((-.02, 1.12, .84), (.58, -.10, 1.52), 23, 5); return dict(LILA, kraft=1.35, vig=.6, schatten=(.12, .06, .30))
+def s18(W, t, u, T, f="dick"):
+    """aus dem Kissen gesehen: der dunkle Umriss über dem Bett, nur das Weiß der Augen; er packt uns und rüttelt"""
+    r = (1. if f == "dick" else 0.) * (1 - .4 * st(u, .7, 1.)); w, w2 = r * math.sin(T * 33), r * math.sin(T * 27 + 1)
+    W.licht(mond=.45, flur=1.); zeig(True, W.R["gegenwand"]); fuell(W, (1.2, -2.6, 1.9), (.8, -.2, 1.5), 60, "#ff9a4a", .8); F = W.fig[f]; F.zeig(True); a = ruck(t, .0, .5) if f == "dick" else st(u, .0, .95); F.pose(ort=(.66, -.12, 0), dreh=208, lehn=mi(6, 20 if f == "dick" else 30, a) + 4 * w, kopf=(8, 0, 4 * math.sin(T * 3)), schau=(.02, 1.02, .90), gesicht=dict(lid=.0, lid_u=0., pupille=.8, mund=dict(o=.008, b=.022)), **(dict(hand_l=((.38 + .02 * w, .42 + .03 * w, 1.06), (-.5, .8, -.15), (0, .1, -1), "offen"), hand_r=((.74 + .02 * w, .46 + .03 * w, 1.00), (-.55, .8, -.1), (0, .1, -1), "offen")) if f == "dick" else dict(hand_l=((.42, .22, 1.18), (-.5, .7, .3), (0, 0, -1), "offen"), hand_r=((.80, .24, 1.10), (-.2, .8, .3), (0, 0, -1), "offen")))); fuell(W, (-.4, .9, .7), (.7, -.2, 1.6), 5, "#7a8cff"); B.kamera((-.02 + .02 * w2, 1.12, .84 + .025 * w), (.58, -.10 + .05 * w2, 1.52 + .05 * w), 23, 5 + 5 * w2); return dict(LILA, kraft=1.35, vig=.6, schatten=(.12, .06, .30))
 
 
 def s19(W, t, u, T):
@@ -213,7 +240,7 @@ def s20(W, t, u, T):
 
 def s21(W, t, u, T):
     """die Kellertür bebt; unter ihr kommen Finger hervor"""
-    W.licht(nacht=.8, keller=.0); R = W.R; b = max(0., math.sin(T * 9)) ** 3; r = zitter(T, .012 * b, 1.3); R["kellertuer"].location = (-1.88 + r.x, YH - .055 + r.y * .6, abs(r.z) * .4); R["kellertuer"].rotation_euler.z = math.radians(-1.2 * b); a = ruck(t, .05, .35)
+    W.licht(nacht=.8, keller=.0); R = W.R; b = max(0., math.sin(T * 9)) ** 3; r = zitter(T, .012 * b, 1.3); R["kellertuer"].location = (-1.88 + r.x, YH - .055 + r.y * .6, abs(r.z) * .4); R["kellertuer"].rotation_euler.z = math.radians(-1.2 * b); a = ruck(T, wt("l14", 5) - .12, .28)
     k = [.5 + .5 * math.sin(T * 13 + i) for i in range(2)]; y = 1.52 - .11 * a; R["frau"].pose(None, haende=((V((-1.57, y + .012 * k[0], .030)), (.12, -1, .03), (0, 0, -1), "kralle"), (V((-1.31, y + .012 * k[1], .030)), (-.10, -1, .03), (0, 0, -1), "kralle"))); fuell(W, (-.9, .5, .5), (-1.45, 1.4, .05), 7, "#ffb08a", .3); B.kamera((-1.26, .66, .20), (-1.44, 1.42, .22), 25, 3); return dict(ROT, kraft=2., unscharf=.25, scharf=.8)
 
 
@@ -244,7 +271,7 @@ def s26(W, t, u, T):
 
 def s27(W, t, u, T):
     """im Keller ist für eine Person gedeckt; dahinter gehen zwei Augen auf"""
-    W.licht(kellerweit=1.); a = ruck(t, .75, .12) if t < 9 else 1; W.R["frau"].pose(Matrix.Translation((.27, .92 - .20 * u, KELL + 1.30)), auf=a * (1 - blinzel(t, 1.35)), blick=(0, -.4 * (1 - st(u, .6, .8)))); B.kamera(mi((.10, -2.35, KELL + 1.30), (.18, -1.75, KELL + 1.18), st(u)), (.25, .30, KELL + 1.02), 32); return dict(GRUEN, unscharf=.15, scharf=2.2, kraft=1.5, vig=.8)
+    W.licht(kellerweit=1.); a = ruck(T, wt("l18", 10) - .04, .14); W.R["frau"].pose(Matrix.Translation((.27, .92 - .20 * u, KELL + 1.30)), auf=a, blick=(0, -.4 * (1 - st(u, .75, .95)))); B.kamera(mi((.10, -2.35, KELL + 1.30), (.18, -1.75, KELL + 1.18), st(u)), (.25, .30, KELL + 1.02), 32); return dict(GRUEN, unscharf=.15, scharf=2.2, kraft=1.5, vig=.8)
 
 
 def s28(W, t, u, T):
@@ -266,9 +293,16 @@ def s30(W, t, u, T):
 
 
 def s31(W, t, u, T):
-    """er sieht an sich hinunter: vorn der Bauch, das Hemd spannt, ein Knopf fliegt auf uns zu"""
-    W.licht(abend=1., nacht=.3); F = W.fig["dick"]; F.zeig(True); o = V((-.30, -.20, 0)); at = .07 * ruck(t, .10, .5); k = bpy.data.objects["dick_knopf2"]; k0 = V(W.R.setdefault("k0", tuple(k.location))); f = max(0., u - .52) * 1.3; b = ruck(u, .52, .10)
-    F.pose(ort=o, dreh=8, atem=at, lehn=-3, kopf=(30 - 6 * b, 0, 0), hand_l=(o + V((.34, -.20, 1.03)), (-.55, -.75, -.1), (-.8, .4, 0), "offen"), hand_r=(o + V((-.34, -.20, 1.03)), (.55, -.75, -.1), (.8, .4, 0), "offen"), gesicht=dict(lid=mi(.35, .0, b), lid_u=mi(.2, 0, b), blick=(0, -1.), braue=mi(.2, 1., b), wut=-.5, mund=dict(o=mi(.002, .016, b), b=.022, k=-.004))); k.location = k0 + V((.10 * f, -1.9 * f, .10 * f - .3 * f * f)); k.rotation_euler = (math.radians(90) + 11 * f, 7 * f, 0); B.kamera((-.16, -1.42, .86), (-.29, -.25, 1.34), 27, -4); return dict(ROT, unscharf=.2, scharf=1.1, schatten=(.26, .06, .22))
+    """er sieht ganz langsam an sich hinunter: vorn der Bauch, das Hemd spannt"""
+    W.licht(abend=1., nacht=.3); F = W.fig["dick"]; F.zeig(True); o = V((-.30, -.20, 0)); a = st(T, wt("l21", 1), wt("l21", 7)); b = st(T, wt("l21", 6), wt("l21", 8, True)); at = .05 + .025 * math.sin(T * 6.3); z = zitter(T, .006)
+    F.pose(ort=o, dreh=8, atem=at, lehn=-3, kopf=(mi(-6, 30, a), mi(-14, 0, a), 0), hand_l=(o + V((.34, -.20, 1.03)) + z, (-.55, -.75, -.1), (-.8, .4, 0), "offen"), hand_r=(o + V((-.34, -.20, 1.03)) - z, (.55, -.75, -.1), (.8, .4, 0), "offen"), gesicht=dict(lid=mi(.05, .22, a) * (1 - b), lid_u=mi(.2, 0, b), blick=(mi(.5, 0, a), mi(.1, -1., a)), braue=mi(.5, 1., b), wut=-.6, pupille=mi(1., .7, b), mund=dict(o=mi(.004, .016, b), b=.022, k=-.004))); B.kamera(mi((-.16, -1.56, 1.02), (-.18, -1.36, .84), st(u)), mi((-.29, -.25, 1.46), (-.29, -.25, 1.30), st(u)), 28, -4); return dict(ROT, unscharf=.2, scharf=1.1, schatten=(.26, .06, .22))
+
+
+def n09(W, t, u, T):
+    """aus seinen Augen: nur Bauch, die Füße sind weg, und der mittlere Knopf schießt uns entgegen"""
+    W.licht(abend=1., nacht=.35); F = W.fig["dick"]; F.zeig(True, ohne=("dick_k_",)); o = V((-.30, -.20, 0)); q = max(0., T - wt("l21", 12) + .02); at = .06 + .035 * math.sin(T * 7) - .05 * ruck(q, 0, .12); z = zitter(T, .008); k = bpy.data.objects["dick_knopf2"]; k0 = V(W.R.setdefault("k0", tuple(k.location)))
+    F.pose(ort=o, dreh=4, atem=at, lehn=-2, hand_l=(o + V((.36, -.42, 1.10)) + z, (-.65, -.6, -.1), (-.6, .3, -.5), "offen"), hand_r=(o + V((-.38, -.40, 1.08)) - z, (.65, -.6, -.1), (.6, .3, -.5), "offen")); k.location = k0 + V((.05 * q, -.55 * q, 1.35 * q - 1.0 * q * q)); k.rotation_euler = (math.radians(90) + 13 * q, 8 * q, 0)
+    c = F.R @ V((0, -.12, .80)); B.kamera(c, F.R @ V((0, -.235, .10)), 20, 2 * math.sin(T * 5)); return dict(ROT, unscharf=.0, schatten=(.26, .06, .22), kraft=1.45)
 
 
 def s31_zurueck(W): k = bpy.data.objects.get("dick_knopf2"); k and "k0" in W.R and (setattr(k, "location", W.R["k0"]), setattr(k, "rotation_euler", (math.radians(90), 0, 0)))
@@ -276,8 +310,8 @@ def s31_zurueck(W): k = bpy.data.objects.get("dick_knopf2"); k and "k0" in W.R a
 
 def s32(W, t, u, T):
     """die Augen: In beiden Pupillen steht eine Torte"""
-    W.licht(mond=.6, kerze=.9, flur=.4); F = W.fig["dick"]; F.zeig(True); a = ruck(t, .34, .16); F.pose(ort=(.0, -.60, 0), dreh=0, lehn=0, gesicht=dict(blick=(0, 0), lid=mi(.18, -.06, a), lid_u=mi(.2, -.02, a), braue=mi(.2, 1.1, a), wut=-.5 * a, pupille=1 + .55 * a, mund=dict(o=.006 + .022 * a, b=.022))); k = F.weltkopf(0, -.09, .012); T_ = W.R.get("spiegel") or spiegel(W)
-    for x, o in zip((-1, 1), T_): p = F.weltkopf(x * F.K.ax, F.K.ay - F.K.r * 1.03, F.K.az); o.matrix_world = Matrix.Translation(p + V((0, 0, -.0066 * a))) @ rot(-8, 0, 0) @ Matrix.Scale(max(.001, .050 * a), 4); zeig(a > .02, o)
+    W.licht(mond=.6, kerze=.9, flur=.4); F = W.fig["dick"]; F.zeig(True); a, a2 = ruck(T, wt("l22", 3), .18), ruck(T, wt("l22", 6), .20); F.pose(ort=(.0, -.60, 0), dreh=0, lehn=0, gesicht=dict(blick=(0, 0), lid=mi(.18, -.06, a), lid_u=mi(.2, -.02, a), braue=mi(.2, 1.1, a), wut=-.5 * a, pupille=1 + .55 * a, mund=dict(o=.006 + .022 * a, b=.022))); k = F.weltkopf(0, -.09, .012); T_ = W.R.get("spiegel") or spiegel(W)
+    for x, o in zip((-1, 1), T_): p = F.weltkopf(x * F.K.ax, F.K.ay - F.K.r * 1.03, F.K.az); o.matrix_world = Matrix.Translation(p + V((0, 0, -.0066 * a2))) @ rot(-8, 0, 0) @ Matrix.Scale(max(.001, .050 * a2), 4); zeig(a2 > .02, o)
     B.kamera(k + V((0, -.52, .0)), k + V((0, 0, -.004)), 74); return dict(ROT, unscharf=.0, kraft=1.5, schatten=(.18, .04, .24))
 
 
@@ -319,9 +353,9 @@ def s38(W, t, u, T):
 
 def s39(W, t, u, T):
     """die Sprosse biegt sich unter ihm durch, Staub rieselt"""
-    W.licht(nacht=1., abend=.35); R = W.R; F = W.fig["dick"]; F.zeig(True); i = 3; sz = .24 + .285 * i; a = ruck(t, .16, .22); w = math.exp(-max(0, t - .16) * 3.2) * math.sin(max(0, t - .16) * 26) * (t > .16); d = .085 * a + .030 * w; zeig(False, R["sprossen"][i]); zeig(True, R["biegt"]); x = np.linspace(-.25, .25, 15); B.rohr_neu(R["biegt"], np.stack([x, 0 * x, sz - d * (1 - (x / .25) ** 2)], 1), .024, 14); LM = R["leiter"].matrix_world; sp = lambda z: LM @ V((0, 0, z))
-    P0 = sp(sz + .017 - d * .93); P1 = sp(sz + .285 + .017); y = P1.y - .20; h = mi(.16, 0., ruck(t, .0, .17)); F.pose(ort=(-1.66, y, P1.z), dreh=180, hueft=.80, lehn=6, fuss_l=(-1.77, P1.y - .06, P1.z), fuss_r=(-1.66, P0.y - .07, P0.z + h), hand_l=((-1.92, y + .30, P1.z + 1.35), (0, .6, 1), (1, 0, 0), "greif"), hand_r=((-1.40, y + .30, P1.z + 1.20), (0, .6, 1), (-1, 0, 0), "greif"), knie=(0, -1, .4)); zeig(t > .18, *R["staub"])
-    for k, o in enumerate(R["staub"]): q = max(0, t - .18); o.location = sp(sz - .05) + V((-.20 + .05 * k + .03 * math.sin(k * 5), .02 * math.cos(k * 3), -.6 * q * (.4 + .12 * (k % 4)) - 1.1 * q * q))
+    W.licht(nacht=1., abend=.35); R = W.R; F = W.fig["dick"]; F.zeig(True); i = 3; sz = .24 + .285 * i; q_ = T - wt("l09", 2); a = ruck(q_, 0, .22); w = math.exp(-max(0, q_) * 3.2) * math.sin(max(0, q_) * 26) * (q_ > 0); d = .085 * a + .030 * w; zeig(False, R["sprossen"][i]); zeig(True, R["biegt"]); x = np.linspace(-.25, .25, 15); B.rohr_neu(R["biegt"], np.stack([x, 0 * x, sz - d * (1 - (x / .25) ** 2)], 1), .024, 14); LM = R["leiter"].matrix_world; sp = lambda z: LM @ V((0, 0, z))
+    P0 = sp(sz + .017 - d * .93); P1 = sp(sz + .285 + .017); y = P1.y - .20; h = mi(.16, 0., ruck(q_, -.17, .17)); F.pose(ort=(-1.66, y, P1.z), dreh=180, hueft=.80, lehn=6, fuss_l=(-1.77, P1.y - .06, P1.z), fuss_r=(-1.66, P0.y - .07, P0.z + h), hand_l=((-1.92, y + .30, P1.z + 1.35), (0, .6, 1), (1, 0, 0), "greif"), hand_r=((-1.40, y + .30, P1.z + 1.20), (0, .6, 1), (-1, 0, 0), "greif"), knie=(0, -1, .4)); zeig(q_ > .02, *R["staub"])
+    for k, o in enumerate(R["staub"]): q = max(0, q_ - .02); o.location = sp(sz - .05) + V((-.20 + .05 * k + .03 * math.sin(k * 5), .02 * math.cos(k * 3), -.6 * q * (.4 + .12 * (k % 4)) - 1.1 * q * q))
     fuell(W, (-.6, -2.0, 1.5), (-1.6, -.8, 1.0), 26, "#ffc890"); B.kamera((-1.20, -2.02, sz + .08), (-1.65, -.86, sz + .10), 38, -5); return dict(LILA, unscharf=.3, scharf=1.2, kraft=1.7)
 
 
@@ -341,7 +375,7 @@ def s42(W, t, u, T):
 
 def s43(W, t, u, T):
     """„Der Letzte war ihr zu dünn“: ein Vertreter für Diäten, die Torte vor ihm unberührt; beim Wort „dünn“ klappt der Kiefer auf"""
-    W.licht(keller=.55, kellerweit=.8); R = W.R; zeig(True, R["letzter"]); a = ruck(u, .62, .08); b = .20 * a + .05 * math.exp(-max(0, u - .62) * 14) * math.sin(max(0, u - .62) * 90); R["l_kiefer"].rotation_euler.x = b; R["l_schaedel"].rotation_euler.x = math.radians(9 + 7 * a); fuell(W, (-.1, -.5, KELL + 1.6), (-.66, 1.1, KELL + .5), 44, "#d8f0b0", .3); fuell(W, (-1.6, .2, KELL + .4), (-.6, 1.1, KELL + .6), 9, "#ff8a50", .3); c = mi((-.62, -1.10, KELL + .74), (-.63, -.72, KELL + .72), st(u)); B.kamera(c, (-.63, 1.1, KELL + .52), 33, -3); return dict(GRUEN, unscharf=.2, scharf=1.9, kraft=1.5, vig=.75)
+    W.licht(keller=.55, kellerweit=.8); R = W.R; zeig(True, R["letzter"]); q = max(0., T - wt("l19", 14)); a = ruck(q, 0, .14); b = .20 * a + .05 * math.exp(-q * 7) * math.sin(q * 48); R["l_kiefer"].rotation_euler.x = b; R["l_schaedel"].rotation_euler.x = math.radians(9 + 7 * a); fuell(W, (-.1, -.5, KELL + 1.6), (-.66, 1.1, KELL + .5), 44, "#d8f0b0", .3); fuell(W, (-1.6, .2, KELL + .4), (-.6, 1.1, KELL + .6), 9, "#ff8a50", .3); c = mi((-.62, -1.10, KELL + .74), (-.63, -.72, KELL + .72), st(u)); B.kamera(c, (-.63, 1.1, KELL + .52), 33, -3); return dict(GRUEN, unscharf=.2, scharf=1.9, kraft=1.5, vig=.75)
 
 
 def s44(W, t, u, T):
@@ -350,8 +384,84 @@ def s44(W, t, u, T):
     H_ = dict(ort=(.23, .05, 0), dreh=-10, lehn=3, seit=-3, hand_l=None, ellbogen=(.35, -1., -.75), kopf=(2, -8, 7), schau=(-.40, -.1, 1.55), gesicht=dict(lid=.34 + .6 * blinzel(t, .42), lid_u=.5, braue=.55, mund=dict(k=.017, b=.042, o=.002, z=-.090))); A.pose(hand_r=None, **H_); k = A.weltkopf(-.140 - p, -.075, .075); A.pose(hand_r=(k + V((-.105, -.055, -.115)), (.66, .30, .74), (.8, .35, -.6), "zeig"), **H_); fuell(W, (.1, -1.3, 1.9), (-.1, 0, 1.45), 14, "#ffc890"); B.kamera((-.09, -1.72, 1.47), (-.10, .0, 1.42), 38); return dict(ROT, unscharf=.5, scharf=1.65)
 
 
+def n01(W, t, u, T):
+    """auf Zehenspitzen im weiten Bogen um die Kellertür, das Brot an die Brust gedrückt; unter der Tür wandert ein Schatten mit"""
+    W.licht(nacht=1.); R = W.R; F = W.fig["duenn"]; F.zeig(True); N = 5; c = V((-1.45, 1.40, 0))
+    def pos(a): g = math.radians(mi(-24, -60, a / N)); return c + V((math.cos(g), math.sin(g), 0)) * 1.36, V((math.sin(g), -math.cos(g), 0))
+    p, d, fl, fr, e = gang(pos, u * N, .06, .24); dr = richtung(d); r = Matrix.Rotation(math.radians(dr), 3, "Z"); hu = .035 * math.sin(math.pi * e); w = lambda x, y, z: p + r @ V((x, y, 0)) + V((0, 0, z + hu)); q = lambda *a: tuple(r @ V(a)); br = w(.03, -.24, 1.10)
+    F.pose(ort=p + V((0, 0, hu)), dreh=dr, hueft=.90, lehn=15, seit=5 * math.sin(math.pi * (u * N)), fuss_l=fl + V((0, 0, .05)), fuss_r=fr + V((0, 0, .05)), kopf=(2, -36, 0), schau=(-1.45, 1.38, .6), hand_l=(br + r @ V((.10, -.01, -.05)), q(-.85, -.35, .2), q(-.2, .9, .3), "greif"), hand_r=(w(-.43, -.22, 1.22 + .05 * math.sin(T * 9)), q(-.7, -.4, .45), q(0, -.3, -1), "ruhe"), gesicht=dict(lid=-.02 + .9 * blinzel(t, .9), lid_u=0., braue=1., wut=-1., pupille=.7, mund=dict(o=.003, b=.019, k=-.009)))
+    for _, _, sch in F.beine: sch.matrix_world = sch.matrix_world @ Matrix.Translation((0, 0, .085)) @ rot(32, 0, 0) @ Matrix.Translation((0, 0, -.085))
+    b_ = R["laib"]; b_.parent = None; b_.matrix_world = Matrix.Translation(br) @ rot(0, 0, dr) @ rot(0, 24, 0) @ Matrix.Translation((-.02, .01, -.085)); x = mi(-1.30, -1.74, u); zeig(True, *R["schatten_tuer"]); [setattr(o.location, "x", x + .16 * i) for i, o in enumerate(R["schatten_tuer"])]
+    fuell(W, (.5, -1.4, 2.1), (-.7, .4, 1.1), 32, "#9ab0ff"); fuell(W, (-1.45, 1.2, .10), (-1.1, .6, .1), 5, "#ff5a3a", .3); B.kamera(mi((-.96, -1.62, 1.62), (-1.02, -1.46, 1.56), u), (-.98, 1.0, .92), 26); return dict(NACHT, kraft=1.8)
+
+
+def n02(W, t, u, T):
+    """er steht an meinem Bett und beugt sich ganz langsam über mich"""
+    W.licht(mond=1., flur=.8); F = W.fig["duenn"]; F.zeig(True); a = st(u, .0, .95); at = math.sin(T * 2.4); dr = 222; r = Matrix.Rotation(math.radians(dr), 3, "Z"); o = V((.72, .26, 0)); w = lambda x, y, z: o + r @ V((x, y, 0)) + V((0, 0, z)); q = lambda *b: tuple(r @ V(b))
+    F.pose(ort=o, dreh=dr, lehn=mi(10, 33, a), kopf=(mi(4, 16, a), 0, 4), schau=(0, 1.08, .86), hand_l=(w(.20, -.32 - .10 * a, mi(1.02, .98, a)), q(-.1, -.6, -.8), q(0, .8, -.6), "kralle"), hand_r=(w(-.20, -.30 - .10 * a, mi(1.06, 1.00, a)), q(.1, -.6, -.8), q(0, .8, -.6), "kralle"), gesicht=dict(lid=.02, lid_u=0., braue=.7, mund=dict(o=.004, b=.021)))
+    im_bett(W, kopf=(24, 8, 0), atem=.02 * at, gesicht=dict(lid=1., lid_u=.1, braue=-.1, mund=dict(o=.006 + .004 * at, b=.020))); fuell(W, (-1.3, .2, 2.0), (.5, .4, 1.4), 26, "#9ab4ff"); B.kamera(mi((-1.50, -1.25, 1.28), (-1.36, -1.05, 1.26), u), (.26, .70, 1.12), 34); return dict(NACHT, kraft=1.75, unscharf=.12, scharf=2.6)
+
+
+def n12(W, t, u, T): return s18(W, t, u, T, "duenn")
+
+
+def n03(W, t, u, T):
+    """ich „schnarche“ mit offenem Mund, aber ein Auge lugt hellwach zur Seite"""
+    W.licht(mond=1.); p = (t * 1.25 + .1) % 1.; s = st(p, 0, .42) * (1 - st(p, .5, .95)); g = ruck(T, wt("l06", 6) + .25, .25)
+    im_bett(W, kopf=(27 - 6 * s, -5, 4), atem=.05 * s, gesicht=dict(lid=(1., mi(.14, .02, g) + .9 * blinzel(t, .55)), blick=(mi(.9, .1, g), mi(.15, -.05, g)), braue=.35 + .4 * g, mund=dict(o=.005 + .030 * s * (1 - .8 * g), b=mi(.026 - .006 * s, .036, g), k=.004 + .014 * g, zahn=True, zunge=s > .4 and g < .5)))
+    fuell(W, (-.9, .5, 1.9), (0, 1.2, .8), 15, "#9ab4ff"); B.kamera(mi((.16, .62, 1.99), (.12, .72, 1.86), u), (.0, 1.17, .75), 48, 7); return dict(NACHT, kraft=1.7, vig=.7)
+
+
+def n04(W, t, u, T):
+    """statt der Polizei gibt es Torte: Opa setzt die letzte Kirsche auf"""
+    W.licht(abend=1.15, kocht=.3); R = W.R; F = W.fig["opa"]; F.zeig(True); zeig(False, bpy.data.objects["k_stuhl"], R["t_teller"], R["t_suppe"], R["t_brot"]); zeig(True, R["ganztorte"], R["kirsche"]); z0 = .752 + 1.05 * R["ganztorte"]["oben"]; los = wt("l07", 13); a = st(T, wt("l07", 9), los + .05); g = ruck(T, los + .12, .30); p = V((.12 + .05 * (1 - a) * math.sin(T * 5), -.42, mi(z0 + .24, z0, a))); R["kirsche"].location = p; h = p + V((0, .012, .172 + .16 * g))
+    F.pose(ort=(.12, .24, 0), dreh=0, lehn=mi(25, 15, g), hand_r=(h, (.10, -.12, -1), (.75, -.6, 0), "greif"), hand_l=((.46, -.36, .790), (-.35, -1, -.05), (0, 0, -1), "leg"), kopf=(mi(6, -10, g), 0, mi(-7, 4, g)), schau=p if g < .3 else (.12, -1.7, 1.3), gesicht=dict(lid=mi(.10, .28, g), lid_u=.35 * g, braue=mi(.5, .75, g), mund=dict(k=.004 + .014 * g, b=mi(.022, .042, g), o=.004 + .010 * g, zahn=True, zunge=False)))
+    B.kamera(mi((.12, -1.66, 1.32), (.12, -1.50, 1.30), st(u)), (.12, -.20, 1.16), 36); return dict(WARM, unscharf=.25, scharf=1.3)
+
+
+def n05(W, t, u, T):
+    """jeden Abend ein bisschen mehr: Zu jedem Wort steht ein Gericht mehr vor der Leiter"""
+    W.licht(abend=1.05); R = W.R; ablage(W, "suppe", 9.)
+    for i, g in enumerate(R["mehr"]): q = T - wt("l08", 4 + i) + .06; g.scale = (max(.001, ruck(q, 0, .15) * (1 + .22 * math.exp(-max(0, q) * 10) * math.sin(max(0, q) * 42))),) * 3; g.location.z = .10 * (1 - ruck(q, 0, .12)); zeig(q > 0, g)
+    B.kamera(mi((-.76, -2.42, .60), (-.70, -2.66, .74), st(u)), (-.84, -1.02, .22), 34); return dict(WARM, unscharf=.2, scharf=1.6)
+
+
+def n06(W, t, u, T):
+    """hinten steigt er schwerfällig herunter, vorn lege ich den Finger auf die Lippen"""
+    W.licht(nacht=.9, abend=.55, dach=.5); D, F = W.fig["dick"], W.fig["nacht"]; D.zeig(True); F.zeig(True); klettert(D, 3.6 - 1.5 * u, .80, 6, .06); c = V((.55, -2.25, 1.44)); o = V((-.12, -1.44, 0)); a = ruck(t, .05, .30); dr = richtung((c - o).normalized()); r = Matrix.Rotation(math.radians(dr), 3, "Z"); q = lambda *b: tuple(r @ V(b))
+    k_ = dict(ort=o, dreh=dr, lehn=6, kopf=(4, -6 * (1 - a), 6), schau=c); F.pose(**k_); m = F.weltkopf(0, -.158, -.080); h = m + r @ V((.030, -.018, 0)) + V((0, 0, mi(-.40, -.158, a)))
+    F.pose(**k_, hand_l=(h, q(-.10, .02, 1), q(-1, .15, 0), "zeig"), hand_r=None, ellbogen=(1., .1, -1.), gesicht=dict(lid=.22 + .7 * blinzel(t, .95), lid_u=.45, braue=.6, mund=dict(k=.012, b=.030))); fuell(W, (.9, -2.0, 1.9), (-.1, -1.45, 1.4), 20, "#ffd0a0"); B.kamera(c, (-.98, -1.04, 1.40), 30); return dict(LILA, unscharf=.15, scharf=1.6, kraft=1.6)
+
+
+def n07(W, t, u, T):
+    """von innen: lange Finger kratzen an der verriegelten Kellertür herunter"""
+    W.licht(tr=1.); R = W.R; x, y, z = R["oben"]; d = R["t_tuer"]; d.rotation_euler.z = math.radians(.8 * math.sin(T * 19)); d.location.z = z + .035; H_ = []
+    for s_, v in ((-1, .0), (1, .52)):
+        p = (t * 1.55 + v) % 1.; h = mi(1.40, .80, st(p, .06, .70)) if p < .76 else mi(.80, 1.40, st(p, .76, 1.)); ab = .09 * math.sin(math.pi * st(p, .72, 1.)); H_.append((V((s_ * .19 + .008 * math.sin(T * 47 + s_), 2.925 - ab, z + h)), (.05 * -s_, .30, 1), (0, 1, -.25), "kralle", V((s_ * .44, 2.20, z + h - .50))))
+    R["frau"].pose(None, haende=H_); fuell(W, (-.5, 1.7, z + 1.5), (0, 3., z + 1.), 20, "#a8e0b8", .3); B.kamera(mi((.06, 1.72, z + .74), (.0, 1.90, z + .82), u), (0, 2.98, z + 1.0), 27, 3); return dict(ROT, kraft=1.6, vig=.8, schatten=(.18, .04, .22))
+
+
+def n10(W, t, u, T):
+    """er rennt zur Haustür und rüttelt daran"""
+    W.licht(nacht=.5, abend=.9); F = W.fig["dick"]; F.zeig(True); N = 5; q = min(1., u / .72); an = ruck(u, .70, .10); d = V((1.86, .30, 0)).normalized(); pos = lambda a: (V((-.36, -1.04, 0)).lerp(V((1.50, -.74, 0)), min(1., max(-.12, a / (N - .5)))), d)
+    p, _, fl, fr, e = gang(pos, min(N - .001, q * N), .09, .24); dr = richtung(d); r = Matrix.Rotation(math.radians(dr), 3, "Z"); w = lambda x, y, z: p + r @ V((x, y, 0)) + V((0, 0, z)); k = lambda *b: r @ V(b); hu = .05 * math.sin(math.pi * e) * (1 - an); z = zitter(T, .022) * an; s_ = math.sin(q * N * math.pi)
+    zl, zr = (w(x * .34, -.34 - .16 * x * s_, 1.30 + .12 * x * s_).lerp(V((2.10, -.70 + x * .17, 1.22 + .06 * x)), an) + z for x in (1, -1)); F.pose(ort=p + V((0, 0, hu)) + z * .5, dreh=dr, lehn=mi(15, 8, an), seit=6 * s_ * (1 - an), fuss_l=fl, fuss_r=fr, hand_l=(zl, k(.2, -.6, 1) if an < .5 else V((.25, 0, 1)), k(0, -1, 0) if an < .5 else V((1, 0, -.2)), "offen"), hand_r=(zr, k(-.2, -.6, 1) if an < .5 else V((.25, 0, 1)), k(0, -1, 0) if an < .5 else V((1, 0, -.2)), "offen"), kopf=(4, 8 * s_, 0))
+    B.kamera(mi((-1.30, -1.48, 1.42), (-1.02, -1.40, 1.38), st(u)), (1.75, -.74, 1.08), 28); return dict(LILA, unscharf=.15, scharf=2.4, kraft=1.5)
+
+
+def n11(W, t, u, T):
+    """die Leiter knarrt wieder, aber es sind andere Füße: rote Gummistiefel"""
+    W.licht(nacht=1., dach=.7); R = W.R; F = W.fig["duenn"]; F.zeig(True); klettert(F, 5.3 - 2.4 * u); b = R.get("neu") or R.setdefault("neu", stoff_neu()); L = [(bein, b["hose"]) for _, bein, _ in F.beine] + [(bpy.data.objects["duenn_" + n], b["mantel"]) for n in ("parka", "kapuze")] + [(o, b["mantel"]) for _, o, *_ in F.arme]; R["farb0"] = [(o, o.data.materials[0]) for o, _ in L]
+    for o, m in L: o.data.materials[0] = m
+    for (_, _, sch), g in zip(F.beine, R["gummi"]): g.matrix_world = sch.matrix_world.copy(); zeig(False, *sch.children); zeig(True, g)
+    fuell(W, (-.5, -2.0, 1.9), (-1.6, -.8, 1.3), 28, "#8aa0ff"); B.kamera((-.62, -1.92, .62), (-1.64, -.84, 1.42 - .36 * u), 31); return dict(NACHT, unscharf=.35, scharf=1.5, kraft=1.9)
+
+
+def stoff_neu(): return dict(hose=M.streif("#8a8f9c", "#4a4f60", 12, "karo", .5), mantel=M.stoff("#2c2838", .5, 12.))
+
+
 def s36(W, t, u, T):
     """durch die Ritze nach unten: Opa allein am Tisch, eine Torte vor sich; er sieht hoch zu uns"""
-    W.licht(abend=1., dach=.15); R = W.R; zeig(False, R["t_suppe"], R["t_brot"]); zeig(True, R["t_torte"], R["gabel"]); R["t_torte"].location.z = .765; a = ruck(u, .40, .16); cx, cy = SPALT; c = V((cx - .02, cy - .010, DACH + .060)); F = W.fig["opa"]; F.zeig(True)
-    F.pose(ort=(.12, .44, 0), hueft=.50, lehn=mi(12, 2, a), fuss_l=(.24, -.05, 0), fuss_r=(0, -.05, 0), hand_r=((-.13, -.12, .93), (.35, -.7, -.1), (.2, .4, -1), "greif"), hand_l=((.42, -.12, .80) if a < .5 else (.44, .02, 1.16 + .02 * math.sin(T * 14)), (-.3, -1, -.05) if a < .5 else (.1, -.2, 1), (0, 0, -1) if a < .5 else (0, -.2, .9), "leg"), kopf=(mi(14, -46, a), 0, 0), schau=c if a > .3 else (.12, -.4, .85), gesicht=dict(lid=mi(.4, .12, a) + .75 * blinzel(u, .80) * (t > .5), braue=.8 * a, mund=dict(k=.017, b=.042, o=.001, z=-.090))); hd = hand(F, -1); p = hd.matrix_world @ V((.010, -.030, -.085)); d = (V((.10, -.40, .86)) - p).normalized(); R["gabel"].matrix_world = Matrix.Translation(p) @ d.to_track_quat("Z", "X").to_matrix().to_4x4()
+    W.licht(abend=1., dach=.15); R = W.R; zeig(False, R["t_suppe"], R["t_brot"]); zeig(True, R["t_torte"], R["gabel"]); R["t_torte"].location.z = .765; a = ruck(T, wt("l26", 3) - .05, .22); cx, cy = SPALT; c = V((cx - .02, cy - .010, DACH + .060)); F = W.fig["opa"]; F.zeig(True)
+    F.pose(ort=(.12, .44, 0), hueft=.50, lehn=mi(12, 2, a), fuss_l=(.24, -.05, 0), fuss_r=(0, -.05, 0), hand_r=((-.13, -.12, .93), (.35, -.7, -.1), (.2, .4, -1), "greif"), hand_l=((.42, -.12, .80) if a < .5 else (.44, .02, 1.16 + .02 * math.sin(T * 14)), (-.3, -1, -.05) if a < .5 else (.1, -.2, 1), (0, 0, -1) if a < .5 else (0, -.2, .9), "leg"), kopf=(mi(14, -46, a), 0, 0), schau=c if a > .3 else (.12, -.4, .85), gesicht=dict(lid=mi(.4, .12, a) + .75 * blinzel(T, wt("l26", 6, True) + .35), braue=.8 * a, mund=dict(k=.017, b=.042, o=.001, z=-.090))); hd = hand(F, -1); p = hd.matrix_world @ V((.010, -.030, -.085)); d = (V((.10, -.40, .86)) - p).normalized(); R["gabel"].matrix_world = Matrix.Translation(p) @ d.to_track_quat("Z", "X").to_matrix().to_4x4()
     B.kamera(c, (cx + .0, .10, 1.15), 26, 0); return dict(WARM, unscharf=.9, scharf=1.5, vig=.6)

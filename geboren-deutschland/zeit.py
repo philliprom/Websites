@@ -1,11 +1,11 @@
-"""Zeitleiste: der ganze Text als eine durchgehende Aufnahme von Stimme B -> build/stimme.wav, timeline.json, build/plan.json, build/laut.npy.
+"""Zeitleiste: der ganze Text als eine durchgehende Aufnahme von Stimme B -> build/stimme.wav, timeline.json. Danach: schnittplan.py, ton.py.
 
   vx/bin/python zeit.py
-Dieselbe Stimme und derselbe Ablauf wie in den Fällen 06 und 07 (Werkzeuge: ../alte-akten-dschungel/stimme/werkzeug/): Das Modell hält nur rund 55 s
-am Stück durch, deshalb sprach es in drei Abschnitten, und alle Klangrahmen werden in einem Zug in Ton umgewandelt (zusammen.py).
-Hier wird nichts gedehnt und nichts umgestimmt. Weg kommen nur Vorsatz und Nachsatz (Schnitt an der leisesten Stelle) und das Zuviel
-in langen stillen Pausen; Atem und Ausklang bleiben stehen, wie in der Hörprobe, die gefallen hat. „weg“ in stimme/wahl.json nennt
-Stellen der Aufnahme, an denen ein Rest des Klangrahmens zu hören war; dort steht jetzt ihre eigene Stille.
+Das Modell hält nur rund 55 s am Stück durch, deshalb sprach es in drei Abschnitten, und alle Klangrahmen werden in einem Zug in Ton
+umgewandelt (Werkzeuge: ../alte-akten-dschungel/stimme/werkzeug/zusammen.py).
+Hier kommt KEINE Stille dazu (daran krankte die erste Fassung: bis zu 23 % Stille, Löcher bis 0,8 s). Weg kommen nur Vorsatz und Nachsatz
+und das Zuviel in stillen Pausen über PAUSE; Atem und Ausklang bleiben stehen. Gedehnt oder umgestimmt wird nichts.
+„weg“ in stimme/wahl.json nennt Stellen, an denen ein Rest des Klangrahmens zu hören war; dort steht dann die eigene Stille der Aufnahme.
 """
 import json
 import os
@@ -22,16 +22,8 @@ import story as ST  # noqa: E402
 
 SR = 48000
 START = 0.08                                            # erste Silbe
-PAUSE = float(os.environ.get("PAUSE", "1.2"))           # höchste Stille am Stück (die Atempausen unten bleiben ganz)
-PAUSE_ZEILE = {}                                        # {Zeile: s} engere Stille in einer Zeile und direkt davor
-# zusätzliche Ruhe nach einem Wort, wo das Bild einen Moment braucht
-RUHE = dict(l01=(("geboren", .10),), l02=(("Deutschland", .10), ("Waldrand", .10)), l03=(("acht", .14), ("auf", .38)), l04=(("Bettlaken", .10),), l05=(("fallen", .30),), l06=(("sie", .10),), l07=(("lacht", .10), ("Wäsche", .25)),
-            l08=(("Hof", .15), ("Dach", .52)), l09=(("weg", .15), ("noch", .15)), l10=(("Spur", .42),), l11=(("Tisch", .12), ("weg", .15)), l12=(("Haus", .35),), l13=(("an", .50),), l14=(("nichts", .15),), l15=(("da", .25), ("Gebügelt", .15)),
-            l16=(("geworden", .36),), l17=(("kurz", .10),), l18=(("um", .56),), l19=(("wirklich", .10),), l20=(("auf", .10),), l21=(("Toten", .25),), l22=(("auf", .25),), l23=(("nicht", .10), ("Wäsche", .10)))
-LUFT = {(z, [w.strip(".,!?") for w in ST.SAY[z].split()].index(w)): s for z, q in RUHE.items() for w, s in q}
-LUFT["l17", len(ST.SAY["l17"].split()) - 1] = .20        # hinter dem zweiten „Zu kurz.“
-BLENDE, STELLE = {}, {}                                  # {(Zeile, Wort): (aus, ein)} Blenden, {(…): s} Schnitt nach dem Wortende
-NACHLAUF = 1.10                                         # nach dem letzten Wort: die Knochenhand greift zu, dann Schleife zum Globus
+PAUSE = float(os.environ.get("PAUSE", ST.PAUSE))        # höchste Stille am Stück
+NACHLAUF = ST.NACHLAUF                                  # Bild nach dem letzten Wort
 
 
 def laden(p):
@@ -70,27 +62,6 @@ def rest_weg(x, c, d):
     return y
 
 
-def luft_geben(x, W, erstes):
-    """Verlängert Pausen nach einem Wort mit der leisesten Stelle derselben Aufnahme (kein digitales Nichts); das Wort klingt 30 ms weich aus."""
-    for (zeile, nr), dauer in LUFT.items():
-        aus, ein = (int(b * SR) for b in BLENDE.get((zeile, nr), (.030, .012)))
-        ra, re_ = np.linspace(0, 1, aus), np.linspace(0, 1, ein)
-        k = erstes[zeile] + nr
-        n = int(dauer * SR) + aus + ein
-        e, _ = huelle(x)
-        g = uniform_filter1d(e, 3)
-        a, b = int(W[k][2] * 100) - 1, int(W[k + 1][1] * 100) + 2
-        m = int((W[k][2] + STELLE[zeile, nr]) * SR) if (zeile, nr) in STELLE else int((a + np.argmin(g[a:b])) * SR / 100)
-        q = np.cumsum(np.r_[0, x ** 2])
-        s = min(range(0, len(x) - n, 240), key=lambda i: q[i + n] - q[i] if (q[i + n] - q[i]) / n > 1e-9 else np.inf)
-        ruhe = x[s:s + n].copy()
-        ruhe[:aus] = ruhe[:aus] * np.sqrt(ra) + x[m - aus:m] * np.cos(ra * np.pi / 2) ** 2
-        ruhe[-ein:] = ruhe[-ein:] * np.sqrt(1 - re_) + x[m:m + ein] * np.sqrt(re_)
-        x = np.r_[x[:m - aus], ruhe, x[m + ein:]]
-        W = [[w, u + dauer * (p > k), v + dauer * (p > k)] for p, (w, u, v) in enumerate(W)]
-    return x, W
-
-
 def main():
     wahl = json.load(open(os.path.join(HERE, "stimme", "wahl.json")))
     p = os.path.join(HERE, "stimme", wahl["aufnahme"])
@@ -99,14 +70,14 @@ def main():
     for c, d in wahl.get("weg", []):
         x = rest_weg(x, c, d)
     lid = [i for i in ST.IDS for _ in ST.SAY[i].split()]
-    x, W = luft_geben(x, W, {i: vor + lid.index(i) for i in ST.IDS})
     e, still = huelle(x)
     a = leiseste(e, W[vor - 1][2] + .05, W[vor][1] - .01, True)
     b = leiseste(e, W[-nach - 1][2] + .08, W[-nach][1] - .01, False)
     a = max(a, W[vor][1] - .12)
     T = W[vor:len(W) - nach]
     assert len(lid) == len(T), (len(lid), len(T))
-    # stille Stellen im Text, jede mit ihrer Grenze
+    nr = [q - lid.index(i) for q, i in enumerate(lid)]
+    # stille Stellen im Text, jede mit ihrer Grenze; ST.ENG = {(Zeile, Wort): s} engere Grenze vor diesem Wort
     weg, i, n = [], int(a * 100), int(b * 100)
     while i < n:
         if not still[i]:
@@ -117,8 +88,8 @@ def main():
             j += 1
         u, v = i / 100, j / 100
         k = next((q for q, w in enumerate(T) if w[1] > (u + v) / 2), len(T) - 1)
-        g = PAUSE_ZEILE.get(lid[k], PAUSE)
-        if v - u > g + .03 and u > a + .05:
+        g = ST.ENG.get((lid[k], nr[k]), PAUSE)
+        if v - u > g + .02 and u > a + .05:
             weg.append((u + g * .6, v - g * .4))
         i = j
     teile, los = [], a
@@ -166,7 +137,7 @@ def main():
     json.dump(dict(dauer=round(float(dauer), 3), zeilen=zeilen), open(os.path.join(HERE, "timeline.json"), "w"), ensure_ascii=False, indent=1)
     Z = list(zeilen.values())
     luecken = [round(q["start"] - p_["ende"], 2) for p_, q in zip(Z, Z[1:])]
-    print(f"Dauer {dauer:.2f} s, {len(T)} Wörter; {len(weg)} lange Pausen zusammen um {sum(d - c for c, d in weg):.2f} s gekürzt; Abstand zwischen den Zeilen {luecken}")
+    print(f"Dauer {dauer:.2f} s, {len(T)} Wörter; {len(weg)} Pausen zusammen um {sum(d - c for c, d in weg):.2f} s gekürzt; Abstand zwischen den Zeilen {luecken}")
 
 
 if __name__ == "__main__":

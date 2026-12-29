@@ -1,34 +1,35 @@
-"""WO WIRST DU DIESMAL GEBOREN? Deutschland: das Laken in den Rauhnächten. Eigene Geschichte im Format der „What if you were born in …“-Welle
+"""WO WIRST DU GEBOREN? Deutschland: das Laken in den Rauhnächten. Eigene Geschichte im Format der „What if you were born in …“-Welle
 (Dezember 2026). Echt ist die Regel (Volksglaube, regional verschieden), die Geschichte des Kindes ist erfunden.
-Eine Zeile = ein Gedanke. ZEILE ist, was der Zuschauer liest; SAY ist, was gesprochen wird (gleich, wenn nichts anderes dasteht)."""
+Fassung 2 (29.12.): eine durchgehende Erzählung statt lauter Mini-Sätze. Eine Zeile = ein Gedanke (für Bilder und Untertitel), gesprochen wird
+über die Zeilen hinweg. ZEILE ist, was der Zuschauer liest; SAY ist, was gesprochen wird (gleich, wenn nichts anderes dasteht)."""
 ZEILE = {
-    "l01": "Wo wirst du diesmal geboren?",
-    "l02": "Deutschland. Ein Hof am Waldrand.",
-    "l03": "Du bist acht. Und deine Mutter hängt gerade dein Todesurteil auf.",
-    "l04": "Es ist ein Bettlaken.",
-    "l05": "Oma sieht es und lässt die Teller fallen.",
-    "l06": "Nicht in diesen Nächten, flüstert sie.",
-    "l07": "Mama lacht. Ist doch nur Wäsche.",
-    "l08": "In der Nacht bellen Hunde. Aber nicht im Hof. Über dem Dach.",
-    "l09": "Am Morgen ist das Laken weg. Nur die zwei Klammern hängen noch.",
-    "l10": "Und im Schnee ist keine einzige Spur.",
-    "l11": "Oma deckt den Tisch. Vier Teller. Dann nimmt sie einen wieder weg.",
-    "l12": "Die bringen es wieder, sagt sie. Als Leichentuch. Für einen aus diesem Haus.",
-    "l13": "Papa hustet. Alle sehen ihn an.",
-    "l14": "Elf Nächte passiert nichts.",
-    "l15": "Dann, am sechsten Januar, hängt das Laken wieder da. Sauber. Gebügelt.",
-    "l16": "Aber es ist kleiner geworden.",
-    "l17": "Oma hält es an Papa. Zu kurz. Sie hält es an Mama. Zu kurz.",
-    "l18": "Dann drehen sich alle zu dir um.",
-    "l19": "Und das Schlimmste? Die Regel gibt es wirklich.",
-    "l20": "Zwischen Weihnachten und dem sechsten Januar hängen manche Familien bis heute keine Wäsche auf.",
-    "l21": "Denn in diesen Nächten, heißt es, zieht die Wilde Jagd über die Dächer. Ein Heer aus Toten.",
-    "l22": "Und wer Weißes raushängt, hängt ein Leichentuch auf.",
-    "l23": "Glaubst du nicht? Such nach Rauhnächte und Wäsche.",
-    "l24": "Aber vorher geh nachsehen, was bei dir noch hängt.",
+    "l01": "Deine Mutter hängt gerade dein Todesurteil an die Wäscheleine,",
+    "l02": "und du reichst ihr auch noch die Klammern.",
+    "l03": "Du bist acht Jahre alt, geboren auf einem alten Hof in Deutschland,",
+    "l04": "und für dich ist das einfach nur ein Bettlaken.",
+    "l05": "Aber als deine Oma das sieht, lässt sie vor Schreck die Teller fallen",
+    "l06": "und flüstert: Doch nicht in diesen Nächten!",
+    "l07": "Mama lacht nur und sagt: Ist doch bloß Wäsche.",
+    "l08": "Mitten in der Nacht hörst du draußen Hunde bellen, aber nicht unten im Hof, sondern oben über dem Dach.",
+    "l09": "Und am nächsten Morgen ist das Laken weg. An der Leine hängen nur noch die zwei Klammern,",
+    "l10": "und im Schnee ist keine einzige Spur.",
+    "l11": "Oma deckt den Tisch für vier, und dann nimmt sie einen Teller wieder weg.",
+    "l12": "Die bringen es zurück, sagt sie, als Leichentuch für einen aus diesem Haus.",
+    "l13": "Elf Nächte lang passiert überhaupt nichts,",
+    "l14": "aber am sechsten Januar hängt das Laken plötzlich wieder da, sauber und frisch gebügelt,",
+    "l15": "nur ist es auf einmal viel kleiner.",
+    "l16": "Oma hält es an Papa, zu kurz, dann an Mama, auch zu kurz,",
+    "l17": "und dann drehen sich alle ganz langsam zu dir um.",
+    "l18": "Und jetzt kommt das Schlimmste: Diese Regel gibt es wirklich.",
+    "l19": "Zwischen Weihnachten und dem sechsten Januar hängen manche Familien in Deutschland bis heute keine Wäsche auf.",
+    "l20": "Denn in diesen Nächten, so erzählt man sich, zieht die Wilde Jagd über die Dächer, ein ganzes Heer aus Toten,",
+    "l21": "und wer da ein weißes Laken raushängt, der hängt ein Leichentuch auf.",
+    "l22": "Wenn du mir nicht glaubst, such mal nach Rauhnächte und Wäsche.",
+    "l23": "Aber schau vorher lieber nach, was bei dir gerade noch auf dem Balkon hängt.",
 }
-SAY = {**ZEILE, "l23": "Glaubst du nicht? Such nach Raunächte und Wäsche."}
+SAY = {**ZEILE, "l22": "Wenn du mir nicht glaubst, such mal nach Raunächte und Wäsche."}
 IDS = sorted(ZEILE)
-ABSCHNITTE = {"G": ("l01", "l24")}                                     # am Ende eine durchgehende Spur
-TEILE = (("l01", "l08"), ("l09", "l17"), ("l18", "l24"))               # so wird gesprochen, jeder Teil frisch angesetzt
+ABSCHNITTE = {"G": ("l01", "l23")}                                     # am Ende eine durchgehende Spur
+TEILE = (("l01", "l08"), ("l09", "l17"), ("l18", "l23"))               # so wird gesprochen; Teil 2 und 3 beginnen mit dem Satz davor als Anlauf
 VORSATZ, NACHSATZ = "Okay, pass auf.", "Kein Witz."                    # wird weggeschnitten, gibt der Stimme Anlauf und Ausklang
+PAUSE, ENG, NACHLAUF = .36, {}, 1.0                                     # höchste Stille am Stück (s), engere Stellen {(Zeile, Wort): s}, Bild nach dem letzten Wort

@@ -164,7 +164,7 @@ def hof():
     [zyl(f"sch{j}{i}", .10, .62, holz("#5a4a3e", .35), (2.6 + .205 * i + .1 * (j % 2), 7.9, .10 + .178 * j), None, (90, 0, 0), .008, 16) for j in range(5) for i in range(7 - j % 2)]; knete("schs", zus(.08, *[ell((2.62 + .2 * i, 7.62, 1.0), (.17, .34, .09)) for i in range(7)]), schneemat(), .03)
     # Wäscheleine
     ho = holz("#6a5a4c", .4); R["pfosten"] = [kasten(f"lp{x}", (.10, .10, 2.16), ho, (x * 1.62, 0, 1.08), .012) for x in (-1, 1)] + [kasten(f"lq{x}", (.42, .07, .07), ho, (x * 1.62, 0, 1.98), .012) for x in (-1, 1)] + [knete(f"ls{x}", zus(.03, ell((x * 1.62, 0, 2.17), (.075, .075, .05)), ell((x * 1.62 - .12, 0, 2.03), (.09, .05, .035)), ell((x * 1.62 + .12, 0, 2.03), (.09, .05, .035))), schneemat(), .012) for x in (-1, 1)]; R["leine"] = rohr("leine", np.linspace((-1.62, 0, 1.9), (1.62, 0, 1.9), 41), .0075, mat("#d8d2c4", .8, .2, 60), None, 8); R["leine"].pass_index = 357
-    [rohr(f"leinef{x}", np.linspace((x * 1.62, 0, 1.95), (x * 6., 1.5, 2.3), 12), .006, mat("#d8d2c4", .8, 0), None, 6) for x in (-1, 1)]; R["klammern"] = [klammer(f"kl{x}") for x in (-1, 1)]; R["laken"] = Laken("laken", 1.86, 1.50); R["klein"] = Laken("klein", .72, 1.16, 60, 80, nr=61); R["buegel"] = Laken("buegel", 1.30, 1.42, 170, 150, nr=62); R["druck"] = Laken("druck", 1.50, 1.62, 280, 300, fleckmat(), nr=63); R["druck"].o.data.color_attributes.new(name="farbe", type="FLOAT_COLOR", domain="POINT")
+    [rohr(f"leinef{x}", np.linspace((x * 1.62, 0, 1.95), (x * 6., 1.5, 2.3), 12), .006, mat("#d8d2c4", .8, 0), None, 6) for x in (-1, 1)]; R["klammern"] = [klammer(f"kl{x}") for x in (-1, 1)]; R["handk"] = [klammer(f"hk{i}") for i in range(3)]; R["laken"] = Laken("laken", 1.86, 1.50); R["klein"] = Laken("klein", .72, 1.16, 60, 80, nr=61); R["buegel"] = Laken("buegel", 1.30, 1.42, 170, 150, nr=62); R["druck"] = Laken("druck", 1.50, 1.62, 280, 300, fleckmat(), nr=63); R["druck"].o.data.color_attributes.new(name="farbe", type="FLOAT_COLOR", domain="POINT")
     ko = R["korb"] = B.leer("korb", (.05, -.38, 0)); dreh("korb_k", [(0, .02), (.22, .02), (.27, .10), (.31, .30), (.335, .31), (.335, .335), (.30, .335), (.26, .12), (0, .05)], mat("#8a7354", .9, 0, 20, strick=30.), eltern=ko, n=40, zu=False); knete("korb_w", zus(.05, *[ell((.12 * math.cos(q), .12 * math.sin(q), .30 + .03 * (i % 2)), (.14, .11, .075)) for i, q in enumerate(np.linspace(0, 5.2, 6))]), mat("#e8e6e0", .9, .6, 16), .010, ko)
     # der Anführer hinter dem Laken: nur sein Schatten ist zu sehen
     R["gestalt"], _, _ = jaeger("gest", None, (0, .9, 1.3), True, dick=1.8)
@@ -209,7 +209,7 @@ def stube():
     for i in range(3): bpy.data.objects[f"gw_k{i}"].parent = ge
     R["stapel"] = [teller(f"stp{i}", (0, 0, 0), .13) for i in range(4)]; R["arm"] = Fleischarm("omaarm", "#dcb69c", mat("#2c2a32", .9, .5, 12)); R["draussen"] = B.leer("draussen")
     # Tuch, Totenbett
-    R["klein"] = Laken("klein", .72, 1.16, 60, 80, nr=61); R["bahre"] = _bahre(); W.fig = FG.familie("kind", "mama", "oma", "papa"); L = B.lampe
+    R["klein"] = Laken("klein", .72, 1.16, 60, 80, nr=61); R["ueber"] = Laken("ueber", 1.70, 2.10, 70, 86, nr=62); R["bahre"] = _bahre(); R["kammer"] = _kammer(W); W.fig = FG.familie("kind", "mama", "oma", "papa"); L = B.lampe
     W.lampen("abend", L("ab", "POINT", (0, -.36, 1.62), 34, "#ffc070", .05), L("ab2", "AREA", (-1.3, -3.2, 2.1), 60, "#ffb880", 1.2, (0, .1, 1.1))); W.lampen("kerze", L("ke", "POINT", (.02, -.38, 1.00), 11, "#ff9a48", .02)); W.lampen("nacht", L("na", "AREA", (-.55, 1.5, 1.6), 30, "#90b0ff", .8, (0, -.6, .8)), L("na2", "AREA", (1.6, -3.0, 2.0), 22, "#7090d8", 1.5, (0, 0, 1.))); W.lampen("morgen", L("mg", "AREA", (-.55, 1.45, 1.75), 90, "#f0f4ff", .9, (.1, -.9, .6)), L("mg2", "AREA", (.6, -3.6, 2.2), 95, "#e8ecf8", 2., (0, 0, 1.))); W.lampen("ofen", L("ofl", "POINT", (1.45, .78, .50), 9, "#ff6a28", .06)); W.nummern(); return W
 
 
@@ -274,6 +274,28 @@ def _bahre():
     for x0, y0, x1, y1 in ((-.70, .07, -.62, .44), (-.70, -.07, -.60, -.44), (-.55, .16, -.40, .44), (-.55, -.16, -.44, -.44), (-.10, .17, .02, .44), (-.10, -.17, -.02, -.44), (.45, .15, .52, .44), (.45, -.15, .56, -.44), (-.64, 0, -.45, .02)): dx, dy = x1 - x0, y1 - y0; l = math.hypot(dx, dy); u = np.clip(((X - x0) * dx + (Y - y0) * dy) / l ** 2, 0, 1); d = np.hypot(X - x0 - u * dx, Y - y0 - u * dy); Z += np.where(fest, 0, .013 * np.sin(np.pi * np.clip(u * .9 + .08, 0, 1)) * np.exp(-(d / .016) ** 2))
     Yb = np.where(fest, np.sign(Y) * (.470 + (np.abs(Y) - .45) * .22 + .014 * np.sin(X * 23)), Y); o = B.objekt("ba_tuch", np.stack([X, Yb, Z], -1).reshape(-1, 3), [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)], stoffmat(durch=.1), g); o.pass_index = 388; d = o.modifiers.new("d", "SOLIDIFY"); d.thickness = .006
     g["k"] = [kerze(f"bak{i}", o_, g).name for i, o_ in enumerate(((-1.04, -.33, .75), (-1.04, .33, .75), (1.02, -.30, .75), (1.02, .30, .75)))]; kasten("ba_wand", (7, .1, 4), tx("wandholz", .6), (0, 1.8, 1.6), 0, g, uv=True); kasten("ba_boden", (7, 6, .1), tx("dielen", .5), (0, 0, -.05), 0, g, uv=True); return g
+
+
+def _kammer(W, oy=60.):
+    """deine Schlafkammer unterm Dach: Holzbett, dicke Decke, an der Wand ein Fleck Mondlicht, durch den Schatten laufen"""
+    g = B.leer("kammer", (0, oy, 0)); wh = tx("wandholz", .8); kasten("km_boden", (4., 4., .06), tx("dielen", .55), (0, -.6, -.03), 0, g, uv=True); kasten("km_wand", (4., .06, 3.), tx("tapete", .9), (0, 1.33, 1.5), 0, g, uv=True); [kasten(f"km_seite{x}", (.06, 4., 3.), wh, (x * 1.62, -.6, 1.5), 0, g, uv=True) for x in (-1, 1)]; [kasten(f"km_balken{i}", (3.3, .15, .17), holz("#2a201c", .4), (0, .95 - .75 * i, 2.58), .015, g) for i in range(3)]; kasten("km_decke", (4., 4., .06), tx("dielen", .5), (0, -.6, 2.70), 0, g, uv=True)
+    bh = holz("#4a382c", .35); kasten("km_kopf", (1.22, .07, .74), bh, (0, 1.23, .62), .03, g); knete("km_kopfb", zus(.03, kap((-.58, 1.23, .99), (0, 1.23, 1.10), .042), kap((0, 1.23, 1.10), (.58, 1.23, .99), .042)), bh, .010, g); [zyl(f"km_pf{x}", .042, 1.06, bh, (x * .60, 1.23, 0), g, n=18) for x in (-1, 1)]; [kugel(f"km_kn{x}", .058, bh, (x * .60, 1.23, 1.10), g, 20) for x in (-1, 1)]; [kasten(f"km_st{x}", (.05, 1.9, .20), bh, (x * .58, .30, .34), .02, g) for x in (-1, 1)]
+    we = mat("#dcd8cc", .95, .35, 12); knete("km_matr", kas((0, .28, .44), (.55, .94, .10), .06), we, .014, g); knete("km_kissen", zus(.04, ell((0, .93, .70), (.43, .15, .23)), kas((0, .95, .66), (.36, .09, .18), .06)), mat("#eceae4", .95, .5, 13), .010, g).pass_index = 402
+    r = np.random.default_rng(5); fa = [kap((x, -.62 + .06 * i, .64), (x * .75 + r.uniform(-.06, .06), .50, .92), .032, .020) for i, x in enumerate((-.42, -.24, -.06, .13, .30, .46))]
+    d = B.leer("km_deckeg", (0, 0, 0), g); de = knete("km_dk", zus(.06, kas((0, -.10, .56), (.60, .62, .09), .07), ell((0, .42, .66), (.40, .30, .34)), ell((-.14, -.10, .64), (.15, .52, .17)), ell((.14, -.10, .64), (.15, .52, .17)), *fa), tx("tischtuch", 1.5), .012, d); uvplan(de, 0, 1, (.2, .3)); de.pass_index = 403; W.R["km_decke"] = d
+    # Fleck Mondlicht mit Fensterkreuz und davor laufende Schatten der Hunde
+    W.R["km_licht"] = [tafel(f"km_l{i}", .50, .66, licht_mat("#cfdcf4", .80), (x, 1.292, z), eltern=g) for i, (x, z) in enumerate(((-.27, 2.10), (.27, 2.10), (-.27, 1.40), (.27, 1.40)))]; [setattr(o, "pass_index", 404) for o in W.R["km_licht"]]; W.R["km_hunde"] = [schatten(f"km_h{i}", "hund", 8, 1.05, 1.05 * 560 / 900, g) for i in range(4)]; return g
+
+
+def schatten(name, bild, n, b, h, eltern=None, nr=405):
+    """wie sprites(), aber nur als schwarzer Schatten"""
+    g = B.leer(name, (0, 0, 0), eltern)
+    for i in range(n):
+        k = f"sw_{bild}_{i}"; m = bpy.data.materials.get(k)
+        if not m:
+            m = bpy.data.materials.new(k); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); o = N.new("ShaderNodeOutputMaterial"); t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f"{T}{bild}_{i}.png", check_existing=True); t.extension = "CLIP"; em = N.new("ShaderNodeEmission"); em.inputs["Color"].default_value = (.012, .014, .022, 1); tr = N.new("ShaderNodeBsdfTransparent"); x = N.new("ShaderNodeMixShader"); L.new(t.outputs["Alpha"], x.inputs[0]); L.new(tr.outputs[0], x.inputs[1]); L.new(em.outputs[0], x.inputs[2]); L.new(x.outputs[0], o.inputs["Surface"])
+        tafel(f"{name}_{i}", b, h, m, (0, 0, 0), eltern=g).pass_index = nr
+    g["n"] = n; return g
 
 
 # ------------------------------------------------------------------ Schreibtisch: Globus, Buch, Kalender, Handy

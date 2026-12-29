@@ -21,13 +21,14 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 ROH, AUS = os.environ.get("ROH", os.path.join(HIER, "build", "roh")), os.environ.get("FRAMES", "/dev/shm/dachboden")
 BW, BH, FPS = 1080, 1920, 30
 WEISS, SCHWARZ, ORANGE, EIS = (255, 255, 255), (12, 8, 16), (255, 172, 38), (120, 226, 255)          # Erzähler: Schlüsselwort orange; der Fremde: eisblau
-NUNITO = os.path.join(HIER, "assets", "fonts", "Nunito-Black.ttf")
+NUNITO, BANGERS = (os.path.join(HIER, "assets", "fonts", f) for f in ("Nunito-Black.ttf", "Bangers-Regular.ttf"))
 MITTE, BREIT, UNTEN = 500, 790, 1130                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = dict(s03=1190, s16=1198, s19=335, s25=1190, s35=690)               # {Bild: andere Höhe}, wo sonst Mund oder Schild verdeckt wären
-HELL, GELB = {"s14", "s24", "s26", "s31"}, (255, 241, 130)               # Bilder mit viel Orange: Schlüsselwort hellgelb
+HOCH = dict(s03=1190, s16=1198, s19=335, s25=1190, s35=690, n04=335)     # {Bild: andere Höhe}, wo sonst Mund, Torte oder Schild verdeckt wären
+HELL, GELB = {"s24", "s26", "s31", "n09", "n05"}, (255, 241, 130)        # Bilder mit viel Orange: Schlüsselwort hellgelb
 # Schlüsselwörter je Zeile (Nummern der Wörter)
-SCHLUESSEL = dict(l01=(2, 5, 6, 8, 9), l02=(3,), l03=(2, 7), l04=(7, 8, 11, 12), l05=(3, 6), l06=(7, 8, 9), l07=(6,), l08=(4, 7, 9, 11), l09=(4, 5, 6), l10=(4, 5, 9), l11=(5, 8), l15=(1, 11), l16=(8, 9), l17=(0, 1, 10), l18=(5, 6, 12), l19=(4,), l20=(4,), l21=(5,), l22=(3, 4), l23=(0, 3), l24=(4, 5), l25=(3,))
-STOSS = dict(s02=.05, s37=.03, s07=.03, s10=.05, s11=.05, s12=.07, s38=.04, s39=.07, s14=.05, s16=.04, s19=.10, s20=.04, s41=.07, s21=.08, s26=.05, s28=.08, s43=.06, s30=.07, s31=.06, s32=.10, s44=.03, s33=.03, s35=.05)
+SCHLUESSEL = dict(l01=(2, 5, 6, 8, 9), l02=(8, 9), l03=(0, 4, 11, 12), l04=(3, 7, 8), l05=(6, 12), l06=(6,), l07=(5, 13), l08=(6, 7), l09=(2, 5), l10=(5, 10), l11=(3, 6), l12=(2, 9, 10, 12), l13=(3, 4, 7, 11), l14=(5,), l15=(5, 10, 11), l16=(7,), l17=(8, 9),
+                  l18=(3, 4, 12), l19=(6, 8, 14), l20=(4, 10), l21=(11, 12), l22=(3, 9), l23=(8, 13, 14), l24=(5, 8), l25=(6, 8), l26=(3, 6))
+STOSS = dict(s02=.05, s05=.03, n01=.03, s41=.07, n02=.04, n12=.05, n03=.03, s07=.03, n04=.05, n05=.03, s39=.05, n06=.05, s15=.03, s16=.04, s18=.08, s19=.10, s20=.04, n07=.08, s21=.08, s26=.05, s28=.08, s43=.06, n10=.05, s30=.07, s31=.05, n09=.08, s32=.10, s33=.03, s34=.07, s35=.04, n11=.05)
 
 
 def clip01(x): return min(1., max(0., x))
@@ -87,8 +88,8 @@ UT = _gruppen()
 
 
 @functools.lru_cache(900)
-def _wort(w, gr, farbe, rand):
-    f = F(NUNITO, gr); l = f.getlength(w); h = int(gr * 1.5); p = rand + 16; im = Image.new("RGBA", (int(l) + 2 * p, h + 2 * p), (0, 0, 0, 0)); o = ((im.width - l) / 2, p + gr * .06); s = im.copy(); ImageDraw.Draw(s).text((o[0], o[1] + 7), w, font=f, fill=(0, 0, 0, 200), stroke_width=rand, stroke_fill=(0, 0, 0, 200)); im = s.filter(ImageFilter.GaussianBlur(7)); ImageDraw.Draw(im).text(o, w, font=f, fill=farbe, stroke_width=rand, stroke_fill=SCHWARZ); return _vor(im)
+def _wort(w, gr, farbe, rand, pfad=NUNITO):
+    f = F(pfad, gr); l = f.getlength(w); h = int(gr * 1.5); p = rand + 16; im = Image.new("RGBA", (int(l) + 2 * p, h + 2 * p), (0, 0, 0, 0)); o = ((im.width - l) / 2, p + gr * .06); s = im.copy(); ImageDraw.Draw(s).text((o[0], o[1] + 7), w, font=f, fill=(0, 0, 0, 200), stroke_width=rand, stroke_fill=(0, 0, 0, 200)); im = s.filter(ImageFilter.GaussianBlur(7)); ImageDraw.Draw(im).text(o, w, font=f, fill=farbe, stroke_width=rand, stroke_fill=SCHWARZ); return _vor(im)
 
 
 def untertitel(B, t):
@@ -97,6 +98,22 @@ def untertitel(B, t):
     sid = _bild_bei(g["w"][0][1] + .02)[0]; fremd = g["z"] in ST.FREMD; W = [w[0] for w in g["w"]]; gr = passt(NUNITO, 100, " ".join(W), BREIT - 30); r = max(10, gr // 7); q = clip01((t - g["a"]) / .13); s = .84 + .16 * feder(q); y = HOCH.get(sid, UNTEN); luecke = F(NUNITO, gr).getlength(" ") * .95 + 4; L = [F(NUNITO, gr).getlength(w) for w in W]; x = MITTE - (sum(L) + luecke * (len(W) - 1)) * s / 2; z = 4 * math.sin(t * 90) * math.exp(-5 * (t - g["a"])) if fremd else 0
     for (w, a, e, k), l in zip(g["w"], L):
         f = EIS if fremd else (GELB if sid in HELL else ORANGE) if k in SCHLUESSEL.get(g["z"], ()) else WEISS; im = _wort(w, gr, f, r); setze(B, im, x + l * s / 2 + z, y, s * (1 + .05 * math.sin(clip01((t - a + .04) / .18) * math.pi)), 0, clip01(q * 3)); x += (l + luecke) * s
+
+
+# ------------------------------------------------------------------ gezeichnete Geräuschwörter wie im Comic (zu hören ist nur die Stimme)
+# Bild: (Wort, x, y, Größe, Drehung, Farbe, Zeile, Wort ab, Versatz in s, Dauer in s)
+LAUTE = dict(n03=("CHRRRR", 655, 500, 150, 14, (255, 241, 130), "l06", 0, .10, 9.), s39=("KNAAARZ", 640, 560, 165, -9, (255, 172, 38), "l09", 2, -.05, 9.), n11=("KNARR", 640, 560, 175, -10, (255, 172, 38), "l25", 8, -.06, 9.))
+
+
+def lautwort(B, t):
+    sid, _, a, e = _bild_bei(t)
+    if sid not in LAUTE: return
+    w, x, y, gr, dr, f, z, k, v, d = LAUTE[sid]; los = TL[z]["woerter"][k][1] + v; q = t - los
+    if q < 0 or q > d: return
+    n = len(w); G = [int(gr * (.82 + .30 * i / max(1, n - 1))) for i in range(n)]; L = [F(BANGERS, g).getlength(c) * .97 for c, g in zip(w, G)]; ges = sum(L); r = math.radians(dr); u = -ges / 2; weg = clip01((d - q) / .12)
+    for i, (c, l, g) in enumerate(zip(w, L, G)):
+        p = clip01((q - .045 * i) / .16); m = u + l / 2; u += l; zi = math.sin(t * 17 + i * 1.7)
+        if p > 0: setze(B, _wort(c, g, f, max(9, g // 11), BANGERS), x + m * math.cos(r) + 2 * zi, y - m * math.sin(r) + 3 * math.sin(t * 13 + i * 2.1), (.55 + .45 * feder(p)) * (.6 + .4 * weg), dr + 3 * zi, clip01(p * 3) * weg)
 
 
 # ------------------------------------------------------------------ Bild
@@ -117,7 +134,7 @@ def bild(n):
     sid, _, a, e = next(b for b in BILDER if b[2] <= n < b[3]); t, u, T = (n - a) / FPS, (n - a) / max(1, e - a - 1), n / FPS; R = _roh(n)
     if R is None: R = np.full((BH, BW, 3), 60, np.uint8)
     z0, z1, x0, x1, y0, y1, b = FAHRT.get(sid, (1.02, 1.06, 0, 0, 0, 0, 0)); w = u * u * (3 - 2 * u); s = z0 + (z1 - z0) * w + STOSS.get(sid, 0) * math.exp(-t / .06); bx, by = beben(T, b); rand = (s - 1) * .5 * BW - 1; bx, by = max(-rand, min(rand, bx + (x0 + (x1 - x0) * w) * BW)), max(-rand, min(rand, by + (y0 + (y1 - y0) * w) * BH)); k = BW / R.shape[1] * s; cx, cy = R.shape[1] / 2, R.shape[0] * .46
-    M = np.float32([[k, 0, BW / 2 - k * cx + bx], [0, k, BH * .46 - k * cy + by]]); B = cv2.warpAffine(R, M, (BW, BH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); untertitel(B, T); return np.clip(B, 0, 255).astype(np.uint8)
+    M = np.float32([[k, 0, BW / 2 - k * cx + bx], [0, k, BH * .46 - k * cy + by]]); B = cv2.warpAffine(R, M, (BW, BH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32); lautwort(B, T); untertitel(B, T); return np.clip(B, 0, 255).astype(np.uint8)
 
 
 def main():
