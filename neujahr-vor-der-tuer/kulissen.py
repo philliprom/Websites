@@ -40,11 +40,17 @@ def lichterkette(name, a, b, hang=.18, n=14, farben=("#ffd27a",), kraft=7., r=.0
     return L
 
 
-def schnee(name, n=220, x=(-2, 2), y=(-1.5, 2.5), z=(0, 3), r=.011, s=1, eltern=None):
+def schnee(name, n=220, x=(-2, 2), y=(-1.5, 2.5), z=(0, 3), r=.011, s=1, eltern=None, rund=False):
     """fallender Schnee als ein Netz; mit schneit(o, t) je Bild verschieben"""
     q = np.random.default_rng(s); P = np.stack([q.uniform(*x, n), q.uniform(*y, n), q.uniform(*z, n)], 1); G = q.uniform(.6, 1.5, n) * r; g = (1 + 5 ** .5) / 2; O = np.array([(-1, g, 0), (1, g, 0), (-1, -g, 0), (1, -g, 0), (0, -1, g), (0, 1, g), (0, -1, -g), (0, 1, -g), (g, 0, -1), (g, 0, 1), (-g, 0, -1), (-g, 0, 1)]) / 1.9
     D8 = np.array([(0, 11, 5), (0, 5, 1), (0, 1, 7), (0, 7, 10), (0, 10, 11), (1, 5, 9), (5, 11, 4), (11, 10, 2), (10, 7, 6), (7, 1, 8), (3, 9, 4), (3, 4, 2), (3, 2, 6), (3, 6, 8), (3, 8, 9), (4, 9, 5), (2, 4, 11), (6, 2, 10), (8, 6, 7), (9, 8, 1)])
-    V = (P[:, None] + O[None] * G[:, None, None]).reshape(-1, 3); Q = (D8[None] + 12 * np.arange(n)[:, None, None]).reshape(-1, 3); o = B.objekt(name, V, Q, licht_mat("#eef4ff", 1.1), eltern); return dict(o=o, P=P, G=G, O=O, z=z, v=q.uniform(.55, 1., n), w=q.uniform(0, 6.28, n))
+    if rund:                                                                     # einmal feiner geteilt: aus der Nähe rund statt sechseckig
+        O = [tuple(v) for v in O]; M_ = {}; m = lambda a, b: M_.setdefault((min(a, b), max(a, b)), len(M_)); D9 = []
+        for a, b, c in D8.tolist(): ab, bc, ca = 12 + m(a, b), 12 + m(b, c), 12 + m(c, a); D9 += [(a, ab, ca), (b, bc, ab), (c, ca, bc), (ab, bc, ca)]
+        O += [None] * len(M_)
+        for (a, b), i in M_.items(): v = np.array(O[a]) + np.array(O[b]); O[12 + i] = tuple(v / np.linalg.norm(v))
+        O = np.array(O); D8 = np.array(D9)
+    V = (P[:, None] + O[None] * G[:, None, None]).reshape(-1, 3); Q = (D8[None] + len(O) * np.arange(n)[:, None, None]).reshape(-1, 3); o = B.objekt(name, V, Q, licht_mat("#eef4ff", 1.1), eltern); return dict(o=o, P=P, G=G, O=O, z=z, v=q.uniform(.55, 1., n), w=q.uniform(0, 6.28, n))
 
 
 def schneit(S, t, tempo=.75, wind=.12, linse=None):
@@ -187,7 +193,7 @@ def strasse():
     g = B.leer("s_auto", (1.62, .55, 0), None, (0, 0, 24)); si, bl, gl = mat("#d9dee3", .3, .03, glanz=.8), mat("#2458b8", .35, .03, glanz=.8), mat("#1d2731", .1, 0, glanz=1.); knete("s_a1", beulig(zus(.05, kas((0, 0, .36), (.92, .42, .19), .10), kas((-.05, 0, .66), (.50, .365, .20), .13)), .004, .4, 1), si, .018, g); B.kasten("s_a2", (1.80, .862, .13), bl, (0, 0, .36), .03, g); B.kasten("s_a3", (.80, .75, .22), gl, (-.05, 0, .70), .05, g)
     B.schrift("s_a4", "POLIZEI", mat("#ffffff", .6, 0), .13, (0, -.4345, .36), (90, 0, 0), g, .001, D.ANTON); [B.zyl(f"s_rad{x}{y}", .165, .10, mat("#22252a", .7, .2), (x, y + .05, .165), g, (90, 0, 0), .02, 26) for x in (-.56, .56) for y in (-.40, .40)]; [B.zyl(f"s_fel{x}", .08, .012, si, (x, -.455, .165), g, (90, 0, 0), .004, 20) for x in (-.56, .56)]; R["blaulicht"] = [B.kugel(f"s_bl{x}", .085, licht_mat(f, 1.), (-.05 + x, 0, .90), g, 18, (1.25, 1., .75)) for x, f in ((-.17, "#2f62ff"), (.17, "#2f63ff"))]
     for x in (-.80, .80): B.kugel(f"s_sch{x}", .05, licht_mat("#fff2cc", 5.), (x * 1.13, -.26, .40), g, 14, (.5, 1, 1))
-    R["b1"] = B.lampe("s_B1", "POINT", (1.4, .1, 1.35), 0, "#3a66ff", .12); R["b2"] = B.lampe("s_B2", "POINT", (-1.9, -.7, 1.7), 0, "#3a66ff", .12); R["schnee"] = schnee("s_fl", 260, (-2.2, 2.2), (-2.4, 1.5), (0, 3.2), .012)
+    R["b1"] = B.lampe("s_B1", "POINT", (1.4, .1, 1.35), 0, "#3a66ff", .12); R["b2"] = B.lampe("s_B2", "POINT", (-1.9, -.7, 1.7), 0, "#3a66ff", .12); R["schnee"] = schnee("s_fl", 260, (-2.2, 2.2), (-2.4, 1.5), (0, 3.2), .012, rund=True)
     # Absperrband
     [B.zyl(f"s_pf{x}", .025, .72, mat("#d8322b", .5, .05), (x, -.62, 0), n=14) for x in (-1.5, 1.5)]
     B.lampe("s_L1", "AREA", (-1.4, -2.6, 2.6), 75, "#cfdcff", 1.2, (0, .4, .9)); B.lampe("s_L2", "POINT", (0, 1.25, 2.1), 18, "#ffd596", .1); B.lampe("s_L3", "AREA", (1.6, -2.2, 1.4), 26, "#ffd9b8", 1., (0, .4, .9)); B.welt("#26356e", .45); return R

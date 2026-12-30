@@ -385,7 +385,7 @@ def platz(morgen=False):
     knete("o_tp", beulig(kas((0, -.10, .004), (1.35, .85, .016), .012), .003, .3, 2), mat("#b3283a", .95, .4, 90), .022); [B.kasten(f"o_tk{s}", (2.70, .04, .012), mat("#e9c46a", .8, .1), (0, -.10 + s * .78, .022), .004) for s in (-1, 1)]
     q = np.random.default_rng(9)
     if not morgen:
-        R["schnee"] = schnee("o_fl", 420, (-3.4, 3.4), (-2.6, 7.), (0, 4.4), .013)
+        R["schnee"] = schnee("o_fl", 420, (-3.4, 3.4), (-2.6, 7.), (0, 4.4), .013, rund=True)
         # Lichterketten über der Menge, an Masten
         ma = mat("#2a2f45", .5, 0, glanz=.4)
         for i, (y, h) in enumerate(((3.6, 3.7), (7.5, 4.3), (13, 5.2))): [B.zyl(f"o_ma{i}{s}", .05, h + .1, ma, (s * (2.9 + y * .42), y, 0), n=12) for s in (-1, 1)]; lichterkette(f"o_lk{i}", (-(2.9 + y * .42), y, h), (2.9 + y * .42, y, h), .55, 22 + 6 * i, ("#ffb53a", "#ff4a48", "#3f9dff", "#4fe070"), 2.0, .040 + .012 * i)

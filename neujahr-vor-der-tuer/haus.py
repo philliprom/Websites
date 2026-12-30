@@ -246,7 +246,7 @@ def strasse_nacht():
 def rakete(name, farbe="#c23a2e", eltern=None):
     """Silvesterrakete, Spitze nach +z, Ursprung in der Mitte; darunter steht der Funkenschweif still"""
     o = B.leer(name, (0, 0, 0), eltern); B.zyl(name + "_k", .036, .20, mat(farbe, .45, .08, glanz=.3), (0, 0, -.02), o, n=26); B.dreh(name + "_s", [(.046, 0), (.024, .05), (.0, .095)], mat("#f6c53a", .4, .05), (0, 0, .18), o, n=26, zu=False); B.zyl(name + "_b", .0375, .03, mat("#f3ead7", .5, 0), (0, 0, .06), o, n=26); B.rohr(name + "_h", [(.03, 0, .10), (.034, 0, -.20), (.034, 0, -.62)], .0075, mat("#b98a55", .7, .2), o, 8)
-    q = np.random.default_rng(len(name)); [B.kugel(f"{name}_f{i}", .010 + .010 * q.random(), licht_mat(("#ffd23a", "#ff8a1f", "#fff0b0")[i % 3], 7.), (q.normal(0, .018 + .0022 * i), q.normal(0, .018 + .0022 * i), -.05 - .020 * i), o, 10) for i in range(26)]; return o
+    q = np.random.default_rng(len(name)); [B.kugel(f"{name}_f{i}", .010 + .010 * q.random(), licht_mat(("#ffd23a", "#ff8a1f", "#fff0b0")[i % 3], 7.), (q.normal(0, .018 + .0022 * i), q.normal(0, .018 + .0022 * i), -.05 - .020 * i), o, 20) for i in range(26)]; return o
 
 
 # ================================================================== 4. Backofen von innen

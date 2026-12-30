@@ -118,16 +118,17 @@ def untertitel(B, t, sid):
     for (w, a, e, _), l in zip(g["w"], L):
         an = a - .04 <= t < max(e, a + .10) or len(W) == 1; f = fig or (GELB if an else WEISS); k = s * (1 + (.09 if fig else .07) * math.sin(clip01((t - a + .04) / .16) * math.pi)) if an else s
         # Grundlinie: alle Wörter haben denselben Kasten, damit nichts springt
-        im = _wort(w, gr, f, r); setze(B, im, x + l * s / 2 + zitter, y, k, 0, clip01(q * 3)); x += (l + luecke) * s
+        im = _wort(w, gr, f, r); setze(B, im, x + l * s / 2 + zitter, y, k, 0, clip01(.55 + q * 3)); x += (l + luecke) * s
 
 
 def ruf(B, t):
     """DREI! ZWEI! EINS! EINS? EINS!: jedes Wort riesig, solange es das letzte ist"""
+    beginn = [a for z in RUF for _, a, _ in TL[z]["woerter"]] + [g["a"] + .04 for g in UT if g["z"] not in RUF]
     for z, f in RUF.items():
         W = TL[z]["woerter"]; T = [w.upper() for w in ST.ZEILE[z].split()]
         for k, (_, a, e) in enumerate(W):
-            bis = W[k + 1][1] - .03 if k + 1 < len(W) else e + .30
-            if a - .04 <= t < bis: q = clip01((t - a + .04) / .16); frage = T[k].endswith("?"); setze(B, text(T[k], ANTON, 250, WEISS if frage else f, 17), MITTE + 6 * math.sin(t * 90) * math.exp(-7 * (t - a)), 1108, 1 if frage else 1.7 - .7 * aus(q, 4), -4 if frage else 0, clip01(q * 4))
+            bis = min([x - .04 for x in beginn if x > a] + [e + .30])                  # nie zwei Wörter übereinander
+            if a - .04 <= t < bis: q = clip01((t - a + .04) / .16); frage = T[k].endswith("?"); setze(B, text(T[k], ANTON, 250, WEISS if frage else f, 17), MITTE + 6 * math.sin(t * 90) * math.exp(-7 * (t - a)), 1108, 1 if frage else 1.7 - .7 * aus(q, 4), -4 if frage else 0, clip01(.5 + q * 4))
 
 
 @functools.lru_cache(900)
@@ -154,11 +155,19 @@ def spion(B, t, T):
     K, M, L = _spion(); B = cv2.remap(B, K[0], K[1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return B * M + L
 
 
+def _tuerblatt():
+    """Helligkeit des Türblatts um den Spion: senkrechte Maserung und eine Zierleiste oben und unten"""
+    g = np.random.default_rng(4); m = cv2.resize(g.normal(size=(60, 270)).astype(np.float32), (BW, BH), interpolation=cv2.INTER_CUBIC); T = 1 + .05 * m
+    for y0, y1 in ((60, 210), (1420, 1860)):
+        d = np.minimum(np.minimum(XX - 90, BW - 90 - XX), np.minimum(YY - y0, y1 - YY)); T += .55 * np.exp(-((d - 3) / 5) ** 2) - .45 * np.exp(-((d + 9) / 6) ** 2) - .10 * (d > 0)
+    return np.clip(T, .3, 1.8)
+
+
 @functools.lru_cache(1)
 def _spion():
-    x0, y0, R = 500., 800., 498.; dx, dy = (XX - x0) / R, (YY - y0) / R; r = np.sqrt(dx * dx + dy * dy); s = .84 + .16 * np.minimum(r, 1.2) ** 2
-    M = np.clip((1 - r) / .012, 0, 1) * (1 - .62 * np.clip((r - .74) / .26, 0, 1) ** 2); ring = np.clip((r - 1) / .006, 0, 1) * np.clip((1.052 - r) / .006, 0, 1); w = np.arctan2(dy, dx); hell = .34 + .40 * np.clip(np.cos(w + 2.2), 0, 1) ** 3 + .16 * np.clip(np.cos(w - .9), 0, 1) ** 4; holz = np.clip((r - 1.05) / .006, 0, 1) * (.10 + .10 * np.exp(-(r - 1.05) * 5))
-    L = ring[..., None] * hell[..., None] * np.array([232, 178, 84], np.float32) + holz[..., None] * np.array([40, 92, 70], np.float32); return ((x0 + dx * s * R).astype(np.float32), (y0 + dy * s * R).astype(np.float32)), M[..., None].astype(np.float32), L.astype(np.float32)
+    x0, y0, R = 500., 800., 466.; dx, dy = (XX - x0) / R, (YY - y0) / R; r = np.sqrt(dx * dx + dy * dy); s = .84 + .16 * np.minimum(r, 1.2) ** 2
+    M = np.clip((1 - r) / .012, 0, 1) * (1 - .62 * np.clip((r - .74) / .26, 0, 1) ** 2); ring = np.clip((r - 1) / .006, 0, 1) * np.clip((1.052 - r) / .006, 0, 1); w = np.arctan2(dy, dx); hell = .34 + .40 * np.clip(np.cos(w + 2.2), 0, 1) ** 3 + .16 * np.clip(np.cos(w - .9), 0, 1) ** 4; holz = np.clip((r - 1.05) / .006, 0, 1) * (.17 + .26 * np.exp(-(r - 1.05) * 3.2)) * (.86 + .14 * np.clip(-dy, -1, 1))
+    L = ring[..., None] * hell[..., None] * np.array([232, 178, 84], np.float32) + holz[..., None] * _tuerblatt()[..., None] * np.array([44, 122, 88], np.float32); return ((x0 + dx * s * R).astype(np.float32), (y0 + dy * s * R).astype(np.float32)), M[..., None].astype(np.float32), L.astype(np.float32)
 
 
 # ------------------------------------------------------------------ Bild
@@ -192,7 +201,7 @@ def bild(n):
     if welt == "platz": B = gluehen(B, .7)
     if sid in SPION: B = spion(B, t, T)
     if sid == "d06": stempel(B, t - .42 * d)
-    if sid == "k05": B += (np.array([255, 250, 240], np.float32) - B) * .55 * math.exp(-t / .06)     # die Tür geht auf: kalter Lichtschwall
+    if sid == "k05": B += (np.array([255, 250, 240], np.float32) - B) * .34 * math.exp(-t / .06)     # die Tür geht auf: kalter Lichtschwall
     titel(B, T); untertitel(B, T, sid); ruf(B, T); return np.clip(B, 0, 255).astype(np.uint8)
 
 

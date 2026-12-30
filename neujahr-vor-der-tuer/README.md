@@ -15,8 +15,8 @@ braucht noch zwei Minuten, für immer → halb Deutschland steht vor der Tür, n
 Jonas macht auf, 2027 ist weg, an der Tür klebt ein Zettel: „Schade. Im Auto war noch dein Lottogewinn.“ → hinten hustet einer, alle springen genau
 eins fünfzig zur Seite: 2020, mit Klopapier. „Moin. Ich spring ein.“ → „Und, wie lange bleibst du?“ „Ach. Nur zwei Wochen.“
 
-**Details fürs zweite Ansehen:** Fußmatte mit Uhrzeit, Kistenstapel „BLOSS NICHT ÖFFNEN“, die Posten auf der Rechnung („NOCHMAL MÜLL“, „LUFT“,
-„GRUNDLOS“), der Kalender auf dem 31. Dezember, die Uhr auf fünf vor zwölf, sieben Schlösser an der Tür, der Böller mit der Aufschrift „BUMM“.
+**Details fürs zweite Ansehen:** die Fußmatte „NICHT VOR 14 UHR“, Kistenstapel „BLOSS NICHT ÖFFNEN“, die Posten auf der Rechnung („NOCHMAL MÜLL“, „LUFT“,
+„GRUNDLOS“), der Kalender auf dem 31. Dezember, die Uhr auf fünf vor zwölf, die vielen Schlösser an der Tür, der Böller mit der Aufschrift „BUMM“.
 
 **Regeln, die hier gelten** (aus der Rückmeldung des Nutzers): eigenständiges Video, kein Teil 2; über 60 s; Haken im ersten Bild; keine Soundeffekte und
 keine Musik im Video (wie bei SO HIGH, der Sound kommt in TikTok darunter); Stimme B erzählt, jede Figur hat eine eigene, gleichbleibende Stimme; keine
@@ -50,3 +50,18 @@ bash ../alte-akten-dschungel/stimme/werkzeug/zeichen_zuletzt.sh $S neujahr-vor-d
 bash schnitt.sh $S                                                          # → out/neujahr_vor_der_tuer.mp4
 QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/neujahr_vor_der_tuer.mp4
 ```
+
+## Sprache
+
+- Erzähler ist Stimme B (`eigen_km_3`), dieselbe wie in „Wer fährt?“. 2027, der Alte, die Ex, der Teenager, die Schwangere, Uwe und 2020 haben je eine eigene,
+  vom Sprachmodell erfundene Stimme; kein echter Mensch steckt dahinter. Die Rufe der Menge sind vier dieser Stimmen übereinander.
+- Der Erzähler ist in zwei Blöcken am Stück gesprochen, nicht Satz für Satz: So bleibt die Klangfarbe über das ganze Video gleich (Ähnlichkeit zur Vorlage je
+  4 bis 5 s: 0,89 bis 0,93; Maßstab aus einer einzelnen Aufnahme: 0,91).
+- Ein Satz („Und die dritte Kiste klopft von innen.“) stammt aus einer anderen Aufnahme desselben Blocks, weil „klopft“ sonst wie „klop“ klang.
+- Keine Geräusche und keine Musik im Video: leisen TikTok-Sound beim Hochladen drunterlegen.
+
+## Texte zum Posten
+
+- Beschreibung: „2027 steht vor deiner Tür. Machst du auf? 🚪🎆 #silvester #2027 #neujahr #animation #comedy“
+- Angepinnter Kommentar: „Würdest du aufmachen? Schreib AUF oder ZU 👇“
+- Titelbild: `out/titelbild.png`. „KI-generierte Inhalte“ einschalten. Geplant: 31.12., mittags bis früher Abend.
