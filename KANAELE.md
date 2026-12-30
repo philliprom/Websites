@@ -525,3 +525,42 @@ Stimmen für die beiden anderen Männer freigegeben. Erster Versuch nach der neu
 
 - **Womit vergleichen:** „Wäscheleine“ hatte nach 6,8 Stunden 843 Aufrufe. Im Studio zählt zuerst die durchschnittliche Wiedergabezeit, dann wie viele es ganz ansehen.
 - **Danach entscheiden:** Bleibt auch dieses bei rund 800, kommt der nächste Thriller auf ein eigenes Konto nur für dieses Format.
+
+## „brauchen was neues“ (30.12.2026, abends)
+
+Anlass: „Das Video bekommt auch kaum Aufrufe brauchen was neues.“ Öffentliche Zahlen, gelesen am 30.12. zwischen 18:25 und 18:30 UTC.
+
+### Eigener Kanal (1.008 Follower)
+
+| Gepostet | Video | Aufrufe | Likes | Geteilt | Gespeichert |
+|---|---|---|---|---|---|
+| 30.12., 13:26 | Wer fährt? (nach 6 h) | 680 | 10 (1,5 %) | 0 | 3 |
+| 29.12. | Wäscheleine | 1.002 | 65 (6,5 %) | 2 | 8 |
+| 25.12. | rot: Dschungel | 792 | 22 (2,8 %) | 0 | 1 |
+| 23.12. | rot: Luanda | 710 | 13 (1,8 %) | 0 | 0 |
+| 22.12. | rot: Gelsenkirchen | 867 | 36 (4,2 %) | 1 | 4 |
+| 21.12. | SO HIGH: Last-Minute-Geschenk | 1.103 | 63 (5,7 %) | 5 | 9 |
+| 20.12. | „In dieser Stadt darf niemand schlafen“ | 617 | 39 (6,3 %) | 6 | 4 |
+| 19.12. | SO HIGH: Aufzug | 5.655 | 490 (8,7 %) | 42 | 45 |
+| 17.12. | SO HIGH: Casting | 2.574 | 264 (10,3 %) | 24 | 31 |
+| 16.12. | SO HIGH: Follower | 6.454 | 538 (8,3 %) | 24 | 48 |
+
+- Die Comedy mit Jonas lag bei 2.600 bis 6.500 mit 8 bis 10 % Likes. Seit sechs verschiedene Formate in zehn Tagen kamen, bleibt alles bei 600 bis 1.100.
+- **Wahrscheinliche Ursache, nicht bewiesen:** Follower und Testpublikum kommen aus der Comedy und wischen Thriller und Doku weg. „Wer fährt?“ hat die schlechteste
+  Like-Quote von allen. Klären würde es ein Bild aus dem Studio: durchschnittliche Wiedergabezeit, wie viele es ganz ansehen, Anteil „Für dich“.
+
+### Andere
+
+- **@what_if567** (709 Follower, seit 16.12., 3D-Comedy in der Du-Form): 100.000 („Würdest du dem die Tür aufhalten?“, 36 s), 81.500 („Niemals mit Warnweste ins Stadion“,
+  47 s, 1.930-mal geteilt), davor 123.200, 79.900 und 70.100. Die übrigen acht der letzten zehn: 1.864 bis 7.189. Ein kleines Konto reicht also, aber auch dort trifft nur etwa jedes fünfte.
+- **@storiesde.du** (24.300 Follower, Thriller): die letzten zehn 18.500 bis 2,4 Mio. Das Format läuft, nur nicht auf diesem Konto.
+- **Machart der beiden Treffer, gemessen:** 241 bis 266 Wörter je Minute, Schnitt alle 0,7 bis 1,0 s, so gut wie keine Musik, absurdes Bild in Sekunde 0, derbe Sprache, kurze
+  Dialoge, jedes frühe Detail zahlt sich aus, fiese Pointe als letzter Satz.
+
+### Entscheidung
+
+1. Dieses Konto: **nur noch Comedy mit Jonas**, im neuen schnellen Format (eine Redewendung oder Alltagsfrage wörtlich genommen, mehrere Stimmen, 58 Einstellungen in gut einer Minute).
+   Erstes Video: `neujahr-vor-der-tuer` zum 31.12. („Das neue Jahr steht vor der Tür“, wörtlich).
+2. Thriller auf ein eigenes frisches Konto. „Wer fährt?“, „Nachtschicht“ und „Dachboden“ sind fertig und dort ein kostenloser Test, Anfang leicht geändert.
+3. Nächste Ideen in derselben Machart: „Dein innerer Schweinehund hat gekündigt“ (1. bis 3.1., ohne Fitnessstudio), „Guten Rutsch“ wörtlich.
+- **Womit vergleichen:** Aufzug (5.655) und Follower (6.454), nicht mit den Doku-Videos. Im Studio zählt zuerst, wie viele nach drei Sekunden noch da sind.
