@@ -58,6 +58,8 @@ QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/neujahr_vor_
 - Der Erzähler ist in zwei Blöcken am Stück gesprochen, nicht Satz für Satz: So bleibt die Klangfarbe über das ganze Video gleich (Ähnlichkeit zur Vorlage je
   4 bis 5 s: 0,89 bis 0,93; Maßstab aus einer einzelnen Aufnahme: 0,91).
 - Ein Satz („Und die dritte Kiste klopft von innen.“) stammt aus einer anderen Aufnahme desselben Blocks, weil „klopft“ sonst wie „klop“ klang.
+- „Moin. Ich spring ein.“ (2020) stammt aus einer zweiten Aufnahme derselben Stimme: In der ersten fehlte das „sch“, Whisper hörte „Ich bringe ein“. Der neue
+  Satz sitzt an derselben Stelle, alle anderen Zeiten sind unverändert.
 - Keine Geräusche und keine Musik im Video: leisen TikTok-Sound beim Hochladen drunterlegen.
 
 ## Texte zum Posten

@@ -23,7 +23,7 @@ BW, BH, FPS = 1080, 1920, 30
 GELB, WEISS, SCHWARZ, ROT = (255, 214, 26), (255, 255, 255), (14, 12, 16), (214, 26, 34)
 ANTON, NUNITO = (os.path.join(HIER, "assets", "fonts", n) for n in ("Anton-Regular.ttf", "Nunito-Black.ttf"))
 MITTE, BREIT, UNTEN = 500, 790, 1140                                     # Untertitel: Mitte, Höchstbreite, Höhe
-HOCH = {"e01": 1036, "e02": 1236} | dict.fromkeys(("a01", "c01", "d07", "g01", "g07", "h02", "j04", "k03"), 1216) | dict.fromkeys(("a02", "i07", "j05"), 1236)                                        # Höhe der Untertitel, wo sie sonst etwas Wichtiges verdecken
+HOCH = {"e01": 1036, "e02": 1236} | dict.fromkeys(("a01", "c01", "d07", "g01", "g07", "h02", "i03", "i04", "i05", "i06", "j04", "k03"), 1216) | dict.fromkeys(("a02", "i07", "j05"), 1236)                                        # Höhe der Untertitel, wo sie sonst etwas Wichtiges verdecken
 STOSS = dict(a03=.09, b01=.10, b03=.05, d03=.05, d06=.07, d07=.12, e03=.10, f02=.06, f03=.05, g02=.07, g03=.08, g04=.10, g05=.03, g06=.05, h02=.05, i03=.08, i04=.07, i06=.10, i07=.05, j04=.05, k03=.06, k04=.05, k05=.06)     # kurzer Ruck am Schnitt
 FARBE = dict(neu=(255, 168, 44), alt=(196, 214, 255), ex=(255, 112, 112), teen=(94, 230, 214), frau=(255, 150, 208), uwe=(166, 236, 104), zz=(140, 208, 255))     # Untertitel der Figuren; der Erzähler ist weiß, gesprochenes Wort gelb
 RUF = {"l19": GELB, "l20": GELB}                                         # Zeilen, die Wort für Wort riesig im Bild stehen

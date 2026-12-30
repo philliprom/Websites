@@ -725,7 +725,7 @@ def schwitzt(W, f, t, n=6):
 
 def i05(W, t, u, T):
     """nur dein Nachbar Uwe will, dass du zulässt"""
-    W.da("wut", "uwe", "schweiss", "feuer"); himmel_(W, t, False); toben(W.wut, t, .07, 2.3); w = S(t * 13); f = steht(W, "uwe", t, ort=(0, .48, 0), dreh=0, lehn=6, hut="party", kopf=(-2, 20 * S(t * 9), 0), schau=(0, -1.2, 1.2), lid=.0, wut=-1., braue=1.2, pupille=.72, mund=dict(b=.056, o=.022, k=-.012, zahn=True), hand_l=V(.24 + .09 * w, .10, 1.10), richt_l=(.25 * w, -.15, 1), flaeche_l=(0, -1, 0), hand_r=V(-.27, .62, .66), form_r="faust", richt_r=(.5, .8, 0)); schwitzt(W, f, t); B.kamera(mixv((.10, -1.36, 1.28), (.06, -1.04, 1.28), aus(u, 2)), mixv((0, .6, 1.12), (0, .6, 1.16), u), 31, -2)
+    W.da("wut", "uwe", "schweiss", "feuer"); himmel_(W, t, False); toben(W.wut, t, .07, 2.3); w = S(t * 13); f = steht(W, "uwe", t, ort=(0, .48, 0), dreh=0, lehn=6, hut="party", kopf=(-2, 20 * S(t * 9), 0), schau=(0, -1.2, 1.2), lid=.0, wut=-1., braue=1.2, pupille=.72, mund=dict(b=.056, o=.022, k=-.012, zahn=True), hand_l=V(.335 + .045 * w, .14, 1.13), richt_l=(.16 + .30 * w, -.10, 1), flaeche_l=(0, -1, 0), hand_r=V(-.27, .62, .66), form_r="faust", richt_r=(.5, .8, 0)); schwitzt(W, f, t); B.kamera(mixv((.13, -1.36, 1.28), (.09, -1.04, 1.28), aus(u, 2)), mixv((.045, .6, 1.12), (.045, .6, 1.16), u), 31, -2)
 
 
 def i06(W, t, u, T):
