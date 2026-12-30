@@ -65,3 +65,26 @@ QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/wer_faehrt.m
   passen. Genau dort bricht sie ab, unter „Danke. Ab hier fahre ich.“ kommt der Puls zurück. Abstand zur Stimme 11 dB, gemessen ab 300 Hz, damit es auf
   dem Handy stimmt.
 - `zeichen_zuletzt.sh` setzt das unhörbare KI-Wasserzeichen als letzten Schritt auf die fertige Mischung.
+
+## Endkontrolle (30.12., am fertigen Video gemessen)
+
+| Prüfung | Ergebnis | Grenze |
+|---|---|---|
+| Länge, Tempo | 65,9 s, 253 Wörter, 233 je Minute, 51 Einstellungen | über 60 s, mindestens 220 |
+| Pausen (`build/stimme.wav`) | 6,4 % Stille, längste 0,34 s | 7 %, 0,40 s |
+| Lautheit | −15,1 LUFS, Spitze −2,8 dBTP | −15, −1 |
+| Musik unter der Stimme | im Mittel 11 dB leiser (ab 300 Hz), engste Stelle 7,1 dB | 9 bis 11 dB |
+| Whisper | 27 von 31 Zeilen wortgleich; Rest: „30“ statt „dreißig“, „Brems doch“, „donnernt“, „Dreinummer“ | jede Zeile verständlich |
+| KI-Wasserzeichen je 10 s | 0,99 bis 1,00 | über 0,5 in jedem Abschnitt |
+| Blitze (mehr als drei je Sekunde) | höchstens 8,0 % des Bildes (erster Schnitt: 26 %) | 25 % der Bildfläche |
+| Schwarze Bilder, Standbilder | 0, 0 | 0, 0 |
+
+Dabei gefunden und behoben: Beim Schütteln (b06) schwang der Kopf des Schaffners fast viermal je Sekunde vor der Kamera durchs Bild, und das Licht des
+Gegenzugs (w19) pulste 7,5-mal je Sekunde. Beides läuft jetzt unter drei Wechseln je Sekunde. Außerdem ist das Gesicht des Mannes mit dem Kaffee schon ab
+1,9 s zu sehen (vorher erst ab 6 s).
+
+## Texte zum Posten
+
+- Beschreibung: „Der Lokführer holt sich einen Kaffee. Und wer fährt dann? 🚆 #thriller #gruselgeschichte #zug #animation #kurzgeschichte“
+- Angepinnter Kommentar: „Wer hat's vorher gemerkt? Ein Zug ohne Fahrer bremst eigentlich von allein. 👀 Kleiner Tipp: Achtet mal auf den Bildschirm im Bistro.“
+- Titelbild: `out/titelbild.png`. „KI-generierte Inhalte“ einschalten. Geplant: 30.12. gegen 13 Uhr.

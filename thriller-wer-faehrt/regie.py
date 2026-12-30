@@ -195,9 +195,9 @@ def b05(W, t, u, T):
 
 def b06(W, t, u, T):
     """Er packt den Schaffner an den Schultern und schüttelt ihn"""
-    W.licht(an=1, mond=1); F, I = W.fig["er"], W.fig["ich"]; F.zeig(True); I.zeig(True); r = ruck(t, .0, .14); s = .045 * math.sin(T * 24) * r; ic = V((-.30 + s, 1.55, 0)); I.pose(ort=ic, dreh=88, lehn=-7 + 60 * s, kopf=(-6 + 90 * s, -8, 0), gesicht=dict(ANGST, mund=dict(o=.014, b=.022, zahn=True)), hand_l=((ic.x + .10, 1.86, 1.02), (.3, .2, 1), (1, 0, 0), "offen"), hand_r=((ic.x + .12, 1.24, 1.02), (.3, -.2, 1), (1, 0, 0), "offen")); w = I.R; F.aermel_lang = .015
+    W.licht(an=1, mond=1); F, I = W.fig["er"], W.fig["ich"]; F.zeig(True); I.zeig(True); r = ruck(t, .0, .14); s = .022 * math.sin(T * 16.5) * r; ic = V((-.30 + s, 1.55, 0)); I.pose(ort=ic, dreh=88, lehn=-7 + 60 * s, kopf=(-6 + 90 * s, -8, 0), gesicht=dict(ANGST, mund=dict(o=.014, b=.022, zahn=True)), hand_l=((ic.x + .10, 1.86, 1.02), (.3, .2, 1), (1, 0, 0), "offen"), hand_r=((ic.x + .12, 1.24, 1.02), (.3, -.2, 1), (1, 0, 0), "offen")); w = I.R; F.aermel_lang = .015
     F.pose(ort=(.36 + s * .5, 1.55, 0), dreh=-90, lehn=14, kopf_zu=(*I.weltkopf(0, -.1, 0), .9), gesicht=dict(ANGST, wut=-.3, mund=sprich(T, .038, .029)), hand_l=(w @ V((.150, -.105, .40)), (-.9, .0, .25), (-.2, .3, -1), "kralle" if "kralle" in F.formen else "greif"), hand_r=(w @ V((-.165, -.120, .435)), (-.9, 0, .10), (-.2, -.3, -1), "kralle" if "kralle" in F.formen else "greif")); F.aermel_lang = AERMEL
-    B.kamera(V((mi(-.92, -.82, st(u)), mi(1.06, 1.10, u), 1.62)) + zitter(T, .012), (.24, 1.56, 1.50), 30, 3 * math.sin(T * 7)); fuell(W, (-.5, .7, 1.95), (.3, 1.5, 1.5), 14, "#ffd8a8", .5); fuell(W, (.2, 2.6, 1.9), (0, 1.6, 1.5), 7, "#8a9aff", .4); return dict(WARM, unscharf=.35, scharf=1.2, kraft=1.55)     # über die Schulter: er schreit uns ins Gesicht
+    B.kamera(V((mi(-.92, -.82, st(u)), mi(1.06, 1.10, u), 1.62)) + zitter(T, .007), (.24, 1.56, 1.50), 30, 3 * math.sin(T * 7)); fuell(W, (-.5, .7, 1.95), (.3, 1.5, 1.5), 14, "#ffd8a8", .5); fuell(W, (.2, 2.6, 1.9), (0, 1.6, 1.5), 7, "#8a9aff", .4); return dict(WARM, unscharf=.35, scharf=1.2, kraft=1.55)     # über die Schulter: er schreit uns ins Gesicht
 
 
 TEL = V((-1.44, 1.35, 1.42))
@@ -371,7 +371,7 @@ def w17(W, t, u, T):
     B.kamera(V((-.22, -1.36, .86)) + zitter(T, .02) * tr, (.03, .45, 1.24), 24, -6); fuell(W, (-.5, -.9, 1.8), (0, .5, 1.2), 24, "#ffe6d0", .4); fuell(W, (0, 1.9, 2.0), (0, .8, 1.3), 12, "#ff6a3a", .4); return dict(TUNNEL, kraft=1.6)
 
 
-def _blitz(T): return .35 + 1.15 * max(0., math.sin(T * 47)) ** .6                                 # Fensterreihe des Gegenzugs
+def _blitz(T): return .50 + .85 * (.5 + .5 * math.sin(T * 15.)) ** 1.4                              # Wagen für Wagen zieht das Licht des Gegenzugs vorbei, 2,4 mal je Sekunde: kein Stroboskop
 
 
 def w18(W, t, u, T):
