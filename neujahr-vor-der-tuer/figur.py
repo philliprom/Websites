@@ -13,7 +13,7 @@ from mathutils.bvhtree import BVHTree
 import bau as B
 from bau import F, beulig, ell, kap, kas, knete, mat, nur, ring, weg, zus
 
-GRUND = dict(haut="#e6a47c", kopf=(.19, .185, .215), kinn=(.165, .155, .12), backen=.06, nase=(.034, .05), ohr=1., hals=.075, haare=None, haar="#4a2c1a", brauen=None, braue_d=.0165,
+GRUND = dict(haut="#e6a47c", kopf=(.19, .185, .215), kinn=(.165, .155, .12), backen=.06, nase=(.034, .05), ohr=1., hals=.075, hals_l=.27, haare=None, haar="#4a2c1a", brauen=None, braue_d=.0165,
              bart=None, bartfarbe=None, brille=None, auge=.062, auge_x=.072, auge_z=.042, iris="#1c1512", lidfarbe=None, breite=.20, tiefe=.15, bauch=0., hoch=1., pulli="#d79a1e", strick=95., pullibild=None, wieder=(3, 1),
              kragen=None, hose="#2f3f5e", schuhe="#5b3a26", hand=None, arm=.052, armfarbe=None, manschette=None, hut=None, hutfarbe="#d8322b", zusatz=(), sitz=False, hueft=.46, lippen=None, wimpern=False, nase_rot=False, kopfgross=1., weiss="#f7f4ec", ringe=None)
 
@@ -95,7 +95,7 @@ class Figur:
         # ---- Kopf
         k, j = q["kopf"], q["kinn"]; n, nl = q["nase"]; o = q["ohr"]; b = q["backen"]
         G = [ell((0, 0, .02), k), ell((0, -.02, -.10), j), *[ell((x * .098, -.105, -.065), (b, b * .8, b * .85)) for x in (-1, 1)]]
-        kopf = zus(.045, *G); kopf = zus(.016, kopf, *[ell((x * (k[0] + .004), .012, -.005), (.026 * o, .042 * o, .056 * o)) for x in (-1, 1)], kap((0, .012, -.14), (0, .012, -.27), q["hals"], q["hals"] * (.80 if q["kragen"] else 1.08)))
+        kopf = zus(.045, *G); kopf = zus(.016, kopf, *[ell((x * (k[0] + .004), .012, -.005), (.026 * o, .042 * o, .056 * o)) for x in (-1, 1)], kap((0, .012, -.14), (0, .012, -q["hals_l"]), q["hals"], q["hals"] * (.80 if q["kragen"] else 1.08)))
         kopf = beulig(kopf, .0022, .12, 3); s.kopfnetz = knete(name + "_haut", kopf, H, fein, s.kopf); s.weich = [s.kopfnetz]; V, Q = B.netz(kopf, .012); flaechen = [V, Q]
         nase = B.knete(name + "_nase", ell((0, 0, 0), (n, nl * .8, n * .92)), mat("#d9604f" if q["nase_rot"] else q["haut"], .42, .08, 60), fein * .8, s.kopf, (0, -k[1] - nl * .28, -.022))
         if q["haare"]: knete(name + "_haare", beulig(_haare(q["haare"]), .003, .05, 5), mat(hc, .5, .35, 38), fein, s.kopf)
