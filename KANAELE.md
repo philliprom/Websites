@@ -564,3 +564,21 @@ Anlass: „Das Video bekommt auch kaum Aufrufe brauchen was neues.“ Öffentlic
 2. Thriller auf ein eigenes frisches Konto. „Wer fährt?“, „Nachtschicht“ und „Dachboden“ sind fertig und dort ein kostenloser Test, Anfang leicht geändert.
 3. Nächste Ideen in derselben Machart: „Dein innerer Schweinehund hat gekündigt“ (1. bis 3.1., ohne Fitnessstudio), „Guten Rutsch“ wörtlich.
 - **Womit vergleichen:** Aufzug (5.655) und Follower (6.454), nicht mit den Doku-Videos. Im Studio zählt zuerst, wie viele nach drei Sekunden noch da sind.
+
+## Zurück zur Serie SO HIGH? (31.12.2026, mittags)
+
+Anlass: „Vielleicht sollten wir auch einfach diese Videos die gut liefen weiter produzieren“. Verglichen sind alle Folgen, deren öffentliche Zahlen vorliegen.
+
+- **Zehn Folgen im alten Rezept:** vier Treffer (Heiligabend 152.600, Hose fast 60.000, Baum 28.300, 3. Advent 14.900), sechs zwischen 2.574 und 6.454. Alles seit dem
+  20.12. liegt bei 617 bis 1.103. Die schwächste Folge hatte also mehr als doppelt so viel wie das beste Video danach.
+- **Einmal ging die Rückkehr schon gut:** Krimi 2.089 (14.12.), danach wieder SO HIGH „Tierarzt“ 6.343 (15.12.).
+- **Das Geschenk-Video vom 21.12. (1.103) war nicht das alte Rezept:** kein „Du bist so fucking high. Tag N ohne Schlaf.“ in Sekunde 0, kein Irrtum, keine Auflösung. Das alte
+  Rezept lief zuletzt am 19.12. (Aufzug 5.655). Dass es tot ist, zeigt also keine Zahl.
+- **Zwei Unterschiede zwischen Staffel 1 und 2:**
+  1. Thema: Heiligabend, Baum und Advent hatte an dem Tag jeder im Kopf. Tierarzt, Kontrolleur, Casting und Aufzug nicht.
+  2. Der Aufruf „Folgt ihm“ am Ende. Geteilt je 1.000 Aufrufe: ohne Aufruf 10,6 bis 17,2 (sechs Folgen), mit Aufruf 3,7 bis 9,7 (fünf Folgen). Kann auch am Thema liegen.
+- **Gute Quoten garantieren nichts:** Der Weihnachtsmarkt wurde öfter geteilt als Heiligabend (17,2 gegen 13,8 je 1.000) und blieb trotzdem bei 3.487.
+
+**Empfehlung:** vier Folgen am Stück, jeden Tag eine, nichts anderes dazwischen. Altes Rezept, Thema vom Tag, kein Aufruf am Ende, jede Folge steht für sich.
+Themen: 1.1. Neujahrsmorgen („Weltuntergang“), 2.1. Geschenke umtauschen, danach gute Vorsätze (ohne Fitnessstudio), 6.1. Sternsinger.
+Auswertung: 2.500 bis 6.500 ist normal. Bleiben alle vier darunter, liegt es eher am Konto als an der Serie. Dann dieselbe Serie auf einem frischen Konto.
