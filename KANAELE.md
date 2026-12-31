@@ -582,3 +582,20 @@ Anlass: „Vielleicht sollten wir auch einfach diese Videos die gut liefen weite
 **Empfehlung:** vier Folgen am Stück, jeden Tag eine, nichts anderes dazwischen. Altes Rezept, Thema vom Tag, kein Aufruf am Ende, jede Folge steht für sich.
 Themen: 1.1. Neujahrsmorgen („Weltuntergang“), 2.1. Geschenke umtauschen, danach gute Vorsätze (ohne Fitnessstudio), 6.1. Sternsinger.
 Auswertung: 2.500 bis 6.500 ist normal. Bleiben alle vier darunter, liegt es eher am Konto als an der Serie. Dann dieselbe Serie auf einem frischen Konto.
+
+### Stand am Abend des 31.12.2026 und Entscheidung
+
+| Video | Alter beim Ablesen | Aufrufe | Likes | Geteilt | Gespeichert |
+|---|---|---|---|---|---|
+| Das neue Jahr steht vor der Tür (31.12.) | 7,6 h | 1.648 | 49 (3,0 %) | 0 | 4 |
+| Wer fährt? (30.12.) | 6 h: 680, 31 h: 706 | 706 | 11 | 0 | 3 |
+| Wäscheleine (29.12.) | 6,4 h: 838, 56 h: 1.010 | 1.010 | 65 | 2 | 8 |
+
+- Der Nutzer: „Bis jetzt läuft das Video auf jeden Fall schon mal etwas besser als die anderen“. Stimmt: gut das Doppelte im gleichen Alter. Der Unterschied ist das
+  Thema des Tages. Der Haken: Niemand hat es geteilt.
+- Rechnung: Das Tagesthema holt die Leute, das alte Rezept bringt sie zum Teilen (alte Folgen ohne Aufruf 10,6 bis 17,2 je 1.000 Aufrufe).
+- **Entscheidung:** SO HIGH geht am 1.1. weiter, Folge „Neujahrsmorgen“ (`sohigh-neujahrsmorgen/`): alter Look, alte Erzählstimme, Thema vom Tag, kein Aufruf zum Folgen.
+- **Nachtrag 31.12., 22:25 UTC:** „Das neue Jahr steht vor der Tür“ steht nach 10,4 h bei 1.680 Aufrufen, 50 Likes, 0-mal geteilt. In den letzten knapp drei Stunden
+  kamen nur 32 dazu, es ist also fast stehen geblieben.
+- **Neujahrsmorgen ist fertig** (78,4 s, ohne Musik, Titelbild „1. JANUAR: ZOMBIES“). Vergleichen mit Aufzug (5.655) und Follower (6.454); wichtig sind Teilen und Kommentare.
+- Nächste Folge nach Plan: 2.1. „Geschenke umtauschen“.

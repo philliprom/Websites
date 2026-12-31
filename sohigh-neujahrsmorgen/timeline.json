@@ -1,0 +1,1656 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.17,
+   "end": 5.601,
+   "dur": 5.431,
+   "sub": "Du bist so fucking high. Tag zweiunddreißig ohne Schlaf. Und draußen ist die Welt untergegangen.",
+   "gelb": [
+    "fucking",
+    "high",
+    "zweiunddreißig",
+    "Schlaf",
+    "Welt",
+    "untergegangen"
+   ],
+   "schilder": [
+    [
+     5,
+     "768 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Du"
+    ],
+    [
+     0.2,
+     0.5,
+     "bist"
+    ],
+    [
+     0.5,
+     0.78,
+     "so"
+    ],
+    [
+     0.78,
+     1.06,
+     "fucking"
+    ],
+    [
+     1.06,
+     1.58,
+     "high."
+    ],
+    [
+     1.8,
+     2.0,
+     "Tag"
+    ],
+    [
+     2.0,
+     2.72,
+     "zweiunddreißig"
+    ],
+    [
+     2.72,
+     3.08,
+     "ohne"
+    ],
+    [
+     3.08,
+     3.48,
+     "Schlaf."
+    ],
+    [
+     3.48,
+     3.9,
+     "Und"
+    ],
+    [
+     3.9,
+     4.22,
+     "draußen"
+    ],
+    [
+     4.22,
+     4.44,
+     "ist"
+    ],
+    [
+     4.44,
+     4.62,
+     "die"
+    ],
+    [
+     4.62,
+     4.78,
+     "Welt"
+    ],
+    [
+     4.78,
+     5.4,
+     "untergegangen."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 5.841,
+   "end": 9.4,
+   "dur": 3.559,
+   "sub": "Um Mitternacht haben alle rückwärts gezählt. Dann hat der Himmel gebrannt.",
+   "gelb": [
+    "Mitternacht",
+    "rückwärts",
+    "Himmel",
+    "gebrannt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Um"
+    ],
+    [
+     0.22,
+     0.68,
+     "Mitternacht"
+    ],
+    [
+     0.68,
+     0.98,
+     "haben"
+    ],
+    [
+     0.98,
+     1.3,
+     "alle"
+    ],
+    [
+     1.3,
+     1.78,
+     "rückwärts"
+    ],
+    [
+     1.78,
+     2.18,
+     "gezählt."
+    ],
+    [
+     2.4,
+     2.56,
+     "Dann"
+    ],
+    [
+     2.56,
+     2.74,
+     "hat"
+    ],
+    [
+     2.74,
+     2.88,
+     "der"
+    ],
+    [
+     2.88,
+     3.12,
+     "Himmel"
+    ],
+    [
+     3.12,
+     3.46,
+     "gebrannt."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 9.58,
+   "end": 14.761,
+   "dur": 5.181,
+   "sub": "Jetzt ist kein Mensch mehr da. Nur Qualm. Und überall rote Fetzen. Du willst nicht wissen, von wem.",
+   "gelb": [
+    "Mensch",
+    "Qualm",
+    "rote",
+    "Fetzen",
+    "wem"
+   ],
+   "schilder": [
+    [
+     3,
+     "MENSCHEN: 0",
+     "minus"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.36,
+     "Jetzt"
+    ],
+    [
+     0.36,
+     0.56,
+     "ist"
+    ],
+    [
+     0.56,
+     0.72,
+     "kein"
+    ],
+    [
+     0.72,
+     0.92,
+     "Mensch"
+    ],
+    [
+     0.92,
+     1.16,
+     "mehr"
+    ],
+    [
+     1.16,
+     1.4,
+     "da."
+    ],
+    [
+     1.66,
+     1.8,
+     "Nur"
+    ],
+    [
+     1.8,
+     2.32,
+     "Qualm."
+    ],
+    [
+     2.32,
+     2.6,
+     "Und"
+    ],
+    [
+     2.6,
+     2.94,
+     "überall"
+    ],
+    [
+     2.94,
+     3.28,
+     "rote"
+    ],
+    [
+     3.28,
+     3.58,
+     "Fetzen."
+    ],
+    [
+     3.78,
+     3.9,
+     "Du"
+    ],
+    [
+     3.9,
+     4.04,
+     "willst"
+    ],
+    [
+     4.04,
+     4.28,
+     "nicht"
+    ],
+    [
+     4.28,
+     4.54,
+     "wissen,"
+    ],
+    [
+     4.74,
+     4.92,
+     "von"
+    ],
+    [
+     4.92,
+     5.16,
+     "wem."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 14.941,
+   "end": 19.112,
+   "dur": 4.171,
+   "sub": "Am Kiosk hängt ihre letzte Nachricht: Guten Rutsch. Wohin sind die alle gerutscht?",
+   "gelb": [
+    "letzte",
+    "Nachricht",
+    "Guten",
+    "Rutsch",
+    "gerutscht"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.24,
+     "Am"
+    ],
+    [
+     0.24,
+     0.76,
+     "Kiosk"
+    ],
+    [
+     0.76,
+     0.92,
+     "hängt"
+    ],
+    [
+     0.92,
+     1.12,
+     "ihre"
+    ],
+    [
+     1.12,
+     1.46,
+     "letzte"
+    ],
+    [
+     1.46,
+     1.94,
+     "Nachricht:"
+    ],
+    [
+     2.22,
+     2.34,
+     "Guten"
+    ],
+    [
+     2.34,
+     2.78,
+     "Rutsch."
+    ],
+    [
+     2.96,
+     3.26,
+     "Wohin"
+    ],
+    [
+     3.26,
+     3.42,
+     "sind"
+    ],
+    [
+     3.42,
+     3.6,
+     "die"
+    ],
+    [
+     3.6,
+     3.74,
+     "alle"
+    ],
+    [
+     3.74,
+     4.14,
+     "gerutscht?"
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 19.292,
+   "end": 23.707,
+   "dur": 4.415,
+   "sub": "Du bist der letzte Mensch der Welt. Mit genau einer Dose. Du bist so fucking high.",
+   "gelb": [
+    "letzte",
+    "Mensch",
+    "Welt",
+    "einer",
+    "Dose",
+    "fucking",
+    "high"
+   ],
+   "schilder": [
+    [
+     3,
+     "MENSCHEN: 1",
+     "plus"
+    ]
+   ],
+   "refrain": 11,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.12,
+     "Du"
+    ],
+    [
+     0.12,
+     0.32,
+     "bist"
+    ],
+    [
+     0.32,
+     0.46,
+     "der"
+    ],
+    [
+     0.46,
+     0.76,
+     "letzte"
+    ],
+    [
+     0.76,
+     1.0,
+     "Mensch"
+    ],
+    [
+     1.0,
+     1.18,
+     "der"
+    ],
+    [
+     1.18,
+     1.46,
+     "Welt."
+    ],
+    [
+     1.74,
+     1.84,
+     "Mit"
+    ],
+    [
+     1.84,
+     2.18,
+     "genau"
+    ],
+    [
+     2.18,
+     2.42,
+     "einer"
+    ],
+    [
+     2.42,
+     2.82,
+     "Dose."
+    ],
+    [
+     3.16,
+     3.24,
+     "Du"
+    ],
+    [
+     3.24,
+     3.42,
+     "bist"
+    ],
+    [
+     3.42,
+     3.74,
+     "so"
+    ],
+    [
+     3.74,
+     4.06,
+     "fucking"
+    ],
+    [
+     4.06,
+     4.32,
+     "high."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 24.007,
+   "end": 28.571,
+   "dur": 4.564,
+   "sub": "Da! Ein Dackel. Er lebt! Du nimmst ihn mit, für die neue Zivilisation.",
+   "gelb": [
+    "Dackel",
+    "lebt",
+    "neue",
+    "Zivilisation"
+   ],
+   "schilder": [
+    [
+     5,
+     "+1 DACKEL",
+     "plus"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Da!"
+    ],
+    [
+     0.7,
+     0.9,
+     "Ein"
+    ],
+    [
+     0.9,
+     1.26,
+     "Dackel."
+    ],
+    [
+     1.48,
+     1.58,
+     "Er"
+    ],
+    [
+     1.58,
+     1.96,
+     "lebt!"
+    ],
+    [
+     2.18,
+     2.36,
+     "Du"
+    ],
+    [
+     2.36,
+     2.66,
+     "nimmst"
+    ],
+    [
+     2.66,
+     2.76,
+     "ihn"
+    ],
+    [
+     2.76,
+     3.12,
+     "mit,"
+    ],
+    [
+     3.12,
+     3.38,
+     "für"
+    ],
+    [
+     3.38,
+     3.52,
+     "die"
+    ],
+    [
+     3.52,
+     3.7,
+     "neue"
+    ],
+    [
+     3.7,
+     4.4,
+     "Zivilisation."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 28.791,
+   "end": 33.62,
+   "dur": 4.829,
+   "sub": "Dann bewegt sich was im Qualm. Es ist blass. Es trägt Bademantel. Und es streckt die Arme aus.",
+   "gelb": [
+    "bewegt",
+    "Qualm",
+    "blass",
+    "Bademantel",
+    "Arme"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Dann"
+    ],
+    [
+     0.22,
+     0.58,
+     "bewegt"
+    ],
+    [
+     0.58,
+     0.7,
+     "sich"
+    ],
+    [
+     0.7,
+     0.82,
+     "was"
+    ],
+    [
+     0.82,
+     1.02,
+     "im"
+    ],
+    [
+     1.02,
+     1.38,
+     "Qualm."
+    ],
+    [
+     1.44,
+     1.6,
+     "Es"
+    ],
+    [
+     1.6,
+     1.82,
+     "ist"
+    ],
+    [
+     1.82,
+     2.14,
+     "blass."
+    ],
+    [
+     2.34,
+     2.46,
+     "Es"
+    ],
+    [
+     2.46,
+     2.7,
+     "trägt"
+    ],
+    [
+     2.7,
+     3.44,
+     "Bademantel."
+    ],
+    [
+     3.44,
+     3.68,
+     "Und"
+    ],
+    [
+     3.68,
+     3.92,
+     "es"
+    ],
+    [
+     3.92,
+     4.1,
+     "streckt"
+    ],
+    [
+     4.1,
+     4.3,
+     "die"
+    ],
+    [
+     4.3,
+     4.5,
+     "Arme"
+    ],
+    [
+     4.5,
+     4.72,
+     "aus."
+    ]
+   ]
+  },
+  {
+   "id": "n01",
+   "who": "nachbar",
+   "kind": "zeile",
+   "start": 33.87,
+   "end": 35.234,
+   "dur": 1.363,
+   "sub": "Frohes Neueees…",
+   "gelb": [
+    "Neueees"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.62,
+     "Frohes"
+    ],
+    [
+     0.62,
+     1.363,
+     "Neueees…"
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 35.454,
+   "end": 37.336,
+   "dur": 1.882,
+   "sub": "Zombies. Fucking Zombies.",
+   "gelb": [
+    "Zombies",
+    "Fucking"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.76,
+     "Zombies."
+    ],
+    [
+     1.04,
+     1.34,
+     "Fucking"
+    ],
+    [
+     1.34,
+     1.8,
+     "Zombies."
+    ]
+   ]
+  },
+  {
+   "id": "p09",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 37.496,
+   "end": 39.74,
+   "dur": 2.244,
+   "sub": "Du rennst. Aus jeder Haustür kommt noch einer.",
+   "gelb": [
+    "rennst",
+    "jeder",
+    "Haustür",
+    "einer"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.26,
+     "Du"
+    ],
+    [
+     0.26,
+     0.62,
+     "rennst."
+    ],
+    [
+     0.84,
+     1.02,
+     "Aus"
+    ],
+    [
+     1.02,
+     1.22,
+     "jeder"
+    ],
+    [
+     1.22,
+     1.56,
+     "Haustür"
+    ],
+    [
+     1.56,
+     1.78,
+     "kommt"
+    ],
+    [
+     1.78,
+     2.02,
+     "noch"
+    ],
+    [
+     2.02,
+     2.22,
+     "einer."
+    ]
+   ]
+  },
+  {
+   "id": "n02",
+   "who": "chor",
+   "kind": "zeile",
+   "start": 39.84,
+   "end": 41.186,
+   "dur": 1.346,
+   "sub": "Frohes Neueees…",
+   "gelb": [
+    "Neueees"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.7,
+     "Frohes"
+    ],
+    [
+     0.7,
+     1.346,
+     "Neueees…"
+    ]
+   ]
+  },
+  {
+   "id": "p10",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 41.346,
+   "end": 45.152,
+   "dur": 3.806,
+   "sub": "Einer kriegt dich. Er beißt nicht. Er drückt dich. Und dann gähnt er.",
+   "gelb": [
+    "kriegt",
+    "beißt",
+    "drückt",
+    "gähnt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.3,
+     "Einer"
+    ],
+    [
+     0.3,
+     0.6,
+     "kriegt"
+    ],
+    [
+     0.6,
+     0.78,
+     "dich."
+    ],
+    [
+     0.96,
+     1.14,
+     "Er"
+    ],
+    [
+     1.14,
+     1.5,
+     "beißt"
+    ],
+    [
+     1.5,
+     1.68,
+     "nicht."
+    ],
+    [
+     1.9,
+     2.04,
+     "Er"
+    ],
+    [
+     2.04,
+     2.24,
+     "drückt"
+    ],
+    [
+     2.24,
+     2.62,
+     "dich."
+    ],
+    [
+     2.62,
+     2.92,
+     "Und"
+    ],
+    [
+     2.92,
+     3.28,
+     "dann"
+    ],
+    [
+     3.28,
+     3.6,
+     "gähnt"
+    ],
+    [
+     3.6,
+     3.78,
+     "er."
+    ]
+   ]
+  },
+  {
+   "id": "p11",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 45.452,
+   "end": 48.963,
+   "dur": 3.511,
+   "sub": "Jetzt gähnst du auch. Scheiße. So überträgt sich das also.",
+   "gelb": [
+    "gähnst",
+    "auch",
+    "Scheiße",
+    "überträgt"
+   ],
+   "schilder": [
+    [
+     3,
+     "INFIZIERT",
+     "minus"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.42,
+     "Jetzt"
+    ],
+    [
+     0.42,
+     0.78,
+     "gähnst"
+    ],
+    [
+     0.78,
+     0.92,
+     "du"
+    ],
+    [
+     0.92,
+     1.16,
+     "auch."
+    ],
+    [
+     1.74,
+     2.06,
+     "Scheiße."
+    ],
+    [
+     2.32,
+     2.46,
+     "So"
+    ],
+    [
+     2.46,
+     2.88,
+     "überträgt"
+    ],
+    [
+     2.88,
+     3.02,
+     "sich"
+    ],
+    [
+     3.02,
+     3.16,
+     "das"
+    ],
+    [
+     3.16,
+     3.42,
+     "also."
+    ]
+   ]
+  },
+  {
+   "id": "p12",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 49.223,
+   "end": 51.954,
+   "dur": 2.731,
+   "sub": "Du rufst Mama an. Sie muss sofort die Stadt verlassen.",
+   "gelb": [
+    "Mama",
+    "sofort",
+    "Stadt",
+    "verlassen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.22,
+     "Du"
+    ],
+    [
+     0.22,
+     0.58,
+     "rufst"
+    ],
+    [
+     0.58,
+     0.72,
+     "Mama"
+    ],
+    [
+     0.72,
+     1.04,
+     "an."
+    ],
+    [
+     1.2,
+     1.3,
+     "Sie"
+    ],
+    [
+     1.3,
+     1.5,
+     "muss"
+    ],
+    [
+     1.5,
+     1.88,
+     "sofort"
+    ],
+    [
+     1.88,
+     2.08,
+     "die"
+    ],
+    [
+     2.08,
+     2.24,
+     "Stadt"
+    ],
+    [
+     2.24,
+     2.66,
+     "verlassen."
+    ]
+   ]
+  },
+  {
+   "id": "m01",
+   "who": "mama",
+   "kind": "zeile",
+   "start": 52.304,
+   "end": 53.754,
+   "dur": 1.45,
+   "sub": "Frohes Neues, Schatz!",
+   "gelb": [
+    "Neues",
+    "Schatz"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.5,
+     "Frohes"
+    ],
+    [
+     0.5,
+     1.0,
+     "Neues,"
+    ],
+    [
+     1.18,
+     1.42,
+     "Schatz!"
+    ]
+   ]
+  },
+  {
+   "id": "p13",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 53.974,
+   "end": 55.503,
+   "dur": 1.529,
+   "sub": "Oh nein. Die haben Mama.",
+   "gelb": [
+    "nein",
+    "Mama"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.28,
+     "Oh"
+    ],
+    [
+     0.28,
+     0.48,
+     "nein."
+    ],
+    [
+     0.72,
+     0.9,
+     "Die"
+    ],
+    [
+     0.9,
+     1.12,
+     "haben"
+    ],
+    [
+     1.12,
+     1.4,
+     "Mama."
+    ]
+   ]
+  },
+  {
+   "id": "p14",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 55.723,
+   "end": 59.805,
+   "dur": 4.082,
+   "sub": "Und hinter dir kommt die Schlimmste. Eine Oma. Die schlurft nicht. Die sprintet.",
+   "gelb": [
+    "Schlimmste",
+    "Oma",
+    "schlurft",
+    "sprintet"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.18,
+     "Und"
+    ],
+    [
+     0.18,
+     0.42,
+     "hinter"
+    ],
+    [
+     0.42,
+     0.62,
+     "dir"
+    ],
+    [
+     0.62,
+     0.8,
+     "kommt"
+    ],
+    [
+     0.8,
+     1.0,
+     "die"
+    ],
+    [
+     1.0,
+     1.42,
+     "Schlimmste."
+    ],
+    [
+     1.68,
+     1.8,
+     "Eine"
+    ],
+    [
+     1.8,
+     2.44,
+     "Oma."
+    ],
+    [
+     2.66,
+     2.66,
+     "Die"
+    ],
+    [
+     2.66,
+     2.98,
+     "schlurft"
+    ],
+    [
+     2.98,
+     3.24,
+     "nicht."
+    ],
+    [
+     3.46,
+     3.64,
+     "Die"
+    ],
+    [
+     3.64,
+     4.06,
+     "sprintet."
+    ]
+   ]
+  },
+  {
+   "id": "p15",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 59.965,
+   "end": 63.017,
+   "dur": 3.052,
+   "sub": "Sackgasse. Da steht der Müllmann und fegt, als wär nix.",
+   "gelb": [
+    "Sackgasse",
+    "Müllmann",
+    "fegt",
+    "nix"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.78,
+     "Sackgasse."
+    ],
+    [
+     1.02,
+     1.08,
+     "Da"
+    ],
+    [
+     1.08,
+     1.26,
+     "steht"
+    ],
+    [
+     1.26,
+     1.42,
+     "der"
+    ],
+    [
+     1.42,
+     1.78,
+     "Müllmann"
+    ],
+    [
+     1.78,
+     2.02,
+     "und"
+    ],
+    [
+     2.02,
+     2.3,
+     "fegt,"
+    ],
+    [
+     2.48,
+     2.62,
+     "als"
+    ],
+    [
+     2.62,
+     2.8,
+     "wär"
+    ],
+    [
+     2.8,
+     3.02,
+     "nix."
+    ]
+   ]
+  },
+  {
+   "id": "u01",
+   "who": "muellmann",
+   "kind": "zeile",
+   "start": 63.297,
+   "end": 66.331,
+   "dur": 3.034,
+   "sub": "Junge… heute ist Neujahr. Und das ist ihr Hund.",
+   "gelb": [
+    "Junge",
+    "Neujahr",
+    "ihr",
+    "Hund"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.6,
+     "Junge…"
+    ],
+    [
+     0.68,
+     0.94,
+     "heute"
+    ],
+    [
+     0.94,
+     1.2,
+     "ist"
+    ],
+    [
+     1.2,
+     1.66,
+     "Neujahr."
+    ],
+    [
+     1.66,
+     2.08,
+     "Und"
+    ],
+    [
+     2.08,
+     2.36,
+     "das"
+    ],
+    [
+     2.36,
+     2.56,
+     "ist"
+    ],
+    [
+     2.56,
+     2.72,
+     "ihr"
+    ],
+    [
+     2.72,
+     3.0,
+     "Hund."
+    ]
+   ]
+  },
+  {
+   "id": "o01",
+   "who": "oma",
+   "kind": "zeile",
+   "start": 66.551,
+   "end": 68.471,
+   "dur": 1.92,
+   "sub": "Frohes Neues, du Hundedieb!",
+   "gelb": [
+    "Neues",
+    "Hundedieb"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.62,
+     "Frohes"
+    ],
+    [
+     0.62,
+     1.12,
+     "Neues,"
+    ],
+    [
+     1.34,
+     1.46,
+     "du"
+    ],
+    [
+     1.46,
+     1.9,
+     "Hundedieb!"
+    ]
+   ]
+  },
+  {
+   "id": "p16",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 69.021,
+   "end": 72.451,
+   "dur": 3.43,
+   "sub": "Neujahr also. Feiertag. Der Kiosk hat den ganzen Tag zu.",
+   "gelb": [
+    "Neujahr",
+    "Feiertag",
+    "Kiosk",
+    "zu"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.52,
+     "Neujahr"
+    ],
+    [
+     0.52,
+     0.98,
+     "also."
+    ],
+    [
+     1.26,
+     1.7,
+     "Feiertag."
+    ],
+    [
+     1.9,
+     2.08,
+     "Der"
+    ],
+    [
+     2.08,
+     2.38,
+     "Kiosk"
+    ],
+    [
+     2.38,
+     2.48,
+     "hat"
+    ],
+    [
+     2.48,
+     2.7,
+     "den"
+    ],
+    [
+     2.7,
+     2.98,
+     "ganzen"
+    ],
+    [
+     2.98,
+     3.18,
+     "Tag"
+    ],
+    [
+     3.18,
+     3.34,
+     "zu."
+    ]
+   ]
+  },
+  {
+   "id": "p17",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 72.711,
+   "end": 77.893,
+   "dur": 5.182,
+   "sub": "Du schüttelst deine Dose. Leer. Jetzt ist die Welt untergegangen. Du bist so fucking high.",
+   "gelb": [
+    "Dose",
+    "Leer",
+    "Jetzt",
+    "Welt",
+    "untergegangen",
+    "fucking",
+    "high"
+   ],
+   "schilder": [],
+   "refrain": 10,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.2,
+     "Du"
+    ],
+    [
+     0.2,
+     0.66,
+     "schüttelst"
+    ],
+    [
+     0.66,
+     0.8,
+     "deine"
+    ],
+    [
+     0.8,
+     1.26,
+     "Dose."
+    ],
+    [
+     1.76,
+     2.06,
+     "Leer."
+    ],
+    [
+     2.4,
+     2.66,
+     "Jetzt"
+    ],
+    [
+     2.66,
+     2.86,
+     "ist"
+    ],
+    [
+     2.86,
+     3.04,
+     "die"
+    ],
+    [
+     3.04,
+     3.24,
+     "Welt"
+    ],
+    [
+     3.24,
+     3.84,
+     "untergegangen."
+    ],
+    [
+     4.02,
+     4.1,
+     "Du"
+    ],
+    [
+     4.1,
+     4.32,
+     "bist"
+    ],
+    [
+     4.32,
+     4.62,
+     "so"
+    ],
+    [
+     4.62,
+     4.9,
+     "fucking"
+    ],
+    [
+     4.9,
+     5.182,
+     "high."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.17,
+   "high": 1.23,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 1.97,
+   "text": "768 STUNDEN",
+   "art": "uhr",
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 10.3,
+   "text": "MENSCHEN: 0",
+   "art": "minus",
+   "id": "p03"
+  },
+  {
+   "kind": "schild",
+   "t": 19.752,
+   "text": "MENSCHEN: 1",
+   "art": "plus",
+   "id": "p05"
+  },
+  {
+   "kind": "refrain",
+   "t": 22.452,
+   "high": 23.352,
+   "id": "p05"
+  },
+  {
+   "kind": "schild",
+   "t": 26.187,
+   "text": "+1 DACKEL",
+   "art": "plus",
+   "id": "p06"
+  },
+  {
+   "kind": "schild",
+   "t": 46.372,
+   "text": "INFIZIERT",
+   "art": "minus",
+   "id": "p11"
+  },
+  {
+   "kind": "refrain",
+   "t": 76.731,
+   "high": 77.611,
+   "id": "p17"
+  }
+ ],
+ "total": 78.443,
+ "sr": 24000,
+ "vorlaeufig": false
+}
