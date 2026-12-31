@@ -16,13 +16,15 @@ Jonas macht auf, 2027 ist weg, an der Tür klebt ein Zettel: „Schade. Im Auto 
 eins fünfzig zur Seite: 2020, mit Klopapier. „Moin. Ich spring ein.“ → „Und, wie lange bleibst du?“ „Ach. Nur zwei Wochen.“
 
 **Details fürs zweite Ansehen:** die Fußmatte „NICHT VOR 14 UHR“, Kistenstapel „BLOSS NICHT ÖFFNEN“, die Posten auf der Rechnung („NOCHMAL MÜLL“, „LUFT“,
-„GRUNDLOS“), der Kalender auf dem 31. Dezember, die Uhr auf fünf vor zwölf, die vielen Schlösser an der Tür, der Böller mit der Aufschrift „BUMM“.
+„GRUNDLOS“), der Kalender auf dem 31. Dezember, die Uhr auf fünf vor zwölf, die vielen Schlösser an der Tür, der Böller mit der Aufschrift „BUMM“,
+und in der letzten Sekunde Uwe mit verkohltem Partyhut hinter dem Fenster.
 
 **Regeln, die hier gelten** (aus der Rückmeldung des Nutzers): eigenständiges Video, kein Teil 2; über 60 s; Haken im ersten Bild; keine Soundeffekte und
 keine Musik im Video (wie bei SO HIGH, der Sound kommt in TikTok darunter); Stimme B erzählt, jede Figur hat eine eigene, gleichbleibende Stimme; keine
 toten Pausen, keine abgeschnittenen Satzenden.
 
-**Grenzen:** kein Alkohol, keine Drogen, keine Marken, keine echten Personen, keine Verletzung (der Böller geht nicht los).
+**Grenzen:** kein Alkohol, keine Drogen, keine Marken, keine echten Personen, keine Verletzung (Uwes Böller geht in der letzten Sekunde
+doch noch los, verkohlt ist danach nur sein Partyhut).
 
 ## Dateien
 
@@ -61,6 +63,23 @@ QA_WHISPER=$S/models/whisper-medium $S/vx/bin/python pruefen.py out/neujahr_vor_
 - „Moin. Ich spring ein.“ (2020) stammt aus einer zweiten Aufnahme derselben Stimme: In der ersten fehlte das „sch“, Whisper hörte „Ich bringe ein“. Der neue
   Satz sitzt an derselben Stelle, alle anderen Zeiten sind unverändert.
 - Keine Geräusche und keine Musik im Video: leisen TikTok-Sound beim Hochladen drunterlegen.
+
+## Endkontrolle (31.12., am fertigen Video gemessen)
+
+| Prüfung | Ergebnis | Grenze |
+|---|---|---|
+| Länge, Tempo | 66,7 s, 245 Wörter, 223 je Minute, 58 Einstellungen | über 60 s, mindestens 220 |
+| Pausen | 5,9 % Stille, längste 0,27 s; 0,76 s Bild nach dem letzten Wort | 7 %, 0,40 s |
+| Lautheit | −15,1 LUFS, Spitze −1,7 dBTP | −15, −1 |
+| Whisper | 33 von 38 Zeilen wortgleich; Rest nur Schreibweise: „52“, „2020“, „1,50“, „geht es“ statt „gehts“, „springe“ statt „spring“ | jede Zeile verständlich |
+| KI-Wasserzeichen je 10 s | 1,00 in allen sieben Abschnitten | über 0,5 in jedem Abschnitt |
+| Blitze (mehr als drei je Sekunde) | höchstens 22 % des Bildes (fliegende Wecker bei 12,8 s) | 25 % der Bildfläche |
+| Schwarze Bilder, Standbilder | 0, 0 (2.002 Bilder, 30 je Sekunde) | 0, 0 |
+| Zwischenbilder gegen ihre Nachbarn | je Einstellung in der Mitte 0,9 bis 1,3 (fliegende Wecker 1,6); einzelne Ausreißer nur bei gewollten Stößen und Zittern | über 1,8 ansehen |
+
+Dabei gefunden und behoben: In „Ich spring ein“ war das „sch“ verschluckt (neu gesprochen). Beim Blick durch den Türspion lagen die Untertitel über den
+Mündern (tiefer gesetzt), und Uwe winkte sich vor das eigene Auge. Die Hustenwolke sah aus wie durchsichtige Blütenblätter (jetzt drei Wölkchen aus Knete).
+Und als Jonas den Zettel entdeckt (51 s), rutschte sein Kopf mitten durch den Türpfosten: Jetzt steht er schon in der Tür und dreht nur den Kopf.
 
 ## Texte zum Posten
 

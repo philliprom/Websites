@@ -274,8 +274,9 @@ def j02(W, t, u, T):
 
 def j03(W, t, u, T):
     """du schaust um die Tür: da klebt ein Zettel"""
-    W.da("du", "zettel", "klebe"); tuer(W, 34); w = math.radians(34); P = V(-.43, 1.74, 0) + V(math.cos(w), S(w), 0) * .43 + V(S(w), -math.cos(w), 0) * .062; W.d["zettel"].matrix_world = Matrix.Translation(P + V(0, 0, .85)) @ Matrix.Rotation(w, 4, "Z") @ Matrix.Rotation(math.radians(-4 + 1.5 * S(t * 3)), 4, "Y"); W.d["klebe"].matrix_world = W.d["zettel"].matrix_world @ Matrix.Translation((0, -.004, .222)); a = aus(von(t, 0, .34), 3); f = W.f["du"]; K = P + V(0, 0, .90)
-    f.pose(ort=(mix(.62, .37, a), 2.00, 0), dreh=-14, lehn=13 * a, seit=9, blick=(-.80, -.42), kopf_zu=(*K, .30), kopf=(6, 0, 12), lid=.26, braue=.6, mund=dict(b=.036, o=.012, k=-.006), hand_l=V(.44, 1.74, 1.12), form_l="faust", richt_l=(0, -.4, 1)); B.kamera(mixv((-.56, -.62, 1.16), (-.48, -.44, 1.14), u), mixv((.10, 1.75, .96), (.08, 1.80, .97), u), 34)
+    W.da("du", "zettel", "klebe"); tuer(W, 34); w = math.radians(34); P = V(-.43, 1.74, 0) + V(math.cos(w), S(w), 0) * .43 + V(S(w), -math.cos(w), 0) * .062; W.d["zettel"].matrix_world = Matrix.Translation(P + V(0, 0, .85)) @ Matrix.Rotation(w, 4, "Z") @ Matrix.Rotation(math.radians(-4 + 1.5 * S(t * 3)), 4, "Y"); W.d["klebe"].matrix_world = W.d["zettel"].matrix_world @ Matrix.Translation((0, -.004, .222)); a = weich(von(t, .10, .40)); f = W.f["du"]; K = P + V(0, 0, .90); o = V(mix(.27, .35, a), mix(1.93, 1.96, a), 0)
+    # steht beim Schnitt schon in der Tür, dreht den Kopf zum Zettel und lehnt sich an: Seitlich hereinrutschen ginge mitten durch den Pfosten, darum auch der linke Arm erst hinter dem Rücken
+    f.pose(ort=o, dreh=-14, lehn=mix(19, 15, a), seit=mix(6, 9, a), stauch=atem(t), blick=(mix(.55, -.80, a), mix(-.10, -.42, a)), kopf_zu=(*K, .30 * a), kopf=(mix(-2, 6, a), 0, mix(2, 12, a)), lid=mix(.04, .26, a), braue=mix(1., .6, a), mund=dict(b=.036, o=.012, k=-.006), hand_l=nah(o, -14, mix(.04, .20, a), mix(-.16, .02, a), mix(.46, .50, a)), form_l="faust", richt_l=(0, -.2, -1), ellbogen=(mix(.3, 1., a), mix(1., .35, a), mix(-.6, -.8, a))); B.kamera(mixv((-.56, -.62, 1.16), (-.48, -.44, 1.14), u), mixv((.10, 1.75, .96), (.08, 1.80, .97), u), 34)
 
 
 def j04(W, t, u, T):
@@ -638,7 +639,7 @@ def w_platz():
     for k in ("uwe", "teen", "frau", "koll", "oma", "neu", "zz"): W.f[k] = C.figur(k)
     W.d["uhr"] = R["uhr"]; W.d["volk"] = [m[0] for m in R["volk"]]; W.d["leise"] = [m[0] for m in R["leise"]]; W.d["feuer"] = [c for g in R["feuer"] for c in g.children]; W.d["boeller"], W.funke = H.boeller("x_bo"); W.d["ballon"], W.zahl = H.ballon18("x_ba"); W.d["rakete"] = H.rakete("x_ra"); W.d["rakete2"] = H.rakete("x_ra2", "#3f8fbf"); W.d["rakete3"] = H.rakete("x_rak3", "#d65b8d")
     W.d["auto"], W.raeder, W.lenk = H.umzugsauto("x_au"); W.d["schnuller"] = H.schnuller("x_sn"); W.d["lotto"], W.lk = H.kiste("x_lo", ("LOTTOGEWINN",), "#c9995c", .56, .44, .40); W.scheine = [H.schein(f"x_sc{i}") for i in range(18)]; W.d["scheine"] = [x for s in W.scheine for x in (s, *s.children)]; W.d["wagen"], W.rollen = H.klowagen("x_wa"); W.d["schweiss"] = tropfen("x_sw", 8, .0135)
-    W.wut = leute("x_le", "wut", haufen(-2.3, 2.3, 1.05, 6.4, .56), 0); W.d["wut"] = [m[0] for m in W.wut]; W.d["hauch"] = [B.kugel(f"x_ha{i}", .07, mat("#f4f8ff", .9, .3, 30, klar=.35), n=18) for i in range(7)]
+    W.wut = leute("x_le", "wut", haufen(-2.3, 2.3, 1.05, 6.4, .56), 0); W.d["wut"] = [m[0] for m in W.wut]; W.d["hauch"] = [knete(f"x_ha{i}", beulig(zus(.05, ell((0, 0, 0), (.15, .10, .12)), ell((.15, 0, -.02), (.11, .08, .09)), ell((-.15, 0, -.01), (.10, .08, .085)), ell((.06, 0, .10), (.11, .08, .09)), ell((-.07, 0, .09), (.09, .08, .08))), .010, .07, i), mat("#e4ecf8", .95, .5, 26, leucht=.10), .012) for i in range(3)]
     # Abstand: ein Raster, dazwischen das Maßband
     G = [(x * 1.5, 1.2 + y * 1.5) for y in range(-2, 4) for x in range(-2, 3)]; W.raster = leute("x_ab", "steht", G, 0, streu=170.); W.d["raster"] = [m[0] for m in W.raster]; b = B.leer("x_mb"); ge, sw = mat("#f6c53a", .5, .03), mat("#23262c", .6, 0); B.kasten("x_mbb", (1.5, .085, .006), ge, (.75, 0, 0), .001, b)
     [B.kasten(f"x_mbs{i}", (.010, .046 if i % 5 == 0 else .026, .003), sw, (i * .05, -.042 + (.023 if i % 5 == 0 else .013), .0045), 0, b) for i in range(1, 30)]; B.kasten("x_mbg", (.13, .13, .09), mat("#c23a2e", .4, .05, glanz=.5), (-.03, 0, .04), .02, b); W.d["band"] = b; W.gegen = B.lampe("x_gl", "AREA", (0, 7.5, 2.6), 0, "#ffe2b0", 1.6, (0, 2.4, 1.0)); W.spion = B.lampe("x_sl", "POINT", (.15, -.75, 1.75), 0, "#ffd9a6", .15); return W
@@ -759,7 +760,8 @@ def k01(W, t, u, T):
     """da hustet hinten einer: alle drehen sich um"""
     W.da("leise", "feuer", "teen", "frau", "uwe", "hauch"); himmel_(W, t, False); g_leute(W, t, lambda p: .34 + .05 * p, 176); a = weich(von(t, .42, .66))
     for k, x, y, s in (("teen", -.40, .95, 1), ("uwe", .06, .80, -1), ("frau", .52, 1.05, 1)): steht(W, k, t, ort=(x, y, .05 * 4 * a * (1 - a)), dreh=150 * s * a, hut="party" if k == "uwe" else None, kopf=(0, 26 * s * a, 0), lid=.0, braue=1.2, wut=-.4, pupille=.8, mund=mix_mund(STRICH, OFFEN, a), blick=(.6 * s * a, 0))
-    for i, o in enumerate(W.d["hauch"]): p = von(t, .16 + .02 * i, .75); o.location = V(.16 + .34 * math.cos(i * 2.4) * p, 4.6 - .5 * p, 1.70 + .42 * p + .16 * S(i * 2.4)); o.scale = ((.5 + 3.6 * p) * (p > 0) + .001,) * 3
+    for i, (o, t0, x, g) in enumerate(zip(W.d["hauch"], (.10, .36, .62), (-.02, .34, .10), (1.15, 1.35, 1.6))):       # dreimal Husten: Jede Wolke ploppt heraus, steigt und zieht zur Seite weg
+        p = von(t, t0, t0 + .14); q = von(t, t0, t0 + .95); o.location = V(x + (-.42, .46, .06)[i] * aus(q), 4.5 - .10 * i, 1.52 + .34 * aus(p) + .34 * q); o.scale = (g * (aus(p) + .16 * S(PI * p) - .30 * q) * (p > 0) + .001,) * 3; o.rotation_euler = (0, math.radians((-1, 1, -1)[i] * 16 * q), 0)
     B.kamera(mixv((0, -1.42, 1.62), (0, -1.10, 1.66), u), mixv((0, 2.4, 1.22), (0, 2.4, 1.24), u), 31, 1)
 
 
