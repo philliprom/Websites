@@ -3,7 +3,8 @@ Folge: TITELBILD = dict(t=<Sekunde>, zeilen=((Text, Größe, Farbe), …), runte
 
   FOLGE=x EGL_PLATFORM=surfaceless <bl>/bin/python render_shot.py standbild <shot:t> folgen/x/build folgen/x/build/titel.png
   FOLGE=x <vx>/bin/python -B make_cover.py <standbild.png oder bildnummer> [ausgabe.png]   ->  folgen/x/out/titelbild.png
-  runter=170 in TITELBILD (oder RUNTER=170): Bild um so viele Pixel nach unten schieben, damit die Schrift keine Köpfe verdeckt
+  runter=170 in TITELBILD (oder RUNTER=170): Bild um so viele Pixel nach unten schieben, damit die Schrift keine Köpfe verdeckt;
+  die Lücke oben wird gespiegelt, mit oben="rand" wird die oberste Reihe fortgesetzt
 Schrift im sicheren Bereich (y 288–1248) und in der Mitte (3:4), die TikTok im Raster zeigt.
 """
 import os
@@ -56,7 +57,9 @@ def main():
     runter = int(os.environ.get("RUNTER", F.TITELBILD.get("runter", 0)))
     img = Image.new("RGB", (W, H), (10, 9, 14))
     img.paste(roh.crop((0, 0, W, H - runter)), (0, runter))
-    if runter > 0:
+    if runter > 0 and F.TITELBILD.get("oben") == "rand":             # oberste Reihe nach oben fortsetzen (glatte Wand)
+        img.paste(roh.crop((0, 0, W, 4)).resize((W, runter + 2)), (0, 0))
+    elif runter > 0:                                                 # sonst spiegeln (Decke mit Lampen)
         img.paste(roh.crop((0, 0, W, runter)).transpose(Image.FLIP_TOP_BOTTOM), (0, 0))
     img = Image.fromarray((np.asarray(img).astype(np.float32) * vig(0.30)).clip(0, 255).astype(np.uint8))
     img = ImageEnhance.Color(ImageEnhance.Contrast(img).enhance(1.08)).enhance(1.12).convert("RGBA")

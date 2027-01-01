@@ -224,8 +224,8 @@ def s02a(c):
     g.zwinker += [(t + 0.15, t + 0.37, 0), (t + 0.5, t + 0.7, 0), (c.W("p02", 3), c.W("p02", 3) + 0.3, 1)]
     g.eyes(c.W("p02", 3), "leer", 0.3)
     p = auge(c, "Gamer")
-    c.pov.at(c.t0, (p.x + 0.22, p.y - 1.75, p.z + 0.02), (p.x, p.y, p.z - 0.02), 0.01, lens=52)
-    c.pov.at(c.t0, (p.x + 0.10, p.y - 1.35, p.z + 0.05), (p.x, p.y, p.z - 0.02), c.t1 - c.t0)
+    c.pov.at(c.t0, (p.x + 0.22, p.y - 1.75, p.z - 0.06), (p.x, p.y, p.z - 0.10), 0.01, lens=52)       # Mund über dem Untertitel
+    c.pov.at(c.t0, (p.x + 0.10, p.y - 1.35, p.z - 0.03), (p.x, p.y, p.z - 0.10), c.t1 - c.t0)
     c.pov.tilt(c.t0, 4, 0.01)
     c.pov.tilt(c.t0, -4, c.t1 - c.t0)
 
@@ -443,8 +443,8 @@ def s05c(c):
     g.look(t, (PX - 1.6, PY + 1.6, 1.6), 0.2)
     g.look(c.W("p05", 11) + 0.05, "cam", 0.2)
     g.eyes(c.W("p05", 11) + 0.05, "riesig", 0.1)
-    c.pov.at(c.t0, (PX - 0.38, PY + 2.25, 1.55), (PX - 0.22, PY, 0.84), 0.01, lens=25)
-    c.pov.at(c.t0, (PX - 0.30, PY + 1.95, 1.55), (PX - 0.22, PY, 0.84), c.t1 - c.t0)
+    c.pov.at(c.t0, (PX - 0.50, PY + 2.25, 1.55), (PX - 0.38, PY, 0.84), 0.01, lens=25)      # dein Gesicht bleibt ganz im Bild
+    c.pov.at(c.t0, (PX - 0.46, PY + 2.02, 1.55), (PX - 0.41, PY, 0.84), c.t1 - c.t0)
 
 
 # ================================================================ Kein Danke
@@ -461,13 +461,14 @@ def s06a(c):
 
 @shot("06b_teppich", SET, lambda T: T.W("p06", 3) - 0.04, hq=True)
 def s06b(c):
-    """Blick wandert runter auf den nassen Teppich."""
+    """Blick wandert runter auf den nassen Teppich. Hände bleiben in den Hüften (mit dem Arm nach unten sah es bei „gepinkelt“ nach
+    dir selbst aus)."""
     nur_reste(c)
-    g = du(c, (PX - 0.66, PY + 0.30), rot=130, arm=("posen", "stehen"), mund="normal", augen="wach", braue="boese", look="cam")
+    g = du(c, (PX - 0.66, PY + 0.30), rot=150, arm="posen", mund="normal", augen="wach", braue="boese", look="cam")
     t = c.W("p06", 6) - 0.1
-    g.arm(t, "l", "runter_zeigen", 0.25)
     g.look(t, (PX + 0.1, PY + 0.3, 0.1), 0.25)
     g.look(c.W("p06", 9), "cam", 0.25)
+    g.eyes(c.W("p06", 9) + 0.1, "schmal", 0.15)
     c.pov.at(c.t0, (PX - 0.10, PY + 2.10, 1.72), (PX - 0.42, PY + 0.1, 1.20), 0.01, lens=25)
     c.pov.at(t, (PX - 0.18, PY + 2.15, 1.86), (PX - 0.36, PY + 0.2, 0.70), 0.45)
 

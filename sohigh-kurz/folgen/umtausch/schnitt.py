@@ -45,7 +45,7 @@ def darueber(img, t, shot, fdir):
         while shot["t0"] + 0.05 + 0.17 * k < t:
             u = t - (shot["t0"] + 0.05 + 0.17 * k)
             if u < 1.0:
-                wi = math.radians((150, 205, 118, 178, 95, 228)[k % 6])               # meistens zu dir rüber
+                wi = math.radians((150, 190, 118, 172, 95, 136)[k % 6])               # zu dir rüber, nie nach unten in den Untertitel
                 r = 130 + 470 * ease(u / 0.9)
                 legen(img, _BLA[k % 5], cx + r * math.cos(wi), cy - r * 0.85 * math.sin(wi), sc=0.35 + 0.75 * ease(u / 0.35),
                       rot=(12, -9, 6, -14, 9)[k % 5], al=min(1.0, (1.0 - u) / 0.3))

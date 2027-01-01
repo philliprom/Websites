@@ -12,8 +12,12 @@ unter `folgen/`, alle Werkzeuge liegen hier und werden nicht mehr kopiert.
 - **Eine** Idee, **eine** fiese Pointe. Sekunde 0: „Du bist so fucking high, du hast gerade …“ und das absurde Bild dazu.
 - Danach „Tag N ohne Schlaf“, dann ein Irrtum, den man vor der Hauptfigur durchschaut. Die Pointe ist der letzte Satz.
 - 75 bis 85 Wörter, 20 bis 22 Einstellungen, im Schnitt 1,4 s. Kein Aufruf zum Folgen, keine Fortsetzung.
-- Keine Musik (den Sound legt TikTok darunter), nur wenige, leise Geräusche, die man im Bild sieht.
+- Keine Musik (den Sound legt TikTok darunter), nur wenige Geräusche, die man im Bild sieht. Pegel wie in den gut gelaufenen Folgen
+  vom Dezember: insgesamt um −47 dB, Akzente um −30 dB je Zehntelsekunde (Stimme −21 dB). Unter −50 dB hört man am Handy nichts.
+- Was schon groß auf einem Schild steht, kommt nicht noch einmal als Untertitel darüber (`OHNE`, `CAP_X_AB` in `schnitt.py`).
 - Keine Drogen, kein Alkohol („high“ kommt nur vom Schlafmangel), keine Marken, keine echten Personen, keine fremden Figuren.
+- Am Ende jede Einstellung einmal groß ansehen: Erinnert jemand an eine bekannte Figur (das Nachbarskind trug zuerst rote Jacke und
+  blau-gelbe Bommelmütze)? Wirkt eine Armhaltung zum gesprochenen Wort unfreiwillig komisch?
 
 ## Folgen
 
@@ -21,6 +25,18 @@ unter `folgen/`, alle Werkzeuge liegen hier und werden nicht mehr kopiert.
 |---|---|---|---|
 | `folgen/umtausch/` | „Du hast gerade deine Oma umgetauscht“ | 2.1., 13 Uhr | Oma kostet 28 €, der Gutschein ist 40 € wert: „Zwölf Euro Gewinn.“ „Und Montag bringen wir Opa!“ |
 | `folgen/schneemann/` | „Du hast einem Fremden das Leben gerettet“ | 2.1., gegen 18:30 Uhr | Der Fremde ist der Schneemann der Nachbarskinder, und du isst gerade seine Nase |
+
+Endkontrolle am fertigen Video (Stand 1.1.2027):
+
+| | Umtausch | Schneemann |
+|---|---|---|
+| Länge, Bilder | 28,97 s, 869 | 29,23 s, 877 |
+| Sätze von der Spracherkennung exakt erkannt | 10 von 10 | 9 von 9 |
+| Pausen im Satzfluss | 0,22 bis 0,27 s | 0,23 bis 0,30 s |
+| Lautheit, Spitze | −14,1 LUFS, −1,9 dBTP | −14,1 LUFS, −1,8 dBTP |
+| Geräusche insgesamt (Stimme) | −47,1 dB (−20,4 dB) | −46,9 dB (−21,9 dB) |
+| Blitze: größter Bildanteil (Grenze 25 %) | 3,6 % | 4,9 % |
+| Bilder ohne Textur | 0 | 0 |
 
 ## Eine neue Folge
 
@@ -60,6 +76,7 @@ $S/vx/bin/python -B make_cover.py <bildnummer|standbild.png>
 | `laute.py [aufnahme …]` | Aussprache Laut für Laut |
 | `aussprache.py <video>` | jede Zeile im fertigen Video mit Spracherkennung |
 | `stille.py` | alle Pausen über 0,22 s |
+| `geraeuschpegel.py` | wie laut die Geräusche gegen die Stimme sind, mit Zeitpunkt |
 | `koepfe.sh` | ob Untertitel auf einem Gesicht liegen |
 | `pink.py` | fehlende Texturen in allen Bildern |
 | `ende.sh <video>` | Format, Lautheit, Blitze, Kontaktbogen und Aussprache in einem Lauf |

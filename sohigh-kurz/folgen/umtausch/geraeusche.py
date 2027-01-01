@@ -49,16 +49,16 @@ def muenze():
 
 
 def dazu():
-    put(fx, norm(piep(), -27), W("p01", 9), 1.0, 0.25)
+    put(fx, norm(piep(), -21), W("p01", 9), 1.0, 0.25)
     a, b = SH["02b_schleppen"]["t0"], SH["02b_schleppen"]["t1"]
-    schritte(a + 0.08, b - 0.1, -35, 0.27)
-    put(fx, norm(kasse(), -27), W("p04", 2), 1.0, 0.2)
-    put(fx, norm(wusch(0.4), -35), SH["07a_umdrehen"]["t0"] + 0.25, 1.0, 0.0)
+    schritte(a + 0.08, b - 0.1, -27, 0.27)
+    put(fx, norm(kasse(), -18), W("p04", 2), 1.0, 0.2)
+    put(fx, norm(wusch(0.4), -26), SH["07a_umdrehen"]["t0"] + 0.25, 1.0, 0.0)
     a, b = SH["08b_wagen"]["t0"], SH["08b_wagen"]["t1"]
-    put(fx, norm(rollen(b - a), -31), a, 1.0, 0.0)
+    put(fx, norm(rollen(b - a), -25), a, 1.0, 0.0)
     a, b = SH["08c_gewinn"]["t0"], SH["08c_gewinn"]["t1"]
     for j in range(9):
         t = a + 0.12 + 0.11 * j
         if t < b - 0.1:
-            put(fx, norm(muenze(), -36 + rs.uniform(-3, 1)), t, 1.0, (-0.4, 0.3, 0.0, 0.5, -0.2)[j % 5])
+            put(fx, norm(muenze(), -25 + rs.uniform(-3, 1)), t, 1.0, (-0.4, 0.3, 0.0, 0.5, -0.2)[j % 5])
     raumluft(-47)

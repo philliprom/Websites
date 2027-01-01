@@ -122,8 +122,12 @@ def prop_wert(keys, t, ease):
                 u = 1 - (1 - u) ** 2
             elif ease == "inout":
                 u = u * u * (3 - 2 * u)
-            if isinstance(va, (int, float)):
+            if isinstance(va, (int, float)) and isinstance(vb, (int, float)):
                 return va + (vb - va) * u
+            if isinstance(va, (int, float)):               # Zahl und Dreier gemischt: 1.0 heißt (1, 1, 1)
+                va = (va,) * len(vb)
+            if isinstance(vb, (int, float)):
+                vb = (vb,) * len(va)
             return tuple(a + (b - a) * u for a, b in zip(va, vb))
     return keys[-1][1]
 

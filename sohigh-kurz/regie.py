@@ -143,5 +143,5 @@ def plappern(f, t0, t1, seed=4, staerke=1.0):
     f.say(t0, staerke * np.clip(w, 0, 1))
 
 
-__all__ = ["AN", "SHOTS", "SPRECHER", "TL", "V", "arme", "auge", "fahrt", "figur", "gleiten", "heading", "knien", "lauf", "lippen", "math", "mit",
+__all__ = ["AN", "SHOTS", "SPRECHER", "TL", "V", "arm_ruhig", "arme", "auge", "fahrt", "figur", "gleiten", "heading", "knien", "lauf", "lippen", "math", "mit",
            "np", "plappern", "random", "refrain_schlag", "shot", "vorn"]

@@ -614,6 +614,8 @@ posten“. Ab 10.000 Followern soll es wieder auf gut eine Minute gehen.
 | SO HIGH: Last-Minute-Geschenk (21.12.) | 76 s | 11 Tage | 1.112 | 64 (5,8 %) | 5 | 9 |
 
 - Die Rückkehr zu SO HIGH zahlt sich aus: nach 4,3 h schon mehr als das Silvester-Video nach 28 h, und es wird wieder geteilt (4,8 je 1.000 Aufrufe).
+- Nachgelesen um 17:50 UTC: „Neujahrsmorgen“ steht nach knapp sechs Stunden bei 2.351 Aufrufen und 189 Likes, das Silvester-Video bei 1.809. Der erste
+  Schub scheint durch zu sein, in den letzten anderthalb Stunden kamen nur noch rund 60 Aufrufe dazu.
 - Das Profil zeigt die Videos vom 22. bis 30.12. nicht mehr. Der Kanal ist damit wieder reine Comedy mit Jonas.
 
 ### Was die eigenen Zahlen zur Länge sagen
@@ -634,6 +636,7 @@ posten“. Ab 10.000 Followern soll es wieder auf gut eine Minute gehen.
 
 - SO HIGH, 25 bis 30 s, **eine** Idee, **eine** fiese Pointe, zwei am Tag mit mindestens fünf Stunden Abstand (13 Uhr und gegen 18:30 Uhr).
 - Werkzeugkasten `sohigh-kurz/` mit einem Ordner je Folge. Start am 2.1.: „Oma umgetauscht“ (mittags), „Einem Fremden das Leben gerettet“ (abends).
+  Beide sind seit dem 1.1. abends fertig und geliefert (je 29 s).
 - Vergleichen nach jeweils 24 h: Aufrufe, Anteil ganz angesehen, geteilt und vor allem **neue Follower**, denn das Ziel sind 10.000.
 - Lieber ein starkes Video als zwei schwache. Fällt der Schnitt je Video deutlich unter „Neujahrsmorgen“, zurück auf gut eine Minute.
 - Nächste Ideen: „Pünktlich in der Schule“ (es ist Samstag, es sind Ferien, und der Abschluss ist zwei Jahre her), „Weihnachtsbaum aus dem Fenster“ (Papa hält ihn noch fest),

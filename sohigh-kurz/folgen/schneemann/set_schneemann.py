@@ -453,8 +453,17 @@ def anziehen(nm, key, R):
     if nm != "Kind":
         return
     kopf, torso = R["kopf"], R["torso"]
-    blau, gelb = T.mat("Kind_muetze", "#2f7fd6"), T.mat("Kind_muetze_g", "#ffd34d")
-    T.ellipsoid("Kind_muetze_k", (0.375, 0.385, 0.33), blau, loc=(0, 0.022, 0.300), parent=kopf, line=0.007, cut=lambda v: v.z < -0.02)
-    T.torus("Kind_muetze_r", 0.178, 0.036, gelb, loc=(0, 0.020, 0.298), parent=kopf, axis="Z", segs=32, rsegs=10, line=0.005)
-    T.ellipsoid("Kind_bommel", (0.12, 0.12, 0.12), gelb, loc=(0, 0.03, 0.485), parent=kopf, line=0.006)
+    # Eisbär-Mütze mit Ohren und grüne Jacke: bewusst keine runde Bommelmütze in Blau-Gelb zur roten Jacke (das wäre eine bekannte
+    # Zeichentrickfigur)
+    weiss, rand = T.mat("Kind_muetze", "#f4ecdc"), T.mat("Kind_muetze_g", "#e2d4bb")
+    innen, gelb = T.mat("Kind_ohr_i", "#f0a3ad"), T.mat("Kind_schal_m", "#f2b93b")
+    T.ellipsoid("Kind_muetze_k", (0.375, 0.385, 0.33), weiss, loc=(0, 0.022, 0.300), parent=kopf, line=0.007, cut=lambda v: v.z < -0.02)
+    T.torus("Kind_muetze_r", 0.178, 0.034, rand, loc=(0, 0.020, 0.298), parent=kopf, axis="Z", segs=32, rsegs=10, line=0.005)
+    for sx in (-1, 1):
+        T.ellipsoid(f"Kind_ohr_{sx}", (0.135, 0.075, 0.135), weiss, loc=(sx * 0.128, 0.022, 0.452), parent=kopf, line=0.006)
+        T.ellipsoid(f"Kind_ohr_i{sx}", (0.078, 0.030, 0.078), innen, loc=(sx * 0.128, -0.010, 0.456), parent=kopf, line=0)
+    for o in bpy.data.objects:                          # das Pony steckt sonst durch die Mütze
+        if o.name.startswith("Kind_pony"):
+            o.hide_render = True
+            o.hide_viewport = True
     T.torus("Kind_schal", 0.085, 0.036, gelb, loc=(0, 0, 0.60 * 0.72), parent=torso, axis="Z", segs=24, rsegs=10, line=0.005)

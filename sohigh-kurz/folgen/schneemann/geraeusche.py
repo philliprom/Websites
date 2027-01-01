@@ -1,4 +1,7 @@
-"""Geräusche „Einem Fremden das Leben gerettet“: wenige und leise, nur was man im Bild sieht (Schnee, Zischen, Tropfen, Möhre)."""
+"""Geräusche „Einem Fremden das Leben gerettet“: wenige, nur was man im Bild sieht (Schnee, Zischen, Tropfen, Möhre).
+
+Pegel wie in den gut gelaufenen Folgen vom Dezember (S2F1, S2F2): Akzente um −30 dB je Zehntelsekunde, meist in den Sprechlücken,
+insgesamt um −45 dB (Stimme −22 dB). Prüfen mit pruefen/geraeuschpegel.py."""
 from klang import *                                         # noqa: F401,F403
 
 RAUM = {"kind": ("zimmer", 0.05, -17.2)}
@@ -61,31 +64,31 @@ def dazu():
     a, b = SH["01a_high"]["t0"], W("p01", 11) - 0.1                      # Herzmassage
     t = a + 0.10
     while t < b:
-        put(fx, norm(knirsch(), -33), t, 1.0, 0.0)
+        put(fx, norm(knirsch(), -18), t, 1.0, 0.0)
         t += 1 / 2.7
     a, b = SH["02b_garten"]["t0"], SH["02d_blass"]["t1"]                 # draußen: leiser Wind
     m = int((b - a) * SR)
     u = np.arange(m) / SR
     wind = bp(rs.randn(m), 180, 900) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.45 * u + 0.6)) * np.minimum(1, u / 0.25) * np.minimum(1, (b - a - u) / 0.25)
-    put(fx, norm(wind, -36), a)
+    put(fx, norm(wind, -30), a)
     a, b = SH["03a_rein"]["t0"], SH["03a_rein"]["t1"]
-    schritte(a + 0.06, b - 0.08, -34, 0.24)
-    put(fx, norm(zischen(1.2), -35), SH["03b_heizung"]["t0"] + 0.1, 1.0, 0.1)
-    put(fx, norm(wusch(0.35), -33), SH["03c_decke"]["t0"] + 0.02, 1.0, 0.0)
+    schritte(a + 0.06, b - 0.08, -26, 0.24)
+    put(fx, norm(zischen(1.2), -26), SH["03b_heizung"]["t0"] + 0.1, 1.0, 0.1)
+    put(fx, norm(wusch(0.35), -24), SH["03c_decke"]["t0"] + 0.02, 1.0, 0.0)
     for k in range(7):                                                   # er „weint“
-        put(fx, norm(tropfen(), -37 + rs.uniform(-2, 1)), SH["04a_weint"]["t0"] + 0.35 + 0.27 * k, 1.0, 0.2 if k % 2 else -0.2)
-    put(fx, norm(platsch(0.55), -29), W("p05", 4) - 0.05, 1.0, -0.25)    # sackt zusammen
-    put(fx, norm(tropfen(), -34), W("p06", 7), 1.0, 0.1)
-    put(fx, norm(tropfen(), -36), W("p06", 7) + 0.31, 1.0, -0.1)
+        put(fx, norm(tropfen(), -27 + rs.uniform(-2, 1)), SH["04a_weint"]["t0"] + 0.35 + 0.27 * k, 1.0, 0.2 if k % 2 else -0.2)
+    put(fx, norm(platsch(0.55), -17), W("p05", 4) - 0.05, 1.0, -0.25)    # sackt zusammen
+    put(fx, norm(tropfen(), -22), W("p06", 7), 1.0, 0.1)
+    put(fx, norm(tropfen(), -24), W("p06", 7) + 0.31, 1.0, -0.1)
     a, b = SH["07b_moehre"]["t0"], SH["07b_moehre"]["t1"]                # Biss und Kauen
-    put(fx, norm(knack(), -22), a + 0.03, 1.0, 0.0)
+    put(fx, norm(knack(), -10), a + 0.03, 1.0, 0.0)
     for k in range(12):
         t = a + 0.42 + 0.27 * k
         if t < b - 0.1:
-            put(fx, norm(kau(), -35), t - 0.04, 1.0, 0.0)
+            put(fx, norm(kau(), -24), t - 0.04, 1.0, 0.0)
     t, d = SH["09_langsamer"]["t0"] + 0.05, 0.24                         # … wird langsamer
     while t < D - 0.12:
-        put(fx, norm(kau(), -31), t - 0.04, 1.0, 0.0)
+        put(fx, norm(kau(), -17), t - 0.04, 1.0, 0.0)
         d *= 1.28
         t += d
     raumluft(-47)

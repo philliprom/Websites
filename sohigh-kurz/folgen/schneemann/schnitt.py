@@ -7,12 +7,12 @@ ZIFFERN = {"dreiunddreißig": "33", "acht": "8"}
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "792 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0),
     "−8 °C": (lambda t: pille(t, 104, (38, 104, 214), WEISS, icon_thermo), 0, 380, -4.0)}
-TITELBILD = dict(t=0.9, zeilen=(("FREMDEN", 150, WEISS), ("GERETTET", 168, GELB)))
+TITELBILD = dict(t=1.5, zeilen=(("LEBEN", 210, WEISS), ("GERETTET", 172, GELB)), runter=205, oben="rand")
 
 _t = WT("p02", 14)
-blase_dazu(_t - 0.02, _bis(_t, 1e9), "…", [], W / 2 - 250, 290, "rechts", size=130, breite=300)
+blase_dazu(_t - 0.02, _bis(_t, 1e9), "…", [], 215, 290, "mitte", size=130, breite=300)      # über dem Hut: er sagt nichts, nicht du
 _l = LINE["k01"]
-blase_dazu(_l["start"] - 0.05, _bis(_l["start"], _l["end"] + 0.5), "Hast du unseren Schneemann gesehen?", ["Schneemann"], W / 2, 288, "mitte")
+blase_dazu(_l["start"] - 0.05, _bis(_l["start"], _l["end"] + 0.5), "Hast du unseren Schneemann gesehen?", ["Schneemann"], W / 2, 288, "mitte", size=74, breite=860)
 
 DRAUSSEN = {"02b_garten", "02c_minus8", "02d_blass"}
 

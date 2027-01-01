@@ -9,6 +9,10 @@ Keine Drogen: „high“ kommt nur vom Schlafmangel. Der Schneemann ist ein ganz
 TITLE = "SO HIGH"
 FOLGE = "LEBEN GERETTET"
 
+# Von Hand gewählt: Erzählstimme überall zwischen 167 und 184 Hz (eine Stimmfarbe), „dreiunddreißig ohne Schlaf“ ohne Hänger
+FEST = {"p01": "p01_erzaehler_11_3", "p02": "p02_erzaehler_11_3", "p03": "p03_erzaehler_11_1", "p04": "p04_erzaehler_11_3",
+        "p05": "p05_erzaehler_11_2", "p06": "p06_erzaehler_11_4", "p07": "p07_erzaehler_11_2", "p08": "p08_erzaehler_11_1",
+        "k01": "k01_lina_2"}
 FIGUREN = {"kind": "lina"}
 
 LINES = [
