@@ -41,6 +41,7 @@ PROBEN = {
     "kassierer_f3": "Junge, ist dir nicht kalt?",
     "radio": "Nach dem Busunglück bleibt die Talbrücke gesperrt. Umleitung über Kreuzbach.",
     "lina": "Bei Feueralarm müssen wir raus! Das weiß jeder! Guckt mal raus. Die ganze Schule steht draußen. Nur wir nicht.",
+    "papa": "Ich bin's. Papa. Geh nicht mit Pohl. Hinterhof. Blaues Auto.",
     "ben": "Unbekannte Nummer? Alter, zeig her. Noah, wem glaubst du? Der ist krank. Seit Montag.",
 }
 KLON_FIGUR = {who: (ref, PROBEN[ref]) for who, ref in ST.FIGUREN.items()}

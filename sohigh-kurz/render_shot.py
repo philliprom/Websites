@@ -837,6 +837,16 @@ def run(shot, t0, t1, base_dir, out_dir, test=False, only=None, out_path=None):
     c.pov = AN.POV(cam, seed=hash(shot["id"]) % 97)
     shot["fn"](c)
     hand_props(c)
+    if look.get("licht") == "kamera" and getattr(c, "licht", None) is None:      # Hauptlicht schräg hinter der Kamera: Was man sieht, ist hell
+        tm = (t0 + t1) / 2
+        c.pov.pose_at(tm)
+        ziel = c.pov._val(c.pov.keys_tgt, tm, cam.location + Vector((0, 1, 0)), c.pov.linear)
+        v = cam.location - (c.pov.follow(tm) if c.pov.follow else Vector()) - ziel
+        w, e = math.atan2(v.y, v.x) + math.radians(getattr(c, "licht_seite", look.get("licht_seite", 38))), math.radians(look.get("licht_hoehe", 52))
+        c.licht = (math.cos(w) * math.cos(e), math.sin(w) * math.cos(e), math.sin(e))
+    if getattr(c, "licht", None):                  # Richtung ZUM Licht in Weltkoordinaten (Workbench tauscht die Achsen: x, z, −y)
+        lx, ly, lz = Vector(c.licht).normalized()
+        sc.display.light_direction = (lx, lz, -ly)
     if look.get("dunst") or getattr(c, "dunst", None):   # Folge kann den Dunst je Einstellung ändern: c.dunst = (…)
         dunst(sc, *(getattr(c, "dunst", None) or look["dunst"]), verlauf=getattr(c, "dunst_verlauf", None))
     O = bpy.data.objects
@@ -930,9 +940,11 @@ def run(shot, t0, t1, base_dir, out_dir, test=False, only=None, out_path=None):
                 ob.location = Vector(val)
                 ob.keyframe_insert("location", frame=f)
         gedreht = {(nm_, ax_) for kind_, nm_, ax_, *_ in c.props if kind_ == "rot"}
+        gelenke = {a.o[g].name for a in c.a.values() if a.base_pos is not None      # Gelenke, die die Figur in jedem Bild neu stellt
+                   for g in ("torso", "hals", "kopf", "schulter_l", "schulter_r", "ellbogen_l", "ellbogen_r") + (() if a.seated else ("huefte_l", "huefte_r", "knie_l", "knie_r"))}
         for (name, achse), w in wackeln.items():
             ob = O.get(name)
-            if (name, achse) in gedreht:      # Drehung dieser Achse ist animiert: um den aktuellen Wert wackeln
+            if (name, achse) in gedreht or name in gelenke:      # Drehung ist animiert: um den aktuellen Wert wackeln (die Armpose läuft weiter)
                 base = math.degrees(ob.rotation_euler[achse])
             else:                             # Ruhelage je Achse merken (nicht je Objekt)
                 base = ob.get(f"_ruhe{achse}")

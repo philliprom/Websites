@@ -1,0 +1,607 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.17,
+   "end": 3.963,
+   "dur": 3.793,
+   "sub": "Du bist so fucking high, du hast gerade deinen Chef gefeuert.",
+   "gelb": [
+    "fucking",
+    "high",
+    "Chef",
+    "gefeuert"
+   ],
+   "schilder": [],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high,"
+    ],
+    [
+     1.724,
+     2.069,
+     "du"
+    ],
+    [
+     2.069,
+     2.414,
+     "hast"
+    ],
+    [
+     2.414,
+     2.759,
+     "gerade"
+    ],
+    [
+     2.759,
+     3.103,
+     "deinen"
+    ],
+    [
+     3.103,
+     3.448,
+     "Chef"
+    ],
+    [
+     3.448,
+     3.793,
+     "gefeuert."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.083,
+   "end": 9.6,
+   "dur": 5.517,
+   "sub": "Tag fünfunddreißig ohne Schlaf, erster Arbeitstag. Du setzt dich auf den dicksten Stuhl, den du findest.",
+   "gelb": [
+    "fünfunddreißig",
+    "Schlaf",
+    "Arbeitstag",
+    "dicksten",
+    "Stuhl"
+   ],
+   "schilder": [
+    [
+     1,
+     "840 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Tag"
+    ],
+    [
+     0.345,
+     0.69,
+     "fünfunddreißig"
+    ],
+    [
+     0.69,
+     1.034,
+     "ohne"
+    ],
+    [
+     1.034,
+     1.379,
+     "Schlaf,"
+    ],
+    [
+     1.379,
+     1.724,
+     "erster"
+    ],
+    [
+     1.724,
+     2.069,
+     "Arbeitstag."
+    ],
+    [
+     2.069,
+     2.414,
+     "Du"
+    ],
+    [
+     2.414,
+     2.759,
+     "setzt"
+    ],
+    [
+     2.759,
+     3.103,
+     "dich"
+    ],
+    [
+     3.103,
+     3.448,
+     "auf"
+    ],
+    [
+     3.448,
+     3.793,
+     "den"
+    ],
+    [
+     3.793,
+     4.138,
+     "dicksten"
+    ],
+    [
+     4.138,
+     4.483,
+     "Stuhl,"
+    ],
+    [
+     4.483,
+     4.828,
+     "den"
+    ],
+    [
+     4.828,
+     5.172,
+     "du"
+    ],
+    [
+     5.172,
+     5.517,
+     "findest."
+    ]
+   ]
+  },
+  {
+   "id": "c01",
+   "who": "chef",
+   "kind": "zeile",
+   "start": 9.72,
+   "end": 11.1,
+   "dur": 1.379,
+   "sub": "Sie sind zu spät!",
+   "gelb": [
+    "spät"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Sie"
+    ],
+    [
+     0.345,
+     0.69,
+     "sind"
+    ],
+    [
+     0.69,
+     1.034,
+     "zu"
+    ],
+    [
+     1.034,
+     1.379,
+     "spät!"
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 11.22,
+   "end": 13.289,
+   "dur": 2.069,
+   "sub": "Und du sagst: Sie sind gefeuert.",
+   "gelb": [
+    "gefeuert"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Und"
+    ],
+    [
+     0.345,
+     0.69,
+     "du"
+    ],
+    [
+     0.69,
+     1.034,
+     "sagst:"
+    ],
+    [
+     1.034,
+     1.379,
+     "Sie"
+    ],
+    [
+     1.379,
+     1.724,
+     "sind"
+    ],
+    [
+     1.724,
+     2.069,
+     "gefeuert."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 13.409,
+   "end": 18.236,
+   "dur": 4.828,
+   "sub": "Er nimmt seine Pflanze und geht. Und das ganze Büro fängt an zu klatschen.",
+   "gelb": [
+    "Pflanze",
+    "geht",
+    "klatschen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Er"
+    ],
+    [
+     0.345,
+     0.69,
+     "nimmt"
+    ],
+    [
+     0.69,
+     1.034,
+     "seine"
+    ],
+    [
+     1.034,
+     1.379,
+     "Pflanze"
+    ],
+    [
+     1.379,
+     1.724,
+     "und"
+    ],
+    [
+     1.724,
+     2.069,
+     "geht."
+    ],
+    [
+     2.069,
+     2.414,
+     "Und"
+    ],
+    [
+     2.414,
+     2.759,
+     "das"
+    ],
+    [
+     2.759,
+     3.103,
+     "ganze"
+    ],
+    [
+     3.103,
+     3.448,
+     "Büro"
+    ],
+    [
+     3.448,
+     3.793,
+     "fängt"
+    ],
+    [
+     3.793,
+     4.138,
+     "an"
+    ],
+    [
+     4.138,
+     4.483,
+     "zu"
+    ],
+    [
+     4.483,
+     4.828,
+     "klatschen."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 18.356,
+   "end": 24.218,
+   "dur": 5.862,
+   "sub": "Du gibst allen Urlaub, mehr Geld und jeden Tag Pizza. Sie tragen dich durch die ganze Firma.",
+   "gelb": [
+    "Urlaub",
+    "Geld",
+    "Pizza",
+    "tragen",
+    "Firma"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "gibst"
+    ],
+    [
+     0.69,
+     1.034,
+     "allen"
+    ],
+    [
+     1.034,
+     1.379,
+     "Urlaub,"
+    ],
+    [
+     1.379,
+     1.724,
+     "mehr"
+    ],
+    [
+     1.724,
+     2.069,
+     "Geld"
+    ],
+    [
+     2.069,
+     2.414,
+     "und"
+    ],
+    [
+     2.414,
+     2.759,
+     "jeden"
+    ],
+    [
+     2.759,
+     3.103,
+     "Tag"
+    ],
+    [
+     3.103,
+     3.448,
+     "Pizza."
+    ],
+    [
+     3.448,
+     3.793,
+     "Sie"
+    ],
+    [
+     3.793,
+     4.138,
+     "tragen"
+    ],
+    [
+     4.138,
+     4.483,
+     "dich"
+    ],
+    [
+     4.483,
+     4.828,
+     "durch"
+    ],
+    [
+     4.828,
+     5.172,
+     "die"
+    ],
+    [
+     5.172,
+     5.517,
+     "ganze"
+    ],
+    [
+     5.517,
+     5.862,
+     "Firma."
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "kollegin",
+   "kind": "zeile",
+   "start": 24.338,
+   "end": 25.718,
+   "dur": 1.379,
+   "sub": "Wer ist das eigentlich?",
+   "gelb": [
+    "Wer"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Wer"
+    ],
+    [
+     0.345,
+     0.69,
+     "ist"
+    ],
+    [
+     0.69,
+     1.034,
+     "das"
+    ],
+    [
+     1.034,
+     1.379,
+     "eigentlich?"
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 25.838,
+   "end": 29.976,
+   "dur": 4.138,
+   "sub": "Gute Frage. Du arbeitest hier gar nicht. Du wolltest nur aufs Klo.",
+   "gelb": [
+    "arbeitest",
+    "nicht",
+    "Klo"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Gute"
+    ],
+    [
+     0.345,
+     0.69,
+     "Frage."
+    ],
+    [
+     0.69,
+     1.034,
+     "Du"
+    ],
+    [
+     1.034,
+     1.379,
+     "arbeitest"
+    ],
+    [
+     1.379,
+     1.724,
+     "hier"
+    ],
+    [
+     1.724,
+     2.069,
+     "gar"
+    ],
+    [
+     2.069,
+     2.414,
+     "nicht."
+    ],
+    [
+     2.414,
+     2.759,
+     "Du"
+    ],
+    [
+     2.759,
+     3.103,
+     "wolltest"
+    ],
+    [
+     3.103,
+     3.448,
+     "nur"
+    ],
+    [
+     3.448,
+     3.793,
+     "aufs"
+    ],
+    [
+     3.793,
+     4.138,
+     "Klo."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.17,
+   "high": 1.549,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 4.428,
+   "text": "840 STUNDEN",
+   "art": "uhr",
+   "id": "p02"
+  }
+ ],
+ "total": 30.326,
+ "sr": 24000,
+ "vorlaeufig": true
+}

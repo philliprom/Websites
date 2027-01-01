@@ -140,6 +140,12 @@ ARM = {  # Schulter: Euler ZXY (erst Drehen um den Oberarm, dann heben, dann abs
     "scannen": (-92, 0, 0, -4),            # … Handscanner auf Schulterhöhe ausgestreckt
     "puppe": (-5, 15, 0, -5),              # … steht wie eine Puppe im Karton
     "zettel_tief": (-36, 22, -4, -64),     # … Zettel auf Brusthöhe seitlich zeigen (Gesicht und Mund bleiben frei)
+    "klatsch_auf": (-44, 8, -6, -89),      # Vorrat Januar: klatschen, Hände auseinander …
+    "klatsch_zu": (-51, 40, -31, -66),     # … und zusammen (regie.klatscht wechselt zwischen beiden)
+    "uhr_halten": (-30, 48, -59, -62),     # … Unterarm quer vor der Brust (Armbanduhr zeigen)
+    "uhr_tippen": (-53, 63, -51, -40),     # … mit dem Finger der anderen Hand darauf tippen
+    "stempel_hoch": (-139, 7, 11, -47),    # … Stempel über dem Kopf
+    "stempel_runter": (-47, -2, -7, -37),  # … und nach vorn unten
     "drueber_zeigen": (38, 62, 0, -4),     # Kurzfolge „Umtausch“: Arm schräg nach hinten-außen („der da hinten“)
     "zeigen_seite": (-72, 48, 0, -6),      # Weihnachts-Special: Arm schräg nach vorn-außen (zum Folgen-Knopf)
 }

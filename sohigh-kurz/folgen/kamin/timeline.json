@@ -1,0 +1,569 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.17,
+   "end": 4.998,
+   "dur": 4.828,
+   "sub": "Du bist so fucking high, du hast gerade deine Familie aus den Flammen gerettet.",
+   "gelb": [
+    "fucking",
+    "high",
+    "Familie",
+    "Flammen",
+    "gerettet"
+   ],
+   "schilder": [],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high,"
+    ],
+    [
+     1.724,
+     2.069,
+     "du"
+    ],
+    [
+     2.069,
+     2.414,
+     "hast"
+    ],
+    [
+     2.414,
+     2.759,
+     "gerade"
+    ],
+    [
+     2.759,
+     3.103,
+     "deine"
+    ],
+    [
+     3.103,
+     3.448,
+     "Familie"
+    ],
+    [
+     3.448,
+     3.793,
+     "aus"
+    ],
+    [
+     3.793,
+     4.138,
+     "den"
+    ],
+    [
+     4.138,
+     4.483,
+     "Flammen"
+    ],
+    [
+     4.483,
+     4.828,
+     "gerettet."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 5.118,
+   "end": 9.6,
+   "dur": 4.483,
+   "sub": "Tag vierunddreißig ohne Schlaf. Im Wohnzimmer brennt es, und Papa schläft direkt davor.",
+   "gelb": [
+    "vierunddreißig",
+    "Schlaf",
+    "brennt",
+    "Papa"
+   ],
+   "schilder": [
+    [
+     1,
+     "816 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Tag"
+    ],
+    [
+     0.345,
+     0.69,
+     "vierunddreißig"
+    ],
+    [
+     0.69,
+     1.034,
+     "ohne"
+    ],
+    [
+     1.034,
+     1.379,
+     "Schlaf."
+    ],
+    [
+     1.379,
+     1.724,
+     "Im"
+    ],
+    [
+     1.724,
+     2.069,
+     "Wohnzimmer"
+    ],
+    [
+     2.069,
+     2.414,
+     "brennt"
+    ],
+    [
+     2.414,
+     2.759,
+     "es,"
+    ],
+    [
+     2.759,
+     3.103,
+     "und"
+    ],
+    [
+     3.103,
+     3.448,
+     "Papa"
+    ],
+    [
+     3.448,
+     3.793,
+     "schläft"
+    ],
+    [
+     3.793,
+     4.138,
+     "direkt"
+    ],
+    [
+     4.138,
+     4.483,
+     "davor."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 9.72,
+   "end": 14.203,
+   "dur": 4.483,
+   "sub": "Also Papa raus, mit Sessel. Oma raus, Dackel raus, alle in den Schnee.",
+   "gelb": [
+    "Papa",
+    "Sessel",
+    "Oma",
+    "Dackel",
+    "Schnee"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Also"
+    ],
+    [
+     0.345,
+     0.69,
+     "Papa"
+    ],
+    [
+     0.69,
+     1.034,
+     "raus,"
+    ],
+    [
+     1.034,
+     1.379,
+     "mit"
+    ],
+    [
+     1.379,
+     1.724,
+     "Sessel."
+    ],
+    [
+     1.724,
+     2.069,
+     "Oma"
+    ],
+    [
+     2.069,
+     2.414,
+     "raus,"
+    ],
+    [
+     2.414,
+     2.759,
+     "Dackel"
+    ],
+    [
+     2.759,
+     3.103,
+     "raus,"
+    ],
+    [
+     3.103,
+     3.448,
+     "alle"
+    ],
+    [
+     3.448,
+     3.793,
+     "in"
+    ],
+    [
+     3.793,
+     4.138,
+     "den"
+    ],
+    [
+     4.138,
+     4.483,
+     "Schnee."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 14.323,
+   "end": 18.461,
+   "dur": 4.138,
+   "sub": "Dann kommt die Feuerwehr. Durchs Fenster, mit zwölf Mann und drei Schläuchen.",
+   "gelb": [
+    "Feuerwehr",
+    "Fenster",
+    "zwölf",
+    "drei",
+    "Schläuchen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Dann"
+    ],
+    [
+     0.345,
+     0.69,
+     "kommt"
+    ],
+    [
+     0.69,
+     1.034,
+     "die"
+    ],
+    [
+     1.034,
+     1.379,
+     "Feuerwehr."
+    ],
+    [
+     1.379,
+     1.724,
+     "Durchs"
+    ],
+    [
+     1.724,
+     2.069,
+     "Fenster,"
+    ],
+    [
+     2.069,
+     2.414,
+     "mit"
+    ],
+    [
+     2.414,
+     2.759,
+     "zwölf"
+    ],
+    [
+     2.759,
+     3.103,
+     "Mann"
+    ],
+    [
+     3.103,
+     3.448,
+     "und"
+    ],
+    [
+     3.448,
+     3.793,
+     "drei"
+    ],
+    [
+     3.793,
+     4.138,
+     "Schläuchen."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 18.581,
+   "end": 22.374,
+   "dur": 3.793,
+   "sub": "Alles steht unter Wasser. Nur das Feuer, das brennt einfach weiter.",
+   "gelb": [
+    "Wasser",
+    "Feuer",
+    "weiter"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Alles"
+    ],
+    [
+     0.345,
+     0.69,
+     "steht"
+    ],
+    [
+     0.69,
+     1.034,
+     "unter"
+    ],
+    [
+     1.034,
+     1.379,
+     "Wasser."
+    ],
+    [
+     1.379,
+     1.724,
+     "Nur"
+    ],
+    [
+     1.724,
+     2.069,
+     "das"
+    ],
+    [
+     2.069,
+     2.414,
+     "Feuer,"
+    ],
+    [
+     2.414,
+     2.759,
+     "das"
+    ],
+    [
+     2.759,
+     3.103,
+     "brennt"
+    ],
+    [
+     3.103,
+     3.448,
+     "einfach"
+    ],
+    [
+     3.448,
+     3.793,
+     "weiter."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 22.494,
+   "end": 26.287,
+   "dur": 3.793,
+   "sub": "Da nimmt der Chef die Fernbedienung und macht den Fernseher aus.",
+   "gelb": [
+    "Fernbedienung",
+    "Fernseher",
+    "aus"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Da"
+    ],
+    [
+     0.345,
+     0.69,
+     "nimmt"
+    ],
+    [
+     0.69,
+     1.034,
+     "der"
+    ],
+    [
+     1.034,
+     1.379,
+     "Chef"
+    ],
+    [
+     1.379,
+     1.724,
+     "die"
+    ],
+    [
+     1.724,
+     2.069,
+     "Fernbedienung"
+    ],
+    [
+     2.069,
+     2.414,
+     "und"
+    ],
+    [
+     2.414,
+     2.759,
+     "macht"
+    ],
+    [
+     2.759,
+     3.103,
+     "den"
+    ],
+    [
+     3.103,
+     3.448,
+     "Fernseher"
+    ],
+    [
+     3.448,
+     3.793,
+     "aus."
+    ]
+   ]
+  },
+  {
+   "id": "v01",
+   "who": "papa",
+   "kind": "zeile",
+   "start": 26.407,
+   "end": 28.131,
+   "dur": 1.724,
+   "sub": "Hey! Ich guck das noch!",
+   "gelb": [
+    "guck",
+    "noch"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Hey!"
+    ],
+    [
+     0.345,
+     0.69,
+     "Ich"
+    ],
+    [
+     0.69,
+     1.034,
+     "guck"
+    ],
+    [
+     1.034,
+     1.379,
+     "das"
+    ],
+    [
+     1.379,
+     1.724,
+     "noch!"
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.17,
+   "high": 1.549,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 5.463,
+   "text": "816 STUNDEN",
+   "art": "uhr",
+   "id": "p02"
+  }
+ ],
+ "total": 28.481,
+ "sr": 24000,
+ "vorlaeufig": true
+}

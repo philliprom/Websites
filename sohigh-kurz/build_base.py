@@ -50,6 +50,32 @@ def figuren(liste, modul):
     return rigs
 
 
+def schattenlos(anf):
+    """Wände und Decken (Namensanfänge OHNE_SCHATTEN des Sets) werfen keinen Schatten: So fällt Licht ins Zimmer, und Möbel und Figuren
+    werfen sichtbare Schatten auf den Boden. Diese Teile werden gesondert zu einer Mesh verschmolzen."""
+    bpy.context.view_layer.update()                          # sonst gelten frisch gebaute Teile noch als „am Ursprung“
+    teile = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.name.startswith(tuple(anf)) and not o.data.uv_layers]
+    himmel = [o for o in bpy.context.scene.objects if o.type == "MESH" and o.name.startswith("himmel") and o.data.uv_layers]      # bleibt eigenes Teil
+    for o in teile + himmel:
+        mw = o.matrix_world.copy()
+        o.parent = None
+        o.matrix_world = mw
+        for col in list(o.users_collection):
+            col.objects.unlink(o)
+    T.flatten_static()
+    for o in himmel:
+        bpy.context.scene.collection.objects.link(o)
+        o.display.show_shadows = False
+    piv = T.empty("ohne_schatten")
+    for o in teile:
+        bpy.context.scene.collection.objects.link(o)
+        o.parent = piv
+    bpy.context.view_layer.update()
+    ob = T.merge_children(piv, name="set_ohne_schatten") if teile else None
+    if ob is not None:
+        ob.display.show_shadows = False
+
+
 def main():
     which, out = sys.argv[-2], sys.argv[-1]
     T.reset()
@@ -59,7 +85,7 @@ def main():
     C.EXTRA.update(getattr(K, "BESETZUNG", {}))
     S, figs = K.SETS[which]["modul"], K.SETS[which]["figuren"]
     S.bauen()
-    T.flatten_static()
+    schattenlos(getattr(S, "OHNE_SCHATTEN", ("ohne_schatten_",)))
     bew = S.beweglich()
     for piv in bew:   # Teile mit Bildtextur behalten ihre UVs nur, wenn alle Teile eine UV-Ebene haben
         for o in piv.children_recursive:

@@ -1,0 +1,65 @@
+{
+ "p01": {
+  "take": "p01_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.979,
+  "tempo_kurz": 3.44,
+  "pause": 0.24
+ },
+ "p02": {
+  "take": "p02_erzaehler_11_3",
+  "wer": 0.053,
+  "pde": 0.896,
+  "tempo_kurz": 3.03,
+  "pause": 0.36
+ },
+ "p03": {
+  "take": "p03_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.999,
+  "tempo_kurz": 3.12,
+  "pause": 0.0
+ },
+ "p04": {
+  "take": "p04_erzaehler_11_3",
+  "wer": 0.0,
+  "pde": 0.981,
+  "tempo_kurz": 2.92,
+  "pause": 0.48
+ },
+ "p05": {
+  "take": "p05_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.983,
+  "tempo_kurz": 3.11,
+  "pause": 0.2
+ },
+ "h01": {
+  "take": "h01_muellmann_f2_4",
+  "wer": 0.0,
+  "pde": 0.873,
+  "tempo_kurz": 2.96,
+  "pause": 0.16
+ },
+ "h02": {
+  "take": "h02_muellmann_f2_1",
+  "wer": 0.0,
+  "pde": 0.909,
+  "tempo_kurz": 2.99,
+  "pause": 0.0
+ },
+ "h03": {
+  "take": "h03_muellmann_f2_4",
+  "wer": 0.0,
+  "pde": 0.977,
+  "tempo_kurz": 3.1,
+  "pause": 0.0
+ },
+ "p06": {
+  "take": "p06_erzaehler_11_4",
+  "wer": 0.0,
+  "pde": 0.992,
+  "tempo_kurz": 2.65,
+  "pause": 0.54
+ }
+}

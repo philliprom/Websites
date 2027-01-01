@@ -135,6 +135,16 @@ def knien(f, tief=0.40):
     f.extra.append(fn)
 
 
+def klatscht(f, t0, t1, takt=0.27, phase=0.0):
+    """Klatschen: beide Hände im Takt auseinander und zusammen."""
+    f.arm(t0, "beide", "klatsch_auf", 0.01)
+    t = t0 + 0.02 + phase
+    while t < t1:
+        f.arm(t, "beide", "klatsch_zu", 0.09)
+        f.arm(t + 0.11, "beide", "klatsch_auf", 0.12)
+        t += takt
+
+
 def plappern(f, t0, t1, seed=4, staerke=1.0):
     """Redet ohne Ton (Hintergrund, Nebenfigur): Mund geht im Sprechtempo auf und zu."""
     n = int((t1 - t0) * AN.FPS) + 2
@@ -143,5 +153,5 @@ def plappern(f, t0, t1, seed=4, staerke=1.0):
     f.say(t0, staerke * np.clip(w, 0, 1))
 
 
-__all__ = ["AN", "SHOTS", "SPRECHER", "TL", "V", "arm_ruhig", "arme", "auge", "fahrt", "figur", "gleiten", "heading", "knien", "lauf", "lippen", "math", "mit",
+__all__ = ["AN", "SHOTS", "SPRECHER", "TL", "V", "arm_ruhig", "arme", "auge", "fahrt", "figur", "gleiten", "heading", "klatscht", "knien", "lauf", "lippen", "math", "mit",
            "np", "plappern", "random", "refrain_schlag", "shot", "vorn"]
