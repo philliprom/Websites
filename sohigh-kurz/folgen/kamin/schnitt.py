@@ -6,7 +6,7 @@ NAME = "so_high_familie_gerettet_ohne_musik.mp4"
 ZIFFERN = {"vierunddreißig": "34", "zwölf": "12"}
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "816 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0)}
-TITELBILD = dict(t=4.4, zeilen=(("FAMILIE", 190, WEISS), ("GERETTET", 172, GELB)), runter=175)
+TITELBILD = dict(t=3.6, zeilen=(("FAMILIE", 190, WEISS), ("GERETTET", 172, GELB)), runter=390)
 
 _l = LINE["v01"]
 blase_dazu(_l["start"] - 0.05, _bis(_l["start"], 1e9), "Hey! Ich guck das noch!", ["guck", "noch!"], W / 2, 320, "mitte", size=86, breite=820)

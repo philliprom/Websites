@@ -1,0 +1,586 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.17,
+   "end": 4.308,
+   "dur": 4.138,
+   "sub": "Du bist so fucking high, du gehst gerade mit dem Staubsauger Gassi.",
+   "gelb": [
+    "fucking",
+    "high",
+    "Staubsauger",
+    "Gassi"
+   ],
+   "schilder": [],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high,"
+    ],
+    [
+     1.724,
+     2.069,
+     "du"
+    ],
+    [
+     2.069,
+     2.414,
+     "gehst"
+    ],
+    [
+     2.414,
+     2.759,
+     "gerade"
+    ],
+    [
+     2.759,
+     3.103,
+     "mit"
+    ],
+    [
+     3.103,
+     3.448,
+     "dem"
+    ],
+    [
+     3.448,
+     3.793,
+     "Staubsauger"
+    ],
+    [
+     3.793,
+     4.138,
+     "Gassi."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.428,
+   "end": 8.911,
+   "dur": 4.483,
+   "sub": "Tag fünfunddreißig ohne Schlaf. Dein Hund ist heute ganz flach. Und er brummt.",
+   "gelb": [
+    "fünfunddreißig",
+    "Schlaf",
+    "Hund",
+    "flach",
+    "brummt"
+   ],
+   "schilder": [
+    [
+     1,
+     "840 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Tag"
+    ],
+    [
+     0.345,
+     0.69,
+     "fünfunddreißig"
+    ],
+    [
+     0.69,
+     1.034,
+     "ohne"
+    ],
+    [
+     1.034,
+     1.379,
+     "Schlaf."
+    ],
+    [
+     1.379,
+     1.724,
+     "Dein"
+    ],
+    [
+     1.724,
+     2.069,
+     "Hund"
+    ],
+    [
+     2.069,
+     2.414,
+     "ist"
+    ],
+    [
+     2.414,
+     2.759,
+     "heute"
+    ],
+    [
+     2.759,
+     3.103,
+     "ganz"
+    ],
+    [
+     3.103,
+     3.448,
+     "flach."
+    ],
+    [
+     3.448,
+     3.793,
+     "Und"
+    ],
+    [
+     3.793,
+     4.138,
+     "er"
+    ],
+    [
+     4.138,
+     4.483,
+     "brummt."
+    ]
+   ]
+  },
+  {
+   "id": "f01",
+   "who": "frau",
+   "kind": "zeile",
+   "start": 9.031,
+   "end": 11.444,
+   "dur": 2.414,
+   "sub": "Was ist das denn für eine Rasse?",
+   "gelb": [
+    "Rasse"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Was"
+    ],
+    [
+     0.345,
+     0.69,
+     "ist"
+    ],
+    [
+     0.69,
+     1.034,
+     "das"
+    ],
+    [
+     1.034,
+     1.379,
+     "denn"
+    ],
+    [
+     1.379,
+     1.724,
+     "für"
+    ],
+    [
+     1.724,
+     2.069,
+     "eine"
+    ],
+    [
+     2.069,
+     2.414,
+     "Rasse?"
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 11.564,
+   "end": 15.358,
+   "dur": 3.793,
+   "sub": "Keine Ahnung, aber er frisst alles. Blätter, Böller, einen halben Handschuh.",
+   "gelb": [
+    "frisst",
+    "alles",
+    "Handschuh"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Keine"
+    ],
+    [
+     0.345,
+     0.69,
+     "Ahnung,"
+    ],
+    [
+     0.69,
+     1.034,
+     "aber"
+    ],
+    [
+     1.034,
+     1.379,
+     "er"
+    ],
+    [
+     1.379,
+     1.724,
+     "frisst"
+    ],
+    [
+     1.724,
+     2.069,
+     "alles."
+    ],
+    [
+     2.069,
+     2.414,
+     "Blätter,"
+    ],
+    [
+     2.414,
+     2.759,
+     "Böller,"
+    ],
+    [
+     2.759,
+     3.103,
+     "einen"
+    ],
+    [
+     3.103,
+     3.448,
+     "halben"
+    ],
+    [
+     3.448,
+     3.793,
+     "Handschuh."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 15.478,
+   "end": 20.995,
+   "dur": 5.517,
+   "sub": "Er hat sogar ein Häufchen gemacht. Ganz grau. Du machst es weg, wie sich das gehört.",
+   "gelb": [
+    "Häufchen",
+    "grau",
+    "gehört"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Er"
+    ],
+    [
+     0.345,
+     0.69,
+     "hat"
+    ],
+    [
+     0.69,
+     1.034,
+     "sogar"
+    ],
+    [
+     1.034,
+     1.379,
+     "ein"
+    ],
+    [
+     1.379,
+     1.724,
+     "Häufchen"
+    ],
+    [
+     1.724,
+     2.069,
+     "gemacht."
+    ],
+    [
+     2.069,
+     2.414,
+     "Ganz"
+    ],
+    [
+     2.414,
+     2.759,
+     "grau."
+    ],
+    [
+     2.759,
+     3.103,
+     "Du"
+    ],
+    [
+     3.103,
+     3.448,
+     "machst"
+    ],
+    [
+     3.448,
+     3.793,
+     "es"
+    ],
+    [
+     3.793,
+     4.138,
+     "weg,"
+    ],
+    [
+     4.138,
+     4.483,
+     "wie"
+    ],
+    [
+     4.483,
+     4.828,
+     "sich"
+    ],
+    [
+     4.828,
+     5.172,
+     "das"
+    ],
+    [
+     5.172,
+     5.517,
+     "gehört."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 21.115,
+   "end": 23.873,
+   "dur": 2.759,
+   "sub": "Nur Bäume mag er nicht. Die rammt er.",
+   "gelb": [
+    "Bäume",
+    "rammt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Nur"
+    ],
+    [
+     0.345,
+     0.69,
+     "Bäume"
+    ],
+    [
+     0.69,
+     1.034,
+     "mag"
+    ],
+    [
+     1.034,
+     1.379,
+     "er"
+    ],
+    [
+     1.379,
+     1.724,
+     "nicht."
+    ],
+    [
+     1.724,
+     2.069,
+     "Die"
+    ],
+    [
+     2.069,
+     2.414,
+     "rammt"
+    ],
+    [
+     2.414,
+     2.759,
+     "er."
+    ]
+   ]
+  },
+  {
+   "id": "m01",
+   "who": "mama",
+   "kind": "zeile",
+   "start": 23.993,
+   "end": 25.718,
+   "dur": 1.724,
+   "sub": "Wo ist denn der Hund?",
+   "gelb": [
+    "Hund"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Wo"
+    ],
+    [
+     0.345,
+     0.69,
+     "ist"
+    ],
+    [
+     0.69,
+     1.034,
+     "denn"
+    ],
+    [
+     1.034,
+     1.379,
+     "der"
+    ],
+    [
+     1.379,
+     1.724,
+     "Hund?"
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 25.838,
+   "end": 28.596,
+   "dur": 2.759,
+   "sub": "Der sitzt auf der Ladestation. Bei achtzig Prozent.",
+   "gelb": [
+    "Ladestation",
+    "achtzig",
+    "Prozent"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Der"
+    ],
+    [
+     0.345,
+     0.69,
+     "sitzt"
+    ],
+    [
+     0.69,
+     1.034,
+     "auf"
+    ],
+    [
+     1.034,
+     1.379,
+     "der"
+    ],
+    [
+     1.379,
+     1.724,
+     "Ladestation."
+    ],
+    [
+     1.724,
+     2.069,
+     "Bei"
+    ],
+    [
+     2.069,
+     2.414,
+     "achtzig"
+    ],
+    [
+     2.414,
+     2.759,
+     "Prozent."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.17,
+   "high": 1.549,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 4.773,
+   "text": "840 STUNDEN",
+   "art": "uhr",
+   "id": "p02"
+  }
+ ],
+ "total": 28.946,
+ "sr": 24000,
+ "vorlaeufig": true
+}

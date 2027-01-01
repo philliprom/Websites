@@ -92,48 +92,53 @@ STAND = (0.14, 2.92)                                       # du stehst auf dem S
 
 @shot("01a_high", "buero", lambda T: 0.0, fx=["refrain"], hq=True)
 def s01a(c):
+    """Bild eins: Der Stempel kracht dem Chef auf die Stirn."""
     raum(c, sessel=False)
-    c.schieb("sessel", [(c.t0, (STAND[0] + 0.10, STAND[1], 0))])
+    c.schieb("sessel", [(c.t0, (STAND[0] + 0.12, STAND[1], 0))])
     c.dreh("sessel", 2, [(c.t0, -90)])
     c.wackel("sessel", 1, c.t0, c.t1, 2.2, 2.6)
-    t_b = c.t0 + 0.30
-    g = figur(c, "Gamer", STAND, -90, z=0.72, look=(-0.6, 2.92, 1.7), arm=("huefte", "stempel_hoch"), mund="schock", augen="riesig", braue="boese")
+    t_b = c.t0 + 0.08
+    g = figur(c, "Gamer", STAND, -90, z=0.72, look=(-0.75, 2.92, 1.62), arm=("stempel_zu", "huefte"), mund="schock", augen="riesig", braue="boese")
     g.blink_off = True
-    c.halte("Gamer", "r", "objekt", name="stempel", loc=(0, -0.02, -0.07), rot=(0, 0, 0))
-    g.arm(t_b - 0.13, "r", "druecken", 0.13)
-    g.bend(t_b - 0.13, (26, 0), 0.13)
-    g.arm(t_b + 0.22, "r", "stempel_hoch", 0.22)
-    g.bend(t_b + 0.22, (4, 0), 0.25)
+    c.halte("Gamer", "l", "objekt", name="stempel", loc=(0, -0.02, -0.07), rot=(0, 0, 0))
+    g.bend(t_b - 0.30, (6, 0), 0.01)
+    g.bend(t_b - 0.18, (34, 0), 0.18)
+    g.arm(t_b - 0.30, "l", "stempel_hoch", 0.01)
+    g.arm(t_b - 0.18, "l", "stempel_zu", 0.18)
+    g.arm(t_b + 0.30, "l", "zeigzettel", 0.22)                # danach Stempel vor die Brust, Gesicht bleibt frei
+    g.arm(t_b + 0.30, "r", "jubel", 0.22)
+    g.bend(t_b + 0.30, (2, 0), 0.25)
     g.look(c.W("p01", 3), "cam", 0.2)
     refrain_schlag(c, g, c.W("p01", 4))
     g.mund(c.W("p01", 4), "grinsen", 0.1)
-    f = boss(c, (-0.60, 2.92), 90, stempel=False, look=(0.3, 2.92, 2.2), arm=("huefte", "zeigen"), mund="schock", augen="wach", braue="boese")
-    c.halte("Boss", "kopf", "objekt", name="abdruck", loc=(0, 0, 0.159), rot=(0, 0, 0))
+    f = boss(c, (-0.62, 2.54), 90, stempel=True, look=(0.3, 2.7, 2.2), arm="verschraenkt", mund="normal", augen="wach", braue="boese")
+    f.blink_off = True
     c.skal("abdruck", [(t_b - 0.01, 0.001), (t_b + 0.01, 1.0)], "linear")
-    f.arm(t_b, "beide", "abwehr", 0.1)
+    f.arm(t_b, "beide", "steif", 0.10)
+    f.mund(t_b, "schock", 0.06)
     f.eyes(t_b, "riesig", 0.05)
     f.brow(t_b, "schreck", 0.08)
-    f.bend(t_b, (-16, 0), 0.10)
+    f.bend(t_b, (-14, 0), 0.10)
     f.bend(t_b + 0.3, (0, 0), 0.3)
-    f.look(t_b + 0.32, "cam", 0.28)
+    f.look(t_b + 0.36, "cam", 0.28)
     c.pov.stoss(t_b, 0.05, 0.35)
     wirbel(c, 12, t_b, (-0.3, 3.05, 1.5))
-    c.pov.at(c.t0, (-0.22, 0.95, 1.52), (-0.18, 2.95, 1.62), 0.01, lens=21)
-    c.pov.at(c.t0, (-0.30, 1.20, 1.55), (-0.22, 2.95, 1.64), c.t1 - c.t0)
+    c.pov.at(c.t0, (-0.30, 0.90, 1.72), (-0.24, 2.95, 1.70), 0.01, lens=23)
+    c.pov.at(c.t0, (-0.34, 1.10, 1.74), (-0.26, 2.95, 1.74), c.t1 - c.t0)
 
 
 @shot("01b_chef", "buero", lambda T: T.W("p01", 5) - 0.04, fx=["punch"], hq=True)
 def s01b(c):
     """Sein Gesicht mit dem Abdruck, hinter der Glasfront starrt die Belegschaft."""
     raum(c, sessel=False)
-    f = boss(c, (-0.62, 1.55), 180, look="cam", arm=("stehen", "stehen"), augen="riesig", braue="schreck", mund="normal")
+    f = boss(c, (-0.62, 1.55), 180, look=(-0.56, 2.85, 1.34), arm=("stehen", "stehen"), augen="riesig", braue="schreck", mund="normal")      # Kopf leicht gesenkt: die Stirn zeigt zur Kamera
     f.blink_off = True
     t = c.W("p01", 10)
     f.mund(t - 0.05, "schock", 0.1)
     f.arm(t - 0.05, "beide", "kopf_schutz", 0.22)
     kollegen(c, ((1, -1.45, -0.35, 176), (0, -0.55, -0.75, 180), (4, 0.25, -0.30, 186), (5, 1.0, -0.7, 192)), look="cam", mund="schock", augen="riesig", braue="schreck", arm="stehen")
-    c.pov.at(c.t0, (-0.54, 3.05, 1.62), (-0.60, 1.4, 1.60), 0.01, lens=27)
-    c.pov.at(c.t0, (-0.55, 2.72, 1.64), (-0.60, 1.4, 1.63), c.t1 - c.t0)
+    c.pov.at(c.t0, (-0.54, 3.00, 1.94), (-0.60, 1.5, 1.56), 0.01, lens=28)
+    c.pov.at(c.t0, (-0.55, 2.58, 1.94), (-0.60, 1.5, 1.60), c.t1 - c.t0)
 
 
 # ================================================================ Tag 35
@@ -174,13 +179,14 @@ def s02b(c):
 def s02c(c):
     """Der dickste Stuhl der Firma. Du davor, ganz klein."""
     raum(c)
-    g = figur(c, "Gamer", (SX - 1.30, SY - 0.85), 150, look=(SX, SY, 1.3), arm="stehen", augen="riesig", mund="grinsen", braue="neutral")
-    t = c.W("p02", 11)
+    g = figur(c, "Gamer", (SX - 1.02, SY + 0.05), 62, look=(SX - 0.2, SY + 0.2, 1.9), arm="stehen", augen="riesig", mund="schock", braue="schreck")
+    g.blink_off = True
     g.look(c.W("p02", 8), "cam", 0.18)
-    g.look(c.W("p02", 9), (SX, SY, 1.2), 0.2)
+    g.mund(c.W("p02", 8), "grinsen", 0.15)
+    g.look(c.W("p02", 10), (SX, SY, 1.3), 0.18)
     g.arm(c.W("p02", 9), "beide", "jubel", 0.25)
-    c.pov.at(c.t0, (0.50, 0.95, 1.55), (1.02, 3.1, 1.22), 0.01, lens=22)
-    c.pov.at(c.t0, (0.62, 1.10, 1.50), (1.10, 3.1, 1.24), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.95, 0.74, 1.62), (1.14, 3.1, 1.36), 0.01, lens=21)
+    c.pov.at(c.t0, (1.02, 1.00, 1.58), (1.16, 3.1, 1.38), c.t1 - c.t0)
 
 
 @shot("02d_dreht", "buero", lambda T: T.W("p02", 11) - 0.04, hq=True)
@@ -211,8 +217,8 @@ def s03(c):
     c.wackel("Boss_ellbogen_r", 0, c.t0, c.t1, 9, 5.0)
     f.bend(c.t0, (6, 0), 0.01)
     kollegen(c, ((1, -1.55, -0.55, 168), (5, 0.35, -0.65, 178)), look=(-0.6, 1.1, 1.6), arm="kopf_schutz", augen="riesig", braue="schreck")
-    c.pov.at(c.t0, (0.28, 3.00, 1.56), (-0.58, 1.0, 1.50), 0.01, lens=27)
-    c.pov.at(c.t0, (0.16, 2.70, 1.56), (-0.58, 1.0, 1.52), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.28, 3.00, 1.56), (-0.80, 1.0, 1.54), 0.01, lens=27)     # er steht links, rechts ist Platz für die Blase
+    c.pov.at(c.t0, (0.16, 2.70, 1.56), (-0.78, 1.0, 1.56), c.t1 - c.t0)
 
 
 # ================================================================ „Und du sagst: Sie sind gefeuert.“
@@ -284,8 +290,8 @@ def s05c(c):
         x, y = REIHE[j][1:3]
         f.look(c.t0 + 0.12 + 0.05 * (j % 3), (x + (1.4 if j % 2 else -1.4), y - 0.5, 1.6), 0.2)
     fs[1].look(c.t0 + 0.55, "cam", 0.2)
-    c.pov.at(c.t0, (0.0, -5.15, 1.45), (0.0, -1.8, 1.28), 0.01, lens=22)
-    c.pov.at(c.t0, (0.0, -4.95, 1.45), (0.0, -1.8, 1.28), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.0, -6.35, 1.50), (0.0, -1.8, 1.24), 0.01, lens=23)
+    c.pov.at(c.t0, (0.0, -6.10, 1.50), (0.0, -1.8, 1.24), c.t1 - c.t0)
 
 
 @shot("05d_klatschen", "buero", lambda T: T.W("p04", 10) - 0.04, fx=["punch"], hq=True)
@@ -299,8 +305,8 @@ def s05d(c):
             f.arm(c.t0 + 0.75, "beide", "jubel", 0.2)
         c.huepf(f"K{REIHE[j][0]}_root", c.t0, c.t1, 0.05 + 0.02 * (j % 3), 1.9 + 0.1 * j)
     regen(c, "konfetti", S.N_KONFETTI, c.t0 - 0.4, (-1.8, 1.8, -3.9, -1.2), v=1.1, hoch=3.1)
-    c.pov.at(c.t0, (0.0, -4.95, 1.42), (0.0, -1.8, 1.30), 0.01, lens=22)
-    c.pov.at(c.t0, (0.0, -4.70, 1.40), (0.0, -1.8, 1.32), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.0, -6.15, 1.48), (0.0, -1.8, 1.26), 0.01, lens=23)
+    c.pov.at(c.t0, (0.0, -5.80, 1.46), (0.0, -1.8, 1.28), c.t1 - c.t0)
     c.pov.shake = 1.3
 
 
@@ -322,7 +328,7 @@ def s06a(c):
     c.pov.at(c.t0, (0.10, -4.75, 1.28), (0.10, -2.4, 1.34), c.t1 - c.t0)
 
 
-@shot("06b_geld", "buero", lambda T: T.W("p05", 4) - 0.04, hq=True)
+@shot("06b_geld", "buero", lambda T: T.WE("p05", 3) + 0.08, hq=True)
 def s06b(c):
     """Geldregen vom Chefsessel."""
     raum(c, sessel=False)
@@ -335,7 +341,7 @@ def s06b(c):
     c.pov.at(c.t0, (x - 0.06, 0.95, 1.32), (x, y, 1.74), c.t1 - c.t0)
 
 
-@shot("06c_pizza", "buero", lambda T: T.W("p05", 6) - 0.04, fx=["punch"])
+@shot("06c_pizza", "buero", lambda T: T.W("p05", 7) - 0.06, fx=["punch"])
 def s06c(c):
     """Pizzakartons fallen auf den Schreibtisch, Stapel bis unter die Decke."""
     raum(c)
@@ -439,14 +445,20 @@ def s08c(c):
     raum(c, sessel=True, wc=88)
     t = c.W("p06", 10)
     x = WCX
-    g = figur(c, "Gamer", (x + 0.02, -0.62), 180, look=(x, 3, 1.5), arm="bauch", augen="riesig", mund="normal", braue="schreck")
-    lauf(c, g, 0.55, 1.25)
-    g.look(t - 0.12, "cam", 0.18)
-    g.drehen = lambda s: 62 * AN.smooth(t - 0.12, t + 0.1, s)
-    g.mund(t, "grinsen", 0.12)
-    for j, (k, xx, y, r) in enumerate(((0, x - 0.98, -0.85, 110), (1, x + 1.05, -0.95, -112), (5, x - 1.12, -1.75, 130), (4, x + 1.18, -1.85, -132))):
-        f = figur(c, f"K{k}", (xx, y), r, look=(x, -0.2, 1.5), mund="grinsen", augen="wach")
+    g = figur(c, "Gamer", (x + 0.62, -0.60), 207, look=(x, 3, 1.5), arm="bauch", augen="riesig", mund="normal", braue="schreck")
+    weg = V((-0.62, 1.02, 0))
+    d = max(0.3, t - 0.10 - c.t0)
+    g.gang = 1.3
+    g.move(c.t0 - 0.5, c.t0 + d, g.base_pos, walk=True)
+    g.follow = lambda s: weg * AN.smooth(c.t0 - 0.15, c.t0 + d, s)
+    g.look(t - 0.20, "cam", 0.18)
+    g.drehen = lambda s: 125 * AN.smooth(t - 0.20, t + 0.06, s)
+    g.mund(t - 0.05, "grinsen", 0.12)
+    g.brow(t - 0.05, "neutral", 0.12)
+    g.arm(t - 0.05, "beide", "jubel", 0.2)
+    for j, (k, xx, y, r) in enumerate(((0, -3.95, -0.45, 120), (1, -1.28, -0.62, 205), (5, -0.62, -0.35, 225), (4, -4.25, 0.05, 110))):
+        f = figur(c, f"K{k}", (xx, y), r, look=(x, 0.2, 1.5), mund="grinsen", augen="wach")
         klatscht(f, c.t0, c.t1, phase=0.05 * j)
-    regen(c, "konfetti", 26, c.t0 - 0.5, (x - 1.3, x + 1.3, -2.4, 0.2), v=0.9, hoch=3.0, seed=4)
-    c.pov.at(c.t0, (x + 0.10, -3.85, 1.42), (x + 0.04, 0.6, 1.56), 0.01, lens=22)
-    c.pov.at(c.t0, (x + 0.08, -3.55, 1.42), (x + 0.04, 0.6, 1.58), c.t1 - c.t0)
+    regen(c, "konfetti", 30, c.t0 - 0.5, (x - 1.0, x + 1.8, -1.2, 0.4), v=0.9, hoch=3.0, seed=4)
+    c.pov.at(c.t0, (-1.05, -3.25, 1.52), (-2.42, 0.6, 1.55), 0.01, lens=21)
+    c.pov.at(c.t0, (-1.18, -2.90, 1.52), (-2.48, 0.6, 1.57), c.t1 - c.t0)

@@ -216,6 +216,7 @@ class Buero:
             glasstreifen(f"gs_{k}", a + 0.05, b - 0.05, YW, 0.12, 2.18, seed=k)
         KU.bild("chefschild", "chef", (0.92, 0.37), ((TUER[0] + TUER[1]) / 2, YW - 0.06, 2.55))
         T.box("chefschild_r", (0.98, 0.04, 0.43), T.mat("Gold", "#f0b93a"), loc=((TUER[0] + TUER[1]) / 2, YW - 0.035, 2.55), line=0.006)
+        KU.bild("chefschild_i", "chef", (0.92, 0.37), ((TUER[0] + TUER[1]) / 2, YW - 0.01, 2.55), rot=(90, 0, 180))
         chefzimmer()
         for k, (x, y) in enumerate(PLAETZE):
             schreibtisch(f"tisch_{k}", x, y, k)
@@ -304,18 +305,25 @@ class Buero:
         return out
 
 
-def abdruck(name, hs=1.06, e0=30.0, e1=74.0, az=64.0):
-    """Stempelabdruck GEFEUERT: liegt auf der Stirn (Ausschnitt der Kopfform, Ursprung = Kopfmitte, schaut nach −Y)."""
+def abdruck(name, hs=1.06, el=54.0, breite=0.205, hoehe=0.0615):
+    """Stempelabdruck GEFEUERT: wie ein echter Stempel von schräg oben (el Grad) auf die Stirn gedrückt, liegt auf der Kopfform.
+    Ursprung = Kopfmitte, schaut nach −Y."""
     e = T.empty(name)
     bm = bmesh.new()
     uv = bm.loops.layers.uv.new("UVMap")
-    a, b, c = 0.135 * hs + 0.005, 0.1325 * hs + 0.005, 0.155 * hs + 0.005
-    n, m = 16, 6
-    gitter = []
-    for j in range(m + 1):
-        el = math.radians(e0 + (e1 - e0) * j / m)
-        gitter.append([bm.verts.new((a * math.sin(w) * math.cos(el), -b * math.cos(w) * math.cos(el), c * math.sin(el)))
-                       for w in (math.radians(-az + 2 * az * k / n) for k in range(n + 1))])
+    ax = (0.135 * hs + 0.004, 0.1325 * hs + 0.004, 0.155 * hs + 0.004)
+    w = math.radians(el)
+    n_, u_ = (0.0, -math.cos(w), math.sin(w)), (0.0, math.sin(w), math.cos(w))      # Stempelrichtung, „oben“ auf dem Abdruck
+    n, m = 18, 8
+
+    def punkt(x, v):
+        p = (x, v * u_[1], v * u_[2])                     # Strahl p + s * n_ trifft das Ellipsoid (vordere Lösung)
+        A_ = sum((n_[i] / ax[i]) ** 2 for i in range(3))
+        B_ = sum(p[i] * n_[i] / ax[i] ** 2 for i in range(3))
+        C_ = sum((p[i] / ax[i]) ** 2 for i in range(3)) - 1
+        s_ = (-B_ + math.sqrt(max(0.0, B_ * B_ - A_ * C_))) / A_
+        return tuple(p[i] + s_ * n_[i] for i in range(3))
+    gitter = [[bm.verts.new(punkt(breite * (k / n - 0.5), hoehe * (j / m - 0.5))) for k in range(n + 1)] for j in range(m + 1)]
     for j in range(m):
         for k in range(n):
             f = bm.faces.new((gitter[j][k], gitter[j][k + 1], gitter[j + 1][k + 1], gitter[j + 1][k]))

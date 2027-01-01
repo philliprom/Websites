@@ -1,0 +1,501 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.17,
+   "end": 3.963,
+   "dur": 3.793,
+   "sub": "Du bist so fucking high, du hast dich gerade selbst verschickt.",
+   "gelb": [
+    "fucking",
+    "high",
+    "selbst",
+    "verschickt"
+   ],
+   "schilder": [],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high,"
+    ],
+    [
+     1.724,
+     2.069,
+     "du"
+    ],
+    [
+     2.069,
+     2.414,
+     "hast"
+    ],
+    [
+     2.414,
+     2.759,
+     "dich"
+    ],
+    [
+     2.759,
+     3.103,
+     "gerade"
+    ],
+    [
+     3.103,
+     3.448,
+     "selbst"
+    ],
+    [
+     3.448,
+     3.793,
+     "verschickt."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.083,
+   "end": 9.6,
+   "dur": 5.517,
+   "sub": "Tag sechsunddreißig ohne Schlaf. Mit dem Zug zu Oma: hundertvierzig Euro. Als Paket: sechs Euro neunundneunzig.",
+   "gelb": [
+    "sechsunddreißig",
+    "Schlaf",
+    "Oma",
+    "hundertvierzig",
+    "Paket",
+    "sechs",
+    "neunundneunzig"
+   ],
+   "schilder": [
+    [
+     1,
+     "864 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Tag"
+    ],
+    [
+     0.345,
+     0.69,
+     "sechsunddreißig"
+    ],
+    [
+     0.69,
+     1.034,
+     "ohne"
+    ],
+    [
+     1.034,
+     1.379,
+     "Schlaf."
+    ],
+    [
+     1.379,
+     1.724,
+     "Mit"
+    ],
+    [
+     1.724,
+     2.069,
+     "dem"
+    ],
+    [
+     2.069,
+     2.414,
+     "Zug"
+    ],
+    [
+     2.414,
+     2.759,
+     "zu"
+    ],
+    [
+     2.759,
+     3.103,
+     "Oma:"
+    ],
+    [
+     3.103,
+     3.448,
+     "hundertvierzig"
+    ],
+    [
+     3.448,
+     3.793,
+     "Euro."
+    ],
+    [
+     3.793,
+     4.138,
+     "Als"
+    ],
+    [
+     4.138,
+     4.483,
+     "Paket:"
+    ],
+    [
+     4.483,
+     4.828,
+     "sechs"
+    ],
+    [
+     4.828,
+     5.172,
+     "Euro"
+    ],
+    [
+     5.172,
+     5.517,
+     "neunundneunzig."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 9.72,
+   "end": 11.444,
+   "dur": 1.724,
+   "sub": "Also Deckel zu, Aufkleber drauf.",
+   "gelb": [
+    "Deckel",
+    "Aufkleber"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Also"
+    ],
+    [
+     0.345,
+     0.69,
+     "Deckel"
+    ],
+    [
+     0.69,
+     1.034,
+     "zu,"
+    ],
+    [
+     1.034,
+     1.379,
+     "Aufkleber"
+    ],
+    [
+     1.379,
+     1.724,
+     "drauf."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 11.564,
+   "end": 16.047,
+   "dur": 4.483,
+   "sub": "Förderband, Rutsche, Freiflug. Auf dir steht zerbrechlich, also werfen sie dich ganz vorsichtig.",
+   "gelb": [
+    "Förderband",
+    "Rutsche",
+    "Freiflug",
+    "zerbrechlich",
+    "vorsichtig"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Förderband,"
+    ],
+    [
+     0.345,
+     0.69,
+     "Rutsche,"
+    ],
+    [
+     0.69,
+     1.034,
+     "Freiflug."
+    ],
+    [
+     1.034,
+     1.379,
+     "Auf"
+    ],
+    [
+     1.379,
+     1.724,
+     "dir"
+    ],
+    [
+     1.724,
+     2.069,
+     "steht"
+    ],
+    [
+     2.069,
+     2.414,
+     "zerbrechlich,"
+    ],
+    [
+     2.414,
+     2.759,
+     "also"
+    ],
+    [
+     2.759,
+     3.103,
+     "werfen"
+    ],
+    [
+     3.103,
+     3.448,
+     "sie"
+    ],
+    [
+     3.448,
+     3.793,
+     "dich"
+    ],
+    [
+     3.793,
+     4.138,
+     "ganz"
+    ],
+    [
+     4.138,
+     4.483,
+     "vorsichtig."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 16.167,
+   "end": 20.995,
+   "dur": 4.828,
+   "sub": "Dann klingelt es. Aber Oma ist nicht da. Also nimmt dich der Nachbar an.",
+   "gelb": [
+    "klingelt",
+    "Oma",
+    "nicht",
+    "Nachbar"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Dann"
+    ],
+    [
+     0.345,
+     0.69,
+     "klingelt"
+    ],
+    [
+     0.69,
+     1.034,
+     "es."
+    ],
+    [
+     1.034,
+     1.379,
+     "Aber"
+    ],
+    [
+     1.379,
+     1.724,
+     "Oma"
+    ],
+    [
+     1.724,
+     2.069,
+     "ist"
+    ],
+    [
+     2.069,
+     2.414,
+     "nicht"
+    ],
+    [
+     2.414,
+     2.759,
+     "da."
+    ],
+    [
+     2.759,
+     3.103,
+     "Also"
+    ],
+    [
+     3.103,
+     3.448,
+     "nimmt"
+    ],
+    [
+     3.448,
+     3.793,
+     "dich"
+    ],
+    [
+     3.793,
+     4.138,
+     "der"
+    ],
+    [
+     4.138,
+     4.483,
+     "Nachbar"
+    ],
+    [
+     4.483,
+     4.828,
+     "an."
+    ]
+   ]
+  },
+  {
+   "id": "o01",
+   "who": "oma",
+   "kind": "zeile",
+   "start": 21.115,
+   "end": 23.184,
+   "dur": 2.069,
+   "sub": "Haben Sie ein Paket für mich?",
+   "gelb": [
+    "Paket"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Haben"
+    ],
+    [
+     0.345,
+     0.69,
+     "Sie"
+    ],
+    [
+     0.69,
+     1.034,
+     "ein"
+    ],
+    [
+     1.034,
+     1.379,
+     "Paket"
+    ],
+    [
+     1.379,
+     1.724,
+     "für"
+    ],
+    [
+     1.724,
+     2.069,
+     "mich?"
+    ]
+   ]
+  },
+  {
+   "id": "n01",
+   "who": "nachbar",
+   "kind": "zeile",
+   "start": 23.304,
+   "end": 24.004,
+   "dur": 0.7,
+   "sub": "Nö.",
+   "gelb": [
+    "Nö"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.7,
+     "Nö."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.17,
+   "high": 1.549,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 4.428,
+   "text": "864 STUNDEN",
+   "art": "uhr",
+   "id": "p02"
+  }
+ ],
+ "total": 24.354,
+ "sr": 24000,
+ "vorlaeufig": true
+}

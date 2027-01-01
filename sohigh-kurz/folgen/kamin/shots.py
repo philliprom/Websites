@@ -87,13 +87,13 @@ def oma(c, pos, rot, z=0.0, look="cam", **kw):
     return o
 
 
-def im_schnee(c, rot=180, schlaf=True):
+def im_schnee(c, rot=180, schlaf=True, hund=(0.74, 1.05)):
     """Die gerettete Familie im Garten: Papa im Sessel, Oma auf dem Schneehaufen, der Dackel davor."""
     x, y = HEIM
     p = sessel(c, (x, y), rot, z=GZ, schlaf=schlaf)
     c.schieb("haufen_0", [(c.t0, (x + 1.55, y + 0.15, GZ))])
     o = oma(c, (x + 1.50, y + 0.20), rot, z=GZ + 0.02)
-    c.schieb("dackel", [(c.t0, (x + 0.74, y + 1.05, GZ + 0.02))])
+    c.schieb("dackel", [(c.t0, (x + hund[0], y + hund[1], GZ + 0.02))])
     c.dreh("dackel", 2, [(c.t0, rot + 25)])
     c.wackel("dackel_schwanz", 2, c.t0 - 1, c.t1 + 1, 30, 4.5)
     return p, o
@@ -518,7 +518,7 @@ def s06b(c):
 @shot("07a_hey", "haus", lambda T: T.S("v01") - 0.07, fx=["punch"], hq=True)
 def s07a(c):
     x, y = HEIM
-    p, o = im_schnee(c, schlaf=True)
+    p, o = im_schnee(c, schlaf=True, hund=(-1.10, 0.95))    # sonst ragt er unten links halb ins Bild
     t = c.S("v01")
     p.eyes(t - 0.02, "riesig", 0.06)
     p.brow(t, "boese", 0.1)

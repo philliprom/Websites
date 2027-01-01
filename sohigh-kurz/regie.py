@@ -8,7 +8,7 @@ import os
 import random
 
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import anim as AN
 import pfad
@@ -135,6 +135,42 @@ def knien(f, tief=0.40):
     f.extra.append(fn)
 
 
+def hand_ort(f, seite, t, loc=(0.0, 0.0, -0.06), cam=(0.0, -6.0, 1.5)):
+    """Weltpunkt der Hand zur Zeit t (erst aufrufen, wenn Arme, Laufen und Neigung der Figur feststehen)."""
+    f.pose_at(t, V(cam))
+    ob, m = f.o[f"hand_{seite}"], Matrix.Translation(V(loc))
+    while ob is not None:
+        m = (ob.matrix_parent_inverse @ ob.matrix_basis if ob.parent is not None else ob.matrix_basis) @ m
+        ob = ob.parent
+    return m.translation.copy()
+
+
+def seil(c, name, von, nach, n=8, durchhang=0.06):
+    """Leine aus n beweglichen Stücken (name_0 …, Länge 1 nach −Y) zwischen zwei bewegten Punkten; von, nach: fn(t) -> Vector."""
+    keys = [dict(loc=[], yaw=[], nick=[], lang=[]) for _ in range(n)]
+    t = c.t0 - 1 / 30
+    while t <= c.t1 + 2 / 30:
+        a, b = V(von(t)), V(nach(t))
+        h = durchhang(t) if callable(durchhang) else durchhang
+        p = [a.lerp(b, k / n) - V((0, 0, 4 * h * (k / n) * (1 - k / n))) for k in range(n + 1)]
+        for k in range(n):
+            d = p[k + 1] - p[k]
+            yaw = math.degrees(math.atan2(d.x, -d.y))
+            if keys[k]["yaw"]:
+                alt = keys[k]["yaw"][-1][1]
+                yaw += 360 * round((alt - yaw) / 360)
+            keys[k]["loc"].append((t, tuple(p[k])))
+            keys[k]["yaw"].append((t, yaw))
+            keys[k]["nick"].append((t, -math.degrees(math.atan2(d.z, math.hypot(d.x, d.y)))))
+            keys[k]["lang"].append((t, (1.0, d.length, 1.0)))
+        t += 1 / 30
+    for k in range(n):
+        c.schieb(f"{name}_{k}", keys[k]["loc"], "linear")
+        c.dreh(f"{name}_{k}", 2, keys[k]["yaw"], "linear")
+        c.dreh(f"{name}_{k}", 0, keys[k]["nick"], "linear")
+        c.skal(f"{name}_{k}", keys[k]["lang"], "linear")
+
+
 def klatscht(f, t0, t1, takt=0.27, phase=0.0):
     """Klatschen: beide Hände im Takt auseinander und zusammen."""
     f.arm(t0, "beide", "klatsch_auf", 0.01)
@@ -153,5 +189,5 @@ def plappern(f, t0, t1, seed=4, staerke=1.0):
     f.say(t0, staerke * np.clip(w, 0, 1))
 
 
-__all__ = ["AN", "SHOTS", "SPRECHER", "TL", "V", "arm_ruhig", "arme", "auge", "fahrt", "figur", "gleiten", "heading", "klatscht", "knien", "lauf", "lippen", "math", "mit",
-           "np", "plappern", "random", "refrain_schlag", "shot", "vorn"]
+__all__ = ["AN", "SHOTS", "SPRECHER", "TL", "V", "arm_ruhig", "arme", "auge", "fahrt", "figur", "gleiten", "hand_ort", "heading", "klatscht", "knien", "lauf", "lippen", "math", "mit",
+           "np", "plappern", "random", "refrain_schlag", "seil", "shot", "vorn"]

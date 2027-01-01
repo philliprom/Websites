@@ -93,7 +93,7 @@ def klassenbuch():
         if ich:
             d.rectangle((0, y, b, y + 116), fill=(255, 232, 128))
         d.line((0, y + 116, b, y + 116), fill=(168, 190, 214), width=4)
-        d.text((50, y + 18), n_, font=F(HAND, 86), fill=(28, 52, 110))
+        d.text((50, y - 8), n_, font=F(HAND, 86), fill=(28, 52, 110))
         mitte(d, (840, y + 60), s, F(HAND, 96 if ich else 84), (20, 130, 60) if ich else (206, 36, 40))
     d.line((640, 104, 640, h), fill=(206, 120, 120), width=4)
     im.save(os.path.join(A, "klassenbuch.png"))

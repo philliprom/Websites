@@ -1,0 +1,562 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.17,
+   "end": 4.653,
+   "dur": 4.483,
+   "sub": "Du bist so fucking high, du hast gerade eine Bank überfallen. Aus Versehen.",
+   "gelb": [
+    "fucking",
+    "high",
+    "Bank",
+    "überfallen",
+    "Versehen"
+   ],
+   "schilder": [],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high,"
+    ],
+    [
+     1.724,
+     2.069,
+     "du"
+    ],
+    [
+     2.069,
+     2.414,
+     "hast"
+    ],
+    [
+     2.414,
+     2.759,
+     "gerade"
+    ],
+    [
+     2.759,
+     3.103,
+     "eine"
+    ],
+    [
+     3.103,
+     3.448,
+     "Bank"
+    ],
+    [
+     3.448,
+     3.793,
+     "überfallen."
+    ],
+    [
+     3.793,
+     4.138,
+     "Aus"
+    ],
+    [
+     4.138,
+     4.483,
+     "Versehen."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.773,
+   "end": 10.29,
+   "dur": 5.517,
+   "sub": "Tag sechsunddreißig ohne Schlaf. Minus zwölf Grad, also nimmst du die warme Mütze. Die ganz warme.",
+   "gelb": [
+    "sechsunddreißig",
+    "Schlaf",
+    "zwölf",
+    "Mütze",
+    "ganz",
+    "warme"
+   ],
+   "schilder": [
+    [
+     1,
+     "864 STUNDEN",
+     "uhr"
+    ],
+    [
+     5,
+     "−12 °C",
+     "thermo"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Tag"
+    ],
+    [
+     0.345,
+     0.69,
+     "sechsunddreißig"
+    ],
+    [
+     0.69,
+     1.034,
+     "ohne"
+    ],
+    [
+     1.034,
+     1.379,
+     "Schlaf."
+    ],
+    [
+     1.379,
+     1.724,
+     "Minus"
+    ],
+    [
+     1.724,
+     2.069,
+     "zwölf"
+    ],
+    [
+     2.069,
+     2.414,
+     "Grad,"
+    ],
+    [
+     2.414,
+     2.759,
+     "also"
+    ],
+    [
+     2.759,
+     3.103,
+     "nimmst"
+    ],
+    [
+     3.103,
+     3.448,
+     "du"
+    ],
+    [
+     3.448,
+     3.793,
+     "die"
+    ],
+    [
+     3.793,
+     4.138,
+     "warme"
+    ],
+    [
+     4.138,
+     4.483,
+     "Mütze."
+    ],
+    [
+     4.483,
+     4.828,
+     "Die"
+    ],
+    [
+     4.828,
+     5.172,
+     "ganz"
+    ],
+    [
+     5.172,
+     5.517,
+     "warme."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 10.41,
+   "end": 14.893,
+   "dur": 4.483,
+   "sub": "Du willst nur zehn Euro abheben, da legen sich alle auf den Boden.",
+   "gelb": [
+    "zehn",
+    "Euro",
+    "alle",
+    "Boden"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "willst"
+    ],
+    [
+     0.69,
+     1.034,
+     "nur"
+    ],
+    [
+     1.034,
+     1.379,
+     "zehn"
+    ],
+    [
+     1.379,
+     1.724,
+     "Euro"
+    ],
+    [
+     1.724,
+     2.069,
+     "abheben,"
+    ],
+    [
+     2.069,
+     2.414,
+     "da"
+    ],
+    [
+     2.414,
+     2.759,
+     "legen"
+    ],
+    [
+     2.759,
+     3.103,
+     "sich"
+    ],
+    [
+     3.103,
+     3.448,
+     "alle"
+    ],
+    [
+     3.448,
+     3.793,
+     "auf"
+    ],
+    [
+     3.793,
+     4.138,
+     "den"
+    ],
+    [
+     4.138,
+     4.483,
+     "Boden."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 15.013,
+   "end": 17.771,
+   "dur": 2.759,
+   "sub": "Gute Idee, denkst du, und legst dich dazu.",
+   "gelb": [
+    "Idee",
+    "dazu"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Gute"
+    ],
+    [
+     0.345,
+     0.69,
+     "Idee,"
+    ],
+    [
+     0.69,
+     1.034,
+     "denkst"
+    ],
+    [
+     1.034,
+     1.379,
+     "du,"
+    ],
+    [
+     1.379,
+     1.724,
+     "und"
+    ],
+    [
+     1.724,
+     2.069,
+     "legst"
+    ],
+    [
+     2.069,
+     2.414,
+     "dich"
+    ],
+    [
+     2.414,
+     2.759,
+     "dazu."
+    ]
+   ]
+  },
+  {
+   "id": "b01",
+   "who": "bankfrau",
+   "kind": "zeile",
+   "start": 17.891,
+   "end": 19.271,
+   "dur": 1.379,
+   "sub": "Hier, nehmen Sie alles!",
+   "gelb": [
+    "alles"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Hier,"
+    ],
+    [
+     0.345,
+     0.69,
+     "nehmen"
+    ],
+    [
+     0.69,
+     1.034,
+     "Sie"
+    ],
+    [
+     1.034,
+     1.379,
+     "alles!"
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 19.391,
+   "end": 23.873,
+   "dur": 4.483,
+   "sub": "Eine Million. In einem Sack. Du fragst, ob sie es auch kleiner hat.",
+   "gelb": [
+    "Million",
+    "Sack",
+    "kleiner"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Eine"
+    ],
+    [
+     0.345,
+     0.69,
+     "Million."
+    ],
+    [
+     0.69,
+     1.034,
+     "In"
+    ],
+    [
+     1.034,
+     1.379,
+     "einem"
+    ],
+    [
+     1.379,
+     1.724,
+     "Sack."
+    ],
+    [
+     1.724,
+     2.069,
+     "Du"
+    ],
+    [
+     2.069,
+     2.414,
+     "fragst,"
+    ],
+    [
+     2.414,
+     2.759,
+     "ob"
+    ],
+    [
+     2.759,
+     3.103,
+     "sie"
+    ],
+    [
+     3.103,
+     3.448,
+     "es"
+    ],
+    [
+     3.448,
+     3.793,
+     "auch"
+    ],
+    [
+     3.793,
+     4.138,
+     "kleiner"
+    ],
+    [
+     4.138,
+     4.483,
+     "hat."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 23.993,
+   "end": 27.097,
+   "dur": 3.103,
+   "sub": "Und draußen wartet sogar schon dein Taxi. Mit Blaulicht.",
+   "gelb": [
+    "Taxi",
+    "Blaulicht"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Und"
+    ],
+    [
+     0.345,
+     0.69,
+     "draußen"
+    ],
+    [
+     0.69,
+     1.034,
+     "wartet"
+    ],
+    [
+     1.034,
+     1.379,
+     "sogar"
+    ],
+    [
+     1.379,
+     1.724,
+     "schon"
+    ],
+    [
+     1.724,
+     2.069,
+     "dein"
+    ],
+    [
+     2.069,
+     2.414,
+     "Taxi."
+    ],
+    [
+     2.414,
+     2.759,
+     "Mit"
+    ],
+    [
+     2.759,
+     3.103,
+     "Blaulicht."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.17,
+   "high": 1.549,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 5.118,
+   "text": "864 STUNDEN",
+   "art": "uhr",
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 6.497,
+   "text": "−12 °C",
+   "art": "thermo",
+   "id": "p02"
+  }
+ ],
+ "total": 27.447,
+ "sr": 24000,
+ "vorlaeufig": true
+}

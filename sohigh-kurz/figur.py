@@ -372,8 +372,9 @@ def figur(name, spec=None, pose="stehen", loc=(0, 0, 0), rot=0.0, line=0.0065, d
         T.ellipsoid(f"{name}_schockform", (0.068 * hs, 0.04, 0.10 * hs), M["mouth"], parent=sch, line=line * 0.7)
         T.ellipsoid(f"{name}_schockzunge", (0.045 * hs, 0.014, 0.026 * hs), zunge, loc=(0, -0.014, -0.028 * hs),
                     parent=sch, line=0)
-        T.box(f"{name}_schockzaehne", (0.046 * hs, 0.014, 0.014 * hs), zahn, loc=(0, -0.016, 0.036 * hs), parent=sch,
-              line=0)
+        if not s["beard"]:                                  # unter dem Schnurrbart würden die Zähne oben herausschauen
+            T.box(f"{name}_schockzaehne", (0.046 * hs, 0.014, 0.014 * hs), zahn, loc=(0, -0.016, 0.036 * hs), parent=sch,
+                  line=0)
         for p_ in (g, sch):
             p_.scale = (0.001, 0.001, 0.001)
         R["mund_grinsen"], R["mund_schock"] = g, sch

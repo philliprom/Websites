@@ -1,0 +1,549 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.17,
+   "end": 3.963,
+   "dur": 3.793,
+   "sub": "Du bist so fucking high, du hast gerade drei Könige ausgeraubt.",
+   "gelb": [
+    "fucking",
+    "high",
+    "drei",
+    "Könige",
+    "ausgeraubt"
+   ],
+   "schilder": [],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high,"
+    ],
+    [
+     1.724,
+     2.069,
+     "du"
+    ],
+    [
+     2.069,
+     2.414,
+     "hast"
+    ],
+    [
+     2.414,
+     2.759,
+     "gerade"
+    ],
+    [
+     2.759,
+     3.103,
+     "drei"
+    ],
+    [
+     3.103,
+     3.448,
+     "Könige"
+    ],
+    [
+     3.448,
+     3.793,
+     "ausgeraubt."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.083,
+   "end": 9.945,
+   "dur": 5.862,
+   "sub": "Tag siebenunddreißig ohne Schlaf. Es klingelt, und da stehen drei Könige. Mit Krone, Stern und einer Kasse.",
+   "gelb": [
+    "siebenunddreißig",
+    "Schlaf",
+    "Könige",
+    "Krone",
+    "Stern",
+    "Kasse"
+   ],
+   "schilder": [
+    [
+     1,
+     "888 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Tag"
+    ],
+    [
+     0.345,
+     0.69,
+     "siebenunddreißig"
+    ],
+    [
+     0.69,
+     1.034,
+     "ohne"
+    ],
+    [
+     1.034,
+     1.379,
+     "Schlaf."
+    ],
+    [
+     1.379,
+     1.724,
+     "Es"
+    ],
+    [
+     1.724,
+     2.069,
+     "klingelt,"
+    ],
+    [
+     2.069,
+     2.414,
+     "und"
+    ],
+    [
+     2.414,
+     2.759,
+     "da"
+    ],
+    [
+     2.759,
+     3.103,
+     "stehen"
+    ],
+    [
+     3.103,
+     3.448,
+     "drei"
+    ],
+    [
+     3.448,
+     3.793,
+     "Könige."
+    ],
+    [
+     3.793,
+     4.138,
+     "Mit"
+    ],
+    [
+     4.138,
+     4.483,
+     "Krone,"
+    ],
+    [
+     4.483,
+     4.828,
+     "Stern"
+    ],
+    [
+     4.828,
+     5.172,
+     "und"
+    ],
+    [
+     5.172,
+     5.517,
+     "einer"
+    ],
+    [
+     5.517,
+     5.862,
+     "Kasse."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 10.065,
+   "end": 15.927,
+   "dur": 5.862,
+   "sub": "Erst singen sie. Dann halten sie dir die Kasse hin. Voll nett. Du nimmst dir zwanzig Euro.",
+   "gelb": [
+    "singen",
+    "Kasse",
+    "nett",
+    "zwanzig"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Erst"
+    ],
+    [
+     0.345,
+     0.69,
+     "singen"
+    ],
+    [
+     0.69,
+     1.034,
+     "sie."
+    ],
+    [
+     1.034,
+     1.379,
+     "Dann"
+    ],
+    [
+     1.379,
+     1.724,
+     "halten"
+    ],
+    [
+     1.724,
+     2.069,
+     "sie"
+    ],
+    [
+     2.069,
+     2.414,
+     "dir"
+    ],
+    [
+     2.414,
+     2.759,
+     "die"
+    ],
+    [
+     2.759,
+     3.103,
+     "Kasse"
+    ],
+    [
+     3.103,
+     3.448,
+     "hin."
+    ],
+    [
+     3.448,
+     3.793,
+     "Voll"
+    ],
+    [
+     3.793,
+     4.138,
+     "nett."
+    ],
+    [
+     4.138,
+     4.483,
+     "Du"
+    ],
+    [
+     4.483,
+     4.828,
+     "nimmst"
+    ],
+    [
+     4.828,
+     5.172,
+     "dir"
+    ],
+    [
+     5.172,
+     5.517,
+     "zwanzig"
+    ],
+    [
+     5.517,
+     5.862,
+     "Euro."
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "kind",
+   "kind": "zeile",
+   "start": 16.047,
+   "end": 17.771,
+   "dur": 1.724,
+   "sub": "Das ist für arme Kinder!",
+   "gelb": [
+    "arme",
+    "Kinder"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Das"
+    ],
+    [
+     0.345,
+     0.69,
+     "ist"
+    ],
+    [
+     0.69,
+     1.034,
+     "für"
+    ],
+    [
+     1.034,
+     1.379,
+     "arme"
+    ],
+    [
+     1.379,
+     1.724,
+     "Kinder!"
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 17.891,
+   "end": 19.96,
+   "dur": 2.069,
+   "sub": "Also zeigst du ihnen deinen Kontostand.",
+   "gelb": [
+    "Kontostand"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Also"
+    ],
+    [
+     0.345,
+     0.69,
+     "zeigst"
+    ],
+    [
+     0.69,
+     1.034,
+     "du"
+    ],
+    [
+     1.034,
+     1.379,
+     "ihnen"
+    ],
+    [
+     1.379,
+     1.724,
+     "deinen"
+    ],
+    [
+     1.724,
+     2.069,
+     "Kontostand."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 20.08,
+   "end": 23.184,
+   "dur": 3.103,
+   "sub": "Jetzt weinen alle drei und legen noch was drauf.",
+   "gelb": [
+    "weinen",
+    "drauf"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Jetzt"
+    ],
+    [
+     0.345,
+     0.69,
+     "weinen"
+    ],
+    [
+     0.69,
+     1.034,
+     "alle"
+    ],
+    [
+     1.034,
+     1.379,
+     "drei"
+    ],
+    [
+     1.379,
+     1.724,
+     "und"
+    ],
+    [
+     1.724,
+     2.069,
+     "legen"
+    ],
+    [
+     2.069,
+     2.414,
+     "noch"
+    ],
+    [
+     2.414,
+     2.759,
+     "was"
+    ],
+    [
+     2.759,
+     3.103,
+     "drauf."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 23.304,
+   "end": 27.097,
+   "dur": 3.793,
+   "sub": "Und an die Tür haben sie dir sogar das WLAN-Passwort geschrieben.",
+   "gelb": [
+    "Tür",
+    "WLAN-Passwort"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Und"
+    ],
+    [
+     0.345,
+     0.69,
+     "an"
+    ],
+    [
+     0.69,
+     1.034,
+     "die"
+    ],
+    [
+     1.034,
+     1.379,
+     "Tür"
+    ],
+    [
+     1.379,
+     1.724,
+     "haben"
+    ],
+    [
+     1.724,
+     2.069,
+     "sie"
+    ],
+    [
+     2.069,
+     2.414,
+     "dir"
+    ],
+    [
+     2.414,
+     2.759,
+     "sogar"
+    ],
+    [
+     2.759,
+     3.103,
+     "das"
+    ],
+    [
+     3.103,
+     3.448,
+     "WLAN-Passwort"
+    ],
+    [
+     3.448,
+     3.793,
+     "geschrieben."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.17,
+   "high": 1.549,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 4.428,
+   "text": "888 STUNDEN",
+   "art": "uhr",
+   "id": "p02"
+  }
+ ],
+ "total": 27.447,
+ "sr": 24000,
+ "vorlaeufig": true
+}

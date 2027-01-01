@@ -1,6 +1,6 @@
 """SO HIGH kurz · „Aus Versehen eine Bank überfallen“ (eigene Geschichte). Erscheint am 5. Januar 2027 abends.
 
-Es ist kalt, also setzt du die Sturmhaube auf und willst nur zehn Euro abheben. Alle legen sich hin, du legst dich dazu. Die Million ist dir zu
+Es ist kalt, also setzt du die ganz warme Strickmütze auf (mit Bommel, übers ganze Gesicht) und willst nur zehn Euro abheben. Alle legen sich hin, du legst dich dazu. Die Million ist dir zu
 groß („auch kleiner?“), und draußen wartet schon dein Taxi. Mit Blaulicht. Keine Waffen, niemand wird bedroht.
 
 Keine Drogen: „high“ kommt nur vom Schlafmangel. Keine echten Marken, Läden oder Personen.
@@ -15,7 +15,7 @@ LINES = [
     dict(id="p01", who="erzaehler", sub="Du bist so fucking high, du hast gerade eine Bank überfallen. Aus Versehen.",
          gelb=["fucking", "high", "Bank", "überfallen", "Versehen"], refrain=0),
     dict(id="p02", who="erzaehler", sub="Tag sechsunddreißig ohne Schlaf. Minus zwölf Grad, also nimmst du die warme Mütze. Die ganz warme.",
-         gelb=["sechsunddreißig", "Schlaf", "zwölf", "Mütze", "ganz", "warme"], schilder=[(1, "864 STUNDEN", "uhr"), (5, "−12 °C", "thermo")]),
+         gelb=["sechsunddreißig", "Schlaf", "zwölf", "Mütze", "ganz", "warme"], schilder=[(1, "864 STUNDEN", "uhr")]),
     dict(id="p03", who="erzaehler", sub="Du willst nur zehn Euro abheben, da legen sich alle auf den Boden.",
          gelb=["zehn", "Euro", "alle", "Boden"]),
     dict(id="p04", who="erzaehler", sub="Gute Idee, denkst du, und legst dich dazu.",

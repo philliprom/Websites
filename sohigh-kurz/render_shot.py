@@ -703,7 +703,7 @@ def hand_props(c):
             d.matrix_parent_inverse.identity()
             d.location = kw.get("loc", (0.0, -0.2, 0.2))
             d.rotation_euler = tuple(math.radians(v) for v in kw.get("rot", (0, 0, 0)))
-            piv = None
+            piv = d if kw.get("welt") else None
         elif art == "tuete":
             piv = T.empty(f"handtuete_{nm}_{seite}", (0.0, -0.02, -0.2), hand)
             T.box(f"handtuete_{nm}_{seite}_k", (0.3, 0.16, 0.34), T.mat("Tuete", "#f3efe4"), parent=piv, line=0.004,

@@ -21,7 +21,13 @@ def M(s):
     return F(s, "PermanentMarker.woff")
 
 
+GROESSE = {"whiteboard": 620, "teamgeist": 420, "montag": 420, "uhr": 340, "banner": 900, "schirm_0": 520, "schirm_1": 520, "schirm_2": 520, "schirm_4": 520}
+
+
 def speichern(im, name):
+    """Was nur von Weitem zu sehen ist, klein speichern: sonst flimmern feine Linien (Workbench hat keine Mipmaps)."""
+    if name in GROESSE:
+        im = im.resize((GROESSE[name], round(im.height * GROESSE[name] / im.width)), Image.LANCZOS)
     im.save(os.path.join(A, name + ".png"))
 
 
@@ -196,12 +202,12 @@ def tafeln():
 
 def stempel():
     """Abdruck GEFEUERT: rot, leicht fleckig, Hintergrund durchsichtig."""
-    b, h = 1100, 360
+    b, h = 1100, 330
     im = Image.new("RGBA", (b, h), (206, 30, 34, 0))
     m = Image.new("L", (b, h), 0)
     d = ImageDraw.Draw(m)
-    d.rounded_rectangle((16, 16, b - 16, h - 16), 44, outline=255, width=26)
-    d.text((b / 2, h / 2 - 4), "GEFEUERT", font=F(178), fill=255, anchor="mm", stroke_width=5)
+    d.rounded_rectangle((8, 8, b - 8, h - 8), 40, outline=255, width=22)
+    d.text((b / 2, h / 2 - 4), "GEFEUERT", font=F(190), fill=255, anchor="mm", stroke_width=7)
     rnd = random.Random(3)
     for _ in range(260):
         x, y, r = rnd.randint(0, b), rnd.randint(0, h), rnd.choice((2, 2, 3, 4))

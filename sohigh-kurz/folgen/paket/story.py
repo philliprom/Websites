@@ -9,6 +9,7 @@ TITLE = "SO HIGH"
 FOLGE = "SELBST VERSCHICKT"
 
 FEST = {}
+ENDE = 0.95                                                # nach „Nö.“ kommt die Paketlawine
 FIGUREN = {"oma": "oma", "nachbar": "kassierer_f3"}
 
 LINES = [

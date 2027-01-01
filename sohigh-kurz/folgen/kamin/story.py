@@ -8,7 +8,8 @@ Keine Drogen: „high“ kommt nur vom Schlafmangel. Keine echten Marken, Läden
 TITLE = "SO HIGH"
 FOLGE = "FAMILIE GERETTET"
 
-FEST = {}
+FEST = {"p02": "p02_erzaehler_11_2"}                     # Aufnahme 4 klang bei „schläft“ unsauber
+TEMPO = {"p02": 1.06}
 FIGUREN = {"papa": "papa"}
 
 LINES = [

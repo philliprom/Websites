@@ -4,9 +4,10 @@ from grafik import _bis
 
 NAME = "so_high_schule_eingebrochen_ohne_musik.mp4"
 ZIFFERN = {"vierunddreißig": "34"}
+CAP_Y_AB = {"04c_klassenbuch": (0.0, 428)}                  # das Klassenbuch bleibt lesbar
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "816 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0)}
-TITELBILD = dict(t=0.9, zeilen=(("IN DIE SCHULE", 138, WEISS), ("EINGEBROCHEN", 142, GELB)), runter=175)
+TITELBILD = dict(t=0.9, zeilen=(("IN DIE SCHULE", 138, WEISS), ("EINGEBROCHEN", 142, GELB)), runter=290)
 
 _l = LINE["h01"]
 blase_dazu(_l["start"] - 0.05, _bis(_l["start"], _l["end"] + 0.3), "Junge, es ist Sonntag.", ["Sonntag"], W / 2 + 40, 300, "mitte")

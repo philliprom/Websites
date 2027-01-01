@@ -93,8 +93,8 @@ def s02a(c):
     x, y = -6.0, -2.9
     g = du(c, (x, y), 90, augen="riesig", arm="rennen", mund="schock")
     g.blink_off = True
-    lauf(c, g, 3.1, 1.7)
-    fahrt(c, 90, 3.1)
+    lauf(c, g, 1.7, 1.15)                                    # schneller flimmert die Fensterreihe im Hintergrund
+    fahrt(c, 90, 1.7)
     t = c.W("p02", 1)
     g.zwinker += [(t + 0.2, t + 0.42, 0), (t + 0.6, t + 0.8, 1)]
     g.mund(c.W("p02", 3), "grinsen", 0.12)
@@ -107,13 +107,15 @@ def s02a(c):
 
 @shot("02b_sprint", "hof", lambda T: T.W("p02", 4) - 0.04, hq=True)
 def s02b(c):
-    v, x0, y0 = 4.4, -9.2, -3.0
-    g = du(c, (x0, y0), 90, augen="wach", arm="rennen", mund="grinsen", look=None)
+    """Er rennt auf die Kamera zu, sie weicht halb so schnell zurück (seitlich mitfahren ließ die Fensterreihe flackern)."""
+    v, x0, y0 = 4.4, -7.6, -3.1
+    g = du(c, (x0, y0), 90, augen="wach", arm="rennen", mund="grinsen", look="cam")
     lauf(c, g, v, 1.9)
-    fahrt(c, 90, v)
-    c.pov.at(c.t0, (x0 + 1.75, y0 - 2.15, 1.30), (x0 + 0.22, y0 + 0.2, 1.42), 0.01, lens=23)
-    c.pov.at(c.t0, (x0 + 1.25, y0 - 2.2, 1.25), (x0 + 0.20, y0 + 0.2, 1.46), c.t1 - c.t0)
-    c.pov.shake = 1.5
+    d = c.t1 - c.t0
+    k0, k1 = x0 + 4.1, x0 + v * d + 1.95
+    c.pov.at(c.t0, (k0, y0 - 0.55, 1.02), (x0 + 0.3, y0 + 0.28, 1.12), 0.01, lens=23)
+    c.pov.follow = lambda t: V(((k1 - k0) * (t - c.t0) / d, 0, 0))
+    c.pov.shake = 1.7
 
 
 @shot("02c_zu", "hof", lambda T: T.W("p02", 9) - 0.05)
