@@ -1,0 +1,661 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.17,
+   "end": 4.653,
+   "dur": 4.483,
+   "sub": "Du bist so fucking high, du hast gerade einem Fremden das Leben gerettet.",
+   "gelb": [
+    "fucking",
+    "high",
+    "Fremden",
+    "Leben",
+    "gerettet"
+   ],
+   "schilder": [],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high,"
+    ],
+    [
+     1.724,
+     2.069,
+     "du"
+    ],
+    [
+     2.069,
+     2.414,
+     "hast"
+    ],
+    [
+     2.414,
+     2.759,
+     "gerade"
+    ],
+    [
+     2.759,
+     3.103,
+     "einem"
+    ],
+    [
+     3.103,
+     3.448,
+     "Fremden"
+    ],
+    [
+     3.448,
+     3.793,
+     "das"
+    ],
+    [
+     3.793,
+     4.138,
+     "Leben"
+    ],
+    [
+     4.138,
+     4.483,
+     "gerettet."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 4.773,
+   "end": 10.635,
+   "dur": 5.862,
+   "sub": "Tag dreiunddreißig ohne Schlaf. Da steht einer im Garten. Minus acht Grad, ganz blass, sagt kein Wort.",
+   "gelb": [
+    "dreiunddreißig",
+    "Schlaf",
+    "Garten",
+    "acht",
+    "blass",
+    "Wort"
+   ],
+   "schilder": [
+    [
+     1,
+     "792 STUNDEN",
+     "uhr"
+    ],
+    [
+     10,
+     "−8 °C",
+     "thermo"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Tag"
+    ],
+    [
+     0.345,
+     0.69,
+     "dreiunddreißig"
+    ],
+    [
+     0.69,
+     1.034,
+     "ohne"
+    ],
+    [
+     1.034,
+     1.379,
+     "Schlaf."
+    ],
+    [
+     1.379,
+     1.724,
+     "Da"
+    ],
+    [
+     1.724,
+     2.069,
+     "steht"
+    ],
+    [
+     2.069,
+     2.414,
+     "einer"
+    ],
+    [
+     2.414,
+     2.759,
+     "im"
+    ],
+    [
+     2.759,
+     3.103,
+     "Garten."
+    ],
+    [
+     3.103,
+     3.448,
+     "Minus"
+    ],
+    [
+     3.448,
+     3.793,
+     "acht"
+    ],
+    [
+     3.793,
+     4.138,
+     "Grad,"
+    ],
+    [
+     4.138,
+     4.483,
+     "ganz"
+    ],
+    [
+     4.483,
+     4.828,
+     "blass,"
+    ],
+    [
+     4.828,
+     5.172,
+     "sagt"
+    ],
+    [
+     5.172,
+     5.517,
+     "kein"
+    ],
+    [
+     5.517,
+     5.862,
+     "Wort."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 10.755,
+   "end": 14.893,
+   "dur": 4.138,
+   "sub": "Du trägst ihn rein, direkt an die Heizung. Decke drum, heißer Tee.",
+   "gelb": [
+    "rein",
+    "Heizung",
+    "Decke",
+    "Tee"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "trägst"
+    ],
+    [
+     0.69,
+     1.034,
+     "ihn"
+    ],
+    [
+     1.034,
+     1.379,
+     "rein,"
+    ],
+    [
+     1.379,
+     1.724,
+     "direkt"
+    ],
+    [
+     1.724,
+     2.069,
+     "an"
+    ],
+    [
+     2.069,
+     2.414,
+     "die"
+    ],
+    [
+     2.414,
+     2.759,
+     "Heizung."
+    ],
+    [
+     2.759,
+     3.103,
+     "Decke"
+    ],
+    [
+     3.103,
+     3.448,
+     "drum,"
+    ],
+    [
+     3.448,
+     3.793,
+     "heißer"
+    ],
+    [
+     3.793,
+     4.138,
+     "Tee."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 15.013,
+   "end": 17.082,
+   "dur": 2.069,
+   "sub": "Und dann weint er. Vor Glück.",
+   "gelb": [
+    "weint",
+    "Glück"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Und"
+    ],
+    [
+     0.345,
+     0.69,
+     "dann"
+    ],
+    [
+     0.69,
+     1.034,
+     "weint"
+    ],
+    [
+     1.034,
+     1.379,
+     "er."
+    ],
+    [
+     1.379,
+     1.724,
+     "Vor"
+    ],
+    [
+     1.724,
+     2.069,
+     "Glück."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 17.202,
+   "end": 21.34,
+   "dur": 4.138,
+   "sub": "Du holst ihm noch einen Keks. Kommst zurück, und er ist weg.",
+   "gelb": [
+    "Keks",
+    "weg"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "holst"
+    ],
+    [
+     0.69,
+     1.034,
+     "ihm"
+    ],
+    [
+     1.034,
+     1.379,
+     "noch"
+    ],
+    [
+     1.379,
+     1.724,
+     "einen"
+    ],
+    [
+     1.724,
+     2.069,
+     "Keks."
+    ],
+    [
+     2.069,
+     2.414,
+     "Kommst"
+    ],
+    [
+     2.414,
+     2.759,
+     "zurück,"
+    ],
+    [
+     2.759,
+     3.103,
+     "und"
+    ],
+    [
+     3.103,
+     3.448,
+     "er"
+    ],
+    [
+     3.448,
+     3.793,
+     "ist"
+    ],
+    [
+     3.793,
+     4.138,
+     "weg."
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 21.46,
+   "end": 25.253,
+   "dur": 3.793,
+   "sub": "Kein Danke, nix. Und auf den Teppich gepinkelt hat er auch.",
+   "gelb": [
+    "Danke",
+    "nix",
+    "Teppich",
+    "gepinkelt"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Kein"
+    ],
+    [
+     0.345,
+     0.69,
+     "Danke,"
+    ],
+    [
+     0.69,
+     1.034,
+     "nix."
+    ],
+    [
+     1.034,
+     1.379,
+     "Und"
+    ],
+    [
+     1.379,
+     1.724,
+     "auf"
+    ],
+    [
+     1.724,
+     2.069,
+     "den"
+    ],
+    [
+     2.069,
+     2.414,
+     "Teppich"
+    ],
+    [
+     2.414,
+     2.759,
+     "gepinkelt"
+    ],
+    [
+     2.759,
+     3.103,
+     "hat"
+    ],
+    [
+     3.103,
+     3.448,
+     "er"
+    ],
+    [
+     3.448,
+     3.793,
+     "auch."
+    ]
+   ]
+  },
+  {
+   "id": "p07",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 25.373,
+   "end": 28.476,
+   "dur": 3.103,
+   "sub": "Nur seine Nase hat er vergessen. Schmeckt nach Möhre.",
+   "gelb": [
+    "Nase",
+    "vergessen",
+    "Möhre"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Nur"
+    ],
+    [
+     0.345,
+     0.69,
+     "seine"
+    ],
+    [
+     0.69,
+     1.034,
+     "Nase"
+    ],
+    [
+     1.034,
+     1.379,
+     "hat"
+    ],
+    [
+     1.379,
+     1.724,
+     "er"
+    ],
+    [
+     1.724,
+     2.069,
+     "vergessen."
+    ],
+    [
+     2.069,
+     2.414,
+     "Schmeckt"
+    ],
+    [
+     2.414,
+     2.759,
+     "nach"
+    ],
+    [
+     2.759,
+     3.103,
+     "Möhre."
+    ]
+   ]
+  },
+  {
+   "id": "k01",
+   "who": "kind",
+   "kind": "zeile",
+   "start": 28.596,
+   "end": 30.32,
+   "dur": 1.724,
+   "sub": "Hast du unseren Schneemann gesehen?",
+   "gelb": [
+    "Schneemann"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Hast"
+    ],
+    [
+     0.345,
+     0.69,
+     "du"
+    ],
+    [
+     0.69,
+     1.034,
+     "unseren"
+    ],
+    [
+     1.034,
+     1.379,
+     "Schneemann"
+    ],
+    [
+     1.379,
+     1.724,
+     "gesehen?"
+    ]
+   ]
+  },
+  {
+   "id": "p08",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 30.44,
+   "end": 31.475,
+   "dur": 1.034,
+   "sub": "Du kaust langsamer.",
+   "gelb": [
+    "langsamer"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "kaust"
+    ],
+    [
+     0.69,
+     1.034,
+     "langsamer."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.17,
+   "high": 1.549,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 5.118,
+   "text": "792 STUNDEN",
+   "art": "uhr",
+   "id": "p02"
+  },
+  {
+   "kind": "schild",
+   "t": 8.221,
+   "text": "−8 °C",
+   "art": "thermo",
+   "id": "p02"
+  }
+ ],
+ "total": 31.825,
+ "sr": 24000,
+ "vorlaeufig": true
+}

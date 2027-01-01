@@ -599,3 +599,42 @@ Auswertung: 2.500 bis 6.500 ist normal. Bleiben alle vier darunter, liegt es ehe
   kamen nur 32 dazu, es ist also fast stehen geblieben.
 - **Neujahrsmorgen ist fertig** (78,4 s, ohne Musik, Titelbild „1. JANUAR: ZOMBIES“). Vergleichen mit Aufzug (5.655) und Follower (6.454); wichtig sind Teilen und Kommentare.
 - Nächste Folge nach Plan: 2.1. „Geschenke umtauschen“.
+
+## Kürzer, in der Nische, zwei am Tag (1.1.2027, abends)
+
+Anlass: „Wir müssen die Videos aktuell noch gar nicht über 1 Minute machen … nur so 20, 30 Sekunden … in der Nische bleiben und vielleicht auch so 2 Videos mal am Tag
+posten“. Ab 10.000 Followern soll es wieder auf gut eine Minute gehen.
+
+### Zahlen vom 1.1.2027 (öffentliche Seiten, 16:20 UTC)
+
+| Video | Länge | Alter beim Ablesen | Aufrufe | Likes | Geteilt | Gespeichert |
+|---|---|---|---|---|---|---|
+| SO HIGH: Neujahrsmorgen (1.1., 12:03 UTC) | 78 s | 4,3 h | 2.295 | 184 (8,0 %) | 11 | 11 |
+| Das neue Jahr steht vor der Tür (31.12.) | 66 s | 28 h | 1.807 | 54 (3,0 %) | 0 | 6 |
+| SO HIGH: Last-Minute-Geschenk (21.12.) | 76 s | 11 Tage | 1.112 | 64 (5,8 %) | 5 | 9 |
+
+- Die Rückkehr zu SO HIGH zahlt sich aus: nach 4,3 h schon mehr als das Silvester-Video nach 28 h, und es wird wieder geteilt (4,8 je 1.000 Aufrufe).
+- Das Profil zeigt die Videos vom 22. bis 30.12. nicht mehr. Der Kanal ist damit wieder reine Comedy mit Jonas.
+
+### Was die eigenen Zahlen zur Länge sagen
+
+| Länge | Ganz angesehen | Neue Follower | Aufrufe |
+|---|---|---|---|
+| 26 s (12.11., mittags) | 11,8 % | 1 | 800 |
+| 34 s (12.11., nachmittags) | 3,3 % | 7 | 775 |
+| 45 s | 3,9 % | 36 | rund 1.000 |
+| 56 s | 5,6 % | 26 | 1.128 |
+| 57 s | 2,8 % | 34 | 1.548 |
+| 130 s (Feueralarm 1) | 17,5 % | 101 | rund 9.000 |
+
+- Kurz hilft beim Zu-Ende-Schauen, ist aber kein Selbstläufer: Die vier stärksten SO-HIGH-Folgen waren 64 bis 75 s lang. Andere Serie, wenige Werte, also nur ein Hinweis.
+- Zwei an einem Tag haben sich am 12.11. nicht gegenseitig die Aufrufe genommen (800 und 775).
+
+### Entscheidung: eine Woche testen
+
+- SO HIGH, 25 bis 30 s, **eine** Idee, **eine** fiese Pointe, zwei am Tag mit mindestens fünf Stunden Abstand (13 Uhr und gegen 18:30 Uhr).
+- Werkzeugkasten `sohigh-kurz/` mit einem Ordner je Folge. Start am 2.1.: „Oma umgetauscht“ (mittags), „Einem Fremden das Leben gerettet“ (abends).
+- Vergleichen nach jeweils 24 h: Aufrufe, Anteil ganz angesehen, geteilt und vor allem **neue Follower**, denn das Ziel sind 10.000.
+- Lieber ein starkes Video als zwei schwache. Fällt der Schnitt je Video deutlich unter „Neujahrsmorgen“, zurück auf gut eine Minute.
+- Nächste Ideen: „Pünktlich in der Schule“ (es ist Samstag, es sind Ferien, und der Abschluss ist zwei Jahre her), „Weihnachtsbaum aus dem Fenster“ (Papa hält ihn noch fest),
+  Sternsinger (6.1.).

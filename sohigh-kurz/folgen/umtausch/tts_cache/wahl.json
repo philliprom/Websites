@@ -1,0 +1,72 @@
+{
+ "p01": {
+  "take": "p01_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.979,
+  "tempo_kurz": 3.26,
+  "pause": 0.34
+ },
+ "p02": {
+  "take": "p02_erzaehler_11_4",
+  "wer": 0.067,
+  "pde": 0.982,
+  "tempo_kurz": 2.69,
+  "pause": 0.48
+ },
+ "v01": {
+  "take": "v01_radio_2",
+  "wer": 0.0,
+  "pde": 0.998,
+  "tempo_kurz": 3.52,
+  "pause": 0.0
+ },
+ "p03": {
+  "take": "p03_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.941,
+  "tempo_kurz": 3.18,
+  "pause": 0.24
+ },
+ "o01": {
+  "take": "o01_oma_4",
+  "wer": 0.0,
+  "pde": 0.977,
+  "tempo_kurz": 2.99,
+  "pause": 0.0
+ },
+ "v02": {
+  "take": "v02_radio_3",
+  "wer": 0.0,
+  "pde": 0.986,
+  "tempo_kurz": 2.82,
+  "pause": 0.0
+ },
+ "p04": {
+  "take": "p04_erzaehler_11_6",
+  "wer": 0.167,
+  "pde": 0.978,
+  "tempo_kurz": 2.06,
+  "pause": 0.42
+ },
+ "p05": {
+  "take": "p05_erzaehler_11_2",
+  "wer": 0.083,
+  "pde": 0.989,
+  "tempo_kurz": 2.96,
+  "pause": 0.24
+ },
+ "p06": {
+  "take": "p06_erzaehler_11_4",
+  "wer": 0.1,
+  "pde": 0.981,
+  "tempo_kurz": 2.5,
+  "pause": 0.34
+ },
+ "o02": {
+  "take": "o02_oma_3",
+  "wer": 0.0,
+  "pde": 0.981,
+  "tempo_kurz": 3.01,
+  "pause": 0.0
+ }
+}
