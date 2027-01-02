@@ -3,7 +3,7 @@
 Bildidee: Papa hilft die ganze Zeit mit und hält den Baum fest, nur du merkst es nicht. Alles ist Zeichentrick: Er fliegt, landet weich auf
 zwanzig Bäumen, bekommt den Stern auf den Kopf und fährt am Ende winkend mit der Müllabfuhr davon (offene Ladefläche, keine Presse).
 """
-from mathutils import Euler
+from mathutils import Euler, Matrix
 
 from regie import *
 from regie import SHOTS                                     # noqa: F401
@@ -13,7 +13,8 @@ SPRECHER.update({"mama": ("Mama",)})
 SEEDS = {"Gamer": 1, "Papa": 5, "Papa_s": 5, "Mama": 4, "M1": 3, "M2": 7}
 SETLOOK = {"wohnung": dict(bg="#8fc4ee", light=(0.45, -0.5, 0.75), shadow=0.24, licht="kamera"),
            "strasse": dict(bg="#4c8ede", light=(0.45, -0.5, 0.75), shadow=0.26, licht="kamera")}
-AN.ARM.update({"nachschieben": (-84, 4, -4, -10), "lenker": (-50, 2, -10, -26), "brett_l": (-62, 26, -4, -62)})
+AN.ARM.update({"nachschieben": (-84, 4, -4, -10), "lenker": (-26, 13, 0, -14), "brett_l": (-62, 26, -4, -62),
+                "faellt": (-118, -28, 0, -18)})
 FZ, HX, HY = S.FZ, S.HAUFEN[0], S.HAUFEN[1]
 STAENDER = (-1.72, 1.15, 0.05)
 R = math.radians
@@ -28,6 +29,17 @@ def schraeg(c, g, kx, ky=0.0, kam=(0, -3, 1.2), t=None, dur=0.01):
     rz, k = Euler((0, 0, R(g.base_rot))).to_matrix(), Euler((R(kx), R(ky), 0)).to_matrix()
     p = V(g.base_pos)
     g.look(max(t, c.t0 - 1), tuple(p + rz @ k.inverted() @ rz.inverted() @ (V(kam) - p)), dur)
+
+
+def lage(kopf, hin, kam, mass=1.77, um=0.0):
+    """Fluglage aus Kopfpunkt und Körperachse (Füße → Kopf); die Brust dreht sich so weit wie möglich zur Kamera, um = Grad daran vorbei.
+    Liefert (x, y), z, rot, (kippx, kippy) für figur() und schraeg()."""
+    a, zur = V(hin).normalized(), (V(kam) - V(kopf)).normalized()
+    n = (zur - a * zur.dot(a)).normalized()
+    n = Matrix.Rotation(R(um), 3, a) @ n
+    e = Matrix(((-n).cross(a), -n, a)).transposed().to_euler("XYZ")
+    f = V(kopf) - a * mass
+    return (f.x, f.y), f.z, math.degrees(e.z), (math.degrees(e.x), math.degrees(e.y))
 
 
 def strampeln(f, hz=3.0, vor=30, hub=24, knie=50, spreiz=9):
@@ -131,20 +143,22 @@ def stern_auf(c, nm="Papa", schief=10):
 # ================================================================ „Du bist so fucking high …“
 @shot("01a_high", "strasse", lambda T: 0.0, fx=["refrain"], hq=True)
 def s01a(c):
-    """Bild 1: Papa fliegt dir mit dem Weihnachtsbaum im Arm entgegen. Hinten im Fenster: du, die Arme noch ausgestreckt."""
-    k0 = (0.45, -3.9, 9.75)
-    g = figur(c, "Gamer", (0.44, 0.22), 0, z=FZ, look="cam", arm="nachschieben", mund="grinsen", augen="halb", bend=(16, 0), schwank=1.0)
+    """Bild 1, steil von unten: Papa stürzt kopfüber auf dich zu, den Baum noch in der Hand. Oben im Fenster: du, die Arme noch ausgestreckt."""
+    k0, k1, d = V((0.42, -3.75, 7.35)), V((0.50, -4.35, 6.90)), c.t1 - c.t0
+    g = figur(c, "Gamer", (-0.28, 0.02), 4, z=FZ, look=tuple(k0), arm="nachschieben", mund="grinsen", augen="wach", bend=(17, 0), schwank=1.0)
     refrain_schlag(c, g, c.W("p01", 3))
-    p = figur(c, "Papa", (-0.12, -0.46), 4, z=9.80, arm="umarmen", mund="schock", augen="riesig", braue="schreck", schwank=0)
+    kopf, hin = V((0.33, -2.15, 8.08)), V((-0.46, -0.44, -0.77))
+    pos, z, rot, kip = lage(kopf, hin, k0, um=-8)
+    p = figur(c, "Papa", pos, rot, z=z, arm=("jubel", "faellt"), mund="schock", augen="riesig", braue="schreck", schwank=0)
     p.blink_off = True
-    schraeg(c, p, 62, 0, kam=k0)
-    p.follow = lambda t: V((0.03, -0.60, -0.26)) * (t - c.t0)
-    strampeln(p, 2.6)
-    baum_im_arm(c, "Papa", 38)
-    nadeln(c, lambda t: V((0.05, -1.5, 10.3)) + V((0.03, -0.60, -0.26)) * (t - c.t0), v=(0, 0.9, 0.5), streu=0.5, hoch=0.5)
-    schneefall(c, x=(-2.4, 2.4), y=(-1.6, -0.5), z=(8.6, 12.4), seed=2)
-    c.pov.at(c.t0, k0, (-0.10, 0.0, 10.60), 0.01, lens=24)
-    c.pov.at(c.t0, (0.52, -4.75, 9.50), (-0.06, 0.0, 10.42), c.t1 - c.t0)
+    schraeg(c, p, *kip, kam=k0)
+    p.follow = lambda t: V((0.05, -0.85, -0.67)) * ((t - c.t0) / d)
+    strampeln(p, 2.6, vor=18, hub=30, knie=40, spreiz=16)
+    baum_im_arm(c, "Papa", 10, hoch=1.10, vor=-0.50)         # auf dem Rücken wie ein Rucksack, Spitze schaut neben dem Kopf heraus
+    nadeln(c, lambda t: V((-0.2, -1.9, 7.9)) + V((0.05, -0.85, -0.67)) * ((t - c.t0) / d), v=(0.1, 0.5, 2.2), streu=0.45, hoch=0.6, fall=1.5)
+    schneefall(c, x=(-2.4, 2.4), y=(-1.6, -0.5), z=(6.6, 12.4), seed=2)
+    c.pov.at(c.t0, tuple(k0), (0.05, 0.0, 8.90), 0.01, lens=24)
+    c.pov.at(c.t0, tuple(k1), (0.05, 0.0, 8.60), d)
     c.pov.shake = 0.8
 
 
@@ -153,11 +167,11 @@ def s01b(c):
     """Du klopfst dir zufrieden die Hände ab, vorn rauscht Papa durchs Bild."""
     g = figur(c, "Gamer", (0.04, 0.20), 0, z=FZ, look="cam", arm="nachschieben", mund="grinsen", augen="halb", bend=(12, 0), schwank=1.2)
     klatscht(g, c.t0 + 0.30, c.t1 + 0.1, takt=0.25)
-    p = figur(c, "Papa", (-0.72, -1.15), 30, z=0.0, arm="jubel", mund="schock", augen="riesig", braue="schreck", schwank=0)
+    p = figur(c, "Papa", (-0.84, -0.66), 20, z=0.0, arm="jubel", mund="schock", augen="riesig", braue="schreck", schwank=0)
     p.blink_off = True
-    p.kipp(c.t0 - 1, (-12, 0), 0.01)
-    strampeln(p, 3.4, vor=40)
-    p.follow = lambda t: V((0, 0, 9.95 + 0.6 - 0.5 * 9.81 * (t - c.t0 + 0.35) ** 2))
+    p.kipp(c.t0 - 1, (172, 0), 0.01)                        # kopfüber, zuletzt verschwinden die Schuhe
+    strampeln(p, 3.4, vor=14, hub=22)
+    p.follow = lambda t: V((0, 0, 12.55 - 0.5 * 9.81 * (t - c.t0 + 0.42) ** 2))
     nadeln(c, lambda t: V((-0.3, -0.9, 11.6)), streu=0.9, hoch=0.3, dauer=0.9, fall=3.0, seed=5)
     c.pov.at(c.t0, (-0.55, -2.35, FZ + 1.74), (0.05, 0.1, FZ + 1.44), 0.01, lens=25)
     c.pov.at(c.t0, (-0.45, -2.10, FZ + 1.72), (0.05, 0.1, FZ + 1.48), c.t1 - c.t0)
@@ -169,11 +183,11 @@ def s01c(c):
     haufen(c)
     k0, d = V((0.20, -0.95, FZ + 3.0)), c.t1 - c.t0
     g = figur(c, "Gamer", (0.02, 0.10), 0, z=FZ, look=(0.1, -2.6, 2.0), arm=("stehen", "winken"), augen="halb", mund="grinsen", bend=(38, 0), schwank=0.6)
-    p = figur(c, "Papa", (HX - 0.02, HY + 0.95), 180, z=0.0, arm="umarmen", mund="schock", augen="riesig", braue="schreck", schwank=0)
+    p = figur(c, "Papa", (HX + 0.10, HY + 0.95), 176, z=0.0, arm="umarmen", mund="schock", augen="riesig", braue="schreck", schwank=0)
     p.blink_off = True
     schraeg(c, p, -76, 0, kam=tuple(k0 - V((0, 0, 7.2))))
     p.follow = lambda t: V((0, 0, 7.9 - 6.2 * max(0.0, (t - c.t0) / d) ** 1.5))
-    p.drehen = lambda t: 26 * (t - c.t0)
+    p.drehen = lambda t: -12 * (t - c.t0)
     strampeln(p, 3.0)
     baum_im_arm(c, "Papa", 34)
     schneefall(c, x=(-1.6, 1.8), y=(-4.6, -1.4), z=(1.0, 10.6), v=1.4, seed=8)
@@ -201,9 +215,9 @@ def s02b(c):
     """Du packst den Baum von hinten, Papa vorn. Ihr tragt ihn zum Fenster; er freut sich, dass du mal hilfst."""
     fluegel(c, w=0)
     v, x, d = 0.26, -0.92, c.t1 - c.t0
-    g = figur(c, "Gamer", (x, 1.82), 0, look="cam", arm="umarmen", mund="normal", augen="halb", schwank=1.6, bend=(6, 0))
+    g = figur(c, "Gamer", (x, 1.86), 0, look="cam", arm="nachschieben", mund="normal", augen="halb", schwank=1.6, bend=(8, 0))
     lauf(c, g, v, 0.7)
-    p = figur(c, "Papa", (x, 0.52), 180, look="cam", arm="umarmen", mund="grinsen", augen="auf", schwank=0.6)
+    p = figur(c, "Papa", (x, 0.46), 180, look="cam", arm="nachschieben", mund="grinsen", augen="auf", schwank=0.6)
     lauf(c, p, -v, 0.7)
     p.look(c.W("p02", 7) - 0.05, (x, 1.8, 1.7), 0.2)
     p.brow(c.W("p02", 7) - 0.05, "schreck", 0.1)
@@ -269,7 +283,7 @@ def s02e(c):
 def s03a(c):
     """Stolz wie ein Raketeningenieur: Der Baum zieht eine lange Bahn über die Dächer. Hinten dran: zwei Beine."""
     fluegel(c)
-    g = figur(c, "Gamer", (0.50, 0.66), -62, look=(-1.0, -9.0, 3.0), arm=("zeigen_seite", "stehen"), mund="grinsen", augen="wach", schwank=0.8)
+    g = figur(c, "Gamer", (0.36, 0.66), -62, look=(-1.0, -9.0, 3.0), arm=("zeigen_seite", "stehen"), mund="grinsen", augen="wach", schwank=0.8)
     g.look(c.W("p03", 3) + 0.02, "cam", 0.24)
     d = c.t1 - c.t0
     def weg(t):
@@ -517,7 +531,7 @@ def s07b(c):
     wagen(c, keys, last=1.0)
     p = figur(c, "Papa_s", (0.9 + 1.15, -6.9), 78, z=1.62, look="cam", arm=("stehen", "winken"), mund="grinsen", augen="wach", schwank=1.2)
     p.follow = lambda t: V((weg(t), 0, 0.02 * math.sin(16 * t)))
-    c.wackel("Papa_s_arm_r", 1, t0 - 1, c.t1 + 1, 11, 2.3)
+    c.wackel("Papa_s_schulter_r", 1, t0 - 1, c.t1 + 1, 11, 2.3)
     stern_auf(c, "Papa_s")
     c.halte("Papa_s", "torso", "objekt", name="aufkleber", loc=(0.0, -0.285, 0.19), rot=(-8, -7, 0))
     nadeln(c, lambda t: V((2.6 + weg(t), -6.9, 1.7)), v=(1.2, 0, 0.8), streu=0.7, hoch=0.2, dauer=0.9, fall=3.0, seed=23)

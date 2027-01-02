@@ -6,6 +6,7 @@ NAME = "so_high_drei_koenige_ohne_musik.mp4"
 ZIFFERN = {"siebenunddreißig": "37", "zwanzig": "20"}
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "888 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0)}
+CAP_Y_AB = {"06b_wlan": (0.0, 560)}                         # Kreideschrift und Handy bleiben lesbar
 TITELBILD = dict(t=1.0, zeilen=(("3 KÖNIGE", 210, WEISS), ("AUSGERAUBT", 158, GELB)), runter=150)
 
 _l = LINE["k01"]

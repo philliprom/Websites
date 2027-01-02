@@ -270,7 +270,7 @@ class Wohnung:
             for nm, sz, lc in (("u", (b, 0.05, 0.08), (b / 2, 0, 0.04)), ("o", (b, 0.05, 0.08), (b / 2, 0, hb - 0.04)), ("a", (0.08, 0.05, hb), (0.04, 0, hb / 2)), ("i", (0.08, 0.05, hb), (b - 0.04, 0, hb / 2)), ("m", (b, 0.04, 0.05), (b / 2, 0, hb * 0.62))):
                 T.box(f"{e.name}_{nm}", sz, we, loc=(-s * lc[0], lc[1], lc[2]), parent=e, line=0.005)
             for j in range(2):                               # Glanzstreifen statt Scheibe
-                o = T.box(f"{e.name}_g{j}", (0.05 + 0.04 * j, 0.006, 0.52), T.mat("L_glanz", "#ffffff"), loc=(-s * (b * (0.40 + 0.20 * j)), 0, hb * 0.34), parent=e, line=0)
+                o = T.box(f"{e.name}_g{j}", (0.022 + 0.018 * j, 0.006, 0.34), T.mat("L_glanz", "#d6e9f8"), loc=(-s * (b * (0.40 + 0.20 * j)), 0, hb * 0.34), parent=e, line=0)
                 o.rotation_euler[1] = math.radians(28)
             T.cylinder(f"{e.name}_gr", 0.016, 0.13, T.mat("Messing", "#d9a93a"), loc=(-s * (b - 0.04), 0.05, hb * 0.46), parent=e, line=0.003)
             out.append(e)

@@ -9,6 +9,7 @@ TITLE = "SO HIGH"
 FOLGE = "BAUM RAUS"
 
 FEST = {}
+ENDE = 0.60
 FIGUREN = {"mama": "mama_f4"}
 
 LINES = [

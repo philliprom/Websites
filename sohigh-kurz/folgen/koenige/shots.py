@@ -395,7 +395,7 @@ def s06a(c):
     a, b = c.W("p06", 1), c.W("p06", 6)
     c.schieb("kasse", [(c.t0 - 1, (0.34, -0.36, 0.0))])
     g = figur(c, "K1", (0.34, -0.36), 180, z=0.265, look=(-0.05, 0.1, 1.70), arm=("kreide_l", "stehen"), mund="grinsen", augen="auf")
-    c.wackel("K1_arm_l", 2, c.t0, c.t1, 5, 4.2)
+    c.wackel("K1_schulter_l", 2, c.t0, c.t1, 5, 4.2)
     f = figur(c, "K3", (0.66, -0.80), 158, look=(0.30, -0.2, 1.45), arm="stuetzt", mund="normal", augen="wach", braue="schreck", schwank=0.8)
     c.halte("K1", "l", "objekt", name="kreide", loc=(0, -0.03, -0.09))
     for k in range(3):

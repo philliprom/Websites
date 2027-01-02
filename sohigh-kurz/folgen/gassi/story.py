@@ -8,6 +8,7 @@ TITLE = "SO HIGH"
 FOLGE = "GASSI"
 
 FEST = {}
+TEMPO = {"p02": 1.07, "p03": 1.05}                      # diese zwei Zeilen etwas flotter, Tonhöhe bleibt
 FIGUREN = {"frau": "radio", "mama": "mama_f4"}
 
 LINES = [

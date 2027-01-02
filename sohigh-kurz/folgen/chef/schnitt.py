@@ -17,7 +17,7 @@ TITELBILD = dict(t=3.1, zeilen=(("CHEF", 250, WEISS), ("GEFEUERT", 176, GELB)), 
 _l = LINE["c01"]
 blase_dazu(_l["start"] - 0.05, _bis(_l["start"], _l["end"] + 0.3), "Sie sind zu spät!", ["spät!"], 770, 430, "links", size=92, breite=470)
 _l = LINE["k01"]
-blase_dazu(_l["start"] - 0.05, _bis(_l["start"], _l["end"] + 0.3), "Wer ist das eigentlich?", ["Wer"], W / 2 - 40, 330, "links", size=82, breite=820)
+blase_dazu(_l["start"] - 0.05, _bis(_l["start"], _l["end"] + 0.3), "Wer ist das eigentlich?", ["Wer"], 330, 985, "oben", size=76, breite=560)
 
 
 def grade(a, shot, t):
@@ -51,8 +51,8 @@ def darueber(img, t, shot, fdir):
     i, u = shot["id"], t - shot["t0"]
     if i == "01a_high" and 0.06 <= t < 0.72:
         k = t - 0.06
-        legen(img, _BAMM, 330, 470, sc=0.72 + 0.36 * ease(k / 0.09), rot=-10, al=min(1.0, (0.72 - t) / 0.16))
+        legen(img, _BAMM, 384, 470, sc=0.72 + 0.36 * ease(k / 0.09), rot=-10, al=min(1.0, (0.72 - t) / 0.16))
     if i == "04b_stempel":
-        k = t - (WT("p03", 5) + 0.14)
+        k = t - (WT("p03", 5) + 0.24)                        # erst wenn die Platte wieder weg ist
         if k >= 0:
-            legen(img, _STEMPEL, W / 2, 800, sc=1.22 - 0.22 * ease(k / 0.07), rot=-11)
+            legen(img, _STEMPEL, W / 2, 1110, sc=1.22 - 0.22 * ease(k / 0.07), rot=-11)
