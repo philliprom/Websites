@@ -15,6 +15,8 @@ unter `folgen/`, alle Werkzeuge liegen hier und werden nicht mehr kopiert.
 - Keine Musik (den Sound legt TikTok darunter), nur wenige Geräusche, die man im Bild sieht. Pegel wie in den gut gelaufenen Folgen
   vom Dezember: insgesamt um −47 dB, Akzente um −30 dB je Zehntelsekunde (Stimme −21 dB). Unter −50 dB hört man am Handy nichts.
 - Was schon groß auf einem Schild steht, kommt nicht noch einmal als Untertitel darüber (`OHNE`, `CAP_X_AB` in `schnitt.py`).
+- Untertitel liegen nie auf Augen, Mund oder einem Schild, das zum Witz gehört. Vor dem Schnitt mit `pruefen/vorschau.py` ansehen und je
+  Einstellung verschieben (`CAP_Y_AB`). Trifft die Spracherkennung eine Wortgrenze nicht, hilft `WORTZEIT` in `story.py` (Kurve: `werkzeug/huelle.py`).
 - Keine Drogen, kein Alkohol („high“ kommt nur vom Schlafmangel), keine Marken, keine echten Personen, keine fremden Figuren.
 - Am Ende jede Einstellung einmal groß ansehen: Erinnert jemand an eine bekannte Figur (das Nachbarskind trug zuerst rote Jacke und
   blau-gelbe Bommelmütze)? Wirkt eine Armhaltung zum gesprochenen Wort unfreiwillig komisch?
@@ -49,6 +51,7 @@ Fehlende Texturen: in allen Folgen 0 Bilder.
 | Paket | 24,10 s, 723 | 7 von 7 | 0,25 bis 0,29 s | −14,2 LUFS, −2,0 dBTP | −43,5 dB (−21,4), am lautesten ist die Paketlawine nach dem letzten Wort | 10,4 % |
 | Bank | 24,98 s, 749 | 7 von 7 | 0,27 bis 0,35 s | −14,1 LUFS, −1,7 dBTP | −45,4 dB (−20,2) | 6,9 % |
 | Drei Könige | 24,36 s, 731 | 7 von 7 | 0,22 bis 0,23 s | −14,2 LUFS, −1,8 dBTP | −45,2 dB (−21,1) | 9,8 % |
+| Papa aus dem Fenster | 22,83 s, 685 | 7 von 7 | 0,23 s | −14,2 LUFS, −1,9 dBTP | −45,4 dB (−20,2) | 3,6 % |
 
 ## Eine neue Folge
 

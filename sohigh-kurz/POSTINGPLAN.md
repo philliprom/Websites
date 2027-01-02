@@ -151,7 +151,7 @@ Was hättet ihr gemacht? 👑
 Beschreibung:
 
 ```
-Der Baum muss raus. Hat ja keiner gesagt, dass Papa ihn vorher loslässt. 🎄🪟 Wann fliegt euer Baum raus? 😂
+Der Baum muss raus. Hat ja keiner gesagt, dass Papa vorher loslassen muss. 🎄🪟 Wann fliegt euer Baum raus? 😂
 
 #sohigh #weihnachtsbaum #papa #animation #lustig
 ```

@@ -648,5 +648,9 @@ posten“. Ab 10.000 Followern soll es wieder auf gut eine Minute gehen.
 | Di, 5.1. | Selbst verschickt | Bank aus Versehen überfallen |
 | Mi, 6.1. | Drei Könige ausgeraubt | Papa aus dem Fenster geworfen |
 
+- Stand 2.1.2027, 14:30 Uhr: alle acht Folgen sind fertig, geprüft (Tabelle in `sohigh-kurz/README.md`) und geliefert, 22,8 bis 27,0 s lang.
+  Beschreibungen und Kommentare stehen in `sohigh-kurz/POSTINGPLAN.md`.
+- Vergleichswert für den Test: „Neujahrsmorgen“ (78 s) hatte nach 25 Stunden 2.628 Aufrufe, 215 Likes (8,2 %), 2 Kommentare, 20-mal geteilt,
+  12-mal gespeichert; das Konto zeigte dabei 1.002 Follower.
 - Ideen für danach: Handy als gestohlen gemeldet (der Dieb ist im Haus), im Möbelhaus eingezogen, das falsche Auto freigekratzt (du hast gar keins),
   Hundesalon statt Friseur.
