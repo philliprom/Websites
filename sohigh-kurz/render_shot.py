@@ -974,6 +974,14 @@ def run(shot, t0, t1, base_dir, out_dir, test=False, only=None, out_path=None):
     if test or only is not None:
         for f in frames:
             sc.frame_set(f)
+            if os.environ.get("KAMERA"):   # nur fürs Titelbild: eigener Standpunkt „x,y,z,zielx,ziely,zielz,brennweite“
+                w = [float(v) for v in os.environ["KAMERA"].split(",")]
+                cam.animation_data_clear()
+                cam.data.animation_data_clear()
+                cam.rotation_mode = "XYZ"
+                cam.location, cam.data.lens = w[:3], w[6]
+                cam.rotation_euler = (Vector(w[3:6]) - Vector(w[:3])).to_track_quat("-Z", "Y").to_euler()
+                bpy.context.view_layer.update()
             if os.environ.get("ORTE"):     # nur zum Einrichten: Weltpositionen ausgeben
                 print("KAMERA", tuple(round(v, 3) for v in cam.matrix_world.translation))
                 for ob in O:

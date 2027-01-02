@@ -88,9 +88,10 @@ def muellwagen(name="wagen"):
     for s_ in (-1, 1):                                       # Bordwände
         T.box(f"{name}_bord{s_}", (3.9, 0.07, 0.62), o, loc=(0.35, s_ * 1.05, 1.24), parent=e, line=0.010, bevel=0.01)
         T.box(f"{name}_str{s_}", (3.9, 0.08, 0.07), w, loc=(0.35, s_ * 1.055, 0.99), parent=e, line=0.004)
-        KU.bild(f"{name}_t{s_}", "muellabfuhr", (2.45, 0.42), (0.35, s_ * 1.098, 1.28), rot=(90, 0, 180 if s_ > 0 else 0), parent=e)
+        KU.bild(f"{name}_t{s_}", "muellabfuhr", (2.05, 0.351), (0.35, s_ * 1.098, 1.28), rot=(90, 0, 180 if s_ > 0 else 0), parent=e)
     for x in (-1.58, 2.28):
         T.box(f"{name}_stirn{x}", (0.07, 2.17, 0.62 if x > 0 else 1.10), o, loc=(x, 0, 1.24 if x > 0 else 1.48), parent=e, line=0.010, bevel=0.01)
+    KU.bild(f"{name}_heck", "muellabfuhr", (1.90, 0.326), (2.328, 0, 1.27), rot=(90, 0, 90), parent=e)
     T.box(f"{name}_kabine", (1.55, 2.05, 1.62), o, loc=(-2.50, 0, 1.58), parent=e, line=0.014, bevel=0.14)
     T.box(f"{name}_kab_s", (0.95, 2.09, 0.66), g, loc=(-2.58, 0, 1.86), parent=e, line=0.008)
     T.box(f"{name}_scheibe", (0.06, 1.74, 0.72), g, loc=(-3.27, 0, 1.84), parent=e, line=0.008)
@@ -336,11 +337,7 @@ class Strasse:
             T.ellipsoid(f"wall_{k}", (rnd.uniform(1.6, 2.6), rnd.uniform(0.7, 1.0), rnd.uniform(0.35, 0.6)), sn, loc=(x, -10.5 + rnd.uniform(-0.2, 0.2), 0.0), line=0.008)
             if abs(x - HAUFEN[0]) > 3.4:
                 T.ellipsoid(f"wall2_{k}", (rnd.uniform(1.2, 2.0), rnd.uniform(0.5, 0.7), rnd.uniform(0.25, 0.45)), sn, loc=(x, -4.25, 0.0), line=0.008)
-        # Abholschild, Laterne, Tonnen, Fahrrad-Ersatz: verschneites Auto
-        sx, sy = -2.35, -2.35
-        T.cylinder("schild_m", 0.035, 2.0, T.mat("Mast", "#6d7682"), loc=(sx, sy + 0.04, 1.0), line=0.005)
-        T.box("schild_r", (0.90, 0.04, 1.02), T.mat("Mast_h", "#9aa4b0"), loc=(sx, sy + 0.012, 1.95), line=0.008)
-        KU.bild("schild_b", "abholung", (0.84, 0.96), (sx, sy - 0.022, 1.95))
+        # Laterne, Tonnen, verschneites Auto
         laterne("laterne", 5.4, -3.9, -1)
         for k, (x, f) in enumerate(((3.35, "#3f7a4a"), (4.10, "#3c5f9a"))):
             tonne(f"tonne_{k}", x, -0.85, f)

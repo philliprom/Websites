@@ -10,6 +10,7 @@ FOLGE = "SELBST VERSCHICKT"
 
 FEST = {}
 ENDE = 0.95                                                # nach „Nö.“ kommt die Paketlawine
+TEMPO = {"p02": 1.08, "p04": 1.04}                      # Zahlen und Aufzählung flotter, Tonhöhe bleibt
 FIGUREN = {"oma": "oma", "nachbar": "kassierer_f3"}
 
 LINES = [

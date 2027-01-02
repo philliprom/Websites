@@ -639,5 +639,14 @@ posten“. Ab 10.000 Followern soll es wieder auf gut eine Minute gehen.
   Beide sind seit dem 1.1. abends fertig und geliefert (je 29 s).
 - Vergleichen nach jeweils 24 h: Aufrufe, Anteil ganz angesehen, geteilt und vor allem **neue Follower**, denn das Ziel sind 10.000.
 - Lieber ein starkes Video als zwei schwache. Fällt der Schnitt je Video deutlich unter „Neujahrsmorgen“, zurück auf gut eine Minute.
-- Nächste Ideen: „Pünktlich in der Schule“ (es ist Samstag, es sind Ferien, und der Abschluss ist zwei Jahre her), „Weihnachtsbaum aus dem Fenster“ (Papa hält ihn noch fest),
-  Sternsinger (6.1.).
+- Auftrag vom 1.1. abends: „produziere einfach mal irgendwie für die nächsten Tage einfach schon mal vor“. Plan, je 25 bis 30 s:
+
+| Tag | 13 Uhr | gegen 18:30 Uhr |
+|---|---|---|
+| So, 3.1. | In die Schule eingebrochen | Familie aus den Flammen gerettet |
+| Mo, 4.1. | Chef gefeuert | Mit dem Staubsauger Gassi |
+| Di, 5.1. | Selbst verschickt | Bank aus Versehen überfallen |
+| Mi, 6.1. | Drei Könige ausgeraubt | Papa aus dem Fenster geworfen |
+
+- Ideen für danach: Handy als gestohlen gemeldet (der Dieb ist im Haus), im Möbelhaus eingezogen, das falsche Auto freigekratzt (du hast gar keins),
+  Hundesalon statt Friseur.

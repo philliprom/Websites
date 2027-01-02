@@ -13,7 +13,7 @@ SPRECHER.update({"mama": ("Mama",)})
 SEEDS = {"Gamer": 1, "Papa": 5, "Papa_s": 5, "Mama": 4, "M1": 3, "M2": 7}
 SETLOOK = {"wohnung": dict(bg="#8fc4ee", light=(0.45, -0.5, 0.75), shadow=0.24, licht="kamera"),
            "strasse": dict(bg="#4c8ede", light=(0.45, -0.5, 0.75), shadow=0.26, licht="kamera")}
-AN.ARM.update({"nachschieben": (-84, 4, -4, -10), "lenker": (-26, 13, 0, -14), "brett_l": (-62, 26, -4, -62),
+AN.ARM.update({"nachschieben": (-84, 4, -4, -10), "lenker": (-26, 13, 0, -14), "brett_rand": (-165, -14, 75, -44),
                 "faellt": (-118, -28, 0, -18)})
 FZ, HX, HY = S.FZ, S.HAUFEN[0], S.HAUFEN[1]
 STAENDER = (-1.72, 1.15, 0.05)
@@ -363,7 +363,7 @@ def s04b(c):
         k = phase(t)
         return h0 + 4 * 1.25 * k * (1 - k) - (0.16 if k < 0.08 or k > 0.92 else 0.0)
     kam = V((-2.55, -6.1, 1.35))
-    p = figur(c, "Papa", (HX - 0.95, HY), 90, z=0.0, look=None, arm="jubel", mund="schock", augen="riesig", braue="schreck", schwank=0)
+    p = figur(c, "Papa", (HX + 0.95, HY), 90, z=0.0, look=None, arm="jubel", mund="schock", augen="riesig", braue="schreck", schwank=0)
     p.blink_off = True
     schraeg(c, p, -82, 0, kam=tuple(kam - V((0, 0, 1.9))))
     p.follow = lambda t: V((0, 0, z(t)))
@@ -466,7 +466,7 @@ def auf_ladung(c, x=1.55, rot=180, **kw):
 
 @shot("05c_auch", "strasse", lambda T: T.W("p05", 8) - 0.05, fx=["punch"], hq=True)
 def s05c(c):
-    """Oben auf der Ladung sitzt Papa, mit Stern und Aufkleber BIOMÜLL. Der Müllmann schaut auf seine Liste."""
+    """Oben auf der Ladung sitzt Papa, mit Stern und Aufkleber BIOMÜLL."""
     wagen(c, 1.55, last=1.0)
     p = auf_ladung(c, look="cam", arm="sitzen", mund="normal", augen="wach", braue="neutral", schwank=0.6)
     p.blink_off = True
@@ -474,12 +474,9 @@ def s05c(c):
         p.eyes(t, "zu", 0.04)
         p.eyes(t + 0.10, "wach", 0.05)
     c.halte("Papa_s", "torso", "objekt", name="aufkleber", loc=(0.0, -0.285, 0.19), rot=(-8, -7, 0))
-    m = figur(c, "M1", (0.42, -5.00), 200, look=(0.5, -4.5, 1.25), arm=("brett_l", "stehen"), mund="normal", augen="auf")
-    c.halte("M1", "l", "objekt", name="klemmbrett", welt=dict(vorn=(-0.15, 1.0, 0.35), griff=(0.0, 0.02, -0.18)))
-    m.look(c.W("p05", 9), (1.8, -6.6, 2.9), 0.2)
     schneefall(c, x=(-0.6, 3.2), y=(-5.0, -4.3), z=(0.4, 4.6), seed=16)
-    c.pov.at(c.t0, (1.95, -2.65, 1.62), (1.25, -6.6, 2.12), 0.01, lens=25)
-    c.pov.at(c.t0, (1.90, -2.90, 1.62), (1.28, -6.6, 2.16), c.t1 - c.t0)
+    c.pov.at(c.t0, (2.02, -2.62, 1.62), (1.90, -6.6, 2.12), 0.01, lens=25)
+    c.pov.at(c.t0, (1.98, -2.84, 1.62), (1.90, -6.6, 2.16), c.t1 - c.t0)
 
 
 @shot("05d_bart", "strasse", lambda T: T.W("p05", 12) - 0.06, fx=["punch"], hq=True)
@@ -492,6 +489,7 @@ def s05d(c):
     c.schieb("klemmbrett", [(c.t0 - 1, (1.47, -5.22, 2.53)), (c.t1, (1.47, -5.20, 2.53))], "linear")
     c.dreh("klemmbrett", 2, [(c.t0 - 1, 176)])
     c.dreh("klemmbrett", 1, [(c.t0 - 1, 4)])
+    figur(c, "M1", (2.06, -5.25), 180, z=0.62, look="cam", arm=("brett_rand", "stehen"))      # steht neben dem Bild, nur die Hand hält das Brett
     schneefall(c, x=(0.0, 2.6), y=(-6.1, -5.5), z=(1.4, 4.6), seed=18)
     c.pov.at(c.t0, (1.20, -4.20, 2.60), (1.38, -6.6, 2.62), 0.01, lens=26)
     c.pov.at(c.t0, (1.21, -4.28, 2.60), (1.38, -6.6, 2.62), c.t1 - c.t0)
@@ -513,9 +511,9 @@ def s06(c):
 
 @shot("07a_der", "wohnung", lambda T: T.S("p06") - 0.05, hq=True)
 def s07a(c):
-    """Ganz trocken, Daumen Richtung Fenster."""
+    """Ganz trocken, Arme verschränkt, das Fenster hinter ihm steht offen."""
     fluegel(c)
-    g = figur(c, "Gamer", (-0.46, 1.45), 180, look="cam", arm=("stehen", "zeigen_hinten"), mund="normal", augen="halb", schwank=1.6)
+    g = figur(c, "Gamer", (-0.46, 1.45), 180, look="cam", arm="verschraenkt", mund="normal", augen="halb", schwank=1.6)
     m = figur(c, "Mama", (0.36, 1.05), 205, look=(-0.46, 1.5, 1.66), arm="stehen", mund="normal", augen="riesig", braue="schreck")
     schneefall(c, x=(-0.85, 0.85), y=(-0.6, 0.4), z=(0.5, 2.4), v=0.5, seed=22)
     c.pov.at(c.t0, (-0.34, 3.10, 1.62), (-0.26, 1.3, 1.50), 0.01, lens=27)
@@ -528,13 +526,13 @@ def s07b(c):
     d, t0 = c.t1 - c.t0, c.t0
     weg = lambda t: -2.9 * max(0.0, t - t0) - 0.5 * 0.9 * max(0.0, t - t0) ** 2
     keys = [(t0 - 0.1, 0.9)] + [(t0 + j / 30, 0.9 + weg(t0 + j / 30)) for j in range(int(d * 30) + 4)]
-    wagen(c, keys, last=1.0)
-    p = figur(c, "Papa_s", (0.9 + 1.15, -6.9), 78, z=1.62, look="cam", arm=("stehen", "winken"), mund="grinsen", augen="wach", schwank=1.2)
+    wagen(c, keys, y=-7.35, last=1.0)                       # Abstand zum geparkten Auto
+    p = figur(c, "Papa_s", (0.9 + 1.15, -7.35), 78, z=1.62, look="cam", arm=("stehen", "winken"), mund="grinsen", augen="wach", schwank=1.2)
     p.follow = lambda t: V((weg(t), 0, 0.02 * math.sin(16 * t)))
     c.wackel("Papa_s_schulter_r", 1, t0 - 1, c.t1 + 1, 11, 2.3)
     stern_auf(c, "Papa_s")
     c.halte("Papa_s", "torso", "objekt", name="aufkleber", loc=(0.0, -0.285, 0.19), rot=(-8, -7, 0))
-    nadeln(c, lambda t: V((2.6 + weg(t), -6.9, 1.7)), v=(1.2, 0, 0.8), streu=0.7, hoch=0.2, dauer=0.9, fall=3.0, seed=23)
-    schneefall(c, x=(-6.0, 2.6), y=(-8.6, -5.0), z=(-0.1, 4.6), seed=24)
-    c.pov.at(c.t0, (5.1, -7.7, 1.72), (-2.5, -6.7, 2.05), 0.01, lens=27)
-    c.pov.at(c.t0, (4.7, -7.7, 1.80), (-2.5, -6.7, 2.05), d)
+    nadeln(c, lambda t: V((2.6 + weg(t), -7.35, 1.7)), v=(1.2, 0, 0.8), streu=0.7, hoch=0.2, dauer=0.9, fall=3.0, seed=23)
+    schneefall(c, x=(-6.0, 2.6), y=(-9.0, -5.4), z=(-0.1, 4.6), seed=24)
+    c.pov.at(c.t0, (5.1, -8.15, 1.72), (-2.5, -7.15, 2.05), 0.01, lens=27)
+    c.pov.at(c.t0, (4.7, -8.15, 1.80), (-2.5, -7.15, 2.05), d)

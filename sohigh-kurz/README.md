@@ -25,6 +25,14 @@ unter `folgen/`, alle Werkzeuge liegen hier und werden nicht mehr kopiert.
 |---|---|---|---|
 | `folgen/umtausch/` | „Du hast gerade deine Oma umgetauscht“ | 2.1., 13 Uhr | Oma kostet 28 €, der Gutschein ist 40 € wert: „Zwölf Euro Gewinn.“ „Und Montag bringen wir Opa!“ |
 | `folgen/schneemann/` | „Du hast einem Fremden das Leben gerettet“ | 2.1., gegen 18:30 Uhr | Der Fremde ist der Schneemann der Nachbarskinder, und du isst gerade seine Nase |
+| `folgen/schule/` | „Du bist gerade in eine Schule eingebrochen“ | 3.1., 13 Uhr | Es ist Sonntag, es sind Ferien, und deinen Abschluss hast du seit zwei Jahren: „Egal. Du bleibst sitzen.“ |
+| `folgen/kamin/` | „Du hast gerade eine ganze Familie aus den Flammen gerettet“ | 3.1., gegen 18:30 Uhr | Gebrannt hat nur das Kaminfeuer im Fernseher: „Hey! Ich guck das noch!“ |
+| `folgen/chef/` | „Du hast gerade deinen Chef gefeuert“ | 4.1., 13 Uhr | Du arbeitest hier gar nicht, du musstest nur aufs Klo |
+| `folgen/gassi/` | „Du gehst gerade mit dem Staubsauger Gassi“ | 4.1., gegen 18:30 Uhr | Der echte Dackel steht auf der Ladestation, achtzig Prozent |
+| `folgen/paket/` | „Du hast dich gerade selbst verschickt“ | 5.1., 13 Uhr | Oma fragt beim Nachbarn nach ihrem Paket: „Nö.“ |
+| `folgen/bank/` | „Du hast aus Versehen eine Bank überfallen“ | 5.1., gegen 18:30 Uhr | Zwei Löcher in die Mütze geschnitten, schon packt die Bank alles ein. Und draußen wartet „dein Taxi. Mit Blaulicht.“ |
+| `folgen/koenige/` | „Du hast gerade drei Könige ausgeraubt“ | 6.1., 13 Uhr | Der Segen an der Tür ist für dich das WLAN-Passwort |
+| `folgen/baum/` | „Du hast gerade deinen Papa aus dem Fenster geworfen“ | 6.1., gegen 18:30 Uhr | „Wo ist denn Papa?“ „Der bringt den Müll raus.“ |
 
 Endkontrolle am fertigen Video (Stand 1.1.2027):
 
