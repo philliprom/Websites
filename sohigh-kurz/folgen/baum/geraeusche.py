@@ -1,6 +1,14 @@
 """Geräusche „Papa aus dem Fenster geworfen“: Fall, Fenster, Landung, Müllwagen. Nur, was man sieht, und alles leise unter der Stimme."""
 from klang import *                                         # noqa: F401,F403
 
+_norm = norm
+
+
+def norm(x, db, leiser=3.0):
+    """Alle Geräusche dieser Folge etwas leiser, damit die Stimme vorn bleibt."""
+    return _norm(x, db - leiser)
+
+
 RAUM = {"mama": ("zimmer", 0.05, -17.2)}
 
 

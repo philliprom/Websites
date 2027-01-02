@@ -10,6 +10,7 @@ FOLGE = "BAUM RAUS"
 
 FEST = {}
 ENDE = 0.60
+TEMPO = {"p02": 1.08}                                       # Zahl und Aufzählung flotter, Tonhöhe bleibt
 FIGUREN = {"mama": "mama_f4"}
 
 LINES = [
