@@ -52,7 +52,7 @@ Endkontrolle am fertigen Video (Stand 1.1.2027):
 
 | Datei | Inhalt |
 |---|---|
-| `story.py` | Zeilen, Sprecher, Hervorhebungen, Schilder; `FEST` legt einzelne Aufnahmen von Hand fest |
+| `story.py` | Zeilen, Sprecher, Hervorhebungen, Schilder; `FEST` legt einzelne Aufnahmen von Hand fest, `TEMPO = {"p02": 1.07}` zieht eine zu langsame Zeile an (Tonhöhe bleibt), `ENDE` = Standzeit nach dem letzten Wort |
 | `tex.py`, `assets/` | gezeichnete Oberflächen (Schilder, Teppich, Zettel) |
 | `set_*.py`, `kulisse.py` | Schauplatz, bewegliche Teile, zusätzliche Figuren |
 | `shots.py` | Einstellungen (`from regie import *`), Zeiten hängen an den gesprochenen Wörtern |
@@ -75,6 +75,30 @@ $S/vx/bin/python -B assemble.py folgen/$FOLGE/build/frames teil <0|1|2> 3   # dr
 $S/vx/bin/python -B lautheit.py <video.mp4> folgen/$FOLGE/build/mix_ohne_musik.wav -14.0
 $S/vx/bin/python -B make_cover.py <bildnummer|standbild.png>
 ```
+
+`QA_WHISPER` braucht auch `timeline.py`. Skripte für Warteschlange, Testbilder, Schnitt und Endkontrolle in einem Rutsch liegen in `werkzeug/`
+(Beschreibung in `werkzeug/LIESMICH.md`). Titelbild von einem eigenen Standpunkt: `KAMERA="x,y,z,zielx,ziely,zielz,brennweite"` vor
+`render_shot.py standbild <shot:t> folgen/$FOLGE/build <bild.png>`, danach `make_cover.py <bild.png>`.
+
+## Was beim Bauen zählt
+
+**Kulissen (`kulissen.py`)**
+- Fertige Bausteine: `bild`, `wand` (mit Löchern für Türen und Fenster), `rahmen`, `tuerblatt`, `haus`, `schneeland`, `himmel_rund`, `deckenlampe`,
+  `wimpel`, `scherben`, `sitzbank`.
+- Alles aus `bauen()` wird fest verschmolzen. Was sich bewegt oder blinkt, muss `beweglich()` zurückgeben, auch Unterteile wie Blaulichter.
+- `SETLOOK[set]["licht"] = "kamera"`: Das Licht geht mit der Kamera mit, Gesichter sind in jeder Einstellung hell. Helle Decken brauchen Farbwerte über 1,
+  zum Beispiel `(1.50, 1.46, 1.37)`. Flächen, die keinen Schatten werfen sollen, stehen in `OHNE_SCHATTEN`.
+- Zwei Flächen auf gleicher Höhe flackern: Bilder mindestens 1 cm vor ihr Brett setzen, Rahmen tiefer als die Wand.
+- Ferne Bilder klein und mit großen Formen zeichnen (340 bis 620 Pixel breit), sonst flimmern sie.
+- `T.mat(name, farbe)` mit einem schon benutzten Namen färbt alles um, was diesen Namen trägt.
+
+**Einstellungen (`regie.py`)**
+- `figur()` setzt Blick, Mund, Augen, Brauen und Arme bei `c.t0`. Eigene Schlüssel müssen ebenfalls bei `c.t0` oder später liegen, sonst gehen sie unter.
+- `extra` einer Figur ist eine Liste: anhängen, nie überschreiben. Gelenke heißen `<Figur>_schulter_l`, `_ellbogen_r`, `_kopf`, `_torso`.
+- Dinge in der Hand: `c.halte(…, "objekt", name=…, welt=dict(vorn="kamera", griff=…))` richtet sie einmal zur Kamera aus, danach hängen sie fest an der Hand.
+- Fallende und liegende Figuren: `lage()` und `schraeg()` in `folgen/baum/shots.py` und `folgen/paket/shots.py`.
+- Seitliche Kamerafahrten vor Fassaden mit Fenstern blitzen zu stark (Grenze 25 % des Bildes). Besser vor der Figur herfahren, mit halbem Tempo.
+- Hände immer messen (`HAENDE=1 ORTE=<Name>` bei `standbild`) und im Testbild ansehen: Liegt eine Hand ungewollt auf jemand anderem?
 
 ## Prüfen (`pruefen/`)
 

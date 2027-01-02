@@ -453,8 +453,8 @@ def s05b(c):
     for nm, keys in plan.items():
         c.schieb(nm, [(c.t0 - 1, (0, 0, -9))] + sorted(keys), "linear")
     schneewolke(c, c.t0 + 0.1, (1.9, -6.6, 1.8), 1.6, 1.1, 0.7, seed=6)
-    c.pov.at(c.t0, (-3.55, -1.55, 2.35), (1.35, -5.25, 1.35), 0.01, lens=24)
-    c.pov.at(c.t0, (-3.30, -1.75, 2.30), (1.40, -5.30, 1.38), d)
+    c.pov.at(c.t0, (-3.75, -1.50, 2.35), (1.70, -4.82, 1.35), 0.01, lens=24)
+    c.pov.at(c.t0, (-3.52, -1.68, 2.30), (1.74, -4.86, 1.38), d)
 
 
 def auf_ladung(c, x=1.55, rot=180, **kw):
@@ -489,7 +489,7 @@ def s05d(c):
     c.schieb("klemmbrett", [(c.t0 - 1, (1.47, -5.22, 2.53)), (c.t1, (1.47, -5.20, 2.53))], "linear")
     c.dreh("klemmbrett", 2, [(c.t0 - 1, 176)])
     c.dreh("klemmbrett", 1, [(c.t0 - 1, 4)])
-    figur(c, "M1", (2.06, -5.25), 180, z=0.62, look="cam", arm=("brett_rand", "stehen"))      # steht neben dem Bild, nur die Hand hält das Brett
+    figur(c, "M1", (2.15, -5.155), 180, z=0.375, look="cam", arm=("brett_rand", "stehen"))      # steht neben dem Bild, nur die Hand hält das Brett
     schneefall(c, x=(0.0, 2.6), y=(-6.1, -5.5), z=(1.4, 4.6), seed=18)
     c.pov.at(c.t0, (1.20, -4.20, 2.60), (1.38, -6.6, 2.62), 0.01, lens=26)
     c.pov.at(c.t0, (1.21, -4.28, 2.60), (1.38, -6.6, 2.62), c.t1 - c.t0)

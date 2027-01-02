@@ -1,6 +1,13 @@
 """Geräusche „Selbst verschickt“: Scanner, Klappen, Wurf, Klirren, Klingel, Lawine. Nur, was man sieht."""
 from klang import *                                         # noqa: F401,F403
 
+_norm = norm                                                # noqa: F405
+
+
+def norm(x, db, leiser=4.0):
+    """Alle Geräusche dieser Folge um `leiser` dB zurücknehmen (gemessen: sonst zu laut gegen die Stimme)."""
+    return _norm(x, db - leiser)
+
 RAUM = {"oma": ("zimmer", 0.05, -17.0), "nachbar": ("zimmer", 0.05, -17.0)}
 
 
@@ -40,7 +47,7 @@ def dazu():
     put(fx, norm(plumps(0.35), -18), W("p05", 12) + 0.24, 1.0, 0.3)                 # Tür zu
     a = E("n01") + 0.04                                                            # Lawine
     for k, (d, db) in enumerate(((0.10, -21), (0.19, -19), (0.27, -18), (0.34, -16), (0.43, -14), (0.52, -18), (0.62, -20), (0.73, -22))):
-        put(fx, norm(plumps(0.40), db), a + d, 1.0, (-0.3, 0.2, -0.1, 0.3, 0.0, -0.3, 0.2, 0.0)[k])
-    put(fx, norm(rascheln(0.7, 40), -23), a + 0.08, 1.0, 0.0)
-    put(fx, norm(klirr(0.5, 0.8), -25), a + 0.66, 1.0, 0.2)
+        put(fx, norm(plumps(0.40), db, 2.0), a + d, 1.0, (-0.3, 0.2, -0.1, 0.3, 0.0, -0.3, 0.2, 0.0)[k])
+    put(fx, norm(rascheln(0.7, 40), -23, 2.0), a + 0.08, 1.0, 0.0)
+    put(fx, norm(klirr(0.5, 0.8), -25, 2.0), a + 0.66, 1.0, 0.2)
     raumluft(-47)

@@ -6,7 +6,7 @@ NAME = "so_high_staubsauger_gassi_ohne_musik.mp4"
 ZIFFERN = {"fünfunddreißig": "35", "achtzig": "80"}
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "840 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0)}
-CAP_Y_AB = {"01a_high": (0.0, 1040)}                        # unten fährt der Sauger durchs Bild
+CAP_Y_AB = {"01a_high": (0.0, 1040), "04d_handschuh": (0.0, 1030)}                        # unten fährt der Sauger durchs Bild
 TITELBILD = dict(t=0.9, zeilen=(("STAUBSAUGER", 142, WEISS), ("GASSI", 250, GELB)), runter=130)
 
 _l = LINE["f01"]

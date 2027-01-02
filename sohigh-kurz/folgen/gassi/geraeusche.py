@@ -1,6 +1,13 @@
 """Geräusche „Mit dem Staubsauger Gassi“: das Brummen, Blätter, Poff, Bonk. Nur, was man sieht."""
 from klang import *                                         # noqa: F401,F403
 
+_norm = norm                                                # noqa: F405
+
+
+def norm(x, db, leiser=3.0):
+    """Alle Geräusche dieser Folge um `leiser` dB zurücknehmen (gemessen: sonst zu laut gegen die Stimme)."""
+    return _norm(x, db - leiser)
+
 RAUM = {"frau": ("draussen", 0.05, -17.0), "mama": ("zimmer", 0.05, -17.2)}
 
 
