@@ -6,7 +6,8 @@ NAME = "so_high_drei_koenige_ohne_musik.mp4"
 ZIFFERN = {"siebenunddreißig": "37", "zwanzig": "20"}
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "888 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0)}
-CAP_Y_AB = {"03b_hinhalten": (0.0, 640), "06b_wlan": (0.0, 560)}      # Aufschrift der Kasse, Kreideschrift und Handy bleiben lesbar
+CAP_Y_AB = {"02d_krone": (0.0, 520), "02f_kasse": (0.0, 1008), "03b_hinhalten": (0.0, 640), "04b_konto": (0.0, 470),      # Gesichter, Aufschrift der Kasse,
+            "05a_weinen": (0.0, 640), "06b_wlan": (0.0, 560)}                                                             # Handy und Kreideschrift bleiben frei
 # Standbild fürs Titelbild: werkzeug/titel.sh koenige 01a_high:1.0 "0.02,-4.0,1.3,-0.08,-1.2,1.6,24"
 TITELBILD = dict(t=1.0, zeilen=(("3 KÖNIGE", 210, WEISS), ("AUSGERAUBT", 158, GELB)), runter=150)
 

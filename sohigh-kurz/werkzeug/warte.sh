@@ -6,4 +6,4 @@ while [ $SECONDS -lt $E ]; do
 done
 F=/home/user/Websites/sohigh-kurz/folgen; echo "$(date -u +%H:%M:%S) läuft: $(ls $S/z35/q/laeuft | tr '\n' ' ')| wartet: $(ls $S/z35/q/wartet | tr '\n' ' ')"
 for f in paket bank koenige baum; do printf "%s %s  " $f $(ls $F/$f/build/frames 2>/dev/null | grep -c '^f_'); done; echo
-tail -1 $S/z34/klon.log | cut -c1-80; tail -1 $S/z35/mess_baum.log | cut -c1-110; uptime | sed 's/.*load/load/'; df -h --output=avail / | tail -1
+tail -1 $S/z34/klon.log | cut -c1-80; tail -1 $S/z35/kette_koenige.txt | cut -c1-110; uptime | sed 's/.*load/load/'; df -h --output=avail / | tail -1
