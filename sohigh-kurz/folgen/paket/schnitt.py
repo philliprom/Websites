@@ -14,7 +14,7 @@ TITELBILD = dict(t=0.9, zeilen=(("SELBST", 200, WEISS), ("VERSCHICKT", 170, GELB
 _l = LINE["o01"]
 blase_dazu(_l["start"] - 0.05, _bis(_l["start"], _l["end"] + 0.15), "Haben Sie ein Paket für mich?", ["Paket"], W / 2 - 20, 366, "mitte", size=86, breite=800)
 _l = LINE["n01"]
-blase_dazu(_l["start"] - 0.04, _l["end"] + 0.42, "Nö.", ["Nö."], W / 2 - 250, 400, "rechts", size=150, breite=420)
+blase_dazu(_l["start"] - 0.04, _l["end"] + 0.42, "Nö.", ["Nö."], W / 2 - 290, 306, "rechts", size=150, breite=420)
 
 
 def grade(a, shot, t):

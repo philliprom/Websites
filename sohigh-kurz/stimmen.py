@@ -128,6 +128,9 @@ def messen():
         r = dict(id=lid, wer=round(asr.wer(L[lid]["say"], hyp), 3), pde=round(pde, 3), f0=round(f0 or 0),
                  tempo=round(roh, 2), tempo_kurz=round(kurz, 2), pause=round(gp, 2), dauer=round(len(w) / sr, 2),
                  sicher=round(float(np.mean([x[3] for x in ws] or [0])), 3), hyp=hyp)
+        if ws:                                  # das undeutlichste Wort: ganzer Satz richtig, aber ein Wort verschluckt?
+            w0 = min(ws, key=lambda x: x[3])
+            r["schwach"] = [w0[0], round(float(w0[3]), 2)]
         rows[f[:-4]] = r
         print(f"{f[:-4]:22} wer {r['wer']:.2f} de {r['pde']:.2f} f0 {r['f0']:3d} tempo {r['tempo']:.2f}/{r['tempo_kurz']:.2f}"
               f" pause {r['pause']:.2f} | {hyp}", flush=True)
@@ -161,6 +164,7 @@ def wahl():
             fremd = 1 if klon_tag and klon_tag not in k else 0
             hoehe = abs(12 * math.log2(r["f0"] / TONHOEHE)) if l["who"] == "erzaehler" and r.get("f0") else 0.0
             zug = r["tempo_kurz"] - 0.25 * max(0.0, hoehe - 1.5)        # zügig, aber nicht auf Kosten einer gleichmäßigen Stimme
+            zug -= 1.5 * max(0.0, 0.75 - r.get("schwach", ["", 1.0])[1])                    # … und nicht auf Kosten eines undeutlichen Worts
             return (0 if ok else 1, fremd, r["wer"], -r["pde"] if r["pde"] < min_de else 0.0, -zug)
         k, r = sorted(cand, key=note)[0]
         if l["id"] in FEST and FEST[l["id"]] in dict(cand):     # von Hand festgelegt (z. B. hörbare Pause)
@@ -169,7 +173,7 @@ def wahl():
         shutil.copy(os.path.join(TAKES, f"{k}.wav"), os.path.join(CACHE, f'{l["id"]}.wav'))
         out[l["id"]] = dict(take=k, **{x: r[x] for x in ("wer", "pde", "tempo_kurz", "pause")})
         warn = "" if r["wer"] == 0 and r["pde"] >= min_de else "  <-- PRÜFEN"
-        print(f'{l["id"]:4} {k:22} wer {r["wer"]:.2f} de {r["pde"]:.2f} tempo {r["tempo_kurz"]:.2f}{warn} | {r["hyp"]}')
+        print(f'{l["id"]:4} {k:22} wer {r["wer"]:.2f} de {r["pde"]:.2f} tempo {r["tempo_kurz"]:.2f}{warn} | {r["hyp"]}' + (f' | undeutlichstes Wort: {r["schwach"][0]} {r["schwach"][1]:.2f}' if "schwach" in r else ""))
     json.dump(out, open(os.path.join(CACHE, "wahl.json"), "w"), indent=1, ensure_ascii=False)
 
 

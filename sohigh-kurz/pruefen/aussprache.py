@@ -24,7 +24,9 @@ subprocess.run(["ffmpeg", "-nostdin", "-y", "-v", "error", "-i", sys.argv[1], "-
 w, sr = sf.read(tmp, dtype="float32")
 tl = json.load(open(os.path.join(pfad.EP, "timeline.json"), encoding="utf-8"))
 say = {l["id"]: l["say"] for l in LINES}
-ZAHL = {"dreiunddreißig": "33", "vierzig": "40", "dreißig": "30", "achtundzwanzig": "28", "zwölf": "12", "acht": "8", "prozent": "%", "euro": "€"}
+ZAHL = {"sechs euro neunundneunzig": "6,99 €", "hundertvierzig": "140", "dreiunddreißig": "33", "vierunddreißig": "34", "fünfunddreißig": "35",
+        "sechsunddreißig": "36", "siebenunddreißig": "37", "achtundzwanzig": "28", "vierzig": "40", "dreißig": "30", "zwanzig": "20", "achtzig": "80",
+        "zwölf": "12", "zehn": "10", "eine million": "1 million", "acht": "8", "prozent": "%", "euro": "€"}
 
 
 def glatt(s):
@@ -38,7 +40,10 @@ def glatt(s):
 bad = 0
 for l in tl["lines"]:
     seg = w[int(max(0, l["start"] - 0.1) * sr):int((l["end"] + 0.15) * sr)]
-    hyp = asr.asr(seg, sr)
+    ws, hyp = asr.words(seg, sr)
+    tief = [f"{x[0]} {x[3]:.2f}" for x in ws if x[3] < 0.5]                # als Satz richtig, als Wort aber unsicher: klingt vielleicht verschluckt
+    if tief:
+        print(f'undeutlich {l["id"]:5} {l["who"]:9} | {", ".join(tief)} | {hyp}')
     if glatt(hyp) != glatt(say[l["id"]]):
         bad += 1
         print(f'Abweichung {l["id"]:5} {l["who"]:9} | gehört: {hyp} | soll: {say[l["id"]]}')

@@ -28,11 +28,11 @@
   "pause": 0.76
  },
  "p05": {
-  "take": "p05_erzaehler_11_4",
+  "take": "p05_erzaehler_11_1",
   "wer": 0.0,
-  "pde": 0.98,
-  "tempo_kurz": 3.76,
-  "pause": 0.5
+  "pde": 0.997,
+  "tempo_kurz": 3.43,
+  "pause": 0.44
  },
  "o01": {
   "take": "o01_oma_1",

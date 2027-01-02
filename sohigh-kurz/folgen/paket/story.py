@@ -8,9 +8,9 @@ Keine Drogen: „high“ kommt nur vom Schlafmangel. Keine echten Marken, Läden
 TITLE = "SO HIGH"
 FOLGE = "SELBST VERSCHICKT"
 
-FEST = {}
+FEST = {"p05": "p05_erzaehler_11_1"}                      # „nimmt dich“ deutlicher gesprochen als in Aufnahme 4
 ENDE = 0.95                                                # nach „Nö.“ kommt die Paketlawine
-TEMPO = {"p02": 1.08, "p04": 1.04}                      # Zahlen und Aufzählung flotter, Tonhöhe bleibt
+TEMPO = {"p02": 1.08, "p04": 1.04, "p05": 1.05}                      # Zahlen und Aufzählung flotter, Tonhöhe bleibt
 FIGUREN = {"oma": "oma", "nachbar": "kassierer_f3"}
 
 LINES = [
