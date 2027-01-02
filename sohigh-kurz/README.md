@@ -47,6 +47,7 @@ Fehlende Texturen: in allen Folgen 0 Bilder.
 | Chef | 26,23 s, 787 | 7 von 8 | 0,23 bis 0,27 s | −14,2 LUFS, −1,7 dBTP | −45,3 dB (−20,5) | 16,6 % |
 | Gassi | 24,87 s, 746 | 6 von 8 | alle bis 0,22 s | −14,2 LUFS, −1,7 dBTP | −45,3 dB (−20,4) | 14,1 % |
 | Paket | 24,10 s, 723 | 7 von 7 | 0,25 bis 0,29 s | −14,2 LUFS, −2,0 dBTP | −43,5 dB (−21,4), am lautesten ist die Paketlawine nach dem letzten Wort | 10,4 % |
+| Bank | 24,98 s, 749 | 7 von 7 | 0,27 bis 0,35 s | −14,1 LUFS, −1,7 dBTP | −45,4 dB (−20,2) | 6,9 % |
 
 ## Eine neue Folge
 
