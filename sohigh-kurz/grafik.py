@@ -194,6 +194,8 @@ def blase(text, gelb_w=(), schwanz="links", size=80, breite=760):
     elif schwanz == "rechts":
         xr = bw + 40
         aussen = [(xr - 70 * k, y0 + bh - 20), (xr - 150 * k, y0 + bh - 20), (xr - 60 * k, y0 + bh - 20 + s_h)]
+    elif isinstance(schwanz, tuple):                        # (Ansatz, Spitze) in Pixeln ab dem linken Rand der Blase, zeigt genau auf den Kopf
+        aussen = [(20 + schwanz[0] - 42 * k, y0 + bh - 20), (20 + schwanz[0] + 42 * k, y0 + bh - 20), (20 + schwanz[1], y0 + bh - 20 + s_h)]
     else:
         cx = 20 + bw // 2
         basis, spitze = (y0 + 20, y0 - s_h + 10) if oben else (y0 + bh - 20, y0 + bh - 20 + s_h)

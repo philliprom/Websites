@@ -203,7 +203,7 @@ def s02e(c):
     c.pov.at(c.t0, (0.20, 0.46, 1.66), (0.23, -0.9, 1.78), c.t1 - c.t0)
 
 
-@shot("02f_kasse", "tuer", lambda T: T.W("p02", 14) - 0.03, fx=["punch"], hq=True)
+@shot("02f_kasse", "tuer", lambda T: T.W("p02", 15) - 0.05, fx=["punch"], hq=True)
 def s02f(c):
     """Und einer Kasse, auf der groß steht, für wen das Geld ist."""
     tuer(c)

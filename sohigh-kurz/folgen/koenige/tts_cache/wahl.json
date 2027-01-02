@@ -1,0 +1,51 @@
+{
+ "p01": {
+  "take": "p01_erzaehler_11_3",
+  "wer": 0.0,
+  "pde": 0.961,
+  "tempo_kurz": 3.28,
+  "pause": 0.38
+ },
+ "p02": {
+  "take": "p02_erzaehler_11_4",
+  "wer": 0.059,
+  "pde": 0.981,
+  "tempo_kurz": 2.64,
+  "pause": 0.46
+ },
+ "p03": {
+  "take": "p03_erzaehler_11_4",
+  "wer": 0.059,
+  "pde": 0.972,
+  "tempo_kurz": 3.35,
+  "pause": 0.46
+ },
+ "k01": {
+  "take": "k01_lina_4",
+  "wer": 0.0,
+  "pde": 0.929,
+  "tempo_kurz": 3.73,
+  "pause": 0.0
+ },
+ "p04": {
+  "take": "p04_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.993,
+  "tempo_kurz": 3.16,
+  "pause": 0.0
+ },
+ "p05": {
+  "take": "p05_erzaehler_11_2",
+  "wer": 0.0,
+  "pde": 0.998,
+  "tempo_kurz": 3.54,
+  "pause": 0.0
+ },
+ "p06": {
+  "take": "p06_erzaehler_11_1",
+  "wer": 0.0,
+  "pde": 0.992,
+  "tempo_kurz": 3.64,
+  "pause": 0.0
+ }
+}

@@ -1,6 +1,14 @@
 """Geräusche „Drei Könige ausgeraubt“: Klingel, Lied, Münzen, Tränen, Geschenke, Kreide. Nur, was man sieht."""
 from klang import *                                         # noqa: F401,F403
 
+_norm = norm
+
+
+def norm(x, db, leiser=3.5):
+    """Alle Geräusche dieser Folge etwas leiser, damit die Stimme vorn bleibt."""
+    return _norm(x, db - leiser)
+
+
 RAUM = {"kind": ("draussen", 0.05, -17.0)}
 
 

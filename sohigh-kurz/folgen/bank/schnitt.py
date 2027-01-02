@@ -10,7 +10,7 @@ SCHILD_ART = {                                              # Text -> (Bild, dx,
 TITELBILD = dict(t=1.0, zeilen=(("BANK", 300, WEISS), ("ÜBERFALLEN", 156, GELB)), runter=130)
 
 _l = LINE["b01"]
-blase_dazu(_l["start"] - 0.05, _bis(_l["start"], _l["end"] + 0.3), "Hier, nehmen Sie alles!", ["alles!"], W / 2 - 50, 340, "links", size=86, breite=800)
+blase_dazu(_l["start"] - 0.05, _bis(_l["start"], _l["end"] + 0.3), "Hier, nehmen Sie alles!", ["alles!"], W / 2 - 50, 340, (236, 262), size=86, breite=800)
 
 
 def grade(a, shot, t):

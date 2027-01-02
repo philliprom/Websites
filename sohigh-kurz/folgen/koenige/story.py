@@ -10,6 +10,8 @@ FOLGE = "DREI KÖNIGE"
 
 FEST = {}
 ENDE = 0.60                                                 # Jubel nach dem letzten Wort
+TEMPO = {"p02": 1.07}                                       # Zahl und Aufzählung flotter, Tonhöhe bleibt
+WORTZEIT = {"p02": {11: (4.20, 4.34), 12: (4.36, 4.76), 13: (4.84, 5.24), 14: (5.36, 5.51), 15: (5.53, 5.76)}}      # „Mit Krone, Stern und einer“ nach der Lautstärkekurve
 FIGUREN = {"kind": "lina"}
 
 LINES = [

@@ -26,6 +26,7 @@ MAX_PAUSE = {"erzaehler": 0.20}                    # Pausen im Abschnitt kappen:
 MAX_PAUSE_STD = 0.3
 MAX_PAUSE_ID = getattr(ST, "MAX_PAUSE_ID", {})
 PAUSE_NACH = getattr(ST, "PAUSE_NACH", {})         # nach Wort k zusätzliche Stille (nur an Satzgrenzen)
+WORTZEIT = getattr(ST, "WORTZEIT", {})             # {Zeile: {Wort: (Anfang, Ende)}} in Sekunden ab Zeilenanfang, wo die Spracherkennung danebenliegt
 TEMPO = getattr(ST, "TEMPO", {})                   # Aufnahmen leicht anziehen (Tonhöhe bleibt), damit alle Sätze gleich schnell laufen
 ENDE = getattr(ST, "ENDE", 0.35)                   # kurz stehen lassen, dann läuft das Video in den Anfang
 
@@ -167,6 +168,8 @@ def main():
             import asr
             hw, _ = asr.words(w, sr)
             words = ausrichten(l["sub"], hw, d)
+            for k_, (a_, b_) in WORTZEIT.get(l["id"], {}).items():
+                words[k_][0], words[k_][1] = a_, b_
             for k_, extra_ in sorted(PAUSE_NACH.get(l["id"], [])):
                 w, d, words = pause_einfuegen(w, sr, words, k_, extra_)
             if l["id"] in PAUSE_NACH:
