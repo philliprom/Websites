@@ -15,8 +15,8 @@ def stimmchen(f, dur, seed=0):
 
 def lied(a, b, db=-31):
     """„Ihr Kinderlein, kommet“ (Johann Abraham Peter Schulz, 1794, gemeinfrei), erste Takte, zweistimmig gesummt."""
-    g, h, c, d, e = 392.0, 493.9, 523.3, 587.3, 659.3
-    noten = ((d, 0.5), (d, 1), (h, 0.5), (d, 0.5), (d, 0.5), (h, 0.5), (d, 0.5), (c, 1), (440.0, 0.5), (c, 0.5), (h, 1))
+    h, c, d = 493.9, 523.3, 587.3
+    noten = ((d, 0.5), (d, 1), (h, 0.5), (d, 0.5), (d, 1), (h, 0.5), (d, 0.5), (c, 1), (440.0, 0.5), (c, 0.5), (h, 1))
     takt, t = 0.27, a
     for k, (f, n) in enumerate(noten):
         if t + 0.1 > b:

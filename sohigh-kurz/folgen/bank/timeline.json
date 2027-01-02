@@ -5,8 +5,8 @@
    "who": "erzaehler",
    "kind": "zeile",
    "start": 0.17,
-   "end": 3.889,
-   "dur": 3.719,
+   "end": 3.884,
+   "dur": 3.714,
    "sub": "Du bist so fucking high, du hast gerade eine Bank überfallen. Aus Versehen.",
    "gelb": [
     "fucking",
@@ -27,61 +27,61 @@
     ],
     [
      0.12,
-     0.32,
+     0.34,
      "bist"
     ],
     [
-     0.32,
+     0.34,
      0.62,
      "so"
     ],
     [
      0.62,
-     0.9,
+     0.92,
      "fucking"
     ],
     [
-     0.9,
-     1.18,
+     0.92,
+     1.2,
      "high,"
     ],
     [
-     1.44,
      1.46,
+     1.5,
      "du"
     ],
     [
-     1.46,
-     1.64,
+     1.5,
+     1.68,
      "hast"
     ],
     [
-     1.64,
-     1.84,
+     1.68,
+     1.94,
      "gerade"
     ],
     [
-     1.84,
-     2.08,
+     1.94,
+     2.16,
      "eine"
     ],
     [
-     2.08,
-     2.3,
+     2.16,
+     2.36,
      "Bank"
     ],
     [
-     2.3,
-     2.9,
+     2.36,
+     2.92,
      "überfallen."
     ],
     [
      3.2,
-     3.3,
+     3.36,
      "Aus"
     ],
     [
-     3.3,
+     3.36,
      3.68,
      "Versehen."
     ]
@@ -91,9 +91,9 @@
    "id": "p02",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 4.009,
-   "end": 9.885,
-   "dur": 5.876,
+   "start": 4.004,
+   "end": 9.505,
+   "dur": 5.502,
    "sub": "Tag sechsunddreißig ohne Schlaf. Minus zwölf Grad, also nimmst du die warme Mütze. Die ganz warme.",
    "gelb": [
     "sechsunddreißig",
@@ -116,82 +116,82 @@
    "words": [
     [
      0.0,
-     0.3,
+     0.28,
      "Tag"
     ],
     [
-     0.3,
-     1.48,
+     0.28,
+     1.36,
      "sechsunddreißig"
     ],
     [
+     1.36,
      1.48,
-     1.58,
      "ohne"
     ],
     [
-     1.58,
-     2.08,
+     1.48,
+     1.94,
      "Schlaf."
     ],
     [
+     2.26,
      2.42,
-     2.58,
      "Minus"
     ],
     [
-     2.58,
-     2.88,
+     2.42,
+     2.72,
      "zwölf"
     ],
     [
-     2.88,
-     3.26,
+     2.72,
+     3.04,
      "Grad,"
     ],
     [
-     3.58,
-     3.72,
+     3.34,
+     3.5,
      "also"
     ],
     [
-     3.72,
-     4.02,
+     3.5,
+     3.76,
      "nimmst"
     ],
     [
-     4.02,
-     4.08,
+     3.76,
+     3.82,
      "du"
     ],
     [
-     4.08,
-     4.2,
+     3.82,
+     3.94,
      "die"
     ],
     [
-     4.2,
-     4.46,
+     3.94,
+     4.18,
      "warme"
     ],
     [
-     4.46,
-     4.88,
+     4.18,
+     4.58,
      "Mütze."
     ],
     [
-     5.1,
-     5.24,
+     4.78,
+     4.88,
      "Die"
     ],
     [
+     4.88,
      5.24,
-     5.6,
      "ganz"
     ],
     [
-     5.6,
-     5.84,
+     5.24,
+     5.48,
      "warme."
     ]
    ]
@@ -200,8 +200,8 @@
    "id": "p03",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 10.005,
-   "end": 13.452,
+   "start": 9.625,
+   "end": 13.072,
    "dur": 3.446,
    "sub": "Du willst nur zehn Euro abheben, da legen sich alle auf den Boden.",
    "gelb": [
@@ -286,9 +286,9 @@
    "id": "p04",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 13.572,
-   "end": 15.831,
-   "dur": 2.259,
+   "start": 13.192,
+   "end": 15.885,
+   "dur": 2.693,
    "sub": "Gute Idee, denkst du, und legst dich dazu.",
    "gelb": [
     "Idee",
@@ -301,42 +301,42 @@
    "words": [
     [
      0.0,
-     0.38,
+     0.4,
      "Gute"
     ],
     [
-     0.38,
-     0.58,
+     0.4,
+     0.78,
      "Idee,"
     ],
     [
-     0.8,
-     0.96,
+     1.08,
+     1.32,
      "denkst"
     ],
     [
-     0.96,
-     1.06,
+     1.32,
+     1.44,
      "du,"
     ],
     [
-     1.32,
-     1.52,
+     1.72,
+     1.92,
      "und"
     ],
     [
-     1.52,
-     1.72,
+     1.92,
+     2.14,
      "legst"
     ],
     [
-     1.72,
-     1.82,
+     2.14,
+     2.24,
      "dich"
     ],
     [
-     1.82,
-     2.12,
+     2.24,
+     2.56,
      "dazu."
     ]
    ]
@@ -345,8 +345,8 @@
    "id": "b01",
    "who": "bankfrau",
    "kind": "zeile",
-   "start": 15.951,
-   "end": 17.439,
+   "start": 16.005,
+   "end": 17.493,
    "dur": 1.488,
    "sub": "Hier, nehmen Sie alles!",
    "gelb": [
@@ -383,9 +383,9 @@
    "id": "p05",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 17.559,
-   "end": 21.327,
-   "dur": 3.768,
+   "start": 17.613,
+   "end": 21.347,
+   "dur": 3.734,
    "sub": "Eine Million. In einem Sack. Du fragst, ob sie es auch kleiner hat.",
    "gelb": [
     "Million",
@@ -399,67 +399,67 @@
    "words": [
     [
      0.0,
-     0.32,
+     0.38,
      "Eine"
     ],
     [
-     0.32,
-     0.72,
+     0.38,
+     0.84,
      "Million."
     ],
     [
-     0.72,
-     1.2,
+     0.84,
+     1.36,
      "In"
     ],
     [
-     1.2,
-     1.44,
+     1.36,
+     1.66,
      "einem"
     ],
     [
-     1.44,
-     1.88,
+     1.66,
+     2.08,
      "Sack."
     ],
     [
-     1.96,
-     2.18,
+     2.3,
+     2.4,
      "Du"
     ],
     [
-     2.18,
-     2.6,
+     2.4,
+     2.64,
      "fragst,"
     ],
     [
-     2.7,
-     2.78,
+     2.66,
+     2.72,
      "ob"
     ],
     [
-     2.78,
-     2.92,
+     2.72,
+     2.88,
      "sie"
     ],
     [
-     2.92,
-     3.08,
+     2.88,
+     3.02,
      "es"
     ],
     [
-     3.08,
-     3.32,
+     3.02,
+     3.26,
      "auch"
     ],
     [
-     3.32,
-     3.52,
+     3.26,
+     3.48,
      "kleiner"
     ],
     [
-     3.52,
-     3.74,
+     3.48,
+     3.7,
      "hat."
     ]
    ]
@@ -468,9 +468,9 @@
    "id": "p06",
    "who": "erzaehler",
    "kind": "zeile",
-   "start": 21.447,
-   "end": 24.467,
-   "dur": 3.02,
+   "start": 21.467,
+   "end": 24.627,
+   "dur": 3.16,
    "sub": "Und draußen wartet sogar schon dein Taxi. Mit Blaulicht.",
    "gelb": [
     "Taxi",
@@ -513,17 +513,17 @@
     ],
     [
      1.62,
-     2.18,
+     2.32,
      "Taxi."
     ],
     [
-     2.22,
-     2.52,
+     2.36,
+     2.66,
      "Mit"
     ],
     [
-     2.52,
-     2.96,
+     2.66,
+     3.1,
      "Blaulicht."
     ]
    ]
@@ -533,18 +533,18 @@
   {
    "kind": "refrain",
    "t": 0.17,
-   "high": 1.07,
+   "high": 1.09,
    "id": "p01"
   },
   {
    "kind": "schild",
-   "t": 4.309,
+   "t": 4.284,
    "text": "864 STUNDEN",
    "art": "uhr",
    "id": "p02"
   }
  ],
- "total": 24.817,
+ "total": 24.977,
  "sr": 24000,
  "vorlaeufig": false
 }

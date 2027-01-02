@@ -6,6 +6,7 @@ NAME = "so_high_selbst_verschickt_ohne_musik.mp4"
 ZIFFERN = {"sechsunddreißig": "36", "hundertvierzig": "140", "neunundneunzig": "99", "sechs": "6"}
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "864 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0)}
+OHNE = {("p04", 6)}                                         # „zerbrechlich“ steht groß auf dem Karton
 CAP_X_AB = {"02c_paket": 690}                              # links steht der Aufsteller mit dem Preis
 # Standbild fürs Titelbild: werkzeug/titel.sh paket 01a_high:0.9 "-0.47,-5.8,1.3,-0.52,-4.3,2.5,28"
 TITELBILD = dict(t=0.9, zeilen=(("SELBST", 200, WEISS), ("VERSCHICKT", 170, GELB)), runter=130)

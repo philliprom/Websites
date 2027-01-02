@@ -6,7 +6,7 @@ NAME = "so_high_bank_ueberfallen_ohne_musik.mp4"
 ZIFFERN = {"sechsunddreißig": "36", "zwölf": "12", "zehn": "10"}
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "864 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0)}
-# Standbild fürs Titelbild: werkzeug/titel.sh bank 01a_high:1.0 "0.05,-2.1,1.1,0.05,0.3,1.8,22"
+# Standbild fürs Titelbild: werkzeug/titel.sh bank 01a_high:1.0 "0.05,-1.5,1.0,0.05,0.3,2.09,24"
 TITELBILD = dict(t=1.0, zeilen=(("BANK", 300, WEISS), ("ÜBERFALLEN", 156, GELB)), runter=130)
 
 _l = LINE["b01"]

@@ -1,6 +1,14 @@
 """Geräusche „Aus Versehen eine Bank überfallen“: Alarm, Zähneklappern, Umfallen, Sack, Martinshorn. Nur, was man sieht."""
 from klang import *                                         # noqa: F401,F403
 
+_norm = norm
+
+
+def norm(x, db, leiser=3.0):
+    """Alles etwas leiser als üblich: hier fallen viele Dinge um."""
+    return _norm(x, db - leiser)
+
+
 RAUM = {"bankfrau": ("zimmer", 0.06, -17.0)}
 
 
