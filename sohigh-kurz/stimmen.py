@@ -6,8 +6,9 @@ Entwurfsstimmen früherer Folgen, keine echten Personen). Wer welche Stimme hat,
   FOLGE=<name> QA_WHISPER=<medium> vx/bin/python stimmen.py messen                        -> takes/mess.json
   FOLGE=<name> QA_WHISPER=<medium> vx/bin/python stimmen.py wahl                          beste Aufnahme -> tts_cache/<id>.wav
 
-Auswahl: Text exakt (WER 0, „high“ = „hai“), deutscher Klang p(de) ≥ 0,85, dann das flüssigste Tempo; FEST in story.py geht vor.
+Auswahl: Text exakt (WER 0, „high“ = „hai“), deutscher Klang p(de) ≥ 0,85, dann das flüssigste Tempo ohne Ausreißer in der Tonhöhe; FEST in story.py geht vor.
 """
+import math
 import json
 import os
 import shutil
@@ -133,6 +134,9 @@ def messen():
         json.dump(rows, open(p_json, "w"), indent=1, ensure_ascii=False)
 
 
+TONHOEHE = 178                    # mittlere Tonhöhe der Erzählstimme (Hz); Aufnahmen, die weit daneben liegen, klingen „verstellt“
+
+
 def wahl():
     import asr
     rows = json.load(open(os.path.join(TAKES, "mess.json")))
@@ -155,7 +159,9 @@ def wahl():
             k, r = kr
             ok = r["wer"] == 0 and r["pde"] >= min_de
             fremd = 1 if klon_tag and klon_tag not in k else 0
-            return (0 if ok else 1, fremd, r["wer"], -r["pde"] if r["pde"] < min_de else 0.0, -r["tempo_kurz"])
+            hoehe = abs(12 * math.log2(r["f0"] / TONHOEHE)) if l["who"] == "erzaehler" and r.get("f0") else 0.0
+            zug = r["tempo_kurz"] - 0.25 * max(0.0, hoehe - 1.5)        # zügig, aber nicht auf Kosten einer gleichmäßigen Stimme
+            return (0 if ok else 1, fremd, r["wer"], -r["pde"] if r["pde"] < min_de else 0.0, -zug)
         k, r = sorted(cand, key=note)[0]
         if l["id"] in FEST and FEST[l["id"]] in dict(cand):     # von Hand festgelegt (z. B. hörbare Pause)
             k = FEST[l["id"]]

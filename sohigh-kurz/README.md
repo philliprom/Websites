@@ -45,6 +45,7 @@ Fehlende Texturen: in allen Folgen 0 Bilder.
 | Schule | 27,00 s, 810 | 7 von 9 | 0,22 bis 0,24 s | −14,1 LUFS, −1,8 dBTP | −47,4 dB (−20,2) | 11,2 % |
 | Kamin | 25,47 s, 764 | 5 von 7 (einmal „Dann“ statt „Da“) | 0,22 bis 0,29 s | −14,1 LUFS, −1,8 dBTP | −45,9 dB (−23,1) | 16,6 % |
 | Chef | 26,23 s, 787 | 7 von 8 | 0,23 bis 0,27 s | −14,2 LUFS, −1,7 dBTP | −45,3 dB (−20,5) | 16,6 % |
+| Gassi | 24,87 s, 746 | 6 von 8 | alle bis 0,22 s | −14,2 LUFS, −1,7 dBTP | −45,3 dB (−20,4) | 14,1 % |
 
 ## Eine neue Folge
 
@@ -107,6 +108,7 @@ $S/vx/bin/python -B make_cover.py <bildnummer|standbild.png>
 | `vorschau.py <ziel.jpg> <spalten> <zeiten\|alle:0.5\|test>` | fertige Bilder mit Schrift, Blasen und den Linien der sicheren Zone; `test` nimmt Probebilder |
 | `laute.py [aufnahme …]` | Aussprache Laut für Laut |
 | `aussprache.py <video>` | jede Zeile im fertigen Video mit Spracherkennung |
+| `tonhoehe.py <folge> …` | mittlere Tonhöhe jeder Erzählzeile und Abstand zum Mittel der Folge: Ausreißer über 3 Halbtöne klingen „verstellt“ |
 | `stille.py` | alle Pausen über 0,22 s |
 | `geraeuschpegel.py` | wie laut die Geräusche gegen die Stimme sind, mit Zeitpunkt |
 | `koepfe.sh` | ob Untertitel auf einem Gesicht liegen |

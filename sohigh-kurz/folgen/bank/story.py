@@ -9,6 +9,8 @@ TITLE = "SO HIGH"
 FOLGE = "BANK ÜBERFALLEN"
 
 FEST = {}
+TEMPO = {"p02": 1.07}
+PAUSE_NACH = {"p06": [(6, 0.14)]}                          # kurzer Halt vor „Mit Blaulicht“
 FIGUREN = {"bankfrau": "radio"}
 
 LINES = [
