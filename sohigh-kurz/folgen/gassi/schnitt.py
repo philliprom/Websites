@@ -7,6 +7,7 @@ ZIFFERN = {"fünfunddreißig": "35", "achtzig": "80"}
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "840 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0)}
 CAP_Y_AB = {"01a_high": (0.0, 1040), "04d_handschuh": (0.0, 1030)}                        # unten fährt der Sauger durchs Bild
+# Standbild fürs Titelbild: werkzeug/titel.sh gassi 02b_flach:6.75 "-1.48,-1.65,1.0,-1.6,0.25,1.8,31"
 TITELBILD = dict(t=0.9, zeilen=(("STAUBSAUGER", 142, WEISS), ("GASSI", 250, GELB)), runter=130)
 
 _l = LINE["f01"]
@@ -31,6 +32,21 @@ _POFF = text_bild("POFF!", 150, (255, 170, 60), stroke=14)
 _BONK = text_bild("BONK!", 150, (255, 92, 76), stroke=14)
 
 
+def _akku(laedt):
+    """Ladeanzeige über dem Dackel: vier von fünf Balken voll, der fünfte blinkt."""
+    im = Image.new("RGBA", (470, 230), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((420, 72, 462, 158), radius=14, fill=WEISS, outline=DUNKEL, width=12)
+    d.rounded_rectangle((8, 8, 432, 222), radius=40, fill=WEISS, outline=DUNKEL, width=14)
+    for k in range(5):
+        x = 38 + 74 * k
+        d.rounded_rectangle((x, 38, x + 60, 192), radius=12, fill=(46, 204, 92) if k < 4 else ((140, 232, 166) if laedt else (224, 228, 234)))
+    return mit_schatten(im)
+
+
+_AKKU = (_akku(False), _akku(True))
+
+
 def darueber(img, t, shot, fdir):
     i, u = shot["id"], t - shot["t0"]
     if i == "02c_brummt" and t >= WT("p02", 11):
@@ -44,3 +60,6 @@ def darueber(img, t, shot, fdir):
         if u >= 0.13 and int((u - 0.13) / 0.30) < 3 and k < 0.22:
             j = int((u - 0.13) / 0.30)
             legen(img, _BONK, (760, 800, 700)[j], (640, 760, 560)[j], sc=0.70 + 0.34 * ease(k / 0.07), rot=(9, -8, 5)[j], al=min(1.0, (0.22 - k) / 0.06))
+    if i == "08b_prozent" and t >= WT("p06", 6) - 0.05:
+        k = t - WT("p06", 6) + 0.05
+        legen(img, _AKKU[int(k / 0.30) % 2], W / 2 + 30, 440, sc=0.66 + 0.34 * ease(k / 0.10), rot=-4)

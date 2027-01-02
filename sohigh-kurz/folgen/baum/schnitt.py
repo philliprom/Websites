@@ -7,6 +7,7 @@ ZIFFERN = {"siebenunddreißig": "37", "zwanzig": "20"}
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "888 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0)}
 OHNE = {("p05", 12)}                                        # „Schnurrbart“ steht groß auf der Liste
+# Standbild fürs Titelbild: werkzeug/titel.sh baum 01a_high:0.5 "0.42,-3.75,7.35,0.05,0,10.1,23"
 TITELBILD = dict(t=0.5, zeilen=(("PAPA AUS DEM", 132, WEISS), ("FENSTER", 232, GELB)), runter=170)
 
 _l = LINE["m01"]

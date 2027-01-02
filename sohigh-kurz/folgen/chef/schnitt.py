@@ -12,6 +12,7 @@ ZIFFERN = {"fünfunddreißig": "35"}
 SCHILD_ART = {                                              # Text -> (Bild, dx, y-Mitte, Winkel)
     "840 STUNDEN": (lambda t: pille(t, 74, WEISS, DUNKEL, icon_uhr), 0, 366, -3.0)}
 OHNE = {("p03", 5)}                                         # „gefeuert“ knallt als Stempel aufs Bild
+# Standbild fürs Titelbild: werkzeug/titel.sh chef 01b_chef:3.1 "-0.56,2.72,2.08,-0.60,1.5,1.725,25"
 TITELBILD = dict(t=3.1, zeilen=(("CHEF", 250, WEISS), ("GEFEUERT", 176, GELB)), runter=150)
 
 _l = LINE["c01"]

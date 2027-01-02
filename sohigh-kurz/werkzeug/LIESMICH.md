@@ -7,7 +7,7 @@ Sicherung der Skripte, die sonst nur im Arbeitsordner des Cloud-Rechners liegen.
 |---|---|
 | `z33/` | `testbilder.sh`, `voll.sh`, `schnitt.sh`, `teil_neu.sh`, `melodie.py`, `woerter.py`, `gerpegel2.py`, `arm_suche.py` |
 | `z34/` | `klon.sh`, `messwahl.sh`, `bogen.py`, `arme5.py`, `blitzkarte.py`, `strahl.py` |
-| `z35/` | `arbeiter.sh`, `auf.sh`, `stand.sh`, `bauen.sh`, `proj.py`, dazu die leeren Ordner `q/wartet`, `q/laeuft`, `q/fertig`, `q/log` |
+| `z35/` | `arbeiter.sh`, `auf.sh`, `stand.sh`, `bauen.sh`, `proj.py`, `tl.sh` (Zeitleiste neu), `kette.sh` (Schnitt und Kontrolle automatisch nach dem Rechnen), `kontrolle.sh` (ganze Endkontrolle), `still.sh` (ein Standbild), dazu die leeren Ordner `q/wartet`, `q/laeuft`, `q/fertig`, `q/log` |
 | `wf/` | `blitze.py` |
 
 Umgebungen und Modelle richtet `.claude/skills/unbekannte-nummer/scripts/setup.sh` neu ein.

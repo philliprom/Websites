@@ -34,17 +34,17 @@ unter `folgen/`, alle Werkzeuge liegen hier und werden nicht mehr kopiert.
 | `folgen/koenige/` | „Du hast gerade drei Könige ausgeraubt“ | 6.1., 13 Uhr | Der Segen an der Tür ist für dich das WLAN-Passwort |
 | `folgen/baum/` | „Du hast gerade deinen Papa aus dem Fenster geworfen“ | 6.1., gegen 18:30 Uhr | „Wo ist denn Papa?“ „Der bringt den Müll raus.“ |
 
-Endkontrolle am fertigen Video (Stand 1.1.2027):
+Endkontrolle am fertigen Video (`werkzeug/kontrolle.sh`, Stand 2.1.2027). „Sätze“ = von der Spracherkennung wortgenau verstanden;
+Abweichungen sind nur andere Schreibweisen von Zahlen, wenn nichts anderes dabeisteht. Blitze: größter Bildanteil, Grenze 25 %.
+Fehlende Texturen: in allen Folgen 0 Bilder.
 
-| | Umtausch | Schneemann |
-|---|---|---|
-| Länge, Bilder | 28,97 s, 869 | 29,23 s, 877 |
-| Sätze von der Spracherkennung exakt erkannt | 10 von 10 | 9 von 9 |
-| Pausen im Satzfluss | 0,22 bis 0,27 s | 0,23 bis 0,30 s |
-| Lautheit, Spitze | −14,1 LUFS, −1,9 dBTP | −14,1 LUFS, −1,8 dBTP |
-| Geräusche insgesamt (Stimme) | −47,1 dB (−20,4 dB) | −46,9 dB (−21,9 dB) |
-| Blitze: größter Bildanteil (Grenze 25 %) | 3,6 % | 4,9 % |
-| Bilder ohne Textur | 0 | 0 |
+| Folge | Länge, Bilder | Sätze | Pausen im Satzfluss | Lautheit, Spitze | Geräusche (Stimme) | Blitze |
+|---|---|---|---|---|---|---|
+| Umtausch | 28,97 s, 869 | 10 von 10 | 0,22 bis 0,27 s | −14,1 LUFS, −1,9 dBTP | −47,1 dB (−20,4) | 3,6 % |
+| Schneemann | 29,23 s, 877 | 9 von 9 | 0,23 bis 0,30 s | −14,1 LUFS, −1,8 dBTP | −46,9 dB (−21,9) | 4,9 % |
+| Schule | 27,00 s, 810 | 7 von 9 | 0,22 bis 0,24 s | −14,1 LUFS, −1,8 dBTP | −47,4 dB (−20,2) | 11,2 % |
+| Kamin | 25,47 s, 764 | 5 von 7 (einmal „Dann“ statt „Da“) | 0,22 bis 0,29 s | −14,1 LUFS, −1,8 dBTP | −45,9 dB (−23,1) | 16,6 % |
+| Chef | 26,23 s, 787 | 7 von 8 | 0,23 bis 0,27 s | −14,2 LUFS, −1,7 dBTP | −45,3 dB (−20,5) | 16,6 % |
 
 ## Eine neue Folge
 
