@@ -21,7 +21,7 @@ def kahlbaum(name, x, y, h=4.2, seed=1, parent=None):
     """Kahler Winterbaum mit Schnee auf den Ästen."""
     e = T.empty(name, (x, y, 0), parent)
     ho, sn = T.mat("Rinde", "#6b4a38"), T.mat("Schneeboden", "#eaf1fb")
-    T.cylinder(f"{name}_stamm", 0.17, h * 0.55, ho, loc=(0, 0, h * 0.275), parent=e, line=0.012, r2=0.12)
+    T.cylinder(f"{name}_stamm", 0.17, h * 0.70, ho, loc=(0, 0, h * 0.35), parent=e, line=0.012, r2=0.085)
     rnd = random.Random(seed)
     for k in range(9):
         a, z0 = 40 * k + rnd.uniform(-14, 14), h * (0.38 + 0.035 * k)
@@ -306,4 +306,6 @@ class Flur:
 
     @staticmethod
     def beweglich():
-        return [sauger("sauger"), P.dackel("dackel"), haube("haube_kopf"), handschuh("handschuh")]
+        out = [sauger("sauger"), P.dackel("dackel"), haube("haube_kopf"), handschuh("handschuh")]
+        T.mat("Dackel_dunkel", "#3a1c0d")                    # dunkle Ohren, sonst sehen sie von vorn wie Pfoten aus
+        return out

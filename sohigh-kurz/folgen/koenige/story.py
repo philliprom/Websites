@@ -9,6 +9,7 @@ TITLE = "SO HIGH"
 FOLGE = "DREI KÖNIGE"
 
 FEST = {}
+ENDE = 0.60                                                 # Jubel nach dem letzten Wort
 FIGUREN = {"kind": "lina"}
 
 LINES = [

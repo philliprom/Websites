@@ -65,15 +65,15 @@ def strickhaube(name, parent, hs, cz):
         v = Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))) * 0.078
         T.ellipsoid(f"{name}_franse{j}", (0.05, 0.05, 0.05), bo, loc=(v.x, 0.01 + v.y, cz + 0.5 * H + 0.055 + v.z * 0.95), parent=parent, line=0.004, segs=10, rings=6)
     for s in (-1, 1):                                        # Zöpfchen mit kleinen Bommeln
-        for j in range(5):
+        for j in range(3):
             T.ellipsoid(f"{name}_zopf{s}{j}", (0.032, 0.032, 0.036), T.mat(f"Zopf_{j % 2}", ("#ffb02e", "#22a098")[j % 2]), loc=(s * (0.128 * hs + 0.003 * j), -0.055, cz - 0.150 * hs - 0.026 * j), parent=parent, line=0.004, segs=10, rings=8)
-        T.ellipsoid(f"{name}_zb{s}", (0.062, 0.062, 0.062), T.mat("Strick_nase", "#e23b4a"), loc=(s * (0.128 * hs + 0.016), -0.055, cz - 0.150 * hs - 0.160), parent=parent, line=0.005, segs=14, rings=10)
+        T.ellipsoid(f"{name}_zb{s}", (0.060, 0.060, 0.060), bo, loc=(s * (0.128 * hs + 0.010), -0.060, cz - 0.150 * hs - 0.096), parent=parent, line=0.005, segs=14, rings=10)
 
 
 def muetze_aufsetzen(nm, R, hs=1.14):
     """Mütze über den Kopf: Haare weg (stechen sonst durch), Augenbrauen sitzen außen auf der Wolle."""
     kopf = R["kopf"]
-    for n in [o.name for o in kopf.children_recursive if o.name.startswith((f"{nm}_pony", f"{nm}_haar", f"{nm}_locke", f"{nm}_nase", f"{nm}_ohr", f"{nm}_augenring"))]:
+    for n in [o.name for o in kopf.children_recursive if o.name.startswith((f"{nm}_pony", f"{nm}_haar", f"{nm}_locke", f"{nm}_straehne", f"{nm}_nase", f"{nm}_ohr", f"{nm}_augenring"))]:
         bpy.data.objects.remove(bpy.data.objects[n], do_unlink=True)
     strickhaube(f"{nm}_strick", kopf, hs, 0.15 * hs)
     for b in R["brauen"]:

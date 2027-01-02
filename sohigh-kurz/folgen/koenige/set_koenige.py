@@ -222,7 +222,7 @@ class Haustuer:
             T.box(f"zarge_{s}", (0.12, 0.30, TH + 0.04), we, loc=(s * (TB / 2 + 0.05), 0.085, (TH + 0.04) / 2), line=0.007)
             T.box(f"pfosten_{s}", (0.13, 0.13, 2.46), we, loc=(s * 1.38, -1.42, 1.23), line=0.008)
             T.box(f"konsole_{s}", (0.10, 1.34, 0.10), we, loc=(s * 1.38, -0.72, 2.43), line=0.006)
-        T.box("zarge_o", (TB + 0.22, 0.30, 0.12), we, loc=(0, 0.085, TH + 0.06), line=0.007)
+        T.box("zarge_o", (TB + 0.22, 0.30, 0.14), we, loc=(0, 0.085, TH + 0.05), line=0.007)      # Unterkante 2 cm tiefer als die Wandöffnung
         T.box("vd_balken", (3.0, 0.12, 0.14), we, loc=(0, -1.42, 2.50), line=0.008)
         T.box("vd_decke", (3.0, 1.52, 0.05), T.mat("Vordach_i", "#f0d9b8"), loc=(0, -0.72, 2.585), line=0)
         P._prisma("vd_dach", [(-1.72, 0), (1.72, 0), (0, 0.78)], 1.66, T.mat("Dachziegel", "#7a4a62"), loc=(0, -0.72, 2.60), line=0.012)
@@ -297,7 +297,7 @@ class Haustuer:
     def beweglich():
         t = T.empty("haustuer", (-TB / 2, 0.14, 0))          # Türblatt ohne Glas: die Kreide braucht dunkles Holz
         m, d = T.mat("Haustuer", "#1f5f63"), T.mat("Haustuer_d", "#174a4e")
-        T.box("haustuer_b", (TB, 0.06, TH), m, loc=(TB / 2, 0, TH / 2), parent=t, line=0.008)
+        T.box("haustuer_b", (TB, 0.06, TH - 0.03), m, loc=(TB / 2, 0, (TH - 0.03) / 2), parent=t, line=0.008)
         for z, hh in ((0.42, 0.52), (1.02, 0.46)):
             for x in (0.30, 0.76):
                 T.box(f"haustuer_f{z}{x}", (0.34, 0.074, hh), d, loc=(x, 0, z), parent=t, line=0.005, bevel=0.01)

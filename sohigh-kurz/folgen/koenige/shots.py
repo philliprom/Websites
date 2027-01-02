@@ -11,7 +11,7 @@ SPRECHER.update({"kind": ("K1",)})
 SEEDS = {"K1": 3, "K2": 7, "K3": 5}
 SETLOOK = {"tuer": dict(bg="#c98aa8", light=(0.45, -0.5, 0.75), shadow=0.26, licht="kamera")}
 AN.ARM.update({"haende_hoch": (-166, -14, 0, -34), "kasse_r": (-44, -2, -28, -62), "kasse_l": (-44, -2, -28, -62), "faecher": (-24, 52, 24, -116),
-               "stern_r": (-38, 14, 0, -84), "kreide_h": (-152, 4, -8, -22)})
+               "stern_r": (-38, 14, 0, -84), "kreide_h": (-152, 4, -8, -22), "kreide_l": (-135, -15, 33, -8), "stuetzt": (-55, -9, -24, -59)})
 KINDER = ("K1", "K2", "K3")
 TUER_AUF = 104
 
@@ -98,15 +98,15 @@ def s01a(c):
     """Vorn du mit der Kasse und einem Fächer aus Zwanzigern, hinter dir drei Könige mit erhobenen Händen."""
     c.licht_seite = -34
     tuer(c, 0)
-    schneefall(c, y=(-3.0, -2.2), seed=4)
-    g = figur(c, "Gamer", (0.34, -2.02), -6, z=S.GZ, look="cam", arm=("kasse_l", "faecher"), mund="grinsen", augen="riesig")
+    schneefall(c, y=(-1.8, -1.0), seed=4)
+    g = figur(c, "Gamer", (0.24, -2.02), -6, z=S.GZ, look="cam", arm=("kasse_l", "faecher"), mund="grinsen", augen="riesig")
     g.blink_off = True
-    kasse_halten(c, "Gamer", (0.27, -2.36, 0.80), rot=-4)
+    kasse_halten(c, "Gamer", (0.17, -2.36, 0.80), rot=-4)
     c.halte("Gamer", "r", "objekt", name="schein_0", welt=dict(vorn="kamera", oben=(-0.42, 0, 0.91), griff=(0.0, 0.0, -0.06)))
     c.halte("Gamer", "r", "objekt", name="schein_1", welt=dict(vorn="kamera", oben=(0.0, 0, 1.0), griff=(0.0, 0.004, -0.06)))
     c.halte("Gamer", "r", "objekt", name="schein_2", welt=dict(vorn="kamera", oben=(0.42, 0, 0.91), griff=(0.0, 0.008, -0.06)))
     refrain_schlag(c, g, c.W("p01", 4))
-    fs = kinder(c, ((-0.98, -0.66), (-0.42, -0.58), (0.16, -0.66)), rot=0, look="cam", arm="haende_hoch", mund="schock", augen="riesig", braue="schreck")
+    fs = kinder(c, ((-1.04, -0.66), (-0.54, -0.58), (-0.04, -0.66)), rot=0, look="cam", arm="haende_hoch", mund="schock", augen="riesig", braue="schreck")
     for f in fs:
         f.schwank = 1.6
         f.blink_off = True
@@ -122,7 +122,7 @@ def s01b(c):
     """Nah: drei Kronen, sechs Hände, null Ahnung."""
     c.licht_seite = -34
     tuer(c, 0)
-    schneefall(c, x=(-1.2, 1.2), y=(-1.8, -1.3), seed=6)
+    schneefall(c, x=(-1.3, 1.3), y=(-1.10, -0.95), seed=6)
     fs = kinder(c, ((-0.52, -0.64), (0.0, -0.50), (0.52, -0.64)), rot=0, look="cam", arm="haende_hoch", mund="schock", augen="riesig", braue="schreck")
     for f in fs:
         f.blink_off = True
@@ -136,18 +136,17 @@ def s01b(c):
 # ================================================================ „Tag siebenunddreißig … Es klingelt …“
 @shot("02a_tag37", "tuer", lambda T: T.S("p02") - 0.06, hq=True)
 def s02a(c):
-    """Du stehst mit der Stirn an der Tür und schläfst nicht."""
+    """Du stehst im Flur, kippst fast um und schläfst trotzdem nicht."""
     tuer(c, 0)
-    g = figur(c, "Gamer", (0.02, 0.66), 0, look=(0.0, -2.0, 1.55), arm="stehen", mund="normal", augen="halb", braue="neutral", schwank=0.6)
-    g.kipp(c.t0 - 1, (13, 0), 0.01)
+    g = figur(c, "Gamer", (0.02, 0.92), 180, look="cam", arm="stehen", mund="normal", augen="halb", braue="neutral", schwank=1.2)
     t = c.W("p02", 1)
-    g.look(c.t0 - 1, (-1.4, 0.05, 1.55), 0.01)
-    g.looks = [e for e in g.looks if abs(e[0] - c.t0) > 1e-6]
-    g.eyes(t + 0.25, "auf", 0.1)
-    g.look(c.W("p02", 3), "cam", 0.25)
-    g.eyes(c.W("p02", 3), "riesig", 0.1)
-    c.pov.at(c.t0, (-1.12, 1.62, 1.56), (0.06, 0.45, 1.50), 0.01, lens=27)
-    c.pov.at(c.t0, (-1.05, 1.52, 1.56), (0.06, 0.45, 1.51), c.t1 - c.t0)
+    g.kipp(c.t0 - 1, (-2, 0), 0.01)
+    g.kipp(c.t0 + 0.05, (11, 4), t + 0.25 - c.t0)
+    g.kipp(c.W("p02", 3) - 0.05, (-3, 0), 0.16)              # kurz vorm Umkippen: wach
+    g.eyes(t + 0.05, "zu", 0.25)
+    g.eyes(c.W("p02", 3) - 0.05, "riesig", 0.08)
+    c.pov.at(c.t0, (-0.10, 2.52, 1.60), (0.02, 0.9, 1.50), 0.01, lens=26)
+    c.pov.at(c.t0, (-0.06, 2.34, 1.60), (0.02, 0.9, 1.51), c.t1 - c.t0)
 
 
 @shot("02b_klingelt", "tuer", lambda T: T.W("p02", 4) - 0.05, fx=["punch"], hq=True)
@@ -155,8 +154,7 @@ def s02b(c):
     """Ding dong: Du springst an die Decke."""
     t = c.W("p02", 5)
     tuer(c, 0)
-    g = figur(c, "Gamer", (0.05, 0.95), 0, look="cam", arm="stehen", mund="normal", augen="wach", schwank=0)
-    g.drehen = lambda s: 168 * AN.smooth(t - 0.02, t + 0.16, s)
+    g = figur(c, "Gamer", (0.05, 0.95), 176, look="cam", arm="stehen", mund="normal", augen="wach", schwank=0)
     g.mund(t, "schock", 0.05)
     g.eyes(t, "riesig", 0.05)
     g.arm(t, "beide", "jubel", 0.12)
@@ -173,12 +171,12 @@ def s02c(c):
     tuer(c, keys=[(c.t0 - 1, 12), (t, 12), (t + 0.34, TUER_AUF)])
     schneefall(c, y=(-3.4, -1.9), seed=9)
     fs = kinder(c, ((-0.50, -1.02), (0.0, -0.86), (0.50, -1.02)), look="cam", mund="grinsen", augen="auf", braue="neutral", arm="stehen")
-    fs[0].arm(c.t0 - 1, "beide", "kasse_r", 0.01)
-    fs[1].arm(c.t0 - 1, "r", "stern_r", 0.01)
+    fs[0].arm(c.t0, "beide", "kasse_r", 0.01)
+    fs[1].arm(c.t0, "r", "stern_r", 0.01)
     stern_halten(c)
     kasse_halten(c, "K1", (-0.50, -0.72, 0.62), rot=180)
-    fs[2].arm(c.t0 + 0.4, "l", "winken", 0.25)
-    c.wackel("K3_ellbogen_l", 0, c.t0 + 0.5, c.t1, 18, 2.6)
+    fs[2].arm(c.t0 + 0.4, "r", "winken", 0.25)
+    c.wackel("K3_ellbogen_r", 0, c.t0 + 0.5, c.t1, 18, 2.6)
     c.pov.at(c.t0, (0.02, 1.98, 1.34), (0.0, -1.0, 1.22), 0.01, lens=25)
     c.pov.at(c.t0, (0.02, 1.42, 1.34), (0.0, -1.0, 1.24), c.t1 - c.t0)
 
@@ -194,18 +192,18 @@ def s02d(c):
     c.pov.at(c.t0, (0.45, -0.18, 1.49), (0.50, -1.02, 1.41), c.t1 - c.t0)
 
 
-@shot("02e_stern", "tuer", lambda T: T.W("p02", 12) - 0.03, hq=True)
+@shot("02e_stern", "tuer", lambda T: T.W("p02", 13) - 0.04, hq=True)
 def s02e(c):
     """Stern."""
     tuer(c)
     schneefall(c, x=(-1.0, 1.0), y=(-2.6, -1.9), seed=3)
     f = figur(c, "K2", (0.10, -0.90), 180, look="cam", mund="grinsen", augen="riesig", arm=("stehen", "stern_r"))
     stern_halten(c, tempo=170)
-    c.pov.at(c.t0, (0.06, 0.52, 1.62), (-0.08, -0.9, 1.60), 0.01, lens=28)
-    c.pov.at(c.t0, (0.06, 0.40, 1.62), (-0.08, -0.9, 1.62), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.20, 0.60, 1.66), (0.23, -0.9, 1.74), 0.01, lens=28)
+    c.pov.at(c.t0, (0.20, 0.46, 1.66), (0.23, -0.9, 1.78), c.t1 - c.t0)
 
 
-@shot("02f_kasse", "tuer", lambda T: T.W("p02", 13) - 0.02, fx=["punch"], hq=True)
+@shot("02f_kasse", "tuer", lambda T: T.W("p02", 14) - 0.03, fx=["punch"], hq=True)
 def s02f(c):
     """Und einer Kasse, auf der groß steht, für wen das Geld ist."""
     tuer(c)
@@ -225,7 +223,9 @@ def s03a(c):
     tuer(c)
     schneefall(c, y=(-3.4, -2.0), seed=8)
     fs = kinder(c, ((-0.48, -1.00), (0.0, -0.84), (0.48, -1.00)), look="cam", mund="schock", augen="zu", braue="schreck", arm="singen")
-    fs[1].arm(c.t0 - 1, "r", "stern_r", 0.01)
+    arme(c, fs[0], ("singen", "stehen"))                     # innere Arme unten, sonst greifen sie durch den mittleren König
+    arme(c, fs[1], ("brust_zeigen", "stern_r"))
+    arme(c, fs[2], ("stehen", "singen"))
     stern_halten(c, tempo=120)
     for j, f in enumerate(fs):
         plappern(f, c.t0 - 0.1, c.t1 + 0.1, seed=3 + j, staerke=1.0)
@@ -248,10 +248,10 @@ def s03b(c):
     tuer(c)
     schneefall(c, y=(-3.4, -2.0), seed=8)
     fs = kinder(c, ((0.0, -0.98), (0.55, -1.25), (-0.55, -1.25)), look="cam", mund="grinsen", augen="hundeblick", braue="schreck", arm="stehen")
-    fs[1].arm(c.t0 - 1, "r", "stern_r", 0.01)
+    fs[1].arm(c.t0, "r", "stern_r", 0.01)
     stern_halten(c, tempo=60)
     t = c.W("p03", 4)
-    fs[0].arm(c.t0 - 1, "beide", "kasse_r", 0.01)
+    fs[0].arm(c.t0, "beide", "kasse_r", 0.01)
     fs[0].arm(t, "beide", "zombie_eng", 0.3)
     c.schieb("kasse", [(c.t0 - 1, (0.0, -0.66, 0.70)), (t, (0.0, -0.66, 0.70)), (t + 0.32, (0.0, -0.26, 1.02))], "out")
     c.dreh("kasse", 2, [(c.t0 - 1, 180)])
@@ -282,7 +282,7 @@ def s03d(c):
     kasse_halten(c, "K1", (-0.10, -0.52, 0.80), auf=-112)
     c.halte("Gamer", "r", "objekt", name="schein_0", welt=dict(vorn="kamera", oben=(0.1, 0, 1.0), griff=(0.0, 0.0, -0.05), t=t + 0.3))
     fs = kinder(c, ((-0.10, -1.02), (0.52, -1.12), (-0.66, -1.10)), rot=180, look=(0.0, -0.3, 0.9), mund="normal", augen="wach", arm="stehen")
-    fs[0].arm(c.t0 - 1, "beide", "kasse_r", 0.01)
+    fs[0].arm(c.t0, "beide", "kasse_r", 0.01)
     for j, f in enumerate(fs):
         f.look(t, (-0.35, -0.2, 1.75), 0.2)
     c.pov.at(c.t0, (0.86, -2.20, 1.94), (-0.06, -0.3, 1.22), 0.01, lens=25)
@@ -316,8 +316,8 @@ def s04a(c):
     c.halte("Gamer", "r", "handy", bild="kontostand.png", welt=dict(vorn=(0.0, -1.0, 0.0), griff=(0, 0.004, -0.04), t=t + 0.35))
     g.arm(t, "r", "hinhalten", 0.28)
     fs = kinder(c, ((0.02, -1.32), (0.58, -1.24), (-0.54, -1.24)), rot=180, look=(0.0, -0.4, 1.35), arm="stehen")
-    c.pov.at(c.t0, (0.30, -2.66, 1.86), (0.0, 0.0, 1.38), 0.01, lens=27)
-    c.pov.at(c.t0, (0.22, -2.50, 1.82), (0.0, 0.0, 1.40), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.30, -2.66, 2.06), (0.0, 0.0, 1.30), 0.01, lens=27)
+    c.pov.at(c.t0, (0.22, -2.50, 2.04), (0.0, 0.0, 1.32), c.t1 - c.t0)
 
 
 @shot("04b_konto", "tuer", lambda T: T.W("p04", 4) - 0.05, fx=["punch"], hq=True)
@@ -325,17 +325,17 @@ def s04b(c):
     """Minus 843 Euro. Dahinter drei Gesichter, die langsam verstehen."""
     tuer(c)
     schneefall(c, x=(-1.0, 1.0), y=(-2.8, -1.9), seed=5)
-    fs = kinder(c, ((0.0, -1.06), (0.50, -1.14), (-0.50, -1.14)), look=(0.12, 0.2, 1.42), mund="normal", augen="wach", braue="neutral", arm="stehen")
+    fs = kinder(c, ((-0.11, -1.06), (0.42, -1.16), (-0.60, -1.14)), look=(0.12, 0.2, 1.42), mund="normal", augen="wach", braue="neutral", arm="stehen")
     t = c.W("p04", 5)
     for j, f in enumerate(fs):
         f.eyes(t + 0.08 * j, "riesig", 0.08)
         f.mund(t + 0.08 * j, "schock", 0.1)
         f.brow(t + 0.08 * j, "schreck", 0.1)
     c.gezeigt.add("handy_gross")
-    c.schieb("handy_gross", [(c.t0 - 1, (0.17, 0.02, 1.30)), (c.t1, (0.16, 0.05, 1.31))], "linear")
+    c.schieb("handy_gross", [(c.t0 - 1, (0.140, 0.01, 1.39)), (c.t1, (0.136, -0.04, 1.39))], "linear")
     c.dreh("handy_gross", 1, [(c.t0 - 1, 5)])
-    c.pov.at(c.t0, (0.0, 0.62, 1.46), (0.0, -1.0, 1.32), 0.01, lens=25)
-    c.pov.at(c.t0, (0.0, 0.54, 1.45), (0.0, -1.0, 1.32), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.0, 0.62, 1.46), (0.0, -1.0, 1.32), 0.01, lens=23)
+    c.pov.at(c.t0, (0.0, 0.56, 1.45), (0.0, -1.0, 1.32), c.t1 - c.t0)
 
 
 # ================================================================ „Jetzt weinen alle drei und legen noch was drauf.“
@@ -381,29 +381,29 @@ def s05b(c):
     for j, f in enumerate(fs):
         f.arm(a + 0.18 * j, "beide", "hochhalten", 0.14)
         f.arm(a + 0.18 * j + 0.34, "beide", "jubel", 0.2)
-    c.pov.at(c.t0, (0.10, -2.05, 1.72), (0.0, 0.0, 1.50), 0.01, lens=27)
-    c.pov.at(c.t0, (0.06, -1.92, 1.72), (0.0, 0.0, 1.54), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.10, -2.25, 2.10), (0.0, 0.0, 1.42), 0.01, lens=26)
+    c.pov.at(c.t0, (0.06, -2.12, 2.12), (0.0, 0.0, 1.46), c.t1 - c.t0)
 
 
 # ================================================================ „… das WLAN-Passwort geschrieben“
 @shot("06a_kreide", "tuer", lambda T: T.S("p06") - 0.05, hq=True)
 def s06a(c):
-    """Räuberleiter: Der eine König steht auf den Schultern des anderen und schreibt mit Kreide an die Tür."""
+    """Der Kleinste steht auf der Spendenkasse und schreibt mit Kreide an die Tür, einer hält ihn fest."""
     c.licht_seite = -34
     tuer(c, 0)
-    schneefall(c, y=(-2.6, -2.0), seed=7)
+    schneefall(c, y=(-1.9, -1.4), seed=7)
     a, b = c.W("p06", 1), c.W("p06", 6)
-    f = figur(c, "K3", (0.20, -0.52), 180, look=(0.1, 0.1, 0.9), arm="jubel", mund="normal", augen="schmal", braue="schreck", schwank=1.0)
-    g = figur(c, "K1", (0.16, -0.42), 180, z=0.0, look=(0.0, 0.1, 1.66), arm=("stehen", "greifen"), mund="grinsen", augen="auf")
-    for nm in ("K3",):
-        c.huepf(f"{nm}_root", c.t0, c.t1, 0.012, 3.0)
-    c.halte("K1", "r", "objekt", name="kreide", loc=(0, -0.03, -0.09))
+    c.schieb("kasse", [(c.t0 - 1, (0.34, -0.36, 0.0))])
+    g = figur(c, "K1", (0.34, -0.36), 180, z=0.265, look=(-0.05, 0.1, 1.70), arm=("kreide_l", "stehen"), mund="grinsen", augen="auf")
+    c.wackel("K1_arm_l", 2, c.t0, c.t1, 5, 4.2)
+    f = figur(c, "K3", (0.66, -0.80), 158, look=(0.30, -0.2, 1.45), arm="stuetzt", mund="normal", augen="wach", braue="schreck", schwank=0.8)
+    c.halte("K1", "l", "objekt", name="kreide", loc=(0, -0.03, -0.09))
     for k in range(3):
         c.skal(f"segen_{k}", [(c.t0 - 1, 0.001), (a + (b - a) * k / 3.0, 0.001), (a + (b - a) * k / 3.0 + 0.10, 1.0)], "out")
-    h = figur(c, "K2", (-0.78, -0.95), 150, look=(0.0, 0.1, 1.66), arm=("stehen", "stern_r"), mund="grinsen", augen="auf")
+    h = figur(c, "K2", (-0.60, -0.86), 196, look=(0.0, 0.1, 1.66), arm=("stehen", "stern_r"), mund="grinsen", augen="auf")
     stern_halten(c, tempo=40)
-    c.pov.at(c.t0, (-0.34, -2.55, 1.30), (0.02, 0.0, 1.30), 0.01, lens=26)
-    c.pov.at(c.t0, (-0.28, -2.35, 1.34), (0.02, 0.0, 1.36), c.t1 - c.t0)
+    c.pov.at(c.t0, (-0.12, -2.85, 1.40), (0.03, 0.0, 1.30), 0.01, lens=25)
+    c.pov.at(c.t0, (-0.12, -2.68, 1.42), (0.03, 0.0, 1.36), c.t1 - c.t0)
 
 
 @shot("06b_wlan", "tuer", lambda T: T.W("p06", 7) - 0.05, fx=["punch"], hq=True)
@@ -414,23 +414,23 @@ def s06b(c):
     for k in range(3):
         c.skal(f"segen_{k}", [(c.t0 - 1, 1.0)])
         c.gezeigt.add(f"segen_{k}")
-    t = c.W("p06", 10) - 0.04                                # „geschrieben“: verbunden!
+    t = c.W("p06", 9) + 0.38                                # mitten in „WLAN-Passwort“: verbunden!
     c.gezeigt.add("handy_sucht")
-    c.schieb("handy_sucht", [(c.t0 - 1, (0.225, -0.62, 1.40)), (t, (0.225, -0.62, 1.40)), (t + 0.001, (0.225, -0.62, -6.0))], "linear")
-    c.schieb("handy_da", [(c.t0 - 1, (0.225, -0.62, -6.0)), (t, (0.225, -0.62, -6.0)), (t + 0.001, (0.225, -0.62, 1.40))], "linear")
+    c.schieb("handy_sucht", [(c.t0 - 1, (0.135, -0.60, 1.285)), (t, (0.135, -0.60, 1.285)), (t + 0.001, (0.135, -0.60, -6.0))], "linear")
+    c.schieb("handy_da", [(c.t0 - 1, (0.135, -0.60, -6.0)), (t, (0.135, -0.60, -6.0)), (t + 0.001, (0.135, -0.60, 1.285))], "linear")
     c.skal("handy_da", [(t, 1.0), (t + 0.07, 1.10), (t + 0.18, 1.0)])
     for nm in ("handy_sucht", "handy_da"):
         c.dreh(nm, 1, [(c.t0 - 1, 4)])
-    c.pov.at(c.t0, (0.02, -1.42, 1.56), (0.02, 0.0, 1.53), 0.01, lens=27)
-    c.pov.at(c.t0, (0.02, -1.30, 1.56), (0.02, 0.0, 1.53), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.02, -1.46, 1.54), (0.02, 0.0, 1.50), 0.01, lens=26)
+    c.pov.at(c.t0, (0.02, -1.38, 1.54), (0.02, 0.0, 1.50), c.t1 - c.t0)
 
 
-@shot("06c_verbunden", "tuer", lambda T: T.E("p06") - 0.02, fx=["punch"], hq=True)
+@shot("06c_verbunden", "tuer", lambda T: T.W("p06", 10) - 0.04, fx=["punch"], hq=True)
 def s06c(c):
     """Verbunden! Du jubelst mit drei Kronen auf dem Kopf, die Kinder gucken sich an."""
     c.licht_seite = -34
     tuer(c, 0)
-    schneefall(c, y=(-2.9, -2.2), seed=7)
+    schneefall(c, y=(-1.9, -1.4), seed=7)
     for k in range(3):
         c.skal(f"segen_{k}", [(c.t0 - 1, 1.0)])
         c.gezeigt.add(f"segen_{k}")

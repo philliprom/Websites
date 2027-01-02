@@ -193,17 +193,17 @@ def deckenlampe(name, x, y, h, b=0.3, t=1.2):
     T.box(name, (b, t, 0.06), T.mat("L_lampe", "#fffdf2"), loc=(x, y, h - 0.04), line=0.005)
 
 
-def wimpel(name, p0, p1, n=9, farben=("#e8483f", "#ffd34d", "#36a06c", "#3f8fe0", "#ff8ad0"), tief=0.28, g=0.2):
-    """Wimpelkette zwischen zwei Punkten, hängt durch."""
+def wimpel(name, p0, p1, n=9, farben=("#e8483f", "#ffd34d", "#36a06c", "#3f8fe0", "#ff8ad0"), tief=0.28, g=0.2, parent=None):
+    """Wimpelkette zwischen zwei Punkten, hängt durch. parent: Drehpunkt, wenn die Kette je Einstellung verschiebbar sein soll."""
     pts = []
     for k in range(n + 1):
         u = k / n
         pts.append(tuple(a + (b - a) * u - (0 if i < 2 else tief * 4 * u * (1 - u)) for i, (a, b) in enumerate(zip(p0, p1))))
     w = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))
     for k, (a, b) in enumerate(zip(pts, pts[1:])):
-        P._stab(f"{name}_s{k}", a, b, 0.008, T.mat("Wimpelband", "#fbf8f0"), None, 0)
+        P._stab(f"{name}_s{k}", a, b, 0.008, T.mat("Wimpelband", "#fbf8f0"), parent, 0)
         m = [(x + y) / 2 for x, y in zip(a, b)]
-        P._prisma(f"{name}_w{k}", [(-g / 2, 0), (g / 2, 0), (0, -g * 1.15)], 0.012, T.mat(f"Wimpel_{farben[k % len(farben)]}", farben[k % len(farben)]), loc=tuple(m), line=0.004).rotation_euler[2] = math.radians(w)
+        P._prisma(f"{name}_w{k}", [(-g / 2, 0), (g / 2, 0), (0, -g * 1.15)], 0.012, T.mat(f"Wimpel_{farben[k % len(farben)]}", farben[k % len(farben)]), parent, loc=tuple(m), line=0.004).rotation_euler[2] = math.radians(w)
 
 
 def flocke(name, loc, r=0.16, laenge=0.5, farbe="#ffffff"):

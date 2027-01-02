@@ -11,6 +11,7 @@ SPRECHER.update({"bankfrau": ("Frau",)})
 SEEDS = {"GamerM": 1, "GamerM_s": 1, "Frau": 5, "Opa": 3, "Oma": 8, "Mutter": 4, "Typ": 6, "Herr": 2, "Kind": 9, "Pol_s": 7}
 SETLOOK = {"bank": dict(bg="#e9dfc6", light=(0.45, -0.5, 0.75), shadow=0.26, licht="kamera"),
            "strasse": dict(bg="#4c8ede", light=(0.45, -0.5, 0.75), shadow=0.26, licht="kamera")}
+AN.ARM.update({"bauch_vor": (-33, -11, -5, -33), "vorhalten": (-93, 29, 17, -61), "rand": (-79, 30, 15, -137)})
 
 
 def liegen(c, nm, pos, rot, t=None, bauch=True, z=0.17, arm="kopf_schutz", dauer=0.34, mund="normal", augen="riesig"):
@@ -120,14 +121,14 @@ def frieren(c, nm, amp=1.5):
         c.wackel(f"{nm}_{n}", ax, c.t0 - 0.2, c.t1 + 0.1, a, f)
 
 
-def hauch(c, ort, richtung=(0.0, -1.0, 0.10), takt=0.85, t0=None):
+def hauch(c, ort, richtung=(0.0, -1.0, 0.10), takt=0.85, t0=None, gr=0.5):
     """Atemwolken: entstehen am Mund, wachsen, lösen sich auf."""
     t0 = c.t0 - 0.35 if t0 is None else t0
     d = V(richtung)
     for k in range(S.N_HAUCH):
         a = t0 + 0.07 * k + takt * (k // 3) * 0
         c.schieb(f"hauch_{k}", [(a + 0.05 * j, tuple(V(ort) + d * (0.06 + 0.52 * (1 - math.exp(-2.4 * 0.05 * j))) + V((0.03 * math.sin(k * 2.1), 0, 0.10 * 0.05 * j + 0.02 * k)))) for j in range(20)], "linear")
-        c.skal(f"hauch_{k}", [(a - 0.01, 0.001), (a + 0.20, 0.55), (a + 0.50, 0.85), (a + 0.92, 0.001)], "linear")
+        c.skal(f"hauch_{k}", [(a - 0.01, 0.001), (a + 0.20, 0.55 * gr), (a + 0.50, 0.85 * gr), (a + 0.92, 0.001)], "linear")
 
 
 def schneefall(c, mitte, r=1.6, v=0.55, seed=3):
@@ -150,7 +151,7 @@ def s02a(c):
     g.zwinker += [(t + 0.25, t + 0.5, 0), (t + 0.7, t + 0.95, 1)]
     c.halte("Gamer", "kopf", "objekt", name="nase_eis", loc=(0, -0.163, 0.118), rot=(0, 0, 0))
     p = auge(c, "Gamer")
-    hauch(c, (p.x, p.y - 0.02, p.z - 0.11), (-0.35, -0.75, 0.05), t0=c.t0 + 0.05)
+    hauch(c, (p.x - 0.03, p.y - 0.02, p.z - 0.15), (-0.85, -0.40, -0.06), t0=c.t0 + 0.05)
     schneefall(c, (TX - 0.2, TY - 0.3, 1.5))
     c.pov.at(c.t0, (p.x + 0.12, p.y - 1.40, p.z - 0.01), (p.x - 0.02, p.y, p.z - 0.07), 0.01, lens=28)
     c.pov.at(c.t0, (p.x + 0.08, p.y - 1.08, p.z), (p.x - 0.01, p.y, p.z - 0.06), c.t1 - c.t0)
@@ -169,21 +170,21 @@ def s02b(c):
     c.halte("Oma", "l", "handtasche")
     lauf(c, f, 1.1, 1.15)
     schneefall(c, (TX - 0.2, TY - 0.2, 1.7), seed=5)
-    c.pov.at(c.t0, (1.55, -0.55, 1.50), (1.90, 2.95, 1.62), 0.01, lens=24)
-    c.pov.at(c.t0, (1.58, -0.20, 1.50), (1.92, 2.95, 1.62), c.t1 - c.t0)
+    c.pov.at(c.t0, (1.55, -0.55, 1.50), (1.88, 2.95, 1.58), 0.01, lens=29)
+    c.pov.at(c.t0, (1.58, -0.20, 1.50), (1.90, 2.95, 1.60), c.t1 - c.t0)
 
 
 @shot("02c_muetze", "strasse", lambda T: T.W("p02", 7) - 0.04, hq=True)
 def s02c(c):
-    """Du ziehst sie aus der Tasche und hältst sie hoch."""
-    g = figur(c, "Gamer", (TX - 0.35, TY), 0, look="cam", arm="tragen", augen="wach", mund="grinsen", braue="neutral")
-    t, zu = c.W("p02", 11), c.W("p02", 12) + 0.05
-    g.arm(c.t0 - 0.05, "beide", "simba", 0.28)
-    g.look(c.t0 + 0.05, (TX - 0.35, TY - 0.35, 1.95), 0.2)
+    """Du ziehst sie aus der Tasche, hältst sie hoch und ziehst sie dir bis zum Kinn."""
+    g = figur(c, "Gamer", (TX - 0.35, TY), 0, look="cam", arm="bauch_vor", augen="wach", mund="grinsen", braue="neutral", schwank=0)
+    t, zu = c.W("p02", 11), min(c.W("p02", 12) + 0.05, c.t1 - 0.38)
+    g.arm(c.t0 + 0.02, "beide", "vorhalten", 0.24)
+    g.arm(zu, "beide", "rand", 0.26)
     g.eyes(t, "riesig", 0.1)
     frieren(c, "Gamer", 0.8)
     x, y = TX - 0.35, TY
-    c.schieb("muetze_los", [(c.t0 - 0.05, (x, y - 0.42, 0.95)), (c.t0 + 0.24, (x, y - 0.36, 1.66)), (zu, (x, y - 0.34, 1.70)), (zu + 0.26, (x, y - 0.02, 1.62))], "inout")
+    c.schieb("muetze_los", [(c.t0 - 0.05, (x, y - 0.40, 1.02)), (c.t0 + 0.24, (x, y - 0.40, 1.42)), (zu, (x, y - 0.40, 1.44)), (zu + 0.14, (x, y - 0.06, 1.80)), (zu + 0.28, (x, y, 1.47))], "inout")
     c.dreh("muetze_los", 1, [(c.t0, -7), (t, 7), (zu, 0)])
     schneefall(c, (TX - 0.2, TY - 0.3, 1.5), seed=8)
     c.pov.at(c.t0, (TX - 0.24, TY - 2.25, 1.50), (TX - 0.35, TY, 1.50), 0.01, lens=25)
@@ -235,8 +236,8 @@ def s03b(c):
     g.look(c.W("p03", 12) - 0.05, "cam", 0.16)
     f = figur(c, "Frau", (-0.85, 2.32), -14, look=(0, -0.8, 1.5), arm="stehen", mund="normal", augen="wach")
     f.arm(t + 0.5, "beide", "jubel", 0.22)
-    c.pov.at(c.t0, (0.16, 2.95, 1.92), (0.03, -0.9, 1.05), 0.01, lens=21)
-    c.pov.at(c.t0, (0.12, 2.55, 1.86), (0.03, -0.9, 1.08), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.14, 2.06, 2.06), (0.03, -1.1, 0.96), 0.01, lens=21)
+    c.pov.at(c.t0, (0.10, 1.78, 2.02), (0.03, -1.1, 0.98), c.t1 - c.t0)
 
 
 # ================================================================ „Gute Idee, denkst du, und legst dich dazu“
@@ -289,15 +290,15 @@ def s05(c):
 @shot("06a_million", "bank", lambda T: T.S("p05") - 0.05, fx=["punch"], hq=True)
 def s06a(c):
     """Blick von der Kasse: vorn der Sack mit dem Schild, dahinter deine Augen."""
-    g = figur(c, "GamerM", (0.30, 0.78), 180, look=(-0.34, 1.6, 1.55), arm="stehen", mund="normal", augen="wach")
+    g = figur(c, "GamerM", (-0.24, 0.78), 180, look=(0.30, 1.6, 1.55), arm="stehen", mund="normal", augen="wach")
     t = c.W("p05", 1)
     g.eyes(t, "riesig", 0.08)
     g.mund(t, "schock", 0.08)
-    sack(c, (-0.36, S.THEKE + 0.30, S.TH_Z), -6)
+    sack(c, (0.26, S.THEKE + 0.30, S.TH_Z), 6)
     liegen(c, "Opa", (-0.95, -1.35), 158)
     liegen(c, "Mutter", (1.25, -1.25), 205)
-    c.pov.at(c.t0, (0.02, 3.12, 1.68), (-0.02, 0.9, 1.52), 0.01, lens=25)
-    c.pov.at(c.t0, (-0.04, 2.88, 1.66), (-0.05, 0.9, 1.52), c.t1 - c.t0)
+    c.pov.at(c.t0, (0.09, 3.14, 1.68), (0.07, 0.9, 1.52), 0.01, lens=25)
+    c.pov.at(c.t0, (0.08, 2.98, 1.66), (0.06, 0.9, 1.52), c.t1 - c.t0)
 
 
 @shot("06b_sack", "bank", lambda T: T.W("p05", 2) - 0.04, hq=True)
@@ -364,8 +365,8 @@ def s07a(c):
     c.schieb("taxi", [(c.t0 - 0.1, (4.9 + 0.1 * v, -0.95, -0.05)), (c.t1 + 0.1, (4.9 - v * (c.t1 + 0.1 - c.t0), -0.95, -0.05))], "linear")
     blaulicht(c)
     g.look(c.W("p06", 4), "cam", 0.25)
-    c.pov.at(c.t0, (-0.30, -3.05, 1.52), (-0.20, 2.0, 1.66), 0.01, lens=22)
-    c.pov.at(c.t0, (-0.25, -2.75, 1.50), (-0.05, 2.0, 1.60), c.t1 - c.t0)
+    c.pov.at(c.t0, (-0.30, -4.35, 2.30), (-0.10, 1.6, 1.34), 0.01, lens=27)
+    c.pov.at(c.t0, (-0.20, -4.05, 2.25), (0.02, 1.6, 1.24), c.t1 - c.t0)
 
 
 @shot("07b_taxi", "strasse", lambda T: T.W("p06", 5) - 0.04, fx=["punch"], hq=True)
@@ -373,7 +374,7 @@ def s07b(c):
     """Da steht es. In Weiß und Blau."""
     c.schieb("taxi", [(c.t0 - 0.1, (0.95, -1.15, -0.05)), (c.t0 + 0.30, (0.72, -1.15, -0.05))], "out")
     blaulicht(c)
-    g = figur(c, "GamerM", (-0.10, 1.15), 150, look="cam", arm=("zeigen_seite", "stehen"), mund="grinsen", augen="riesig")
+    g = figur(c, "GamerM", (-0.10, 1.15), 150, look="cam", arm=("jubel", "drueber_zeigen"), mund="grinsen", augen="riesig")
     g.blink_off = True
     sack(c, (0.62, 1.05, 0.0), 180)
     c.pov.at(c.t0, (-0.55, 3.00, 1.72), (0.25, -0.9, 1.28), 0.01, lens=22)

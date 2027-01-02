@@ -214,6 +214,9 @@ def stempel():
         d.ellipse((x - r, y - r, x + r, y + r), fill=0)
     im.putalpha(m)
     speichern(im, "gefeuert")
+    sp = Image.new("RGB", (b, h), (150, 24, 32))              # Stempelfläche: erhabene Buchstaben, spiegelverkehrt
+    sp.paste((255, 92, 84), (0, 0), m)
+    speichern(sp.transpose(Image.FLIP_LEFT_RIGHT).resize((720, 258), Image.LANCZOS), "gefeuert_spiegel")
 
 
 def dinge():

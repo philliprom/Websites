@@ -1,0 +1,532 @@
+{
+ "lines": [
+  {
+   "id": "p01",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 0.17,
+   "end": 4.998,
+   "dur": 4.828,
+   "sub": "Du bist so fucking high, du hast gerade deinen Papa aus dem Fenster geworfen.",
+   "gelb": [
+    "fucking",
+    "high",
+    "Papa",
+    "Fenster",
+    "geworfen"
+   ],
+   "schilder": [],
+   "refrain": 0,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Du"
+    ],
+    [
+     0.345,
+     0.69,
+     "bist"
+    ],
+    [
+     0.69,
+     1.034,
+     "so"
+    ],
+    [
+     1.034,
+     1.379,
+     "fucking"
+    ],
+    [
+     1.379,
+     1.724,
+     "high,"
+    ],
+    [
+     1.724,
+     2.069,
+     "du"
+    ],
+    [
+     2.069,
+     2.414,
+     "hast"
+    ],
+    [
+     2.414,
+     2.759,
+     "gerade"
+    ],
+    [
+     2.759,
+     3.103,
+     "deinen"
+    ],
+    [
+     3.103,
+     3.448,
+     "Papa"
+    ],
+    [
+     3.448,
+     3.793,
+     "aus"
+    ],
+    [
+     3.793,
+     4.138,
+     "dem"
+    ],
+    [
+     4.138,
+     4.483,
+     "Fenster"
+    ],
+    [
+     4.483,
+     4.828,
+     "geworfen."
+    ]
+   ]
+  },
+  {
+   "id": "p02",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 5.118,
+   "end": 9.945,
+   "dur": 4.828,
+   "sub": "Tag siebenunddreißig ohne Schlaf. Der Weihnachtsbaum muss raus. Dritter Stock, Fenster auf, und zack.",
+   "gelb": [
+    "siebenunddreißig",
+    "Schlaf",
+    "Weihnachtsbaum",
+    "Dritter",
+    "Stock",
+    "zack"
+   ],
+   "schilder": [
+    [
+     1,
+     "888 STUNDEN",
+     "uhr"
+    ]
+   ],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Tag"
+    ],
+    [
+     0.345,
+     0.69,
+     "siebenunddreißig"
+    ],
+    [
+     0.69,
+     1.034,
+     "ohne"
+    ],
+    [
+     1.034,
+     1.379,
+     "Schlaf."
+    ],
+    [
+     1.379,
+     1.724,
+     "Der"
+    ],
+    [
+     1.724,
+     2.069,
+     "Weihnachtsbaum"
+    ],
+    [
+     2.069,
+     2.414,
+     "muss"
+    ],
+    [
+     2.414,
+     2.759,
+     "raus."
+    ],
+    [
+     2.759,
+     3.103,
+     "Dritter"
+    ],
+    [
+     3.103,
+     3.448,
+     "Stock,"
+    ],
+    [
+     3.448,
+     3.793,
+     "Fenster"
+    ],
+    [
+     3.793,
+     4.138,
+     "auf,"
+    ],
+    [
+     4.138,
+     4.483,
+     "und"
+    ],
+    [
+     4.483,
+     4.828,
+     "zack."
+    ]
+   ]
+  },
+  {
+   "id": "p03",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 10.065,
+   "end": 13.513,
+   "dur": 3.448,
+   "sub": "Der Baum fliegt super. Nur hat Papa ihn noch festgehalten.",
+   "gelb": [
+    "fliegt",
+    "super",
+    "Papa",
+    "festgehalten"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Der"
+    ],
+    [
+     0.345,
+     0.69,
+     "Baum"
+    ],
+    [
+     0.69,
+     1.034,
+     "fliegt"
+    ],
+    [
+     1.034,
+     1.379,
+     "super."
+    ],
+    [
+     1.379,
+     1.724,
+     "Nur"
+    ],
+    [
+     1.724,
+     2.069,
+     "hat"
+    ],
+    [
+     2.069,
+     2.414,
+     "Papa"
+    ],
+    [
+     2.414,
+     2.759,
+     "ihn"
+    ],
+    [
+     2.759,
+     3.103,
+     "noch"
+    ],
+    [
+     3.103,
+     3.448,
+     "festgehalten."
+    ]
+   ]
+  },
+  {
+   "id": "p04",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 13.633,
+   "end": 17.771,
+   "dur": 4.138,
+   "sub": "Ihm geht es gut. Er ist weich gelandet, auf zwanzig anderen Bäumen.",
+   "gelb": [
+    "gut",
+    "weich",
+    "zwanzig",
+    "Bäumen"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Ihm"
+    ],
+    [
+     0.345,
+     0.69,
+     "geht"
+    ],
+    [
+     0.69,
+     1.034,
+     "es"
+    ],
+    [
+     1.034,
+     1.379,
+     "gut."
+    ],
+    [
+     1.379,
+     1.724,
+     "Er"
+    ],
+    [
+     1.724,
+     2.069,
+     "ist"
+    ],
+    [
+     2.069,
+     2.414,
+     "weich"
+    ],
+    [
+     2.414,
+     2.759,
+     "gelandet,"
+    ],
+    [
+     2.759,
+     3.103,
+     "auf"
+    ],
+    [
+     3.103,
+     3.448,
+     "zwanzig"
+    ],
+    [
+     3.448,
+     3.793,
+     "anderen"
+    ],
+    [
+     3.793,
+     4.138,
+     "Bäumen."
+    ]
+   ]
+  },
+  {
+   "id": "p05",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 17.891,
+   "end": 22.374,
+   "dur": 4.483,
+   "sub": "Dann kommt die Müllabfuhr und nimmt alles mit. Auch den mit dem Schnurrbart.",
+   "gelb": [
+    "Müllabfuhr",
+    "alles",
+    "Schnurrbart"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Dann"
+    ],
+    [
+     0.345,
+     0.69,
+     "kommt"
+    ],
+    [
+     0.69,
+     1.034,
+     "die"
+    ],
+    [
+     1.034,
+     1.379,
+     "Müllabfuhr"
+    ],
+    [
+     1.379,
+     1.724,
+     "und"
+    ],
+    [
+     1.724,
+     2.069,
+     "nimmt"
+    ],
+    [
+     2.069,
+     2.414,
+     "alles"
+    ],
+    [
+     2.414,
+     2.759,
+     "mit."
+    ],
+    [
+     2.759,
+     3.103,
+     "Auch"
+    ],
+    [
+     3.103,
+     3.448,
+     "den"
+    ],
+    [
+     3.448,
+     3.793,
+     "mit"
+    ],
+    [
+     3.793,
+     4.138,
+     "dem"
+    ],
+    [
+     4.138,
+     4.483,
+     "Schnurrbart."
+    ]
+   ]
+  },
+  {
+   "id": "m01",
+   "who": "mama",
+   "kind": "zeile",
+   "start": 22.494,
+   "end": 23.873,
+   "dur": 1.379,
+   "sub": "Wo ist denn Papa?",
+   "gelb": [
+    "Papa"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": true,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Wo"
+    ],
+    [
+     0.345,
+     0.69,
+     "ist"
+    ],
+    [
+     0.69,
+     1.034,
+     "denn"
+    ],
+    [
+     1.034,
+     1.379,
+     "Papa?"
+    ]
+   ]
+  },
+  {
+   "id": "p06",
+   "who": "erzaehler",
+   "kind": "zeile",
+   "start": 23.993,
+   "end": 25.718,
+   "dur": 1.724,
+   "sub": "Der bringt den Müll raus.",
+   "gelb": [
+    "Müll",
+    "raus"
+   ],
+   "schilder": [],
+   "refrain": null,
+   "sprechblase": false,
+   "farbe": {},
+   "words": [
+    [
+     0.0,
+     0.345,
+     "Der"
+    ],
+    [
+     0.345,
+     0.69,
+     "bringt"
+    ],
+    [
+     0.69,
+     1.034,
+     "den"
+    ],
+    [
+     1.034,
+     1.379,
+     "Müll"
+    ],
+    [
+     1.379,
+     1.724,
+     "raus."
+    ]
+   ]
+  }
+ ],
+ "events": [
+  {
+   "kind": "refrain",
+   "t": 0.17,
+   "high": 1.549,
+   "id": "p01"
+  },
+  {
+   "kind": "schild",
+   "t": 5.463,
+   "text": "888 STUNDEN",
+   "art": "uhr",
+   "id": "p02"
+  }
+ ],
+ "total": 26.068,
+ "sr": 24000,
+ "vorlaeufig": true
+}

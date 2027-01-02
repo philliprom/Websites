@@ -247,7 +247,7 @@ def s04a(c):
     karton_an(c)
     schraeg(c, g, -90, 0, kam=(x0 - 0.35, -2.4, 2.1))
     g.follow = lambda t: V((v * (t - c.t0), 0, 0))
-    g.arm(c.t0 - 1, "beide", "kopf_schutz", 0.01)
+    g.arm(c.t0, "beide", "kopf_schutz", 0.01)
     band(c, v, x0 - 4.0, x0 + 4.0, plan=((1, x0 - 2.6, 0.05, 12), (4, x0 + 1.55, -0.05, -14), (6, x0 + 2.45, 0.0, -8), (8, x0 - 3.5, 0.06, 16)))
     for nm, x in (("W1", -5.4), ("W2", -3.6)):
         f = figur(c, nm, (x, 1.35), 0, look=(x0, 0, 1.2), arm="huefte", mund="schock" if nm == "W1" else "normal", augen="wach", braue="skeptisch")
@@ -370,7 +370,7 @@ def s05a(c):
     g.arm(c.W("p05", 1), "r", "stehen", 0.3)
     f = figur(c, "Bote", (-0.24, 2.14), 160, look=(-0.47, 2.95, 1.30), arm=("klingeln", "stehen"), augen="halb", mund="normal", braue="neutral")
     t = c.W("p05", 1)
-    f.arm(c.t0 - 1, "l", "greifen", 0.01)
+    f.arm(c.t0, "l", "greifen", 0.01)
     f.arm(t - 0.14, "l", "klingeln", 0.14)
     c.pov.at(c.t0, (-0.58, -0.62, 1.30), (-0.74, 2.4, 1.04), 0.01, lens=23)
     c.pov.at(c.t0, (-0.62, -0.30, 1.28), (-0.76, 2.4, 1.04), c.t1 - c.t0)
@@ -435,7 +435,7 @@ def s07(c):
     c.gezeigt.update({"tuer_oma", "zettel_oma"})
     c.dreh("tuer_nachbar", 2, [(c.t0, 98)])
     t = c.E("n01") + 0.02                                    # hier bricht der Stapel
-    f = figur(c, "Nachbar", (S.NX - 0.15, 3.12), 0, look="cam", arm="steif", mund="normal", augen="wach", braue="neutral")
+    f = figur(c, "Nachbar", (S.NX - 0.15, 2.84), 0, look="cam", arm="steif", mund="normal", augen="wach", braue="neutral")
     f.mund(t + 0.02, "schock", 0.08)
     f.eyes(t + 0.02, "riesig", 0.08)
     f.arm(t + 0.05, "beide", "rudern", 0.15)
@@ -457,11 +457,16 @@ def s07(c):
         ziel = V((S.NX + dx * 1.9 + rnd.uniform(-0.3, 0.3), rnd.uniform(0.9, 2.5), max(0.0, rnd.uniform(-0.1, 0.55))))
         dauer = rnd.uniform(0.45, 0.75)
         keys = [(c.t0 - 0.1, tuple(p))]
-        for j in range(13):
-            u = j / 12
+        xt = max(S.NX - 0.24, min(S.NX + 0.24, p.x))         # durch die Türöffnung, nicht durch die Wand
+        for j in range(25):
+            u = j / 24
             q = p.lerp(ziel, u) + V((0, 0, 0.35 * math.sin(math.pi * u)))
-            if 3.0 < q.y < 3.25:                             # nur durch die Türöffnung
-                q.x = max(S.NX - 0.40, min(S.NX + 0.40, q.x))
+            if q.y > 3.55:
+                q.x = p.x + (xt - p.x) * (p.y - q.y) / max(0.01, p.y - 3.55)
+            elif q.y > 2.65:
+                q.x = xt
+            else:
+                q.x = xt + (ziel.x - xt) * (2.65 - q.y) / max(0.01, 2.65 - ziel.y)
             keys.append((t + d + dauer * u, tuple(q)))
         c.schieb(f"pk_{k}", keys, "linear")
         for ax in (0, 2):

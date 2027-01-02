@@ -21,7 +21,7 @@ WC = (-3.35, -2.45)
 TUER = (-1.15, -0.15)
 SITZ = 0.27                            # so viel höher als ein normaler Stuhl (die Füße baumeln)
 PLAETZE = ((-2.95, -1.55), (-2.95, -3.55), (-2.95, -5.45), (2.95, -1.55), (2.95, -3.55), (2.95, -5.45))      # Schreibtische
-N_ZETTEL, N_GELD, N_PIZZA, N_KONFETTI = 14, 18, 9, 34
+N_ZETTEL, N_GELD, N_PIZZA, N_KONFETTI = 14, 18, 12, 34
 
 
 def glasstreifen(name, x0, x1, y, z0, z1, n=2, seed=1):
@@ -29,7 +29,7 @@ def glasstreifen(name, x0, x1, y, z0, z1, n=2, seed=1):
     rnd = random.Random(seed)
     for k in range(n):
         x = x0 + (x1 - x0) * (0.22 + 0.5 * k / max(1, n) + 0.1 * rnd.random())
-        b = (x1 - x0) * rnd.uniform(0.05, 0.10)
+        b = (x1 - x0) * rnd.uniform(0.018, 0.040)
         s = 0.5 * (z1 - z0) * 0.55
         KU._dreieck(f"{name}_{k}a", "x", y, [(x, z0 + 0.1), (x + b, z0 + 0.1), (x + s + b, z1 - 0.1)], T.mat("L_glasstreif", "#f2fbff"), dicke=0.004, line=0)
         KU._dreieck(f"{name}_{k}b", "x", y, [(x, z0 + 0.1), (x + s + b, z1 - 0.1), (x + s, z1 - 0.1)], T.mat("L_glasstreif", "#f2fbff"), dicke=0.004, line=0)
@@ -232,12 +232,10 @@ class Buero:
         T.box("kop", (0.62, 0.9, 0.95), T.mat("Weissgrau", "#e9ebee"), loc=(X1 - 0.40, -0.35, 0.475), line=0.009, bevel=0.03)
         T.box("kop_o", (0.66, 0.94, 0.14), T.mat("Schwarz", "#1e2029"), loc=(X1 - 0.40, -0.35, 1.02), line=0.007, bevel=0.03)
         T.box("kop_d", (0.10, 0.22, 0.13), T.mat("L_anzeige", "#7ff0c8"), loc=(X1 - 0.70, -0.60, 1.0), line=0.003)
-        KU.bild("wb", "whiteboard", (1.75, 1.10), (-2.75, Y0 + 0.08, 1.75), rot=(90, 0, 180))
+        KU.bild("wb", "whiteboard", (1.75, 1.10), (-2.75, Y0 + 0.094, 1.75), rot=(90, 0, 180))
         T.box("wb_r", (1.84, 0.05, 1.18), T.mat("Alu", "#4a5262"), loc=(-2.75, Y0 + 0.055, 1.75), line=0.006)
         KU.bild("uhr", "uhr", (0.62, 0.62), (-1.98 + 0.05, YW - 0.07, 1.62))
         KU.bild("banner", "banner", (3.3, 0.47), (1.55, YW - 0.12, 2.78))
-        for k, (a, b) in enumerate((((X0, -0.9, 3.0), (X1, -2.6, 3.0)), ((X0, -3.2, 3.0), (X1, -4.9, 3.0)))):
-            KU.wimpel(f"wimpel_{k}", a, b, n=19, tief=0.2)
         for k, (x, y, s) in enumerate(((-1.72, 0.2, 1.5), (4.15, -6.5, 1.5), (-4.15, -0.05, 1.35), (1.3, -6.6, 1.2), (4.2, 3.75, 1.5))):
             topf(f"pf_{k}", (x, y, 0), s=s, seed=k + 3)
         # Aufzug
@@ -248,7 +246,7 @@ class Buero:
             T.box(f"aufz_r{s}", (0.14, 0.24, 2.32), st, loc=(s * 0.80, Y0 + 0.02, 1.14), line=0.007)
         T.box("aufz_d", (1.8, 1.5, 0.06), T.mat("L_kabine", "#fff6d8"), loc=(0, Y0 - 0.75, 2.42), line=0)
         T.box("aufz_b", (1.8, 1.5, 0.04), T.mat("Kabine_b", "#6a5a44"), loc=(0, Y0 - 0.75, -0.005), line=0)
-        T.box("aufz_o", (1.74, 0.24, 0.16), st, loc=(0, Y0 + 0.02, 2.33), line=0.007)
+        T.box("aufz_o", (1.74, 0.30, 0.17), st, loc=(0, Y0 + 0.02, 2.325), line=0.007)
         T.box("aufz_st", (1.6, 0.03, 0.06), T.mat("Alu", "#4a5262"), loc=(0, Y0 - 1.43, 0.95), line=0.004)
         T.box("aufz_k", (0.14, 0.04, 0.26), st, loc=(1.05, Y0 + 0.08, 1.15), line=0.005)
         T.cylinder("aufz_kn", 0.035, 0.03, T.mat("L_knopf", "#ffb03a"), loc=(1.05, Y0 + 0.105, 1.15), axis="Y", line=0.003)
@@ -256,6 +254,10 @@ class Buero:
     @staticmethod
     def beweglich():
         out = [chefsessel("sessel")]
+        for k, (a, b) in enumerate((((X0, -0.9, 3.0), (X1, -2.6, 3.0)), ((X0, -3.2, 3.0), (X1, -4.9, 3.0)))):      # verschiebbar: sonst hängen sie vor Gesichtern
+            e = T.empty(f"wimpel_{k}")
+            KU.wimpel(f"wimpel_{k}", a, b, n=19, tief=0.2, parent=e)
+            out.append(e)
         # Aufzugtüren
         for s, n in ((-1, "l"), (1, "r")):
             e = T.empty(f"lift_{n}", (s * 0.37, Y0 - 0.02, 0))
@@ -273,6 +275,14 @@ class Buero:
         T.cylinder("stempel_s", 0.022, 0.10, T.mat("Mahagoni", "#7c3a24"), loc=(0, 0, -0.07), parent=e, line=0.004)
         T.box("stempel_p", (0.24, 0.095, 0.045), T.mat("Mahagoni_h", "#94492e"), loc=(0, 0, -0.135), parent=e, line=0.005, bevel=0.008)
         T.box("stempel_f", (0.235, 0.09, 0.018), T.mat("Stempelrot", "#d4262c"), loc=(0, 0, -0.165), parent=e, line=0.003)
+        out.append(e)
+        # Stempel von vorn: Spiegelschrift auf der Fläche (−Y), Griff nach hinten (+Y); für den Schlag in die Kamera
+        e = T.empty("stempel_v")
+        T.ellipsoid("stempel_vk", (0.10, 0.10, 0.10), T.mat("Mahagoni", "#7c3a24"), loc=(0, 0.17, 0), parent=e, line=0.005, segs=18, rings=10)
+        T.cylinder("stempel_vs", 0.026, 0.12, T.mat("Mahagoni", "#7c3a24"), loc=(0, 0.09, 0), parent=e, axis="Y", line=0.004)
+        T.box("stempel_vp", (0.36, 0.055, 0.145), T.mat("Mahagoni_h", "#94492e"), loc=(0, 0.02, 0), parent=e, line=0.006, bevel=0.008)
+        T.box("stempel_vf", (0.34, 0.022, 0.125), T.mat("Stempelrot", "#d4262c"), loc=(0, -0.014, 0), parent=e, line=0.003)
+        KU.bild("stempel_vb", "gefeuert_spiegel", (0.335, 0.120), (0, -0.0265, 0), parent=e)
         out.append(e)
         out.append(abdruck("abdruck"))
         rnd = random.Random(12)

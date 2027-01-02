@@ -108,7 +108,7 @@ def sackkarre(name):
         T.cylinder(f"{name}_r{dx}", 0.15, 0.07, r, loc=(dx * 1.4, 0.40, 0.15), parent=s, axis="X", line=0.006, segs=22)
     for u in (0.25, 0.55, 0.85):
         P._stab(f"{name}_q{u}", (-0.22, 0.34 + 0.40 * u, 0.08 + 1.16 * u), (0.22, 0.34 + 0.40 * u, 0.08 + 1.16 * u), 0.014, m, s, 0.004)
-    T.box(f"{name}_s", (0.66, 0.60, 0.03), m, loc=(0, 0.02, 0.07), parent=s, line=0.006)
+    T.box(f"{name}_s", (0.54, 0.46, 0.03), m, loc=(0, 0.06, 0.06), parent=s, line=0.006)
     return s
 
 
@@ -355,6 +355,7 @@ class Haus:
             T.box(f"klingel_{nm}", (0.11, 0.03, 0.16), T.mat("Griff", "#d9dde3"), loc=(x + TB / 2 + 0.30, 2.965, 1.30), line=0.005, bevel=0.01)
             T.cylinder(f"klingel_k{nm}", 0.028, 0.03, T.mat("Klingel", "#e0342e"), loc=(x + TB / 2 + 0.30, 2.945, 1.30), axis="Y", line=0.004)
             KU.bild(f"matte_{nm}", mat_, (0.84, 0.456), (x, 2.52, 0.014), rot=(0, 0, 0))
+            T.box(f"schwelle_{nm}", (TB + 0.02, 0.26, 0.03), T.mat("Schwelle", "#c9a878"), loc=(x, 3.12, 0.004), line=0.004)      # deckt die Naht der beiden Böden ab
         # Treppe rechts nach oben, Geländer, Fenster links, Pflanze, Briefkästen
         for k in range(8):
             T.box(f"stufe_{k}", (0.9, 0.30, 0.18 * (k + 1)), T.mat("Stufe", "#b98a5a"), loc=(wx1 - 0.55, -1.6 + 0.30 * k, 0.09 * (k + 1)), line=0.006)

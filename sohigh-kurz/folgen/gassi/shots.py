@@ -315,9 +315,11 @@ def s05b(c):
         a = 2 * math.pi * k / S.N_STAUB
         c.schieb(f"staub_{k}", [(c.t0 - 0.1, (HX + 0.16 * math.cos(a), HY + 0.10 * math.sin(a), 0.06)), (c.t1 + 0.1, (HX + 0.42 * math.cos(a), HY + 0.3 * math.sin(a), 0.20 + 0.05 * (k % 3)))], "linear")
         c.skal(f"staub_{k}", [(c.t0 - 0.1, 0.25), (c.t0 + 0.3, 0.5), (c.t1 + 0.1, 0.12)])
-    g = figur(c, "Gamer", (HX - 0.30, HY + 0.80), 15, look=(HX, HY, 0.1), arm="huefte", augen="riesig", mund="normal", braue="skeptisch")
-    c.pov.at(c.t0, (HX + 0.22, HY - 0.95, 0.40), (HX, HY + 0.05, 0.13), 0.01, lens=30)
-    c.pov.at(c.t0, (HX + 0.15, HY - 0.78, 0.34), (HX, HY + 0.05, 0.12), c.t1 - c.t0)
+    g = figur(c, "Gamer", (HX - 0.02, HY + 0.66), 0, look=(HX + 0.04, HY - 0.75, 0.42), arm="stehen", augen="riesig", mund="normal", braue="skeptisch", schwank=0)
+    knien(g)
+    g.bend(c.t0 - 1, (24, 0), 0.01)
+    c.pov.at(c.t0, (HX + 0.12, HY - 1.34, 0.50), (HX, HY + 0.24, 0.66), 0.01, lens=27)
+    c.pov.at(c.t0, (HX + 0.07, HY - 1.12, 0.47), (HX, HY + 0.24, 0.66), c.t1 - c.t0)
 
 
 @shot("05c_weg", "park", lambda T: T.W("p04", 8) - 0.04, hq=True)
@@ -369,11 +371,11 @@ def s06a(c):
     park(c)
     t = c.W("p05", 4)
     hals, d, r = am_baum(c, lambda s: 0.98 + 0.10 * AN.smooth(t - 0.3, t + 0.1, s))
-    g = figur(c, "Gamer", (BX - 1.60, BY - 1.35), 48, look=(BX, BY, 1.0), arm=("huefte", "leine"), augen="halb", mund="normal", braue="skeptisch")
+    g = figur(c, "Gamer", (BX - 1.38, BY - 1.08), 48, look=(BX, BY, 1.0), arm=("huefte", "leine"), augen="halb", mund="normal", braue="skeptisch")
     an_der_leine(c, g, hals, durchhang=0.05)
     g.look(c.W("p05", 3), "cam", 0.2)
-    c.pov.at(c.t0, (BX + 0.62, BY - 3.25, 0.72), (BX - 0.55, BY - 0.5, 0.82), 0.01, lens=24)
-    c.pov.at(c.t0, (BX + 0.50, BY - 3.00, 0.66), (BX - 0.55, BY - 0.5, 0.82), c.t1 - c.t0)
+    c.pov.at(c.t0, (BX + 0.34, BY - 3.95, 0.86), (BX - 0.84, BY - 0.5, 0.92), 0.01, lens=25)
+    c.pov.at(c.t0, (BX + 0.26, BY - 3.62, 0.82), (BX - 0.84, BY - 0.5, 0.94), c.t1 - c.t0)
 
 
 @shot("06b_rammt", "park", lambda T: T.W("p05", 5) - 0.04, fx=["punch"], hq=True)
@@ -431,7 +433,7 @@ def s08a(c):
     """Schwenk nach unten: Auf der Ladestation sitzt der Dackel und wedelt."""
     dx, dy = S.DOCK
     c.schieb("dackel", [(c.t0, (dx, dy - 0.06, 0.03))])
-    c.dreh("dackel", 2, [(c.t0, 8)])
+    c.dreh("dackel", 2, [(c.t0, 38)])
     c.dreh("dackel", 0, [(c.t0, -14)])
     c.wackel("dackel_schwanz", 2, c.t0 - 1, c.t1 + 1, 34, 5)
     c.wackel("dackel_kopf", 1, c.t0 - 1, c.t1 + 1, 9, 1.3)
@@ -445,9 +447,10 @@ def s08a(c):
 def s08b(c):
     """Ganz nah: Dackel, grüne Leuchte, achtzig Prozent."""
     dx, dy = S.DOCK
-    c.schieb("dackel", [(c.t0, (dx - 0.10, dy - 0.10, 0.03))])
-    c.dreh("dackel", 2, [(c.t0, 16)])
-    c.dreh("dackel", 0, [(c.t0, -14)])
+    c.schieb("dackel", [(c.t0, (dx - 0.10, dy - 0.06, 0.03))])
+    c.dreh("dackel", 2, [(c.t0, 46)])                        # schräg: man sieht, wie lang er ist
+    c.dreh("dackel", 0, [(c.t0, -10)])
+    c.dreh("dackel_kopf", 2, [(c.t0, -34)])
     c.wackel("dackel_schwanz", 2, c.t0 - 1, c.t1 + 1, 36, 5)
     c.dreh("dackel_kopf", 1, [(c.t0, 0), (c.t0 + 0.35, 0), (c.t0 + 0.6, 20), (c.t1, 20)])
     c.pov.at(c.t0, (dx + 0.16, dy - 1.35, 0.44), (dx + 0.02, dy, 0.28), 0.01, lens=27)
